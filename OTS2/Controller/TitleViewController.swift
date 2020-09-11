@@ -34,6 +34,22 @@ class TitleViewController: UIViewController {
 
         self.view.layoutMargins = UIEdgeInsets.zero
         setupToolbar()
+        
+        // Device Orientation
+        if UIDevice.current.orientation.isLandscape {
+            let screenSize = UIScreen.main.bounds.height
+            beppeImageView.isHidden = true
+            jumpButton.isEnabled = false
+            welcomeButtonLowerContraints.constant = (screenSize * 0.25)
+        }
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        
+        if UIDevice.current.orientation.isPortrait {
+            jumpBeppe(sender: UIButton())
+        }
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -154,6 +170,8 @@ class TitleViewController: UIViewController {
             beppeImageView.image = UIImage(named: "Beppe")
             completion?()
         }
+        
+        animationCount = (animationCount + 1) % 5
     }
     
     func startJump(with view: UIView, from startPosition: CGPoint, to targetPosition: CGPoint, height: CGFloat, duration: TimeInterval) {
@@ -177,11 +195,33 @@ class TitleViewController: UIViewController {
     // Welcome Button
     @IBAction func welcomeSpeech(sender: AnyObject) {
         
+        welcomeButton.isEnabled = false
+        SoundManager.shared.add(filename: "screener_title.mp3")
+        SoundManager.shared.play()
     }
     
     // Jump Button
     @IBAction func jumpBeppe(sender: AnyObject) {
         
+        // Disable the button until animates end
+        jumpButton.isEnabled = true
+        
+        guard let audioPath = Bundle.main.path(forResource: "I'm beppe", ofType: "m4a") else {
+            print("Audio is not found.")
+            return
+        }
+        
+        do {
+            player = try AVAudioPlayer(contentsOf: URL(fileURLWithPath: audioPath))
+        } catch {
+            print("Could not load file.")
+        }
+        
+        player?.delegate = self
+        player?.play()
+        animate(image: beppeImageView) {
+            self.jumpButton.isEnabled = true
+        }
     }
 }
 
