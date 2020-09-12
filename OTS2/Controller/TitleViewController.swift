@@ -70,17 +70,17 @@ class TitleViewController: UIViewController {
     func setupToolbar() {
       
         toolbar.barStyle = .default
-        toolbar.barTintColor = #colorLiteral(red: 0.7254206538, green: 0.7955206037, blue: 0.3596384525, alpha: 1)
-        toolbar.tintColor = #colorLiteral(red: 0.2277134359, green: 0.4795486927, blue: 0.1618243456, alpha: 1)
+        toolbar.barTintColor = #colorLiteral(red: 0.5121566653, green: 0.9241881967, blue: 0.4818022251, alpha: 1)
+        
 
         
         let flexibleSpace = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
         
-        let settingsButton = createBarButtonItem(with: "wrench.fill", and: 0, selector: #selector(handleSettings))
+        let settingsButton = createBarButtonItem(with: "setting", and: 1, selector: #selector(handleSettings))
         
-        let screenButton = createBarButtonItem(with: "play.circle.fill", and: 1, selector: #selector(handleScreen))
+        let screenButton = createBarButtonItem(with: "play", and: 3, selector: #selector(handleScreen))
         
-        let infoButton = createBarButtonItem(with: "info.circle", and: 2, selector: #selector(handleGetInfo))
+        let infoButton = createBarButtonItem(with: "info", and: 4, selector: #selector(handleGetInfo))
         
         toolbar.items = [settingsButton, flexibleSpace, screenButton, flexibleSpace, infoButton]
         
@@ -116,12 +116,12 @@ class TitleViewController: UIViewController {
     // MARK: - Custom BarButtom
     func createBarButtonItem(with imageName: String, and tagNumber: Int, selector: Selector?) -> UIBarButtonItem {
         
-        var image = UIImage(named: imageName)
+        let image = UIImage(named: imageName)
         UIGraphicsBeginImageContext(.init(width: 100.0, height: 100.0))
         image?.draw(in: .init(x: 0, y: 0, width: 100, height: 100))
-        image = UIGraphicsGetImageFromCurrentImageContext()
-        UIGraphicsEndImageContext()
-        image?.withTintColor(.white, renderingMode: .alwaysTemplate)
+//        image = UIGraphicsGetImageFromCurrentImageContext()
+//        UIGraphicsEndImageContext()
+        image?.withRenderingMode(.alwaysOriginal)
         let barButton = UIBarButtonItem(image: image, style: .plain, target: self, action: selector)
         barButton.tag = tagNumber
         return barButton
