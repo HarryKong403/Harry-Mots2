@@ -31,6 +31,7 @@
 		8BA26D1E250BFA32009598CC /* welcome_1.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 8BA26D1D250BFA32009598CC /* welcome_1.m4a */; };
 		8BA26D20250C0E5D009598CC /* SoundManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA26D1F250C0E5D009598CC /* SoundManager.swift */; };
 		8BA26D22250C0EF6009598CC /* Queue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA26D21250C0EF6009598CC /* Queue.swift */; };
+		8BA26D2D250C7E14009598CC /* splash.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 8BA26D2C250C7E14009598CC /* splash.mp4 */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -60,6 +61,7 @@
 		8BA26D1D250BFA32009598CC /* welcome_1.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = welcome_1.m4a; sourceTree = "<group>"; };
 		8BA26D1F250C0E5D009598CC /* SoundManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundManager.swift; sourceTree = "<group>"; };
 		8BA26D21250C0EF6009598CC /* Queue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Queue.swift; sourceTree = "<group>"; };
+		8BA26D2C250C7E14009598CC /* splash.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = splash.mp4; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -156,6 +158,7 @@
 				8BA26D17250BF9FC009598CC /* screener_title.mp3 */,
 				8BA26D19250BFA10009598CC /* SLP_screener_2.mp3 */,
 				8BA26D1B250BFA22009598CC /* thank_you.mp3 */,
+				8BA26D2C250C7E14009598CC /* splash.mp4 */,
 				8BA26D1D250BFA32009598CC /* welcome_1.m4a */,
 			);
 			path = Media;
@@ -228,6 +231,7 @@
 				8BA26D1C250BFA22009598CC /* thank_you.mp3 in Resources */,
 				8BA26D1E250BFA32009598CC /* welcome_1.m4a in Resources */,
 				8B77C81F250AE8B40067F649 /* Setting.storyboard in Resources */,
+				8BA26D2D250C7E14009598CC /* splash.mp4 in Resources */,
 				8BA26D18250BF9FC009598CC /* screener_title.mp3 in Resources */,
 				8B77C7F3250A94940067F649 /* Assets.xcassets in Resources */,
 				8BA26D16250BF9DA009598CC /* I'm beppe.m4a in Resources */,
