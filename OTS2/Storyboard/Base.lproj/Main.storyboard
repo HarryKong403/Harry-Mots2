@@ -84,8 +84,8 @@
                         <outlet property="welcomeButton" destination="xFq-3t-bZU" id="F2H-Dj-ner"/>
                         <outlet property="welcomeButtonLowerContraints" destination="Vri-74-tBN" id="Ufg-XA-zKB"/>
                         <segue destination="1AA-lB-aRI" kind="presentation" identifier="ScreenTableViewController" modalPresentationStyle="fullScreen" id="M1h-us-SML"/>
-                        <segue destination="Y3L-Ze-TCe" kind="presentation" identifier="SettingsViewController" modalPresentationStyle="fullScreen" id="WWW-LV-vMw"/>
                         <segue destination="W19-xN-GCE" kind="presentation" identifier="InfoViewController" modalPresentationStyle="fullScreen" id="W7z-P7-tFz"/>
+                        <segue destination="oqO-IX-e3m" kind="presentation" identifier="SettingsTableViewController" modalPresentationStyle="fullScreen" id="u9A-9P-UMl"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="oHp-bb-N2y" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -100,21 +100,21 @@
             </objects>
             <point key="canvasLocation" x="1559" y="-12"/>
         </scene>
-        <!--Setting-->
-        <scene sceneID="l1B-wt-oNn">
-            <objects>
-                <viewControllerPlaceholder storyboardName="Setting" id="Y3L-Ze-TCe" sceneMemberID="viewController"/>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="tsb-LF-ERZ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="737.6953125" y="831.91800878477295"/>
-        </scene>
         <!--UINavigationController-OgA-hf-gKe-->
         <scene sceneID="dqH-PS-ddW">
             <objects>
-                <viewControllerPlaceholder storyboardName="Info" referencedIdentifier="UINavigationController-OgA-hf-gKe" id="W19-xN-GCE" sceneMemberID="viewController"/>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="lw6-Pp-r63" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <viewControllerPlaceholder storyboardName="Info" referencedIdentifier="UINavigationController-OgA-hf-gKe" id="W19-xN-GCE" sceneMemberID="viewController"/>
             </objects>
-            <point key="canvasLocation" x="1602" y="617"/>
+            <point key="canvasLocation" x="2327.05078125" y="616.6910688140556"/>
+        </scene>
+        <!--Settings-->
+        <scene sceneID="wDu-a7-XGU">
+            <objects>
+                <viewControllerPlaceholder storyboardName="Settings" id="oqO-IX-e3m" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="7mr-We-a1g" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="788" y="911"/>
         </scene>
     </scenes>
     <resources>

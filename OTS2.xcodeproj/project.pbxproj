@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		8B71A71C250D47D800FA1CF2 /* SettingsTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B71A71B250D47D800FA1CF2 /* SettingsTableViewController.swift */; };
+		8B71A71F250D49B500FA1CF2 /* Settings.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B71A71D250D49B500FA1CF2 /* Settings.storyboard */; };
 		8B77C7E7250A94900067F649 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B77C7E6250A94900067F649 /* AppDelegate.swift */; };
 		8B77C7E9250A94900067F649 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B77C7E8250A94900067F649 /* SceneDelegate.swift */; };
 		8B77C7EE250A94900067F649 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B77C7EC250A94900067F649 /* Main.storyboard */; };
@@ -18,8 +20,6 @@
 		8B77C811250ADAA90067F649 /* Screen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B77C80F250ADAA90067F649 /* Screen.storyboard */; };
 		8B77C813250ADC520067F649 /* ScreenTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B77C812250ADC520067F649 /* ScreenTableViewController.swift */; };
 		8B77C818250ADD1C0067F649 /* InfoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B77C817250ADD1C0067F649 /* InfoViewController.swift */; };
-		8B77C81A250ADFE60067F649 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B77C819250ADFE60067F649 /* SettingsViewController.swift */; };
-		8B77C81F250AE8B40067F649 /* Setting.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B77C81E250AE8B40067F649 /* Setting.storyboard */; };
 		8B77C829250AED720067F649 /* Info.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B77C827250AED720067F649 /* Info.storyboard */; };
 		8BA26D10250BF9AC009598CC /* all_done.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 8BA26D0F250BF9AC009598CC /* all_done.mp3 */; };
 		8BA26D12250BF9BB009598CC /* all_finished.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 8BA26D11250BF9BB009598CC /* all_finished.mp3 */; };
@@ -35,6 +35,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		8B71A71B250D47D800FA1CF2 /* SettingsTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTableViewController.swift; sourceTree = "<group>"; };
+		8B71A71E250D49B500FA1CF2 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Settings.storyboard; sourceTree = "<group>"; };
 		8B77C7E3250A94900067F649 /* OTS2.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OTS2.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8B77C7E6250A94900067F649 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		8B77C7E8250A94900067F649 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -48,8 +50,6 @@
 		8B77C810250ADAA90067F649 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Screen.storyboard; sourceTree = "<group>"; };
 		8B77C812250ADC520067F649 /* ScreenTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenTableViewController.swift; sourceTree = "<group>"; };
 		8B77C817250ADD1C0067F649 /* InfoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoViewController.swift; sourceTree = "<group>"; };
-		8B77C819250ADFE60067F649 /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
-		8B77C81E250AE8B40067F649 /* Setting.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Setting.storyboard; sourceTree = "<group>"; };
 		8B77C828250AED720067F649 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Info.storyboard; sourceTree = "<group>"; };
 		8BA26D0F250BF9AC009598CC /* all_done.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = all_done.mp3; sourceTree = "<group>"; };
 		8BA26D11250BF9BB009598CC /* all_finished.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = all_finished.mp3; sourceTree = "<group>"; };
@@ -114,8 +114,8 @@
 				8B77C7F4250A94940067F649 /* LaunchScreen.storyboard */,
 				8B77C7EC250A94900067F649 /* Main.storyboard */,
 				8B77C80F250ADAA90067F649 /* Screen.storyboard */,
-				8B77C81E250AE8B40067F649 /* Setting.storyboard */,
 				8B77C827250AED720067F649 /* Info.storyboard */,
+				8B71A71D250D49B500FA1CF2 /* Settings.storyboard */,
 			);
 			path = Storyboard;
 			sourceTree = "<group>";
@@ -127,7 +127,7 @@
 				8B77C80D250AB1E00067F649 /* TitleViewController.swift */,
 				8B77C812250ADC520067F649 /* ScreenTableViewController.swift */,
 				8B77C817250ADD1C0067F649 /* InfoViewController.swift */,
-				8B77C819250ADFE60067F649 /* SettingsViewController.swift */,
+				8B71A71B250D47D800FA1CF2 /* SettingsTableViewController.swift */,
 			);
 			path = Controller;
 			sourceTree = "<group>";
@@ -230,8 +230,8 @@
 				8BA26D14250BF9C6009598CC /* hope_to_see_you_some_day.mp3 in Resources */,
 				8BA26D1C250BFA22009598CC /* thank_you.mp3 in Resources */,
 				8BA26D1E250BFA32009598CC /* welcome_1.m4a in Resources */,
-				8B77C81F250AE8B40067F649 /* Setting.storyboard in Resources */,
 				8BA26D2D250C7E14009598CC /* splash.mp4 in Resources */,
+				8B71A71F250D49B500FA1CF2 /* Settings.storyboard in Resources */,
 				8BA26D18250BF9FC009598CC /* screener_title.mp3 in Resources */,
 				8B77C7F3250A94940067F649 /* Assets.xcassets in Resources */,
 				8BA26D16250BF9DA009598CC /* I'm beppe.m4a in Resources */,
@@ -253,9 +253,9 @@
 				8B77C818250ADD1C0067F649 /* InfoViewController.swift in Sources */,
 				8B77C80C250AAF0D0067F649 /* MP4ViewController.swift in Sources */,
 				8BA26D22250C0EF6009598CC /* Queue.swift in Sources */,
+				8B71A71C250D47D800FA1CF2 /* SettingsTableViewController.swift in Sources */,
 				8B77C7E9250A94900067F649 /* SceneDelegate.swift in Sources */,
 				8B77C80E250AB1E00067F649 /* TitleViewController.swift in Sources */,
-				8B77C81A250ADFE60067F649 /* SettingsViewController.swift in Sources */,
 				8BA26D20250C0E5D009598CC /* SoundManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -263,6 +263,14 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXVariantGroup section */
+		8B71A71D250D49B500FA1CF2 /* Settings.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				8B71A71E250D49B500FA1CF2 /* Base */,
+			);
+			name = Settings.storyboard;
+			sourceTree = "<group>";
+		};
 		8B77C7EC250A94900067F649 /* Main.storyboard */ = {
 			isa = PBXVariantGroup;
 			children = (
