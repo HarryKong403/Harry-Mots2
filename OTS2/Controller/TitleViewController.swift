@@ -72,8 +72,6 @@ class TitleViewController: UIViewController {
         toolbar.barStyle = .default
         toolbar.barTintColor = #colorLiteral(red: 0.5121566653, green: 0.9241881967, blue: 0.4818022251, alpha: 1)
         
-
-        
         let flexibleSpace = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
         
         let settingsButton = createBarButtonItem(with: "setting", and: 1, selector: #selector(handleSettings))
