@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		8B71A71C250D47D800FA1CF2 /* SettingsTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B71A71B250D47D800FA1CF2 /* SettingsTableViewController.swift */; };
 		8B71A71F250D49B500FA1CF2 /* Settings.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B71A71D250D49B500FA1CF2 /* Settings.storyboard */; };
+		8B71A721250D56B200FA1CF2 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B71A720250D56B100FA1CF2 /* Constants.swift */; };
 		8B77C7E7250A94900067F649 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B77C7E6250A94900067F649 /* AppDelegate.swift */; };
 		8B77C7E9250A94900067F649 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B77C7E8250A94900067F649 /* SceneDelegate.swift */; };
 		8B77C7EE250A94900067F649 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B77C7EC250A94900067F649 /* Main.storyboard */; };
@@ -37,6 +38,7 @@
 /* Begin PBXFileReference section */
 		8B71A71B250D47D800FA1CF2 /* SettingsTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTableViewController.swift; sourceTree = "<group>"; };
 		8B71A71E250D49B500FA1CF2 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Settings.storyboard; sourceTree = "<group>"; };
+		8B71A720250D56B100FA1CF2 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		8B77C7E3250A94900067F649 /* OTS2.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OTS2.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8B77C7E6250A94900067F649 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		8B77C7E8250A94900067F649 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -137,6 +139,7 @@
 			children = (
 				8BA26D1F250C0E5D009598CC /* SoundManager.swift */,
 				8BA26D21250C0EF6009598CC /* Queue.swift */,
+				8B71A720250D56B100FA1CF2 /* Constants.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -248,6 +251,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				8B77C7F1250A94900067F649 /* OTS2.xcdatamodeld in Sources */,
+				8B71A721250D56B200FA1CF2 /* Constants.swift in Sources */,
 				8B77C813250ADC520067F649 /* ScreenTableViewController.swift in Sources */,
 				8B77C7E7250A94900067F649 /* AppDelegate.swift in Sources */,
 				8B77C818250ADD1C0067F649 /* InfoViewController.swift in Sources */,
