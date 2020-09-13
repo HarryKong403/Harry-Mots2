@@ -72,8 +72,6 @@ class TitleViewController: UIViewController {
         toolbar.barStyle = .default
         toolbar.barTintColor = #colorLiteral(red: 0.5121566653, green: 0.9241881967, blue: 0.4818022251, alpha: 1)
         
-
-        
         let flexibleSpace = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
         
         let settingsButton = createBarButtonItem(with: "setting", and: 1, selector: #selector(handleSettings))
@@ -86,7 +84,7 @@ class TitleViewController: UIViewController {
         
         self.view.addSubview(toolbar)
         toolbar.translatesAutoresizingMaskIntoConstraints = false
-        toolbar.bottomAnchor.constraint(equalTo: view.bottomAnchor).isActive = true
+        toolbar.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -4).isActive = true
         toolbar.leadingAnchor.constraint(equalTo: view.leadingAnchor).isActive = true
         toolbar.trailingAnchor.constraint(equalTo: view.trailingAnchor).isActive = true
         toolbar.heightAnchor.constraint(equalToConstant: 120).isActive = true
@@ -95,7 +93,7 @@ class TitleViewController: UIViewController {
     // MARK: - Navigation
     
     @objc func handleSettings() {
-        performSegue(withIdentifier: "SettingsViewController", sender: nil)
+        performSegue(withIdentifier: "SettingsTableViewController", sender: nil)
     }
     
     @objc func handleScreen() {
@@ -117,7 +115,7 @@ class TitleViewController: UIViewController {
     func createBarButtonItem(with imageName: String, and tagNumber: Int, selector: Selector?) -> UIBarButtonItem {
         
         let image = UIImage(named: imageName)
-        UIGraphicsBeginImageContext(.init(width: 100.0, height: 100.0))
+//        UIGraphicsBeginImageContext(.init(width: 100.0, height: 100.0))
         image?.draw(in: .init(x: 0, y: 0, width: 100, height: 100))
 //        image = UIGraphicsGetImageFromCurrentImageContext()
 //        UIGraphicsEndImageContext()
