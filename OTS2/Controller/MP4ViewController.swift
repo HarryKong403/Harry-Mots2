@@ -40,4 +40,10 @@ class MP4ViewController: UIViewController {
     @objc func playerDidFinish(notification: NSNotification) {
         performSegue(withIdentifier: "splash_finished", sender: nil)
     }
+    
+    // MARK: - Status BarStyle
+    
+    override var preferredStatusBarStyle: UIStatusBarStyle {
+        .lightContent
+    }
 }
