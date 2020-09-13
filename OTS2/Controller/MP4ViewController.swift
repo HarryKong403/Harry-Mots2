@@ -43,7 +43,7 @@ class MP4ViewController: UIViewController {
     
     // MARK: - Status BarStyle
     
-    override var preferredStatusBarStyle: UIStatusBarStyle {
-        .lightContent
+    override var prefersStatusBarHidden: Bool {
+        true
     }
 }

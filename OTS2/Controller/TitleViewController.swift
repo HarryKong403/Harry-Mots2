@@ -107,8 +107,8 @@ class TitleViewController: UIViewController {
     
 
     // MARK: - Status Bar
-    override var preferredStatusBarStyle: UIStatusBarStyle {
-        .lightContent
+    override var prefersStatusBarHidden: Bool {
+        true
     }
     
     // MARK: - Custom BarButtom

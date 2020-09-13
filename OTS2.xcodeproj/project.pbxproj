@@ -33,6 +33,7 @@
 		8BA26D20250C0E5D009598CC /* SoundManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA26D1F250C0E5D009598CC /* SoundManager.swift */; };
 		8BA26D22250C0EF6009598CC /* Queue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA26D21250C0EF6009598CC /* Queue.swift */; };
 		8BA26D2D250C7E14009598CC /* splash.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 8BA26D2C250C7E14009598CC /* splash.mp4 */; };
+		8BABDEBA250EC496002D5B01 /* SignupViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BABDEB9250EC496002D5B01 /* SignupViewController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -64,6 +65,7 @@
 		8BA26D1F250C0E5D009598CC /* SoundManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundManager.swift; sourceTree = "<group>"; };
 		8BA26D21250C0EF6009598CC /* Queue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Queue.swift; sourceTree = "<group>"; };
 		8BA26D2C250C7E14009598CC /* splash.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = splash.mp4; sourceTree = "<group>"; };
+		8BABDEB9250EC496002D5B01 /* SignupViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignupViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -130,6 +132,7 @@
 				8B77C812250ADC520067F649 /* ScreenTableViewController.swift */,
 				8B77C817250ADD1C0067F649 /* InfoViewController.swift */,
 				8B71A71B250D47D800FA1CF2 /* SettingsTableViewController.swift */,
+				8BABDEB9250EC496002D5B01 /* SignupViewController.swift */,
 			);
 			path = Controller;
 			sourceTree = "<group>";
@@ -256,6 +259,7 @@
 				8B77C7E7250A94900067F649 /* AppDelegate.swift in Sources */,
 				8B77C818250ADD1C0067F649 /* InfoViewController.swift in Sources */,
 				8B77C80C250AAF0D0067F649 /* MP4ViewController.swift in Sources */,
+				8BABDEBA250EC496002D5B01 /* SignupViewController.swift in Sources */,
 				8BA26D22250C0EF6009598CC /* Queue.swift in Sources */,
 				8B71A71C250D47D800FA1CF2 /* SettingsTableViewController.swift in Sources */,
 				8B77C7E9250A94900067F649 /* SceneDelegate.swift in Sources */,

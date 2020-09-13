@@ -3,6 +3,7 @@
     <device id="ipad12_9rounded" orientation="portrait" layout="fullscreen" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
@@ -521,7 +522,7 @@
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
                                                             <color key="textColor" white="0.66666666669999997" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="14"/>
-                                                            <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                                            <textInputTraits key="textInputTraits" autocapitalizationType="sentences" keyboardType="emailAddress"/>
                                                         </textView>
                                                     </subviews>
                                                     <constraints>
@@ -689,7 +690,7 @@
                                                             <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                                                         </textView>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text=" STUDENT" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oQy-mT-a3W">
-                                                            <rect key="frame" x="20" y="60" width="70" height="20"/>
+                                                            <rect key="frame" x="20" y="56" width="70" height="20"/>
                                                             <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="14"/>
                                                             <color key="textColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <nil key="highlightedColor"/>
@@ -701,7 +702,7 @@
                                                         <constraint firstItem="oQy-mT-a3W" firstAttribute="leading" secondItem="pZk-Vk-gut" secondAttribute="leading" constant="20" id="IKi-G9-MXj"/>
                                                         <constraint firstAttribute="trailing" secondItem="yDs-Jm-wi7" secondAttribute="trailing" constant="20" id="MSE-Kz-k9y"/>
                                                         <constraint firstItem="yDs-Jm-wi7" firstAttribute="top" secondItem="pZk-Vk-gut" secondAttribute="top" id="Tsh-jo-oFT"/>
-                                                        <constraint firstAttribute="bottom" secondItem="oQy-mT-a3W" secondAttribute="bottom" id="b0c-cl-SbW"/>
+                                                        <constraint firstAttribute="bottom" secondItem="oQy-mT-a3W" secondAttribute="bottom" constant="4" id="b0c-cl-SbW"/>
                                                         <constraint firstAttribute="bottom" secondItem="yDs-Jm-wi7" secondAttribute="bottom" id="eAG-lG-RV5"/>
                                                         <constraint firstItem="oQy-mT-a3W" firstAttribute="leading" secondItem="yDs-Jm-wi7" secondAttribute="leading" id="jJx-DG-yQP"/>
                                                         <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="oQy-mT-a3W" secondAttribute="trailing" constant="20" symbolic="YES" id="p89-XF-JPu"/>
@@ -846,6 +847,9 @@
                                                 <constraint firstItem="d4E-rN-TRc" firstAttribute="leading" secondItem="cw9-EJ-3b9" secondAttribute="leading" constant="20" id="xwC-pp-wNS"/>
                                             </constraints>
                                         </tableViewCellContentView>
+                                        <connections>
+                                            <segue destination="lPf-lx-ilw" kind="show" identifier="SignupViewController" id="z2h-Wk-ztQ"/>
+                                        </connections>
                                     </tableViewCell>
                                 </cells>
                             </tableViewSection>
@@ -867,6 +871,114 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="rjJ-9T-zil" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1509.9609375" y="910.98096632503655"/>
+        </scene>
+        <!--Signup View Controller-->
+        <scene sceneID="La7-VD-Kcu">
+            <objects>
+                <viewController id="lPf-lx-ilw" customClass="SignupViewController" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="lpc-yd-s38">
+                        <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="sTT-3Q-eRB" userLabel="ContainerView">
+                                <rect key="frame" x="0.0" y="50" width="1024" height="122"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="H7D-ue-TSY">
+                                        <rect key="frame" x="20" y="8" width="984" height="40"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Email" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dhZ-J6-5b3">
+                                                <rect key="frame" x="0.0" y="0.0" width="36" height="40"/>
+                                                <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="14"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="Enter your email" textAlignment="right" translatesAutoresizingMaskIntoConstraints="NO" id="rno-71-yiu">
+                                                <rect key="frame" x="51" y="0.0" width="933" height="40"/>
+                                                <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                                                <color key="textColor" white="0.66666666669999997" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="14"/>
+                                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences" keyboardType="emailAddress"/>
+                                            </textView>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="40" id="c9m-XD-5oK"/>
+                                            <constraint firstItem="dhZ-J6-5b3" firstAttribute="centerY" secondItem="H7D-ue-TSY" secondAttribute="centerY" id="enR-BU-vZg"/>
+                                            <constraint firstItem="rno-71-yiu" firstAttribute="centerY" secondItem="H7D-ue-TSY" secondAttribute="centerY" id="xjt-FK-utK"/>
+                                        </constraints>
+                                    </stackView>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="lNJ-QZ-J8j" userLabel="DimView">
+                                        <rect key="frame" x="0.0" y="48" width="1024" height="0.5"/>
+                                        <color key="backgroundColor" white="0.66666666669999997" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="0.40000000000000002" id="v1Y-wa-UIZ"/>
+                                        </constraints>
+                                    </view>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="xXj-Fv-JoN" userLabel="SecondStack">
+                                        <rect key="frame" x="20" y="52.5" width="984" height="40"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Password" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="OdT-0W-Y7t">
+                                                <rect key="frame" x="0.0" y="0.0" width="63.5" height="40"/>
+                                                <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="14"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="Enter your password" textAlignment="right" translatesAutoresizingMaskIntoConstraints="NO" id="jny-4N-oNg">
+                                                <rect key="frame" x="78.5" y="0.0" width="905.5" height="40"/>
+                                                <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                                                <color key="textColor" white="0.66666666669999997" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="14"/>
+                                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                            </textView>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="40" id="03e-8b-Got"/>
+                                            <constraint firstItem="OdT-0W-Y7t" firstAttribute="centerY" secondItem="xXj-Fv-JoN" secondAttribute="centerY" id="3fO-C8-2ZP"/>
+                                            <constraint firstItem="jny-4N-oNg" firstAttribute="centerY" secondItem="xXj-Fv-JoN" secondAttribute="centerY" id="exF-mS-rVY"/>
+                                        </constraints>
+                                    </stackView>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MOR-yE-UhO">
+                                        <rect key="frame" x="0.0" y="92.5" width="1024" height="40"/>
+                                        <color key="backgroundColor" red="0.42944729329999998" green="0.22384336590000001" blue="0.75080460309999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="40" id="8he-s0-lNd"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" name="PingFangHK-Medium" family="PingFang HK" pointSize="17"/>
+                                        <state key="normal" title="Sign Up">
+                                            <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </state>
+                                    </button>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                                <constraints>
+                                    <constraint firstItem="MOR-yE-UhO" firstAttribute="top" secondItem="xXj-Fv-JoN" secondAttribute="bottom" id="24x-CT-QZu"/>
+                                    <constraint firstAttribute="height" constant="122" id="3Vh-fl-dBr"/>
+                                    <constraint firstAttribute="trailing" secondItem="lNJ-QZ-J8j" secondAttribute="trailing" id="3ee-j8-hU0"/>
+                                    <constraint firstItem="H7D-ue-TSY" firstAttribute="leading" secondItem="sTT-3Q-eRB" secondAttribute="leading" constant="20" id="4Ri-V9-bGk"/>
+                                    <constraint firstItem="lNJ-QZ-J8j" firstAttribute="top" secondItem="H7D-ue-TSY" secondAttribute="bottom" id="CCN-YW-txc"/>
+                                    <constraint firstAttribute="trailing" secondItem="H7D-ue-TSY" secondAttribute="trailing" constant="20" id="GKP-ra-ZGh"/>
+                                    <constraint firstItem="MOR-yE-UhO" firstAttribute="leading" secondItem="sTT-3Q-eRB" secondAttribute="leading" id="No6-XP-m2Q"/>
+                                    <constraint firstItem="lNJ-QZ-J8j" firstAttribute="leading" secondItem="sTT-3Q-eRB" secondAttribute="leading" id="bj4-zj-V7I"/>
+                                    <constraint firstItem="xXj-Fv-JoN" firstAttribute="leading" secondItem="sTT-3Q-eRB" secondAttribute="leading" constant="20" id="eoF-je-jtD"/>
+                                    <constraint firstAttribute="trailing" secondItem="MOR-yE-UhO" secondAttribute="trailing" id="gTU-h1-lXT"/>
+                                    <constraint firstItem="xXj-Fv-JoN" firstAttribute="top" secondItem="lNJ-QZ-J8j" secondAttribute="bottom" constant="4" id="txO-yB-fQO"/>
+                                    <constraint firstItem="H7D-ue-TSY" firstAttribute="top" secondItem="sTT-3Q-eRB" secondAttribute="top" constant="8" id="ueN-au-OGZ"/>
+                                    <constraint firstAttribute="trailing" secondItem="xXj-Fv-JoN" secondAttribute="trailing" constant="20" id="wQA-o6-8DU"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                        <constraints>
+                            <constraint firstItem="5Yw-Xe-Ygs" firstAttribute="trailing" secondItem="sTT-3Q-eRB" secondAttribute="trailing" id="bPl-B8-deF"/>
+                            <constraint firstItem="sTT-3Q-eRB" firstAttribute="top" secondItem="5Yw-Xe-Ygs" secondAttribute="top" id="edm-e9-fUH"/>
+                            <constraint firstItem="sTT-3Q-eRB" firstAttribute="leading" secondItem="5Yw-Xe-Ygs" secondAttribute="leading" id="r6k-d5-1uP"/>
+                        </constraints>
+                        <viewLayoutGuide key="safeArea" id="5Yw-Xe-Ygs"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="dlO-jJ-2Pu"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="G2h-Y9-VNq" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2141" y="904"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="MmP-kJ-JgA">
