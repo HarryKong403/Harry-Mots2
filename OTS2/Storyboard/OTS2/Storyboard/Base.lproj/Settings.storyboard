@@ -11,7 +11,7 @@
             <objects>
                 <tableViewController id="cCE-0q-zm6" customClass="SettingsTableViewController" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
                     <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="static" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" id="NcK-lt-3LW">
-                        <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
+                        <rect key="frame" x="0.0" y="0.0" width="1024" height="1400"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
                         <color key="sectionIndexColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -85,18 +85,18 @@
                                             </constraints>
                                         </tableViewCellContentView>
                                     </tableViewCell>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="220" id="WtH-ib-RsU">
-                                        <rect key="frame" x="0.0" y="108" width="1024" height="220"/>
+                                    <tableViewCell clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="240" id="WtH-ib-RsU">
+                                        <rect key="frame" x="0.0" y="108" width="1024" height="240"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="WtH-ib-RsU" id="1Cf-gB-sem">
-                                            <rect key="frame" x="0.0" y="0.0" width="1024" height="220"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="1024" height="240"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="K5g-H5-8DC">
-                                                    <rect key="frame" x="0.0" y="0.0" width="1024" height="40"/>
+                                                    <rect key="frame" x="0.0" y="0.0" width="1024" height="60"/>
                                                     <subviews>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="TEXT-TO-SPEECH" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="gGc-xL-AhF">
-                                                            <rect key="frame" x="20" y="19" width="109.5" height="17"/>
+                                                            <rect key="frame" x="20" y="39" width="109.5" height="17"/>
                                                             <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="12"/>
                                                             <color key="textColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <nil key="highlightedColor"/>
@@ -104,14 +104,14 @@
                                                     </subviews>
                                                     <color key="backgroundColor" red="0.89796030520000003" green="0.89808970690000001" blue="0.89793205259999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                     <constraints>
-                                                        <constraint firstAttribute="height" constant="40" id="0Ei-QB-gkW"/>
-                                                        <constraint firstItem="gGc-xL-AhF" firstAttribute="top" secondItem="K5g-H5-8DC" secondAttribute="top" constant="19" id="Cz7-dZ-fCD"/>
+                                                        <constraint firstAttribute="height" constant="60" id="0Ei-QB-gkW"/>
                                                         <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="gGc-xL-AhF" secondAttribute="trailing" constant="20" symbolic="YES" id="Kqg-A5-OG0"/>
                                                         <constraint firstItem="gGc-xL-AhF" firstAttribute="leading" secondItem="K5g-H5-8DC" secondAttribute="leading" constant="20" id="OYY-O6-CQr"/>
+                                                        <constraint firstAttribute="bottom" secondItem="gGc-xL-AhF" secondAttribute="bottom" constant="4" id="fCH-la-UAx"/>
                                                     </constraints>
                                                 </view>
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Xri-IV-7X8">
-                                                    <rect key="frame" x="0.0" y="40" width="1004" height="40"/>
+                                                    <rect key="frame" x="0.0" y="60" width="1004" height="40"/>
                                                     <subviews>
                                                         <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="8cp-8s-RXO">
                                                             <rect key="frame" x="0.0" y="10" width="955" height="20"/>
@@ -136,14 +136,14 @@
                                                     </constraints>
                                                 </stackView>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ZnL-Sf-PeS" userLabel="DimView">
-                                                    <rect key="frame" x="0.0" y="84" width="1024" height="0.5"/>
+                                                    <rect key="frame" x="0.0" y="104" width="1024" height="0.5"/>
                                                     <color key="backgroundColor" red="0.89796030520000003" green="0.89808970690000001" blue="0.89793205259999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="0.40000000000000002" id="9gN-Wn-PJb"/>
                                                     </constraints>
                                                 </view>
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="40" translatesAutoresizingMaskIntoConstraints="NO" id="Wzd-uH-k0t" userLabel="SecondStack">
-                                                    <rect key="frame" x="20" y="88.5" width="984" height="30"/>
+                                                    <rect key="frame" x="20" y="108.5" width="984" height="30"/>
                                                     <subviews>
                                                         <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="au8-yb-PXS">
                                                             <rect key="frame" x="0.0" y="4.5" width="49" height="21"/>
@@ -177,14 +177,14 @@
                                                     </constraints>
                                                 </stackView>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="zYQ-mB-7WQ" userLabel="Dim2View">
-                                                    <rect key="frame" x="20" y="122.5" width="984" height="0.5"/>
+                                                    <rect key="frame" x="20" y="142.5" width="984" height="0.5"/>
                                                     <color key="backgroundColor" red="0.89796030520000003" green="0.89808970690000001" blue="0.89793205259999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="0.40000000000000002" id="gjn-li-4UT"/>
                                                     </constraints>
                                                 </view>
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="40" translatesAutoresizingMaskIntoConstraints="NO" id="hBH-DT-oVd" userLabel="ThirdStackView">
-                                                    <rect key="frame" x="20" y="127" width="984" height="40"/>
+                                                    <rect key="frame" x="20" y="147" width="984" height="40"/>
                                                     <subviews>
                                                         <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="JG7-3Q-WWH">
                                                             <rect key="frame" x="0.0" y="10" width="49" height="20"/>
@@ -221,14 +221,14 @@
                                                     </constraints>
                                                 </stackView>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="axU-Zf-bKz" userLabel="Dim3View">
-                                                    <rect key="frame" x="0.0" y="171" width="1024" height="0.5"/>
+                                                    <rect key="frame" x="0.0" y="191" width="1024" height="0.5"/>
                                                     <color key="backgroundColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="0.5" id="YTa-tt-NrL"/>
                                                     </constraints>
                                                 </view>
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="35" translatesAutoresizingMaskIntoConstraints="NO" id="SSN-Eg-49A" userLabel="FourthStackView">
-                                                    <rect key="frame" x="20" y="171.5" width="984" height="40"/>
+                                                    <rect key="frame" x="20" y="191.5" width="984" height="40"/>
                                                     <subviews>
                                                         <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="C7u-Do-wQH">
                                                             <rect key="frame" x="0.0" y="10" width="53" height="20"/>
@@ -292,18 +292,18 @@
                                             </constraints>
                                         </tableViewCellContentView>
                                     </tableViewCell>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="120" id="NYH-Om-WT3">
-                                        <rect key="frame" x="0.0" y="328" width="1024" height="120"/>
+                                    <tableViewCell clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="140" id="NYH-Om-WT3">
+                                        <rect key="frame" x="0.0" y="348" width="1024" height="140"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="NYH-Om-WT3" id="Lxa-T4-aKf">
-                                            <rect key="frame" x="0.0" y="0.0" width="1024" height="120"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="1024" height="140"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="jVq-PX-I4Y">
-                                                    <rect key="frame" x="0.0" y="0.0" width="1024" height="40"/>
+                                                    <rect key="frame" x="0.0" y="0.0" width="1024" height="60"/>
                                                     <subviews>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="AUDIO RECORDING" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fcB-ss-uvL">
-                                                            <rect key="frame" x="20" y="19" width="112" height="17"/>
+                                                            <rect key="frame" x="20" y="39" width="112" height="17"/>
                                                             <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="12"/>
                                                             <color key="textColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <nil key="highlightedColor"/>
@@ -311,14 +311,14 @@
                                                     </subviews>
                                                     <color key="backgroundColor" red="0.89796030520000003" green="0.89808970690000001" blue="0.89793205259999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                     <constraints>
-                                                        <constraint firstAttribute="height" constant="40" id="Q1X-G6-IqH"/>
-                                                        <constraint firstItem="fcB-ss-uvL" firstAttribute="top" secondItem="jVq-PX-I4Y" secondAttribute="top" constant="19" id="SfJ-Fe-jWJ"/>
+                                                        <constraint firstAttribute="bottom" secondItem="fcB-ss-uvL" secondAttribute="bottom" constant="4" id="9og-BP-m61"/>
+                                                        <constraint firstAttribute="height" constant="60" id="Q1X-G6-IqH"/>
                                                         <constraint firstItem="fcB-ss-uvL" firstAttribute="leading" secondItem="jVq-PX-I4Y" secondAttribute="leading" constant="20" id="V66-b1-773"/>
                                                         <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="fcB-ss-uvL" secondAttribute="trailing" constant="20" symbolic="YES" id="zE1-u4-FZ1"/>
                                                     </constraints>
                                                 </view>
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="LI3-9n-oQI">
-                                                    <rect key="frame" x="0.0" y="40" width="1004" height="40"/>
+                                                    <rect key="frame" x="0.0" y="60" width="1004" height="40"/>
                                                     <subviews>
                                                         <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="IFr-Md-BDc">
                                                             <rect key="frame" x="0.0" y="10" width="955" height="20"/>
@@ -343,14 +343,14 @@
                                                     </constraints>
                                                 </stackView>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rc9-uD-gRF" userLabel="DimView">
-                                                    <rect key="frame" x="0.0" y="84" width="1024" height="0.5"/>
+                                                    <rect key="frame" x="0.0" y="104" width="1024" height="0.5"/>
                                                     <color key="backgroundColor" red="0.89796030520000003" green="0.89808970690000001" blue="0.89793205259999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="0.40000000000000002" id="UIF-ms-9Yd"/>
                                                     </constraints>
                                                 </view>
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="gcT-OG-s4J">
-                                                    <rect key="frame" x="20" y="84.5" width="984" height="31.5"/>
+                                                    <rect key="frame" x="20" y="104.5" width="984" height="31.5"/>
                                                     <subviews>
                                                         <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="KTh-eL-kaX">
                                                             <rect key="frame" x="0.0" y="5.5" width="935" height="20"/>
@@ -391,18 +391,18 @@
                                             </constraints>
                                         </tableViewCellContentView>
                                     </tableViewCell>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="80" id="Mal-9x-X4X">
-                                        <rect key="frame" x="0.0" y="448" width="1024" height="80"/>
+                                    <tableViewCell clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="100" id="Mal-9x-X4X">
+                                        <rect key="frame" x="0.0" y="488" width="1024" height="100"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Mal-9x-X4X" id="T8s-2y-rXz">
-                                            <rect key="frame" x="0.0" y="0.0" width="1024" height="80"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="1024" height="100"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Maj-j0-j09">
-                                                    <rect key="frame" x="0.0" y="0.0" width="1024" height="40"/>
+                                                    <rect key="frame" x="0.0" y="0.0" width="1024" height="60"/>
                                                     <subviews>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="MINIMUM INSTRUCTION" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5aA-X5-0LP">
-                                                            <rect key="frame" x="20" y="19" width="139" height="17"/>
+                                                            <rect key="frame" x="20" y="39" width="139" height="17"/>
                                                             <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="12"/>
                                                             <color key="textColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <nil key="highlightedColor"/>
@@ -410,14 +410,14 @@
                                                     </subviews>
                                                     <color key="backgroundColor" red="0.89796030520000003" green="0.89808970690000001" blue="0.89793205259999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                     <constraints>
-                                                        <constraint firstAttribute="height" constant="40" id="4PQ-AX-H91"/>
+                                                        <constraint firstAttribute="height" constant="60" id="4PQ-AX-H91"/>
+                                                        <constraint firstAttribute="bottom" secondItem="5aA-X5-0LP" secondAttribute="bottom" constant="4" id="8k5-sl-Z5I"/>
                                                         <constraint firstItem="5aA-X5-0LP" firstAttribute="leading" secondItem="Maj-j0-j09" secondAttribute="leading" constant="20" id="TvM-r5-NLg"/>
                                                         <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="5aA-X5-0LP" secondAttribute="trailing" constant="20" symbolic="YES" id="nBP-Dd-Krq"/>
-                                                        <constraint firstItem="5aA-X5-0LP" firstAttribute="top" secondItem="Maj-j0-j09" secondAttribute="top" constant="19" id="yZJ-yk-fCt"/>
                                                     </constraints>
                                                 </view>
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="yfa-sy-wad">
-                                                    <rect key="frame" x="0.0" y="40" width="1004" height="40"/>
+                                                    <rect key="frame" x="0.0" y="60" width="1004" height="40"/>
                                                     <subviews>
                                                         <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ZjO-rd-nvP">
                                                             <rect key="frame" x="0.0" y="10" width="955" height="20"/>
@@ -451,6 +451,402 @@
                                             </constraints>
                                         </tableViewCellContentView>
                                     </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="141" id="2yq-bU-wa7">
+                                        <rect key="frame" x="0.0" y="588" width="1024" height="141"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="2yq-bU-wa7" id="aNw-zy-OSy">
+                                            <rect key="frame" x="0.0" y="0.0" width="1024" height="141"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MrE-pP-IwJ">
+                                                    <rect key="frame" x="0.0" y="0.0" width="1024" height="60"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="USER" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="f5p-p2-0Tt">
+                                                            <rect key="frame" x="20" y="39" width="32" height="17"/>
+                                                            <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="12"/>
+                                                            <color key="textColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                    <color key="backgroundColor" red="0.89796030520000003" green="0.89808970690000001" blue="0.89793205259999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="f5p-p2-0Tt" secondAttribute="trailing" constant="20" symbolic="YES" id="3dQ-Pa-Efs"/>
+                                                        <constraint firstItem="f5p-p2-0Tt" firstAttribute="leading" secondItem="MrE-pP-IwJ" secondAttribute="leading" constant="20" id="C26-AI-sXt"/>
+                                                        <constraint firstAttribute="height" constant="60" id="fKc-wo-6eI"/>
+                                                        <constraint firstAttribute="bottom" secondItem="f5p-p2-0Tt" secondAttribute="bottom" constant="4" id="ydq-OR-zre"/>
+                                                    </constraints>
+                                                </view>
+                                                <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="wzI-cd-i9G">
+                                                    <rect key="frame" x="0.0" y="60" width="1004" height="40"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="    Default clinician's name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iLb-rb-rbQ">
+                                                            <rect key="frame" x="0.0" y="0.0" width="173.5" height="40"/>
+                                                            <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="14"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="Enter default clinician's first and last name" textAlignment="right" translatesAutoresizingMaskIntoConstraints="NO" id="AES-e4-aLf">
+                                                            <rect key="frame" x="188.5" y="0.0" width="815.5" height="40"/>
+                                                            <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                                                            <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                            <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="14"/>
+                                                            <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                                        </textView>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstItem="iLb-rb-rbQ" firstAttribute="centerY" secondItem="wzI-cd-i9G" secondAttribute="centerY" id="5KS-Hh-yPQ"/>
+                                                        <constraint firstAttribute="height" constant="40" id="7C7-Xp-mtx"/>
+                                                        <constraint firstItem="AES-e4-aLf" firstAttribute="centerY" secondItem="wzI-cd-i9G" secondAttribute="centerY" id="GfL-sk-WgM"/>
+                                                        <constraint firstItem="AES-e4-aLf" firstAttribute="centerY" secondItem="wzI-cd-i9G" secondAttribute="centerY" id="JjJ-Pm-zHz"/>
+                                                    </constraints>
+                                                </stackView>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="XmI-mj-ycY" userLabel="DimView">
+                                                    <rect key="frame" x="0.0" y="100" width="1024" height="0.5"/>
+                                                    <color key="backgroundColor" white="0.66666666669999997" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="0.40000000000000002" id="W6e-FH-6x6"/>
+                                                    </constraints>
+                                                </view>
+                                                <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="GpO-aa-aAZ">
+                                                    <rect key="frame" x="20" y="100.5" width="984" height="40"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Default email" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="afk-Xb-KdE">
+                                                            <rect key="frame" x="0.0" y="0.0" width="86" height="40"/>
+                                                            <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="14"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="Enter default clinician's email address" textAlignment="right" translatesAutoresizingMaskIntoConstraints="NO" id="k5m-eD-rYY">
+                                                            <rect key="frame" x="101" y="0.0" width="883" height="40"/>
+                                                            <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                                                            <color key="textColor" white="0.66666666669999997" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                            <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="14"/>
+                                                            <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                                        </textView>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="40" id="dQO-3P-x6I"/>
+                                                        <constraint firstItem="k5m-eD-rYY" firstAttribute="centerY" secondItem="GpO-aa-aAZ" secondAttribute="centerY" id="eMs-cs-NPs"/>
+                                                        <constraint firstItem="afk-Xb-KdE" firstAttribute="centerY" secondItem="GpO-aa-aAZ" secondAttribute="centerY" id="vsE-N1-Axa"/>
+                                                    </constraints>
+                                                </stackView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="MrE-pP-IwJ" firstAttribute="leading" secondItem="aNw-zy-OSy" secondAttribute="leading" id="4Lm-F8-4yk"/>
+                                                <constraint firstAttribute="trailing" secondItem="XmI-mj-ycY" secondAttribute="trailing" id="6Mp-Xv-dHT"/>
+                                                <constraint firstAttribute="trailing" secondItem="wzI-cd-i9G" secondAttribute="trailing" constant="20" id="92J-DT-SZy"/>
+                                                <constraint firstItem="MrE-pP-IwJ" firstAttribute="top" secondItem="aNw-zy-OSy" secondAttribute="top" id="HXF-eI-y4W"/>
+                                                <constraint firstItem="MrE-pP-IwJ" firstAttribute="leading" secondItem="aNw-zy-OSy" secondAttribute="leading" id="IbE-z6-Cu3"/>
+                                                <constraint firstItem="GpO-aa-aAZ" firstAttribute="leading" secondItem="aNw-zy-OSy" secondAttribute="leading" constant="20" id="JUF-pi-Uo0"/>
+                                                <constraint firstAttribute="trailing" secondItem="GpO-aa-aAZ" secondAttribute="trailing" constant="20" id="Pdn-nO-Y2w"/>
+                                                <constraint firstItem="XmI-mj-ycY" firstAttribute="top" secondItem="wzI-cd-i9G" secondAttribute="bottom" id="YOC-ku-WhH"/>
+                                                <constraint firstItem="wzI-cd-i9G" firstAttribute="leading" secondItem="aNw-zy-OSy" secondAttribute="leading" id="e6t-Zf-AS5"/>
+                                                <constraint firstAttribute="trailing" secondItem="MrE-pP-IwJ" secondAttribute="trailing" id="k4h-CS-1hp"/>
+                                                <constraint firstItem="XmI-mj-ycY" firstAttribute="leading" secondItem="aNw-zy-OSy" secondAttribute="leading" id="oXf-Ks-ATn"/>
+                                                <constraint firstItem="GpO-aa-aAZ" firstAttribute="top" secondItem="XmI-mj-ycY" secondAttribute="bottom" id="rMy-nZ-YGN"/>
+                                                <constraint firstItem="wzI-cd-i9G" firstAttribute="top" secondItem="MrE-pP-IwJ" secondAttribute="bottom" id="sL1-ht-01a"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="194" id="LHc-pt-fiU">
+                                        <rect key="frame" x="0.0" y="729" width="1024" height="194"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="LHc-pt-fiU" id="xhz-FR-Sgj">
+                                            <rect key="frame" x="0.0" y="0.0" width="1024" height="194"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fGG-9z-fXd">
+                                                    <rect key="frame" x="0.0" y="0.0" width="1024" height="60"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="QUESTION SETTINGS" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="08O-ne-z3i">
+                                                            <rect key="frame" x="20" y="39" width="123.5" height="17"/>
+                                                            <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="12"/>
+                                                            <color key="textColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                    <color key="backgroundColor" red="0.89796030520000003" green="0.89808970690000001" blue="0.89793205259999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="bottom" secondItem="08O-ne-z3i" secondAttribute="bottom" constant="4" id="9Lm-cu-PWl"/>
+                                                        <constraint firstItem="08O-ne-z3i" firstAttribute="leading" secondItem="fGG-9z-fXd" secondAttribute="leading" constant="20" id="JAx-lp-Xor"/>
+                                                        <constraint firstAttribute="height" constant="60" id="UKh-Og-ccZ"/>
+                                                        <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="08O-ne-z3i" secondAttribute="trailing" constant="20" symbolic="YES" id="WL2-Hy-ce2"/>
+                                                    </constraints>
+                                                </view>
+                                                <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="DAW-KM-dZY">
+                                                    <rect key="frame" x="0.0" y="64" width="1004" height="40"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="    Show articulation questions" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ypf-ge-cA3">
+                                                            <rect key="frame" x="0.0" y="0.0" width="940" height="40"/>
+                                                            <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="14"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MSi-Lb-uZs">
+                                                            <rect key="frame" x="955" y="0.0" width="51" height="40"/>
+                                                        </switch>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstItem="MSi-Lb-uZs" firstAttribute="centerY" secondItem="DAW-KM-dZY" secondAttribute="centerY" id="4dY-My-Zih"/>
+                                                        <constraint firstAttribute="height" constant="40" id="TnK-co-Jld"/>
+                                                        <constraint firstItem="ypf-ge-cA3" firstAttribute="centerY" secondItem="DAW-KM-dZY" secondAttribute="centerY" id="Vja-FQ-Mni"/>
+                                                        <constraint firstItem="MSi-Lb-uZs" firstAttribute="centerY" secondItem="DAW-KM-dZY" secondAttribute="centerY" id="iC9-aa-slY"/>
+                                                    </constraints>
+                                                </stackView>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="C6x-5L-1dc" userLabel="DimView">
+                                                    <rect key="frame" x="0.0" y="104" width="1024" height="0.5"/>
+                                                    <color key="backgroundColor" white="0.66666666669999997" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="0.40000000000000002" id="tcC-v4-yba"/>
+                                                    </constraints>
+                                                </view>
+                                                <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="gwB-Ag-gF3" userLabel="SecondStack">
+                                                    <rect key="frame" x="20" y="108.5" width="984" height="40"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Only do articulation questions" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lxb-X6-b1B">
+                                                            <rect key="frame" x="0.0" y="0.0" width="920" height="40"/>
+                                                            <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="14"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="wEC-X2-GfE">
+                                                            <rect key="frame" x="935" y="0.0" width="51" height="40"/>
+                                                        </switch>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstItem="Lxb-X6-b1B" firstAttribute="centerY" secondItem="gwB-Ag-gF3" secondAttribute="centerY" id="AdY-3k-pQo"/>
+                                                        <constraint firstItem="Lxb-X6-b1B" firstAttribute="centerY" secondItem="gwB-Ag-gF3" secondAttribute="centerY" id="EU2-al-JMr"/>
+                                                        <constraint firstAttribute="height" constant="40" id="kfR-lR-DTx"/>
+                                                        <constraint firstItem="wEC-X2-GfE" firstAttribute="centerY" secondItem="gwB-Ag-gF3" secondAttribute="centerY" id="zz1-70-VJL"/>
+                                                    </constraints>
+                                                </stackView>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="zLI-lK-NAx" userLabel="Dim2View">
+                                                    <rect key="frame" x="0.0" y="148.5" width="1024" height="0.5"/>
+                                                    <color key="backgroundColor" white="0.66666666669999997" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="0.40000000000000002" id="Lto-BL-rJM"/>
+                                                    </constraints>
+                                                </view>
+                                                <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="gQ4-Nf-15U" userLabel="ThirdStack">
+                                                    <rect key="frame" x="20" y="153" width="984" height="40"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Show grammatical questions" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LWh-Kf-xIN">
+                                                            <rect key="frame" x="0.0" y="0.0" width="935" height="40"/>
+                                                            <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="14"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Bt7-SX-507">
+                                                            <rect key="frame" x="935" y="0.0" width="51" height="40"/>
+                                                        </switch>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstItem="LWh-Kf-xIN" firstAttribute="centerY" secondItem="gQ4-Nf-15U" secondAttribute="centerY" id="Iqt-fe-RyN"/>
+                                                        <constraint firstAttribute="height" constant="40" id="OCQ-Rk-oW2"/>
+                                                        <constraint firstItem="Bt7-SX-507" firstAttribute="centerY" secondItem="gQ4-Nf-15U" secondAttribute="centerY" id="xH7-kH-pv3"/>
+                                                    </constraints>
+                                                </stackView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="zLI-lK-NAx" firstAttribute="leading" secondItem="xhz-FR-Sgj" secondAttribute="leading" id="1SD-mb-oaW"/>
+                                                <constraint firstItem="DAW-KM-dZY" firstAttribute="top" secondItem="fGG-9z-fXd" secondAttribute="bottom" constant="4" id="2VY-9B-Fwq"/>
+                                                <constraint firstItem="fGG-9z-fXd" firstAttribute="leading" secondItem="xhz-FR-Sgj" secondAttribute="leading" id="3jp-GF-7N4"/>
+                                                <constraint firstItem="fGG-9z-fXd" firstAttribute="leading" secondItem="xhz-FR-Sgj" secondAttribute="leading" id="4NJ-JS-pgg"/>
+                                                <constraint firstItem="fGG-9z-fXd" firstAttribute="top" secondItem="xhz-FR-Sgj" secondAttribute="top" id="7Mo-U9-ua8"/>
+                                                <constraint firstItem="gwB-Ag-gF3" firstAttribute="leading" secondItem="xhz-FR-Sgj" secondAttribute="leading" constant="20" id="DQN-6L-2JD"/>
+                                                <constraint firstAttribute="trailing" secondItem="gQ4-Nf-15U" secondAttribute="trailing" constant="20" id="L51-4h-oAb"/>
+                                                <constraint firstAttribute="trailing" secondItem="fGG-9z-fXd" secondAttribute="trailing" id="MPC-i7-ctu"/>
+                                                <constraint firstItem="gQ4-Nf-15U" firstAttribute="top" secondItem="zLI-lK-NAx" secondAttribute="bottom" constant="4" id="RdR-NF-f5d"/>
+                                                <constraint firstItem="gQ4-Nf-15U" firstAttribute="leading" secondItem="xhz-FR-Sgj" secondAttribute="leading" constant="20" id="YYQ-Zs-U0j"/>
+                                                <constraint firstAttribute="trailing" secondItem="gwB-Ag-gF3" secondAttribute="trailing" constant="20" id="a0S-mb-8Fx"/>
+                                                <constraint firstAttribute="trailing" secondItem="C6x-5L-1dc" secondAttribute="trailing" id="aBH-2r-trj"/>
+                                                <constraint firstItem="C6x-5L-1dc" firstAttribute="top" secondItem="DAW-KM-dZY" secondAttribute="bottom" id="aOW-97-JoW"/>
+                                                <constraint firstItem="gwB-Ag-gF3" firstAttribute="top" secondItem="C6x-5L-1dc" secondAttribute="bottom" constant="4" id="fhQ-nb-uS3"/>
+                                                <constraint firstAttribute="trailing" secondItem="zLI-lK-NAx" secondAttribute="trailing" id="lNs-mR-yjJ"/>
+                                                <constraint firstItem="C6x-5L-1dc" firstAttribute="leading" secondItem="xhz-FR-Sgj" secondAttribute="leading" id="lUi-8O-qdf"/>
+                                                <constraint firstItem="zLI-lK-NAx" firstAttribute="top" secondItem="gwB-Ag-gF3" secondAttribute="bottom" id="qov-dF-gXa"/>
+                                                <constraint firstItem="DAW-KM-dZY" firstAttribute="leading" secondItem="xhz-FR-Sgj" secondAttribute="leading" id="rMF-kR-Det"/>
+                                                <constraint firstAttribute="trailing" secondItem="DAW-KM-dZY" secondAttribute="trailing" constant="20" id="sWa-2w-lk8"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="130" id="ZCG-Rp-itk">
+                                        <rect key="frame" x="0.0" y="923" width="1024" height="130"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="ZCG-Rp-itk" id="UpN-4N-YsM">
+                                            <rect key="frame" x="0.0" y="0.0" width="1024" height="130"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="pZk-Vk-gut">
+                                                    <rect key="frame" x="0.0" y="0.0" width="1024" height="80"/>
+                                                    <subviews>
+                                                        <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" editable="NO" selectable="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yDs-Jm-wi7">
+                                                            <rect key="frame" x="20" y="0.0" width="984" height="80"/>
+                                                            <color key="backgroundColor" red="0.89796030520000003" green="0.89808970690000001" blue="0.89793205259999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            <string key="text">Those options above affect only when you create a new screening data. In other words, questions in existing data will not be changed even if you change question settings.</string>
+                                                            <color key="textColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                            <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="10"/>
+                                                            <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                                        </textView>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text=" STUDENT" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oQy-mT-a3W">
+                                                            <rect key="frame" x="20" y="60" width="70" height="20"/>
+                                                            <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="14"/>
+                                                            <color key="textColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                    <color key="backgroundColor" red="0.89796030520000003" green="0.89808970690000001" blue="0.89793205259999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="80" id="Ghv-HN-wyP"/>
+                                                        <constraint firstItem="oQy-mT-a3W" firstAttribute="leading" secondItem="pZk-Vk-gut" secondAttribute="leading" constant="20" id="IKi-G9-MXj"/>
+                                                        <constraint firstAttribute="trailing" secondItem="yDs-Jm-wi7" secondAttribute="trailing" constant="20" id="MSE-Kz-k9y"/>
+                                                        <constraint firstItem="yDs-Jm-wi7" firstAttribute="top" secondItem="pZk-Vk-gut" secondAttribute="top" id="Tsh-jo-oFT"/>
+                                                        <constraint firstAttribute="bottom" secondItem="oQy-mT-a3W" secondAttribute="bottom" id="b0c-cl-SbW"/>
+                                                        <constraint firstAttribute="bottom" secondItem="yDs-Jm-wi7" secondAttribute="bottom" id="eAG-lG-RV5"/>
+                                                        <constraint firstItem="oQy-mT-a3W" firstAttribute="leading" secondItem="yDs-Jm-wi7" secondAttribute="leading" id="jJx-DG-yQP"/>
+                                                        <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="oQy-mT-a3W" secondAttribute="trailing" constant="20" symbolic="YES" id="p89-XF-JPu"/>
+                                                        <constraint firstItem="yDs-Jm-wi7" firstAttribute="leading" secondItem="pZk-Vk-gut" secondAttribute="leading" constant="20" id="uZk-9D-Vr2"/>
+                                                    </constraints>
+                                                </view>
+                                                <stackView opaque="NO" contentMode="scaleToFill" distribution="fillProportionally" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="dXu-AI-zI3" userLabel="SecondStack">
+                                                    <rect key="frame" x="20" y="84" width="984" height="40"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text=" Minimum percentage to pass" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="e5l-qd-0Ti">
+                                                            <rect key="frame" x="0.0" y="10" width="549" height="20"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="15" id="dya-0k-cnc"/>
+                                                            </constraints>
+                                                            <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="14"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="DOs-Re-kAa">
+                                                            <rect key="frame" x="564" y="4" width="420" height="32"/>
+                                                            <subviews>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="80%" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Hcc-ZR-1Hc">
+                                                                    <rect key="frame" x="0.0" y="6" width="318" height="20"/>
+                                                                    <constraints>
+                                                                        <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="20" id="blD-vU-7M1"/>
+                                                                        <constraint firstAttribute="height" constant="20" id="q6V-WB-OyO"/>
+                                                                    </constraints>
+                                                                    <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="17"/>
+                                                                    <color key="textColor" systemColor="systemBlueColor" red="0.0" green="0.47843137250000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                    <nil key="highlightedColor"/>
+                                                                </label>
+                                                                <stepper opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" maximumValue="100" translatesAutoresizingMaskIntoConstraints="NO" id="pAa-mQ-EbS">
+                                                                    <rect key="frame" x="326" y="0.0" width="94" height="32"/>
+                                                                </stepper>
+                                                            </subviews>
+                                                            <constraints>
+                                                                <constraint firstItem="Hcc-ZR-1Hc" firstAttribute="centerY" secondItem="DOs-Re-kAa" secondAttribute="centerY" id="oKY-4H-vjF"/>
+                                                                <constraint firstItem="pAa-mQ-EbS" firstAttribute="centerY" secondItem="DOs-Re-kAa" secondAttribute="centerY" id="rD7-Gh-vyg"/>
+                                                            </constraints>
+                                                        </stackView>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="40" id="hPy-6U-WQA"/>
+                                                    </constraints>
+                                                </stackView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstAttribute="trailing" secondItem="pZk-Vk-gut" secondAttribute="trailing" id="Cks-7O-o6d"/>
+                                                <constraint firstItem="pZk-Vk-gut" firstAttribute="top" secondItem="UpN-4N-YsM" secondAttribute="top" id="HqR-5I-nzb"/>
+                                                <constraint firstItem="dXu-AI-zI3" firstAttribute="leading" secondItem="UpN-4N-YsM" secondAttribute="leading" constant="20" id="ajU-44-Z9L"/>
+                                                <constraint firstAttribute="trailing" secondItem="dXu-AI-zI3" secondAttribute="trailing" constant="20" id="dD8-DC-Dkw"/>
+                                                <constraint firstItem="pZk-Vk-gut" firstAttribute="leading" secondItem="UpN-4N-YsM" secondAttribute="leading" id="kmj-8z-2M8"/>
+                                                <constraint firstItem="pZk-Vk-gut" firstAttribute="leading" secondItem="UpN-4N-YsM" secondAttribute="leading" id="ocg-Bs-Y8j"/>
+                                                <constraint firstItem="dXu-AI-zI3" firstAttribute="top" secondItem="pZk-Vk-gut" secondAttribute="bottom" constant="4" id="uc1-7E-kgm"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="160" id="Fgp-dx-t86">
+                                        <rect key="frame" x="0.0" y="1053" width="1024" height="160"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Fgp-dx-t86" id="cw9-EJ-3b9">
+                                            <rect key="frame" x="0.0" y="0.0" width="1024" height="160"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Fry-Z8-Wch">
+                                                    <rect key="frame" x="0.0" y="0.0" width="1024" height="80"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="ADMINISTRATOR SETTINGS" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="beG-nY-cW0">
+                                                            <rect key="frame" x="20" y="56" width="186" height="20"/>
+                                                            <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="14"/>
+                                                            <color key="textColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                    <color key="backgroundColor" red="0.89796030520000003" green="0.89808970690000001" blue="0.89793205259999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="bottom" secondItem="beG-nY-cW0" secondAttribute="bottom" constant="4" id="Epj-c8-7an"/>
+                                                        <constraint firstItem="beG-nY-cW0" firstAttribute="leading" secondItem="Fry-Z8-Wch" secondAttribute="leading" constant="20" id="HaY-WC-GuW"/>
+                                                        <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="beG-nY-cW0" secondAttribute="trailing" constant="20" symbolic="YES" id="RcJ-yR-nNw"/>
+                                                        <constraint firstAttribute="height" constant="80" id="zJC-xO-HV3"/>
+                                                    </constraints>
+                                                </view>
+                                                <stackView opaque="NO" contentMode="scaleToFill" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="d4E-rN-TRc" userLabel="SecondStack">
+                                                    <rect key="frame" x="20" y="80" width="984" height="40"/>
+                                                    <subviews>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="eK0-Xm-oHc">
+                                                            <rect key="frame" x="0.0" y="10" width="969" height="20"/>
+                                                            <subviews>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text=" Sign up" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3yt-ro-JfG">
+                                                                    <rect key="frame" x="0.0" y="0.0" width="969" height="20"/>
+                                                                    <constraints>
+                                                                        <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="15" id="12f-fE-5wg"/>
+                                                                    </constraints>
+                                                                    <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="14"/>
+                                                                    <nil key="textColor"/>
+                                                                    <nil key="highlightedColor"/>
+                                                                </label>
+                                                            </subviews>
+                                                        </stackView>
+                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" translatesAutoresizingMaskIntoConstraints="NO" id="pvq-xv-MRv">
+                                                            <rect key="frame" x="969" y="12.5" width="15" height="15"/>
+                                                            <color key="tintColor" white="0.66666666669999997" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="height" constant="15" id="Fud-k8-BDV"/>
+                                                                <constraint firstAttribute="width" constant="15" id="swK-hi-Gc2"/>
+                                                            </constraints>
+                                                        </imageView>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="40" id="VXf-Nc-2wW"/>
+                                                    </constraints>
+                                                </stackView>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="kvq-GN-KTc" userLabel="SecondView">
+                                                    <rect key="frame" x="0.0" y="120" width="1024" height="40"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="This function requires Internet connection." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LZa-im-ivv">
+                                                            <rect key="frame" x="20" y="4" width="237" height="17"/>
+                                                            <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="12"/>
+                                                            <color key="textColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                    <color key="backgroundColor" red="0.89796030520000003" green="0.89808970690000001" blue="0.89793205259999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="40" id="ED1-wR-Ijr"/>
+                                                        <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="LZa-im-ivv" secondAttribute="trailing" constant="20" symbolic="YES" id="afa-lO-ahC"/>
+                                                        <constraint firstItem="LZa-im-ivv" firstAttribute="leading" secondItem="kvq-GN-KTc" secondAttribute="leading" constant="20" id="gPO-st-SIP"/>
+                                                        <constraint firstItem="LZa-im-ivv" firstAttribute="top" secondItem="kvq-GN-KTc" secondAttribute="top" constant="4" id="hdp-jn-RzF"/>
+                                                    </constraints>
+                                                </view>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstAttribute="trailing" secondItem="kvq-GN-KTc" secondAttribute="trailing" id="2Xy-D2-hZF"/>
+                                                <constraint firstItem="kvq-GN-KTc" firstAttribute="leading" secondItem="cw9-EJ-3b9" secondAttribute="leading" id="By0-b0-eFK"/>
+                                                <constraint firstItem="Fry-Z8-Wch" firstAttribute="leading" secondItem="cw9-EJ-3b9" secondAttribute="leading" id="OB5-AQ-Doe"/>
+                                                <constraint firstItem="Fry-Z8-Wch" firstAttribute="top" secondItem="cw9-EJ-3b9" secondAttribute="top" id="PKE-ua-7cV"/>
+                                                <constraint firstAttribute="trailing" secondItem="d4E-rN-TRc" secondAttribute="trailing" constant="20" id="XfC-wu-mIi"/>
+                                                <constraint firstItem="Fry-Z8-Wch" firstAttribute="leading" secondItem="cw9-EJ-3b9" secondAttribute="leading" id="hzL-B4-Ofc"/>
+                                                <constraint firstAttribute="trailing" secondItem="Fry-Z8-Wch" secondAttribute="trailing" id="o9U-J9-2AC"/>
+                                                <constraint firstItem="kvq-GN-KTc" firstAttribute="top" secondItem="d4E-rN-TRc" secondAttribute="bottom" id="pCc-S3-ncC"/>
+                                                <constraint firstItem="d4E-rN-TRc" firstAttribute="top" secondItem="Fry-Z8-Wch" secondAttribute="bottom" id="rvZ-2n-noM"/>
+                                                <constraint firstItem="d4E-rN-TRc" firstAttribute="leading" secondItem="cw9-EJ-3b9" secondAttribute="leading" constant="20" id="xwC-pp-wNS"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
                                 </cells>
                             </tableViewSection>
                         </sections>
@@ -466,6 +862,7 @@
                             </connections>
                         </barButtonItem>
                     </navigationItem>
+                    <size key="freeformSize" width="1024" height="1400"/>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="rjJ-9T-zil" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
