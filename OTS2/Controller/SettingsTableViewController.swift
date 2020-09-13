@@ -22,5 +22,10 @@ class SettingsTableViewController: UITableViewController {
     @IBAction func exitButton(sender: UIBarButtonItem) {
         dismiss(animated: true, completion: nil)
     }
+    
+    // MARK: - Status bar
+    override var prefersStatusBarHidden: Bool {
+        true
+    }
 
 }

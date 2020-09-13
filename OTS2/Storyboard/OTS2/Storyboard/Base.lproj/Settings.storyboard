@@ -7,6 +7,35 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
+        <!--Statistics Table View Controller-->
+        <scene sceneID="5S7-bR-7Tn">
+            <objects>
+                <tableViewController id="OJr-Qg-sFU" customClass="StatisticsTableViewController" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" id="rzt-zQ-R5I">
+                        <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="Faa-Ga-XgN">
+                                <rect key="frame" x="0.0" y="28" width="1024" height="51.5"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Faa-Ga-XgN" id="brr-Dn-ivH">
+                                    <rect key="frame" x="0.0" y="0.0" width="1024" height="51.5"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                </tableViewCellContentView>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="OJr-Qg-sFU" id="Mfd-SZ-89s"/>
+                            <outlet property="delegate" destination="OJr-Qg-sFU" id="Tf0-el-n19"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" id="nJi-BA-3Xh"/>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="bTt-4Q-jTO" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1587" y="224"/>
+        </scene>
         <!--Settings Table View Controller-->
         <scene sceneID="dTS-fa-RWy">
             <objects>
@@ -85,6 +114,9 @@
                                                 <constraint firstAttribute="trailing" secondItem="SRF-HN-MzM" secondAttribute="trailing" constant="20" id="gnB-fD-zGe"/>
                                             </constraints>
                                         </tableViewCellContentView>
+                                        <connections>
+                                            <segue destination="OJr-Qg-sFU" kind="show" identifier="StatisticsTableViewController" id="TdT-Sa-1K5"/>
+                                        </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="240" id="WtH-ib-RsU">
                                         <rect key="frame" x="0.0" y="108" width="1024" height="240"/>
@@ -980,10 +1012,10 @@
             </objects>
             <point key="canvasLocation" x="2141" y="904"/>
         </scene>
-        <!--Navigation Controller-->
+        <!--Neuro Leap Navigation Controller-->
         <scene sceneID="MmP-kJ-JgA">
             <objects>
-                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="Qyo-Fs-EMU" sceneMemberID="viewController">
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="Qyo-Fs-EMU" customClass="NeuroLeapNavigationController" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="vxp-3g-nqF">
                         <rect key="frame" x="0.0" y="0.0" width="1024" height="50"/>

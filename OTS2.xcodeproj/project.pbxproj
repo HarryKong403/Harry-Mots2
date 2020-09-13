@@ -34,6 +34,8 @@
 		8BA26D22250C0EF6009598CC /* Queue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA26D21250C0EF6009598CC /* Queue.swift */; };
 		8BA26D2D250C7E14009598CC /* splash.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 8BA26D2C250C7E14009598CC /* splash.mp4 */; };
 		8BABDEBA250EC496002D5B01 /* SignupViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BABDEB9250EC496002D5B01 /* SignupViewController.swift */; };
+		8BABDEBD250ED5C9002D5B01 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BABDEBC250ED5C9002D5B01 /* Extensions.swift */; };
+		8BABDEBF250EE5DD002D5B01 /* StatisticsTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BABDEBE250EE5DD002D5B01 /* StatisticsTableViewController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -66,6 +68,8 @@
 		8BA26D21250C0EF6009598CC /* Queue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Queue.swift; sourceTree = "<group>"; };
 		8BA26D2C250C7E14009598CC /* splash.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = splash.mp4; sourceTree = "<group>"; };
 		8BABDEB9250EC496002D5B01 /* SignupViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignupViewController.swift; sourceTree = "<group>"; };
+		8BABDEBC250ED5C9002D5B01 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
+		8BABDEBE250EE5DD002D5B01 /* StatisticsTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsTableViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -98,6 +102,7 @@
 		8B77C7E5250A94900067F649 /* OTS2 */ = {
 			isa = PBXGroup;
 			children = (
+				8BABDEBB250ED5AF002D5B01 /* Helper */,
 				8BA26D0E250BF98D009598CC /* Media */,
 				8B77C7FD250A94FA0067F649 /* Storyboard */,
 				8B77C7FF250A95430067F649 /* Model */,
@@ -133,6 +138,7 @@
 				8B77C817250ADD1C0067F649 /* InfoViewController.swift */,
 				8B71A71B250D47D800FA1CF2 /* SettingsTableViewController.swift */,
 				8BABDEB9250EC496002D5B01 /* SignupViewController.swift */,
+				8BABDEBE250EE5DD002D5B01 /* StatisticsTableViewController.swift */,
 			);
 			path = Controller;
 			sourceTree = "<group>";
@@ -168,6 +174,14 @@
 				8BA26D1D250BFA32009598CC /* welcome_1.m4a */,
 			);
 			path = Media;
+			sourceTree = "<group>";
+		};
+		8BABDEBB250ED5AF002D5B01 /* Helper */ = {
+			isa = PBXGroup;
+			children = (
+				8BABDEBC250ED5C9002D5B01 /* Extensions.swift */,
+			);
+			path = Helper;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -261,6 +275,8 @@
 				8B77C80C250AAF0D0067F649 /* MP4ViewController.swift in Sources */,
 				8BABDEBA250EC496002D5B01 /* SignupViewController.swift in Sources */,
 				8BA26D22250C0EF6009598CC /* Queue.swift in Sources */,
+				8BABDEBF250EE5DD002D5B01 /* StatisticsTableViewController.swift in Sources */,
+				8BABDEBD250ED5C9002D5B01 /* Extensions.swift in Sources */,
 				8B71A71C250D47D800FA1CF2 /* SettingsTableViewController.swift in Sources */,
 				8B77C7E9250A94900067F649 /* SceneDelegate.swift in Sources */,
 				8B77C80E250AB1E00067F649 /* TitleViewController.swift in Sources */,
