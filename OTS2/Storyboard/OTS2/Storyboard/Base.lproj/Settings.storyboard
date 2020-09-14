@@ -30,7 +30,9 @@
                             <outlet property="delegate" destination="OJr-Qg-sFU" id="Tf0-el-n19"/>
                         </connections>
                     </tableView>
-                    <navigationItem key="navigationItem" id="nJi-BA-3Xh"/>
+                    <navigationItem key="navigationItem" id="nJi-BA-3Xh">
+                        <barButtonItem key="rightBarButtonItem" title="Generate" id="zVv-NE-RYf"/>
+                    </navigationItem>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="bTt-4Q-jTO" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
