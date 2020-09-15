@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		8B0A9029251022BB0092855C /* Statistics.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B0A9027251022BB0092855C /* Statistics.storyboard */; };
+		8B0A902B251023040092855C /* SignUp.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B0A902A251023040092855C /* SignUp.storyboard */; };
 		8B71A71C250D47D800FA1CF2 /* SettingsTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B71A71B250D47D800FA1CF2 /* SettingsTableViewController.swift */; };
 		8B71A71F250D49B500FA1CF2 /* Settings.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B71A71D250D49B500FA1CF2 /* Settings.storyboard */; };
 		8B71A721250D56B200FA1CF2 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B71A720250D56B100FA1CF2 /* Constants.swift */; };
@@ -39,6 +41,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		8B0A9028251022BB0092855C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/OTS2/Storyboard/Base.lproj/Statistics.storyboard; sourceTree = "<group>"; };
+		8B0A902A251023040092855C /* SignUp.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = SignUp.storyboard; sourceTree = "<group>"; };
 		8B71A71B250D47D800FA1CF2 /* SettingsTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTableViewController.swift; sourceTree = "<group>"; };
 		8B71A71E250D49B500FA1CF2 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Settings.storyboard; sourceTree = "<group>"; };
 		8B71A720250D56B100FA1CF2 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
@@ -125,6 +129,8 @@
 				8B77C80F250ADAA90067F649 /* Screen.storyboard */,
 				8B77C827250AED720067F649 /* Info.storyboard */,
 				8B71A71D250D49B500FA1CF2 /* Settings.storyboard */,
+				8B0A902A251023040092855C /* SignUp.storyboard */,
+				8B0A9027251022BB0092855C /* Statistics.storyboard */,
 			);
 			path = Storyboard;
 			sourceTree = "<group>";
@@ -249,6 +255,8 @@
 				8B77C7F6250A94940067F649 /* LaunchScreen.storyboard in Resources */,
 				8BA26D14250BF9C6009598CC /* hope_to_see_you_some_day.mp3 in Resources */,
 				8BA26D1C250BFA22009598CC /* thank_you.mp3 in Resources */,
+				8B0A9029251022BB0092855C /* Statistics.storyboard in Resources */,
+				8B0A902B251023040092855C /* SignUp.storyboard in Resources */,
 				8BA26D1E250BFA32009598CC /* welcome_1.m4a in Resources */,
 				8BA26D2D250C7E14009598CC /* splash.mp4 in Resources */,
 				8B71A71F250D49B500FA1CF2 /* Settings.storyboard in Resources */,
@@ -287,6 +295,14 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXVariantGroup section */
+		8B0A9027251022BB0092855C /* Statistics.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				8B0A9028251022BB0092855C /* Base */,
+			);
+			name = Statistics.storyboard;
+			sourceTree = "<group>";
+		};
 		8B71A71D250D49B500FA1CF2 /* Settings.storyboard */ = {
 			isa = PBXVariantGroup;
 			children = (
