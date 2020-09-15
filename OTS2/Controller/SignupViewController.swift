@@ -26,5 +26,10 @@ class SignupViewController: UIViewController {
         // Pass the selected object to the new view controller.
     }
     */
+    
+    // MARK: - Status bar
+    override var prefersStatusBarHidden: Bool {
+        true
+    }
 
 }
