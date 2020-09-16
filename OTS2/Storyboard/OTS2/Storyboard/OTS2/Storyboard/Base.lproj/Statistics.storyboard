@@ -56,7 +56,10 @@
                                                                     </constraints>
                                                                     <fontDescription key="fontDescription" type="system" pointSize="29"/>
                                                                     <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                                                    <state key="normal" image="checkmark.square"/>
+                                                                    <state key="normal" image="square"/>
+                                                                    <connections>
+                                                                        <action selector="category_button_pressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="DYJ-WD-ceY"/>
+                                                                    </connections>
                                                                 </button>
                                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Receptive &amp; Expressive Language" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="h3s-ig-QW1">
                                                                     <rect key="frame" x="28" y="0.0" width="221.5" height="20"/>
@@ -88,14 +91,17 @@
                                                         <stackView opaque="NO" contentMode="scaleToFill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="X2c-WT-3vL">
                                                             <rect key="frame" x="0.0" y="10" width="180.5" height="20"/>
                                                             <subviews>
-                                                                <button opaque="NO" clipsSubviews="YES" contentMode="scaleAspectFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="3B7-za-8FI">
+                                                                <button opaque="NO" clipsSubviews="YES" tag="1" contentMode="scaleAspectFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="3B7-za-8FI">
                                                                     <rect key="frame" x="0.0" y="0.0" width="20" height="20"/>
                                                                     <constraints>
                                                                         <constraint firstAttribute="height" constant="20" id="GEp-uU-rIl"/>
                                                                         <constraint firstAttribute="width" constant="20" id="ocu-Xl-NIx"/>
                                                                     </constraints>
                                                                     <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                                                    <state key="normal" image="checkmark.square"/>
+                                                                    <state key="normal" image="square"/>
+                                                                    <connections>
+                                                                        <action selector="category_button_pressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="c8c-xJ-cwC"/>
+                                                                    </connections>
                                                                 </button>
                                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Grammatical Questions" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3bp-nv-xTx">
                                                                     <rect key="frame" x="28" y="0.0" width="152.5" height="20"/>
@@ -127,14 +133,17 @@
                                                         <stackView opaque="NO" contentMode="scaleToFill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="1jN-I3-30s">
                                                             <rect key="frame" x="0.0" y="10" width="172" height="20"/>
                                                             <subviews>
-                                                                <button opaque="NO" clipsSubviews="YES" contentMode="scaleAspectFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="WAy-5B-niK">
+                                                                <button opaque="NO" clipsSubviews="YES" tag="2" contentMode="scaleAspectFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="WAy-5B-niK">
                                                                     <rect key="frame" x="0.0" y="0.0" width="20" height="20"/>
                                                                     <constraints>
                                                                         <constraint firstAttribute="width" constant="20" id="Fla-TQ-NIg"/>
                                                                         <constraint firstAttribute="height" constant="20" id="T5f-j1-eSj"/>
                                                                     </constraints>
                                                                     <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                                                    <state key="normal" image="checkmark.square"/>
+                                                                    <state key="normal" image="square"/>
+                                                                    <connections>
+                                                                        <action selector="category_button_pressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="298-bw-LaS"/>
+                                                                    </connections>
                                                                 </button>
                                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Articulation Questions" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="jZH-De-Hzy">
                                                                     <rect key="frame" x="28" y="0.0" width="144" height="20"/>
@@ -158,6 +167,7 @@
                                                 <constraint firstItem="TdB-7O-RWo" firstAttribute="top" secondItem="dTE-uG-Squ" secondAttribute="bottomMargin" constant="4" id="2Eb-fL-iJv"/>
                                                 <constraint firstItem="dTE-uG-Squ" firstAttribute="leading" secondItem="brr-Dn-ivH" secondAttribute="leading" id="8CB-ie-0cs"/>
                                                 <constraint firstItem="BmJ-4Q-OuW" firstAttribute="top" secondItem="oZx-MH-mgs" secondAttribute="bottomMargin" id="A67-Dd-tSh"/>
+                                                <constraint firstItem="qTZ-aQ-k3k" firstAttribute="leading" secondItem="hD5-18-iUh" secondAttribute="trailing" constant="175.5" id="AI1-1K-Lzv"/>
                                                 <constraint firstItem="cWh-ib-W33" firstAttribute="top" secondItem="brr-Dn-ivH" secondAttribute="top" id="Bfv-fv-Lag"/>
                                                 <constraint firstAttribute="trailing" secondItem="oZx-MH-mgs" secondAttribute="trailing" id="IJF-SL-eET"/>
                                                 <constraint firstAttribute="trailing" secondItem="7Q5-sv-ODI" secondAttribute="trailing" constant="20" id="Obf-ag-r4V"/>
@@ -2203,6 +2213,11 @@
                         <barButtonItem key="rightBarButtonItem" title="Generate" id="zVv-NE-RYf"/>
                     </navigationItem>
                     <size key="freeformSize" width="1024" height="3000"/>
+                    <connections>
+                        <outlet property="articulate_Button" destination="WAy-5B-niK" id="3jH-eg-5iU"/>
+                        <outlet property="grammatical_Button" destination="3B7-za-8FI" id="Re1-Mv-cFF"/>
+                        <outlet property="receptive_Language_Button" destination="hD5-18-iUh" id="uYU-Nb-v5C"/>
+                    </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="bTt-4Q-jTO" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
