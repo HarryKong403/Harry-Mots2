@@ -8,7 +8,7 @@
 
 import UIKit
 
-class SettingsTableViewController: UITableViewController {
+class SettingsTableViewController: UITableViewController, UITextViewDelegate {
 
     @IBOutlet var textToSpeech_Enabled: UISwitch!
     @IBOutlet var textToSpeech_Speed: UISlider!
@@ -17,12 +17,20 @@ class SettingsTableViewController: UITableViewController {
     @IBOutlet var textToSpeech_VolumeLabel: UILabel!
     @IBOutlet var textToSpeech_Pitch: UISlider!
     @IBOutlet var textToSpeech_PitchLabel: UILabel!
+    @IBOutlet var user_ClinicianNameLabel: UILabel!
+    @IBOutlet var user_ClinicianTextView: UITextView!
+    @IBOutlet var user_emailLable: UILabel!
+    @IBOutlet var user_emailTextView: UITextView!
+    @IBOutlet var student_stepper: UIStepper!
+    @IBOutlet var student_stepper_label: UILabel!
     
     // MARK: - LifeCycle
     override func viewDidLoad() {
         super.viewDidLoad()
 
         tableView.separatorStyle = .none
+        user_emailTextView.delegate = self
+        user_ClinicianTextView.delegate = self
     }
 
     // MARK: - Table view data source
@@ -50,6 +58,23 @@ class SettingsTableViewController: UITableViewController {
             break
         }
         
+    }
+    
+    @IBAction func student_stepper(sender: UIStepper) {
+        student_stepper_label.text = "\(sender.value)"
+    }
+    
+  // MARK: - TextView Delegate
+    func textViewDidBeginEditing(_ textView: UITextView) {
+
+        switch textView.tag {
+        case 0:
+            user_ClinicianNameLabel.textColor = UIColor.systemBlue
+        case 1:
+            user_emailLable.textColor = UIColor.systemBlue
+        default:
+            break
+        }
     }
     
     // MARK: - Status bar
