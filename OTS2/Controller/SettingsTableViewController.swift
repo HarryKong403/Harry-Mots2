@@ -39,7 +39,17 @@ class SettingsTableViewController: UITableViewController {
     
     @IBAction func speedSlider(sender: UISlider) {
         let currentValue = Float(sender.value)
-        textToSpeech_SpeedLable.text = String(format: "%.2f", currentValue)
+        switch sender.tag {
+        case 0:
+            textToSpeech_SpeedLable.text = String(format: "%.2f", currentValue)
+        case 1:
+            textToSpeech_PitchLabel.text = String(format: "%.2f", currentValue)
+        case 2:
+            textToSpeech_VolumeLabel.text = String(format: "%.2f", currentValue)
+        default:
+            break
+        }
+        
     }
     
     // MARK: - Status bar
