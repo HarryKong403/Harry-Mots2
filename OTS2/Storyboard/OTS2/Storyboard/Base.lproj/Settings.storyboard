@@ -206,8 +206,11 @@
                                                                 <constraint firstAttribute="width" constant="49" id="UeI-mU-5F9"/>
                                                             </constraints>
                                                         </stackView>
-                                                        <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.5" minValue="0.0" maxValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="AUH-sP-WuT">
+                                                        <slider opaque="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.5" minValue="0.0" maxValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="AUH-sP-WuT">
                                                             <rect key="frame" x="87" y="5" width="834" height="31"/>
+                                                            <connections>
+                                                                <action selector="speedSliderWithSender:" destination="cCE-0q-zm6" eventType="valueChanged" id="wvr-ut-uwU"/>
+                                                            </connections>
                                                         </slider>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="2.5" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Iq3-Nb-VVf">
                                                             <rect key="frame" x="959" y="10" width="25" height="20"/>
@@ -250,8 +253,11 @@
                                                                 </label>
                                                             </subviews>
                                                         </stackView>
-                                                        <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.5" minValue="0.0" maxValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="f8f-v0-l1V">
+                                                        <slider opaque="NO" tag="2" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.5" minValue="0.0" maxValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="f8f-v0-l1V">
                                                             <rect key="frame" x="86" y="5" width="843" height="31"/>
+                                                            <connections>
+                                                                <action selector="speedSliderWithSender:" destination="cCE-0q-zm6" eventType="valueChanged" id="xHf-Xx-Duu"/>
+                                                            </connections>
                                                         </slider>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1.5" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RaT-Ww-ghM">
                                                             <rect key="frame" x="962" y="10" width="22" height="20"/>
