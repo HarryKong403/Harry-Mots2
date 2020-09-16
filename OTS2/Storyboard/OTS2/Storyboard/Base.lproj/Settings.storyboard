@@ -491,7 +491,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="wzI-cd-i9G">
                                                     <rect key="frame" x="0.0" y="60" width="1004" height="40"/>
                                                     <subviews>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="    Default clinician's name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iLb-rb-rbQ">
+                                                        <label opaque="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="    Default clinician's name" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iLb-rb-rbQ">
                                                             <rect key="frame" x="0.0" y="0.0" width="173.5" height="40"/>
                                                             <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="14"/>
                                                             <nil key="textColor"/>
@@ -522,13 +522,13 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="GpO-aa-aAZ">
                                                     <rect key="frame" x="20" y="100.5" width="984" height="40"/>
                                                     <subviews>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Default email" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="afk-Xb-KdE">
+                                                        <label opaque="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Default email" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="afk-Xb-KdE">
                                                             <rect key="frame" x="0.0" y="0.0" width="86" height="40"/>
                                                             <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="14"/>
                                                             <nil key="textColor"/>
                                                             <nil key="highlightedColor"/>
                                                         </label>
-                                                        <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="Enter default clinician's email address" textAlignment="right" translatesAutoresizingMaskIntoConstraints="NO" id="k5m-eD-rYY">
+                                                        <textView clipsSubviews="YES" multipleTouchEnabled="YES" tag="1" contentMode="scaleToFill" text="Enter default clinician's email address" textAlignment="right" translatesAutoresizingMaskIntoConstraints="NO" id="k5m-eD-rYY">
                                                             <rect key="frame" x="101" y="0.0" width="883" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
                                                             <color key="textColor" white="0.66666666669999997" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -886,6 +886,10 @@
                         <outlet property="textToSpeech_SpeedLable" destination="zye-V9-bMr" id="MyX-Fm-gpw"/>
                         <outlet property="textToSpeech_Volume" destination="f8f-v0-l1V" id="FbS-cI-WnU"/>
                         <outlet property="textToSpeech_VolumeLabel" destination="RaT-Ww-ghM" id="hkh-9s-l1Y"/>
+                        <outlet property="user_ClinicianNameLabel" destination="iLb-rb-rbQ" id="2sF-8h-fSJ"/>
+                        <outlet property="user_ClinicianTextView" destination="AES-e4-aLf" id="lGH-3N-ddq"/>
+                        <outlet property="user_emailLable" destination="afk-Xb-KdE" id="wOE-78-dbb"/>
+                        <outlet property="user_emailTextView" destination="k5m-eD-rYY" id="yBa-86-D8p"/>
                     </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="rjJ-9T-zil" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
