@@ -1135,6 +1135,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="vNT-wV-56S"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 1. Average Completion Time by Age" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="M1o-um-WRm">
                                                             <rect key="frame" x="35" y="10" width="276" height="20"/>
@@ -1161,10 +1164,13 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="w9j-IV-OlC" userLabel="SecondStack">
                                                     <rect key="frame" x="20" y="175.5" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleAspectFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dIE-QD-A0G">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="1" contentMode="scaleAspectFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dIE-QD-A0G">
                                                             <rect key="frame" x="0.0" y="9" width="15.5" height="22"/>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="Qnr-43-FP7"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 2. Average Completion  Time by Category" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="e9C-Qw-13G">
                                                             <rect key="frame" x="30.5" y="10" width="317.5" height="20"/>
@@ -1191,7 +1197,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="sXJ-jI-NM2" userLabel="ThirdStack">
                                                     <rect key="frame" x="20" y="216" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleAspectFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6Kl-Wz-WeD">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="2" contentMode="scaleAspectFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6Kl-Wz-WeD">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="height" constant="20" id="ATK-at-GyO"/>
@@ -1199,6 +1205,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="8ue-f2-YDv"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 3. Average Comprehension Level by Age" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="add-QZ-Hni">
                                                             <rect key="frame" x="35" y="10" width="308" height="20"/>
@@ -1225,7 +1234,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="8Pf-ht-yRr" userLabel="FourthStack">
                                                     <rect key="frame" x="20" y="256" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="W95-1F-wr4">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="3" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="W95-1F-wr4">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="height" constant="20" id="Z97-QC-LFI"/>
@@ -1233,6 +1242,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="hYl-OT-jR7"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 4. Average Comprehension Level by Ethnicity" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="x1B-9w-mbm">
                                                             <rect key="frame" x="35" y="10" width="339" height="20"/>
@@ -1259,7 +1271,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="NeZ-ON-FD0" userLabel="FifthStack">
                                                     <rect key="frame" x="20" y="296" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleAspectFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="FnK-wJ-lMo">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="4" contentMode="scaleAspectFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="FnK-wJ-lMo">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" constant="20" id="i6G-ra-IUk"/>
@@ -1267,6 +1279,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="LFa-1G-K42"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 5. Average Comprehension Level by Gender" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Pbu-7z-lQW">
                                                             <rect key="frame" x="35" y="10" width="330" height="20"/>
@@ -1293,7 +1308,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="U0E-e0-0ur" userLabel="SixthStack">
                                                     <rect key="frame" x="20" y="336" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5u8-w0-PT6">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="5" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5u8-w0-PT6">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" constant="20" id="4OW-C8-Mbh"/>
@@ -1301,6 +1316,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="Yci-IA-bSR"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 6. Average Comprehension Level by Native Language" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ChP-dr-f9D">
                                                             <rect key="frame" x="35" y="10" width="392.5" height="20"/>
@@ -1327,7 +1345,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="tzJ-8D-HdB" userLabel="SevenStack">
                                                     <rect key="frame" x="20" y="376.5" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AHl-wM-9kt">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="6" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AHl-wM-9kt">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" constant="20" id="JMb-Li-9Dp"/>
@@ -1335,6 +1353,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="dAD-C3-hNX"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 7. Average Intelligibility Level by Age" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="wyX-8O-NPe">
                                                             <rect key="frame" x="35" y="10" width="282.5" height="20"/>
@@ -1361,7 +1382,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="rmK-eO-tY4" userLabel="EightStack">
                                                     <rect key="frame" x="20" y="417" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="GXL-Ze-e4X">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="7" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="GXL-Ze-e4X">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="height" constant="20" id="45I-pd-eIh"/>
@@ -1369,6 +1390,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="wT5-RR-hQ8"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 8. Average Intelligilibity Level by Ethnicity" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cqR-v8-ozM">
                                                             <rect key="frame" x="35" y="10" width="314" height="20"/>
@@ -1395,7 +1419,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="MF0-Ys-LbB" userLabel="NinthStack">
                                                     <rect key="frame" x="20" y="457.5" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lwI-Or-U4J">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="8" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lwI-Or-U4J">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" constant="20" id="4Tg-eb-KNZ"/>
@@ -1403,6 +1427,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="bhh-bC-jl0"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 9. Average Intelligilibity Level by Gender" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="EE3-7d-Q01">
                                                             <rect key="frame" x="35" y="10" width="305" height="20"/>
@@ -1429,7 +1456,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="wDM-Z7-NrD" userLabel="TenthStack">
                                                     <rect key="frame" x="20" y="498" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Rls-O5-2wc">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="9" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Rls-O5-2wc">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="height" constant="20" id="2Mk-Yz-baO"/>
@@ -1437,6 +1464,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="nxq-nv-Rif"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 10. Average Intelligilibity Level by Native Language" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rIB-4e-U01">
                                                             <rect key="frame" x="35" y="10" width="373" height="20"/>
@@ -1463,7 +1493,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="s2a-w5-caI" userLabel="ElevenStack">
                                                     <rect key="frame" x="20" y="538" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="uRT-8y-GYX">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="10" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="uRT-8y-GYX">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="height" constant="20" id="BPM-Ko-dnl"/>
@@ -1471,6 +1501,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="tUb-go-8Ml"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 11 Average Problem Solving Level by Age" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dmm-4s-gfV">
                                                             <rect key="frame" x="35" y="10" width="310.5" height="20"/>
@@ -1497,7 +1530,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="0DA-ji-7ML" userLabel="TwelevStack">
                                                     <rect key="frame" x="20" y="578.5" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="OKQ-ux-LCM">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="11" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="OKQ-ux-LCM">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="height" constant="20" id="M6N-5X-UCc"/>
@@ -1505,6 +1538,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="x0B-lR-cAu"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 12. Average Problem Solving Level by Ethnicity" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pmD-0f-ZJM">
                                                             <rect key="frame" x="35" y="10" width="348" height="20"/>
@@ -1531,7 +1567,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="hpS-dE-hna" userLabel="ThirteenStack">
                                                     <rect key="frame" x="20" y="618.5" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gNo-Tt-90T">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="12" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gNo-Tt-90T">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" constant="20" id="FPZ-pt-xEV"/>
@@ -1539,6 +1575,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="WRT-ch-fit"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 13. Average Problem Solving Level by Gender" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="efz-o5-224">
                                                             <rect key="frame" x="35" y="10" width="339" height="20"/>
@@ -1565,7 +1604,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="TZb-KX-Rxo" userLabel="FourteenStack">
                                                     <rect key="frame" x="20" y="659" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6p2-hg-6jE">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="13" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6p2-hg-6jE">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="height" constant="20" id="0a1-1r-9pY"/>
@@ -1573,6 +1612,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="0Ar-6P-y6a"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 14. Average Problem Solving Level by Native Language" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="P2X-32-7Rf">
                                                             <rect key="frame" x="35" y="10" width="401.5" height="20"/>
@@ -1599,7 +1641,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="nWs-JO-2ic" userLabel="FiftheenStack">
                                                     <rect key="frame" x="20" y="699" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Xzb-pp-5dO">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="14" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Xzb-pp-5dO">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" constant="20" id="kLO-8R-Hbi"/>
@@ -1607,6 +1649,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="uCq-hW-h2J"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 15. Average Scores by Age" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="NL4-lh-G2L">
                                                             <rect key="frame" x="35" y="10" width="218.5" height="20"/>
@@ -1633,7 +1678,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="uCS-4a-98s" userLabel="SixteenStack">
                                                     <rect key="frame" x="20" y="739" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="o99-0k-0qU">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="15" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="o99-0k-0qU">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="height" constant="20" id="wUG-rz-bca"/>
@@ -1641,6 +1686,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="2ly-JO-3b3"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 16. Average Scores by Category" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FJF-4V-cbT">
                                                             <rect key="frame" x="35" y="10" width="252.5" height="20"/>
@@ -1667,7 +1715,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="65y-Yn-JxT" userLabel="SeventheenStack">
                                                     <rect key="frame" x="20" y="779.5" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="PML-El-25p">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="16" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="PML-El-25p">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="height" constant="20" id="0oe-Lb-a30"/>
@@ -1675,6 +1723,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="1mh-HI-Mcr"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 17. Average Scores by Ethnicity" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kGX-Uq-XQN">
                                                             <rect key="frame" x="35" y="10" width="248.5" height="20"/>
@@ -1701,7 +1752,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="78J-Qz-Ggu" userLabel="EighteenStack">
                                                     <rect key="frame" x="20" y="820" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8jn-tI-teQ">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="17" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8jn-tI-teQ">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="height" constant="20" id="Z97-2C-KVb"/>
@@ -1709,6 +1760,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="3LL-iV-6sA"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 18. Average Scores by Gender" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xcM-nR-svx">
                                                             <rect key="frame" x="35" y="10" width="240.5" height="20"/>
@@ -1735,7 +1789,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="1Rz-x4-brY" userLabel="NinetheenStack">
                                                     <rect key="frame" x="20" y="860" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BWi-aG-zWZ">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="18" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BWi-aG-zWZ">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="height" constant="20" id="793-eN-uGG"/>
@@ -1743,6 +1797,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="s7u-c8-wov"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 19. Average Scores by Grade" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SRQ-3O-hkw">
                                                             <rect key="frame" x="35" y="10" width="232.5" height="20"/>
@@ -1769,7 +1826,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="CU1-ML-gYD" userLabel="TwentyStack">
                                                     <rect key="frame" x="20" y="900" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="mbh-3A-UK2">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="19" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="mbh-3A-UK2">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="height" constant="20" id="NYR-45-ds2"/>
@@ -1777,6 +1834,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="Dr2-3a-FWS"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 20. Average Scores by Native Language" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="n3Q-GJ-luw">
                                                             <rect key="frame" x="35" y="10" width="305.5" height="20"/>
@@ -1803,7 +1863,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="Ii7-gb-tRF" userLabel="TwentyOneStack">
                                                     <rect key="frame" x="20" y="940.5" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="U5W-Vt-WIT">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="20" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="U5W-Vt-WIT">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" constant="20" id="7E9-XB-ADm"/>
@@ -1811,6 +1871,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="k0C-6a-wGp"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 21. Average Scores per Location" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Z9d-fp-AS4">
                                                             <rect key="frame" x="35" y="10" width="255.5" height="20"/>
@@ -1837,7 +1900,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="Ff9-Kk-5MK" userLabel="TwentyTwoStack">
                                                     <rect key="frame" x="20" y="980.5" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DAJ-Gj-4yo">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="21" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DAJ-Gj-4yo">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" constant="20" id="GrJ-oG-5KF"/>
@@ -1845,6 +1908,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="U6g-bB-6mY"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 22. Number of Children per Age" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hXR-R9-vS4">
                                                             <rect key="frame" x="35" y="10" width="252.5" height="20"/>
@@ -1871,7 +1937,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="ygz-PQ-jV6" userLabel="TwentyThreeStack">
                                                     <rect key="frame" x="20" y="1021" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ZDQ-xY-VMe">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="22" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ZDQ-xY-VMe">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" constant="20" id="FVH-Nu-hs0"/>
@@ -1879,6 +1945,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="ik2-sA-70U"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 23. Number of Screening per Grade" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hOe-XW-LbO">
                                                             <rect key="frame" x="35" y="10" width="277.5" height="20"/>
@@ -1905,7 +1974,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="GkJ-iE-XvL" userLabel="TwentyFourStack">
                                                     <rect key="frame" x="20" y="1061.5" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Kkr-bL-eZv">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="23" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Kkr-bL-eZv">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" constant="20" id="iKC-Lo-TrR"/>
@@ -1913,6 +1982,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="N3r-pL-cdh"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 24. Number of Screening per Location" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SvO-ht-dg6">
                                                             <rect key="frame" x="35" y="10" width="295" height="20"/>
@@ -1939,7 +2011,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="P8b-Eo-xSx" userLabel="TwentyFiveStack">
                                                     <rect key="frame" x="20" y="1102" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="s5A-Zw-tSX">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="24" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="s5A-Zw-tSX">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" constant="20" id="HJF-dm-Yqb"/>
@@ -1947,6 +2019,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="Qdh-0M-TV6"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 25. Number of Screening per Selected Time Period" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="OD7-1r-tVO">
                                                             <rect key="frame" x="35" y="10" width="377.5" height="20"/>
@@ -1973,7 +2048,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="7eZ-Wa-bsn" userLabel="TwentySixStack">
                                                     <rect key="frame" x="20" y="1142.5" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="y9Y-QQ-tp3">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="25" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="y9Y-QQ-tp3">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" constant="20" id="7Mj-BO-WAe"/>
@@ -1981,6 +2056,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="3l5-MY-dee"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 26. Number of Children by Ethnicity" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Byh-ju-1r9">
                                                             <rect key="frame" x="35" y="10" width="277.5" height="20"/>
@@ -2007,7 +2085,7 @@
                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="N7K-fH-pKN" userLabel="TwentySevenStack">
                                                     <rect key="frame" x="20" y="1182.5" width="984" height="40"/>
                                                     <subviews>
-                                                        <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dP7-2X-dKt">
+                                                        <button opaque="NO" clipsSubviews="YES" tag="26" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dP7-2X-dKt">
                                                             <rect key="frame" x="0.0" y="10" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="height" constant="20" id="FVi-tW-uG0"/>
@@ -2015,6 +2093,9 @@
                                                             </constraints>
                                                             <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <state key="normal" image="square"/>
+                                                            <connections>
+                                                                <action selector="graph_generation_button_PressedWithSender:" destination="OJr-Qg-sFU" eventType="touchUpInside" id="XKR-gf-PD2"/>
+                                                            </connections>
                                                         </button>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Graph 27. Number of Children by Native Language" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6Du-0c-sSE">
                                                             <rect key="frame" x="35" y="10" width="330" height="20"/>
@@ -2217,6 +2298,33 @@
                         <outlet property="articulate_Button" destination="WAy-5B-niK" id="3jH-eg-5iU"/>
                         <outlet property="grammatical_Button" destination="3B7-za-8FI" id="Re1-Mv-cFF"/>
                         <outlet property="receptive_Language_Button" destination="hD5-18-iUh" id="uYU-Nb-v5C"/>
+                        <outletCollection property="graph_generation_button" destination="BJ8-tx-v4y" collectionClass="NSMutableArray" id="Mb4-n1-6G0"/>
+                        <outletCollection property="graph_generation_button" destination="dIE-QD-A0G" collectionClass="NSMutableArray" id="cJf-Ur-4gh"/>
+                        <outletCollection property="graph_generation_button" destination="6Kl-Wz-WeD" collectionClass="NSMutableArray" id="5p4-TQ-W3q"/>
+                        <outletCollection property="graph_generation_button" destination="W95-1F-wr4" collectionClass="NSMutableArray" id="Yml-VY-bZD"/>
+                        <outletCollection property="graph_generation_button" destination="FnK-wJ-lMo" collectionClass="NSMutableArray" id="QsW-gC-f3i"/>
+                        <outletCollection property="graph_generation_button" destination="5u8-w0-PT6" collectionClass="NSMutableArray" id="h86-u4-K5v"/>
+                        <outletCollection property="graph_generation_button" destination="AHl-wM-9kt" collectionClass="NSMutableArray" id="GQK-7E-Dsy"/>
+                        <outletCollection property="graph_generation_button" destination="GXL-Ze-e4X" collectionClass="NSMutableArray" id="80w-Ur-jM8"/>
+                        <outletCollection property="graph_generation_button" destination="lwI-Or-U4J" collectionClass="NSMutableArray" id="lvR-jh-c4b"/>
+                        <outletCollection property="graph_generation_button" destination="Rls-O5-2wc" collectionClass="NSMutableArray" id="40B-pc-Zq6"/>
+                        <outletCollection property="graph_generation_button" destination="uRT-8y-GYX" collectionClass="NSMutableArray" id="4Ai-gP-T8c"/>
+                        <outletCollection property="graph_generation_button" destination="OKQ-ux-LCM" collectionClass="NSMutableArray" id="EiW-a0-Ou5"/>
+                        <outletCollection property="graph_generation_button" destination="gNo-Tt-90T" collectionClass="NSMutableArray" id="NTj-7J-WGi"/>
+                        <outletCollection property="graph_generation_button" destination="6p2-hg-6jE" collectionClass="NSMutableArray" id="IYq-tE-uM0"/>
+                        <outletCollection property="graph_generation_button" destination="Xzb-pp-5dO" collectionClass="NSMutableArray" id="NcA-G3-pVJ"/>
+                        <outletCollection property="graph_generation_button" destination="o99-0k-0qU" collectionClass="NSMutableArray" id="4aE-KL-FaJ"/>
+                        <outletCollection property="graph_generation_button" destination="PML-El-25p" collectionClass="NSMutableArray" id="DJK-Ju-Lfl"/>
+                        <outletCollection property="graph_generation_button" destination="8jn-tI-teQ" collectionClass="NSMutableArray" id="Q6V-Jx-fMk"/>
+                        <outletCollection property="graph_generation_button" destination="BWi-aG-zWZ" collectionClass="NSMutableArray" id="5q3-5B-8iC"/>
+                        <outletCollection property="graph_generation_button" destination="mbh-3A-UK2" collectionClass="NSMutableArray" id="uuz-iE-VQz"/>
+                        <outletCollection property="graph_generation_button" destination="U5W-Vt-WIT" collectionClass="NSMutableArray" id="S2X-jr-EUQ"/>
+                        <outletCollection property="graph_generation_button" destination="DAJ-Gj-4yo" collectionClass="NSMutableArray" id="Svd-Bp-Vyb"/>
+                        <outletCollection property="graph_generation_button" destination="ZDQ-xY-VMe" collectionClass="NSMutableArray" id="jRm-wy-DGa"/>
+                        <outletCollection property="graph_generation_button" destination="Kkr-bL-eZv" collectionClass="NSMutableArray" id="19V-Cx-03p"/>
+                        <outletCollection property="graph_generation_button" destination="s5A-Zw-tSX" collectionClass="NSMutableArray" id="de6-wg-qBn"/>
+                        <outletCollection property="graph_generation_button" destination="y9Y-QQ-tp3" collectionClass="NSMutableArray" id="3NH-cU-WNM"/>
+                        <outletCollection property="graph_generation_button" destination="dP7-2X-dKt" collectionClass="NSMutableArray" id="9FE-sd-mFW"/>
                     </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="bTt-4Q-jTO" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
