@@ -745,8 +745,11 @@
                                                                     <color key="textColor" systemColor="systemBlueColor" red="0.0" green="0.47843137250000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                     <nil key="highlightedColor"/>
                                                                 </label>
-                                                                <stepper opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" maximumValue="100" translatesAutoresizingMaskIntoConstraints="NO" id="pAa-mQ-EbS">
+                                                                <stepper opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="10" minimumValue="10" maximumValue="80" translatesAutoresizingMaskIntoConstraints="NO" id="pAa-mQ-EbS">
                                                                     <rect key="frame" x="326" y="0.0" width="94" height="32"/>
+                                                                    <connections>
+                                                                        <action selector="student_stepperWithSender:" destination="cCE-0q-zm6" eventType="valueChanged" id="Znb-Xl-Y6h"/>
+                                                                    </connections>
                                                                 </stepper>
                                                             </subviews>
                                                             <constraints>
@@ -879,6 +882,8 @@
                     </navigationItem>
                     <size key="freeformSize" width="1024" height="1400"/>
                     <connections>
+                        <outlet property="student_stepper" destination="pAa-mQ-EbS" id="jLB-Ne-kCn"/>
+                        <outlet property="student_stepper_label" destination="Hcc-ZR-1Hc" id="UqR-He-Alg"/>
                         <outlet property="textToSpeech_Enabled" destination="Tn7-LD-CQx" id="PoA-gQ-lgy"/>
                         <outlet property="textToSpeech_Pitch" destination="AUH-sP-WuT" id="QJ3-Ze-gB9"/>
                         <outlet property="textToSpeech_PitchLabel" destination="Iq3-Nb-VVf" id="7wR-aF-9Io"/>

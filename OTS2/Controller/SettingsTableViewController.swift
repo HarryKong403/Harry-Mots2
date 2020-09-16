@@ -21,6 +21,8 @@ class SettingsTableViewController: UITableViewController, UITextViewDelegate {
     @IBOutlet var user_ClinicianTextView: UITextView!
     @IBOutlet var user_emailLable: UILabel!
     @IBOutlet var user_emailTextView: UITextView!
+    @IBOutlet var student_stepper: UIStepper!
+    @IBOutlet var student_stepper_label: UILabel!
     
     // MARK: - LifeCycle
     override func viewDidLoad() {
@@ -56,6 +58,10 @@ class SettingsTableViewController: UITableViewController, UITextViewDelegate {
             break
         }
         
+    }
+    
+    @IBAction func student_stepper(sender: UIStepper) {
+        student_stepper_label.text = "\(sender.value)"
     }
     
   // MARK: - TextView Delegate
