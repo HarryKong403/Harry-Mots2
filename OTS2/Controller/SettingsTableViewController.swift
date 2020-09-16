@@ -10,6 +10,15 @@ import UIKit
 
 class SettingsTableViewController: UITableViewController {
 
+    @IBOutlet var textToSpeech_Enabled: UISwitch!
+    @IBOutlet var textToSpeech_Speed: UISlider!
+    @IBOutlet var textToSpeech_SpeedLable: UILabel!
+    @IBOutlet var textToSpeech_Volume: UISlider!
+    @IBOutlet var textToSpeech_VolumeLabel: UILabel!
+    @IBOutlet var textToSpeech_Pitch: UISlider!
+    @IBOutlet var textToSpeech_PitchLabel: UILabel!
+    
+    // MARK: - LifeCycle
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -18,9 +27,19 @@ class SettingsTableViewController: UITableViewController {
 
     // MARK: - Table view data source
 
+    // MARK: - TableView Delegate
+    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
+    }
     
+    // MARK: - Actions
     @IBAction func exitButton(sender: UIBarButtonItem) {
         dismiss(animated: true, completion: nil)
+    }
+    
+    @IBAction func speedSlider(sender: UISlider) {
+        let currentValue = Float(sender.value)
+        textToSpeech_SpeedLable.text = String(format: "%.2f", currentValue)
     }
     
     // MARK: - Status bar

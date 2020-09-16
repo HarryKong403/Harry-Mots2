@@ -88,7 +88,7 @@
                                             <segue destination="VUe-iR-EdV" kind="show" identifier="StatisticsTableViewController" id="TdT-Sa-1K5"/>
                                         </connections>
                                     </tableViewCell>
-                                    <tableViewCell clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="240" id="WtH-ib-RsU">
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="240" id="WtH-ib-RsU">
                                         <rect key="frame" x="0.0" y="108" width="1024" height="240"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="WtH-ib-RsU" id="1Cf-gB-sem">
@@ -161,6 +161,9 @@
                                                         </stackView>
                                                         <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.5" minValue="0.0" maxValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="e2J-cB-DQw">
                                                             <rect key="frame" x="87" y="0.0" width="837" height="31"/>
+                                                            <connections>
+                                                                <action selector="speedSliderWithSender:" destination="cCE-0q-zm6" eventType="valueChanged" id="Lpk-kF-Mou"/>
+                                                            </connections>
                                                         </slider>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1.4" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zye-V9-bMr">
                                                             <rect key="frame" x="962" y="5" width="22" height="20"/>
@@ -295,7 +298,7 @@
                                             </constraints>
                                         </tableViewCellContentView>
                                     </tableViewCell>
-                                    <tableViewCell clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="140" id="NYH-Om-WT3">
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="140" id="NYH-Om-WT3">
                                         <rect key="frame" x="0.0" y="348" width="1024" height="140"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="NYH-Om-WT3" id="Lxa-T4-aKf">
@@ -394,7 +397,7 @@
                                             </constraints>
                                         </tableViewCellContentView>
                                     </tableViewCell>
-                                    <tableViewCell clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="100" id="Mal-9x-X4X">
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="100" id="Mal-9x-X4X">
                                         <rect key="frame" x="0.0" y="488" width="1024" height="100"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Mal-9x-X4X" id="T8s-2y-rXz">
@@ -454,7 +457,7 @@
                                             </constraints>
                                         </tableViewCellContentView>
                                     </tableViewCell>
-                                    <tableViewCell clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="141" id="2yq-bU-wa7">
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="141" id="2yq-bU-wa7">
                                         <rect key="frame" x="0.0" y="588" width="1024" height="141"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="2yq-bU-wa7" id="aNw-zy-OSy">
@@ -551,7 +554,7 @@
                                             </constraints>
                                         </tableViewCellContentView>
                                     </tableViewCell>
-                                    <tableViewCell clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="194" id="LHc-pt-fiU">
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="194" id="LHc-pt-fiU">
                                         <rect key="frame" x="0.0" y="729" width="1024" height="194"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="LHc-pt-fiU" id="xhz-FR-Sgj">
@@ -673,7 +676,7 @@
                                             </constraints>
                                         </tableViewCellContentView>
                                     </tableViewCell>
-                                    <tableViewCell clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="130" id="ZCG-Rp-itk">
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" rowHeight="130" id="ZCG-Rp-itk">
                                         <rect key="frame" x="0.0" y="923" width="1024" height="130"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="ZCG-Rp-itk" id="UpN-4N-YsM">
@@ -869,6 +872,15 @@
                         </barButtonItem>
                     </navigationItem>
                     <size key="freeformSize" width="1024" height="1400"/>
+                    <connections>
+                        <outlet property="textToSpeech_Enabled" destination="Tn7-LD-CQx" id="PoA-gQ-lgy"/>
+                        <outlet property="textToSpeech_Pitch" destination="AUH-sP-WuT" id="QJ3-Ze-gB9"/>
+                        <outlet property="textToSpeech_PitchLabel" destination="Iq3-Nb-VVf" id="7wR-aF-9Io"/>
+                        <outlet property="textToSpeech_Speed" destination="e2J-cB-DQw" id="3KB-m2-K7H"/>
+                        <outlet property="textToSpeech_SpeedLable" destination="zye-V9-bMr" id="MyX-Fm-gpw"/>
+                        <outlet property="textToSpeech_Volume" destination="f8f-v0-l1V" id="FbS-cI-WnU"/>
+                        <outlet property="textToSpeech_VolumeLabel" destination="RaT-Ww-ghM" id="hkh-9s-l1Y"/>
+                    </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="rjJ-9T-zil" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
