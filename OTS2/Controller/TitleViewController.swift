@@ -93,7 +93,7 @@ class TitleViewController: UIViewController {
     // MARK: - Navigation
     
     @objc func handleSettings() {
-        performSegue(withIdentifier: "SettingsTableViewController", sender: nil)
+        performSegue(withIdentifier: "SettingsViewController", sender: nil)
     }
     
     @objc func handleScreen() {

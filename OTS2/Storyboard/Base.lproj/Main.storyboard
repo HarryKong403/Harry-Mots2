@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="16097.3" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="wIz-oW-C1F">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="17156" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="wIz-oW-C1F">
     <device id="ipad12_9rounded" orientation="portrait" layout="fullscreen" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17125"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
@@ -14,8 +15,8 @@
                     <view key="view" contentMode="scaleToFill" id="hYS-Bn-6sI">
                         <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" red="0.42237436769999998" green="0.35430458190000003" blue="0.24902161959999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <viewLayoutGuide key="safeArea" id="I9a-nM-XSP"/>
+                        <color key="backgroundColor" red="0.42237436769999998" green="0.35430458190000003" blue="0.24902161959999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                     </view>
                     <connections>
                         <segue destination="8ET-QN-fyk" kind="presentation" identifier="splash_finished" modalPresentationStyle="fullScreen" id="0HE-iW-AI3"/>
@@ -39,13 +40,13 @@
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Beppe" highlightedImage="Beppe" translatesAutoresizingMaskIntoConstraints="NO" id="ZPg-c1-H4M">
                                 <rect key="frame" x="156" y="828" width="193" height="268"/>
                             </imageView>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="xFq-3t-bZU">
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="xFq-3t-bZU">
                                 <rect key="frame" x="186" y="90" width="640" height="576"/>
                                 <connections>
                                     <action selector="welcomeSpeechWithSender:" destination="8ET-QN-fyk" eventType="touchUpInside" id="WRP-4Q-clA"/>
                                 </connections>
                             </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dGO-ar-gwt">
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dGO-ar-gwt">
                                 <rect key="frame" x="136" y="814" width="193" height="268"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="193" id="5Y6-YB-zT6"/>
@@ -56,7 +57,8 @@
                                 </connections>
                             </button>
                         </subviews>
-                        <color key="backgroundColor" systemColor="labelColor" cocoaTouchSystemColor="darkTextColor"/>
+                        <viewLayoutGuide key="safeArea" id="P01-Dl-h5f"/>
+                        <color key="backgroundColor" systemColor="labelColor"/>
                         <constraints>
                             <constraint firstItem="dGO-ar-gwt" firstAttribute="top" secondItem="xFq-3t-bZU" secondAttribute="bottom" constant="148" id="33p-d4-KBc"/>
                             <constraint firstItem="ZPg-c1-H4M" firstAttribute="leading" secondItem="P01-Dl-h5f" secondAttribute="leading" constant="156" id="JvH-Gj-Oee"/>
@@ -73,7 +75,6 @@
                             <constraint firstItem="5D8-G2-SVT" firstAttribute="top" secondItem="P01-Dl-h5f" secondAttribute="top" id="pcz-IA-gOn"/>
                             <constraint firstItem="dGO-ar-gwt" firstAttribute="leading" secondItem="P01-Dl-h5f" secondAttribute="leading" constant="136" id="z3O-eK-Qsg"/>
                         </constraints>
-                        <viewLayoutGuide key="safeArea" id="P01-Dl-h5f"/>
                     </view>
                     <navigationItem key="navigationItem" id="jZa-oy-xok"/>
                     <connections>
@@ -85,12 +86,47 @@
                         <outlet property="welcomeButtonLowerContraints" destination="Vri-74-tBN" id="Ufg-XA-zKB"/>
                         <segue destination="1AA-lB-aRI" kind="presentation" identifier="ScreenTableViewController" modalPresentationStyle="fullScreen" id="M1h-us-SML"/>
                         <segue destination="W19-xN-GCE" kind="presentation" identifier="InfoViewController" modalPresentationStyle="fullScreen" id="W7z-P7-tFz"/>
-                        <segue destination="oqO-IX-e3m" kind="presentation" identifier="SettingsTableViewController" modalPresentationStyle="fullScreen" id="u9A-9P-UMl"/>
+                        <segue destination="DZi-Q1-jmC" kind="presentation" identifier="SettingsViewController" modalPresentationStyle="fullScreen" id="wtB-sl-lJS"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="oHp-bb-N2y" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="818.5546875" y="-12.298682284040995"/>
+        </scene>
+        <!--Settings View Controller-->
+        <scene sceneID="yUs-V8-BFB">
+            <objects>
+                <viewController id="yfl-yB-usR" customClass="SettingsViewController" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="cLl-mY-ixS">
+                        <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="2lV-82-ImE"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="Ef5-tR-cfD"/>
+                    <connections>
+                        <segue destination="RQ6-EJ-pTy" kind="show" identifier="SignupViewController" id="cA8-7y-csb"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="8qk-3M-ujX" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1376.953125" y="788.87262079062953"/>
+        </scene>
+        <!--Signup View Controller-->
+        <scene sceneID="SQ8-QN-5Ly">
+            <objects>
+                <viewController id="RQ6-EJ-pTy" customClass="SignupViewController" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="6qi-ho-hQW">
+                        <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="bqz-Az-6KJ"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="7lb-gt-E3t"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="MhV-gO-F5N" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2079" y="793"/>
         </scene>
         <!--Screen-->
         <scene sceneID="gRh-nO-ByG">
@@ -106,19 +142,35 @@
                 <viewControllerPlaceholder storyboardName="Info" referencedIdentifier="UINavigationController-OgA-hf-gKe" id="W19-xN-GCE" sceneMemberID="viewController"/>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="lw6-Pp-r63" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2327.05078125" y="616.6910688140556"/>
+            <point key="canvasLocation" x="3052.44140625" y="616.6910688140556"/>
         </scene>
-        <!--Settings-->
-        <scene sceneID="wDu-a7-XGU">
+        <!--Navigation Controller-->
+        <scene sceneID="B0h-mg-qcs">
             <objects>
-                <viewControllerPlaceholder storyboardName="Settings" id="oqO-IX-e3m" sceneMemberID="viewController"/>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="7mr-We-a1g" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="DZi-Q1-jmC" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="l0C-sR-F0D">
+                        <rect key="frame" x="0.0" y="0.0" width="1024" height="50"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="yfl-yB-usR" kind="relationship" relationship="rootViewController" id="7Lo-JY-P8f"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="TCC-Cd-BhW" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="788" y="911"/>
+            <point key="canvasLocation" x="651.5625" y="788.87262079062953"/>
         </scene>
     </scenes>
     <resources>
         <image name="Beppe" width="193" height="268"/>
         <image name="Motor Skills Screener 2" width="1576" height="2048"/>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
     </resources>
 </document>

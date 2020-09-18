@@ -1,0 +1,6 @@
+framework module Pods_OTS2 {
+  umbrella header "Pods-OTS2-umbrella.h"
+
+  export *
+  module * { export * }
+}

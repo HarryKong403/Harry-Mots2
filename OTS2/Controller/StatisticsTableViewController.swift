@@ -15,6 +15,8 @@ class StatisticsTableViewController: UITableViewController {
     @IBOutlet var articulate_Button: UIButton!
     
     @IBOutlet var graph_generation_button: [UIButton]!
+    
+    
 
    
     var category_buttonIsActive = true
@@ -69,4 +71,11 @@ class StatisticsTableViewController: UITableViewController {
         }
         
     }
+    
+    @IBAction func generate_Report(sender: UIBarButtonItem) {
+        performSegue(withIdentifier: "ShowReport", sender: nil)
+    }
+    
+    // MARK: - Status bar
+    
 }
