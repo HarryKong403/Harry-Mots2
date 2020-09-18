@@ -30,7 +30,7 @@
 
 #import <Foundation/Foundation.h>
 
-#import <GPBRootObject.h>
+#import "GPBRootObject.h"
 
 @class GPBExtensionDescriptor;
 

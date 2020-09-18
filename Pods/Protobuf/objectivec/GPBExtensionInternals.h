@@ -30,7 +30,7 @@
 
 #import <Foundation/Foundation.h>
 
-#import <GPBDescriptor.h>
+#import "GPBDescriptor.h"
 
 @class GPBCodedInputStream;
 @class GPBCodedOutputStream;

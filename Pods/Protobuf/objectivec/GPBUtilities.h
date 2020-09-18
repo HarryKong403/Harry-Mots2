@@ -31,8 +31,8 @@
 #import <Foundation/Foundation.h>
 
 #import <GPBArray.h>
-#import <GPBMessage.h>
-#import <GPBRuntimeTypes.h>
+#import <GPBMessage.h>//<GPBMessage.h>
+#import <GPBRuntimeTypes.h><GPBRuntimeTypes.h><GPBRuntimeTypes.h>
 
 @class GPBOneofDescriptor;
 

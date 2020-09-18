@@ -30,7 +30,7 @@
 
 #import <Foundation/Foundation.h>
 
-#import <GPBRuntimeTypes.h>
+#import "GPBRuntimeTypes.h"
 
 NS_ASSUME_NONNULL_BEGIN
 

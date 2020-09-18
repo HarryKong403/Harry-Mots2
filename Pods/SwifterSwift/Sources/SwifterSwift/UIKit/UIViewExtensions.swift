@@ -59,7 +59,6 @@ public extension UIView {
 }
 
 // MARK: - Properties
-@available(iOS 10.0, *)
 public extension UIView {
 
     /// SwifterSwift: Border color of view; also inspectable from Storyboard.
@@ -113,10 +112,15 @@ public extension UIView {
     /// SwifterSwift: Check if view is in RTL format.
     var isRightToLeft: Bool {
         if #available(tvOS 10.0, *) {
-            return effectiveUserInterfaceLayoutDirection == .rightToLeft
+            if #available(iOS 10.0, *) {
+                return effectiveUserInterfaceLayoutDirection == .rightToLeft
+            } else {
+                // Fallback on earlier versions
+            }
         } else {
             return false
         }
+        return true
     }
 
     /// SwifterSwift: Take screenshot of view (if applicable).

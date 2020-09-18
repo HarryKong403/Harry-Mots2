@@ -10,7 +10,6 @@
 import CoreLocation
 
 // MARK: - Methods
-@available(iOS 10.0, *)
 public extension Array where Element: CLLocation {
 
     /// SwifterSwift: Calculates the sum of distances between each location in the array based on the curvature of the earth.

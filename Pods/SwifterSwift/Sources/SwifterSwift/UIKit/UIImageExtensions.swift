@@ -35,15 +35,6 @@ public extension UIImage {
 }
 
 // MARK: - Methods
-@available(iOS 10.0, *)
-@available(iOS 10.0, *)
-@available(iOS 10.0, *)
-@available(iOS 10.0, *)
-@available(iOS 10.0, *)
-@available(iOS 10.0, *)
-@available(iOS 10.0, *)
-@available(iOS 10.0, *)
-@available(iOS 10.0, *)
 public extension UIImage {
 
     /// SwifterSwift: Compressed UIImage from original UIImage.
@@ -113,6 +104,8 @@ public extension UIImage {
     ///
     /// - Parameter angle: The angle measurement by which to rotate the image.
     /// - Returns: A new image rotated by the given angle.
+    @available(iOS 10.0, *)
+    @available(iOS 10.0, *)
     @available(tvOS 10.0, watchOS 3.0, *)
     func rotated(by angle: Measurement<UnitAngle>) -> UIImage? {
         let radians = CGFloat(angle.converted(to: .radians).value)
