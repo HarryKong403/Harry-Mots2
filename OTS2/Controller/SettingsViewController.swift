@@ -205,7 +205,7 @@ class SettingsViewController: FormViewController {
             }
             <<< ButtonRow("Change password") {
                 $0.title = $0.tag
-                $0.presentationMode = .segueName(segueName: "changePassword", onDismiss: nil)
+                $0.presentationMode = .segueName(segueName: "ChangePassword", onDismiss: nil)
                 $0.hidden = Condition(booleanLiteral: AdminsEmail().value.isEmpty)
             }
             <<< LabelRow("Admin's email") {
@@ -218,5 +218,10 @@ class SettingsViewController: FormViewController {
     // MARK: - Status bar
     override var prefersStatusBarHidden: Bool {
         true
+    }
+    
+    // MARK: - Exit bar button
+    @IBAction func exitButton(sender: UIBarButtonItem) {
+        dismiss(animated: true, completion: nil)
     }
 }

@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		5DC1C935F50180B9FDF20B29 /* Pods_OTS2.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B6739745DF7EC08099544673 /* Pods_OTS2.framework */; };
 		8B0A9029251022BB0092855C /* Statistics.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B0A9027251022BB0092855C /* Statistics.storyboard */; };
+		8B250F6925156EC1006F0DFB /* ChangePasswordViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B250F6825156EC1006F0DFB /* ChangePasswordViewController.swift */; };
 		8B5850E32515459500FF6E5E /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8B5850E22515459500FF6E5E /* GoogleService-Info.plist */; };
 		8B65FD5725154C6700E5EC7F /* ChangeEmailController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B65FD5625154C6700E5EC7F /* ChangeEmailController.swift */; };
 		8B65FD5A25154C7400E5EC7F /* Settings.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B65FD5925154C7400E5EC7F /* Settings.storyboard */; };
@@ -50,6 +51,7 @@
 
 /* Begin PBXFileReference section */
 		8B0A9028251022BB0092855C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/OTS2/Storyboard/Base.lproj/Statistics.storyboard; sourceTree = "<group>"; };
+		8B250F6825156EC1006F0DFB /* ChangePasswordViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangePasswordViewController.swift; sourceTree = "<group>"; };
 		8B584FFC25153FC400FF6E5E /* OTS2.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OTS2.entitlements; sourceTree = "<group>"; };
 		8B5850E22515459500FF6E5E /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		8B65FD5625154C6700E5EC7F /* ChangeEmailController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangeEmailController.swift; sourceTree = "<group>"; };
@@ -179,6 +181,7 @@
 				8B86500E251409D100BB2FE8 /* StatisticsReportViewController.swift */,
 				8B92A9EB251432CF0065322F /* SignupViewController.swift */,
 				8B65FD5625154C6700E5EC7F /* ChangeEmailController.swift */,
+				8B250F6825156EC1006F0DFB /* ChangePasswordViewController.swift */,
 			);
 			path = Controller;
 			sourceTree = "<group>";
@@ -381,6 +384,7 @@
 				8B77C813250ADC520067F649 /* ScreenTableViewController.swift in Sources */,
 				8B77C7E7250A94900067F649 /* AppDelegate.swift in Sources */,
 				8B92AA7325146A3E0065322F /* Auxiliary.swift in Sources */,
+				8B250F6925156EC1006F0DFB /* ChangePasswordViewController.swift in Sources */,
 				8B77C818250ADD1C0067F649 /* InfoViewController.swift in Sources */,
 				8B77C80C250AAF0D0067F649 /* MP4ViewController.swift in Sources */,
 				8B65FD5725154C6700E5EC7F /* ChangeEmailController.swift in Sources */,

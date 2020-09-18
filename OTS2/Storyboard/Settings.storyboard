@@ -18,10 +18,17 @@
                         <viewLayoutGuide key="safeArea" id="2lV-82-ImE"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
-                    <navigationItem key="navigationItem" id="Ef5-tR-cfD"/>
+                    <navigationItem key="navigationItem" id="Ef5-tR-cfD">
+                        <barButtonItem key="leftBarButtonItem" title="Exit" id="nTP-8I-lxl">
+                            <connections>
+                                <action selector="exitButtonWithSender:" destination="yfl-yB-usR" id="jav-cy-GuF"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
                     <connections>
                         <segue destination="RQ6-EJ-pTy" kind="show" identifier="SignupViewController" id="cA8-7y-csb"/>
                         <segue destination="Kp0-ob-Dqh" kind="show" identifier="ChangeEmail" id="OUy-sR-t0X"/>
+                        <segue destination="ltG-Be-fJH" kind="show" identifier="ChangePassword" id="kWa-63-psO"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="8qk-3M-ujX" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -77,6 +84,22 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="TCC-Cd-BhW" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="651.5625" y="788.87262079062953"/>
+        </scene>
+        <!--Change Password View Controller-->
+        <scene sceneID="81Y-Uf-Qu5">
+            <objects>
+                <viewController id="ltG-Be-fJH" customClass="ChangePasswordViewController" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="aa8-fC-Xpl">
+                        <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="Ayl-7g-uJT"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="iV6-Vw-GJr"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="k4F-I5-6rt" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2123" y="1477"/>
         </scene>
     </scenes>
     <resources>

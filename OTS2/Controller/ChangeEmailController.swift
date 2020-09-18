@@ -52,5 +52,21 @@ class ChangeEmailController: FormViewController {
     
     private func changeEmail(email: String,with password: String) {
         
+        Auth.auth().signIn(withEmail: AdminsEmail().value, password: password) { (user, error) in
+            if error != nil {
+                Auxiliary.showMessage(title: "", body: "\(error!.localizedDescription)", theme: .error)
+                return
+            }
+            
+            // success
+            Auxiliary.showMessage(title: "Chenged email", body: "Your email has been changed.", theme: .success)
+            AdminsEmail().value = email
+            _ = self.navigationController?.popViewController(animated: true)
+        }
+    }
+    
+    // MARK: - Status bar
+    override var prefersStatusBarHidden: Bool {
+        true
     }
 }

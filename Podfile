@@ -1,29 +1,24 @@
-# Uncomment the next line to define a global platform for your project
- platform :ios, '10.0'
 
-target 'OTS2' do
-  # Comment the next line if you don't want to use dynamic frameworks
+ # source 'https://github.com/CocoaPods/Specs.git'
+  platform :ios, '13.0'
   use_frameworks!
 
-  pod 'Firebase/Analytics'
-  pod 'SVProgressHUD'
-  pod 'FirebaseInstanceID'
-  pod 'Eureka'
-  pod 'Firebase/Firestore'
-  pod 'Firebase/Auth'
-  pod 'Crashlytics'
-  pod 'SwifterSwift'
-  pod 'SwiftMessages'
-  pod 'TextAttributes'
-  pod 'EAIntroView'
-  pod 'EARestrictedScrollView'
-  pod 'Fabric'
-  # Pods for OTS2
-post_install do |installer|
-  installer.pods_project.targets.each do |target|
-    target.build_configurations.each do |config|
-      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '9.2'
-    end
+  target 'OTS2' do
+    
+    pod 'Firebase/Analytics'
+    pod 'Crashlytics'
+    pod 'EAIntroView'
+    pod 'EARestrictedScrollView'
+    pod 'Eureka'
+    pod 'Fabric'
+
+    pod 'Firebase/Firestore'
+    pod 'Firebase/Auth'
+    # pod 'FlatUIKit'
+
+    pod 'SVProgressHUD'
+    pod 'SwifterSwift'
+    pod 'SwiftMessages'
+    pod 'TextAttributes'
+    
   end
-end
-end
