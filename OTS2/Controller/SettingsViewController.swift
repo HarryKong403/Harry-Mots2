@@ -200,7 +200,7 @@ class SettingsViewController: FormViewController {
             
             <<< ButtonRow("Change email") {
                 $0.title = $0.tag
-                $0.presentationMode = .segueName(segueName: "changeEmail", onDismiss: nil)
+                $0.presentationMode = .segueName(segueName: "ChangeEmail", onDismiss: nil)
                 $0.hidden = Condition(booleanLiteral: AdminsEmail().value.isEmpty)
             }
             <<< ButtonRow("Change password") {

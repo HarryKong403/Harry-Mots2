@@ -32,7 +32,7 @@
 // included by any sources outside this library. The contents of this file are
 // subject to change at any time without notice.
 
-#import <GPBMessage.h>
+#import "GPBMessage.h"
 
 // TODO: Remove this import. Older generated code use the OSAtomic* apis,
 // so anyone that hasn't regenerated says building by having this. After
@@ -40,7 +40,7 @@
 // regenerated.
 #import <libkern/OSAtomic.h>
 
-#import <GPBBootstrap.h>
+#import "GPBBootstrap.h"
 
 typedef struct GPBMessage_Storage {
   uint32_t _has_storage_[0];

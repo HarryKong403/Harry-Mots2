@@ -16,8 +16,8 @@
 
 #import <Foundation/Foundation.h>
 
-#import "FIRAnalyticsConfiguration.h"///<.h>
-#import "FIRLoggerLevel.h"///<///<///<.h>
+#import <FIRAnalyticsConfiguration.h>///<.h>///<.h>
+#import <FIRLoggerLevel.h>///<.h>///<///<///<.h>
 
 NS_ASSUME_NONNULL_BEGIN
 

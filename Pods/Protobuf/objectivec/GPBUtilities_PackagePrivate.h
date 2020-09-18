@@ -30,7 +30,7 @@
 
 #import <Foundation/Foundation.h>
 
-#import <GPBUtilities.h>
+#import <GPBUtilities.h><GPBUtilities.h>
 
 #import <GPBDescriptor_PackagePrivate.h>
 

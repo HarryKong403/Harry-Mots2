@@ -86,47 +86,12 @@
                         <outlet property="welcomeButtonLowerContraints" destination="Vri-74-tBN" id="Ufg-XA-zKB"/>
                         <segue destination="1AA-lB-aRI" kind="presentation" identifier="ScreenTableViewController" modalPresentationStyle="fullScreen" id="M1h-us-SML"/>
                         <segue destination="W19-xN-GCE" kind="presentation" identifier="InfoViewController" modalPresentationStyle="fullScreen" id="W7z-P7-tFz"/>
-                        <segue destination="DZi-Q1-jmC" kind="presentation" identifier="SettingsViewController" modalPresentationStyle="fullScreen" id="wtB-sl-lJS"/>
+                        <segue destination="2Wm-Bf-gUo" kind="presentation" identifier="SettingsViewController" modalPresentationStyle="fullScreen" id="wtB-sl-lJS"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="oHp-bb-N2y" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="818.5546875" y="-12.298682284040995"/>
-        </scene>
-        <!--Settings View Controller-->
-        <scene sceneID="yUs-V8-BFB">
-            <objects>
-                <viewController id="yfl-yB-usR" customClass="SettingsViewController" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="cLl-mY-ixS">
-                        <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <viewLayoutGuide key="safeArea" id="2lV-82-ImE"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                    </view>
-                    <navigationItem key="navigationItem" id="Ef5-tR-cfD"/>
-                    <connections>
-                        <segue destination="RQ6-EJ-pTy" kind="show" identifier="SignupViewController" id="cA8-7y-csb"/>
-                    </connections>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="8qk-3M-ujX" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="1376.953125" y="788.87262079062953"/>
-        </scene>
-        <!--Signup View Controller-->
-        <scene sceneID="SQ8-QN-5Ly">
-            <objects>
-                <viewController id="RQ6-EJ-pTy" customClass="SignupViewController" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="6qi-ho-hQW">
-                        <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <viewLayoutGuide key="safeArea" id="bqz-Az-6KJ"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                    </view>
-                    <navigationItem key="navigationItem" id="7lb-gt-E3t"/>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="MhV-gO-F5N" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="2079" y="793"/>
         </scene>
         <!--Screen-->
         <scene sceneID="gRh-nO-ByG">
@@ -144,21 +109,11 @@
             </objects>
             <point key="canvasLocation" x="3052.44140625" y="616.6910688140556"/>
         </scene>
-        <!--Navigation Controller-->
-        <scene sceneID="B0h-mg-qcs">
+        <!--Settings-->
+        <scene sceneID="d4p-DR-abq">
             <objects>
-                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="DZi-Q1-jmC" sceneMemberID="viewController">
-                    <toolbarItems/>
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="l0C-sR-F0D">
-                        <rect key="frame" x="0.0" y="0.0" width="1024" height="50"/>
-                        <autoresizingMask key="autoresizingMask"/>
-                    </navigationBar>
-                    <nil name="viewControllers"/>
-                    <connections>
-                        <segue destination="yfl-yB-usR" kind="relationship" relationship="rootViewController" id="7Lo-JY-P8f"/>
-                    </connections>
-                </navigationController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="TCC-Cd-BhW" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <viewControllerPlaceholder storyboardName="Settings" id="2Wm-Bf-gUo" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="TAG-2p-WjI" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="651.5625" y="788.87262079062953"/>
         </scene>
@@ -168,9 +123,6 @@
         <image name="Motor Skills Screener 2" width="1576" height="2048"/>
         <systemColor name="labelColor">
             <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-        </systemColor>
-        <systemColor name="systemBackgroundColor">
-            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
     </resources>
 </document>
