@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+
+h2{
+    position: relative;
+    color: #111;
+    font-size: 1.143em;
+    font-weight: bold;
+    margin: 2em 0 1.5em;
+    padding: 0.5em 0.5em 0.5em 1.7em;
+    border-bottom: 3px solid #f4ad42;
+}
+
+h2:before{
+    content: "";
+    position: absolute;
+    background: #ffd89e;
+    top: 0;
+    left: 0.4em;
+    height: 12px;
+    width: 12px;
+    transform: rotate(45deg);
+    -moz-transform: rotate(45deg);
+    -webkit-transform: rotate(45deg);
+    -o-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+}
+
+h2:after{
+    content: "";
+    position: absolute;
+    background:#f4ad42;
+    top: 1.0em;
+    left: 0;
+    height: 8px;
+    width: 8px;
+    transform: rotate(15deg);
+    -moz-transform: rotate(15deg);
+    -webkit-transform: rotate(15deg);
+    -o-transform: rotate(15deg);
+    -ms-transform: rotate(15deg);
+}
+
+
+
+h3{
+    position: relative;
+    font-size: 1.143em;
+    font-weight: bold;
+    margin: 0 0 1.5em;
+    padding: 0.5em 0.5em 0.5em 2.0em;
+    border-bottom: 2px solid #B92A2C;
+}
+
+h3:before{
+    content: "□";
+    font-size: 200%;
+    position: absolute;
+    color: #ffd89e;
+    top: -0.8em;
+    left: 0.3em;
+    height: 12px;
+    width: 12px;
+}
+
+h3:after{
+    content: "□";
+    font-size: 200%;
+    position: absolute;
+    color: #f4ad42;
+    top: -0.5em;
+    left: 0;
+    height: 12px;
+    width: 12px;
+}
+
+
+
+</style>
+
+<style type="text/css" media="screen,print">
+    .break{
+        display: block;
+        clear: both;
+        page-break-after: always;
+    }
+</style>
+
+<style>
+    text {
+        font: 12px sans-serif;
+    }
+svg {
+    display: block;
+}
+
+</style>
+
+
+<title></title>
+
+<!-- Kathamo -->
+<link href="mail.css" rel="stylesheet">
+<link href="chartist.min.css" rel="stylesheet">
+<script type="text/javascript" src="chartist.min.js"></script>
+
+
+<link href="nv.d3.css" rel="stylesheet" type="text/css">
+<script type="text/javascript" src="d3.min.js"> </script>
+<script type="text/javascript" src="nv.d3.min.js"> </script>
+
+
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>SLP-Screener II Statistics Report</h1>
+    <h2>Generator Settings</h2>
+    <table class="table table-bordered" border="1">
+        <caption data-prefix="Generator Settings : ">Parameters you have selected at the previous page.</caption>
+        <thead>
+            <tr>
+                <th>Parameter</th>
+                <th>Value</th>
+            </tr>
+        </thead>
+        <tbody>
+            #GENERATOR_SETTINGS#
+        </tbody>
+    </table>
+
+    <h2>Result</h2>
+    <table class="table table-bordered" border="1">
+      <thead>
+          <tr>
+              <th>Entry</th>
+              <th>Value</th>
+          </tr>
+      </thead>
+      <tbody>
+          #RESULT#
+      </tbody>
+    </table>
+
+<!--    <div class="break"></div>-->
+    <h2>Graphs</h2>
+    #Graphs#
+    
+
+</div>
+</body>
+
+</html>
+
