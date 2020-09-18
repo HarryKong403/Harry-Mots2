@@ -112,15 +112,10 @@ public extension UIView {
     /// SwifterSwift: Check if view is in RTL format.
     var isRightToLeft: Bool {
         if #available(tvOS 10.0, *) {
-            if #available(iOS 10.0, *) {
-                return effectiveUserInterfaceLayoutDirection == .rightToLeft
-            } else {
-                // Fallback on earlier versions
-            }
+            return effectiveUserInterfaceLayoutDirection == .rightToLeft
         } else {
             return false
         }
-        return true
     }
 
     /// SwifterSwift: Take screenshot of view (if applicable).
