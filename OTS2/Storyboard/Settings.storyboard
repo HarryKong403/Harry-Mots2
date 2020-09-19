@@ -8,6 +8,22 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
+        <!--Statistics View Controller-->
+        <scene sceneID="YWP-aV-XAR">
+            <objects>
+                <viewController id="1li-pd-3cc" customClass="StatisticsViewController" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="DnG-18-SFy">
+                        <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="RGs-63-MzG"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="Tyk-U3-i24"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="BpZ-SQ-3Al" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1377" y="147"/>
+        </scene>
         <!--Settings View Controller-->
         <scene sceneID="yUs-V8-BFB">
             <objects>
@@ -29,6 +45,7 @@
                         <segue destination="RQ6-EJ-pTy" kind="show" identifier="SignupViewController" id="cA8-7y-csb"/>
                         <segue destination="Kp0-ob-Dqh" kind="show" identifier="ChangeEmail" id="OUy-sR-t0X"/>
                         <segue destination="ltG-Be-fJH" kind="show" identifier="ChangePassword" id="kWa-63-psO"/>
+                        <segue destination="1li-pd-3cc" kind="show" identifier="StatisticsSegue" id="6BI-EP-blA"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="8qk-3M-ujX" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>

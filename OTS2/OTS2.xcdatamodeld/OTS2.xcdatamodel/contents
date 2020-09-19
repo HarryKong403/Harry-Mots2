@@ -1,4 +1,47 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="1" systemVersion="11A491" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="true" userDefinedModelVersionIdentifier="">
-    <elements/>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="17192" systemVersion="19G2021" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="YES" userDefinedModelVersionIdentifier="">
+    <entity name="Answer" representedClassName=".Answer" syncable="YES">
+        <attribute name="button" optional="YES" attributeType="Transformable"/>
+        <attribute name="id" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="memo" optional="YES" attributeType="String"/>
+        <attribute name="result" optional="YES" attributeType="String"/>
+        <relationship name="data" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="ScreeningData" inverseName="answers" inverseEntity="ScreeningData"/>
+    </entity>
+    <entity name="ScreeningData" representedClassName=".ScreeningData" syncable="YES">
+        <attribute name="accuracy_for_category" optional="YES" attributeType="Transformable"/>
+        <attribute name="articulation_question_excluded" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="articulation_question_only" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="comprehension" optional="YES" attributeType="Decimal" defaultValueString="0.0"/>
+        <attribute name="date_of_birth" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="elapsed_time" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="elapsed_time_dic" optional="YES" attributeType="Transformable"/>
+        <attribute name="enthnicity" optional="YES" attributeType="String"/>
+        <attribute name="family_name" optional="YES" attributeType="String"/>
+        <attribute name="gender" optional="YES" attributeType="String"/>
+        <attribute name="grade" optional="YES" attributeType="String"/>
+        <attribute name="grammatical_question_excluded" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="hearing_result" optional="YES" attributeType="String"/>
+        <attribute name="hearing_test_date" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="YES" attributeType="String"/>
+        <attribute name="intelligibility" optional="YES" attributeType="Decimal" defaultValueString="0.0"/>
+        <attribute name="last_read_question_id" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="native_language" optional="YES" attributeType="String"/>
+        <attribute name="num_of_prompt_shown" optional="YES" attributeType="Transformable"/>
+        <attribute name="problem_solving" optional="YES" attributeType="Decimal" defaultValueString="0.0"/>
+        <attribute name="removed_categories_id" optional="YES" attributeType="Transformable"/>
+        <attribute name="room" optional="YES" attributeType="String"/>
+        <attribute name="screening_date" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="specialist_name" optional="YES" attributeType="String"/>
+        <attribute name="student_name" optional="YES" attributeType="String"/>
+        <attribute name="target_age" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="teachers_name" optional="YES" attributeType="String"/>
+        <attribute name="time_limit" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="vision_result" optional="YES" attributeType="String"/>
+        <attribute name="vision_test_date" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="answers" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Answer" inverseName="data" inverseEntity="Answer"/>
+    </entity>
+    <elements>
+        <element name="Answer" positionX="-63" positionY="-18" width="128" height="118"/>
+        <element name="ScreeningData" positionX="-54" positionY="18" width="128" height="508"/>
+    </elements>
 </model>
