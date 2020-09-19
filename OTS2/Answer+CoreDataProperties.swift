@@ -20,7 +20,7 @@ extension Answer {
     @NSManaged public var id: Int16
     @NSManaged public var memo: String?
     @NSManaged public var result: String?
-    @NSManaged public var button: NSObject?
+    @NSManaged public var button: AnyObject?
     @NSManaged public var data: ScreeningData?
 
 }
