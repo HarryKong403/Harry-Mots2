@@ -50,8 +50,8 @@ extension StatisticsViewController {
     func addTimePeriod(data: [ScreeningData]) {
 
         let dates = data.map { $0.screening_date }
-        let earliest_screening_dates = dates.min{ a, b in return a! < b! }
-        let latest_screening_dates = dates.max{ a, b in return a! < b! }
+        let earliest_screening_dates = dates.min{ a, b in return a < b }
+        let latest_screening_dates = dates.max{ a, b in return a < b }
 
         form +++ Section("Time period")
 
@@ -98,25 +98,25 @@ extension StatisticsViewController {
     func addStudentsName(data: [ScreeningData]) {
         var full_name = Set<String>()
 
-        data.filter { $0.student_name!.isEmpty && !$0.family_name!.isEmpty }.forEach {
+        data.filter { $0.student_name.isEmpty && !$0.family_name.isEmpty }.forEach {
             // Blank only the first name, enter only the last name
             let name = $0.family_name
-            full_name.insert(name!)
-            full_name_Dic[name!] = (firstname: "", lastname: name) as? (firstname: String, lastname: String)
+            full_name.insert(name)
+            full_name_Dic[name] = (firstname: "", lastname: name)
         }
 
-        data.filter { !$0.student_name!.isEmpty && $0.family_name!.isEmpty }.forEach {
+        data.filter { !$0.student_name.isEmpty && $0.family_name.isEmpty }.forEach {
             // Leave the last name blank, enter only the first name
             let name = $0.student_name
-            full_name.insert(name!)
-            full_name_Dic[name!] = (firstname: name, lastname: "") as? (firstname: String, lastname: String)
+            full_name.insert(name)
+            full_name_Dic[name] = (firstname: name, lastname: "")
         }
 
-        data.filter { !$0.student_name!.isEmpty && !$0.family_name!.isEmpty }.forEach {
+        data.filter { !$0.student_name.isEmpty && !$0.family_name.isEmpty }.forEach {
             // There are both
-            let name = "\($0.student_name!) \($0.family_name!)"
+            let name = "\($0.student_name) \($0.family_name)"
             full_name.insert(name)
-            full_name_Dic[name] = (firstname: $0.student_name, lastname: $0.family_name) as? (firstname: String, lastname: String)
+            full_name_Dic[name] = (firstname: $0.student_name, lastname: $0.family_name) 
         }
 
         form +++ Section("Student's name")
@@ -144,8 +144,8 @@ extension StatisticsViewController {
     func addCliniciansName(data: [ScreeningData]) {
         var clinician_name = Set<String>()
         for each in data {
-            if !each.specialist_name!.isEmpty {
-                clinician_name.insert(each.specialist_name!)
+            if !each.specialist_name.isEmpty {
+                clinician_name.insert(each.specialist_name)
             }
         }
 
@@ -175,8 +175,8 @@ extension StatisticsViewController {
     func addTeachersName(data: [ScreeningData]) {
         var teacher_name = Set<String>()
         for each in data {
-            if !each.teachers_name!.isEmpty {
-                teacher_name.insert(each.teachers_name!)
+            if !each.teachers_name.isEmpty {
+                teacher_name.insert(each.teachers_name)
             }
         }
 
@@ -207,8 +207,8 @@ extension StatisticsViewController {
     func addLocation(data: [ScreeningData]) {
         var location_name = Set<String>()
         for each in data {
-            if !each.room!.isEmpty {
-                location_name.insert(each.room!)
+            if !each.room.isEmpty {
+                location_name.insert(each.room)
             }
         }
 
@@ -241,7 +241,7 @@ extension StatisticsViewController {
         
         var earliest_date_of_birth = Date(year: 9999, month: 1, day: 1)
         for each in data {
-            if each.date_of_birth! < earliest_date_of_birth! {
+            if each.date_of_birth < earliest_date_of_birth! {
                 earliest_date_of_birth = each.date_of_birth
             }
         }
@@ -249,7 +249,7 @@ extension StatisticsViewController {
 
         var latest_date_of_birth = Date(year: 0, month: 1, day: 1)
         for each in data {
-            if each.date_of_birth! > latest_date_of_birth! {
+            if each.date_of_birth > latest_date_of_birth! {
                 latest_date_of_birth = each.date_of_birth
             }
         }
@@ -290,8 +290,8 @@ extension StatisticsViewController {
     func addGrade(data: [ScreeningData]) {
         var grade = Set<String>()
         for each in data {
-            if !each.grade!.isEmpty {
-                grade.insert(each.grade!)
+            if !each.grade.isEmpty {
+                grade.insert(each.grade)
             }
         }
 
@@ -326,8 +326,8 @@ extension StatisticsViewController {
     func addNativeLanguage(data: [ScreeningData]) {
         var native_languages = Set<String>()
         for each in data {
-            if !each.native_language!.isEmpty {
-                native_languages.insert(each.native_language!)
+            if !each.native_language.isEmpty {
+                native_languages.insert(each.native_language)
             }
         }
 
@@ -360,8 +360,8 @@ extension StatisticsViewController {
     func addEthnicity(data: [ScreeningData]) {
         var ethnicity = Set<String>()
         for each in data {
-            if !each.enthnicity!.isEmpty {
-                ethnicity.insert(each.enthnicity!)
+            if !each.enthnicity.isEmpty {
+                ethnicity.insert(each.enthnicity)
             }
         }
 

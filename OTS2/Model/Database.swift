@@ -173,7 +173,7 @@ final public class Database {
                     q.dependency = dependency
                 }
 
-                // ボタンを読み込む
+                // Load the button
                 for i in 1..<16 {
                     var b = Button()
                     if let picture = key["button\(i)"] {

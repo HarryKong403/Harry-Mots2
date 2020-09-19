@@ -38,10 +38,10 @@
         <attribute name="time_limit" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="vision_result" optional="YES" attributeType="String"/>
         <attribute name="vision_test_date" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
-        <relationship name="answers" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Answer" inverseName="data" inverseEntity="Answer"/>
+        <relationship name="answers" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Answer" inverseName="data" inverseEntity="Answer"/>
     </entity>
     <elements>
         <element name="Answer" positionX="-63" positionY="-18" width="128" height="118"/>
-        <element name="ScreeningData" positionX="-54" positionY="18" width="128" height="508"/>
+        <element name="ScreeningData" positionX="179.7421875" positionY="-556.3828125" width="128" height="508"/>
     </elements>
 </model>

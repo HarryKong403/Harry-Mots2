@@ -2,7 +2,7 @@
 //  ScreeningData+CoreDataClass.swift
 //  OTS2
 //
-//  Created by Avisa Poshtkouhi on 9/18/20.
+//  Created by Avisa Poshtkouhi on 9/19/20.
 //  Copyright © 2020 Avisa Poshtkouhi. All rights reserved.
 //
 //
@@ -13,7 +13,7 @@ import UIKit
 
 
 public class ScreeningData: NSManagedObject {
-
+    
     func initialize() {
         let uuid = CFUUIDCreate(nil)
         self.id = CFUUIDCreateString(nil, uuid) as String
@@ -44,55 +44,51 @@ public class ScreeningData: NSManagedObject {
         self.articulation_question_excluded = false
         self.articulation_question_only = false
 
-        self.elapsed_time_dic = Dictionary<String, Int>() as NSObject
+        self.elapsed_time_dic = Dictionary<String, Int>()
 
         self.enthnicity = ""
         self.native_language = ""
 
-        self.num_of_prompt_shown = Dictionary<Int, Int>() as NSObject
-
-        self.accuracy_for_category = Dictionary<Int, Double>() as AnyObject
-
-        self.removed_categories_id = Set<Int>() as AnyObject
+        self.num_of_prompt_shown = Dictionary<Int, Int>()
+        
+        self.accuracy_for_category = Dictionary<Int, Double>()
+        
+        self.removed_categories_id = Set<Int>()
     }
 
     func addAnswer(answer: Answer) {
         let items = self.mutableSetValue(forKey: "answers")
         items.add(answer)
     }
-
-
-
-    func numberOfResponse(categoryID: Int) -> (accuracy: Double?, answered: Int, passed: Int, total: Int) {
-        let question_ids = Database.instance.getQuestionIDs(forId: categoryID)
-
+    
+    func numberOfResponse(categoryId: Int) -> (accuracy: Double?, answered: Int, passed: Int, total: Int) {
+        
+        let question_ids = Database.instance.getQuestionIDs(forId: categoryId)
         var answered = 0
         var passed = 0
         let total = question_ids.count
-
-        let answer_set = answers as? Set<Answer>
-        guard answer_set?.count != 0 else
-        {
+        
+        let answers_set = answers as! Set<Answer>
+        guard answers_set.count != 0 else {
             return (nil, 0, 0, 0)
         }
-
-        let answers_for_category = answer_set?.filter{ question_ids.contains(Int($0.id)) }
-
-        answers_for_category!.forEach{
+        let answers_for_category = answers_set.filter{ question_ids.contains(Int(truncating: $0.id)) }
+        
+        answers_for_category.forEach{
             switch($0.result) {
             case "Passed":
                 answered += 1
                 passed += 1
-
+                
             case "Failed":
                 answered += 1
-
+                
             default:
                 break
-
+                
             }
         }
-
+        
         var accuracy: Double? = nil
 
         if answered != 0 {
@@ -101,61 +97,53 @@ public class ScreeningData: NSManagedObject {
 
         return (accuracy, answered, passed, total)
     }
-
-
-
+    
     func accuracy(categoryID: Int) -> Double? {
-        return numberOfResponse(categoryID: categoryID).accuracy
+        return numberOfResponse(categoryId: categoryID).accuracy
     }
-
+    
     // Updated correct answer rate by category
     func updateAccuracyForCategory()
     {
         Database.instance.loadAllQuestions()
         let questions = Database.instance.rspQuestions + Database.instance.grammarticalQuestions + Database.instance.articulationQuestions
-        
         var category_set = Set<Int>()
-
+        
         questions.forEach{
             category_set.insert($0.category_id)
         }
-
-       
-//        category_set.forEach{
-//            accuracy_for_category = accuracy(categoryID: $0)
-//        }
+        
+        category_set.forEach{
+            accuracy_for_category[$0] = accuracy(categoryID: $0)
+        }
     }
-
+    
     // Updated correct answer rate by category
     func updateAccuracyForCategoryIfNeeded()
     {
         Database.instance.loadAllQuestions()
         let questions = Database.instance.rspQuestions + Database.instance.grammarticalQuestions + Database.instance.articulationQuestions
-        var category_set: Set<Int>
-
-//        questions.forEach{
-//            category_set.insert($0.category_id)
-//        }
+        var category_set = Set<Int>()
+        
+        questions.forEach{
+            category_set.insert($0.category_id)
+        }
 
         // if it is true, it is not needed to update.
         var flag = true
-
-//        category_set.forEach{_ in
-//            if accuracy_for_category == nil
-//            {
-//                flag = false
-//            }
-//        }
-
+        
+        category_set.forEach{
+            if accuracy_for_category[$0] == nil
+            {
+                flag = false
+            }
+        }
+        
         if flag == false
         {
             updateAccuracyForCategory()
         }
     }
-
-
-
-
 
     //TODO: organize
 
@@ -180,18 +168,17 @@ public class ScreeningData: NSManagedObject {
         }
 
         let x = self.accuracyForStatisticsSub(rsp: rsp, grammartical: grammartical, articulation: articulation)
-
+        
         calculatedAccuracy[key] = x
 
         return calculatedAccuracy[key]
     }
 
 
-
     private func accuracyForStatisticsSub(rsp: Bool, grammartical: Bool, articulation: Bool) -> Double? {
-
+        
         Database.instance.loadAllQuestions()
-
+        
         var questions = [Question]()
         if rsp == true {
             questions += Database.instance.rspQuestions
@@ -202,22 +189,22 @@ public class ScreeningData: NSManagedObject {
         if rsp == true {
             questions += Database.instance.articulationQuestions
         }
-
+        
         var answered = 0
         var passed = 0
 
         // Question ID-only array
         let ids = questions.map{ $0.id }
-
+        
         // Answers only for the target question
         let answer_array = Array(answers as! Set<Answer>)
         guard answer_array.count != 0 else
         {
             return nil
         }
-
-        let aws = Array(answers as! Set<Answer>).filter{ ids.contains(Int($0.id)) }
-
+        
+        let aws = Array(answers as! Set<Answer>).filter{ ids.contains(Int(truncating: $0.id)) }
+        
         for answer in aws {
             if answer.result == "Passed" {
                 answered += 1
@@ -227,31 +214,30 @@ public class ScreeningData: NSManagedObject {
                 answered += 1
             }
         }
-
+        
         var accuracy: Double? = nil
-
+        
         if answered != 0 {
             accuracy = Double(passed) / Double(answered)
         }
-
+        
         // If it is not calculated, it is nil, and if it is invalid, it cannot be rewritten, so it remains nil.
         return accuracy
     }
-
 
 
     // (year, month, day)
 
     func age() -> (year: Int, month: Int, day: Int) {
         let calendar = Calendar.current
-
-        let fromDate = calendar.startOfDay(for: date_of_birth!)
-        let toDate = calendar.startOfDay(for: screening_date!)
+        
+        let fromDate = calendar.startOfDay(for: date_of_birth)
+        let toDate = calendar.startOfDay(for: screening_date)
         let difference = calendar.dateComponents([.day, .month, .year], from: fromDate, to: toDate)
         let y = difference.year!
         let m = difference.month!
         let d = difference.day!
-
+        
         return (y, m, d)
     }
 
@@ -294,8 +280,6 @@ public class ScreeningData: NSManagedObject {
     }
 
 
-
-
     func setAnswered(id: Int, judge: String) {
         if let answer = find_answer_by_question_id(id: id) {
             answer.result = judge
@@ -304,42 +288,37 @@ public class ScreeningData: NSManagedObject {
 
     func get_button_status(id: Int) -> [Int] {
         let answer = find_answer_by_question_id(id: id)
-        return (answer?.button)! as! [Int]
+        return (answer?.button)!
     }
 
     func set_button_status(id: Int, value: [Int]) {
         let answer = find_answer_by_question_id(id: id)
-        answer?.button = value as AnyObject
+        answer?.button = value
     }
 
 
     // QuestionID -> Answer?
     // If not found nil
     func find_answer_by_question_id(id: Int) -> Answer? {
-
+        
         let answer_set = answers as! Set<Answer>
-        let array = answer_set.filter{ Int($0.id) == id }
+        let array = answer_set.filter{ Int(truncating: $0.id) == id }
         let first_element = array.first
-
+        
         if let answer = first_element
         {
             return answer
         }
-
+        
         return nil
     }
 
     func getDuration() -> Int {
         var elapsed_time = 0
 
-        if let elapsed_time_dictionary = elapsed_time_dic {
-            for value in elapsed_time_dictionary.allValues {
-                elapsed_time += value as! Int
-            }
+        for value in elapsed_time_dic.values {
+            elapsed_time += value
         }
-//        for value in elapsed_time_dic!.values {
-//            elapsed_time += value
-//        }
 
         return elapsed_time
     }
@@ -348,13 +327,13 @@ public class ScreeningData: NSManagedObject {
     {
         let ageInt = age().year
         let ageString: String
-
+        
         if ageInt == 1 {
             ageString = "\(ageInt) year old"
         } else {
             ageString = "\(ageInt) years old"
         }
-
+        
         return ageString
     }
 }
@@ -406,16 +385,16 @@ final class ScreeningDataManager {
     }
 
     func load(id: String) -> ScreeningData? {
-
+        
         info = getData().filter{ $0.id == id }.first
         if let time_limit = info?.time_limit
         {
-            if !(0 <= Int(time_limit) && Int(time_limit) <= 999) {
-//                print("Illegal time limit（999Minutes）Fixed to")
+            if !(0 <= Int(truncating: time_limit) && Int(truncating: time_limit) <= 999) {
+//                print("不正なタイムリミットをunlimited（999分）に修正しました")
                 info!.time_limit = 999
             }
         }
-
+        
         return info
     }
 
@@ -434,9 +413,7 @@ final class ScreeningDataManager {
     func deleteAudio(data: ScreeningData) {
         let manager = FileManager.default
         let documentsPath = NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0]
-        let directory_path = documentsPath.stringByAppendingPathComponent(path: data.id!)
-        
-        
+        let directory_path = documentsPath.stringByAppendingPathComponent(path: data.id)
 
         if manager.fileExists(atPath: directory_path) {
 
@@ -472,8 +449,7 @@ final class ScreeningDataManager {
     func clear() {
         info = nil
     }
-
-
+    
+    
 }
-
 
