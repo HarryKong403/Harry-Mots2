@@ -17,13 +17,13 @@ extension ScreeningData {
         return NSFetchRequest<ScreeningData>(entityName: "ScreeningData")
     }
 
-    @NSManaged public var accuracy_for_category: NSObject?
+    @NSManaged public var accuracy_for_category: AnyObject?
     @NSManaged public var articulation_question_only: Bool
     @NSManaged public var articulation_question_excluded: Bool
     @NSManaged public var comprehension: NSDecimalNumber?
     @NSManaged public var date_of_birth: Date?
     @NSManaged public var elapsed_time: Int16
-    @NSManaged public var elapsed_time_dic: NSObject?
+    @NSManaged public var elapsed_time_dic: AnyObject?
     @NSManaged public var enthnicity: String?
     @NSManaged public var family_name: String?
     @NSManaged public var gender: String?
@@ -37,7 +37,7 @@ extension ScreeningData {
     @NSManaged public var native_language: String?
     @NSManaged public var num_of_prompt_shown: NSObject?
     @NSManaged public var problem_solving: NSDecimalNumber?
-    @NSManaged public var removed_categories_id: NSObject?
+    @NSManaged public var removed_categories_id: AnyObject?
     @NSManaged public var room: String?
     @NSManaged public var screening_date: Date?
     @NSManaged public var specialist_name: String?
