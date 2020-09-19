@@ -24,6 +24,7 @@
 		8B5850E32515459500FF6E5E /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8B5850E22515459500FF6E5E /* GoogleService-Info.plist */; };
 		8B65FD5725154C6700E5EC7F /* ChangeEmailController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B65FD5625154C6700E5EC7F /* ChangeEmailController.swift */; };
 		8B65FD5A25154C7400E5EC7F /* Settings.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B65FD5925154C7400E5EC7F /* Settings.storyboard */; };
+		8B718A6A2516AF860099E251 /* WeekDaysCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8B718A692516AF860099E251 /* WeekDaysCell.xib */; };
 		8B71A721250D56B200FA1CF2 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B71A720250D56B100FA1CF2 /* Constants.swift */; };
 		8B77C7E7250A94900067F649 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B77C7E6250A94900067F649 /* AppDelegate.swift */; };
 		8B77C7E9250A94900067F649 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B77C7E8250A94900067F649 /* SceneDelegate.swift */; };
@@ -56,7 +57,6 @@
 		8BA26D22250C0EF6009598CC /* Queue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA26D21250C0EF6009598CC /* Queue.swift */; };
 		8BA26D2D250C7E14009598CC /* splash.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 8BA26D2C250C7E14009598CC /* splash.mp4 */; };
 		8BABDEBD250ED5C9002D5B01 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BABDEBC250ED5C9002D5B01 /* Extensions.swift */; };
-		8BBEF73425167A5F00E03EA8 /* WeekDaysCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8BBEF73325167A5F00E03EA8 /* WeekDaysCell.xib */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -77,6 +77,7 @@
 		8B5850E22515459500FF6E5E /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		8B65FD5625154C6700E5EC7F /* ChangeEmailController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangeEmailController.swift; sourceTree = "<group>"; };
 		8B65FD5925154C7400E5EC7F /* Settings.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Settings.storyboard; sourceTree = "<group>"; };
+		8B718A692516AF860099E251 /* WeekDaysCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; name = WeekDaysCell.xib; path = "../../../slps2-master 1.56.28 PM/slps2/ViewControllers/WeekDaysCell.xib"; sourceTree = "<group>"; };
 		8B71A720250D56B100FA1CF2 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		8B77C7E3250A94900067F649 /* OTS2.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OTS2.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8B77C7E6250A94900067F649 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -111,7 +112,6 @@
 		8BA26D21250C0EF6009598CC /* Queue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Queue.swift; sourceTree = "<group>"; };
 		8BA26D2C250C7E14009598CC /* splash.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = splash.mp4; sourceTree = "<group>"; };
 		8BABDEBC250ED5C9002D5B01 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
-		8BBEF73325167A5F00E03EA8 /* WeekDaysCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = WeekDaysCell.xib; sourceTree = "<group>"; };
 		B6739745DF7EC08099544673 /* Pods_OTS2.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_OTS2.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		D563B7E2FC4F274D5952B2A1 /* Pods-OTS2.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OTS2.debug.xcconfig"; path = "Target Support Files/Pods-OTS2/Pods-OTS2.debug.xcconfig"; sourceTree = "<group>"; };
 		EC2FE9EC92186B0101584203 /* Pods-OTS2.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OTS2.release.xcconfig"; path = "Target Support Files/Pods-OTS2/Pods-OTS2.release.xcconfig"; sourceTree = "<group>"; };
@@ -226,10 +226,10 @@
 		8B77C800250A954B0067F649 /* View */ = {
 			isa = PBXGroup;
 			children = (
+				8B718A692516AF860099E251 /* WeekDaysCell.xib */,
 				8B92A9DA25142B1C0065322F /* MyStepperCell.swift */,
 				8B250FA72515CA1D006F0DFB /* CustomCells.swift */,
 				8B250FAA2515CC6E006F0DFB /* FloatLabelTextField.swift */,
-				8BBEF73325167A5F00E03EA8 /* WeekDaysCell.xib */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -346,7 +346,6 @@
 				8B9E9C852514032C00BF5C92 /* Statistics_Report.html in Resources */,
 				8BA26D14250BF9C6009598CC /* hope_to_see_you_some_day.mp3 in Resources */,
 				8BA26D1C250BFA22009598CC /* thank_you.mp3 in Resources */,
-				8BBEF73425167A5F00E03EA8 /* WeekDaysCell.xib in Resources */,
 				8BA26D1E250BFA32009598CC /* welcome_1.m4a in Resources */,
 				8BA26D2D250C7E14009598CC /* splash.mp4 in Resources */,
 				8BA26D18250BF9FC009598CC /* screener_title.mp3 in Resources */,
@@ -354,6 +353,7 @@
 				8B77C7F3250A94940067F649 /* Assets.xcassets in Resources */,
 				8BA26D16250BF9DA009598CC /* I'm beppe.m4a in Resources */,
 				8B65FD5A25154C7400E5EC7F /* Settings.storyboard in Resources */,
+				8B718A6A2516AF860099E251 /* WeekDaysCell.xib in Resources */,
 				8BA26D1A250BFA10009598CC /* SLP_screener_2.mp3 in Resources */,
 				8B77C7EE250A94900067F649 /* Main.storyboard in Resources */,
 			);
