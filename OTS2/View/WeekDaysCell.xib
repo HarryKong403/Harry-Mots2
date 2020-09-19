@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="17156" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17125"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="f5i-io-ElW" customClass="WeekDayCell" customModule="OTS2" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="44"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="f5i-io-ElW" id="YwB-7T-P7w">
+                <rect key="frame" x="0.0" y="0.0" width="414" height="44"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="fCb-7p-QAw">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="44"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="eo7-Na-pxP">
+                                <rect key="frame" x="0.0" y="0.0" width="59" height="44"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="YOL-7B-Ogx">
+                                        <rect key="frame" x="0.0" y="0.0" width="58.5" height="44"/>
+                                        <subviews>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="mfo-MU-y9P">
+                                                <rect key="frame" x="0.0" y="0.0" width="58.5" height="44"/>
+                                                <state key="normal" title="Son">
+                                                    <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                </state>
+                                                <connections>
+                                                    <action selector="dayTapped:" destination="-2" eventType="touchUpInside" id="jfH-8S-6NR"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="PoD-OT-WTc">
+                                        <rect key="frame" x="58.5" y="0.0" width="0.5" height="44"/>
+                                        <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="0.40000000000000002" id="1gn-3l-DOC"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                            </stackView>
+                            <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="bNb-ft-fku">
+                                <rect key="frame" x="59" y="0.0" width="59.5" height="44"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="szp-Ak-Bqi">
+                                        <rect key="frame" x="0.0" y="0.0" width="59" height="44"/>
+                                        <state key="normal" title="Mon">
+                                            <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </state>
+                                        <connections>
+                                            <action selector="dayTapped:" destination="-2" eventType="touchUpInside" id="vjT-gR-RIe"/>
+                                        </connections>
+                                    </button>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="LPe-kD-8uU">
+                                        <rect key="frame" x="59" y="0.0" width="0.5" height="44"/>
+                                        <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="0.40000000000000002" id="aM0-8t-omF"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                            </stackView>
+                            <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="M8C-WA-QbH">
+                                <rect key="frame" x="118.5" y="0.0" width="59" height="44"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wIO-m4-NGh">
+                                        <rect key="frame" x="0.0" y="0.0" width="58.5" height="44"/>
+                                        <state key="normal" title="Tue">
+                                            <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </state>
+                                        <connections>
+                                            <action selector="dayTapped:" destination="-2" eventType="touchUpInside" id="Li7-fI-KLa"/>
+                                        </connections>
+                                    </button>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="n75-ss-dBv">
+                                        <rect key="frame" x="58.5" y="0.0" width="0.5" height="44"/>
+                                        <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="0.40000000000000002" id="4rb-pZ-ii0"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                            </stackView>
+                            <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="i8w-j3-VWT">
+                                <rect key="frame" x="177.5" y="0.0" width="59" height="44"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Cnt-75-nY5">
+                                        <rect key="frame" x="0.0" y="0.0" width="58.5" height="44"/>
+                                        <state key="normal" title="Wed">
+                                            <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </state>
+                                        <connections>
+                                            <action selector="dayTapped:" destination="-2" eventType="touchUpInside" id="xhm-av-Ua1"/>
+                                        </connections>
+                                    </button>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Y0u-BE-xF1">
+                                        <rect key="frame" x="58.5" y="0.0" width="0.5" height="44"/>
+                                        <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="0.40000000000000002" id="wTK-mx-oDy"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                            </stackView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="1M7-sP-Yev">
+                                <rect key="frame" x="236.5" y="7" width="59" height="30"/>
+                                <state key="normal" title="Th">
+                                    <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </state>
+                                <connections>
+                                    <action selector="dayTapped:" destination="-2" eventType="touchUpInside" id="uSO-sh-0oN"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="pfR-Ta-SFj">
+                                <rect key="frame" x="295.5" y="7" width="59.5" height="30"/>
+                                <state key="normal" title="Fri">
+                                    <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </state>
+                                <connections>
+                                    <action selector="dayTapped:" destination="-2" eventType="touchUpInside" id="lYY-9E-AlJ"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dtF-cg-Ntq">
+                                <rect key="frame" x="355" y="7" width="59" height="30"/>
+                                <state key="normal" title="Sat">
+                                    <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </state>
+                                <connections>
+                                    <action selector="dayTapped:" destination="-2" eventType="touchUpInside" id="gyq-au-4FM"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                    </stackView>
+                </subviews>
+                <constraints>
+                    <constraint firstAttribute="bottom" secondItem="fCb-7p-QAw" secondAttribute="bottom" id="HhP-7V-y90"/>
+                    <constraint firstItem="fCb-7p-QAw" firstAttribute="top" secondItem="YwB-7T-P7w" secondAttribute="top" id="HxP-gz-Veq"/>
+                    <constraint firstItem="fCb-7p-QAw" firstAttribute="leading" secondItem="YwB-7T-P7w" secondAttribute="leading" id="INx-9H-xdb"/>
+                    <constraint firstAttribute="trailing" secondItem="fCb-7p-QAw" secondAttribute="trailing" id="psc-TZ-JnY"/>
+                </constraints>
+            </tableViewCellContentView>
+            <connections>
+                <outlet property="fridayButton" destination="pfR-Ta-SFj" id="Z9C-jB-bLe"/>
+                <outlet property="mondayButton" destination="szp-Ak-Bqi" id="LzM-Zf-UMT"/>
+                <outlet property="saturdayButton" destination="dtF-cg-Ntq" id="JIv-C3-e86"/>
+                <outlet property="sundayButton" destination="mfo-MU-y9P" id="kY6-Hb-GSu"/>
+                <outlet property="thursdayButton" destination="1M7-sP-Yev" id="mYl-se-VuD"/>
+                <outlet property="tuesdayButton" destination="wIO-m4-NGh" id="h4L-al-lTL"/>
+                <outlet property="wednesdayButton" destination="Cnt-75-nY5" id="lTE-NZ-Otd"/>
+            </connections>
+            <point key="canvasLocation" x="248" y="92"/>
+        </tableViewCell>
+    </objects>
+</document>

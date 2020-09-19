@@ -11,19 +11,39 @@ import Eureka
 class StatisticsViewController: FormViewController {
     
     // MARK: - Properties
-    let fullname_Dic = Dictionary<String, (firstname: String, lastname: String)>()
+    var full_name_Dic = Dictionary<String, (firstname: String, lastname: String)>()
+    let data = ScreeningDataManager.instance.getData()
     
     //MARK: - LifeCycle
     override func viewDidLoad() {
         super.viewDidLoad()
 
         navigationItem.title = "Statistics Report Generator"
-        // Do any additional setup after loading the view.
+        
+        addCategory(data: data)
+        addSpan(data: data)
+        addTimePeriod(data: data)
+        addExclusiveDays(data: data)
+        addStudentsName(data: data)
+        addCliniciansName(data: data)
+        addTeachersName(data: data)
+        addLocation(data: data)
+        addAgeRange(data: data)
+        addGrade(data: data)
+        addNativeLanguage(data: data)
+        addEthnicity(data: data)
+        addGender(data: data)
+        addGraphGeneration(data: data)
     }
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         Auxiliary.showScrollableNotice(time: 1)
+    }
+    
+    // MARK: - Actions
+    @objc func multipleSelectorDone(item: UIBarButtonItem) {
+        _ = navigationController?.popViewController(animated: true)
     }
 
     // MARK: - Status bar
