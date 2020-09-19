@@ -17,6 +17,10 @@
 		8B250F9C2515B72B006F0DFB /* Answer+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B250F982515B72B006F0DFB /* Answer+CoreDataClass.swift */; };
 		8B250F9D2515B72B006F0DFB /* Answer+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B250F992515B72B006F0DFB /* Answer+CoreDataProperties.swift */; };
 		8B250FA22515C3EB006F0DFB /* StringExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B250FA12515C3EB006F0DFB /* StringExtension.swift */; };
+		8B250FA52515C933006F0DFB /* StatisticsViewController+Row.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B250FA42515C933006F0DFB /* StatisticsViewController+Row.swift */; };
+		8B250FA82515CA1D006F0DFB /* CustomCells.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B250FA72515CA1D006F0DFB /* CustomCells.swift */; };
+		8B250FAB2515CC6E006F0DFB /* FloatLabelTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B250FAA2515CC6E006F0DFB /* FloatLabelTextField.swift */; };
+		8B250FAE2515D284006F0DFB /* GraphTitles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B250FAD2515D284006F0DFB /* GraphTitles.swift */; };
 		8B5850E32515459500FF6E5E /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8B5850E22515459500FF6E5E /* GoogleService-Info.plist */; };
 		8B65FD5725154C6700E5EC7F /* ChangeEmailController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B65FD5625154C6700E5EC7F /* ChangeEmailController.swift */; };
 		8B65FD5A25154C7400E5EC7F /* Settings.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B65FD5925154C7400E5EC7F /* Settings.storyboard */; };
@@ -52,6 +56,7 @@
 		8BA26D22250C0EF6009598CC /* Queue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA26D21250C0EF6009598CC /* Queue.swift */; };
 		8BA26D2D250C7E14009598CC /* splash.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 8BA26D2C250C7E14009598CC /* splash.mp4 */; };
 		8BABDEBD250ED5C9002D5B01 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BABDEBC250ED5C9002D5B01 /* Extensions.swift */; };
+		8BBEF73425167A5F00E03EA8 /* WeekDaysCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8BBEF73325167A5F00E03EA8 /* WeekDaysCell.xib */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -64,6 +69,10 @@
 		8B250F982515B72B006F0DFB /* Answer+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Answer+CoreDataClass.swift"; path = "OTS2/Answer+CoreDataClass.swift"; sourceTree = SOURCE_ROOT; };
 		8B250F992515B72B006F0DFB /* Answer+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Answer+CoreDataProperties.swift"; path = "OTS2/Answer+CoreDataProperties.swift"; sourceTree = SOURCE_ROOT; };
 		8B250FA12515C3EB006F0DFB /* StringExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringExtension.swift; sourceTree = "<group>"; };
+		8B250FA42515C933006F0DFB /* StatisticsViewController+Row.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatisticsViewController+Row.swift"; sourceTree = "<group>"; };
+		8B250FA72515CA1D006F0DFB /* CustomCells.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomCells.swift; sourceTree = "<group>"; };
+		8B250FAA2515CC6E006F0DFB /* FloatLabelTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatLabelTextField.swift; sourceTree = "<group>"; };
+		8B250FAD2515D284006F0DFB /* GraphTitles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraphTitles.swift; sourceTree = "<group>"; };
 		8B584FFC25153FC400FF6E5E /* OTS2.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OTS2.entitlements; sourceTree = "<group>"; };
 		8B5850E22515459500FF6E5E /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		8B65FD5625154C6700E5EC7F /* ChangeEmailController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangeEmailController.swift; sourceTree = "<group>"; };
@@ -102,6 +111,7 @@
 		8BA26D21250C0EF6009598CC /* Queue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Queue.swift; sourceTree = "<group>"; };
 		8BA26D2C250C7E14009598CC /* splash.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = splash.mp4; sourceTree = "<group>"; };
 		8BABDEBC250ED5C9002D5B01 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
+		8BBEF73325167A5F00E03EA8 /* WeekDaysCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = WeekDaysCell.xib; sourceTree = "<group>"; };
 		B6739745DF7EC08099544673 /* Pods_OTS2.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_OTS2.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		D563B7E2FC4F274D5952B2A1 /* Pods-OTS2.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OTS2.debug.xcconfig"; path = "Target Support Files/Pods-OTS2/Pods-OTS2.debug.xcconfig"; sourceTree = "<group>"; };
 		EC2FE9EC92186B0101584203 /* Pods-OTS2.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OTS2.release.xcconfig"; path = "Target Support Files/Pods-OTS2/Pods-OTS2.release.xcconfig"; sourceTree = "<group>"; };
@@ -190,6 +200,7 @@
 				8B65FD5625154C6700E5EC7F /* ChangeEmailController.swift */,
 				8B250F6825156EC1006F0DFB /* ChangePasswordViewController.swift */,
 				8B250F6E25157ED2006F0DFB /* StatisticsViewController.swift */,
+				8B250FA42515C933006F0DFB /* StatisticsViewController+Row.swift */,
 			);
 			path = Controller;
 			sourceTree = "<group>";
@@ -207,6 +218,7 @@
 				8B250F7A2515A247006F0DFB /* Database.swift */,
 				8B250F7D2515A2E4006F0DFB /* CSwiftV.swift */,
 				8B250FA12515C3EB006F0DFB /* StringExtension.swift */,
+				8B250FAD2515D284006F0DFB /* GraphTitles.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -215,6 +227,9 @@
 			isa = PBXGroup;
 			children = (
 				8B92A9DA25142B1C0065322F /* MyStepperCell.swift */,
+				8B250FA72515CA1D006F0DFB /* CustomCells.swift */,
+				8B250FAA2515CC6E006F0DFB /* FloatLabelTextField.swift */,
+				8BBEF73325167A5F00E03EA8 /* WeekDaysCell.xib */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -331,6 +346,7 @@
 				8B9E9C852514032C00BF5C92 /* Statistics_Report.html in Resources */,
 				8BA26D14250BF9C6009598CC /* hope_to_see_you_some_day.mp3 in Resources */,
 				8BA26D1C250BFA22009598CC /* thank_you.mp3 in Resources */,
+				8BBEF73425167A5F00E03EA8 /* WeekDaysCell.xib in Resources */,
 				8BA26D1E250BFA32009598CC /* welcome_1.m4a in Resources */,
 				8BA26D2D250C7E14009598CC /* splash.mp4 in Resources */,
 				8BA26D18250BF9FC009598CC /* screener_title.mp3 in Resources */,
@@ -395,6 +411,7 @@
 				8B92A9DE25142C7D0065322F /* GlobalSettings.swift in Sources */,
 				8B77C7F1250A94900067F649 /* OTS2.xcdatamodeld in Sources */,
 				8B71A721250D56B200FA1CF2 /* Constants.swift in Sources */,
+				8B250FAB2515CC6E006F0DFB /* FloatLabelTextField.swift in Sources */,
 				8B77C813250ADC520067F649 /* ScreenTableViewController.swift in Sources */,
 				8B77C7E7250A94900067F649 /* AppDelegate.swift in Sources */,
 				8B250FA22515C3EB006F0DFB /* StringExtension.swift in Sources */,
@@ -402,10 +419,13 @@
 				8B250F7B2515A247006F0DFB /* Database.swift in Sources */,
 				8B250F6925156EC1006F0DFB /* ChangePasswordViewController.swift in Sources */,
 				8B77C818250ADD1C0067F649 /* InfoViewController.swift in Sources */,
+				8B250FA52515C933006F0DFB /* StatisticsViewController+Row.swift in Sources */,
 				8B77C80C250AAF0D0067F649 /* MP4ViewController.swift in Sources */,
+				8B250FAE2515D284006F0DFB /* GraphTitles.swift in Sources */,
 				8B250F9A2515B72B006F0DFB /* ScreeningData+CoreDataClass.swift in Sources */,
 				8B250F9C2515B72B006F0DFB /* Answer+CoreDataClass.swift in Sources */,
 				8B65FD5725154C6700E5EC7F /* ChangeEmailController.swift in Sources */,
+				8B250FA82515CA1D006F0DFB /* CustomCells.swift in Sources */,
 				8B92A9DB25142B1C0065322F /* MyStepperCell.swift in Sources */,
 				8B250F6F25157ED2006F0DFB /* StatisticsViewController.swift in Sources */,
 				8B92A9D62514254E0065322F /* SettingsViewController.swift in Sources */,
