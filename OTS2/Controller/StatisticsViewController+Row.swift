@@ -27,7 +27,7 @@ extension StatisticsViewController {
                 lrow.selectableValue = option
                 lrow.value = ""
             }.cellSetup { cell, _ in
-                if let selectedIamge = UIImage(named: "selectedRectangle"), let unselectedImage = UIImage(named: "unselectedRectangle") {
+                if let selectedIamge = UIImage(named: "selectedRectangle")?.withTintColor(.black, renderingMode: .alwaysTemplate), let unselectedImage = UIImage(named: "unselectedRectangle")?.withTintColor(.black, renderingMode: .alwaysTemplate) {
                     cell.trueImage = selectedIamge
                     cell.falseImage = unselectedImage
                 }

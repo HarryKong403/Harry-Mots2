@@ -18,11 +18,56 @@
                         <viewLayoutGuide key="safeArea" id="RGs-63-MzG"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
-                    <navigationItem key="navigationItem" id="Tyk-U3-i24"/>
+                    <navigationItem key="navigationItem" id="Tyk-U3-i24">
+                        <barButtonItem key="rightBarButtonItem" title="Generate" id="hv4-9u-DTn">
+                            <connections>
+                                <action selector="generateReportWithSender:" destination="1li-pd-3cc" id="0dv-8r-kqB"/>
+                                <segue destination="6Ih-AM-9DE" kind="show" identifier="GenerateStatisticsReport" id="Tck-5h-ceT"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="BpZ-SQ-3Al" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1377" y="147"/>
+        </scene>
+        <!--Statistics Report View Controller-->
+        <scene sceneID="fgM-v8-keU">
+            <objects>
+                <viewController id="6Ih-AM-9DE" customClass="StatisticsReportViewController" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="4QM-w4-oXO">
+                        <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <wkWebView contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="nLd-J1-KRb">
+                                <rect key="frame" x="48" y="98" width="928" height="1200"/>
+                                <color key="backgroundColor" red="0.36078431370000003" green="0.38823529410000002" blue="0.4039215686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <wkWebViewConfiguration key="configuration">
+                                    <audiovisualMediaTypes key="mediaTypesRequiringUserActionForPlayback" none="YES"/>
+                                    <wkPreferences key="preferences"/>
+                                </wkWebViewConfiguration>
+                            </wkWebView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="0au-pM-K1I"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="nLd-J1-KRb" firstAttribute="top" secondItem="0au-pM-K1I" secondAttribute="top" constant="48" id="Oqd-QQ-qHy"/>
+                            <constraint firstItem="0au-pM-K1I" firstAttribute="bottom" secondItem="nLd-J1-KRb" secondAttribute="bottom" constant="48" id="TXZ-C1-NUI"/>
+                            <constraint firstItem="0au-pM-K1I" firstAttribute="trailing" secondItem="nLd-J1-KRb" secondAttribute="trailing" constant="48" id="ra9-lu-nJ3"/>
+                            <constraint firstItem="nLd-J1-KRb" firstAttribute="leading" secondItem="0au-pM-K1I" secondAttribute="leading" constant="48" id="seM-bg-f7f"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="amS-5m-CkE">
+                        <barButtonItem key="rightBarButtonItem" title="Mail" id="RMX-tv-wm8"/>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="mailBarButton" destination="RMX-tv-wm8" id="5D8-O4-7Aw"/>
+                        <outlet property="webView" destination="nLd-J1-KRb" id="CLI-ry-BSg"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="tE4-7t-h1Y" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2045.5078124999998" y="148.90190336749632"/>
         </scene>
         <!--Settings View Controller-->
         <scene sceneID="yUs-V8-BFB">

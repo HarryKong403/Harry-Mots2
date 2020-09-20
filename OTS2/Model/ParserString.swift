@@ -21,7 +21,7 @@ extension String {
 }
 
 // MARK: Parser
-public class CSwiftV {
+public class ParserString {
     
     /// The number of columns in the data
     private let columnCount: Int
@@ -38,7 +38,7 @@ public class CSwiftV {
     /// - Parameter headers: The array of headers from the file. If not included, it will be populated with the ones from the first line
     
     public init(with string: String, separator: String = ",", headers: [String]? = nil) {
-        var parsedLines = CSwiftV.records(from: string.replacingOccurrences(of: "\r\n", with: "\n")).map { CSwiftV.cells(forRow: $0, separator: separator) }
+        var parsedLines = ParserString.records(from: string.replacingOccurrences(of: "\r\n", with: "\n")).map { ParserString.cells(forRow: $0, separator: separator) }
         self.headers = headers ?? parsedLines.removeFirst()
         rows = parsedLines
         columnCount = self.headers.count
@@ -68,7 +68,7 @@ public class CSwiftV {
     /// - Parameter forRow: The string corresponding to a row of the data matrix
     /// - Parameter separator: The string that delimites the cells or fields inside the row. Defaults to ","
     internal static func cells(forRow string: String, separator: String = ",") -> [String] {
-        return CSwiftV.split(separator, string: string).map { element in
+        return ParserString.split(separator, string: string).map { element in
             if let first = element.first, let last = element.last , first == "\"" && last == "\"" {
                 let range = element.index(after: element.startIndex) ..< element.index(before: element.endIndex)
                 return String(element[range])
@@ -81,11 +81,12 @@ public class CSwiftV {
     /// - Parameter forRow: The string corresponding the whole data
     /// - Attention: Assumes "\n" as row delimiter, needs to filter string for "\r\n" first
     internal static func records(from string: String) -> [String] {
-        return CSwiftV.split("\n", string: string).filter { $0.isNotEmptyOrWhitespace }
+        return ParserString.split("\n", string: string).filter { $0.isNotEmptyOrWhitespace }
     }
     
     /// Tries to preserve the parity between open and close characters for different formats. Analizes the escape character count to do so
     private static func split(_ separator: String, string: String) -> [String] {
+        
         func oddNumberOfQuotes(_ string: String) -> Bool {
             return string.components(separatedBy: "\"").count % 2 == 0
         }

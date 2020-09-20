@@ -2,7 +2,7 @@
 //  ScreeningData+CoreDataClass.swift
 //  OTS2
 //
-//  Created by Avisa Poshtkouhi on 9/19/20.
+//  Created by Avisa Poshtkouhi on 9/18/20.
 //  Copyright © 2020 Avisa Poshtkouhi. All rights reserved.
 //
 //
@@ -13,7 +13,6 @@ import UIKit
 
 
 public class ScreeningData: NSManagedObject {
-    
     func initialize() {
         let uuid = CFUUIDCreate(nil)
         self.id = CFUUIDCreateString(nil, uuid) as String
@@ -60,19 +59,23 @@ public class ScreeningData: NSManagedObject {
         let items = self.mutableSetValue(forKey: "answers")
         items.add(answer)
     }
-    
-    func numberOfResponse(categoryId: Int) -> (accuracy: Double?, answered: Int, passed: Int, total: Int) {
-        
-        let question_ids = Database.instance.getQuestionIDs(forId: categoryId)
+
+
+
+    func numberOfResponse(categoryID: Int) -> (accuracy: Double?, answered: Int, passed: Int, total: Int) {
+        let question_ids = Database.instance.getQuestionIDs(forId: categoryID)
+
         var answered = 0
         var passed = 0
         let total = question_ids.count
-        
-        let answers_set = answers as! Set<Answer>
-        guard answers_set.count != 0 else {
+
+        let answer_set = answers as! Set<Answer>
+        guard answer_set.count != 0 else
+        {
             return (nil, 0, 0, 0)
         }
-        let answers_for_category = answers_set.filter{ question_ids.contains(Int(truncating: $0.id)) }
+        
+        let answers_for_category = answer_set.filter{ question_ids.contains(Int(truncating: $0.id)) }
         
         answers_for_category.forEach{
             switch($0.result) {
@@ -88,7 +91,7 @@ public class ScreeningData: NSManagedObject {
                 
             }
         }
-        
+
         var accuracy: Double? = nil
 
         if answered != 0 {
@@ -97,9 +100,11 @@ public class ScreeningData: NSManagedObject {
 
         return (accuracy, answered, passed, total)
     }
-    
+
+
+
     func accuracy(categoryID: Int) -> Double? {
-        return numberOfResponse(categoryId: categoryID).accuracy
+        return numberOfResponse(categoryID: categoryID).accuracy
     }
     
     // Updated correct answer rate by category
@@ -117,7 +122,7 @@ public class ScreeningData: NSManagedObject {
             accuracy_for_category[$0] = accuracy(categoryID: $0)
         }
     }
-    
+
     // Updated correct answer rate by category
     func updateAccuracyForCategoryIfNeeded()
     {
@@ -144,6 +149,10 @@ public class ScreeningData: NSManagedObject {
             updateAccuracyForCategory()
         }
     }
+
+
+
+
 
     //TODO: organize
 
@@ -173,6 +182,7 @@ public class ScreeningData: NSManagedObject {
 
         return calculatedAccuracy[key]
     }
+
 
 
     private func accuracyForStatisticsSub(rsp: Bool, grammartical: Bool, articulation: Bool) -> Double? {
@@ -224,6 +234,7 @@ public class ScreeningData: NSManagedObject {
         // If it is not calculated, it is nil, and if it is invalid, it cannot be rewritten, so it remains nil.
         return accuracy
     }
+
 
 
     // (year, month, day)
@@ -278,6 +289,8 @@ public class ScreeningData: NSManagedObject {
 
         return result
     }
+
+
 
 
     func setAnswered(id: Int, judge: String) {
