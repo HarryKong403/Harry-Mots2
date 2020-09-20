@@ -86,9 +86,8 @@ final public class Database {
 
         let path: String = Bundle.main.path(forResource: "slps2", ofType: "csv")!
         let text = try? String(contentsOfFile: path, encoding: String.Encoding.utf8)
-        let csv = CSwiftV(with: text!)
+        let csv = ParserString(with: text!)
         if let keyRows = csv.keyedRows {
-
 
             for key in keyRows {
                 var q = Question()

@@ -45,6 +45,23 @@ class StatisticsViewController: FormViewController {
     @objc func multipleSelectorDone(item: UIBarButtonItem) {
         _ = navigationController?.popViewController(animated: true)
     }
+    
+    // MARK: - Navigation
+    @IBAction func generateReport(sender: UIBarButtonItem) {
+        if data.isEmpty {
+            Auxiliary.showMessage(title: "Error", body: "Recent screening data is needed to generate a report.")
+        } else {
+            performSegue(withIdentifier: "GenerateStatisticsReport", sender: nil)
+        }
+    }
+    
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "GenerateStatisticsReport" {
+            if let nextPage = segue.destination as? StatisticsReportViewController {
+                
+            }
+        }
+    }
 
     // MARK: - Status bar
     override var prefersStatusBarHidden: Bool {
