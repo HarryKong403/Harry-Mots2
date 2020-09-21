@@ -1,5 +1,5 @@
 //
-//  CSwiftV.swift
+//  ParserString.swift
 //  OTS2
 //
 //  Created by Avisa Poshtkouhi on 9/18/20.
@@ -99,8 +99,8 @@ public class ParserString {
                 continue
             }
             merged.removeLast()
-            let lastElem = record + separator + newString
-            merged.append(lastElem)
+            let lastElement = record + separator + newString
+            merged.append(lastElement)
         }
         return merged
     }

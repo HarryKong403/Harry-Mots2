@@ -216,9 +216,9 @@ class LanguageValue {
     }
 }
 
-// MARK: - 最後に入力したプロフィール (Last entered profile)
+// MARK: -  (Last entered profile)
 
-class 最後に入力したプロフィール {
+class lastEnteredProfile {
     var value: Dictionary<String, String> {
         get {
             let ud = UserDefaults.standard

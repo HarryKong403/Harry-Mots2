@@ -466,28 +466,28 @@ final public class Database {
 }
 
 
-// MARK: - カテゴリを選んで問題をピックアップするルーチンはここ
+// MARK: - Here is the routine to select a category and pick up the problem
 
 extension Database {
-    // カテゴリごとの出題数を求める
+    // Find the number of questions for each category
 
     func updateSelectedQuestionsOfCategory() -> Dictionary<Int, Int> {
         var dict = Dictionary<Int, Int>()
 
 
-        // 問題数 : selected_category_id のカテゴリの問題数の合計
-        // min( 1.0, Double(time_limit) / Double(total) ) を計算する
-        // この結果を使って、選択されたカテゴリの出題数を決める
-        // 問題の比率、たとえば0.5なら2問に1問（最低1問）選ばれる
-        //TODO: 必要がないのに何度も計算されている
+        // The number of questions : selected_category_id Total number of questions in the category
+        // min( 1.0, Double(time_limit) / Double(total) ) To calculate
+        // Use this result to determine the number of questions in the selected category
+        // If the ratio of questions, for example 0.5, is selected, 1 in 2 questions (at least 1 question)
+        //TODO: It is calculated many times even though it is not necessary
 
         let total = totalDuration()
 
-        // 各カテゴリからピックアップする問題の割合
+        // Percentage of problems picked up from each category
         let pickUpPercentage = min(1.0, Double(time_limit * 60) / Double(total))
 
         for (key, value) in getCategoryList() {
-            // 出題する？
+            // Ask questions？
             if (selected_category_id.contains(key)) {
                 dict[key] = Int(ceil(pickUpPercentage * Double(value.num)))
             }
@@ -568,8 +568,8 @@ extension Database {
         // clear
         selected_category_id = Set<Int>()
         for (key, value) in categoryInfo {
-            // numが0とは？
-            // ageフィルタされてカテゴリに属する問題数が0である
+            // num is 0？
+            // age The number of questions that are filtered and belong to the category is 0
             if (value.num != 0) {
                 selected_category_id.insert(key)
             }
@@ -578,14 +578,14 @@ extension Database {
 
 
     func getTitle(id: Int) -> String {
-        // Dictionary<ID, そのカテゴリの問題数>
+        // Dictionary<ID, Number of questions in that category>
         let dict = updateSelectedQuestionsOfCategory()
 
         var title = ""
 
         let list = getCategoryList()
         if let category = list[id] {
-            // 出題する？
+            // Ask questions？
             if (selected_category_id.contains(id)) {
                 if let selected_num_of_questions = dict[id] {
                     title = category.category_name + " - \(selected_num_of_questions) / \(category.num)"
@@ -613,8 +613,8 @@ extension Database {
     }
 
 
-    // selected_category_id にある問題数を数える
-    // 単位は秒
+    // selected_category_id Count the number of problems in
+    // The unit is seconds
 
     func totalDuration() -> Int {
         if total_duration == 0 {
