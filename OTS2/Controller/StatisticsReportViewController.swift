@@ -17,6 +17,10 @@ class StatisticsReportViewController: UIViewController, MFMailComposeViewControl
     // MARK: - Outlets
     @IBOutlet var mailBarButton: UIBarButtonItem!
     @IBOutlet var webView: WKWebView!
+    
+    // MARK: - properties
+    var composer = StatisticsReportComposer()
+    var model = StatisticsReportModel()
 
     // MARK: - Lifecycle
     override func viewDidLoad() {

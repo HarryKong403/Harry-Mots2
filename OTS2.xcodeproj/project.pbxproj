@@ -62,6 +62,7 @@
 		8BA26D22250C0EF6009598CC /* Queue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA26D21250C0EF6009598CC /* Queue.swift */; };
 		8BA26D2D250C7E14009598CC /* splash.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 8BA26D2C250C7E14009598CC /* splash.mp4 */; };
 		8BABDEBD250ED5C9002D5B01 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BABDEBC250ED5C9002D5B01 /* Extensions.swift */; };
+		8BBCAA8F2519370E007F2AF2 /* ScreeningDataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BBCAA8E2519370E007F2AF2 /* ScreeningDataManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -122,6 +123,7 @@
 		8BA26D21250C0EF6009598CC /* Queue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Queue.swift; sourceTree = "<group>"; };
 		8BA26D2C250C7E14009598CC /* splash.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = splash.mp4; sourceTree = "<group>"; };
 		8BABDEBC250ED5C9002D5B01 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
+		8BBCAA8E2519370E007F2AF2 /* ScreeningDataManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningDataManager.swift; sourceTree = "<group>"; };
 		B6739745DF7EC08099544673 /* Pods_OTS2.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_OTS2.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		D563B7E2FC4F274D5952B2A1 /* Pods-OTS2.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OTS2.debug.xcconfig"; path = "Target Support Files/Pods-OTS2/Pods-OTS2.debug.xcconfig"; sourceTree = "<group>"; };
 		EC2FE9EC92186B0101584203 /* Pods-OTS2.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OTS2.release.xcconfig"; path = "Target Support Files/Pods-OTS2/Pods-OTS2.release.xcconfig"; sourceTree = "<group>"; };
@@ -229,6 +231,7 @@
 				8B250F7A2515A247006F0DFB /* Database.swift */,
 				8B250F7D2515A2E4006F0DFB /* ParserString.swift */,
 				8B250FA12515C3EB006F0DFB /* StringExtension.swift */,
+				8BBCAA8E2519370E007F2AF2 /* ScreeningDataManager.swift */,
 				8B250FAD2515D284006F0DFB /* GraphTitles.swift */,
 				8B77F4662517E4B700AECF05 /* StatisticsReportModel.swift */,
 			);
@@ -445,6 +448,7 @@
 				8B65FD5725154C6700E5EC7F /* ChangeEmailController.swift in Sources */,
 				8B250FA82515CA1D006F0DFB /* CustomCells.swift in Sources */,
 				8B92A9DB25142B1C0065322F /* MyStepperCell.swift in Sources */,
+				8BBCAA8F2519370E007F2AF2 /* ScreeningDataManager.swift in Sources */,
 				8B250F6F25157ED2006F0DFB /* StatisticsViewController.swift in Sources */,
 				8B77F4672517E4B700AECF05 /* StatisticsReportModel.swift in Sources */,
 				8B77F46A2517F66F00AECF05 /* DateExtension.swift in Sources */,
