@@ -145,11 +145,45 @@
                         <outlet property="seven_eight_age_label" destination="f4p-92-eZZ" id="zG7-h6-87l"/>
                         <outlet property="ten_age_label" destination="Qb6-ac-LQ7" id="VSh-JF-cw5"/>
                         <outlet property="two_three_age_label" destination="TJs-zZ-yyz" id="3m8-86-5Pv"/>
+                        <segue destination="sdh-xO-vL8" kind="show" identifier="ShowTimeLimit" id="mhg-he-Iv5"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="JbT-AD-nOo" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="2952.5390625" y="-60.175695461200583"/>
+        </scene>
+        <!--Select time limit-->
+        <scene sceneID="RtL-lh-pYq">
+            <objects>
+                <viewController id="sdh-xO-vL8" customClass="SelectTimeLimitViewController" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="TIo-Yp-3hg">
+                        <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Select time limit" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Pnp-1U-KlZ">
+                                <rect key="frame" x="203.5" y="150" width="617" height="112"/>
+                                <fontDescription key="fontDescription" name="PingFangHK-Medium" family="PingFang HK" pointSize="80"/>
+                                <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <stackView opaque="NO" contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="TRA-mj-Lcq">
+                                <rect key="frame" x="412" y="358" width="200" height="110"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="NND-z2-Gq2"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Pnp-1U-KlZ" firstAttribute="leading" secondItem="NND-z2-Gq2" secondAttribute="leading" constant="203.5" id="BHo-k6-n2X"/>
+                            <constraint firstItem="NND-z2-Gq2" firstAttribute="trailing" secondItem="Pnp-1U-KlZ" secondAttribute="trailing" constant="203.5" id="Gct-97-r2W"/>
+                            <constraint firstItem="Pnp-1U-KlZ" firstAttribute="top" secondItem="NND-z2-Gq2" secondAttribute="top" constant="100" id="WU7-R2-RJd"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Select time limit" id="UF8-uS-Frd"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="nJi-uy-DqN" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3611.7187499999995" y="-56.222547584187403"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="jHa-Mc-xY7">

@@ -24,6 +24,7 @@
 		8B71A721250D56B200FA1CF2 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B71A720250D56B100FA1CF2 /* Constants.swift */; };
 		8B7788FC251A74C600CC9DDC /* ScreenTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7788FB251A74C600CC9DDC /* ScreenTableViewController.swift */; };
 		8B7788FF251A84EC00CC9DDC /* AgeRangeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7788FE251A84EC00CC9DDC /* AgeRangeViewController.swift */; };
+		8B778902251A8D2900CC9DDC /* SelectTimeLimitViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B778901251A8D2900CC9DDC /* SelectTimeLimitViewController.swift */; };
 		8B77C7E7250A94900067F649 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B77C7E6250A94900067F649 /* AppDelegate.swift */; };
 		8B77C7E9250A94900067F649 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B77C7E8250A94900067F649 /* SceneDelegate.swift */; };
 		8B77C7EE250A94900067F649 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B77C7EC250A94900067F649 /* Main.storyboard */; };
@@ -93,6 +94,7 @@
 		8B71A720250D56B100FA1CF2 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		8B7788FB251A74C600CC9DDC /* ScreenTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ScreenTableViewController.swift; path = OTS2/Controller/Settings/ScreenTableViewController.swift; sourceTree = SOURCE_ROOT; };
 		8B7788FE251A84EC00CC9DDC /* AgeRangeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgeRangeViewController.swift; sourceTree = "<group>"; };
+		8B778901251A8D2900CC9DDC /* SelectTimeLimitViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectTimeLimitViewController.swift; sourceTree = "<group>"; };
 		8B77C7E3250A94900067F649 /* OTS2.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OTS2.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8B77C7E6250A94900067F649 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		8B77C7E8250A94900067F649 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -188,6 +190,7 @@
 			children = (
 				8B7788FB251A74C600CC9DDC /* ScreenTableViewController.swift */,
 				8B7788FE251A84EC00CC9DDC /* AgeRangeViewController.swift */,
+				8B778901251A8D2900CC9DDC /* SelectTimeLimitViewController.swift */,
 			);
 			path = MainScreen;
 			sourceTree = "<group>";
@@ -499,6 +502,7 @@
 				8B77C818250ADD1C0067F649 /* InfoViewController.swift in Sources */,
 				8BBCAD9325197D9F007F2AF2 /* CustomPrintPageRenderer.swift in Sources */,
 				8B250FA52515C933006F0DFB /* StatisticsViewController+Row.swift in Sources */,
+				8B778902251A8D2900CC9DDC /* SelectTimeLimitViewController.swift in Sources */,
 				8BBCAD9F25198426007F2AF2 /* StatisticsReportComposer+Numbers.swift in Sources */,
 				8B77C80C250AAF0D0067F649 /* MP4ViewController.swift in Sources */,
 				8B250FAE2515D284006F0DFB /* GraphTitles.swift in Sources */,

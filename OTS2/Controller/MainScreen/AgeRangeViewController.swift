@@ -25,8 +25,14 @@ class AgeRangeViewController: UIViewController {
 
     @IBAction func button_presses(sender: UIButton) {
         
-        let selectTimeLimitVC = UIViewController()
-        navigationController?.pushViewController(selectTimeLimitVC)
+        performSegue(withIdentifier: "ShowTimeLimit", sender: nil)
+        
+    }
+    
+    
+    // MARK: Status bar
+    override var prefersStatusBarHidden: Bool {
+        true
     }
 
 }
