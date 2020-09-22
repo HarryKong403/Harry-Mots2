@@ -85,7 +85,7 @@ class StatisticsReportViewController: UIViewController, MFMailComposeViewControl
 
     @IBAction func sendMail(_ sender: UIBarButtonItem) {
         
-        composer.exportHTMLContentToPDF(webView: webView)
+//        composer.exportHTMLContentToPDF(webView: webView)
         
         if MFMailComposeViewController.canSendMail() {
             let mailComposeViewController = MFMailComposeViewController()

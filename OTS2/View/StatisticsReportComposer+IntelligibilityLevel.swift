@@ -15,7 +15,7 @@ extension StatisticsReportComposer {
 
         let omit = "<p>Not generated.</p><br />"
 
-        guard let value = model.graphGeneration[11] else {
+        guard let value = model.graph_generation[11] else {
             return omit
         }
 
@@ -106,7 +106,7 @@ extension StatisticsReportComposer {
             keys.append(key)
 
             for each in dic[key]! {
-                let intelligibility = Inttruncating: (each.intelligibility)
+                let intelligibility = Int(truncating: each.intelligibility)
                 if 1 <= intelligibility && intelligibility <= 10 {
                     sum += intelligibility
                     count += 1
@@ -167,7 +167,7 @@ extension StatisticsReportComposer {
             keys.append(key)
 
             for each in dic[key]! {
-                let problem_solving = Inttruncating: (each.problem_solving)
+                let problem_solving = Int(truncating: each.problem_solving)
                 if 1 <= problem_solving && problem_solving <= 10 {
                     sum += problem_solving
                     count += 1
@@ -224,7 +224,7 @@ extension StatisticsReportComposer {
             keys.append(key)
 
             for each in dic[key]! {
-                let comprehension = Inttruncating: (each.comprehension)
+                let comprehension = Int(truncating: each.comprehension)
                 if 1 <= comprehension && comprehension <= 10 {
                     sum += comprehension
                     count += 1
@@ -281,7 +281,7 @@ extension StatisticsReportComposer {
             keys.append(key)
 
             for each in dic[key]! {
-                let problem_solving = Inttruncating: (each.problem_solving)
+                let problem_solving = Int(truncating: each.problem_solving)
                 if 1 <= problem_solving && problem_solving <= 10 {
                     sum += problem_solving
                     count += 1
