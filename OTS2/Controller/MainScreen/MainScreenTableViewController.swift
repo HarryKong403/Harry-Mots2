@@ -1,14 +1,14 @@
 //
-//  ScreenTableViewController.swift
+//  MainScreenTableViewController.swift
 //  OTS2
 //
-//  Created by Avisa Poshtkouhi on 9/10/20.
+//  Created by Avisa Poshtkouhi on 9/22/20.
 //  Copyright © 2020 Avisa Poshtkouhi. All rights reserved.
 //
 
 import UIKit
 
-class ScreenTableViewController: UITableViewController {
+class MainScreenTableViewController: UITableViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
