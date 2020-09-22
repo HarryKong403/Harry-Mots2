@@ -50,6 +50,43 @@ class StatisticsReportComposer: NSObject {
             results += percentageOfChildrenWhoExceedTheStandard(model: model)
             results += averageValue(model: model)
             results += median(model: model)
+            
+            HTMLContent = HTMLContent.replacingOccurrences(of: "#GENERATOR_SETTINGS#", with: generator_settings)
+            HTMLContent = HTMLContent.replacingOccurrences(of: "#RESULT#", with: results)
+
+            GraphTitles.sort()
+            let placeholder = GraphTitles.getPlaceholders()
+            HTMLContent = HTMLContent.replacingOccurrences(of: "#Graphs#", with: placeholder)
+
+            let functions = [
+                1: self.Graph1,
+                2: self.Graph2,
+                3: self.Graph3,
+                4: self.Graph4,
+                5: self.Graph5,
+                6: self.Graph6,
+                7: self.Graph7,
+                8: self.Graph8,
+                9: self.Graph9,
+                10: self.Graph10,
+                11: self.Graph11,
+                12: self.Graph12,
+                13: self.Graph13,
+                14: self.Graph14,
+                15: self.Graph15,
+                16: self.Graph16,
+                17: self.Graph17,
+                18: self.Graph18,
+                19: self.Graph19,
+                20: self.Graph20,
+                21: self.Graph21,
+                22: self.Graph22,
+                23: self.Graph23,
+                24: self.Graph24,
+                25: self.Graph25,
+                26: self.Graph26,
+                27: self.Graph27
+            ]
 
             
         } catch {
