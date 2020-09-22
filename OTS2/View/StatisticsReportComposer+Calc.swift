@@ -379,4 +379,28 @@ extension StatisticsReportComposer {
 
         return generator_settings
     }
+    
+    internal func median(model: StatisticsReportModel) -> String {
+        var generator_settings = ""
+
+        generator_settings += "<tr>\n"
+        generator_settings += "<td>Median</td>\n"
+
+        let data = getData(model: model)
+
+        let scores = data.compactMap({(value: ScreeningData) -> Double? in value.accuracyForStatistics(rsp: model.include_receptive_expressive_language, grammartical: model.include_grammatical_question, articulation: model.include_articulation)
+        }).map { $0 * 100 }.sorted()
+
+        if scores.count != 0 {
+            let index = Int(Double(scores.count) / 2.0)
+
+            generator_settings += "<td>\(NSString(format: "%.1f", scores[index])) %</td>\n"
+        } else {
+            generator_settings += "<td>No data</td>\n"
+        }
+
+
+        return generator_settings
+    }
+
 }

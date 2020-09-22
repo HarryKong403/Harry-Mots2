@@ -63,6 +63,15 @@
 		8BA26D2D250C7E14009598CC /* splash.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 8BA26D2C250C7E14009598CC /* splash.mp4 */; };
 		8BABDEBD250ED5C9002D5B01 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BABDEBC250ED5C9002D5B01 /* Extensions.swift */; };
 		8BBCAA8F2519370E007F2AF2 /* ScreeningDataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BBCAA8E2519370E007F2AF2 /* ScreeningDataManager.swift */; };
+		8BBCAD8625197B33007F2AF2 /* StatisticsReportComposer+Graph.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BBCAD8525197B33007F2AF2 /* StatisticsReportComposer+Graph.swift */; };
+		8BBCAD8A25197B9B007F2AF2 /* StatisticsReportComposer+NV3D.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BBCAD8925197B9B007F2AF2 /* StatisticsReportComposer+NV3D.swift */; };
+		8BBCAD8D25197C41007F2AF2 /* StatisticsReportComposer+SpanGraph.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BBCAD8C25197C41007F2AF2 /* StatisticsReportComposer+SpanGraph.swift */; };
+		8BBCAD9025197D0C007F2AF2 /* StatisticsReportComposer+AgeGraph.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BBCAD8F25197D0C007F2AF2 /* StatisticsReportComposer+AgeGraph.swift */; };
+		8BBCAD9325197D9F007F2AF2 /* CustomPrintPageRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BBCAD9225197D9F007F2AF2 /* CustomPrintPageRenderer.swift */; };
+		8BBCAD962519821B007F2AF2 /* StatisticsReportComposer+IntelligibilityLevel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BBCAD952519821B007F2AF2 /* StatisticsReportComposer+IntelligibilityLevel.swift */; };
+		8BBCAD99251982FC007F2AF2 /*  StatisticsReportComposer+EthnicityGraph.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BBCAD98251982FC007F2AF2 /*  StatisticsReportComposer+EthnicityGraph.swift */; };
+		8BBCAD9C251983C4007F2AF2 /* StatisticsReportComposer+AverageScore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BBCAD9B251983C4007F2AF2 /* StatisticsReportComposer+AverageScore.swift */; };
+		8BBCAD9F25198426007F2AF2 /* StatisticsReportComposer+Numbers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BBCAD9E25198426007F2AF2 /* StatisticsReportComposer+Numbers.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -124,6 +133,15 @@
 		8BA26D2C250C7E14009598CC /* splash.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = splash.mp4; sourceTree = "<group>"; };
 		8BABDEBC250ED5C9002D5B01 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
 		8BBCAA8E2519370E007F2AF2 /* ScreeningDataManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningDataManager.swift; sourceTree = "<group>"; };
+		8BBCAD8525197B33007F2AF2 /* StatisticsReportComposer+Graph.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatisticsReportComposer+Graph.swift"; sourceTree = "<group>"; };
+		8BBCAD8925197B9B007F2AF2 /* StatisticsReportComposer+NV3D.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatisticsReportComposer+NV3D.swift"; sourceTree = "<group>"; };
+		8BBCAD8C25197C41007F2AF2 /* StatisticsReportComposer+SpanGraph.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatisticsReportComposer+SpanGraph.swift"; sourceTree = "<group>"; };
+		8BBCAD8F25197D0C007F2AF2 /* StatisticsReportComposer+AgeGraph.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatisticsReportComposer+AgeGraph.swift"; sourceTree = "<group>"; };
+		8BBCAD9225197D9F007F2AF2 /* CustomPrintPageRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomPrintPageRenderer.swift; sourceTree = "<group>"; };
+		8BBCAD952519821B007F2AF2 /* StatisticsReportComposer+IntelligibilityLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatisticsReportComposer+IntelligibilityLevel.swift"; sourceTree = "<group>"; };
+		8BBCAD98251982FC007F2AF2 /*  StatisticsReportComposer+EthnicityGraph.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = " StatisticsReportComposer+EthnicityGraph.swift"; sourceTree = "<group>"; };
+		8BBCAD9B251983C4007F2AF2 /* StatisticsReportComposer+AverageScore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatisticsReportComposer+AverageScore.swift"; sourceTree = "<group>"; };
+		8BBCAD9E25198426007F2AF2 /* StatisticsReportComposer+Numbers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatisticsReportComposer+Numbers.swift"; sourceTree = "<group>"; };
 		B6739745DF7EC08099544673 /* Pods_OTS2.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_OTS2.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		D563B7E2FC4F274D5952B2A1 /* Pods-OTS2.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OTS2.debug.xcconfig"; path = "Target Support Files/Pods-OTS2/Pods-OTS2.debug.xcconfig"; sourceTree = "<group>"; };
 		EC2FE9EC92186B0101584203 /* Pods-OTS2.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OTS2.release.xcconfig"; path = "Target Support Files/Pods-OTS2/Pods-OTS2.release.xcconfig"; sourceTree = "<group>"; };
@@ -247,6 +265,15 @@
 				8B250FAA2515CC6E006F0DFB /* FloatLabelTextField.swift */,
 				8B77F4632517E25D00AECF05 /* StatisticsReportComposer.swift */,
 				8B77F46D251807E800AECF05 /* StatisticsReportComposer+Calc.swift */,
+				8BBCAD8525197B33007F2AF2 /* StatisticsReportComposer+Graph.swift */,
+				8BBCAD8925197B9B007F2AF2 /* StatisticsReportComposer+NV3D.swift */,
+				8BBCAD8C25197C41007F2AF2 /* StatisticsReportComposer+SpanGraph.swift */,
+				8BBCAD8F25197D0C007F2AF2 /* StatisticsReportComposer+AgeGraph.swift */,
+				8BBCAD9225197D9F007F2AF2 /* CustomPrintPageRenderer.swift */,
+				8BBCAD952519821B007F2AF2 /* StatisticsReportComposer+IntelligibilityLevel.swift */,
+				8BBCAD98251982FC007F2AF2 /*  StatisticsReportComposer+EthnicityGraph.swift */,
+				8BBCAD9B251983C4007F2AF2 /* StatisticsReportComposer+AverageScore.swift */,
+				8BBCAD9E25198426007F2AF2 /* StatisticsReportComposer+Numbers.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -426,6 +453,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8BBCAD8A25197B9B007F2AF2 /* StatisticsReportComposer+NV3D.swift in Sources */,
+				8BBCAD8D25197C41007F2AF2 /* StatisticsReportComposer+SpanGraph.swift in Sources */,
+				8BBCAD99251982FC007F2AF2 /*  StatisticsReportComposer+EthnicityGraph.swift in Sources */,
 				8B92A9DE25142C7D0065322F /* GlobalSettings.swift in Sources */,
 				8B77F4642517E25D00AECF05 /* StatisticsReportComposer.swift in Sources */,
 				8B77C7F1250A94900067F649 /* OTS2.xcdatamodeld in Sources */,
@@ -440,16 +470,21 @@
 				8B77F4522517D3AF00AECF05 /* ScreeningData+CoreDataClass.swift in Sources */,
 				8B250F6925156EC1006F0DFB /* ChangePasswordViewController.swift in Sources */,
 				8B77C818250ADD1C0067F649 /* InfoViewController.swift in Sources */,
+				8BBCAD9325197D9F007F2AF2 /* CustomPrintPageRenderer.swift in Sources */,
 				8B250FA52515C933006F0DFB /* StatisticsViewController+Row.swift in Sources */,
+				8BBCAD9F25198426007F2AF2 /* StatisticsReportComposer+Numbers.swift in Sources */,
 				8B77C80C250AAF0D0067F649 /* MP4ViewController.swift in Sources */,
 				8B250FAE2515D284006F0DFB /* GraphTitles.swift in Sources */,
 				8B77F4422517D39000AECF05 /* Answer+CoreDataClass.swift in Sources */,
 				8B77F4492517D3A200AECF05 /* ScreeningData+CoreDataProperties 11.11.44 AM.swift in Sources */,
+				8BBCAD9C251983C4007F2AF2 /* StatisticsReportComposer+AverageScore.swift in Sources */,
 				8B65FD5725154C6700E5EC7F /* ChangeEmailController.swift in Sources */,
 				8B250FA82515CA1D006F0DFB /* CustomCells.swift in Sources */,
+				8BBCAD8625197B33007F2AF2 /* StatisticsReportComposer+Graph.swift in Sources */,
 				8B92A9DB25142B1C0065322F /* MyStepperCell.swift in Sources */,
 				8BBCAA8F2519370E007F2AF2 /* ScreeningDataManager.swift in Sources */,
 				8B250F6F25157ED2006F0DFB /* StatisticsViewController.swift in Sources */,
+				8BBCAD9025197D0C007F2AF2 /* StatisticsReportComposer+AgeGraph.swift in Sources */,
 				8B77F4672517E4B700AECF05 /* StatisticsReportModel.swift in Sources */,
 				8B77F46A2517F66F00AECF05 /* DateExtension.swift in Sources */,
 				8B77F4612517DA7000AECF05 /* StatisticsReportViewController.swift in Sources */,
@@ -457,6 +492,7 @@
 				8B250F7E2515A2E4006F0DFB /* ParserString.swift in Sources */,
 				8BA26D22250C0EF6009598CC /* Queue.swift in Sources */,
 				8B92A9EC251432CF0065322F /* SignupViewController.swift in Sources */,
+				8BBCAD962519821B007F2AF2 /* StatisticsReportComposer+IntelligibilityLevel.swift in Sources */,
 				8BABDEBD250ED5C9002D5B01 /* Extensions.swift in Sources */,
 				8B77C7E9250A94900067F649 /* SceneDelegate.swift in Sources */,
 				8B77F43D2517D38400AECF05 /* Answer+CoreDataProperties 11.11.50 AM.swift in Sources */,
