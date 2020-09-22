@@ -3,11 +3,12 @@
     <device id="ipad12_9rounded" orientation="portrait" layout="fullscreen" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17125"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--Screen Table View Controller-->
+        <!--Recent Screening Data-->
         <scene sceneID="8Lc-NK-x7s">
             <objects>
                 <tableViewController id="C3c-YB-Rsl" customClass="ScreenTableViewController" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
@@ -30,11 +31,125 @@
                             <outlet property="delegate" destination="C3c-YB-Rsl" id="Yb5-6W-vDj"/>
                         </connections>
                     </tableView>
-                    <navigationItem key="navigationItem" id="KwJ-iP-ULQ"/>
+                    <navigationItem key="navigationItem" title="Recent Screening Data" id="KwJ-iP-ULQ">
+                        <barButtonItem key="rightBarButtonItem" title="new" id="zih-5b-3tn">
+                            <connections>
+                                <segue destination="R3m-4a-v5F" kind="show" identifier="ShowAgeRange" id="mR0-fS-Qcx"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="ug8-Ye-qM8" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="2303.3203125" y="-61.054172767203511"/>
+        </scene>
+        <!--Select Age Range-->
+        <scene sceneID="KGu-O9-ucb">
+            <objects>
+                <viewController id="R3m-4a-v5F" customClass="AgeRangeViewController" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="hNg-4m-Mof">
+                        <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Select Age Range" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2n0-y2-2Nq">
+                                <rect key="frame" x="174" y="150" width="676" height="112"/>
+                                <fontDescription key="fontDescription" name="PingFangHK-Medium" family="PingFang HK" pointSize="80"/>
+                                <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="50" translatesAutoresizingMaskIntoConstraints="NO" id="bQo-Fm-RRW">
+                                <rect key="frame" x="174" y="412" width="698" height="250"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="100" translatesAutoresizingMaskIntoConstraints="NO" id="tV2-tL-rkf">
+                                        <rect key="frame" x="99" y="0.0" width="500" height="100"/>
+                                        <subviews>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="TJs-zZ-yyz">
+                                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="100" id="766-A4-nge"/>
+                                                    <constraint firstAttribute="height" constant="100" id="C1U-mm-TBY"/>
+                                                </constraints>
+                                                <state key="normal" image="age2-4"/>
+                                                <connections>
+                                                    <action selector="button_pressesWithSender:" destination="R3m-4a-v5F" eventType="touchUpInside" id="sbj-QY-S2l"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6C0-Zp-2uU">
+                                                <rect key="frame" x="200" y="0.0" width="100" height="100"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="100" id="o1u-or-IPT"/>
+                                                    <constraint firstAttribute="width" constant="100" id="tVZ-j4-A22"/>
+                                                </constraints>
+                                                <state key="normal" image="Age5-6"/>
+                                                <connections>
+                                                    <action selector="button_pressesWithSender:" destination="R3m-4a-v5F" eventType="touchUpInside" id="rMy-qb-0IR"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" tag="2" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="f4p-92-eZZ">
+                                                <rect key="frame" x="400" y="0.0" width="100" height="100"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="100" id="2fF-i3-zw2"/>
+                                                    <constraint firstAttribute="width" constant="100" id="KYM-ab-5Cf"/>
+                                                </constraints>
+                                                <state key="normal" image="Age7_8"/>
+                                                <connections>
+                                                    <action selector="button_pressesWithSender:" destination="R3m-4a-v5F" eventType="touchUpInside" id="tTY-V1-cPX"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="150" translatesAutoresizingMaskIntoConstraints="NO" id="F41-zs-A6Z">
+                                        <rect key="frame" x="174" y="150" width="350" height="100"/>
+                                        <subviews>
+                                            <button opaque="NO" tag="3" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="2il-SE-212">
+                                                <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="100" id="9GP-zK-3yI"/>
+                                                    <constraint firstAttribute="height" constant="100" id="SbV-8q-uCI"/>
+                                                </constraints>
+                                                <state key="normal" image="Age9"/>
+                                                <connections>
+                                                    <action selector="button_pressesWithSender:" destination="R3m-4a-v5F" eventType="touchUpInside" id="N4Q-sa-Sef"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" tag="4" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Qb6-ac-LQ7">
+                                                <rect key="frame" x="250" y="0.0" width="100" height="100"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="100" id="m9d-BQ-kY4"/>
+                                                    <constraint firstAttribute="height" constant="100" id="sxa-gb-ArQ"/>
+                                                </constraints>
+                                                <state key="normal" image="Age10"/>
+                                                <connections>
+                                                    <action selector="button_pressesWithSender:" destination="R3m-4a-v5F" eventType="touchUpInside" id="1OY-8c-P31"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="YI5-GI-GPM"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="YI5-GI-GPM" firstAttribute="trailing" secondItem="bQo-Fm-RRW" secondAttribute="trailing" constant="152" id="JA8-Vl-fDh"/>
+                            <constraint firstItem="bQo-Fm-RRW" firstAttribute="leading" secondItem="YI5-GI-GPM" secondAttribute="leading" constant="174" id="btr-IS-Zet"/>
+                            <constraint firstItem="2n0-y2-2Nq" firstAttribute="top" secondItem="YI5-GI-GPM" secondAttribute="top" constant="100" id="dCa-TQ-LbC"/>
+                            <constraint firstItem="bQo-Fm-RRW" firstAttribute="top" secondItem="2n0-y2-2Nq" secondAttribute="bottom" constant="150" id="ie8-sG-wJ7"/>
+                            <constraint firstItem="2n0-y2-2Nq" firstAttribute="centerX" secondItem="hNg-4m-Mof" secondAttribute="centerX" id="pIo-gW-RVg"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Select Age Range" id="99Y-kj-M5t"/>
+                    <connections>
+                        <outlet property="four_five_age_label" destination="6C0-Zp-2uU" id="NxW-WT-0Ni"/>
+                        <outlet property="nine_age_label" destination="2il-SE-212" id="4wt-kF-v3b"/>
+                        <outlet property="seven_eight_age_label" destination="f4p-92-eZZ" id="zG7-h6-87l"/>
+                        <outlet property="ten_age_label" destination="Qb6-ac-LQ7" id="VSh-JF-cw5"/>
+                        <outlet property="two_three_age_label" destination="TJs-zZ-yyz" id="3m8-86-5Pv"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="JbT-AD-nOo" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2952.5390625" y="-60.175695461200583"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="jHa-Mc-xY7">
@@ -56,6 +171,11 @@
         </scene>
     </scenes>
     <resources>
+        <image name="Age10" width="425.66665649414062" height="425.66665649414062"/>
+        <image name="Age5-6" width="425.66665649414062" height="425.66665649414062"/>
+        <image name="Age7_8" width="425.66665649414062" height="425.66665649414062"/>
+        <image name="Age9" width="425.66665649414062" height="425.66665649414062"/>
+        <image name="age2-4" width="425.66665649414062" height="425.66665649414062"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
