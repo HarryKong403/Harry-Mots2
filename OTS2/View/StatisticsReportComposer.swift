@@ -88,12 +88,82 @@ class StatisticsReportComposer: NSObject {
                 27: self.Graph27
             ]
 
+            // 1. Sort and number by graph title -> GraphTitles.graphs
+            // 2. Get graph titles in sorted numerical order -> $0.key
+            // 3. Look at the dictionary and get the ID from the graph title（1, 2, 3, 4....）
+            // 4. original Look at the original numbers（functionNumber）を得る
+            // 5. functionNumberからグラフ関数を得る
             
+            let graphArray = GraphTitles.getArray()
+            graphArray.forEach {
+                let graphTitleToBeShown = $0.key
+                let value = GraphTitles.graphs[graphTitleToBeShown]!
+
+                let functionNumber = GraphTitles.original[graphTitleToBeShown]!
+                
+                if let graphFunc = functions[functionNumber] {
+                    let title = "<h3>Graph \(value) \(graphTitleToBeShown)</h3>\n"
+                    let graph = graphFunc(model)
+                    let g = title + graph
+                    
+                    HTMLContent = HTMLContent.replacingOccurrences(of: "#Graph \(value)#", with: g)
+                }
+            }
+
+            // The HTML code is ready.
+            return HTMLContent
+
         } catch {
-            
+            print("Unable to open and use HTML template files.")
         }
+
         return nil
     }
+    
+    func exportHTMLContentToPDF(webView: WKWebView) {
+        let printPageRenderer = CustomPrintPageRenderer()
+
+        //        let printFormatter = UIMarkupTextPrintFormatter(markupText: HTMLContent)
+        let printFormatter = webView.viewPrintFormatter()
+        printPageRenderer.addPrintFormatter(printFormatter, startingAtPageAt: 0)
+
+        let pdfData = drawPDFUsingPrintPageRenderer(printPageRenderer: printPageRenderer)
+
+        pdf_filename = NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0].appendingFormat("/report.pdf")
+        pdfData?.write(toFile: pdf_filename, atomically: true)
+
+    }
+
+
+    func exportHTMLContentToPDF2(HTMLContent: String) {
+        let printPageRenderer = CustomPrintPageRenderer()
+
+        let printFormatter = UISimpleTextPrintFormatter(text: HTMLContent)
+        printPageRenderer.addPrintFormatter(printFormatter, startingAtPageAt: 0)
+
+        let pdfData = drawPDFUsingPrintPageRenderer(printPageRenderer: printPageRenderer)
+
+        pdf_filename = NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0].appendingFormat("/report.pdf")
+        
+        pdfData?.write(toFile: pdf_filename, atomically: true)
+
+    }
+
+
+    func drawPDFUsingPrintPageRenderer(printPageRenderer: UIPrintPageRenderer) -> NSData! {
+        let data = NSMutableData()
+
+        UIGraphicsBeginPDFContextToData(data, CGRect.zero, nil)
+
+        for i in 0..<printPageRenderer.numberOfPages {
+            UIGraphicsBeginPDFPage()
+            printPageRenderer.drawPage(at: i, in: UIGraphicsGetPDFContextBounds())
+        }
+        
+        UIGraphicsEndPDFContext()
+        return data
+    }
+
     
     func getData(model: StatisticsReportModel) -> [ScreeningData] {
         if let data = data {

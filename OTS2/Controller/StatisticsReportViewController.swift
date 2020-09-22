@@ -30,7 +30,7 @@ class StatisticsReportViewController: UIViewController, MFMailComposeViewControl
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        
+        showHUD()
     }
     
     
