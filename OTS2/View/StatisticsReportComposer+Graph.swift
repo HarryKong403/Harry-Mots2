@@ -13,7 +13,7 @@ extension StatisticsReportComposer {
 
         let omit = "<p>Not generated.</p><br />"
 
-        guard let value = model.graphGeneration[1] else {
+        guard let value = model.graph_generation[1] else {
             return omit
         }
 
@@ -53,7 +53,7 @@ extension StatisticsReportComposer {
 
         let omit = "<p>Not generated.</p><br />"
 
-        guard let value = model.graphGeneration[2] else {
+        guard let value = model.graph_generation[2] else {
             return omit
         }
 
@@ -89,7 +89,7 @@ extension StatisticsReportComposer {
             var count = 0
 
             for each in dic[key]! {
-                if let accuracy = each.accuracyForStatistics(rsp: model.include_receptive_expressive_langugae, grammartical: model.include_grammatical_question, articulation: model.include_articulation) {
+                if let accuracy = each.accuracyForStatistics(rsp: model.include_receptive_expressive_language, grammartical: model.include_grammatical_question, articulation: model.include_articulation) {
                     sum += accuracy
                     count += 1
                 }
