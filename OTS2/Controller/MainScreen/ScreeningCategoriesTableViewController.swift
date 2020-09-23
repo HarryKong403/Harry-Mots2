@@ -18,7 +18,7 @@ class ScreeningCategoriesTableViewController: UITableViewController {
     }
     
 
-   
+   // I added some comments to check me repo
 
     // MARK: - Status bar
     override var prefersStatusBarHidden: Bool {
