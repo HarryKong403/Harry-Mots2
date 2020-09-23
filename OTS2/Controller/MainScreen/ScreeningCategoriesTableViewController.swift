@@ -9,21 +9,33 @@
 import UIKit
 
 class ScreeningCategoriesTableViewController: UITableViewController {
+
+        @IBOutlet weak var nextButton: UIBarButtonItem!
+      
+
+        override func viewDidLoad() {
+            super.viewDidLoad()
+
+            tableView.separatorStyle = .none
+        }
     
     
-
-    override func viewDidLoad() {
-        super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
-        tableView.separatorStyle = .none
+    @IBAction func moveToScreeningMain(_ sender: UIBarButtonItem) {
+        let storyboard: UIStoryboard = UIStoryboard(name: "Screen", bundle: nil)
+        let nav = storyboard.instantiateInitialViewController()
+        
+        
+        
+        nav?.modalPresentationStyle = .fullScreen
+        present(nav!, animated: true, completion: nil)
     }
     
-
-   // I added some comments to check me repo
-
+    
     // MARK: - Status bar
     override var prefersStatusBarHidden: Bool {
         true
     }
 }
+
+
+

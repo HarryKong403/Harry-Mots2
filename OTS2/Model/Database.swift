@@ -8,6 +8,7 @@
 
 import Foundation
 
+
 /**
  - Parameter category_name: Category name.
  - Parameter num: Number of questions in the category.
@@ -88,6 +89,7 @@ final public class Database {
         let text = try? String(contentsOfFile: path, encoding: String.Encoding.utf8)
         let csv = ParserString(with: text!)
         if let keyRows = csv.keyedRows {
+
 
             for key in keyRows {
                 var q = Question()
@@ -449,7 +451,7 @@ final public class Database {
                 questionTable[pageCount] = Questions[i]
                 pageCount += 1
 
-                // 次のページがない場合を除く
+                // Unless there is no next page
                 if i + 1 != num_of_questions {
                     // if the category_id of next page is different from current category_id and auto_recording becomes yes
                     // Add the "upcoming category" page
@@ -487,7 +489,7 @@ extension Database {
         let pickUpPercentage = min(1.0, Double(time_limit * 60) / Double(total))
 
         for (key, value) in getCategoryList() {
-            // Ask questions？
+            // 出題する？
             if (selected_category_id.contains(key)) {
                 dict[key] = Int(ceil(pickUpPercentage * Double(value.num)))
             }
@@ -532,19 +534,19 @@ extension Database {
 
     // MARK: - 以下、新規に始める際にカテゴリを選ぶときに使うメソッド群
     func getCategoryList() -> Dictionary<Int, CategoryInfo> {
-        // 初期化されていないときだけDBを叩く
-        // 他に初期化するメソッドが必要になるかも知れない
+        // Hit the DB only when it is not initialized
+        // Other methods to initialize may be needed
         if categoryInfo.count == 0 {
 
             // get category id and name
             var categorySet = Set<Int>()
 
-            // 存在するカテゴリのSet
+            // Of the existing category Set
             Questions.forEach {
                 categorySet.insert($0.category_id)
             }
 
-            // 1つのカテゴリだけ取り出す
+            // 1 Extract only one category
             for each in categorySet {
                 let カテゴリ用テーブル = Questions.filter {
                     $0.category_id == each
@@ -568,8 +570,8 @@ extension Database {
         // clear
         selected_category_id = Set<Int>()
         for (key, value) in categoryInfo {
-            // num is 0？
-            // age The number of questions that are filtered and belong to the category is 0
+            // num What is 0?
+            // agenThe number of questions that are filtered and belong to the category is 0
             if (value.num != 0) {
                 selected_category_id.insert(key)
             }
@@ -585,7 +587,7 @@ extension Database {
 
         let list = getCategoryList()
         if let category = list[id] {
-            // Ask questions？
+            // 出題する？
             if (selected_category_id.contains(id)) {
                 if let selected_num_of_questions = dict[id] {
                     title = category.category_name + " - \(selected_num_of_questions) / \(category.num)"

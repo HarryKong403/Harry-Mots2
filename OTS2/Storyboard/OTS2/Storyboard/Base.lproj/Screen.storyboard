@@ -289,7 +289,7 @@
                         <outlet property="thirty_minLabel" destination="VdF-UO-N51" id="MQi-Xl-OiE"/>
                         <outlet property="twenty_minLabel" destination="gdi-db-kvY" id="Lcj-Yf-1R6"/>
                         <outlet property="unlimited_minLabel" destination="WTe-Ca-HLB" id="FiP-mw-ZbC"/>
-                        <segue destination="1nM-HK-TM0" kind="show" identifier="ShowScreeningCategories" id="MZf-2b-oft"/>
+                        <segue destination="acM-Tq-f3G" kind="show" identifier="ShowScreeningCategories" id="0b8-HW-Ncn"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="nJi-uy-DqN" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -297,35 +297,42 @@
             <point key="canvasLocation" x="3611.7187499999995" y="-56.222547584187403"/>
         </scene>
         <!--Screening Categories Table View Controller-->
-        <scene sceneID="rYw-tZ-OUx">
+        <scene sceneID="gzR-l2-dJe">
             <objects>
-                <tableViewController id="1nM-HK-TM0" customClass="ScreeningCategoriesTableViewController" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
-                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" id="fNi-V3-Z96">
+                <tableViewController id="acM-Tq-f3G" customClass="ScreeningCategoriesTableViewController" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" id="sf0-57-fEV">
                         <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <prototypes>
-                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="Yzj-2e-6Su">
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="PVi-r5-PaO">
                                 <rect key="frame" x="0.0" y="28" width="1024" height="51.5"/>
                                 <autoresizingMask key="autoresizingMask"/>
-                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Yzj-2e-6Su" id="QfF-Hn-Xiv">
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="PVi-r5-PaO" id="hCX-DS-VNY">
                                     <rect key="frame" x="0.0" y="0.0" width="1024" height="51.5"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                 </tableViewCellContentView>
                             </tableViewCell>
                         </prototypes>
                         <connections>
-                            <outlet property="dataSource" destination="1nM-HK-TM0" id="a9P-as-pEn"/>
-                            <outlet property="delegate" destination="1nM-HK-TM0" id="kZD-NJ-FMK"/>
+                            <outlet property="dataSource" destination="acM-Tq-f3G" id="PZD-Kt-tNs"/>
+                            <outlet property="delegate" destination="acM-Tq-f3G" id="MVO-Vq-gCn"/>
                         </connections>
                     </tableView>
-                    <navigationItem key="navigationItem" id="KFz-Of-VKb">
-                        <barButtonItem key="rightBarButtonItem" title="next" id="EHI-I5-uPF"/>
+                    <navigationItem key="navigationItem" id="6uW-c4-1r1">
+                        <barButtonItem key="rightBarButtonItem" title="next" id="ynt-IZ-Rbc">
+                            <connections>
+                                <action selector="moveToScreeningMain:" destination="acM-Tq-f3G" id="Ap0-UY-K7k"/>
+                            </connections>
+                        </barButtonItem>
                     </navigationItem>
+                    <connections>
+                        <outlet property="nextButton" destination="ynt-IZ-Rbc" id="QYk-d6-jCE"/>
+                    </connections>
                 </tableViewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="dUJ-n5-Vy2" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="zrL-SV-4Qh" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="4309" y="-54"/>
+            <point key="canvasLocation" x="4343" y="-48"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="jHa-Mc-xY7">
