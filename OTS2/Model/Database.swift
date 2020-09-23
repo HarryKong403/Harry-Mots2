@@ -84,7 +84,7 @@ final public class Database {
         // read a csv file
         var questions = [Question]()
 
-        let path: String = Bundle.main.path(forResource: "slps2", ofType: "csv")!
+        guard let path: String = Bundle.main.path(forResource: "ots2", ofType: "csv") else { return [] }
         let text = try? String(contentsOfFile: path, encoding: String.Encoding.utf8)
         let csv = ParserString(with: text!)
         if let keyRows = csv.keyedRows {
