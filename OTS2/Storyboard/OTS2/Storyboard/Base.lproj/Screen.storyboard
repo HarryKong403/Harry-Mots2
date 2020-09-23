@@ -265,13 +265,21 @@
                                     <constraint firstAttribute="bottom" secondItem="CUu-2M-P9d" secondAttribute="bottom" id="wOw-RN-G4S"/>
                                 </constraints>
                             </stackView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="For criterion-based test, choose Unlimited." textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="H8D-vG-6At">
+                                <rect key="frame" x="230.5" y="712" width="563" height="40"/>
+                                <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="28"/>
+                                <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <nil key="highlightedColor"/>
+                            </label>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="NND-z2-Gq2"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="NND-z2-Gq2" firstAttribute="trailing" relation="lessThanOrEqual" secondItem="LSO-te-xYb" secondAttribute="trailing" constant="100" id="IHX-zz-8JO"/>
                             <constraint firstItem="LSO-te-xYb" firstAttribute="leading" relation="lessThanOrEqual" secondItem="NND-z2-Gq2" secondAttribute="leading" constant="100" id="Ubs-Gf-T7g"/>
+                            <constraint firstItem="NND-z2-Gq2" firstAttribute="bottom" secondItem="H8D-vG-6At" secondAttribute="bottom" constant="594" id="a3v-fZ-iK3"/>
                             <constraint firstItem="LSO-te-xYb" firstAttribute="top" secondItem="NND-z2-Gq2" secondAttribute="top" constant="100" id="bHR-fv-NOt"/>
+                            <constraint firstItem="H8D-vG-6At" firstAttribute="centerX" secondItem="LSO-te-xYb" secondAttribute="centerX" id="rtM-fP-wdt"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Select time limit" id="UF8-uS-Frd"/>
