@@ -183,6 +183,9 @@
                                                             <constraint firstAttribute="height" constant="100" id="yi7-qe-N2d"/>
                                                         </constraints>
                                                         <state key="normal" title="Button" image="5min"/>
+                                                        <connections>
+                                                            <action selector="button_pressedWithSender:" destination="sdh-xO-vL8" eventType="touchUpInside" id="Pfn-dA-TNV"/>
+                                                        </connections>
                                                     </button>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="1C0-V5-9nK">
                                                         <rect key="frame" x="108" y="0.0" width="100" height="100"/>
@@ -194,6 +197,9 @@
                                                             <constraint firstAttribute="height" constant="100" id="VKM-NS-mHW"/>
                                                         </constraints>
                                                         <state key="normal" title="Button" image="10min"/>
+                                                        <connections>
+                                                            <action selector="button_pressedWithSender:" destination="sdh-xO-vL8" eventType="touchUpInside" id="cx8-EM-dpU"/>
+                                                        </connections>
                                                     </button>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="GYk-9P-mVt">
                                                         <rect key="frame" x="324" y="0.0" width="100" height="100"/>
@@ -206,6 +212,9 @@
                                                             <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="100" id="CSv-c6-Qt5"/>
                                                         </constraints>
                                                         <state key="normal" title="Button" image="10min"/>
+                                                        <connections>
+                                                            <action selector="button_pressedWithSender:" destination="sdh-xO-vL8" eventType="touchUpInside" id="Jr0-Zc-bIi"/>
+                                                        </connections>
                                                     </button>
                                                 </subviews>
                                                 <constraints>
@@ -223,6 +232,9 @@
                                                             <constraint firstAttribute="height" constant="100" id="shc-kF-jZs"/>
                                                         </constraints>
                                                         <state key="normal" title="Button" image="20min"/>
+                                                        <connections>
+                                                            <action selector="button_pressedWithSender:" destination="sdh-xO-vL8" eventType="touchUpInside" id="9z8-gK-SAB"/>
+                                                        </connections>
                                                     </button>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="yRc-yb-Bql">
                                                         <rect key="frame" x="100" y="0.0" width="100" height="100"/>
@@ -234,6 +246,9 @@
                                                             <constraint firstAttribute="height" constant="100" id="5rT-gb-Ims"/>
                                                         </constraints>
                                                         <state key="normal" title="Button" image="unlimited"/>
+                                                        <connections>
+                                                            <action selector="button_pressedWithSender:" destination="sdh-xO-vL8" eventType="touchUpInside" id="6EN-l4-qXp"/>
+                                                        </connections>
                                                     </button>
                                                 </subviews>
                                                 <constraints>
@@ -260,10 +275,49 @@
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Select time limit" id="UF8-uS-Frd"/>
+                    <connections>
+                        <outlet property="five_minLabel" destination="jh4-K5-HEr" id="wvx-Pc-688"/>
+                        <outlet property="ten_minLabel" destination="2s2-Ui-K80" id="vd5-zE-8uV"/>
+                        <outlet property="thirty_minLabel" destination="VdF-UO-N51" id="MQi-Xl-OiE"/>
+                        <outlet property="twenty_minLabel" destination="gdi-db-kvY" id="Lcj-Yf-1R6"/>
+                        <outlet property="unlimited_minLabel" destination="WTe-Ca-HLB" id="FiP-mw-ZbC"/>
+                        <segue destination="1nM-HK-TM0" kind="show" identifier="ShowScreeningCategories" id="MZf-2b-oft"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="nJi-uy-DqN" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="3611.7187499999995" y="-56.222547584187403"/>
+        </scene>
+        <!--Screening Categories Table View Controller-->
+        <scene sceneID="rYw-tZ-OUx">
+            <objects>
+                <tableViewController id="1nM-HK-TM0" customClass="ScreeningCategoriesTableViewController" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" id="fNi-V3-Z96">
+                        <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="Yzj-2e-6Su">
+                                <rect key="frame" x="0.0" y="28" width="1024" height="51.5"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Yzj-2e-6Su" id="QfF-Hn-Xiv">
+                                    <rect key="frame" x="0.0" y="0.0" width="1024" height="51.5"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                </tableViewCellContentView>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="1nM-HK-TM0" id="a9P-as-pEn"/>
+                            <outlet property="delegate" destination="1nM-HK-TM0" id="kZD-NJ-FMK"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" id="KFz-Of-VKb">
+                        <barButtonItem key="rightBarButtonItem" title="next" id="EHI-I5-uPF"/>
+                    </navigationItem>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dUJ-n5-Vy2" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="4309" y="-54"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="jHa-Mc-xY7">

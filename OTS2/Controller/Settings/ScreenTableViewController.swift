@@ -10,6 +10,8 @@ import UIKit
 
 class ScreenTableViewController: UITableViewController {
 
+    
+    // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
 

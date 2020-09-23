@@ -10,12 +10,15 @@ import UIKit
 
 class AgeRangeViewController: UIViewController {
     
+    // MARK: - Properties
     @IBOutlet var two_three_age_label: UIButton!
     @IBOutlet var four_five_age_label: UIButton!
     @IBOutlet var seven_eight_age_label: UIButton!
     @IBOutlet var nine_age_label: UIButton!
     @IBOutlet var ten_age_label: UIButton!
 
+    
+    // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -23,6 +26,7 @@ class AgeRangeViewController: UIViewController {
     }
     
 
+    // MARK: - Actions
     @IBAction func button_presses(sender: UIButton) {
         
         performSegue(withIdentifier: "ShowTimeLimit", sender: nil)

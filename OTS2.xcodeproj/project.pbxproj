@@ -45,6 +45,7 @@
 		8B77F4672517E4B700AECF05 /* StatisticsReportModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B77F4662517E4B700AECF05 /* StatisticsReportModel.swift */; };
 		8B77F46A2517F66F00AECF05 /* DateExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B77F4692517F66F00AECF05 /* DateExtension.swift */; };
 		8B77F46E251807E800AECF05 /* StatisticsReportComposer+Calc.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B77F46D251807E800AECF05 /* StatisticsReportComposer+Calc.swift */; };
+		8B7910C0251ABDEB00C92E16 /* ScreeningCategoriesTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7910BF251ABDEB00C92E16 /* ScreeningCategoriesTableViewController.swift */; };
 		8B92A9D62514254E0065322F /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B92A9D52514254E0065322F /* SettingsViewController.swift */; };
 		8B92A9DB25142B1C0065322F /* MyStepperCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B92A9DA25142B1C0065322F /* MyStepperCell.swift */; };
 		8B92A9DE25142C7D0065322F /* GlobalSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B92A9DD25142C7D0065322F /* GlobalSettings.swift */; };
@@ -117,6 +118,7 @@
 		8B77F4662517E4B700AECF05 /* StatisticsReportModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsReportModel.swift; sourceTree = "<group>"; };
 		8B77F4692517F66F00AECF05 /* DateExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateExtension.swift; sourceTree = "<group>"; };
 		8B77F46D251807E800AECF05 /* StatisticsReportComposer+Calc.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatisticsReportComposer+Calc.swift"; sourceTree = "<group>"; };
+		8B7910BF251ABDEB00C92E16 /* ScreeningCategoriesTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningCategoriesTableViewController.swift; sourceTree = "<group>"; };
 		8B92A9D52514254E0065322F /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
 		8B92A9DA25142B1C0065322F /* MyStepperCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyStepperCell.swift; sourceTree = "<group>"; };
 		8B92A9DD25142C7D0065322F /* GlobalSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalSettings.swift; sourceTree = "<group>"; };
@@ -191,6 +193,7 @@
 				8B7788FB251A74C600CC9DDC /* ScreenTableViewController.swift */,
 				8B7788FE251A84EC00CC9DDC /* AgeRangeViewController.swift */,
 				8B778901251A8D2900CC9DDC /* SelectTimeLimitViewController.swift */,
+				8B7910BF251ABDEB00C92E16 /* ScreeningCategoriesTableViewController.swift */,
 			);
 			path = MainScreen;
 			sourceTree = "<group>";
@@ -525,6 +528,7 @@
 				8BA26D22250C0EF6009598CC /* Queue.swift in Sources */,
 				8B92A9EC251432CF0065322F /* SignupViewController.swift in Sources */,
 				8BBCAD962519821B007F2AF2 /* StatisticsReportComposer+IntelligibilityLevel.swift in Sources */,
+				8B7910C0251ABDEB00C92E16 /* ScreeningCategoriesTableViewController.swift in Sources */,
 				8BABDEBD250ED5C9002D5B01 /* Extensions.swift in Sources */,
 				8B77C7E9250A94900067F649 /* SceneDelegate.swift in Sources */,
 				8B77F43D2517D38400AECF05 /* Answer+CoreDataProperties 11.11.50 AM.swift in Sources */,
