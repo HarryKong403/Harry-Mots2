@@ -27,6 +27,21 @@ class SelectTimeLimitViewController: UIViewController {
     // MARK: - Action
     @IBAction func button_pressed(sender: UIButton) {
          performSegue(withIdentifier: "ShowScreeningCategories", sender: nil)
+        
+        switch sender.tag {
+        case 0:
+            Database.instance.time_limit = 5
+        case 1:
+            Database.instance.time_limit = 10
+        case 2:
+            Database.instance.time_limit = 20
+        case 3:
+            Database.instance.time_limit = 30
+        case 4:
+            Database.instance.time_limit = 999
+        default:
+            break
+        }
     }
 
     // MARK: - Status bar

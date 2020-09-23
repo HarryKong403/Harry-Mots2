@@ -9,6 +9,8 @@
 import UIKit
 
 class ScreeningCategoriesTableViewController: UITableViewController {
+    
+    
 
     override func viewDidLoad() {
         super.viewDidLoad()
