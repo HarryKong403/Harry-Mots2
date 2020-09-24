@@ -20,6 +20,7 @@
 		8B5850E32515459500FF6E5E /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8B5850E22515459500FF6E5E /* GoogleService-Info.plist */; };
 		8B65FD5725154C6700E5EC7F /* ChangeEmailController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B65FD5625154C6700E5EC7F /* ChangeEmailController.swift */; };
 		8B65FD5A25154C7400E5EC7F /* Settings.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B65FD5925154C7400E5EC7F /* Settings.storyboard */; };
+		8B6A3C7F251D2CE500D41E96 /* ScreenTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B6A3C7E251D2CE500D41E96 /* ScreenTableViewCell.swift */; };
 		8B718A6A2516AF860099E251 /* WeekDaysCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8B718A692516AF860099E251 /* WeekDaysCell.xib */; };
 		8B71A721250D56B200FA1CF2 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B71A720250D56B100FA1CF2 /* Constants.swift */; };
 		8B7788FC251A74C600CC9DDC /* ScreenTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7788FB251A74C600CC9DDC /* ScreenTableViewController.swift */; };
@@ -91,6 +92,7 @@
 		8B5850E22515459500FF6E5E /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		8B65FD5625154C6700E5EC7F /* ChangeEmailController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangeEmailController.swift; sourceTree = "<group>"; };
 		8B65FD5925154C7400E5EC7F /* Settings.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Settings.storyboard; sourceTree = "<group>"; };
+		8B6A3C7E251D2CE500D41E96 /* ScreenTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenTableViewCell.swift; sourceTree = "<group>"; };
 		8B718A692516AF860099E251 /* WeekDaysCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; name = WeekDaysCell.xib; path = "../../../slps2-master 1.56.28 PM/slps2/ViewControllers/WeekDaysCell.xib"; sourceTree = "<group>"; };
 		8B71A720250D56B100FA1CF2 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		8B7788FB251A74C600CC9DDC /* ScreenTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ScreenTableViewController.swift; path = OTS2/Controller/Settings/ScreenTableViewController.swift; sourceTree = SOURCE_ROOT; };
@@ -307,6 +309,7 @@
 				8BBCAD98251982FC007F2AF2 /*  StatisticsReportComposer+EthnicityGraph.swift */,
 				8BBCAD9B251983C4007F2AF2 /* StatisticsReportComposer+AverageScore.swift */,
 				8BBCAD9E25198426007F2AF2 /* StatisticsReportComposer+Numbers.swift */,
+				8B6A3C7E251D2CE500D41E96 /* ScreenTableViewCell.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -503,6 +506,7 @@
 				8B250F6925156EC1006F0DFB /* ChangePasswordViewController.swift in Sources */,
 				8B7788FC251A74C600CC9DDC /* ScreenTableViewController.swift in Sources */,
 				8B77C818250ADD1C0067F649 /* InfoViewController.swift in Sources */,
+				8B6A3C7F251D2CE500D41E96 /* ScreenTableViewCell.swift in Sources */,
 				8BBCAD9325197D9F007F2AF2 /* CustomPrintPageRenderer.swift in Sources */,
 				8B250FA52515C933006F0DFB /* StatisticsViewController+Row.swift in Sources */,
 				8B778902251A8D2900CC9DDC /* SelectTimeLimitViewController.swift in Sources */,
