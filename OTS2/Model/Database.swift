@@ -311,7 +311,7 @@ final public class Database {
             questionIDs_to_be_shown.contains($0.id)
         }
 
-        loadQuestions()
+//        loadQuestions()
         getOverviewInfo()
     }
 
@@ -348,11 +348,11 @@ final public class Database {
     }
 
 
-    private func loadQuestions() {
-
-        //TODO: in case Questions.count != 0, recover error.
-        assert(Questions.count != 0, "new table is empty")
-    }
+//    private func loadQuestions() {
+//
+//        //TODO: in case Questions.count != 0, recover error.
+//        assert(Questions.count != 0, "new table is empty")
+//    }
 
 
     private func getOverviewInfo() {
@@ -431,7 +431,7 @@ final public class Database {
         // the "upcoming category" page should be nil
         var questionTable = Dictionary<Int, Question>()
 
-        loadQuestions()
+//        loadQuestions()
 
         // If Continuous Recording Mode is enabled, don't show the "upcoming category" page
         if EnableContinuousRecordingMode().value == true {

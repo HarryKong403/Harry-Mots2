@@ -29,10 +29,16 @@
                                             <rect key="frame" x="20" y="8" width="984" height="132"/>
                                             <subviews>
                                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="pXP-l4-fm2">
-                                                    <rect key="frame" x="0.0" y="32" width="821" height="68"/>
+                                                    <rect key="frame" x="0.0" y="18" width="821" height="96"/>
                                                     <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Student name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="jEn-sd-g5N">
+                                                            <rect key="frame" x="0.0" y="0.0" width="110" height="24"/>
+                                                            <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="17"/>
+                                                            <color key="textColor" red="0.21328252549999999" green="0.38623064759999998" blue="0.12727060909999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
                                                         <stackView opaque="NO" contentMode="scaleToFill" distribution="fillProportionally" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="fJB-1z-CJ0">
-                                                            <rect key="frame" x="0.0" y="0.0" width="176.5" height="20"/>
+                                                            <rect key="frame" x="0.0" y="28" width="176.5" height="20"/>
                                                             <subviews>
                                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Date of birth:" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="XEz-kA-Ww8">
                                                                     <rect key="frame" x="0.0" y="0.0" width="88.5" height="20"/>
@@ -49,7 +55,7 @@
                                                             </subviews>
                                                         </stackView>
                                                         <stackView opaque="NO" contentMode="scaleToFill" distribution="fillProportionally" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="MLh-fy-fN0">
-                                                            <rect key="frame" x="0.0" y="24" width="192" height="20"/>
+                                                            <rect key="frame" x="0.0" y="52" width="192" height="20"/>
                                                             <subviews>
                                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Screening date:" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="O01-TB-Hf1">
                                                                     <rect key="frame" x="0.0" y="0.0" width="104" height="20"/>
@@ -66,7 +72,7 @@
                                                             </subviews>
                                                         </stackView>
                                                         <stackView opaque="NO" contentMode="scaleToFill" distribution="fillProportionally" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="tNg-PD-bbe">
-                                                            <rect key="frame" x="0.0" y="48" width="155.5" height="20"/>
+                                                            <rect key="frame" x="0.0" y="76" width="155.5" height="20"/>
                                                             <subviews>
                                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Student Age:" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0FA-H7-Vj1">
                                                                     <rect key="frame" x="0.0" y="0.0" width="86" height="20"/>
@@ -123,6 +129,14 @@
                                         <constraint firstItem="v2d-7z-aJp" firstAttribute="leading" secondItem="jjQ-tc-dpG" secondAttribute="leading" id="qHw-Pc-giQ"/>
                                     </constraints>
                                 </tableViewCellContentView>
+                                <connections>
+                                    <outlet property="age_range_imageView" destination="mb1-ul-uuU" id="BWq-8p-hwW"/>
+                                    <outlet property="date_of_birth_Label" destination="NjP-Q5-wYU" id="rLx-aZ-c2o"/>
+                                    <outlet property="screening_date_Label" destination="1dI-t9-VwL" id="NKj-w7-BKR"/>
+                                    <outlet property="student_age_label" destination="D9w-0j-PQd" id="YPA-gh-2l2"/>
+                                    <outlet property="student_name_label" destination="jEn-sd-g5N" id="gOK-xZ-45a"/>
+                                    <outlet property="time_limit_imageView" destination="VQo-hB-CQl" id="D5N-ZL-CzH"/>
+                                </connections>
                             </tableViewCell>
                         </prototypes>
                         <connections>
@@ -130,15 +144,26 @@
                             <outlet property="delegate" destination="C3c-YB-Rsl" id="Yb5-6W-vDj"/>
                         </connections>
                     </tableView>
+                    <toolbarItems/>
                     <navigationItem key="navigationItem" title="Recent Screening Data" id="KwJ-iP-ULQ">
+                        <leftBarButtonItems>
+                            <barButtonItem title="Exit" id="ali-8P-eSa">
+                                <connections>
+                                    <segue destination="UoC-u2-wj1" kind="unwind" unwindAction="unwindToLoadWithSegue:" id="Ugk-s4-sfz"/>
+                                </connections>
+                            </barButtonItem>
+                            <barButtonItem title="Sort by dates" id="NVG-3b-WDP"/>
+                        </leftBarButtonItems>
                         <barButtonItem key="rightBarButtonItem" title="new" id="zih-5b-3tn">
                             <connections>
                                 <segue destination="R3m-4a-v5F" kind="show" identifier="ShowAgeRange" id="mR0-fS-Qcx"/>
                             </connections>
                         </barButtonItem>
                     </navigationItem>
+                    <simulatedToolbarMetrics key="simulatedBottomBarMetrics"/>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="ug8-Ye-qM8" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <exit id="UoC-u2-wj1" userLabel="Exit" sceneMemberID="exit"/>
             </objects>
             <point key="canvasLocation" x="2303.3203125" y="-61.054172767203511"/>
         </scene>
