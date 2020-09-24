@@ -489,7 +489,7 @@ extension Database {
         let pickUpPercentage = min(1.0, Double(time_limit * 60) / Double(total))
 
         for (key, value) in getCategoryList() {
-            // 出題する？
+            // Ask questions？
             if (selected_category_id.contains(key)) {
                 dict[key] = Int(ceil(pickUpPercentage * Double(value.num)))
             }
@@ -532,7 +532,7 @@ extension Database {
 
 
 
-    // MARK: - 以下、新規に始める際にカテゴリを選ぶときに使うメソッド群
+    // MARK: - Below, a group of methods used when selecting a category when starting a new one
     func getCategoryList() -> Dictionary<Int, CategoryInfo> {
         // Hit the DB only when it is not initialized
         // Other methods to initialize may be needed
@@ -548,13 +548,13 @@ extension Database {
 
             // 1 Extract only one category
             for each in categorySet {
-                let カテゴリ用テーブル = Questions.filter {
+                let categoryTable = Questions.filter {
                     $0.category_id == each
                 }
                 var category = CategoryInfo()
 
-                category.num = カテゴリ用テーブル.count
-                category.category_name = カテゴリ用テーブル.first?.category_name ?? ""
+                category.num = categoryTable.count
+                category.category_name = categoryTable.first?.category_name ?? ""
                 categoryInfo[each] = category
             }
         }
@@ -587,7 +587,7 @@ extension Database {
 
         let list = getCategoryList()
         if let category = list[id] {
-            // 出題する？
+            //Ask questions？
             if (selected_category_id.contains(id)) {
                 if let selected_num_of_questions = dict[id] {
                     title = category.category_name + " - \(selected_num_of_questions) / \(category.num)"
