@@ -149,21 +149,27 @@
                         <leftBarButtonItems>
                             <barButtonItem title="Exit" id="ali-8P-eSa">
                                 <connections>
-                                    <segue destination="UoC-u2-wj1" kind="unwind" unwindAction="unwindToLoadWithSegue:" id="Ugk-s4-sfz"/>
+                                    <action selector="exit_pressedWithSender:" destination="C3c-YB-Rsl" id="Kf8-o3-zzn"/>
                                 </connections>
                             </barButtonItem>
-                            <barButtonItem title="Sort by dates" id="NVG-3b-WDP"/>
+                            <barButtonItem title="Sort by dates" id="NVG-3b-WDP">
+                                <connections>
+                                    <action selector="sort_pressedWithSender:" destination="C3c-YB-Rsl" id="wNa-Fu-sky"/>
+                                </connections>
+                            </barButtonItem>
                         </leftBarButtonItems>
                         <barButtonItem key="rightBarButtonItem" title="new" id="zih-5b-3tn">
                             <connections>
-                                <segue destination="R3m-4a-v5F" kind="show" identifier="ShowAgeRange" id="mR0-fS-Qcx"/>
+                                <segue destination="R3m-4a-v5F" kind="show" identifier="new" id="yND-tv-Wma"/>
                             </connections>
                         </barButtonItem>
                     </navigationItem>
                     <simulatedToolbarMetrics key="simulatedBottomBarMetrics"/>
+                    <connections>
+                        <outlet property="sort_Button" destination="NVG-3b-WDP" id="7OE-zK-Rpk"/>
+                    </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="ug8-Ye-qM8" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-                <exit id="UoC-u2-wj1" userLabel="Exit" sceneMemberID="exit"/>
             </objects>
             <point key="canvasLocation" x="2303.3203125" y="-61.054172767203511"/>
         </scene>

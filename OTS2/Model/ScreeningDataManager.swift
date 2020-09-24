@@ -44,9 +44,6 @@ final class ScreeningDataManager {
     func save() {
         try! context.save()
 
-//        if context.hasChanges {
-//            try! context.save()
-//        }
     }
 
     func load(id: String) -> ScreeningData? {
@@ -55,7 +52,6 @@ final class ScreeningDataManager {
         if let time_limit = info?.time_limit
         {
             if !(0 <= Int(truncating: time_limit) && Int(truncating: time_limit) <= 999) {
-//                print("不正なタイムリミットをunlimited（999分）に修正しました")
                 info!.time_limit = 999
             }
         }

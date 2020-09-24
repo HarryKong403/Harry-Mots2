@@ -10,14 +10,150 @@ import UIKit
 
 class ScreenTableViewController: UITableViewController {
 
+    @IBOutlet var sort_Button: UIBarButtonItem!
+    
+    // MARK: - Properties
+    var editButton = UIBarButtonItem()
+    var exitButton = UIBarButtonItem()
+    var deleteButton = UIBarButtonItem()
     
     // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
 
+        addEditButton()
         tableView.separatorStyle = .none
+        exitButton = navigationItem.leftBarButtonItem!
+        deleteButton = UIBarButtonItem(title: "Delete", style: .plain, target: self, action: #selector(deleteSelectedRows(sender:)))
+        updateButtonsToMatchTableState()
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        ScreeningDataManager.instance.save()
+        sort_kind()
+        updateButtonsToMatchTableState()
+        
     }
 
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        tableView.reloadData()
+    }
+    
+    
+    // MARK: - Editngs
+    
+    fileprivate func addEditButton() {
+        editButton = editButtonItem
+        navigationItem.rightBarButtonItems?.append(editButton)
+        tableView.allowsMultipleSelectionDuringEditing = true
+        tableView.allowsSelectionDuringEditing = true
+    }
+    
+    fileprivate func updateButtonsToMatchTableState() {
+        if tableView.isEditing {
+            updateDeleteButtonTitle()
+
+            navigationItem.leftBarButtonItem = deleteButton
+        } else {
+            // Not in editing mode.
+            // does not show delete button but exit button
+            navigationItem.leftBarButtonItem = exitButton
+
+            // Show the edit button, but disable the edit button if there's nothing to edit.
+            let items = ScreeningDataManager.instance.getData().count
+            if (items > 0) {
+                self.editButton.isEnabled = true
+            } else {
+                self.editButton.isEnabled = false
+            }
+        }
+    }
+    
+    fileprivate func updateDeleteButtonTitle() {
+        
+        // Update the delete button's title, based on how many items are selected
+        let optional_Selected_Rows = tableView.indexPathsForSelectedRows
+        let items = ScreeningDataManager.instance.getData().count
+        
+        if items == 0 {
+            deleteButton.isEnabled = false
+            setEditing(false, animated: true)
+        } else {
+            deleteButton.isEnabled = true
+        }
+        
+        if let selectedRows = optional_Selected_Rows {
+            let allItemsAreSelectedRows = selectedRows.count == items
+            let notItemsAreSelected = selectedRows.count == 0
+            
+            if (allItemsAreSelectedRows || notItemsAreSelected) {
+                self.deleteButton.title = "Delete All"
+            } else {
+                self.deleteButton.title = "Delete (\(selectedRows.count))"
+            }
+        } else {
+            self.deleteButton.title = "Delete All"
+        }
+    }
+    
+    override func setEditing(_ editing: Bool, animated: Bool) {
+        super.setEditing(editing, animated: animated)
+        tableView.setEditing(editing, animated: true)
+        updateButtonsToMatchTableState()
+    }
+    
+    // Start building MainScreen
+    private func load(id: String) {
+//        let storyboard: UIStoryboard = UIStoryboard(name: "Screen", bundle: nil)
+        let vc = UIViewController()
+        vc.view.backgroundColor = .systemBlue
+//        let next = storyboard.instantiateInitialViewController() as! UINavigationController
+//        let root = next.viewControllers[0] as! MainScreenController
+
+//        root.load(id: id)
+
+//        vc.modalPresentationStyle = .popover
+        present(vc, animated: true, completion: nil)
+    }
+    
+    
+    @objc internal func deleteSelectedRows(sender: UIButton) {
+        let optional_selectedRows = tableView.indexPathsForSelectedRows
+
+        if let selectedRows = optional_selectedRows {
+            // Erase only the selected row
+
+            let data = ScreeningDataManager.instance.getData()
+            var id_to_Erase = [String]()
+
+            for indexPath in selectedRows {
+                id_to_Erase.append(data[indexPath.row].id)
+            }
+
+            for id in id_to_Erase {
+                ScreeningDataManager.instance.deleteRecord(identifier: id)
+            }
+
+            tableView.beginUpdates()
+            tableView.deleteRows(at: selectedRows, with: UITableView.RowAnimation.automatic)
+            tableView.endUpdates()
+
+            tableView.reloadData()
+        } else {
+            // Erase everything
+            for data in ScreeningDataManager.instance.getData() {
+                ScreeningDataManager.instance.deleteRecord(identifier: data.id)
+            }
+
+            tableView.reloadData()
+        }
+
+        updateDeleteButtonTitle()
+    }
+
+    
     // MARK: - Table view data source
 
     override func numberOfSections(in tableView: UITableView) -> Int {
@@ -97,14 +233,94 @@ class ScreenTableViewController: UITableViewController {
     }
     
 
+    // MARK: - UItableView Delegate
+    override func tableView(_ tableView: UITableView, didDeselectRowAt indexPath: IndexPath) {
+        updateDeleteButtonTitle()
+    }
+    
+    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        if isEditing {
+            updateButtonsToMatchTableState()
+        } else {
+            load(id: ScreeningDataManager.instance.getData()[indexPath.row].id)
+        }
+    }
+    
+    override func tableView(_ tableView: UITableView, estimatedHeightForRowAt indexPath: IndexPath) -> CGFloat {
+        return UITableView.automaticDimension
+    }
+    
+    override func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        return UITableView.automaticDimension
+    }
+    
+    override func tableView(_ tableView: UITableView, editingStyleForRowAt indexPath: IndexPath) -> UITableViewCell.EditingStyle {
+        if tableView.isEditing {
+            return UITableViewCell.EditingStyle.delete
+        } else {
+            return UITableViewCell.EditingStyle.none
+        }
+    }
 
     // MARK: - Actions
     
-    @IBAction func unwindToLoad(segue: UIStoryboardSegue) {
+    @IBAction func exit_pressed(sender: AnyObject) {
         ScreeningDataManager.instance.save()
         tableView.reloadData()
+        dismiss(animated: true, completion: nil)
     }
  
+    fileprivate func sort_kind() {
+        let sortKind = SortInLoadingScreen().value
+        
+        switch (sortKind) {
+        case "First Name":
+            sort_Button.title = "Sort by first name"
+            SortInLoadingScreen().value = "First Name"
+            ScreeningDataManager.instance.sortType = sortBy.first_name
+            tableView.reloadData()
+            
+        case "Last Name":
+            sort_Button.title = "Sort by last name"
+            SortInLoadingScreen().value = "Family Name"
+            ScreeningDataManager.instance.sortType = sortBy.family_name
+            tableView.reloadData()
+            
+        case "Birthday":
+            sort_Button.title = "Sort by birthday"
+            SortInLoadingScreen().value = "Birthday"
+            ScreeningDataManager.instance.sortType = sortBy.birthday
+            tableView.reloadData()
+            
+        case "Grade":
+            sort_Button.title = "Sort by grade"
+            SortInLoadingScreen().value = "Grade"
+            ScreeningDataManager.instance.sortType = sortBy.grade
+            tableView.reloadData()
+            
+        case "Dates":
+            sort_Button.title = "Sort by dates"
+            SortInLoadingScreen().value = "Dates"
+            ScreeningDataManager.instance.sortType = sortBy.dates
+            tableView.reloadData()
+        default:
+            break
+        }
+    }
+    
+    @IBAction func sort_pressed(sender: AnyObject) {
+
+        sort_kind()
+    }
+    
+    // MARK: - Navigation
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "new" {
+            Database.instance.restoreAllQuestions()
+            Database.instance.dropExcludedQuestions()
+            setEditing(false, animated: false)
+        }
+    }
  
    // MARK: - Status bar
     override var prefersStatusBarHidden: Bool {
