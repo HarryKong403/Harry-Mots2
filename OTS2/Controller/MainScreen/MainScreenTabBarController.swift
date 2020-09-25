@@ -7,32 +7,52 @@
 //
 
 import UIKit
+import SVProgressHUD
 
 class MainScreenTabBarController: UITabBarController {
     
   
+    
 
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        
         view.backgroundColor = .white
-        // Do any additional setup after loading the view.
-        viewControllers = [
-            generateNavController(vc: UIViewController(), title: "Profile"),
-            generateNavController(vc: UIViewController(), title: "OverView"),
-            generateNavController(vc: UIViewController(), title: "Screening"),
-            generateNavController(vc: UIViewController(), title: "AudioList"),
-            generateNavController(vc: UIViewController(), title: "Result")
+       
+        self.viewControllers = [
+            generateNavController(vc: UIViewController(), title: "Profile", image: #imageLiteral(resourceName: "Profile"), selectedImage: #imageLiteral(resourceName: "Profile(unselected)")),
+            generateNavController(vc: UIViewController(), title: "OverView", image: #imageLiteral(resourceName: "Overview"), selectedImage: #imageLiteral(resourceName: "Overview(unselected)")),
+            generateNavController(vc: UIViewController(), title: "Screening", image: #imageLiteral(resourceName: "Screening"), selectedImage: #imageLiteral(resourceName: "Screening(unselected)")),
+            generateNavController(vc: UIViewController(), title: "AudioList", image: #imageLiteral(resourceName: "AudioList"), selectedImage: #imageLiteral(resourceName: "AudioList(unselected)")),
+            generateNavController(vc: UIViewController(), title: "Result", image: #imageLiteral(resourceName: "Result-1"), selectedImage: #imageLiteral(resourceName: "Result(unselected)"))
         ]
+        
+        
     }
-   
-    fileprivate func generateNavController(vc: UIViewController, title: String) -> UINavigationController {
+    
+    fileprivate func generateNavController(vc: UIViewController, title: String, image: UIImage, selectedImage: UIImage) -> UINavigationController {
         vc.navigationItem.title = title
         let navController = UINavigationController(rootViewController: vc)
-        navController.title = title
+        navController.tabBarItem.image = image.imageResize(sizeChange: .init(width: 55, height: 55)).withRenderingMode(.alwaysOriginal)
+        navController.tabBarItem.imageInsets = UIEdgeInsets(top: 10, left: 0, bottom: 0, right: 0)
+        navController.tabBarItem.selectedImage = selectedImage.imageResize(sizeChange: .init(width: 55, height: 55)).withRenderingMode(.alwaysOriginal)
         return navController
+    }
+    
+}
+
+extension UIImage {
+
+    func imageResize (sizeChange:CGSize)-> UIImage{
+
+        let hasAlpha = true
+        let scale: CGFloat = 0.0 // Use scale factor of main screen
+
+        UIGraphicsBeginImageContextWithOptions(sizeChange, !hasAlpha, scale)
+        self.draw(in: CGRect(origin: CGPoint.zero, size: sizeChange))
+
+        let scaledImage = UIGraphicsGetImageFromCurrentImageContext()
+        return scaledImage!
     }
 
 }
-
-

@@ -45,7 +45,7 @@ extension StatisticsReportComposer {
             var count = 0
 
             for each in dic[key]! {
-                let intelligibility = Int(each.intelligibility)
+                let intelligibility = Int(truncating: each.intelligibility)
                 if 1 <= intelligibility && intelligibility <= 10 {
                     sum += intelligibility
                     count += 1
