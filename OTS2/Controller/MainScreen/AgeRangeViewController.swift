@@ -31,6 +31,21 @@ class AgeRangeViewController: UIViewController {
         
         performSegue(withIdentifier: "ShowTimeLimit", sender: nil)
         
+        switch sender.tag {
+        case 0:
+            Database.instance.setAge(minAge: 2, maxAge: 3)
+        case 1:
+            Database.instance.setAge(minAge: 3, maxAge: 5)
+        case 2:
+            Database.instance.setAge(minAge: 5, maxAge: 7)
+        case 3:
+            Database.instance.setAge(minAge: 6, maxAge: 9)
+        case 4:
+            Database.instance.setAge(minAge: 7, maxAge: 10)
+        default:
+            print("None Selected")
+        }
+        
     }
     
     

@@ -8,6 +8,7 @@
 
 import Foundation
 
+
 /**
  - Parameter category_name: Category name.
  - Parameter num: Number of questions in the category.
@@ -84,10 +85,11 @@ final public class Database {
         // read a csv file
         var questions = [Question]()
 
-        let path: String = Bundle.main.path(forResource: "slps2", ofType: "csv")!
+        guard let path: String = Bundle.main.path(forResource: "ots2", ofType: "csv") else { return [] }
         let text = try? String(contentsOfFile: path, encoding: String.Encoding.utf8)
         let csv = ParserString(with: text!)
         if let keyRows = csv.keyedRows {
+
 
             for key in keyRows {
                 var q = Question()
@@ -309,7 +311,7 @@ final public class Database {
             questionIDs_to_be_shown.contains($0.id)
         }
 
-        loadQuestions()
+//        loadQuestions()
         getOverviewInfo()
     }
 
@@ -346,11 +348,11 @@ final public class Database {
     }
 
 
-    private func loadQuestions() {
-
-        //TODO: in case Questions.count != 0, recover error.
-        assert(Questions.count != 0, "new table is empty")
-    }
+//    private func loadQuestions() {
+//
+//        //TODO: in case Questions.count != 0, recover error.
+//        assert(Questions.count != 0, "new table is empty")
+//    }
 
 
     private func getOverviewInfo() {
@@ -429,7 +431,7 @@ final public class Database {
         // the "upcoming category" page should be nil
         var questionTable = Dictionary<Int, Question>()
 
-        loadQuestions()
+//        loadQuestions()
 
         // If Continuous Recording Mode is enabled, don't show the "upcoming category" page
         if EnableContinuousRecordingMode().value == true {
@@ -449,7 +451,7 @@ final public class Database {
                 questionTable[pageCount] = Questions[i]
                 pageCount += 1
 
-                // 次のページがない場合を除く
+                // Unless there is no next page
                 if i + 1 != num_of_questions {
                     // if the category_id of next page is different from current category_id and auto_recording becomes yes
                     // Add the "upcoming category" page
@@ -530,29 +532,29 @@ extension Database {
 
 
 
-    // MARK: - 以下、新規に始める際にカテゴリを選ぶときに使うメソッド群
+    // MARK: - Below, a group of methods used when selecting a category when starting a new one
     func getCategoryList() -> Dictionary<Int, CategoryInfo> {
-        // 初期化されていないときだけDBを叩く
-        // 他に初期化するメソッドが必要になるかも知れない
+        // Hit the DB only when it is not initialized
+        // Other methods to initialize may be needed
         if categoryInfo.count == 0 {
 
             // get category id and name
             var categorySet = Set<Int>()
 
-            // 存在するカテゴリのSet
+            // Of the existing category Set
             Questions.forEach {
                 categorySet.insert($0.category_id)
             }
 
-            // 1つのカテゴリだけ取り出す
+            // 1 Extract only one category
             for each in categorySet {
-                let カテゴリ用テーブル = Questions.filter {
+                let categoryTable = Questions.filter {
                     $0.category_id == each
                 }
                 var category = CategoryInfo()
 
-                category.num = カテゴリ用テーブル.count
-                category.category_name = カテゴリ用テーブル.first?.category_name ?? ""
+                category.num = categoryTable.count
+                category.category_name = categoryTable.first?.category_name ?? ""
                 categoryInfo[each] = category
             }
         }
@@ -568,8 +570,8 @@ extension Database {
         // clear
         selected_category_id = Set<Int>()
         for (key, value) in categoryInfo {
-            // num is 0？
-            // age The number of questions that are filtered and belong to the category is 0
+            // num What is 0?
+            // agenThe number of questions that are filtered and belong to the category is 0
             if (value.num != 0) {
                 selected_category_id.insert(key)
             }
@@ -585,7 +587,7 @@ extension Database {
 
         let list = getCategoryList()
         if let category = list[id] {
-            // Ask questions？
+            //Ask questions？
             if (selected_category_id.contains(id)) {
                 if let selected_num_of_questions = dict[id] {
                     title = category.category_name + " - \(selected_num_of_questions) / \(category.num)"
