@@ -106,16 +106,15 @@ class ScreenTableViewController: UITableViewController {
     
     // Start building MainScreen
     private func load(id: String) {
-//        let storyboard: UIStoryboard = UIStoryboard(name: "Screen", bundle: nil)
-        let vc = UIViewController()
-        vc.view.backgroundColor = .systemBlue
-//        let next = storyboard.instantiateInitialViewController() as! UINavigationController
-//        let root = next.viewControllers[0] as! MainScreenController
+        let storyboard: UIStoryboard = UIStoryboard(name: "MainScreen", bundle: nil)
+        let next = storyboard.instantiateInitialViewController() as! UITabBarController
+//        let root = next.viewControllers[0] as! MainScreenTabBarController
 
 //        root.load(id: id)
 
-//        vc.modalPresentationStyle = .popover
-        present(vc, animated: true, completion: nil)
+        let nav = UINavigationController(rootViewController: next)
+        nav.modalPresentationStyle = .fullScreen
+        present(nav, animated: true, completion: nil)
     }
     
     
@@ -151,6 +150,21 @@ class ScreenTableViewController: UITableViewController {
         }
 
         updateDeleteButtonTitle()
+    }
+    
+    func createAlert() {
+        let alert = UIAlertController(title: "For your convenience we offer you to see the screening results and statistics on a secure website. If you approve that the screening results be uploaded to NeuroLeap's secure data server, please share your email address below. As an added complimentary service, NeuroLeap also offers to send email updates regarding our new products", message: "To view our Terms and Conditions, please visit the bottom of the 'About Us' page on the App's home screen.", preferredStyle: .alert)
+        
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+        
+        alert.addTextField(configurationHandler: { textField in
+            textField.placeholder = "Enter your email here..."
+        })
+        
+        alert.addAction(UIAlertAction(title: "OK", style: .default, handler: { action in
+        }))
+        
+        self.present(alert, animated: true)
     }
 
     
