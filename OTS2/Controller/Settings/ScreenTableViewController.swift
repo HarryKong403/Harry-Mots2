@@ -112,9 +112,9 @@ class ScreenTableViewController: UITableViewController {
 
 //        root.load(id: id)
 
-        let nav = UINavigationController(rootViewController: next)
-        nav.modalPresentationStyle = .fullScreen
-        present(nav, animated: true, completion: nil)
+//        let nav = UINavigationController(rootViewController: next)
+        next.modalPresentationStyle = .fullScreen
+        present(next, animated: true, completion: nil)
     }
     
     

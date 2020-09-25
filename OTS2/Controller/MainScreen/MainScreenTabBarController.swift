@@ -9,22 +9,30 @@
 import UIKit
 
 class MainScreenTabBarController: UITabBarController {
+    
+  
 
     override func viewDidLoad() {
         super.viewDidLoad()
 
+        view.backgroundColor = .white
         // Do any additional setup after loading the view.
+        viewControllers = [
+            generateNavController(vc: UIViewController(), title: "Profile"),
+            generateNavController(vc: UIViewController(), title: "OverView"),
+            generateNavController(vc: UIViewController(), title: "Screening"),
+            generateNavController(vc: UIViewController(), title: "AudioList"),
+            generateNavController(vc: UIViewController(), title: "Result")
+        ]
     }
-    
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+   
+    fileprivate func generateNavController(vc: UIViewController, title: String) -> UINavigationController {
+        vc.navigationItem.title = title
+        let navController = UINavigationController(rootViewController: vc)
+        navController.title = title
+        return navController
     }
-    */
 
 }
+
+
