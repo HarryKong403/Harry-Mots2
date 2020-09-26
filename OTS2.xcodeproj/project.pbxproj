@@ -49,6 +49,11 @@
 		8B7910C0251ABDEB00C92E16 /* ScreeningCategoriesTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7910BF251ABDEB00C92E16 /* ScreeningCategoriesTableViewController.swift */; };
 		8B80E34D251E761C0052E2FF /* MainScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B80E34B251E761C0052E2FF /* MainScreen.storyboard */; };
 		8B80E351251E76700052E2FF /* MainScreenTabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B80E350251E76700052E2FF /* MainScreenTabBarController.swift */; };
+		8B80E356251EB25A0052E2FF /* ProfileTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B80E355251EB2590052E2FF /* ProfileTableViewController.swift */; };
+		8B80E359251EC0350052E2FF /* OverviewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B80E358251EC0350052E2FF /* OverviewController.swift */; };
+		8B80E35C251EC09F0052E2FF /* ScreeningPageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B80E35B251EC09F0052E2FF /* ScreeningPageViewController.swift */; };
+		8B80E35F251EC0C00052E2FF /* AudioListTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B80E35E251EC0C00052E2FF /* AudioListTableViewController.swift */; };
+		8B80E362251EC0D20052E2FF /* ResultTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B80E361251EC0D20052E2FF /* ResultTableViewController.swift */; };
 		8B92A9D62514254E0065322F /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B92A9D52514254E0065322F /* SettingsViewController.swift */; };
 		8B92A9DB25142B1C0065322F /* MyStepperCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B92A9DA25142B1C0065322F /* MyStepperCell.swift */; };
 		8B92A9DE25142C7D0065322F /* GlobalSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B92A9DD25142C7D0065322F /* GlobalSettings.swift */; };
@@ -125,6 +130,11 @@
 		8B7910BF251ABDEB00C92E16 /* ScreeningCategoriesTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningCategoriesTableViewController.swift; sourceTree = "<group>"; };
 		8B80E34C251E761C0052E2FF /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/MainScreen.storyboard; sourceTree = "<group>"; };
 		8B80E350251E76700052E2FF /* MainScreenTabBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainScreenTabBarController.swift; sourceTree = "<group>"; };
+		8B80E355251EB2590052E2FF /* ProfileTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileTableViewController.swift; sourceTree = "<group>"; };
+		8B80E358251EC0350052E2FF /* OverviewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewController.swift; sourceTree = "<group>"; };
+		8B80E35B251EC09F0052E2FF /* ScreeningPageViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningPageViewController.swift; sourceTree = "<group>"; };
+		8B80E35E251EC0C00052E2FF /* AudioListTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioListTableViewController.swift; sourceTree = "<group>"; };
+		8B80E361251EC0D20052E2FF /* ResultTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultTableViewController.swift; sourceTree = "<group>"; };
 		8B92A9D52514254E0065322F /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
 		8B92A9DA25142B1C0065322F /* MyStepperCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyStepperCell.swift; sourceTree = "<group>"; };
 		8B92A9DD25142C7D0065322F /* GlobalSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalSettings.swift; sourceTree = "<group>"; };
@@ -201,6 +211,11 @@
 				8B778901251A8D2900CC9DDC /* SelectTimeLimitViewController.swift */,
 				8B7910BF251ABDEB00C92E16 /* ScreeningCategoriesTableViewController.swift */,
 				8B80E350251E76700052E2FF /* MainScreenTabBarController.swift */,
+				8B80E355251EB2590052E2FF /* ProfileTableViewController.swift */,
+				8B80E358251EC0350052E2FF /* OverviewController.swift */,
+				8B80E35B251EC09F0052E2FF /* ScreeningPageViewController.swift */,
+				8B80E35E251EC0C00052E2FF /* AudioListTableViewController.swift */,
+				8B80E361251EC0D20052E2FF /* ResultTableViewController.swift */,
 			);
 			path = MainScreen;
 			sourceTree = "<group>";
@@ -501,14 +516,17 @@
 				8BBCAD99251982FC007F2AF2 /*  StatisticsReportComposer+EthnicityGraph.swift in Sources */,
 				8B92A9DE25142C7D0065322F /* GlobalSettings.swift in Sources */,
 				8B77F4642517E25D00AECF05 /* StatisticsReportComposer.swift in Sources */,
+				8B80E359251EC0350052E2FF /* OverviewController.swift in Sources */,
 				8B77C7F1250A94900067F649 /* OTS2.xcdatamodeld in Sources */,
 				8B77F46E251807E800AECF05 /* StatisticsReportComposer+Calc.swift in Sources */,
 				8B71A721250D56B200FA1CF2 /* Constants.swift in Sources */,
 				8B250FAB2515CC6E006F0DFB /* FloatLabelTextField.swift in Sources */,
+				8B80E35F251EC0C00052E2FF /* AudioListTableViewController.swift in Sources */,
 				8B77C7E7250A94900067F649 /* AppDelegate.swift in Sources */,
 				8B250FA22515C3EB006F0DFB /* StringExtension.swift in Sources */,
 				8B92AA7325146A3E0065322F /* Auxiliary.swift in Sources */,
 				8B250F7B2515A247006F0DFB /* Database.swift in Sources */,
+				8B80E35C251EC09F0052E2FF /* ScreeningPageViewController.swift in Sources */,
 				8B77F4522517D3AF00AECF05 /* ScreeningData+CoreDataClass.swift in Sources */,
 				8B250F6925156EC1006F0DFB /* ChangePasswordViewController.swift in Sources */,
 				8B7788FC251A74C600CC9DDC /* ScreenTableViewController.swift in Sources */,
@@ -525,11 +543,13 @@
 				8B77F4492517D3A200AECF05 /* ScreeningData+CoreDataProperties 11.11.44 AM.swift in Sources */,
 				8BBCAD9C251983C4007F2AF2 /* StatisticsReportComposer+AverageScore.swift in Sources */,
 				8B65FD5725154C6700E5EC7F /* ChangeEmailController.swift in Sources */,
+				8B80E362251EC0D20052E2FF /* ResultTableViewController.swift in Sources */,
 				8B7788FF251A84EC00CC9DDC /* AgeRangeViewController.swift in Sources */,
 				8B250FA82515CA1D006F0DFB /* CustomCells.swift in Sources */,
 				8BBCAD8625197B33007F2AF2 /* StatisticsReportComposer+Graph.swift in Sources */,
 				8B92A9DB25142B1C0065322F /* MyStepperCell.swift in Sources */,
 				8BBCAA8F2519370E007F2AF2 /* ScreeningDataManager.swift in Sources */,
+				8B80E356251EB25A0052E2FF /* ProfileTableViewController.swift in Sources */,
 				8B250F6F25157ED2006F0DFB /* StatisticsViewController.swift in Sources */,
 				8BBCAD9025197D0C007F2AF2 /* StatisticsReportComposer+AgeGraph.swift in Sources */,
 				8B77F4672517E4B700AECF05 /* StatisticsReportModel.swift in Sources */,

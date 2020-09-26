@@ -18,13 +18,14 @@ class MainScreenTabBarController: UITabBarController {
         super.viewDidLoad()
         
         view.backgroundColor = .white
-       
+        
+        
         self.viewControllers = [
-            generateNavController(vc: UIViewController(), title: "Profile", image: #imageLiteral(resourceName: "Profile"), selectedImage: #imageLiteral(resourceName: "Profile(unselected)")),
-            generateNavController(vc: UIViewController(), title: "OverView", image: #imageLiteral(resourceName: "Overview"), selectedImage: #imageLiteral(resourceName: "Overview(unselected)")),
-            generateNavController(vc: UIViewController(), title: "Screening", image: #imageLiteral(resourceName: "Screening"), selectedImage: #imageLiteral(resourceName: "Screening(unselected)")),
-            generateNavController(vc: UIViewController(), title: "AudioList", image: #imageLiteral(resourceName: "AudioList"), selectedImage: #imageLiteral(resourceName: "AudioList(unselected)")),
-            generateNavController(vc: UIViewController(), title: "Result", image: #imageLiteral(resourceName: "Result-1"), selectedImage: #imageLiteral(resourceName: "Result(unselected)"))
+            generateNavController(vc: ProfileTableViewController(), title: "Profile", image: #imageLiteral(resourceName: "Profile"), selectedImage: #imageLiteral(resourceName: "Profile(unselected)")),
+            generateNavController(vc: OverviewController(), title: "OverView", image: #imageLiteral(resourceName: "Overview"), selectedImage: #imageLiteral(resourceName: "Overview(unselected)")),
+            generateNavController(vc: ScreeningPageViewController(), title: "Screening", image: #imageLiteral(resourceName: "Screening"), selectedImage: #imageLiteral(resourceName: "Screening(unselected)")),
+            generateNavController(vc: AudioListTableViewController(), title: "AudioList", image: #imageLiteral(resourceName: "AudioList"), selectedImage: #imageLiteral(resourceName: "AudioList(unselected)")),
+            generateNavController(vc: ResultTableViewController(), title: "Result", image: #imageLiteral(resourceName: "Result-1"), selectedImage: #imageLiteral(resourceName: "Result(unselected)"))
         ]
         
         
