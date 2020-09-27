@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="17156" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="ipad12_9rounded" orientation="portrait" layout="fullscreen" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17125"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Screening Page View Controller-->
+        <scene sceneID="7bN-nh-xbz">
+            <objects>
+                <pageViewController storyboardIdentifier="ScreeningPageViewController" autoresizesArchivedViewToFullSize="NO" transitionStyle="pageCurl" navigationOrientation="horizontal" spineLocation="min" id="ib7-Ex-P9f" customClass="ScreeningPageViewController" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
+                    <navigationItem key="navigationItem" id="6ei-Pa-acT"/>
+                </pageViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="csE-6K-NHO" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3492.1875" y="-1347.1449487554903"/>
+        </scene>
+        <!--Item-->
+        <scene sceneID="QOX-7G-WSY">
+            <objects>
+                <navigationController storyboardIdentifier="UINavigationController-IWO-Ua-hQP" automaticallyAdjustsScrollViewInsets="NO" id="IWO-Ua-hQP" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Item" id="OUh-PF-rzC"/>
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="Xtc-nH-r02">
+                        <rect key="frame" x="0.0" y="0.0" width="1024" height="50"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="ib7-Ex-P9f" kind="relationship" relationship="rootViewController" id="06t-1b-bi9"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="pZ0-js-EAq" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2766.796875" y="-1347.1449487554903"/>
+        </scene>
+    </scenes>
+</document>

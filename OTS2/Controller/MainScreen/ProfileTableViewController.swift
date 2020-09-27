@@ -14,9 +14,12 @@ class ProfileTableViewController: UITableViewController {
         super.viewDidLoad()
 
         tableView.separatorStyle = .none
-        
+        navigationItem.leftBarButtonItem = UIBarButtonItem(title: "Back", style: .plain, target: self, action: #selector(handleBackButton))
     }
 
+    @objc func handleBackButton() {
+        dismiss(animated: true, completion: nil)
+    }
 
    
 }

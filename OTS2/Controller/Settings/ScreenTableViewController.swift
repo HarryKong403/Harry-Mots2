@@ -107,12 +107,7 @@ class ScreenTableViewController: UITableViewController {
     // Start building MainScreen
     private func load(id: String) {
         let storyboard: UIStoryboard = UIStoryboard(name: "MainScreen", bundle: nil)
-        let next = storyboard.instantiateInitialViewController() as! UITabBarController
-//        let root = next.viewControllers[0] as! MainScreenTabBarController
-
-//        root.load(id: id)
-
-//        let nav = UINavigationController(rootViewController: next)
+        let next = storyboard.instantiateViewController(withIdentifier: "MainScreenTabBarController") as! MainScreenTabBarController
         next.modalPresentationStyle = .fullScreen
         present(next, animated: true, completion: nil)
     }

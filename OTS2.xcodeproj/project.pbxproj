@@ -60,6 +60,11 @@
 		8B92A9EC251432CF0065322F /* SignupViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B92A9EB251432CF0065322F /* SignupViewController.swift */; };
 		8B92AA702514698D0065322F /* Validate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B92AA6F2514698D0065322F /* Validate.swift */; };
 		8B92AA7325146A3E0065322F /* Auxiliary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B92AA7225146A3E0065322F /* Auxiliary.swift */; };
+		8B9E0B7E25204601005C13FD /* Profile.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B9E0B7C25204601005C13FD /* Profile.storyboard */; };
+		8B9E0B85252047C7005C13FD /* Overview.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B9E0B83252047C7005C13FD /* Overview.storyboard */; };
+		8B9E0B8925204844005C13FD /* Screening.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B9E0B8825204844005C13FD /* Screening.storyboard */; };
+		8B9E0B8E25204971005C13FD /* AudioList.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B9E0B8C25204971005C13FD /* AudioList.storyboard */; };
+		8B9E0B9225204BD1005C13FD /* Result.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B9E0B9125204BD1005C13FD /* Result.storyboard */; };
 		8B9E9C852514032C00BF5C92 /* Statistics_Report.html in Resources */ = {isa = PBXBuildFile; fileRef = 8B9E9C842514032C00BF5C92 /* Statistics_Report.html */; };
 		8BA26D10250BF9AC009598CC /* all_done.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 8BA26D0F250BF9AC009598CC /* all_done.mp3 */; };
 		8BA26D12250BF9BB009598CC /* all_finished.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 8BA26D11250BF9BB009598CC /* all_finished.mp3 */; };
@@ -141,6 +146,11 @@
 		8B92A9EB251432CF0065322F /* SignupViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignupViewController.swift; sourceTree = "<group>"; };
 		8B92AA6F2514698D0065322F /* Validate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Validate.swift; sourceTree = "<group>"; };
 		8B92AA7225146A3E0065322F /* Auxiliary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Auxiliary.swift; sourceTree = "<group>"; };
+		8B9E0B7D25204601005C13FD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Profile.storyboard; sourceTree = "<group>"; };
+		8B9E0B84252047C7005C13FD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Overview.storyboard; sourceTree = "<group>"; };
+		8B9E0B8825204844005C13FD /* Screening.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Screening.storyboard; sourceTree = SOURCE_ROOT; };
+		8B9E0B8D25204971005C13FD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/AudioList.storyboard; sourceTree = "<group>"; };
+		8B9E0B9125204BD1005C13FD /* Result.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Result.storyboard; sourceTree = SOURCE_ROOT; };
 		8B9E9C842514032C00BF5C92 /* Statistics_Report.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = Statistics_Report.html; sourceTree = "<group>"; };
 		8BA26D0F250BF9AC009598CC /* all_done.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = all_done.mp3; sourceTree = "<group>"; };
 		8BA26D11250BF9BB009598CC /* all_finished.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = all_finished.mp3; sourceTree = "<group>"; };
@@ -274,6 +284,11 @@
 				8B77C7EC250A94900067F649 /* Main.storyboard */,
 				8B77C80F250ADAA90067F649 /* Screen.storyboard */,
 				8B80E34B251E761C0052E2FF /* MainScreen.storyboard */,
+				8B9E0B7C25204601005C13FD /* Profile.storyboard */,
+				8B9E0B83252047C7005C13FD /* Overview.storyboard */,
+				8B9E0B8825204844005C13FD /* Screening.storyboard */,
+				8B9E0B8C25204971005C13FD /* AudioList.storyboard */,
+				8B9E0B9125204BD1005C13FD /* Result.storyboard */,
 				8B65FD5925154C7400E5EC7F /* Settings.storyboard */,
 				8B77C827250AED720067F649 /* Info.storyboard */,
 			);
@@ -442,14 +457,19 @@
 			files = (
 				8BA26D12250BF9BB009598CC /* all_finished.mp3 in Resources */,
 				8BA26D10250BF9AC009598CC /* all_done.mp3 in Resources */,
+				8B9E0B85252047C7005C13FD /* Overview.storyboard in Resources */,
+				8B9E0B8925204844005C13FD /* Screening.storyboard in Resources */,
+				8B9E0B7E25204601005C13FD /* Profile.storyboard in Resources */,
 				8B77C829250AED720067F649 /* Info.storyboard in Resources */,
 				8B77C811250ADAA90067F649 /* Screen.storyboard in Resources */,
+				8B9E0B9225204BD1005C13FD /* Result.storyboard in Resources */,
 				8B77C7F6250A94940067F649 /* LaunchScreen.storyboard in Resources */,
 				8B9E9C852514032C00BF5C92 /* Statistics_Report.html in Resources */,
 				8BA26D14250BF9C6009598CC /* hope_to_see_you_some_day.mp3 in Resources */,
 				8BA26D1C250BFA22009598CC /* thank_you.mp3 in Resources */,
 				8BA26D1E250BFA32009598CC /* welcome_1.m4a in Resources */,
 				8BA26D2D250C7E14009598CC /* splash.mp4 in Resources */,
+				8B9E0B8E25204971005C13FD /* AudioList.storyboard in Resources */,
 				8BA26D18250BF9FC009598CC /* screener_title.mp3 in Resources */,
 				8B5850E32515459500FF6E5E /* GoogleService-Info.plist in Resources */,
 				8B77C7F3250A94940067F649 /* Assets.xcassets in Resources */,
@@ -611,6 +631,30 @@
 				8B80E34C251E761C0052E2FF /* Base */,
 			);
 			name = MainScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		8B9E0B7C25204601005C13FD /* Profile.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				8B9E0B7D25204601005C13FD /* Base */,
+			);
+			name = Profile.storyboard;
+			sourceTree = "<group>";
+		};
+		8B9E0B83252047C7005C13FD /* Overview.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				8B9E0B84252047C7005C13FD /* Base */,
+			);
+			name = Overview.storyboard;
+			sourceTree = "<group>";
+		};
+		8B9E0B8C25204971005C13FD /* AudioList.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				8B9E0B8D25204971005C13FD /* Base */,
+			);
+			name = AudioList.storyboard;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */
