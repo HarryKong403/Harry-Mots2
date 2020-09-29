@@ -40,6 +40,8 @@ class ProfileTableViewController: UITableViewController {
         setupDatePicker()
         
         setupPickerView()
+        
+//        saveDate()
 
     }
 
@@ -59,10 +61,20 @@ class ProfileTableViewController: UITableViewController {
     }
    
     @objc func handleTapGesture(gesture: UITapGestureRecognizer) {
-        screening_date_InputTextField.textColor = UIColor.systemGray
+        screening_date_InputTextField.textColor = UIColor.lightGray
+        child_age_textField.textColor = UIColor.lightGray
         view.endEditing(true)
     }
     
+  /*  fileprivate func saveDate() {
+        if let info = ScreeningDataManager.instance.currentInfo() {
+            if info.specialist_name == "" {
+                info.specialist_name = DefaultSpecialistNameValue().value
+            }
+            
+//            info.screening_date = 
+        }
+    } */
   
     // MARK: - Setup UI
     fileprivate func setupDatePicker() {
@@ -130,7 +142,9 @@ extension ProfileTableViewController: UIPickerViewDataSource, UIPickerViewDelega
         agePickerView.reloadComponent(1)
         agePickerView.reloadComponent(3)
 //        print(selectedYears)
-        print(selectedMonths)
+//        print(selectedMonths)
+        child_age_textField.text = "\(selectedYears + 1) years and \(selectedMonths + 1) old month"
+        child_age_textField.textColor = UIColor.systemBlue
     }
     
     func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
