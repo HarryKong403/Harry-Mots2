@@ -18,15 +18,17 @@ class ProfileTableViewController: UITableViewController {
     
     // MARK: - Properties
     private var screening_DatePicker: UIDatePicker!
-    private var pickerView: UIPickerView!
-    private var pickerYears = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
-    private let yearsUnit = ["years", "years"]
-    private let pickerMonths = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-    private let monthsUnit = ["months", "month"]
-    var selectedRow: Int {
-         pickerView.selectedRow(inComponent: 0)
+    private var agePickerView: UIPickerView!
+    var pickOptions = [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]]
+    
+    var selectedYears: Int {
+         agePickerView.selectedRow(inComponent: 0)
     }
 
+    var selectedMonths: Int {
+        agePickerView.selectedRow(inComponent: 2)
+    }
+    
     // MARK: - Lifecycles
     
     override func viewDidLoad() {
@@ -79,10 +81,10 @@ class ProfileTableViewController: UITableViewController {
     
     fileprivate func setupPickerView() {
         
-        pickerView = UIPickerView()
-        pickerView.delegate = self
-        pickerView.dataSource = self
-        child_age_textField.inputView = pickerView
+        agePickerView = UIPickerView()
+        agePickerView.delegate = self
+        agePickerView.dataSource = self
+        child_age_textField.inputView = agePickerView
     }
     
 }
@@ -95,17 +97,17 @@ extension ProfileTableViewController: UIPickerViewDataSource, UIPickerViewDelega
     func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {
         switch component {
         case 0:
-            return pickerYears.count
+            return pickOptions[0].count
         case 1:
             return 1
         case 2:
-            return pickerMonths.count
+            return pickOptions[1].count
         case 3:
             return 1
         default:
-            print("Fatal error due to PickerView")
+            print("error")
         }
-        return 1
+        return 0
     }
     
     public func pickerView(_ pickerView: UIPickerView, widthForComponent component: Int) -> CGFloat {
@@ -123,45 +125,30 @@ extension ProfileTableViewController: UIPickerViewDataSource, UIPickerViewDelega
         }
     }
     
- /*   func pickerView(_ pickerView: UIPickerView, attributedTitleForRow row: Int, forComponent component: Int) -> NSAttributedString? {
-        var color = UIColor.gray
 
-            if row == selectedRow {
-                color = UIColor.blue
-            } else if selectedRow == row - 1 || selectedRow == row + 1 {
-                color = UIColor.black
-            }
-
-            return NSAttributedString(string: "\(pickerYears[row])", attributes: [NSAttributedString.Key.foregroundColor: color])
-    } */
+    func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
+        agePickerView.reloadComponent(1)
+        agePickerView.reloadComponent(3)
+//        print(selectedYears)
+        print(selectedMonths)
+    }
     
     func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
+   
         switch component {
         case 0:
-            return "\(pickerYears[row])"
+            return "\(pickOptions[0][row])"
         case 1:
-            if row == selectedRow {
-                if row >= 10 {
-                    return "years"
-                } else {
-                    return "year"
-                }
-            }
+            return  selectedYears > 8 ? "years" : "year"
         case 2:
-            return "\(pickerMonths[row])"
+            return "\(pickOptions[1][row])"
         case 3:
-            return selectedRow >= 10 ? "months" : "month"
+            return selectedMonths > 8 ? "months" : "month"
         default:
-            print("Fatal Error due to PickeView")
+            print("error")
         }
-        return "default"
+        return ""
     }
-    
-    func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
-        pickerView.reloadComponent(component)
-    }
-    
-   
     
 }
 
