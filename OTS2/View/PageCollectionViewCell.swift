@@ -17,11 +17,49 @@ class PageCollectionViewCell: UICollectionViewCell {
         return button
     }()
     
+    fileprivate let zero_pushedButton: UIButton = {
+        let button = UIButton(type: .system)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        button.setImage(#imageLiteral(resourceName: "0_pushed").withRenderingMode(.alwaysOriginal), for: .normal)
+        return button
+    }()
+    
+    fileprivate let voice_recoderButton: UIButton = {
+        let button = UIButton(type: .system)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        button.setImage(#imageLiteral(resourceName: "SLPS_StartRecord").withRenderingMode(.alwaysOriginal), for: .normal)
+        return button
+    }()
+    
+    fileprivate let note_listButton: UIButton = {
+        let button = UIButton(type: .system)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        button.setImage(#imageLiteral(resourceName: "noteicon").withRenderingMode(.alwaysOriginal), for: .normal)
+        return button
+    }()
+    
+    fileprivate let plus_addButton: UIButton = {
+        let button = UIButton(type: .system)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        button.setImage(#imageLiteral(resourceName: "+1").withRenderingMode(.alwaysOriginal), for: .normal)
+        return button
+    }()
+    
+    fileprivate let horizentalStackView: UIStackView = {
+        let stackView = UIStackView()
+        stackView.axis = .horizontal
+        stackView.alignment = .center
+        stackView.spacing = 15
+        stackView.translatesAutoresizingMaskIntoConstraints = false
+        return stackView
+    }()
+    
     override init(frame: CGRect) {
         super.init(frame: frame)
         
         self.backgroundColor = .white
         setupRepeate_Button()
+        setupStackView()
     }
     
     fileprivate func setupRepeate_Button() {
@@ -30,6 +68,35 @@ class PageCollectionViewCell: UICollectionViewCell {
         repeate_Button.heightAnchor.constraint(equalToConstant: 100).isActive = true
         repeate_Button.topAnchor.constraint(equalTo: self.topAnchor, constant: 100).isActive = true
         repeate_Button.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -40).isActive = true
+    }
+    
+    fileprivate func setupStackView() {
+        
+        self.addSubview(horizentalStackView)
+        
+        zero_pushedButton.widthAnchor.constraint(equalToConstant: 100).isActive = true
+        zero_pushedButton.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        
+        voice_recoderButton.widthAnchor.constraint(equalToConstant: 100).isActive = true
+        voice_recoderButton.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        
+        note_listButton.widthAnchor.constraint(equalToConstant: 100).isActive = true
+        note_listButton.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        
+        plus_addButton.widthAnchor.constraint(equalToConstant: 100).isActive = true
+        plus_addButton.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        
+        horizentalStackView.addArrangedSubviews([
+            zero_pushedButton,
+            voice_recoderButton,
+            UIView(),
+            note_listButton,
+            plus_addButton
+        ])
+        horizentalStackView.bottomAnchor.constraint(equalTo: self.bottomAnchor, constant: -100).isActive = true
+        horizentalStackView.leadingAnchor.constraint(equalTo: self.leadingAnchor, constant: 20).isActive = true
+        horizentalStackView.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -20).isActive = true
+        horizentalStackView.heightAnchor.constraint(equalToConstant: 120).isActive = true
     }
     
     required init?(coder: NSCoder) {
