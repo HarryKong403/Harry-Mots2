@@ -10,79 +10,65 @@ import UIKit
 
 class ScreeningPageViewController: UIViewController {
     
-    fileprivate var myControllers = [UIViewController]()
+    // MARK: - Properties
+    fileprivate lazy var pagingCollectionView: UICollectionView = {
+        let layout = UICollectionViewFlowLayout()
+        layout.scrollDirection = .horizontal
+        let collectionView = UICollectionView(frame: .zero, collectionViewLayout: layout)
+        collectionView.delegate = self
+        collectionView.dataSource = self
+        collectionView.translatesAutoresizingMaskIntoConstraints = false
+        return collectionView
+    }()
     
+    fileprivate let PAGE_CELL_ID = "PageCellId"
+    
+    // MARK: - LifeCycle
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
-        let redVC = UIViewController()
-        redVC.view.backgroundColor = .systemRed
-        let blueVC = UIViewController()
-        blueVC.view.backgroundColor = .systemBlue
-        let greenVC = UIViewController()
-        greenVC.view.backgroundColor = .systemGreen
-        myControllers.append(redVC)
-        myControllers.append(blueVC)
-        myControllers.append(greenVC)
+        
+        setupCollectionView()
+        pagingCollectionView.isPagingEnabled = true
+        pagingCollectionView.register(UICollectionViewCell.self, forCellWithReuseIdentifier: PAGE_CELL_ID)
         
     }
     
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
+    fileprivate func setupCollectionView() {
         
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-            self.presentPageVC()
-        }
+        view.addSubview(pagingCollectionView)
+        pagingCollectionView.backgroundColor = .white
+        pagingCollectionView.topAnchor.constraint(equalTo: view.topAnchor).isActive = true
+        pagingCollectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor).isActive = true
+        pagingCollectionView.trailingAnchor.constraint(equalTo: view.trailingAnchor).isActive = true
+        pagingCollectionView.bottomAnchor.constraint(equalTo: view.bottomAnchor).isActive = true
     }
     
-    fileprivate func presentPageVC() {
-        
-        guard let firstVC = myControllers.first else { return }
-        let pageVc = UIPageViewController(transitionStyle: .pageCurl,
-                                          navigationOrientation: .horizontal,
-                                          options: nil)
-        pageVc.delegate = self
-        pageVc.dataSource = self
-        pageVc.setViewControllers([firstVC],
-                                  direction: .forward,
-                                  animated: true,
-                                  completion: nil)
-        
-        self.addChild(pageVc)
-        self.view.addSubview(pageVc.view)
-
-        pageVc.didMove(toParent: self)
-
-        // Add the page view controller's gesture recognizers to the book view controller's view so that the gestures are started more easily.
-        self.view.gestureRecognizers = pageVc.gestureRecognizers
-    }
-
 }
 
-extension ScreeningPageViewController: UIPageViewControllerDelegate, UIPageViewControllerDataSource {
+
+// MARK: - PagingCollection DataSource
+extension ScreeningPageViewController: UICollectionViewDataSource {
     
-    func pageViewController(_ pageViewController: UIPageViewController, viewControllerBefore viewController: UIViewController) -> UIViewController? {
-        
-        guard let index = myControllers.firstIndex(of: viewController), index > 0 else {
-            return nil
-        }
-        
-        let before = index - 1
-        
-        return myControllers[before]
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        return 10
     }
     
-    func pageViewController(_ pageViewController: UIPageViewController, viewControllerAfter viewController: UIViewController) -> UIViewController? {
-        
-        guard let index = myControllers.firstIndex(of: viewController), index < (myControllers.count - 1) else {
-            return nil
-        }
-        
-        let after = index + 1
-        
-        return myControllers[after]
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: PAGE_CELL_ID, for: indexPath)
+        cell.backgroundColor = indexPath.item % 2 == 0 ? .systemRed : .systemGreen
+        return cell
     }
     
+}
+
+// MARK: - PagingCollection Delegate
+extension ScreeningPageViewController: UICollectionViewDelegate, UICollectionViewDelegateFlowLayout {
     
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        return .init(width: view.frame.width, height: view.frame.height)
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
+        return .zero
+    }
 }

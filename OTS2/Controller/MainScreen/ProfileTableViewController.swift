@@ -37,7 +37,7 @@ class ProfileTableViewController: UITableViewController {
 
         tableView.allowsSelection = true
         tableView.separatorStyle = .none
-        navigationItem.leftBarButtonItem = UIBarButtonItem(title: "Back", style: .plain, target: self, action: #selector(handleBackButton))
+//        navigationItem.leftBarButtonItem = UIBarButtonItem(title: "Back", style: .plain, target: self, action: #selector(handleBackButton))
         
         setupDatePicker()
         
@@ -49,9 +49,9 @@ class ProfileTableViewController: UITableViewController {
     }
 
     // MARK: - Actions
-    @objc func handleBackButton() {
-        dismiss(animated: true, completion: nil)
-    }
+//    @objc func handleBackButton() {
+//        dismiss(animated: true, completion: nil)
+//    }
     
     @objc func handleNativeButtonPressed() {
         let vc = NativeLanguageTableViewController()
