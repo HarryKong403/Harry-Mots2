@@ -455,7 +455,7 @@
                                                             <rect key="frame" x="198" y="0.0" width="737" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                         </view>
-                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Wra-Cr-F3i">
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Wra-Cr-F3i">
                                                             <rect key="frame" x="935" y="4.5" width="51" height="31"/>
                                                             <connections>
                                                                 <action selector="switch_SelectedWithSender:" destination="acM-Tq-f3G" eventType="valueChanged" id="qDb-7j-oTy"/>
@@ -486,7 +486,7 @@
                                                             <rect key="frame" x="195" y="0.0" width="740" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                         </view>
-                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="bdA-TV-g1V">
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="bdA-TV-g1V">
                                                             <rect key="frame" x="935" y="4.5" width="51" height="31"/>
                                                             <connections>
                                                                 <action selector="switch_SelectedWithSender:" destination="acM-Tq-f3G" eventType="valueChanged" id="vrq-hH-yK6"/>
@@ -517,7 +517,7 @@
                                                             <rect key="frame" x="295" y="0.0" width="640" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                         </view>
-                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="DCx-Im-h0p">
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="DCx-Im-h0p">
                                                             <rect key="frame" x="935" y="4.5" width="51" height="31"/>
                                                             <connections>
                                                                 <action selector="switch_SelectedWithSender:" destination="acM-Tq-f3G" eventType="valueChanged" id="y5L-lm-QAo"/>
@@ -548,7 +548,7 @@
                                                             <rect key="frame" x="122.5" y="0.0" width="812.5" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                         </view>
-                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="ZRh-2u-bp2">
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ZRh-2u-bp2">
                                                             <rect key="frame" x="935" y="4.5" width="51" height="31"/>
                                                             <connections>
                                                                 <action selector="switch_SelectedWithSender:" destination="acM-Tq-f3G" eventType="valueChanged" id="8Bb-pn-dn8"/>
@@ -579,7 +579,7 @@
                                                             <rect key="frame" x="185.5" y="0.0" width="749.5" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                         </view>
-                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="dEf-Ae-O4u">
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="dEf-Ae-O4u">
                                                             <rect key="frame" x="935" y="4.5" width="51" height="31"/>
                                                             <connections>
                                                                 <action selector="switch_SelectedWithSender:" destination="acM-Tq-f3G" eventType="valueChanged" id="eIT-Vq-c77"/>
@@ -610,7 +610,7 @@
                                                             <rect key="frame" x="105" y="0.0" width="830" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                         </view>
-                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="vwA-Yq-1qw">
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="vwA-Yq-1qw">
                                                             <rect key="frame" x="935" y="4.5" width="51" height="31"/>
                                                             <connections>
                                                                 <action selector="switch_SelectedWithSender:" destination="acM-Tq-f3G" eventType="valueChanged" id="uPG-a7-CFZ"/>
@@ -641,7 +641,7 @@
                                                             <rect key="frame" x="107.5" y="0.0" width="827.5" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                         </view>
-                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="TFq-MK-FRq">
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="TFq-MK-FRq">
                                                             <rect key="frame" x="935" y="4.5" width="51" height="31"/>
                                                             <connections>
                                                                 <action selector="switch_SelectedWithSender:" destination="acM-Tq-f3G" eventType="valueChanged" id="7HZ-Nw-foM"/>
@@ -672,7 +672,7 @@
                                                             <rect key="frame" x="107.5" y="0.0" width="827.5" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                         </view>
-                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="qw1-K6-87n">
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="qw1-K6-87n">
                                                             <rect key="frame" x="935" y="4.5" width="51" height="31"/>
                                                             <connections>
                                                                 <action selector="switch_SelectedWithSender:" destination="acM-Tq-f3G" eventType="valueChanged" id="ZzT-hU-gee"/>
@@ -703,7 +703,7 @@
                                                             <rect key="frame" x="100" y="0.0" width="835" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                         </view>
-                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Vns-Wt-itC">
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Vns-Wt-itC">
                                                             <rect key="frame" x="935" y="4.5" width="51" height="31"/>
                                                             <connections>
                                                                 <action selector="switch_SelectedWithSender:" destination="acM-Tq-f3G" eventType="valueChanged" id="lFQ-hB-Z2v"/>
@@ -734,7 +734,7 @@
                                                             <rect key="frame" x="102" y="0.0" width="833" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                         </view>
-                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="h4T-3b-71e">
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="h4T-3b-71e">
                                                             <rect key="frame" x="935" y="4.5" width="51" height="31"/>
                                                             <connections>
                                                                 <action selector="switch_SelectedWithSender:" destination="acM-Tq-f3G" eventType="valueChanged" id="jtf-Yc-1ky"/>
@@ -765,7 +765,7 @@
                                                             <rect key="frame" x="146" y="0.0" width="789" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                         </view>
-                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="jHi-PX-Cfv">
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="jHi-PX-Cfv">
                                                             <rect key="frame" x="935" y="4.5" width="51" height="31"/>
                                                             <connections>
                                                                 <action selector="switch_SelectedWithSender:" destination="acM-Tq-f3G" eventType="valueChanged" id="pzW-fC-Bq3"/>
@@ -796,7 +796,7 @@
                                                             <rect key="frame" x="229.5" y="0.0" width="705.5" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                         </view>
-                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="42g-7F-LIF">
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="42g-7F-LIF">
                                                             <rect key="frame" x="935" y="4.5" width="51" height="31"/>
                                                             <connections>
                                                                 <action selector="switch_SelectedWithSender:" destination="acM-Tq-f3G" eventType="valueChanged" id="9QS-zG-799"/>
@@ -827,7 +827,7 @@
                                                             <rect key="frame" x="103.5" y="0.0" width="831.5" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                         </view>
-                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="wJy-Y9-OLr">
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="wJy-Y9-OLr">
                                                             <rect key="frame" x="935" y="4.5" width="51" height="31"/>
                                                             <connections>
                                                                 <action selector="switch_SelectedWithSender:" destination="acM-Tq-f3G" eventType="valueChanged" id="41H-2t-0c2"/>
@@ -858,7 +858,7 @@
                                                             <rect key="frame" x="234.5" y="0.0" width="700.5" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                         </view>
-                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="iNK-ER-dqx">
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="iNK-ER-dqx">
                                                             <rect key="frame" x="935" y="4.5" width="51" height="31"/>
                                                             <connections>
                                                                 <action selector="switch_SelectedWithSender:" destination="acM-Tq-f3G" eventType="valueChanged" id="QDY-qV-DGH"/>
@@ -889,7 +889,7 @@
                                                             <rect key="frame" x="112" y="0.0" width="823" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                         </view>
-                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="PmS-2u-Xht">
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="PmS-2u-Xht">
                                                             <rect key="frame" x="935" y="4.5" width="51" height="31"/>
                                                             <connections>
                                                                 <action selector="switch_SelectedWithSender:" destination="acM-Tq-f3G" eventType="valueChanged" id="5zA-pr-3Ga"/>
@@ -920,7 +920,7 @@
                                                             <rect key="frame" x="231" y="0.0" width="704" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                         </view>
-                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="XbO-ee-g0o">
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="XbO-ee-g0o">
                                                             <rect key="frame" x="935" y="4.5" width="51" height="31"/>
                                                             <connections>
                                                                 <action selector="switch_SelectedWithSender:" destination="acM-Tq-f3G" eventType="valueChanged" id="Lp3-EB-22t"/>
@@ -951,7 +951,7 @@
                                                             <rect key="frame" x="169" y="0.0" width="766" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                         </view>
-                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="d3Z-bG-C4P">
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="d3Z-bG-C4P">
                                                             <rect key="frame" x="935" y="4.5" width="51" height="31"/>
                                                             <connections>
                                                                 <action selector="switch_SelectedWithSender:" destination="acM-Tq-f3G" eventType="valueChanged" id="UWo-Ln-5vx"/>
@@ -982,7 +982,7 @@
                                                             <rect key="frame" x="150" y="0.0" width="785" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                         </view>
-                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="5fm-qA-dOg">
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="5fm-qA-dOg">
                                                             <rect key="frame" x="935" y="4.5" width="51" height="31"/>
                                                             <connections>
                                                                 <action selector="switch_SelectedWithSender:" destination="acM-Tq-f3G" eventType="valueChanged" id="3hb-6S-IMm"/>
@@ -1013,7 +1013,7 @@
                                                             <rect key="frame" x="126" y="0.0" width="809" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                         </view>
-                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="4KN-gh-KKi">
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="4KN-gh-KKi">
                                                             <rect key="frame" x="935" y="4.5" width="51" height="31"/>
                                                             <connections>
                                                                 <action selector="switch_SelectedWithSender:" destination="acM-Tq-f3G" eventType="valueChanged" id="Y6O-TO-wrh"/>
@@ -1044,7 +1044,7 @@
                                                             <rect key="frame" x="215" y="0.0" width="720" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                         </view>
-                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="TKp-u0-9dA">
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="TKp-u0-9dA">
                                                             <rect key="frame" x="935" y="4.5" width="51" height="31"/>
                                                             <connections>
                                                                 <action selector="switch_SelectedWithSender:" destination="acM-Tq-f3G" eventType="valueChanged" id="GOu-to-fII"/>
@@ -1075,7 +1075,7 @@
                                                             <rect key="frame" x="244" y="0.0" width="691" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                         </view>
-                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="6rJ-0s-Gwq">
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="6rJ-0s-Gwq">
                                                             <rect key="frame" x="935" y="4.5" width="51" height="31"/>
                                                             <connections>
                                                                 <action selector="switch_SelectedWithSender:" destination="acM-Tq-f3G" eventType="valueChanged" id="B0C-Sc-7Hn"/>
@@ -1106,7 +1106,7 @@
                                                             <rect key="frame" x="299" y="0.0" width="636" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                         </view>
-                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="NEY-Dc-Ga6">
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="NEY-Dc-Ga6">
                                                             <rect key="frame" x="935" y="4.5" width="51" height="31"/>
                                                             <connections>
                                                                 <action selector="switch_SelectedWithSender:" destination="acM-Tq-f3G" eventType="valueChanged" id="UM1-9v-vi2"/>
@@ -1137,7 +1137,7 @@
                                                             <rect key="frame" x="155.5" y="0.0" width="779.5" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                         </view>
-                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Jp8-fH-Qge">
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Jp8-fH-Qge">
                                                             <rect key="frame" x="935" y="4.5" width="51" height="31"/>
                                                             <connections>
                                                                 <action selector="switch_SelectedWithSender:" destination="acM-Tq-f3G" eventType="valueChanged" id="r9o-wk-veR"/>
@@ -1168,7 +1168,7 @@
                                                             <rect key="frame" x="124.5" y="0.0" width="810.5" height="40"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                         </view>
-                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="5Cv-Wd-IZm">
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="5Cv-Wd-IZm">
                                                             <rect key="frame" x="935" y="4.5" width="51" height="31"/>
                                                             <connections>
                                                                 <action selector="switch_SelectedWithSender:" destination="acM-Tq-f3G" eventType="valueChanged" id="ZbD-cQ-SH9"/>
