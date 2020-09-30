@@ -27,6 +27,7 @@ class ScreeningPageViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        navigationItem.leftBarButtonItem = UIBarButtonItem(title: "Back", style: .plain, target: self, action: #selector(handleBackButton))
         setupCollectionView()
         pagingCollectionView.isPagingEnabled = true
         pagingCollectionView.register(PageCollectionViewCell.self, forCellWithReuseIdentifier: PAGE_CELL_ID)
@@ -41,6 +42,10 @@ class ScreeningPageViewController: UIViewController {
         pagingCollectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor).isActive = true
         pagingCollectionView.trailingAnchor.constraint(equalTo: view.trailingAnchor).isActive = true
         pagingCollectionView.bottomAnchor.constraint(equalTo: view.bottomAnchor).isActive = true
+    }
+    
+    @objc fileprivate func handleBackButton() {
+        dismiss(animated: true, completion: nil)
     }
     
 }

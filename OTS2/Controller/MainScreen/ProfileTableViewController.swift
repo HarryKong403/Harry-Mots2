@@ -35,6 +35,7 @@ class ProfileTableViewController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
+        navigationItem.leftBarButtonItem = UIBarButtonItem(title: "Back", style: .plain, target: self, action: #selector(handleBackButton))
         tableView.allowsSelection = true
         tableView.separatorStyle = .none
 //        navigationItem.leftBarButtonItem = UIBarButtonItem(title: "Back", style: .plain, target: self, action: #selector(handleBackButton))
@@ -46,6 +47,10 @@ class ProfileTableViewController: UITableViewController {
         nativeLanguage_button.addTarget(self, action: #selector(handleNativeButtonPressed), for: .touchUpInside)
 //        saveDate()
 
+    }
+    
+    @objc func handleBackButton() {
+        dismiss(animated: true, completion: nil)
     }
 
     // MARK: - Actions

@@ -54,19 +54,71 @@ class PageCollectionViewCell: UICollectionViewCell {
         return stackView
     }()
     
+    fileprivate let question_typeLabel: UILabel = {
+        let label = UILabel()
+        label.text = "Function & Question comprehension"
+        label.font = UIFont.systemFont(ofSize: 17, weight: .regular)
+        label.font = UIFont(name: "PingFang HK", size: 17)
+        return label
+    }()
+    
+    fileprivate let guide_typeLabel: UILabel = {
+        let label = UILabel()
+        label.text = "Clinician does not show child picture and says:"
+        label.font = UIFont.systemFont(ofSize: 17, weight: .regular)
+        label.font = UIFont(name: "PingFang HK", size: 17)
+        return label
+    }()
+    
+    fileprivate let questionLabel: UILabel = {
+        let label = UILabel()
+        label.text = "A man bought a shirt, a towel and a hat. Which one did he buy to dry his hands?"
+        label.font = UIFont.systemFont(ofSize: 24, weight: .regular)
+        label.numberOfLines = 0
+        label.textAlignment = .center
+        label.font = UIFont(name: "PingFang HK", size: 24)
+        return label
+    }()
+    
+    fileprivate let verticalSatckView: UIStackView = {
+        let stackView = UIStackView()
+        stackView.axis = .vertical
+        stackView.alignment = .center
+        stackView.spacing = 15
+        stackView.translatesAutoresizingMaskIntoConstraints = false
+        return stackView
+    }()
+    
     override init(frame: CGRect) {
         super.init(frame: frame)
         
         self.backgroundColor = .white
+        setupVerticalStackView()
         setupRepeate_Button()
         setupStackView()
     }
+    
+    
+    fileprivate func setupVerticalStackView() {
+        
+        self.addSubview(verticalSatckView)
+        verticalSatckView.addArrangedSubviews([
+            question_typeLabel,
+            guide_typeLabel,
+            questionLabel
+        ])
+        verticalSatckView.topAnchor.constraint(equalTo: self.topAnchor, constant: 100).isActive = true
+        verticalSatckView.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -20).isActive = true
+        
+        verticalSatckView.leadingAnchor.constraint(equalTo: self.leadingAnchor, constant: 20).isActive = true
+    }
+    
     
     fileprivate func setupRepeate_Button() {
         self.addSubview(repeate_Button)
         repeate_Button.widthAnchor.constraint(equalToConstant: 100).isActive = true
         repeate_Button.heightAnchor.constraint(equalToConstant: 100).isActive = true
-        repeate_Button.topAnchor.constraint(equalTo: self.topAnchor, constant: 100).isActive = true
+        repeate_Button.topAnchor.constraint(equalTo: self.topAnchor, constant: 80).isActive = true
         repeate_Button.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -40).isActive = true
     }
     
