@@ -15,6 +15,7 @@ class ProfileTableViewController: UITableViewController {
     @IBOutlet var screening_date_InputTextField: UITextField!
     @IBOutlet var child_birthdate_datePicker_textField: UITextField!
     @IBOutlet var child_age_textField: UITextField!
+    @IBOutlet var nativeLanguage_button: UIButton!
     
     // MARK: - Properties
     private var screening_DatePicker: UIDatePicker!
@@ -42,6 +43,7 @@ class ProfileTableViewController: UITableViewController {
         
         setupPickerView()
   
+        nativeLanguage_button.addTarget(self, action: #selector(handleNativeButtonPressed), for: .touchUpInside)
 //        saveDate()
 
     }
@@ -49,6 +51,11 @@ class ProfileTableViewController: UITableViewController {
     // MARK: - Actions
     @objc func handleBackButton() {
         dismiss(animated: true, completion: nil)
+    }
+    
+    @objc func handleNativeButtonPressed() {
+        let vc = NativeLanguageTableViewController()
+        navigationController?.pushViewController(vc, animated: true)
     }
 
     @objc func handleDatePicker(datePicker: UIDatePicker) {
