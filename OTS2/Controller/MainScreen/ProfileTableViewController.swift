@@ -34,13 +34,14 @@ class ProfileTableViewController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
+        tableView.allowsSelection = true
         tableView.separatorStyle = .none
         navigationItem.leftBarButtonItem = UIBarButtonItem(title: "Back", style: .plain, target: self, action: #selector(handleBackButton))
         
         setupDatePicker()
         
         setupPickerView()
-        
+  
 //        saveDate()
 
     }
@@ -98,6 +99,9 @@ class ProfileTableViewController: UITableViewController {
         agePickerView.dataSource = self
         child_age_textField.inputView = agePickerView
     }
+    
+
+    // MARK: - Navigation
     
 }
 
