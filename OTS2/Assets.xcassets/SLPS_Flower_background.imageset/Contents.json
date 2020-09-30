@@ -1,6 +1,7 @@
 {
   "images" : [
     {
+      "filename" : "SLPS_Flower_background.jpg",
       "idiom" : "universal",
       "scale" : "1x"
     },
@@ -9,7 +10,6 @@
       "scale" : "2x"
     },
     {
-      "filename" : "+1@3x.png",
       "idiom" : "universal",
       "scale" : "3x"
     }

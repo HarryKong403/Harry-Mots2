@@ -29,7 +29,7 @@ class ScreeningPageViewController: UIViewController {
         
         setupCollectionView()
         pagingCollectionView.isPagingEnabled = true
-        pagingCollectionView.register(UICollectionViewCell.self, forCellWithReuseIdentifier: PAGE_CELL_ID)
+        pagingCollectionView.register(PageCollectionViewCell.self, forCellWithReuseIdentifier: PAGE_CELL_ID)
         
     }
     
@@ -54,8 +54,7 @@ extension ScreeningPageViewController: UICollectionViewDataSource {
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: PAGE_CELL_ID, for: indexPath)
-        cell.backgroundColor = indexPath.item % 2 == 0 ? .systemRed : .systemGreen
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: PAGE_CELL_ID, for: indexPath) as! PageCollectionViewCell
         return cell
     }
     
