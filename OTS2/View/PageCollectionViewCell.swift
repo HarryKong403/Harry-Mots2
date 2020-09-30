@@ -89,6 +89,94 @@ class PageCollectionViewCell: UICollectionViewCell {
         return stackView
     }()
     
+    
+    fileprivate let screen_ImageView: UIImageView = {
+       let imageView = UIImageView()
+        imageView.image = #imageLiteral(resourceName: "1- Man with faucet").withRenderingMode(.alwaysOriginal)
+        imageView.translatesAutoresizingMaskIntoConstraints = false
+        return imageView
+    }()
+    
+    fileprivate let t_shirtButton: UIButton = {
+        let button = UIButton(type: .system)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        button.imageView?.contentMode = .scaleAspectFit
+        button.setImage(#imageLiteral(resourceName: "301_shirt").withRenderingMode(.alwaysOriginal), for: .normal)
+        button.layer.borderWidth = 0.5
+        button.layer.borderColor = UIColor.lightGray.cgColor
+        button.layer.cornerRadius = 15
+        button.layer.masksToBounds = true
+        button.widthAnchor.constraint(equalToConstant: 100).isActive = true
+        button.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        return button
+    }()
+    
+    fileprivate let hatButton: UIButton = {
+        let button = UIButton(type: .system)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        button.imageView?.contentMode = .scaleAspectFit
+        button.layer.borderWidth = 0.5
+        button.layer.borderColor = UIColor.lightGray.cgColor
+        button.layer.cornerRadius = 15
+        button.layer.masksToBounds = true
+        button.setImage(#imageLiteral(resourceName: "301_hat").withRenderingMode(.alwaysOriginal), for: .normal)
+        button.widthAnchor.constraint(equalToConstant: 100).isActive = true
+        button.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        return button
+    }()
+    
+    fileprivate let yellow_towelButton: UIButton = {
+        let button = UIButton(type: .system)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        button.imageView?.contentMode = .scaleAspectFit
+        button.layer.borderWidth = 0.5
+        button.layer.borderColor = UIColor.lightGray.cgColor
+        button.layer.masksToBounds = true
+        button.layer.cornerRadius = 15
+        button.setImage(#imageLiteral(resourceName: "301_yellow towel").withRenderingMode(.alwaysOriginal), for: .normal)
+        button.widthAnchor.constraint(equalToConstant: 100).isActive = true
+        button.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        return button
+    }()
+    
+    fileprivate let tissue_Button: UIButton = {
+        let button = UIButton(type: .system)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        button.imageView?.contentMode = .scaleAspectFit
+        button.layer.borderWidth = 0.5
+        button.layer.borderColor = UIColor.lightGray.cgColor
+        button.layer.cornerRadius = 15
+        button.layer.masksToBounds = true
+        button.setImage(#imageLiteral(resourceName: "301_tissuebox").withRenderingMode(.alwaysOriginal), for: .normal)
+        button.widthAnchor.constraint(equalToConstant: 100).isActive = true
+        button.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        return button
+    }()
+    
+    fileprivate let hair_dryerButton: UIButton = {
+        let button = UIButton(type: .system)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        button.imageView?.contentMode = .scaleAspectFit
+        button.layer.borderWidth = 0.5
+        button.layer.borderColor = UIColor.lightGray.cgColor
+        button.layer.cornerRadius = 15
+        button.layer.masksToBounds = true
+        button.setImage(#imageLiteral(resourceName: "301_hairdryer").withRenderingMode(.alwaysOriginal), for: .normal)
+        button.widthAnchor.constraint(equalToConstant: 100).isActive = true
+        button.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        return button
+    }()
+    
+    fileprivate let horizontalAnswerStackView: UIStackView = {
+       let stackView = UIStackView()
+        stackView.axis = .horizontal
+        stackView.alignment = .center
+        stackView.spacing = 15
+        stackView.distribution = .fillEqually
+        stackView.translatesAutoresizingMaskIntoConstraints = false
+        return stackView
+    }()
+    
     override init(frame: CGRect) {
         super.init(frame: frame)
         
@@ -96,8 +184,34 @@ class PageCollectionViewCell: UICollectionViewCell {
         setupVerticalStackView()
         setupRepeate_Button()
         setupStackView()
+        setupScreenImageView()
+        setupHorizentalStackViewAnswers()
     }
     
+    fileprivate func setupHorizentalStackViewAnswers() {
+        
+        self.addSubview(horizontalAnswerStackView)
+        horizontalAnswerStackView.addArrangedSubviews([
+            t_shirtButton,
+            hatButton,
+            yellow_towelButton,
+            tissue_Button,
+            hair_dryerButton
+        ])
+        
+        horizontalAnswerStackView.topAnchor.constraint(equalTo: screen_ImageView.bottomAnchor, constant: 30).isActive = true
+        horizontalAnswerStackView.leadingAnchor.constraint(equalTo: self.leadingAnchor, constant: 20).isActive = true
+        horizontalAnswerStackView.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -20).isActive = true
+        horizontalAnswerStackView.heightAnchor.constraint(equalToConstant: 120).isActive = true
+    }
+    
+    fileprivate func setupScreenImageView() {
+        self.addSubview(screen_ImageView)
+        screen_ImageView.topAnchor.constraint(equalTo: verticalSatckView.bottomAnchor, constant: 15).isActive = true
+        screen_ImageView.centerXAnchor.constraint(equalTo: verticalSatckView.centerXAnchor).isActive = true
+        screen_ImageView.widthAnchor.constraint(equalToConstant: 400).isActive = true
+        screen_ImageView.heightAnchor.constraint(equalToConstant: 400).isActive = true
+    }
     
     fileprivate func setupVerticalStackView() {
         
