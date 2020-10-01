@@ -8,7 +8,7 @@
 
 import UIKit
 
-class PageCollectionViewCell: UICollectionViewCell {
+class PageComprehensionCollectionViewCell: UICollectionViewCell {
     
     fileprivate let repeate_Button: UIButton = {
         let button = UIButton(type: .system)
@@ -199,7 +199,7 @@ class PageCollectionViewCell: UICollectionViewCell {
             hair_dryerButton
         ])
         
-        horizontalAnswerStackView.topAnchor.constraint(equalTo: screen_ImageView.bottomAnchor, constant: 30).isActive = true
+        horizontalAnswerStackView.topAnchor.constraint(equalTo: screen_ImageView.bottomAnchor, constant: 50).isActive = true
         horizontalAnswerStackView.leadingAnchor.constraint(equalTo: self.leadingAnchor, constant: 20).isActive = true
         horizontalAnswerStackView.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -20).isActive = true
         horizontalAnswerStackView.heightAnchor.constraint(equalToConstant: 120).isActive = true
