@@ -304,6 +304,16 @@ will be auto-recorded</string>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="613" id="mI7-1M-SVC"/>
                                 </constraints>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="Cell" id="U1g-6D-N90">
+                                        <rect key="frame" x="0.0" y="28" width="984" height="43.5"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="U1g-6D-N90" id="Twm-59-if1">
+                                            <rect key="frame" x="0.0" y="0.0" width="984" height="43.5"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                </prototypes>
                                 <connections>
                                     <outlet property="dataSource" destination="BtQ-Gq-R6E" id="lTY-RW-hyT"/>
                                     <outlet property="delegate" destination="BtQ-Gq-R6E" id="ItM-wT-us6"/>

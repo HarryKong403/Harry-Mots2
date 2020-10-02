@@ -89,7 +89,7 @@ final class ScreeningDataManager {
     }
 
     func currentInfo() -> ScreeningData? {
-        assert(info != nil, "Screening Infoがnilです")
+//        assert(info != nil, "Screening Infoがnilです")
         return info
     }
 
