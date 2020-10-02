@@ -8,7 +8,6 @@
 
 import UIKit
 
-
 class ModelController: NSObject, UIPageViewControllerDataSource {
 
     var questions = Database.instance.getQuestions()
@@ -56,7 +55,7 @@ class ModelController: NSObject, UIPageViewControllerDataSource {
         let lastPageIndex = Array(questionTable.keys).max()!
         
         if index == lastPageIndex + 1 {
-            let vc = storyboard.instantiateViewController(withIdentifier: "CongratulationsViewController") as? BaseQuestionViewController
+            let vc = storyboard.instantiateViewController(withIdentifier: "CongratulationsViewController") as? CongratulationsViewController
             vc?.pageIndex = index
             return vc
         }
@@ -75,9 +74,9 @@ class ModelController: NSObject, UIPageViewControllerDataSource {
             if( available_question_type.contains( question_type ) ) {
                 let dataViewController: BaseQuestionViewController
                 if( question_type == 3 || question_type == 4 ) {
-                    dataViewController = storyboard.instantiateViewController(withIdentifier: "QuestionType3") as! BaseQuestionViewController
+                    dataViewController = storyboard.instantiateViewController(withIdentifier: "Question3ViewController") as! BaseQuestionViewController
                 } else {
-                    dataViewController = storyboard.instantiateViewController(withIdentifier: "QuestionType\(question_type)") as! BaseQuestionViewController
+                    dataViewController = storyboard.instantiateViewController(withIdentifier: "Question\(question_type)ViewController") as! BaseQuestionViewController
                 }
                 dataViewController.question = question
                 dataViewController.pageIndex = index
@@ -88,7 +87,7 @@ class ModelController: NSObject, UIPageViewControllerDataSource {
             }
         } else {
             // Notice page
-            let dataViewController = storyboard.instantiateViewController(withIdentifier: "AutoRecordedNotice") as! BaseQuestionViewController
+            let dataViewController = storyboard.instantiateViewController(withIdentifier: "AutoRecordedNoticeController") as! BaseQuestionViewController
 
 
             // Temporarily put in the next question

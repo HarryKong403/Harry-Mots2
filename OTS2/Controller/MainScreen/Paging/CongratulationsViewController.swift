@@ -50,8 +50,8 @@ class CongratulationsViewController: BaseQuestionViewController, SwiftPopTipView
     override func viewDidAppear(_ animated: Bool) {
         setSwipeGesture(value: false)
 
-        SoundManager.sharedInstance.add(filename: "all_finished.mp3")
-        SoundManager.sharedInstance.play()
+        SoundManager.shared.add(filename: "all_finished.mp3")
+        SoundManager.shared.play()
 
         showballoon()
 
@@ -65,21 +65,21 @@ class CongratulationsViewController: BaseQuestionViewController, SwiftPopTipView
         super.viewWillDisappear(animated)
         setSwipeGesture(value: true)
 
-        SoundManager.sharedInstance.stop()
+        SoundManager.shared.stop()
     }
 
 
     func showballoon() {
         poptipview = SwiftPopTipView(message: "Press this button to go to the result screen.")
         poptipview!.delegate = self
-
-        if let tabbar = self.tabBarController {
-            if tabbar is ScreeningMain {
-                let tabbarviewcontroller = tabbar as! ScreeningMain
-                let item = tabbarviewcontroller.tabBarItemViews[4]
-                poptipview!.presentPointingAtView(item, containerView: self.view, animated: true)
-            }
-        }
+//
+//        if let tabbar = self.tabBarController {
+//            if tabbar is MainScreenTabBarController {
+//                let tabbarviewcontroller = tabbar as! MainScreenTabBarController
+//                let item = tabbarviewcontroller.tabBarItemViews[4]
+//                poptipview!.presentPointingAtView(item, containerView: self.view, animated: true)
+//            }
+//        }
     }
 
     func popTipViewWasDismissedByUser(_ popTipView: SwiftPopTipView) {
@@ -206,8 +206,8 @@ class CongratulationsViewController: BaseQuestionViewController, SwiftPopTipView
             Beppe.image = UIImage(named: "animation11")
             startJump(view: Beppe, startPos: targetPosition3, targetPos: initialPosition, height: 50, duration: 0.25)
         case 3:
-            SoundManager.sharedInstance.add(filename: "thank_you.mp3")
-            SoundManager.sharedInstance.play()
+            SoundManager.shared.add(filename: "thank_you.mp3")
+            SoundManager.shared.play()
             Beppe.isUserInteractionEnabled = true
         default:
             Beppe.isUserInteractionEnabled = true

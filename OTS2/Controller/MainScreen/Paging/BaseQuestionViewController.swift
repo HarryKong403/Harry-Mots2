@@ -10,30 +10,30 @@ import UIKit
 
 // A base class of a content view controller of UIPageViewController for screening view.
 class BaseQuestionViewController: UIViewController {
-    
-    // The question of this page
+
+        /// The question of this page
     var question = Question()
-    
-    // page index of this page
+
+        /// page index of this page
     var pageIndex = 0
-    
-    // A balloon some questions use
-    var popTipView: SwiftPopTipView?
-    
-    // The text view in the upper part.
-    var textView: InstructionViewController?
-    
-    // The button view in the lower part.
-    var buttonView: ButtonsViewController?
-    
+
+        /// A balloon some questions use
+    var poptipview: SwiftPopTipView?
+
+        /// The text view in the upper part.
+    var textview: InstructionViewController?
+
+        /// The button view in the lower part.
+    var buttonview: ButtonsViewController?
+
     var checkMarkFactory_: checkMarkFactoryBase = checkMarkFactory()
+
     
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        // Do any additional setup after loading the view.
     }
-    
+
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
     }
@@ -43,32 +43,32 @@ class BaseQuestionViewController: UIViewController {
 
         updateLastViewedQuestionID()
     }
-    
+
     private func updateLastViewedQuestionID() {
         ScreeningDataManager.instance.currentInfo()!.last_read_question_id = question.id as NSNumber
         ScreeningDataManager.instance.save()
 
         showHalfwayAlert()
     }
-    
+
     private func showHalfwayAlert() {
         if let info = ScreeningDataManager.instance.currentInfo() {
             let questions = Database.instance.getQuestions()
             let halfwayQuestionID = questions[questions.count / 2].id
-            
+
             if question.id == halfwayQuestionID {
-                
+
                 let screening = self.parent?.parent as! ScreeningPageViewController
-                
+
                 screening.stopStopWatch()
                 screening.startStopWatch(question: question)
-                
+
                 let duration = info.getDuration()
                 let durationText = Auxiliary.durationAsString(duration: duration)
                 let estimatedTime = Auxiliary.durationAsString(duration: duration * 2)
                 var text = "It took \(durationText) until now. Estimated time is \(estimatedTime)."
-                
-                 //time limit
+
+                // 時間制限がある //time limit
                 if info.time_limit.intValue < 999 {
                     text += " Target time is \(info.time_limit) minutes."
                 }
@@ -77,6 +77,13 @@ class BaseQuestionViewController: UIViewController {
         }
     }
 
+
+    /**
+     Set texts into the instruction view.
+     https://developer.apple.com/reference/uikit/uiviewcontroller/1621405-didmovetoparentviewcontroller
+
+     - parameter view: a view didMoveToParentViewController function gives.
+     */
     func prepareInstructionView(view: InstructionViewController) {
         view.category_label.text = question.category_name
         view.instruction_label.text = question.instruction
@@ -88,31 +95,48 @@ class BaseQuestionViewController: UIViewController {
         
         view.tts_identification = question.tts_id
         
+        textview = view
+        
+        showRecordingIndicatorIfNeeded()
     }
 
+
+    /**
+     Set parameters into the button view.
+     https://developer.apple.com/reference/uikit/uiviewcontroller/1621405-didmovetoparentviewcontroller
+
+     - parameter view: a view didMoveToParentViewController function gives.
+     */
+
     func prepareButtonView(view: ButtonsViewController) {
-        
         view.promptString = question.prompt
         view.question_id = question.id
         view.question = question
-        buttonView = view
+        buttonview = view
 
+//        showRecordingIndicatorIfNeeded()
     }
-    
+
+
+    /**
+     If the next page records automatically, show recording notice.
+     If this page records automatically, show a recording indicator.
+     ここ直す
+     */
     func showRecordingIndicatorIfNeeded() {
         if AudioRecordingValue().value == true {
-            
+
             let table = Database.instance.getQuestionTable()
-            
+
             if let question = table[pageIndex] {
                 if question.auto_recording == "yes" {
-                    textView?.displayNowRecordingIndicator()
+                    textview?.displayNowRecordingIndicator()
                 }
             }
         }
-        
+
     }
-    
+
     func setImage_(imageView: UIImageView) {
         if let image = UIImage(named: question.image) {
             imageView.image = image
@@ -128,15 +152,16 @@ class BaseQuestionViewController: UIViewController {
 
     func showBalloon(targetView: UIView, message: String, delegate: SwiftPopTipViewDelegate) {
         if balloonCount == 0 {
-            popTipView = SwiftPopTipView(message: message)
-            popTipView?.dismissTapAnywhere = false
-            popTipView!.delegate = delegate
-            popTipView!.presentPointingAtView(targetView, containerView: self.view, animated: true)
+            poptipview = SwiftPopTipView(message: message)
+            poptipview?.dismissTapAnywhere = false
+            poptipview!.delegate = delegate
+            poptipview!.presentPointingAtView(targetView, containerView: self.view, animated: true)
             balloonCount = 1
         }
     }
-    
 }
+
+
 
 
 //MARK: - methods for buttons
@@ -262,7 +287,6 @@ extension BaseQuestionViewController {
 
 
 extension BaseQuestionViewController {
-    
     func setSwipeGesture(value: Bool) {
         for view in (self.parent?.view.subviews)! {
             if view is UIScrollView {
