@@ -103,7 +103,6 @@
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bg7-Tu-HCA">
                                         <rect key="frame" x="0.0" y="10" width="100" height="100"/>
                                         <constraints>
-                                            <constraint firstAttribute="width" constant="100" id="9bH-9q-rzw"/>
                                             <constraint firstAttribute="height" constant="100" id="CBJ-at-Xiv"/>
                                         </constraints>
                                         <state key="normal" title="Button" image="0_pushed"/>
@@ -172,9 +171,8 @@
                         <viewLayoutGuide key="safeArea" id="iWa-Wj-pub"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="fKn-FP-RMh" firstAttribute="leading" secondItem="H7V-Bh-2Ul" secondAttribute="leadingMargin" id="Q2g-nL-z3d"/>
+                            <constraint firstItem="fKn-FP-RMh" firstAttribute="leading" secondItem="H7V-Bh-2Ul" secondAttribute="leadingMargin" id="6h1-KZ-aZ1"/>
                             <constraint firstItem="fKn-FP-RMh" firstAttribute="top" secondItem="iWa-Wj-pub" secondAttribute="top" constant="1206" id="Uhv-93-Kgd"/>
-                            <constraint firstItem="fKn-FP-RMh" firstAttribute="centerX" secondItem="H7V-Bh-2Ul" secondAttribute="centerX" id="dxL-7L-JOC"/>
                             <constraint firstItem="iWa-Wj-pub" firstAttribute="bottom" secondItem="fKn-FP-RMh" secondAttribute="bottom" constant="20" id="hyR-ma-ypq"/>
                         </constraints>
                     </view>
@@ -198,23 +196,44 @@
                         <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="FR1-Ag-XxZ">
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="FR1-Ag-XxZ">
                                 <rect key="frame" x="20" y="100" width="984" height="276"/>
                                 <subviews>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="npY-nq-vQ7">
-                                        <rect key="frame" x="471.5" y="0.0" width="41.5" height="240.5"/>
-                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                        <nil key="textColor"/>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Category Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="npY-nq-vQ7">
+                                        <rect key="frame" x="431.5" y="0.0" width="121" height="86.5"/>
+                                        <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="17"/>
+                                        <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <nil key="highlightedColor"/>
                                     </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hdO-5G-yVt">
-                                        <rect key="frame" x="471.5" y="255.5" width="41.5" height="20.5"/>
-                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                        <nil key="textColor"/>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Instruction Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hdO-5G-yVt">
+                                        <rect key="frame" x="426" y="94.5" width="132" height="87"/>
+                                        <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="17"/>
+                                        <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Question Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="HIy-R8-3WR">
+                                        <rect key="frame" x="352" y="189.5" width="280" height="86.5"/>
+                                        <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="40"/>
+                                        <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                 </subviews>
                             </stackView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Xhk-4W-EP0">
+                                <rect key="frame" x="904" y="40" width="80" height="80"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="80" id="PPe-yR-byD"/>
+                                    <constraint firstAttribute="height" constant="80" id="p16-OZ-7yx"/>
+                                </constraints>
+                                <state key="normal" title="Button" image="repeatNotPressed"/>
+                            </button>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="dXh-8S-TEh">
+                                <rect key="frame" x="40" y="40" width="80" height="80"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="80" id="8QJ-ta-UwE"/>
+                                    <constraint firstAttribute="width" constant="80" id="BZU-CC-LSo"/>
+                                </constraints>
+                            </imageView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="n4s-h0-cvc"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -223,9 +242,19 @@
                             <constraint firstItem="FR1-Ag-XxZ" firstAttribute="centerX" secondItem="PwI-fQ-b2U" secondAttribute="centerX" id="Cys-6i-0yC"/>
                             <constraint firstItem="n4s-h0-cvc" firstAttribute="trailing" secondItem="FR1-Ag-XxZ" secondAttribute="trailing" constant="20" id="HRh-iN-4KG"/>
                             <constraint firstItem="FR1-Ag-XxZ" firstAttribute="top" secondItem="n4s-h0-cvc" secondAttribute="top" constant="100" id="OJT-ap-niO"/>
+                            <constraint firstItem="dXh-8S-TEh" firstAttribute="leading" secondItem="n4s-h0-cvc" secondAttribute="leading" constant="40" id="Wjr-RF-5bO"/>
                             <constraint firstItem="n4s-h0-cvc" firstAttribute="bottom" secondItem="FR1-Ag-XxZ" secondAttribute="bottom" constant="970" id="bBN-26-aZz"/>
+                            <constraint firstItem="Xhk-4W-EP0" firstAttribute="top" secondItem="n4s-h0-cvc" secondAttribute="top" constant="40" id="d4C-9s-Vvq"/>
+                            <constraint firstItem="n4s-h0-cvc" firstAttribute="trailing" secondItem="Xhk-4W-EP0" secondAttribute="trailing" constant="40" id="d7B-si-P40"/>
+                            <constraint firstItem="dXh-8S-TEh" firstAttribute="top" secondItem="n4s-h0-cvc" secondAttribute="top" constant="40" id="s29-ID-313"/>
                         </constraints>
                     </view>
+                    <connections>
+                        <outlet property="category_label" destination="npY-nq-vQ7" id="daF-o9-geq"/>
+                        <outlet property="instruction_label" destination="hdO-5G-yVt" id="TBr-5X-Biz"/>
+                        <outlet property="nowRecording" destination="dXh-8S-TEh" id="sgI-i2-Cgu"/>
+                        <outlet property="question_label" destination="HIy-R8-3WR" id="XPa-Y0-PdA"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="7UM-Vc-ZfX" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -241,6 +270,7 @@
         <image name="congratulations_page_bkg" width="1576" height="2048"/>
         <image name="noteicon" width="100" height="100"/>
         <image name="play" width="343.66665649414062" height="343.66665649414062"/>
+        <image name="repeatNotPressed" width="158" height="160"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

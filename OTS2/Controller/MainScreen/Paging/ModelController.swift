@@ -56,7 +56,7 @@ class ModelController: NSObject, UIPageViewControllerDataSource {
         let lastPageIndex = Array(questionTable.keys).max()!
         
         if index == lastPageIndex + 1 {
-            let vc = storyboard.instantiateViewController(withIdentifier: "CongratulationsPage") as? BaseQuestionViewController
+            let vc = storyboard.instantiateViewController(withIdentifier: "CongratulationsViewController") as? BaseQuestionViewController
             vc?.pageIndex = index
             return vc
         }
