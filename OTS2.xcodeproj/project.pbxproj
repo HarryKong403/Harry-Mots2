@@ -61,7 +61,6 @@
 		8B7D76C12527C20C0095CE5D /* AutoRecorderNoticeController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7D76C02527C20C0095CE5D /* AutoRecorderNoticeController.swift */; };
 		8B7D76C52527CBEB0095CE5D /* TableViewDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7D76C42527CBEB0095CE5D /* TableViewDataSource.swift */; };
 		8B7D76C82527E4C20095CE5D /* ScreeningViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7D76C72527E4C20095CE5D /* ScreeningViewController.swift */; };
-		8B7D76CB2527E7660095CE5D /* CustomPageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7D76CA2527E7660095CE5D /* CustomPageViewController.swift */; };
 		8B80E34D251E761C0052E2FF /* MainScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B80E34B251E761C0052E2FF /* MainScreen.storyboard */; };
 		8B80E351251E76700052E2FF /* MainScreenTabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B80E350251E76700052E2FF /* MainScreenTabBarController.swift */; };
 		8B80E356251EB25A0052E2FF /* ProfileTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B80E355251EB2590052E2FF /* ProfileTableViewController.swift */; };
@@ -165,7 +164,6 @@
 		8B7D76C02527C20C0095CE5D /* AutoRecorderNoticeController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoRecorderNoticeController.swift; sourceTree = "<group>"; };
 		8B7D76C42527CBEB0095CE5D /* TableViewDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableViewDataSource.swift; sourceTree = "<group>"; };
 		8B7D76C72527E4C20095CE5D /* ScreeningViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningViewController.swift; sourceTree = "<group>"; };
-		8B7D76CA2527E7660095CE5D /* CustomPageViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomPageViewController.swift; sourceTree = "<group>"; };
 		8B80E34C251E761C0052E2FF /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/MainScreen.storyboard; sourceTree = "<group>"; };
 		8B80E350251E76700052E2FF /* MainScreenTabBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainScreenTabBarController.swift; sourceTree = "<group>"; };
 		8B80E355251EB2590052E2FF /* ProfileTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileTableViewController.swift; sourceTree = "<group>"; };
@@ -248,7 +246,6 @@
 				8B7D76C02527C20C0095CE5D /* AutoRecorderNoticeController.swift */,
 				8B7D76C42527CBEB0095CE5D /* TableViewDataSource.swift */,
 				8B7D76C72527E4C20095CE5D /* ScreeningViewController.swift */,
-				8B7D76CA2527E7660095CE5D /* CustomPageViewController.swift */,
 			);
 			path = Paging;
 			sourceTree = "<group>";
@@ -679,7 +676,6 @@
 				8B92AA702514698D0065322F /* Validate.swift in Sources */,
 				8B75FB9825269D9D008FAB39 /* CheckMark.swift in Sources */,
 				8B77C80E250AB1E00067F649 /* TitleViewController.swift in Sources */,
-				8B7D76CB2527E7660095CE5D /* CustomPageViewController.swift in Sources */,
 				8BA26D20250C0E5D009598CC /* SoundManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

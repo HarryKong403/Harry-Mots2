@@ -26,7 +26,7 @@ class NoteViewController: UIViewController {
         noteTextView.layer.borderWidth = 1
         noteTextView.layer.cornerRadius = 10
 
-        if let answer = ScreeningDataManager.instance.currentInfo()!.find_answer_by_question_id(id: id) {
+        if let answer = ScreeningDataManager.instance.currentInfo()?.find_answer_by_question_id(id: id) {
             noteTextView.text = answer.memo
         }
     }
@@ -35,7 +35,7 @@ class NoteViewController: UIViewController {
     override func viewDidDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         
-        if let answer = ScreeningDataManager.instance.currentInfo()!.find_answer_by_question_id(id: id) {
+        if let answer = ScreeningDataManager.instance.currentInfo()?.find_answer_by_question_id(id: id) {
             answer.memo = noteTextView.text
             ScreeningDataManager.instance.save()
         }
