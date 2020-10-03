@@ -77,9 +77,23 @@ class ButtonsVC: UIViewController {
     var status: Bool = false
     
 
+   // MARK: - LifeCycle
     override func viewDidLoad() {
         super.viewDidLoad()
 
+        setupUI()
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+    }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+    }
+    
+    fileprivate func setupUI() {
+        
         // Do any additional setup after loading the view.
         zero_Button.widthAnchor.constraint(equalToConstant: 100).isActive = true
         zero_Button.heightAnchor.constraint(equalToConstant: 100).isActive = true
@@ -123,6 +137,7 @@ class ButtonsVC: UIViewController {
         plus_Button.addTarget(self, action: #selector(handlePlusPressed(button:)), for: .touchUpInside)
     }
     
+    
     // MARK: - Actions
     @objc func handleZeroPressed(button: UIButton) {
         print(123)
@@ -137,15 +152,57 @@ class ButtonsVC: UIViewController {
     }
     
     @objc func handlePromptPressed(button: UIButton) {
-        print("prompt here")
+        if promptIsShown == false {
+            promptPopup = SwiftPopTipView(message: promptString)
+            promptPopup?.delegate = self
+            promptPopup?.preferredPointDirection = .down
+            promptPopup?.presentPointingAtView(prompt_Button, containerView: view, animated: true)
+            
+            if let info = ScreeningDataManager.instance.currentInfo() {
+                if info.num_of_prompt_shown[question_id] == nil {
+                    info.num_of_prompt_shown[question_id] = 0
+                }
+                info.num_of_prompt_shown[question_id]! += 1
+            }
+            
+            promptIsShown = true
+        } else {
+            promptPopup?.dismissAnimated(true)
+            promptIsShown = false
+        }
     }
     
     @objc func handleNotePressed(button: UIButton) {
-        print("Note here")
+        
+        let storyboard = UIStoryboard(name: "PageView", bundle: nil)
+        let noteVC = storyboard.instantiateViewController(withIdentifier: "NoteViewController") as! NoteViewController
+        noteVC.modalPresentationStyle = .popover
+        
+        let size = CGSize(width: 512, height: 150)
+        
+        noteVC.preferredContentSize = size
+        
+        if let presentationController = noteVC.popoverPresentationController {
+            presentationController.permittedArrowDirections = .down
+            presentationController.sourceView = button
+            presentationController.sourceRect = button.bounds
+        }
+        
+        noteVC.id = question_id
+        
+        present(noteVC, animated: true, completion: nil)
     }
     
     @objc func handlePlusPressed(button: UIButton) {
         print("Plus here")
+    }
+    
+}
+
+extension ButtonsVC: SwiftPopTipViewDelegate {
+    
+    func popTipViewWasDismissedByUser(_ popTipView: SwiftPopTipView) {
+        promptIsShown = false
     }
     
 }
