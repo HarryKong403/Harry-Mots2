@@ -74,8 +74,9 @@ class ModelController: NSObject, UIPageViewControllerDataSource {
             if( available_question_type.contains( question_type ) ) {
                 let dataViewController: BaseQuestionViewController
                 if( question_type == 3 || question_type == 4 ) {
-                    dataViewController = storyboard.instantiateViewController(withIdentifier: "Question3ViewController") as! BaseQuestionViewController
-                } else {
+                    dataViewController = storyboard.instantiateViewController(withIdentifier: "Question3ViewController") as! Question3ViewController
+                }
+                else {
                     dataViewController = storyboard.instantiateViewController(withIdentifier: "Question\(question_type)ViewController") as! BaseQuestionViewController
                 }
                 dataViewController.question = question
@@ -87,7 +88,7 @@ class ModelController: NSObject, UIPageViewControllerDataSource {
             }
         } else {
             // Notice page
-            let dataViewController = storyboard.instantiateViewController(withIdentifier: "AutoRecordedNoticeController") as! BaseQuestionViewController
+            let dataViewController = storyboard.instantiateViewController(withIdentifier: "AutoRecordedNoticeController") as! AutoRecordedNoticeController
 
 
             // Temporarily put in the next question

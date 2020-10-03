@@ -183,24 +183,17 @@ class ScreeningPageViewController: UIViewController, UIPageViewControllerDelegat
         if let modelController = _modelController {
             var pageIndex = modelController.pageIndex
 
-            // 通常予告ページは1ページ限り
-            // もしquestionTable[pageIndex] == nil
-            // すなわち予告ページなら1ページ戻るのを繰り返す ; if it is a preliminary announcement page, it repeats returning to 1 page
-            // indexがマイナスになったら脱出しておく（ないはず）
 
             while 0 < pageIndex && questionTable[pageIndex] == nil {
                 pageIndex -= 1
             }
 
-            // pageIndexが負になるか問題ページを見つけているはず
+           
             if let theQuestion = questionTable[pageIndex] {
-                // theQuestionが存在する -> 問題ページを見つけた
+          
                 ScreeningDataManager.instance.currentInfo()!.last_read_question_id = theQuestion.id as NSNumber
             } else {
-                // theQuestion == nil -> それでもnilの場合は何かのミス
-                // 最初のquestionIDを設定しておく
-
-                // 念のために0でも入れておく（存在しない）; I also put it as 0 for justification (does not exist)
+              
                 ScreeningDataManager.instance.currentInfo()!.last_read_question_id = 0
 
                 for index in 0..<questionTable.count {

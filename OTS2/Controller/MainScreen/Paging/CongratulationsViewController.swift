@@ -15,6 +15,7 @@ class CongratulationsViewController: BaseQuestionViewController, SwiftPopTipView
     @IBOutlet weak var label: UILabel!
 
     @IBOutlet weak var Beppe: UIImageView!
+    var index = 0
 
     override func viewDidLoad() {
         super.viewDidLoad()
