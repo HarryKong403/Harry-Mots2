@@ -85,7 +85,7 @@ class ButtonsViewController: UIViewController, SwiftPopTipViewDelegate {
     
     func preparePlusOneButton() {
         
-        if let answer = ScreeningDataManager.instance.currentInfo()!.find_answer_by_question_id(id: question_id) {
+        if let answer = ScreeningDataManager.instance.currentInfo()?.find_answer_by_question_id(id: question_id) {
             if answer.result == "Passed" {
                 setPlusOnePushed()
             }
@@ -93,7 +93,7 @@ class ButtonsViewController: UIViewController, SwiftPopTipViewDelegate {
     }
     
     func prepareZeroButton() {
-        if let answer = ScreeningDataManager.instance.currentInfo()!.find_answer_by_question_id(id: question_id) {
+        if let answer = ScreeningDataManager.instance.currentInfo()?.find_answer_by_question_id(id: question_id) {
             if answer.result == "Failed" {
                 setZeroButtonPushed()
             }

@@ -8,69 +8,51 @@
 
 import UIKit
 
-class ScreeningViewController: UIViewController {
+class ScreeningViewController: UIPageViewController {
     
-
-   
-    private var scrollView = UIScrollView()
-    
-    fileprivate var pageControl: UIPageControl = {
-       let pageControl = UIPageControl()
-        pageControl.numberOfPages = 5
-        pageControl.backgroundColor = .systemBlue
-        return pageControl
+    lazy var viewControllerList: [UIViewController] = {
+        let storyboard = UIStoryboard(name: "PageView", bundle: nil)
+        
+        let congratVC = storyboard.instantiateViewController(withIdentifier: "CongratulationsViewController") as! CongratulationsViewController
+        let question3 = storyboard.instantiateViewController(withIdentifier: "Question3ViewController") as! Question3ViewController
+        return [congratVC ,question3]
     }()
+    
     
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        view.backgroundColor = .white
-        view.addSubview(pageControl)
-        view.addSubview(scrollView)
-        scrollView.backgroundColor = .orange
-        pageControl.addTarget(self, action: #selector(handlePageControl(sender:)), for: .valueChanged)
-        scrollView.delegate = self
-    }
-    
-    @objc func handlePageControl(sender: UIPageControl) {
-        let currentPage = sender.currentPage
-        scrollView.setContentOffset(CGPoint(x: CGFloat(currentPage) * view.frame.size.width, y: 0), animated: true)
-    }
-    
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
+        self.dataSource = self
         
-        pageControl.frame = CGRect(x: 20, y: view.frame.height - 200, width: view.frame.width - 40, height: 75)
-        scrollView.frame = CGRect(x: 0, y: 0, width: view.frame.size.width, height: view.frame.size.height - 400)
-        if scrollView.subviews.count == 2 {
-            configuareScrollView()
-        }
         
-    }
-    
-    func configuareScrollView() {
         
-        scrollView.contentSize = CGSize(width: view.frame.size.width * 5, height: scrollView.frame.height)
-        scrollView.isPagingEnabled = true
-        let colors: [UIColor] = [
-            .systemBlue,
-            .systemRed,
-            .systemPink,
-            .systemGreen,
-            .systemGray
-        ]
-        for x in 0..<5 {
-            let page = UIView(frame: .init(x: CGFloat(x) * view.frame.size.width, y: 0, width: view.frame.size.width, height: scrollView.frame.size.height))
-            page.backgroundColor = colors[x]
-            scrollView.addSubview(page)
+        if let firstViewController = viewControllerList.first {
+            self.setViewControllers([firstViewController], direction: .forward, animated: true)
         }
     }
     
+  
 }
 
-extension ScreeningViewController: UIScrollViewDelegate {
-    
-    func scrollViewDidScroll(_ scrollView: UIScrollView) {
-        pageControl.currentPage = Int(floorf(Float(scrollView.contentOffset.x) / Float(scrollView.frame.size.width)))
+extension ScreeningViewController: UIPageViewControllerDataSource {
+    func pageViewController(_ pageViewController: UIPageViewController, viewControllerBefore viewController: UIViewController) -> UIViewController? {
+        
+        guard let vcIndex = viewControllerList.firstIndex(of: viewController) else { return nil }
+        let previuseIndex = vcIndex - 1
+        guard previuseIndex >= 0 else { return nil }
+        guard viewControllerList.count > previuseIndex else { return nil }
+        
+        return viewControllerList[previuseIndex]
     }
+    
+    func pageViewController(_ pageViewController: UIPageViewController, viewControllerAfter viewController: UIViewController) -> UIViewController? {
+        
+        guard let vcIndex = viewControllerList.firstIndex(of: viewController) else { return nil }
+        let nextIndex = vcIndex + 1
+        guard viewControllerList.count != nextIndex else { return nil }
+        guard viewControllerList.count > nextIndex else { return nil }
+        return viewControllerList[nextIndex]
+    }
+    
+    
 }
