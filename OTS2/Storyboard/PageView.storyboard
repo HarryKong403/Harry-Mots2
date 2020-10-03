@@ -117,7 +117,7 @@ will be auto-recorded</string>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Y0w-UP-JiB" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="3424.8046875" y="-596.04685212298682"/>
+            <point key="canvasLocation" x="3714" y="-684"/>
         </scene>
         <!--Screening-->
         <scene sceneID="VBo-eE-zbb">
@@ -178,105 +178,6 @@ will be auto-recorded</string>
             </objects>
             <point key="canvasLocation" x="765.8203125" y="159.88286969253292"/>
         </scene>
-        <!--Buttons View Controller-->
-        <scene sceneID="AcG-T0-yy0">
-            <objects>
-                <viewController storyboardIdentifier="ButtonsViewController" id="8vU-0N-rZi" customClass="ButtonsViewController" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="H7V-Bh-2Ul">
-                        <rect key="frame" x="0.0" y="0.0" width="984" height="120"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" alignment="center" spacing="77" translatesAutoresizingMaskIntoConstraints="NO" id="fKn-FP-RMh">
-                                <rect key="frame" x="0.0" y="10" width="985" height="100"/>
-                                <subviews>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bg7-Tu-HCA">
-                                        <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="100" id="CBJ-at-Xiv"/>
-                                        </constraints>
-                                        <state key="normal" title="Button" image="0_pushed"/>
-                                        <connections>
-                                            <action selector="zero_ButtonPressed:" destination="8vU-0N-rZi" eventType="touchUpInside" id="Jqs-S6-3UD"/>
-                                        </connections>
-                                    </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rW0-ut-19k">
-                                        <rect key="frame" x="177" y="0.0" width="100" height="100"/>
-                                        <constraints>
-                                            <constraint firstAttribute="width" constant="100" id="B4S-GE-etl"/>
-                                            <constraint firstAttribute="height" constant="100" id="Opu-ze-7uO"/>
-                                        </constraints>
-                                        <state key="normal" title="Button" image="SLPS_StartRecord"/>
-                                        <connections>
-                                            <action selector="recordButton_Pressed:" destination="8vU-0N-rZi" eventType="touchUpInside" id="f98-Cy-u1R"/>
-                                        </connections>
-                                    </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8ME-dd-fuY">
-                                        <rect key="frame" x="354" y="0.0" width="100" height="100"/>
-                                        <constraints>
-                                            <constraint firstAttribute="width" constant="100" id="LXh-gL-PPu"/>
-                                            <constraint firstAttribute="height" constant="100" id="f8F-PW-aRZ"/>
-                                        </constraints>
-                                        <state key="normal" title="Button" image="play"/>
-                                        <connections>
-                                            <action selector="play_ButtonPressed:" destination="8vU-0N-rZi" eventType="touchUpInside" id="RFy-iE-h91"/>
-                                        </connections>
-                                    </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ydM-SZ-d33">
-                                        <rect key="frame" x="531" y="0.0" width="100" height="100"/>
-                                        <constraints>
-                                            <constraint firstAttribute="width" constant="100" id="Pti-m4-U6H"/>
-                                            <constraint firstAttribute="height" constant="100" id="z19-ES-9oi"/>
-                                        </constraints>
-                                        <state key="normal" title="Button" image="PromptSuggestion"/>
-                                        <connections>
-                                            <action selector="didDisplayPromptSuggestion:" destination="8vU-0N-rZi" eventType="touchUpInside" id="sxB-k7-yQ0"/>
-                                        </connections>
-                                    </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="N6l-GB-FjL">
-                                        <rect key="frame" x="708" y="0.0" width="100" height="100"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="100" id="MwX-kf-QGu"/>
-                                            <constraint firstAttribute="width" constant="100" id="Qu0-mY-So7"/>
-                                        </constraints>
-                                        <state key="normal" title="Button" image="noteicon"/>
-                                        <connections>
-                                            <action selector="note:" destination="8vU-0N-rZi" eventType="touchUpInside" id="T7o-sk-YxA"/>
-                                        </connections>
-                                    </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Rzv-l1-SnG">
-                                        <rect key="frame" x="885" y="0.0" width="100" height="100"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="100" id="QEg-vR-OVw"/>
-                                            <constraint firstAttribute="width" constant="100" id="VKd-7K-FTm"/>
-                                        </constraints>
-                                        <state key="normal" title="Button" image="+1"/>
-                                        <connections>
-                                            <action selector="plusOne_Pressed:" destination="8vU-0N-rZi" eventType="touchUpInside" id="OZt-ja-KJt"/>
-                                        </connections>
-                                    </button>
-                                </subviews>
-                            </stackView>
-                        </subviews>
-                        <viewLayoutGuide key="safeArea" id="iWa-Wj-pub"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                        <constraints>
-                            <constraint firstItem="fKn-FP-RMh" firstAttribute="leading" secondItem="H7V-Bh-2Ul" secondAttribute="leading" id="3HF-N0-Omp"/>
-                            <constraint firstItem="fKn-FP-RMh" firstAttribute="top" secondItem="iWa-Wj-pub" secondAttribute="top" constant="10" id="9b5-yb-mZR"/>
-                            <constraint firstItem="fKn-FP-RMh" firstAttribute="top" secondItem="iWa-Wj-pub" secondAttribute="top" constant="10" id="tt9-5l-5Kp"/>
-                        </constraints>
-                    </view>
-                    <connections>
-                        <outlet property="play_Button" destination="8ME-dd-fuY" id="cuy-vI-b1q"/>
-                        <outlet property="plusOne_Button" destination="Rzv-l1-SnG" id="pab-hB-9xs"/>
-                        <outlet property="promptSuggestion_Button" destination="ydM-SZ-d33" id="dP9-BH-1M5"/>
-                        <outlet property="record_Button" destination="rW0-ut-19k" id="MZa-QJ-HZB"/>
-                        <outlet property="zero_Button" destination="Bg7-Tu-HCA" id="IUl-YL-U2G"/>
-                    </connections>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="qva-wI-cnG" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="1838.6718749999998" y="349.63396778916541"/>
-        </scene>
         <!--Question3 View Controller-->
         <scene sceneID="eZb-Av-sDX">
             <objects>
@@ -285,80 +186,24 @@ will be auto-recorded</string>
                         <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <containerView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="1IY-lz-kNq">
-                                <rect key="frame" x="20" y="20" width="984" height="260"/>
+                            <containerView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="IKM-1E-34b">
+                                <rect key="frame" x="20" y="1226" width="984" height="120"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="260" id="dTk-hU-yIx"/>
+                                    <constraint firstAttribute="height" constant="120" id="W52-1D-poI"/>
                                 </constraints>
                                 <connections>
-                                    <segue destination="2Ps-gf-ezY" kind="embed" identifier="Instruction" id="Bgp-g5-N29"/>
+                                    <segue destination="F27-US-z3l" kind="embed" id="TbS-7O-nsD"/>
                                 </connections>
                             </containerView>
-                            <containerView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="gF3-Sl-OXC">
-                                <rect key="frame" x="20" y="1236" width="984" height="120"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="120" id="m3r-uX-fv5"/>
-                                </constraints>
-                                <connections>
-                                    <segue destination="8vU-0N-rZi" kind="embed" identifier="Buttons" id="Qvb-D8-qYw"/>
-                                </connections>
-                            </containerView>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="gLn-NV-SUD">
-                                <rect key="frame" x="352.5" y="288" width="319" height="319"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="319" id="P67-GC-hUs"/>
-                                    <constraint firstAttribute="width" constant="319" id="ZtM-pb-h34"/>
-                                </constraints>
-                            </imageView>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="JLE-3j-cCA">
-                                <rect key="frame" x="20" y="615" width="984" height="613"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="613" id="mI7-1M-SVC"/>
-                                </constraints>
-                                <prototypes>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="Cell" id="U1g-6D-N90">
-                                        <rect key="frame" x="0.0" y="28" width="984" height="43.5"/>
-                                        <autoresizingMask key="autoresizingMask"/>
-                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="U1g-6D-N90" id="Twm-59-if1">
-                                            <rect key="frame" x="0.0" y="0.0" width="984" height="43.5"/>
-                                            <autoresizingMask key="autoresizingMask"/>
-                                        </tableViewCellContentView>
-                                    </tableViewCell>
-                                </prototypes>
-                                <connections>
-                                    <outlet property="dataSource" destination="BtQ-Gq-R6E" id="lTY-RW-hyT"/>
-                                    <outlet property="delegate" destination="BtQ-Gq-R6E" id="ItM-wT-us6"/>
-                                </connections>
-                            </tableView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="P12-ei-5I5"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="gF3-Sl-OXC" firstAttribute="bottom" secondItem="P12-ei-5I5" secondAttribute="bottom" constant="10" id="3FS-g6-Ugc"/>
-                            <constraint firstItem="JLE-3j-cCA" firstAttribute="leading" secondItem="gF3-Sl-OXC" secondAttribute="leading" id="5DE-It-R4C"/>
-                            <constraint firstItem="P12-ei-5I5" firstAttribute="trailing" secondItem="1IY-lz-kNq" secondAttribute="trailing" constant="20" id="9Qp-24-wNd"/>
-                            <constraint firstItem="1IY-lz-kNq" firstAttribute="top" secondItem="P12-ei-5I5" secondAttribute="top" constant="20" id="PFA-qp-sog"/>
-                            <constraint firstItem="JLE-3j-cCA" firstAttribute="trailing" secondItem="gF3-Sl-OXC" secondAttribute="trailing" id="ThB-dX-8RU"/>
-                            <constraint firstItem="gLn-NV-SUD" firstAttribute="centerX" secondItem="1IY-lz-kNq" secondAttribute="centerX" id="Wnw-M0-iBH"/>
-                            <constraint firstItem="P12-ei-5I5" firstAttribute="trailing" secondItem="gF3-Sl-OXC" secondAttribute="trailing" constant="20" id="ll4-dz-Ldb"/>
-                            <constraint firstItem="JLE-3j-cCA" firstAttribute="top" secondItem="gLn-NV-SUD" secondAttribute="bottom" constant="8" symbolic="YES" id="s5K-xj-OYP"/>
-                            <constraint firstItem="1IY-lz-kNq" firstAttribute="leading" secondItem="P12-ei-5I5" secondAttribute="leading" constant="20" id="uqG-c4-6Wj"/>
-                            <constraint firstItem="gLn-NV-SUD" firstAttribute="top" secondItem="1IY-lz-kNq" secondAttribute="bottom" constant="8" symbolic="YES" id="vJp-fI-r2f"/>
-                            <constraint firstItem="gF3-Sl-OXC" firstAttribute="top" secondItem="JLE-3j-cCA" secondAttribute="bottom" constant="8" symbolic="YES" id="vel-ki-1MK"/>
-                            <constraint firstItem="gLn-NV-SUD" firstAttribute="leading" secondItem="P12-ei-5I5" secondAttribute="leading" constant="352.5" id="w4F-Ra-BLs"/>
-                            <constraint firstItem="gF3-Sl-OXC" firstAttribute="leading" secondItem="P12-ei-5I5" secondAttribute="leading" constant="20" id="yJR-Vt-igT"/>
+                            <constraint firstItem="IKM-1E-34b" firstAttribute="bottom" secondItem="P12-ei-5I5" secondAttribute="bottom" id="H37-mh-fkI"/>
+                            <constraint firstItem="P12-ei-5I5" firstAttribute="trailing" secondItem="IKM-1E-34b" secondAttribute="trailing" constant="20" id="VVv-RJ-FaT"/>
+                            <constraint firstItem="IKM-1E-34b" firstAttribute="leading" secondItem="P12-ei-5I5" secondAttribute="leading" constant="20" id="si6-Lx-BtK"/>
                         </constraints>
                     </view>
-                    <connections>
-                        <outlet property="image" destination="gLn-NV-SUD" id="KaX-pw-AlY"/>
-                        <outlet property="imageLeftConstraint" destination="w4F-Ra-BLs" id="KMp-kS-aeE"/>
-                        <outlet property="imageTopConstraint" destination="vJp-fI-r2f" id="Twf-XI-vXt"/>
-                        <outlet property="table" destination="JLE-3j-cCA" id="w7z-Ij-DEA"/>
-                        <outlet property="tableHeightConstraint" destination="mI7-1M-SVC" id="rVq-Zq-tHd"/>
-                        <outlet property="tableRightConstraint" destination="ThB-dX-8RU" id="pae-N2-MTe"/>
-                        <outlet property="tableTopConstraint" destination="s5K-xj-OYP" id="dga-Mf-GWj"/>
-                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Zsg-pX-a2e" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -369,26 +214,26 @@ will be auto-recorded</string>
             <objects>
                 <viewController storyboardIdentifier="InstructionViewController" id="2Ps-gf-ezY" customClass="InstructionViewController" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="PwI-fQ-b2U">
-                        <rect key="frame" x="0.0" y="0.0" width="984" height="260"/>
+                        <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="FR1-Ag-XxZ">
-                                <rect key="frame" x="20" y="40" width="944" height="184"/>
+                                <rect key="frame" x="20" y="40" width="984" height="184"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Category Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="npY-nq-vQ7">
-                                        <rect key="frame" x="411.5" y="0.0" width="121" height="56"/>
+                                        <rect key="frame" x="431.5" y="0.0" width="121" height="56"/>
                                         <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="17"/>
                                         <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Instruction Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hdO-5G-yVt">
-                                        <rect key="frame" x="406" y="64" width="132" height="56"/>
+                                        <rect key="frame" x="426" y="64" width="132" height="56"/>
                                         <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="17"/>
                                         <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Question Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="HIy-R8-3WR">
-                                        <rect key="frame" x="332" y="128" width="280" height="56"/>
+                                        <rect key="frame" x="352" y="128" width="280" height="56"/>
                                         <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="40"/>
                                         <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <nil key="highlightedColor"/>
@@ -396,7 +241,7 @@ will be auto-recorded</string>
                                 </subviews>
                             </stackView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Xhk-4W-EP0">
-                                <rect key="frame" x="864" y="40" width="80" height="80"/>
+                                <rect key="frame" x="904" y="40" width="80" height="80"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="80" id="PPe-yR-byD"/>
                                     <constraint firstAttribute="height" constant="80" id="p16-OZ-7yx"/>
@@ -452,6 +297,146 @@ will be auto-recorded</string>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="VCH-eB-za1" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1952.9296874999998" y="-897.36456808199114"/>
+        </scene>
+        <!--Buttons View Controller-->
+        <scene sceneID="5HL-qx-PFS">
+            <objects>
+                <viewController id="4Wc-J8-Bwy" customClass="ButtonsViewController" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="V4M-8U-zgc">
+                        <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" alignment="center" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="hYh-EC-O3t">
+                                <rect key="frame" x="20" y="0.0" width="980" height="1346"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="9g4-Ri-ADI">
+                                        <rect key="frame" x="0.0" y="633" width="80" height="80"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="80" id="73H-ol-qqV"/>
+                                            <constraint firstAttribute="width" constant="80" id="S2I-4T-Mzr"/>
+                                            <constraint firstAttribute="width" secondItem="9g4-Ri-ADI" secondAttribute="height" multiplier="1:1" id="ibj-Ud-49B"/>
+                                        </constraints>
+                                        <state key="normal" image="0_pushed"/>
+                                        <connections>
+                                            <action selector="zero_ButtonPressed:" destination="4Wc-J8-Bwy" eventType="touchUpInside" id="W2F-HB-bb7"/>
+                                        </connections>
+                                    </button>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="FU2-ro-HcE">
+                                        <rect key="frame" x="90" y="609" width="80" height="128"/>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                    </view>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="vqt-gx-98v">
+                                        <rect key="frame" x="180" y="633" width="80" height="80"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" secondItem="vqt-gx-98v" secondAttribute="height" multiplier="1:1" id="V2l-3Y-u4v"/>
+                                            <constraint firstAttribute="width" constant="80" id="gvJ-wx-nSn"/>
+                                            <constraint firstAttribute="height" constant="80" id="x9Z-GU-Xw0"/>
+                                        </constraints>
+                                        <state key="normal" image="SLPS_StartRecord"/>
+                                        <connections>
+                                            <action selector="recordButton_Pressed:" destination="4Wc-J8-Bwy" eventType="touchUpInside" id="qcw-Zj-1wS"/>
+                                        </connections>
+                                    </button>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Gg5-9x-ASg">
+                                        <rect key="frame" x="270" y="609" width="80" height="128"/>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                    </view>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Trr-dr-N85">
+                                        <rect key="frame" x="360" y="633" width="80" height="80"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="80" id="AWH-K7-gc1"/>
+                                            <constraint firstAttribute="width" secondItem="Trr-dr-N85" secondAttribute="height" multiplier="1:1" id="V5H-qe-d36"/>
+                                            <constraint firstAttribute="width" constant="80" id="gTv-EC-tSv"/>
+                                        </constraints>
+                                        <state key="normal" image="play"/>
+                                        <connections>
+                                            <action selector="play_ButtonPressed:" destination="4Wc-J8-Bwy" eventType="touchUpInside" id="nu3-Ao-1qk"/>
+                                        </connections>
+                                    </button>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="W0L-TP-FyS">
+                                        <rect key="frame" x="450" y="609" width="80" height="128"/>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                    </view>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8ER-uA-UNq">
+                                        <rect key="frame" x="540" y="633" width="80" height="80"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="80" id="ctI-Gf-axX"/>
+                                            <constraint firstAttribute="width" secondItem="8ER-uA-UNq" secondAttribute="height" multiplier="1:1" id="dTl-MU-JQr"/>
+                                            <constraint firstAttribute="height" constant="80" id="t9w-Ay-V0q"/>
+                                        </constraints>
+                                        <state key="normal" image="PromptSuggestion"/>
+                                        <connections>
+                                            <action selector="didDisplayPromptSuggestion:" destination="4Wc-J8-Bwy" eventType="touchUpInside" id="BUx-9B-vtk"/>
+                                        </connections>
+                                    </button>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="pec-0R-dl0">
+                                        <rect key="frame" x="630" y="609" width="80" height="128"/>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                    </view>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="9ry-gz-7Lt">
+                                        <rect key="frame" x="720" y="633" width="80" height="80"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" secondItem="9ry-gz-7Lt" secondAttribute="height" multiplier="1:1" id="9q2-Zm-ytD"/>
+                                            <constraint firstAttribute="height" constant="80" id="LLS-Gu-1Gh"/>
+                                            <constraint firstAttribute="width" constant="80" id="tgc-Gd-do5"/>
+                                        </constraints>
+                                        <state key="normal" image="noteicon"/>
+                                        <connections>
+                                            <action selector="note:" destination="4Wc-J8-Bwy" eventType="touchUpInside" id="lKI-2L-IdF"/>
+                                        </connections>
+                                    </button>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="PVz-yK-xna">
+                                        <rect key="frame" x="810" y="609" width="80" height="128"/>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                    </view>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="k9e-MB-p1Q">
+                                        <rect key="frame" x="900" y="633" width="80" height="80"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" secondItem="k9e-MB-p1Q" secondAttribute="height" multiplier="1:1" id="0tX-Ib-cbM"/>
+                                            <constraint firstAttribute="height" constant="80" id="Lps-kT-Y4Q"/>
+                                            <constraint firstAttribute="width" constant="80" id="k40-b6-fzz"/>
+                                        </constraints>
+                                        <state key="normal" image="+1"/>
+                                        <connections>
+                                            <action selector="plusOne_Pressed:" destination="4Wc-J8-Bwy" eventType="touchUpInside" id="mBi-kR-V7h"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="rZk-VH-67x"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="hYh-EC-O3t" firstAttribute="leading" secondItem="V4M-8U-zgc" secondAttribute="leadingMargin" id="8ON-c1-Kx9"/>
+                            <constraint firstItem="hYh-EC-O3t" firstAttribute="top" secondItem="rZk-VH-67x" secondAttribute="top" id="Gf4-pb-nvQ"/>
+                            <constraint firstItem="hYh-EC-O3t" firstAttribute="bottom" secondItem="rZk-VH-67x" secondAttribute="bottom" id="i8X-b2-kIa"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="play_Button" destination="Trr-dr-N85" id="ELB-vu-NsL"/>
+                        <outlet property="plusOne_Button" destination="k9e-MB-p1Q" id="dSW-4k-YaQ"/>
+                        <outlet property="promptSuggestion_Button" destination="8ER-uA-UNq" id="TEF-KC-p11"/>
+                        <outlet property="record_Button" destination="vqt-gx-98v" id="e2p-mA-2JR"/>
+                        <outlet property="zero_Button" destination="9g4-Ri-ADI" id="cYE-z1-W76"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="vaf-Dp-0du" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2600" y="505"/>
+        </scene>
+        <!--ButtonsVC-->
+        <scene sceneID="ihh-el-vJM">
+            <objects>
+                <viewController id="F27-US-z3l" customClass="ButtonsVC" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="pee-5M-ajm">
+                        <rect key="frame" x="0.0" y="0.0" width="984" height="120"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="PQ5-ak-tKu" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3418" y="146"/>
         </scene>
     </scenes>
     <resources>

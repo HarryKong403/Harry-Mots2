@@ -24,7 +24,7 @@ class BaseQuestionViewController: UIViewController {
     var textview: InstructionViewController?
 
         /// The button view in the lower part.
-    var buttonview: ButtonsViewController?
+    var buttonview: ButtonsVC?
 
     var checkMarkFactory_: checkMarkFactoryBase = checkMarkFactory()
 
@@ -108,13 +108,13 @@ class BaseQuestionViewController: UIViewController {
      - parameter view: a view didMoveToParentViewController function gives.
      */
 
-    func prepareButtonView(view: ButtonsViewController) {
+    func prepareButtonView(view: ButtonsVC) {
         view.promptString = question.prompt
         view.question_id = question.id
         view.question = question
         buttonview = view
 
-//        showRecordingIndicatorIfNeeded()
+        showRecordingIndicatorIfNeeded()
     }
 
 

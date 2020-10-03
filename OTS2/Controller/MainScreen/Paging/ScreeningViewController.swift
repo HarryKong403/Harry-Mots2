@@ -15,7 +15,7 @@ class ScreeningViewController: UIPageViewController {
         
         let congratVC = storyboard.instantiateViewController(withIdentifier: "CongratulationsViewController") as! CongratulationsViewController
         let question3 = storyboard.instantiateViewController(withIdentifier: "Question3ViewController") as! Question3ViewController
-        return [congratVC ,question3]
+        return [question3 ,congratVC]
     }()
     
     
