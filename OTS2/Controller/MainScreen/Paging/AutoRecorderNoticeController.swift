@@ -8,7 +8,7 @@
 
 import UIKit
 
-class AutoRecordedNoticeController: BaseQuestionViewController, UIGestureRecognizerDelegate {
+class AutoRecordedNoticeVC: QuestionBaseVC, UIGestureRecognizerDelegate {
 
     @IBOutlet var category_nameLabel: UILabel!
     @IBOutlet var upcomingLabel: UILabel!
@@ -19,7 +19,7 @@ class AutoRecordedNoticeController: BaseQuestionViewController, UIGestureRecogni
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        let tapGesture: UITapGestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(AutoRecordedNoticeController.tapped))
+        let tapGesture: UITapGestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(AutoRecordedNoticeVC.tapped))
         tapGesture.delegate = self
         self.view.addGestureRecognizer(tapGesture)
 
@@ -52,7 +52,7 @@ class AutoRecordedNoticeController: BaseQuestionViewController, UIGestureRecogni
         if let parentViewController = self.parent {
             if let pageViewController = parentViewController.parent {
 
-                (pageViewController as? ScreeningPageViewController)?.nextPage()
+                (pageViewController as? ScreeningPageVC)?.nextPage()
             }
         }
     }

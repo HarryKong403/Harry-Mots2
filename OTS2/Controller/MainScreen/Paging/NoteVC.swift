@@ -8,7 +8,7 @@
 
 import UIKit
 
-class NoteViewController: UIViewController {
+class NoteVC: UIViewController {
     
     @IBOutlet var noteTextView: UITextView!
     var id = 0

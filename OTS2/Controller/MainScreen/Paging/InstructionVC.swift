@@ -8,13 +8,51 @@
 
 import UIKit
 
-class InstructionViewController: UIViewController {
+class InstructionVC: UIViewController {
     
     // MARK: - Outlets
-    @IBOutlet var category_label: UILabel!
-    @IBOutlet var instruction_label: UILabel!
-    @IBOutlet var question_label: UILabel!
-    @IBOutlet var nowRecording: UIImageView!
+    var category_label: UILabel = {
+        let label = UILabel()
+        label.text = "Category label"
+        label.font = UIFont(name: "PingFang HK", size: 17)
+        return label
+    }()
+    var instruction_label: UILabel = {
+        let label = UILabel()
+        label.text = "Instruction label"
+        label.font = UIFont(name: "PingFang HK", size: 17)
+        return label
+    }()
+    
+    var question_label: UILabel = {
+        let label = UILabel()
+        label.text = "Question label"
+        label.font = UIFont(name: "PingFang HK", size: 25)
+        return label
+    }()
+    
+    var refresh_Button: UIButton = {
+        let button = UIButton(type: .system)
+        button.setImage(#imageLiteral(resourceName: "repeatNotPressed").withRenderingMode(.alwaysOriginal), for: .normal)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        return button
+    }()
+    
+    var nowRecording: UIImageView = {
+        let imageView = UIImageView()
+        imageView.image = #imageLiteral(resourceName: "gray")
+        imageView.translatesAutoresizingMaskIntoConstraints = false
+        return imageView
+    }()
+    
+    let verticalStackView: UIStackView = {
+        let stackView = UIStackView()
+        stackView.translatesAutoresizingMaskIntoConstraints = false
+        stackView.axis = .vertical
+        stackView.alignment = .center
+        stackView.spacing = 15
+        return stackView
+    }()
     
     // MARK: - Properties
     var prompt_string = ""
@@ -25,18 +63,11 @@ class InstructionViewController: UIViewController {
     var tts_identification = 0
 
     // MARK: - LifeCycle
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        // Do any additional setup after loading the view.
-        category_label.adjustsFontSizeToFitWidth = true
-        category_label.numberOfLines = 1
-        
-        instruction_label.adjustsFontSizeToFitWidth = true
-        instruction_label.numberOfLines = 1
-        
-        question_label.adjustsFontSizeToFitWidth = true
-        question_label.numberOfLines = 0
+        setupViews()
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -55,8 +86,39 @@ class InstructionViewController: UIViewController {
         }
     }
     
+    fileprivate func setupViews() {
+        
+        view.addSubview(verticalStackView)
+        verticalStackView.topAnchor.constraint(equalTo: view.topAnchor, constant: 0).isActive = true
+        verticalStackView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20).isActive = true
+        verticalStackView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20).isActive = true
+        verticalStackView.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: 0).isActive = true
+        
+        view.addSubview(refresh_Button)
+        refresh_Button.widthAnchor.constraint(equalToConstant: 100).isActive = true
+        refresh_Button.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        refresh_Button.topAnchor.constraint(equalTo: view.topAnchor, constant: 40).isActive = true
+        refresh_Button.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -40).isActive = true
+        
+        view.addSubview(nowRecording)
+        nowRecording.widthAnchor.constraint(equalToConstant: 100).isActive = true
+        nowRecording.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        nowRecording.topAnchor.constraint(equalTo: view.topAnchor, constant: 40).isActive = true
+        nowRecording.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 40).isActive = true
+        
+        // Do any additional setup after loading the view.
+        category_label.adjustsFontSizeToFitWidth = true
+        category_label.numberOfLines = 1
+        
+        instruction_label.adjustsFontSizeToFitWidth = true
+        instruction_label.numberOfLines = 1
+        
+        question_label.adjustsFontSizeToFitWidth = true
+        question_label.numberOfLines = 0
+    }
+    
     override func didMove(toParent parent: UIViewController?) {
-        if let parent = parent as? BaseQuestionViewController {
+        if let parent = parent as? QuestionBaseVC {
             parent.prepareInstructionView(view: self)
         }
     }

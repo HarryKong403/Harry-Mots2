@@ -175,7 +175,7 @@ class ButtonsVC: UIViewController {
     @objc func handleNotePressed(button: UIButton) {
         
         let storyboard = UIStoryboard(name: "PageView", bundle: nil)
-        let noteVC = storyboard.instantiateViewController(withIdentifier: "NoteViewController") as! NoteViewController
+        let noteVC = storyboard.instantiateViewController(withIdentifier: "NoteViewController") as! NoteVC
         noteVC.modalPresentationStyle = .popover
         
         let size = CGSize(width: 512, height: 150)
@@ -194,8 +194,30 @@ class ButtonsVC: UIViewController {
     }
     
     @objc func handlePlusPressed(button: UIButton) {
-        print("Plus here")
+        
+        guard let info = ScreeningDataManager.instance.currentInfo() else { return }
+        info.setAnswered(id: question_id, judge: "Passed")
+        
+        //  ; Calculate correct answer rate by category
+        if let category_accuracy = info.accuracy(categoryID: question.category_id) {
+            info.accuracy_for_category[question.category_id] = category_accuracy
+        }
+        
+        ScreeningDataManager.instance.save()
+        setSwipeGesture(value: true)
+//        nextPage()
     }
+
+    
+    func setSwipeGesture(value: Bool) {
+        
+        for view in (self.parent?.view.subviews)! {
+            if view is UIScrollView {
+                (view as! UIScrollView).isScrollEnabled = value
+            }
+        }
+    }
+    
     
 }
 

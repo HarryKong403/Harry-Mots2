@@ -8,7 +8,9 @@
 
 import UIKit
 
-class ScreeningViewController: UIPageViewController {
+class ScreeningPageVC: UIViewController {
+    
+    var pageIndex = 0
     
     lazy var viewControllerList: [UIViewController] = {
         let storyboard = UIStoryboard(name: "PageView", bundle: nil)
@@ -34,7 +36,7 @@ class ScreeningViewController: UIPageViewController {
   
 }
 
-extension ScreeningViewController: UIPageViewControllerDataSource {
+extension ScreeningPageVC: UIPageViewControllerDataSource {
     func pageViewController(_ pageViewController: UIPageViewController, viewControllerBefore viewController: UIViewController) -> UIViewController? {
         
         guard let vcIndex = viewControllerList.firstIndex(of: viewController) else { return nil }
@@ -53,6 +55,7 @@ extension ScreeningViewController: UIPageViewControllerDataSource {
         guard viewControllerList.count > nextIndex else { return nil }
         return viewControllerList[nextIndex]
     }
-    
+ 
+
     
 }

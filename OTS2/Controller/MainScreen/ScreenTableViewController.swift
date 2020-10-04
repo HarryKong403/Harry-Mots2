@@ -112,7 +112,6 @@ class ScreenTableViewController: UITableViewController {
         present(next, animated: true, completion: nil)
     }
     
-    
     @objc internal func deleteSelectedRows(sender: UIButton) {
         let optional_selectedRows = tableView.indexPathsForSelectedRows
 

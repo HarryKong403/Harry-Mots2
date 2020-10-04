@@ -44,7 +44,7 @@ class ProfileTableViewController: UITableViewController {
         
         setupPickerView()
   
-        nativeLanguage_button.addTarget(self, action: #selector(handleNativeButtonPressed), for: .touchUpInside)
+        nativeLanguage_button?.addTarget(self, action: #selector(handleNativeButtonPressed), for: .touchUpInside)
 //        saveDate()
 
     }
@@ -96,8 +96,8 @@ class ProfileTableViewController: UITableViewController {
         screening_DatePicker = UIDatePicker()
         screening_DatePicker.datePickerMode = .date
         screening_DatePicker.preferredDatePickerStyle = .compact
-        screening_date_InputTextField.inputView = screening_DatePicker
-        child_birthdate_datePicker_textField.inputView = screening_DatePicker
+        screening_date_InputTextField?.inputView = screening_DatePicker
+        child_birthdate_datePicker_textField?.inputView = screening_DatePicker
         
         screening_DatePicker.addTarget(self, action: #selector(ProfileTableViewController.handleDatePicker(datePicker:)), for: .valueChanged)
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(ProfileTableViewController.handleTapGesture(gesture:)))
@@ -109,7 +109,7 @@ class ProfileTableViewController: UITableViewController {
         agePickerView = UIPickerView()
         agePickerView.delegate = self
         agePickerView.dataSource = self
-        child_age_textField.inputView = agePickerView
+        child_age_textField?.inputView = agePickerView
     }
     
 

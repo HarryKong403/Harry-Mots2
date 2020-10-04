@@ -8,14 +8,13 @@
 
 import UIKit
 
-class CongratulationsViewController: BaseQuestionViewController, SwiftPopTipViewDelegate, CAAnimationDelegate {
+class CongratulationsVC: QuestionBaseVC, SwiftPopTipViewDelegate, CAAnimationDelegate {
     
     
     @IBOutlet weak var backgroundImageView: UIImageView!
     @IBOutlet weak var label: UILabel!
 
     @IBOutlet weak var Beppe: UIImageView!
-    var index = 0
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -73,14 +72,14 @@ class CongratulationsViewController: BaseQuestionViewController, SwiftPopTipView
     func showballoon() {
         poptipview = SwiftPopTipView(message: "Press this button to go to the result screen.")
         poptipview!.delegate = self
-//
-//        if let tabbar = self.tabBarController {
-//            if tabbar is MainScreenTabBarController {
-//                let tabbarviewcontroller = tabbar as! MainScreenTabBarController
-//                let item = tabbarviewcontroller.tabBarItemViews[4]
-//                poptipview!.presentPointingAtView(item, containerView: self.view, animated: true)
-//            }
-//        }
+
+        if let tabbar = self.tabBarController {
+            if tabbar is MainScreenTabBarController {
+                let tabbarVC = tabbar as! MainScreenTabBarController
+                guard let item = tabbarVC.viewControllers?[4] else { return }
+                poptipview!.presentPointingAtView(item.view, containerView: self.view, animated: true)
+            }
+        }
     }
 
     func popTipViewWasDismissedByUser(_ popTipView: SwiftPopTipView) {

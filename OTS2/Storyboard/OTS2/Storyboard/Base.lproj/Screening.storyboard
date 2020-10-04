@@ -8,10 +8,10 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--Screening Page View Controller-->
+        <!--Screening PageVC-->
         <scene sceneID="c7m-23-Wlj">
             <objects>
-                <viewController storyboardIdentifier="ScreeningPageViewController" id="bzT-el-Fe6" customClass="ScreeningPageViewController" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="ScreeningPageVC" id="bzT-el-Fe6" customClass="ScreeningPageVC" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="2li-A9-eCq">
                         <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>

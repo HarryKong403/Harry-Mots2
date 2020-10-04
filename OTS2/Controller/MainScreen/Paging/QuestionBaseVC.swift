@@ -8,8 +8,9 @@
 
 import UIKit
 
-// A base class of a content view controller of UIPageViewController for screening view.
-class BaseQuestionViewController: UIViewController {
+ /// A base class of a content view controller of UIPageViewController for screening view.
+
+class QuestionBaseVC: UIViewController {
 
         /// The question of this page
     var question = Question()
@@ -21,7 +22,7 @@ class BaseQuestionViewController: UIViewController {
     var poptipview: SwiftPopTipView?
 
         /// The text view in the upper part.
-    var textview: InstructionViewController?
+    var textview: InstructionVC?
 
         /// The button view in the lower part.
     var buttonview: ButtonsVC?
@@ -45,7 +46,7 @@ class BaseQuestionViewController: UIViewController {
     }
 
     private func updateLastViewedQuestionID() {
-        ScreeningDataManager.instance.currentInfo()?.last_read_question_id = question.id as NSNumber
+        ScreeningDataManager.instance.currentInfo()!.last_read_question_id = question.id as NSNumber
         ScreeningDataManager.instance.save()
 
         showHalfwayAlert()
@@ -58,7 +59,7 @@ class BaseQuestionViewController: UIViewController {
 
             if question.id == halfwayQuestionID {
 
-                let screening = self.parent?.parent as! ScreeningPageViewController
+                let screening = self.parent?.parent as! ScreeningPageVC
 
                 screening.stopStopWatch()
                 screening.startStopWatch(question: question)
@@ -68,7 +69,7 @@ class BaseQuestionViewController: UIViewController {
                 let estimatedTime = Auxiliary.durationAsString(duration: duration * 2)
                 var text = "It took \(durationText) until now. Estimated time is \(estimatedTime)."
 
-                // 時間制限がある //time limit
+                 //time limit
                 if info.time_limit.intValue < 999 {
                     text += " Target time is \(info.time_limit) minutes."
                 }
@@ -84,7 +85,7 @@ class BaseQuestionViewController: UIViewController {
 
      - parameter view: a view didMoveToParentViewController function gives.
      */
-    func prepareInstructionView(view: InstructionViewController) {
+    func prepareInstructionView(view: InstructionVC) {
         view.category_label.text = question.category_name
         view.instruction_label.text = question.instruction
         view.question_label.text = question.question
@@ -118,10 +119,9 @@ class BaseQuestionViewController: UIViewController {
     }
 
 
-    /**
+    /*
      If the next page records automatically, show recording notice.
      If this page records automatically, show a recording indicator.
-     ここ直す
      */
     func showRecordingIndicatorIfNeeded() {
         if AudioRecordingValue().value == true {
@@ -166,7 +166,7 @@ class BaseQuestionViewController: UIViewController {
 
 //MARK: - methods for buttons
 
-extension BaseQuestionViewController {
+extension QuestionBaseVC {
 
     private func initializeButtons() {
         // initialize buttons
@@ -204,7 +204,7 @@ extension BaseQuestionViewController {
                     button.titleLabel!.numberOfLines = 3
                 }
 
-                button.addTarget(self, action: #selector(BaseQuestionViewController.onButton(sender:)), for: .touchUpInside)
+                button.addTarget(self, action: #selector(QuestionBaseVC.onButton(sender:)), for: .touchUpInside)
 
                 update()
             }
@@ -218,7 +218,7 @@ extension BaseQuestionViewController {
         let max_selection = question.max_selection
 
         // to do
-        // 現在のボタンステータスを得る ; Get the current button status
+        //  ; Get the current button status
         if let answer = ScreeningDataManager.instance.currentInfo()?.find_answer_by_question_id(id: question_id) {
             var queue = Queue()
             queue.items = answer.button
@@ -234,7 +234,7 @@ extension BaseQuestionViewController {
                 _ = queue.shift()
             }
 
-            // ボタンに入るのはタグ番号 tag numbers（1〜15）
+            // tag numbers（1〜15）
             answer.button = queue.items
 
             update()
@@ -286,7 +286,7 @@ extension BaseQuestionViewController {
 //MARK: - utility methods.
 
 
-extension BaseQuestionViewController {
+extension QuestionBaseVC {
     func setSwipeGesture(value: Bool) {
         for view in (self.parent?.view.subviews)! {
             if view is UIScrollView {
