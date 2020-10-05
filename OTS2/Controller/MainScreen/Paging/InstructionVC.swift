@@ -82,7 +82,7 @@ class InstructionVC: UIViewController {
         super.viewDidAppear(animated)
         
         if speak_automatically == true {
-            speackWithTSId()
+            speakWithTSId()
         }
     }
     
@@ -133,7 +133,7 @@ class InstructionVC: UIViewController {
         TextToSpeech.sharedInstance.stopSpeaking()
     }
     
-    func speackWithTSId() {
+    func speakWithTSId() {
         TextToSpeech.sharedInstance.stopSpeaking()
         
         switch(tts_identification){

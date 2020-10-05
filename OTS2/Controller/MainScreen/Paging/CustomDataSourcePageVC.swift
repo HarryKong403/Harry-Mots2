@@ -68,9 +68,9 @@ class CustomDataSourcePageVC: NSObject {
                 let dataVC: QuestionBaseVC
                 
                 if (question_type == 3 || question_type == 4) {
-                    dataVC = storyboard.instantiateViewController(withIdentifier: "Question3VC") as! QuestionBaseVC
+                     dataVC = storyboard.instantiateViewController(withIdentifier: "Question3VC") as! QuestionBaseVC 
                 } else {
-                    dataVC = storyboard.instantiateViewController(withIdentifier: "QuestionType\(question_type)") as! QuestionBaseVC
+                    dataVC = storyboard.instantiateViewController(withIdentifier: "Question\(question_type)VC") as! QuestionBaseVC
                 }
                 
                 dataVC.question = question

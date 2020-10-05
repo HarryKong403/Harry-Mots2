@@ -175,7 +175,7 @@ class ButtonsVC: UIViewController {
     @objc func handleNotePressed(button: UIButton) {
         
         let storyboard = UIStoryboard(name: "PageView", bundle: nil)
-        let noteVC = storyboard.instantiateViewController(withIdentifier: "NoteViewController") as! NoteVC
+        let noteVC = storyboard.instantiateViewController(withIdentifier: "NoteVC") as! NoteVC
         noteVC.modalPresentationStyle = .popover
         
         let size = CGSize(width: 512, height: 150)
@@ -218,6 +218,23 @@ class ButtonsVC: UIViewController {
         }
     }
     
+    func setPlus1Pushed() {
+          let image = UIImage(named: "+1_pushed")
+          plus_Button.setImage(image, for: .normal)
+
+          let image2 = UIImage(named: "0")
+          zero_Button.setImage(image2, for: .normal)
+          
+      }
+
+    func set0Pushed() {
+        let image = UIImage(named: "0_pushed")
+        zero_Button.setImage(image, for: .normal)
+
+        let image2 = UIImage(named: "+1")
+        plus_Button.setImage(image2, for: .normal)
+        
+    }
     
 }
 
