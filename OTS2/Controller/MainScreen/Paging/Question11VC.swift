@@ -57,14 +57,14 @@ class Question11VC: QuestionBaseVC {
         {
             let screenSize = UIScreen.main.bounds.height
             //the "show picture only" button
-            tapHereButtonTopConstraint?.constant = (screenSize * 0.65)
+            tapHereButtonTopConstraint?.constant = (screenSize * 0.55)
         }
         
         if UIDevice.current.orientation.isLandscape
         {
             let screenSize = UIScreen.main.bounds.height
             //the "show picture only" button
-            tapHereButtonTopConstraint.constant = (screenSize * 0.55)
+            tapHereButtonTopConstraint.constant = (screenSize * 0.45)
         }
         
         
@@ -152,16 +152,16 @@ class Question11VC: QuestionBaseVC {
         
         for i in (0 ..< question.buttons.count) {
             
-            let aaa = question.buttons[i].description
-            let bbb = aaa.components(separatedBy: ",")
+            let buttonDescription = question.buttons[i].description
+            let buttonDescriptionIntoArray = buttonDescription.components(separatedBy: ",")
             
             // (x1, y1, x2, y2)
-            if bbb.count == 4 {
+            if buttonDescriptionIntoArray.count == 4 {
                 
-                let x1 = atof(bbb[0])
-                let y1 = atof(bbb[1])
-                let x2 = atof(bbb[2])
-                let y2 = atof(bbb[3])
+                let x1 = atof(buttonDescriptionIntoArray[0])
+                let y1 = atof(buttonDescriptionIntoArray[1])
+                let x2 = atof(buttonDescriptionIntoArray[2])
+                let y2 = atof(buttonDescriptionIntoArray[3])
                 
                 if x1 != 0 && x2 != 0 && y1 != 0 && y2 != 0 {
                     let width = abs(x2 - x1)
@@ -193,8 +193,8 @@ class Question11VC: QuestionBaseVC {
         let point = CGPoint(x: x, y: y)
         
         
-        if let hilight = highlightView {
-            hilight.removeFromSuperview()
+        if let highlight = highlightView {
+            highlight.removeFromSuperview()
         }
         
         for i in (0 ..< question.buttons.count) {

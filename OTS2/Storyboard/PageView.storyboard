@@ -60,11 +60,8 @@
                                 </connections>
                             </containerView>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="96N-c4-QGd">
-                                <rect key="frame" x="115" y="370" width="794" height="794"/>
+                                <rect key="frame" x="20" y="168" width="984" height="1040"/>
                                 <gestureRecognizers/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="794" id="x4k-KD-ZfE"/>
-                                </constraints>
                                 <connections>
                                     <outletCollection property="gestureRecognizers" destination="zX9-zZ-0oO" appends="YES" id="Vgh-4y-7Cc"/>
                                 </connections>
@@ -81,7 +78,7 @@
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SUu-jW-JUG">
-                                <rect key="frame" x="830" y="1172" width="174" height="1"/>
+                                <rect key="frame" x="830" y="960" width="174" height="39"/>
                                 <fontDescription key="fontDescription" style="UICTFontTextStyleTitle2"/>
                                 <state key="normal" title="Show Picture Only">
                                     <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -91,7 +88,10 @@
                                 </connections>
                             </button>
                             <containerView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Q43-61-8lp">
-                                <rect key="frame" x="0.0" y="122" width="1024" height="200"/>
+                                <rect key="frame" x="0.0" y="10" width="1024" height="150"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="150" id="X32-fp-qDu"/>
+                                </constraints>
                                 <connections>
                                     <segue destination="bbO-j0-txK" kind="embed" identifier="Instruction" id="1eV-1l-O8u"/>
                                 </connections>
@@ -102,19 +102,18 @@
                         <constraints>
                             <constraint firstItem="TAX-dh-YST" firstAttribute="bottom" secondItem="dON-lw-Rcj" secondAttribute="bottom" constant="20" id="5ky-sf-MtP"/>
                             <constraint firstItem="TAX-dh-YST" firstAttribute="bottom" secondItem="cWc-rh-uwt" secondAttribute="bottom" constant="10" id="AVe-qm-1UG"/>
-                            <constraint firstItem="96N-c4-QGd" firstAttribute="leading" secondItem="TAX-dh-YST" secondAttribute="leading" constant="115" id="AXK-uQ-d7z"/>
-                            <constraint firstItem="Q43-61-8lp" firstAttribute="top" secondItem="TAX-dh-YST" secondAttribute="top" constant="122" id="Iye-ug-4Me"/>
+                            <constraint firstItem="Q43-61-8lp" firstAttribute="top" secondItem="TAX-dh-YST" secondAttribute="top" constant="10" id="Iye-ug-4Me"/>
+                            <constraint firstItem="96N-c4-QGd" firstAttribute="trailing" secondItem="SUu-jW-JUG" secondAttribute="trailing" id="KM4-Z7-Skf"/>
                             <constraint firstItem="Q43-61-8lp" firstAttribute="leading" secondItem="cWc-rh-uwt" secondAttribute="leading" id="PkV-KM-ZRx"/>
-                            <constraint firstItem="cWc-rh-uwt" firstAttribute="top" secondItem="SUu-jW-JUG" secondAttribute="bottom" constant="43" id="UBI-Id-SRN"/>
                             <constraint firstItem="Q43-61-8lp" firstAttribute="trailing" secondItem="cWc-rh-uwt" secondAttribute="trailing" id="WMB-b1-wLW"/>
-                            <constraint firstItem="96N-c4-QGd" firstAttribute="top" secondItem="Q43-61-8lp" secondAttribute="bottom" constant="48" id="eEC-ec-6xj"/>
+                            <constraint firstItem="SUu-jW-JUG" firstAttribute="top" secondItem="Q43-61-8lp" secondAttribute="bottom" constant="800" id="axp-oS-i8E"/>
                             <constraint firstItem="Q43-61-8lp" firstAttribute="leading" secondItem="en7-6O-eyV" secondAttribute="leading" id="fHx-DJ-nLC"/>
-                            <constraint firstItem="96N-c4-QGd" firstAttribute="centerX" secondItem="cWc-rh-uwt" secondAttribute="centerX" id="hgk-xz-V0q"/>
+                            <constraint firstItem="96N-c4-QGd" firstAttribute="centerX" secondItem="cWc-rh-uwt" secondAttribute="centerX" id="gr2-CX-GDX"/>
                             <constraint firstAttribute="trailing" secondItem="SUu-jW-JUG" secondAttribute="trailing" constant="20" id="n6m-Pl-caL"/>
-                            <constraint firstItem="96N-c4-QGd" firstAttribute="top" secondItem="en7-6O-eyV" secondAttribute="top" constant="370" id="sDg-se-R8C"/>
+                            <constraint firstItem="cWc-rh-uwt" firstAttribute="top" secondItem="96N-c4-QGd" secondAttribute="bottom" constant="8" symbolic="YES" id="qci-mH-Sku"/>
+                            <constraint firstItem="96N-c4-QGd" firstAttribute="top" secondItem="Q43-61-8lp" secondAttribute="bottom" constant="8" symbolic="YES" id="sSy-bS-CjZ"/>
                             <constraint firstItem="TAX-dh-YST" firstAttribute="trailing" secondItem="cWc-rh-uwt" secondAttribute="trailing" id="wlG-Yz-ROy"/>
                             <constraint firstItem="TAX-dh-YST" firstAttribute="trailing" secondItem="dON-lw-Rcj" secondAttribute="trailing" constant="20" id="wy4-UQ-hCP"/>
-                            <constraint firstItem="SUu-jW-JUG" firstAttribute="top" secondItem="96N-c4-QGd" secondAttribute="bottom" constant="8" symbolic="YES" id="xz7-e9-Y4L"/>
                         </constraints>
                     </view>
                     <connections>
@@ -124,6 +123,7 @@
                         <outlet property="imageView11" destination="96N-c4-QGd" id="DDS-dl-w4R"/>
                         <outlet property="tapGesture" destination="zX9-zZ-0oO" id="8AP-xk-iVx"/>
                         <outlet property="tapHereButton" destination="SUu-jW-JUG" id="0xS-iv-BqX"/>
+                        <outlet property="tapHereButtonTopConstraint" destination="axp-oS-i8E" id="xdw-R1-2XF"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="L1X-bN-dOB" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -275,8 +275,9 @@ will be auto-recorded</string>
             <objects>
                 <viewController id="bbO-j0-txK" customClass="InstructionVC" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="6Z6-IG-QJc">
-                        <rect key="frame" x="0.0" y="0.0" width="1024" height="200"/>
+                        <rect key="frame" x="0.0" y="0.0" width="1024" height="150"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="wL3-hU-a72"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
                 </viewController>
@@ -291,6 +292,7 @@ will be auto-recorded</string>
                     <view key="view" contentMode="scaleToFill" id="aAe-lp-nua">
                         <rect key="frame" x="0.0" y="0.0" width="1024" height="120"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="asW-P0-Aps"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
                 </viewController>
