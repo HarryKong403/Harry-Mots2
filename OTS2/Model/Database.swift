@@ -61,7 +61,8 @@ struct Button {
 }
 
 
-///  Manage screening questions in a CSV format.
+//  Manage screening questions in a CSV format.
+
 final public class Database {
 
     static let instance = Database()
@@ -85,7 +86,7 @@ final public class Database {
         // read a csv file
         var questions = [Question]()
 
-        guard let path: String = Bundle.main.path(forResource: "ots2", ofType: "csv") else { return [] }
+        let path: String = Bundle.main.path(forResource: "slps2", ofType: "csv")!
         let text = try? String(contentsOfFile: path, encoding: String.Encoding.utf8)
         let csv = ParserString(with: text!)
         if let keyRows = csv.keyedRows {
@@ -217,7 +218,7 @@ final public class Database {
         Questions = all_questions
     }
 
-    /// Based on settings, drop unnesessary questions.
+    // Based on settings, drop unnesessary questions.
     func dropExcludedQuestions() {
         // If the user decided to show only articulation questions
         // Remove all questions except Articulation == yes
@@ -249,11 +250,11 @@ final public class Database {
     }
 
 
-    /// Filter questions based on age and set an internal paramater named target_age to maxAge. target_age is used for setting the save data.
-    ///
-    /// Questions = Questions.filter might cause a bug. We might have to unite filter methods. There are other filter functions such as dropExcludedQuestions().
-    ///
-    /// - Parameter maxAge: The screener will show questions less or equal than maxAge questions.
+    // Filter questions based on age and set an internal paramater named target_age to maxAge. target_age is used for setting the save data.
+    //
+    // Questions = Questions.filter might cause a bug. We might have to unite filter methods. There are other filter functions such as dropExcludedQuestions().
+    
+    // - Parameter maxAge: The screener will show questions less or equal than maxAge questions.
     func setAge(minAge: Int, maxAge: Int) {
         target_age = maxAge
 
@@ -271,16 +272,16 @@ final public class Database {
 
 
     
-    /// After category selection, this function filters unselected questions.
+    // After category selection, this function filters unselected questions.
     func pickupQuestions() {
-        /// Dictionary<category ID, number of questions in the category>
+    // Dictionary<category ID, number of questions in the category>
         let dict = updateSelectedQuestionsOfCategory()
 
         var questionIDs_to_be_shown = Array<Int>()
 
         for (key, value) in dict {
 
-            /// Filter selected category questions
+            // Filter selected category questions
             var array = [(id: Int, dependency: Int?)]()
             let questions_in_selected_catgories = Questions.filter {
                 $0.category_id == key
@@ -289,10 +290,10 @@ final public class Database {
                 array.append(($0.id, $0.dependency))
             }
 
-            /// random shuffle in order to show different questions every time.
+            // random shuffle in order to show different questions every time.
             shuffle(array: &array)
 
-            /// Because app decides to show n (value) questions in the category, make the array size to n.
+            // Because app decides to show n (value) questions in the category, make the array size to n.
             array = array.prefix(value).map {
                 $0
             }
@@ -311,7 +312,7 @@ final public class Database {
             questionIDs_to_be_shown.contains($0.id)
         }
 
-//        loadQuestions()
+        loadQuestions()
         getOverviewInfo()
     }
 
@@ -348,11 +349,11 @@ final public class Database {
     }
 
 
-//    private func loadQuestions() {
-//
-//        //TODO: in case Questions.count != 0, recover error.
-//        assert(Questions.count != 0, "new table is empty")
-//    }
+    private func loadQuestions() {
+
+        //TODO: in case Questions.count != 0, recover error.
+        assert(Questions.count != 0, "new table is empty")
+    }
 
 
     private func getOverviewInfo() {
@@ -431,7 +432,7 @@ final public class Database {
         // the "upcoming category" page should be nil
         var questionTable = Dictionary<Int, Question>()
 
-//        loadQuestions()
+        loadQuestions()
 
         // If Continuous Recording Mode is enabled, don't show the "upcoming category" page
         if EnableContinuousRecordingMode().value == true {
@@ -489,7 +490,7 @@ extension Database {
         let pickUpPercentage = min(1.0, Double(time_limit * 60) / Double(total))
 
         for (key, value) in getCategoryList() {
-            // Ask questions？
+            // Do you have a question?
             if (selected_category_id.contains(key)) {
                 dict[key] = Int(ceil(pickUpPercentage * Double(value.num)))
             }
@@ -587,7 +588,7 @@ extension Database {
 
         let list = getCategoryList()
         if let category = list[id] {
-            //Ask questions？
+            // Do you have a question?
             if (selected_category_id.contains(id)) {
                 if let selected_num_of_questions = dict[id] {
                     title = category.category_name + " - \(selected_num_of_questions) / \(category.num)"

@@ -6,7 +6,7 @@
   target 'OTS2' do
     
     pod 'Firebase/Analytics'
-    pod 'Crashlytics'
+   # pod 'Crashlytics'
     pod 'EAIntroView'
     pod 'EARestrictedScrollView'
     pod 'Eureka'
