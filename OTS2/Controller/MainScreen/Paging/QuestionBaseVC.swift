@@ -46,7 +46,8 @@ class QuestionBaseVC: UIViewController {
     }
 
     private func updateLastViewedQuestionID() {
-        ScreeningDataManager.instance.currentInfo()!.last_read_question_id = question.id as NSNumber
+        guard let currentInfo = ScreeningDataManager.instance.currentInfo() else { return }
+        currentInfo.last_read_question_id = question.id as NSNumber
         ScreeningDataManager.instance.save()
 
         showHalfwayAlert()
