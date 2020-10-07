@@ -249,8 +249,8 @@ will be auto-recorded</string>
                                     </button>
                                 </subviews>
                             </stackView>
-                            <stackView opaque="NO" contentMode="scaleToFill" fixedFrame="YES" distribution="fillEqually" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Dwu-jf-mTc" userLabel="StackView3">
-                                <rect key="frame" x="20" y="702" width="1000" height="200"/>
+                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Dwu-jf-mTc" userLabel="StackView3">
+                                <rect key="frame" x="4" y="743" width="1000" height="200"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fLg-Wa-May">
                                         <rect key="frame" x="0.0" y="0.0" width="200" height="200"/>
@@ -311,6 +311,7 @@ will be auto-recorded</string>
                             <constraint firstItem="Taf-OK-Zcy" firstAttribute="leading" secondItem="VxE-y4-oQ9" secondAttribute="leading" constant="58" id="3QL-nc-Ljl"/>
                             <constraint firstItem="Taf-OK-Zcy" firstAttribute="top" secondItem="4Wj-j8-wbx" secondAttribute="top" constant="248" id="Be8-fB-xu1"/>
                             <constraint firstItem="Taf-OK-Zcy" firstAttribute="top" secondItem="90y-b7-beb" secondAttribute="top" id="CdP-pa-Vq9"/>
+                            <constraint firstItem="Dwu-jf-mTc" firstAttribute="trailing" secondItem="4RL-1B-pAt" secondAttribute="trailing" id="Dmh-Mw-rQp"/>
                             <constraint firstItem="OdG-lR-Qxq" firstAttribute="bottom" secondItem="90y-b7-beb" secondAttribute="bottom" id="NA1-Xc-P0O"/>
                             <constraint firstItem="4V7-L0-h1B" firstAttribute="leading" secondItem="4Wj-j8-wbx" secondAttribute="leading" id="Oj3-Fy-5sO"/>
                             <constraint firstItem="4RL-1B-pAt" firstAttribute="centerX" secondItem="90y-b7-beb" secondAttribute="centerX" id="PLi-OP-0bA"/>
@@ -323,6 +324,7 @@ will be auto-recorded</string>
                             <constraint firstItem="Taf-OK-Zcy" firstAttribute="top" secondItem="4V7-L0-h1B" secondAttribute="bottom" constant="78" id="ooL-2g-hnj"/>
                             <constraint firstItem="90y-b7-beb" firstAttribute="leading" secondItem="Taf-OK-Zcy" secondAttribute="trailing" constant="40" id="pDy-bH-LsH"/>
                             <constraint firstItem="4RL-1B-pAt" firstAttribute="centerX" secondItem="4V7-L0-h1B" secondAttribute="centerX" id="vDe-8a-p3M"/>
+                            <constraint firstItem="Dwu-jf-mTc" firstAttribute="top" secondItem="90y-b7-beb" secondAttribute="bottom" constant="67" id="whQ-Jy-Wg7"/>
                             <constraint firstAttribute="bottomMargin" secondItem="4RL-1B-pAt" secondAttribute="bottom" constant="-10" id="yYH-ZT-Oer"/>
                         </constraints>
                     </view>
