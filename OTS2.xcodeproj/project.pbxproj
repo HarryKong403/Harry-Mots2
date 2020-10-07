@@ -72,6 +72,7 @@
 		8B824AB7252AC64400298A0B /* Question11VC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B824AB6252AC64400298A0B /* Question11VC.swift */; };
 		8B869E2E2523ADAA000670AF /* NativeLanguageTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B869E2D2523ADAA000670AF /* NativeLanguageTableViewController.swift */; };
 		8B869E3425242738000670AF /* ScreenTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B869E3325242738000670AF /* ScreenTableViewController.swift */; };
+		8B882468252E3D2900967F1A /* Question1VC.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B882467252E3D2900967F1A /* Question1VC.storyboard */; };
 		8B92A9D62514254E0065322F /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B92A9D52514254E0065322F /* SettingsViewController.swift */; };
 		8B92A9DB25142B1C0065322F /* MyStepperCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B92A9DA25142B1C0065322F /* MyStepperCell.swift */; };
 		8B92A9DE25142C7D0065322F /* GlobalSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B92A9DD25142C7D0065322F /* GlobalSettings.swift */; };
@@ -182,6 +183,7 @@
 		8B824AB6252AC64400298A0B /* Question11VC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Question11VC.swift; sourceTree = "<group>"; };
 		8B869E2D2523ADAA000670AF /* NativeLanguageTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeLanguageTableViewController.swift; sourceTree = "<group>"; };
 		8B869E3325242738000670AF /* ScreenTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenTableViewController.swift; sourceTree = "<group>"; };
+		8B882467252E3D2900967F1A /* Question1VC.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Question1VC.storyboard; sourceTree = "<group>"; };
 		8B92A9D52514254E0065322F /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
 		8B92A9DA25142B1C0065322F /* MyStepperCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyStepperCell.swift; sourceTree = "<group>"; };
 		8B92A9DD25142C7D0065322F /* GlobalSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalSettings.swift; sourceTree = "<group>"; };
@@ -396,9 +398,10 @@
 				8B65FD5925154C7400E5EC7F /* Settings.storyboard */,
 				8B77C827250AED720067F649 /* Info.storyboard */,
 				8B75FB93252689C8008FAB39 /* PageView.storyboard */,
+				8B882467252E3D2900967F1A /* Question1VC.storyboard */,
+				8B824AB3252A9CC300298A0B /* Question3VC.storyboard */,
 				8BBACCA9252BDB0D00BB1A01 /* Question5VC.storyboard */,
 				8BBACCA2252BA3BC00BB1A01 /* Question11VC.storyboard */,
-				8B824AB3252A9CC300298A0B /* Question3VC.storyboard */,
 			);
 			path = Storyboard;
 			sourceTree = "<group>";
@@ -560,6 +563,7 @@
 				8B9E9C852514032C00BF5C92 /* Statistics_Report.html in Resources */,
 				8BD2FB1D252500AC00806ADD /* Screening.storyboard in Resources */,
 				8BBACCA3252BA3BC00BB1A01 /* Question11VC.storyboard in Resources */,
+				8B882468252E3D2900967F1A /* Question1VC.storyboard in Resources */,
 				8BA26D14250BF9C6009598CC /* hope_to_see_you_some_day.mp3 in Resources */,
 				8BA26D1C250BFA22009598CC /* thank_you.mp3 in Resources */,
 				8BA26D1E250BFA32009598CC /* welcome_1.m4a in Resources */,
