@@ -22,18 +22,18 @@ class VoiceRecorder: NSObject, AVAudioPlayerDelegate {
 
 
     func load() -> Bool {
-        let info = ScreeningDataManager.instance.currentInfo()!
+        guard let info = ScreeningDataManager.instance.currentInfo() else { return false }
         let audio_directory_path = NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0] + "/\(info.id)/"
 
 
         do {
             try FileManager.default.createDirectory(atPath: audio_directory_path, withIntermediateDirectories: true, attributes: nil)
 
-            let aaaaaa = "\(audio_directory_path)" + getAudioFileName()
-            let bbbbbb = NSURL(fileURLWithPath: aaaaaa)
+            let filename = "\(audio_directory_path)" + getAudioFileName()
+            let filenameURL = NSURL(fileURLWithPath: filename)
 
             do {
-                audioPlayer = try AVAudioPlayer(contentsOf: bbbbbb as URL)
+                audioPlayer = try AVAudioPlayer(contentsOf: filenameURL as URL)
                 audioPlayer?.delegate = self
                 let audioSession = AVAudioSession.sharedInstance()
                 try audioSession.setCategory(AVAudioSession.Category(rawValue: convertFromAVAudioSessionCategory(AVAudioSession.Category.playAndRecord)), mode: audioSession.mode)
@@ -52,7 +52,7 @@ class VoiceRecorder: NSObject, AVAudioPlayerDelegate {
 
 
     func getAudioDirectoryPath() -> String {
-        let info = ScreeningDataManager.instance.currentInfo()!
+        guard let info = ScreeningDataManager.instance.currentInfo() else { return ""}
         return NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0] + "/\(info.id)/"
     }
 
