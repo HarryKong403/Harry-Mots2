@@ -44,7 +44,7 @@
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SUu-jW-JUG">
-                                <rect key="frame" x="830" y="960" width="174" height="39"/>
+                                <rect key="frame" x="830" y="860" width="174" height="39"/>
                                 <fontDescription key="fontDescription" style="UICTFontTextStyleTitle2"/>
                                 <state key="normal" title="Show Picture Only">
                                     <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -72,7 +72,7 @@
                             <constraint firstItem="96N-c4-QGd" firstAttribute="trailing" secondItem="SUu-jW-JUG" secondAttribute="trailing" id="KM4-Z7-Skf"/>
                             <constraint firstItem="Q43-61-8lp" firstAttribute="leading" secondItem="cWc-rh-uwt" secondAttribute="leading" constant="-20" id="PkV-KM-ZRx"/>
                             <constraint firstItem="Q43-61-8lp" firstAttribute="trailing" secondItem="cWc-rh-uwt" secondAttribute="trailing" constant="20" id="WMB-b1-wLW"/>
-                            <constraint firstItem="SUu-jW-JUG" firstAttribute="top" secondItem="Q43-61-8lp" secondAttribute="bottom" constant="800" id="axp-oS-i8E"/>
+                            <constraint firstItem="SUu-jW-JUG" firstAttribute="top" secondItem="Q43-61-8lp" secondAttribute="bottom" constant="700" id="axp-oS-i8E"/>
                             <constraint firstItem="Q43-61-8lp" firstAttribute="leading" secondItem="en7-6O-eyV" secondAttribute="leading" id="fHx-DJ-nLC"/>
                             <constraint firstItem="96N-c4-QGd" firstAttribute="centerX" secondItem="cWc-rh-uwt" secondAttribute="centerX" id="gr2-CX-GDX"/>
                             <constraint firstAttribute="trailing" secondItem="SUu-jW-JUG" secondAttribute="trailing" constant="20" id="n6m-Pl-caL"/>
