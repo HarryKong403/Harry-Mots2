@@ -117,9 +117,8 @@ class VoiceRecorder: NSObject, AVAudioPlayerDelegate {
 
     func setupAudioRecorder() {
 
-        // 録音用URLを設定
 
-        let info = ScreeningDataManager.instance.currentInfo()!
+        guard let info = ScreeningDataManager.instance.currentInfo() else { return }
 
         let audio_directory_path = NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0] + "/\(info.id)/"
 
@@ -128,7 +127,7 @@ class VoiceRecorder: NSObject, AVAudioPlayerDelegate {
         let aaaaaa = "\(audio_directory_path)" + getAudioFileName()
         let bbbbbb = NSURL(fileURLWithPath: aaaaaa)
 
-        // 録音設定
+
         let recordSettings: [String: AnyObject] =
             [
                 AVFormatIDKey: Int(kAudioFormatMPEG4AAC) as AnyObject,

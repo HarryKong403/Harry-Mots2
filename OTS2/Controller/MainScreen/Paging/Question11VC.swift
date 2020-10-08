@@ -15,10 +15,9 @@ class Question11VC: QuestionBaseVC {
     fileprivate let imageView11: UIImageView = {
         let imageView = UIImageView()
         imageView.contentMode = .scaleAspectFit
-        imageView.backgroundColor = .systemRed
         imageView.translatesAutoresizingMaskIntoConstraints = false
-        imageView.widthAnchor.constraint(equalToConstant: 713).isActive = true
-        imageView.heightAnchor.constraint(equalToConstant: 713).isActive = true
+        imageView.widthAnchor.constraint(equalToConstant: 700).isActive = true
+        imageView.heightAnchor.constraint(equalToConstant: 700).isActive = true
         return imageView
     }()
     
@@ -58,6 +57,7 @@ class Question11VC: QuestionBaseVC {
         super.viewWillAppear(animated)
         textview?.speak_automatically = false
         setImage_(imageView: imageView11)
+        goBackButton.isHidden = true
     }
     
     fileprivate func setupGoBackButton() {
@@ -71,7 +71,14 @@ class Question11VC: QuestionBaseVC {
     }
     
     @objc func handleGoBackButton(button: UIButton) {
-        //
+        self.navigationController?.isNavigationBarHidden = false
+        self.tabBarController?.tabBar.isHidden = false
+        upperContainerView.isHidden = false
+        bottomContainerView.isHidden = false
+        imageView11.isUserInteractionEnabled = false
+        setSwipeGesture(value: true)
+        goBackButton.isHidden = true
+        tapHereButton.isHidden = false
     }
     
     fileprivate func setupTapHereButton() {
@@ -83,7 +90,9 @@ class Question11VC: QuestionBaseVC {
         ])
         
         tapHereButton.addTarget(self, action: #selector(handleFullScreenImage(button:)), for: .touchUpInside)
+
     }
+    
     
     @objc func handleFullScreenImage(button: UIButton) {
         
@@ -96,9 +105,9 @@ class Question11VC: QuestionBaseVC {
         self.tabBarController?.tabBar.isHidden = true
         upperContainerView.isHidden = true
         bottomContainerView.isHidden = true
-        setSwipeGesture(value: false)
         goBackButton.isHidden = false
         tapHereButton.isHidden = true
+        setSwipeGesture(value: false)
         imageView11.isUserInteractionEnabled = true
         
         textview?.speakWithTSId()
@@ -126,12 +135,12 @@ class Question11VC: QuestionBaseVC {
                 if x1 != 0 && x2 != 0 && y1 != 0 && y2 != 0 {
                     let width = abs(x2 - x1)
                     let height = abs(y2 - y1)
-                    print ("width = ", width)
-                    print ("height = ", height)
+//                    print ("width = ", width)
+//                    print ("height = ", height)
                     
                     let rect = CGRect(x: x1, y: y1, width: width + 0.1 , height: height + 0.1)
-                    print ("x = ", x1)
-                    print ("y = ", y1)
+//                    print ("x = ", x1)
+//                    print ("y = ", y1)
                     
                     correctAreas.append(rect)
                 } else {
@@ -181,6 +190,7 @@ class Question11VC: QuestionBaseVC {
         bottomContainerView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(bottomContainerView)
         NSLayoutConstraint.activate([
+            bottomContainerView.topAnchor.constraint(equalTo: imageView11.bottomAnchor, constant: 8),
             bottomContainerView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
             bottomContainerView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
             bottomContainerView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: 0),

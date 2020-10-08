@@ -99,6 +99,9 @@ class ButtonsVC: UIViewController {
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
+        
+        player.audioPlayer?.stop()
+        player.audioRecorder?.stop()
     }
     
     fileprivate func preparePlayButton() {
@@ -215,17 +218,24 @@ class ButtonsVC: UIViewController {
     }
     
     @objc func handleRecordPressed(button: UIButton) {
-        if nowPlaying == false {
-            nowPlaying = true
+        if nowRecording == false {
             player.question_id = question_id
             player.question_category = question.category_name
-            player.play {
-                self.play_Button.setImage(UIImage(named: "SLPS_Play"), for: .normal)
-                self.nowPlaying = false
-            }
-            play_Button.setImage(UIImage(named: "stop"), for: .normal)
+            player.setupAudioRecorder()
+            player.audioRecorder?.record()
+            
+            play_Button.isHidden = true
+            
+            record_Button.setImage(UIImage(named: "stop.circle.fill"), for: .normal)
+            
+            nowRecording = true
         } else {
-            player.stopPlaying()
+            player.stopRecording()
+            
+            record_Button.setImage(#imageLiteral(resourceName: "SLPS_StartRecord").withRenderingMode(.alwaysOriginal), for: .normal)
+            nowRecording = false
+         
+            play_Button.isHidden = false
         }
     }
     
@@ -282,6 +292,7 @@ class ButtonsVC: UIViewController {
         }
         
         ScreeningDataManager.instance.save()
+        setPlusOnePushed()
         setSwipeGesture(value: true)
         nextPage()
     }
@@ -353,6 +364,27 @@ class ButtonsVC: UIViewController {
         plus_Button.setImage(image2, for: .normal)
         
     }
+    
+ /*   func startAnimation() {
+        UIView.animate(withDuration: 1,
+                       delay: 0,
+                       options: [.repeat, .autoreverse, .curveEaseInOut],
+                       animations: {
+                        () in
+                        self.record_Button.transform = CGAffineTransform(scaleX: 0.9, y: 0.9)
+                       }, completion: {
+                        (Bool) in
+                        
+                       })
+        
+      
+    }
+    
+    func stopAnimation() {
+        record_Button.layer.removeAllAnimations()
+    } */
+
+  
     
 }
 
