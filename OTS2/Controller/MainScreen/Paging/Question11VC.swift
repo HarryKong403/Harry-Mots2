@@ -12,13 +12,142 @@ class Question11VC: QuestionBaseVC {
     
     fileprivate let upperContainerView = UIView()
     fileprivate let bottomContainerView = UIView()
+    fileprivate let imageView11: UIImageView = {
+        let imageView = UIImageView()
+        imageView.contentMode = .scaleAspectFit
+        imageView.backgroundColor = .systemRed
+        imageView.translatesAutoresizingMaskIntoConstraints = false
+        imageView.widthAnchor.constraint(equalToConstant: 713).isActive = true
+        imageView.heightAnchor.constraint(equalToConstant: 713).isActive = true
+        return imageView
+    }()
     
+    fileprivate let tapHereButton: UIButton = {
+        let button = UIButton(type: .system)
+        button.setTitle("Show picture only", for: .normal)
+        button.titleLabel?.font = UIFont.systemFont(ofSize: 17, weight: .heavy)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        return button
+    }()
     
+    var highlight: UIView? = nil
+    var correctAreas = [CGRect]()
+    
+    fileprivate let goBackButton: UIButton = {
+        let button = UIButton()
+        button.setImage(#imageLiteral(resourceName: "GoBack"), for: .normal)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        button.widthAnchor.constraint(equalToConstant: 100).isActive = true
+        button.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        button.imageView?.contentMode = .scaleAspectFit
+        return button
+    }()
+    
+    // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
         
         setupUpperContainerView()
+        setupImageView11()
         setupBottomContainerView()
+        setupGoBackButton()
+        setupTapHereButton()
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        textview?.speak_automatically = false
+        setImage_(imageView: imageView11)
+    }
+    
+    fileprivate func setupGoBackButton() {
+        view.addSubview(goBackButton)
+        NSLayoutConstraint.activate([
+            goBackButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+            goBackButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -20)
+        ])
+        
+        goBackButton.addTarget(self, action: #selector(handleGoBackButton(button:)), for: .touchUpInside)
+    }
+    
+    @objc func handleGoBackButton(button: UIButton) {
+        //
+    }
+    
+    fileprivate func setupTapHereButton() {
+        
+        view.addSubview(tapHereButton)
+        NSLayoutConstraint.activate([
+            tapHereButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+            tapHereButton.bottomAnchor.constraint(equalTo: bottomContainerView.topAnchor, constant: -40)
+        ])
+        
+        tapHereButton.addTarget(self, action: #selector(handleFullScreenImage(button:)), for: .touchUpInside)
+    }
+    
+    @objc func handleFullScreenImage(button: UIButton) {
+        
+        if let highlight = highlight {
+            highlight.removeFromSuperview()
+        }
+        
+        loadCorrectArea()
+        self.navigationController?.isNavigationBarHidden = true
+        self.tabBarController?.tabBar.isHidden = true
+        upperContainerView.isHidden = true
+        bottomContainerView.isHidden = true
+        setSwipeGesture(value: false)
+        goBackButton.isHidden = false
+        tapHereButton.isHidden = true
+        imageView11.isUserInteractionEnabled = true
+        
+        textview?.speakWithTSId()
+    }
+    
+    func loadCorrectArea() {
+        correctAreas = [CGRect]()
+
+        // print("image width = \(image.frame.width)")
+        // print("image height = \(image.frame.height)")
+
+        for i in (0 ..< question.buttons.count) {
+
+            let aaa = question.buttons[i].description
+            let bbb = aaa.components(separatedBy: ",")
+            
+            // (x1, y1, x2, y2)
+            if bbb.count == 4 {
+                
+                let x1 = atof(bbb[0])
+                let y1 = atof(bbb[1])
+                let x2 = atof(bbb[2])
+                let y2 = atof(bbb[3])
+                
+                if x1 != 0 && x2 != 0 && y1 != 0 && y2 != 0 {
+                    let width = abs(x2 - x1)
+                    let height = abs(y2 - y1)
+                    print ("width = ", width)
+                    print ("height = ", height)
+                    
+                    let rect = CGRect(x: x1, y: y1, width: width + 0.1 , height: height + 0.1)
+                    print ("x = ", x1)
+                    print ("y = ", y1)
+                    
+                    correctAreas.append(rect)
+                } else {
+                    
+                }
+            }
+        }
+    }
+    
+    fileprivate func setupImageView11() {
+        
+        view.addSubview(imageView11)
+        NSLayoutConstraint.activate([
+            imageView11.topAnchor.constraint(equalTo: upperContainerView.bottomAnchor, constant: 8),
+            imageView11.centerXAnchor.constraint(equalTo: upperContainerView.centerXAnchor, constant: 0)
+        ])
     }
     
     fileprivate func setupUpperContainerView() {
