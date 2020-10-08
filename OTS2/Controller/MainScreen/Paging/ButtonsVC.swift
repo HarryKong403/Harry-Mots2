@@ -10,6 +10,8 @@ import UIKit
 
 class ButtonsVC: UIViewController {
     
+    // MARK: - Properties
+    
     var play_Button: UIButton = {
         let button = UIButton(type: .system)
         button.setImage(#imageLiteral(resourceName: "play").withRenderingMode(.alwaysOriginal), for: .normal)
@@ -55,6 +57,7 @@ class ButtonsVC: UIViewController {
         return stackView
     }()
     
+    
     // MARK: - Properties
     let player = VoiceRecorder()
     var promptIsShown = false
@@ -75,6 +78,8 @@ class ButtonsVC: UIViewController {
     var time: Double = 0
     var elapsed: Double = 0
     var status: Bool = false
+    var nowRecording = false
+    var nowPlaying = false
     
 
    // MARK: - LifeCycle
@@ -86,10 +91,53 @@ class ButtonsVC: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        
+        preparePlayButton()
+        preparePlusOneButton()
+        prepareZeroButton()
     }
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
+    }
+    
+    fileprivate func preparePlayButton() {
+        
+        if AudioRecordingValue().value == true && question.auto_recording == "no" {
+            let player = VoiceRecorder()
+            player.question_id = question_id
+            
+            if player.audioFileAvailable() == true {
+                play_Button.isHidden = false
+            } else {
+                play_Button.isHidden = true
+            }
+        } else {
+            record_Button.isHidden = true
+            play_Button.isHidden = true
+        }
+        
+        
+    }
+    
+    fileprivate func preparePlusOneButton() {
+        
+        guard let currentInfo = ScreeningDataManager.instance.currentInfo() else { return }
+        if let answer = currentInfo.find_answer_by_question_id(id: question_id) {
+            if answer.result == "Passed" {
+                setPlusOnePushed()
+            }
+        }
+    }
+    
+    fileprivate func prepareZeroButton() {
+        
+        guard let currentInfo = ScreeningDataManager.instance.currentInfo() else { return }
+        if let answer = currentInfo.find_answer_by_question_id(id: question_id) {
+            if answer.result == "Failed" {
+                setZeroPushed()
+            }
+        }
     }
     
     fileprivate func setupUI() {
@@ -140,15 +188,45 @@ class ButtonsVC: UIViewController {
     
     // MARK: - Actions
     @objc func handleZeroPressed(button: UIButton) {
-        print(123)
+        guard let currentInfo = ScreeningDataManager.instance.currentInfo() else { return }
+        currentInfo.setAnswered(id: question_id, judge: "Failed")
+        if let category_accuracy = currentInfo.accuracy(categoryID: question.category_id) {
+            currentInfo.accuracy_for_category[question_id] = category_accuracy
+        }
+        ScreeningDataManager.instance.save()
+        prepareZeroButton()
+        setSwipeGesture(value: true)
+        nextPage()
     }
     
     @objc func handlePlayPressed(button: UIButton) {
-        print("Paly here")
+        if nowRecording == false {
+            player.question_id = question_id
+            player.question_category = question.category_name
+            player.setupAudioRecorder()
+            player.audioRecorder?.record()
+            play_Button.isHidden = true
+        } else {
+            player.stopRecording()
+            record_Button.setImage(UIImage(named: "SLPS_StartRecord"), for: .normal)
+            nowRecording = false
+            play_Button.isHidden = true
+        }
     }
     
     @objc func handleRecordPressed(button: UIButton) {
-        print("Record here")
+        if nowPlaying == false {
+            nowPlaying = true
+            player.question_id = question_id
+            player.question_category = question.category_name
+            player.play {
+                self.play_Button.setImage(UIImage(named: "SLPS_Play"), for: .normal)
+                self.nowPlaying = false
+            }
+            play_Button.setImage(UIImage(named: "stop"), for: .normal)
+        } else {
+            player.stopPlaying()
+        }
     }
     
     @objc func handlePromptPressed(button: UIButton) {
@@ -258,20 +336,20 @@ class ButtonsVC: UIViewController {
         }
     }
     
-    func setPlus1Pushed() {
-          let image = UIImage(named: "+1_pushed")
+    func setPlusOnePushed() {
+          let image = #imageLiteral(resourceName: "+1")
           plus_Button.setImage(image, for: .normal)
 
-          let image2 = UIImage(named: "0")
+          let image2 = #imageLiteral(resourceName: "0_pushed")
           zero_Button.setImage(image2, for: .normal)
           
       }
 
-    func set0Pushed() {
-        let image = UIImage(named: "0_pushed")
+    func setZeroPushed() {
+        let image = #imageLiteral(resourceName: "0_pushed")
         zero_Button.setImage(image, for: .normal)
 
-        let image2 = UIImage(named: "+1")
+        let image2 = #imageLiteral(resourceName: "+1")
         plus_Button.setImage(image2, for: .normal)
         
     }

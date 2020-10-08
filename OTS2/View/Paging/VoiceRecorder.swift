@@ -58,10 +58,10 @@ class VoiceRecorder: NSObject, AVAudioPlayerDelegate {
 
     func audioFileAvailable() -> Bool {
         let audio_directory_path = getAudioDirectoryPath()
-        let aaaaaa = "\(audio_directory_path)" + getAudioFileName()
+        let audioFilePath = "\(audio_directory_path)" + getAudioFileName()
 
 
-        return FileManager.default.fileExists(atPath: aaaaaa)
+        return FileManager.default.fileExists(atPath: audioFilePath)
     }
 
     func getAudioFileName() -> String {
