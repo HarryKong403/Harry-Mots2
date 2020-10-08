@@ -205,9 +205,49 @@ class ButtonsVC: UIViewController {
         
         ScreeningDataManager.instance.save()
         setSwipeGesture(value: true)
-//        nextPage()
+        nextPage()
+    }
+    
+    @objc func nextPage() {
+        if let parentViewController = self.parent {
+            if let pageViewController = parentViewController.parent {
+                if let screening = pageViewController.parent {
+                    if screening is ScreeningPageVC {
+                        let vc = screening as! ScreeningPageVC
+                        vc.nextPage()
+                    }
+                }
+            }
+        }
+        
+        // stopwatch
+        // Calculate total time since timer started in seconds
+        time = Date().timeIntervalSinceReferenceDate - Double(startTime)
+        
+        // Calculate minutes
+        minutes = Int(time / 60.0)
+        time -= (TimeInterval(minutes) * 60)
+            
+        // Calculate seconds
+        seconds = time
+        time -= TimeInterval(seconds)
+        
+        print("Seconds: ",seconds)
+        
+        secondsArray.append(seconds)
+        print("Seconds Array: ", secondsArray)
+        
+        populateDiffSecsArray()
+        print("Diff Seconds Array: ", diffSecondsArray)
+
     }
 
+    func populateDiffSecsArray() {
+        // populate diffSecondsArray
+        for i in 1 ..< secondsArray.count {
+            diffSecondsArray.append(secondsArray[i] - secondsArray[i - 1])
+        }
+    }
     
     func setSwipeGesture(value: Bool) {
         
@@ -242,6 +282,12 @@ extension ButtonsVC: SwiftPopTipViewDelegate {
     
     func popTipViewWasDismissedByUser(_ popTipView: SwiftPopTipView) {
         promptIsShown = false
+    }
+    
+    override func didMove(toParent parent: UIViewController?) {
+        if let parent = parent as? QuestionBaseVC {
+            parent.prepareButtonView(view: self)
+        }
     }
     
 }

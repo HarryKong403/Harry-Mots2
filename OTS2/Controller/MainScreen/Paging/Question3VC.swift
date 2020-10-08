@@ -24,6 +24,7 @@ class Question3VC: QuestionBaseVC {
     fileprivate var imageView3: UIImageView = {
         var imageView = UIImageView()
         imageView.contentMode = .scaleAspectFill
+        imageView.backgroundColor = .systemIndigo
         imageView.translatesAutoresizingMaskIntoConstraints = false
         imageView.widthAnchor.constraint(equalToConstant: 315).isActive = true
         imageView.heightAnchor.constraint(equalToConstant: 315).isActive = true
@@ -40,6 +41,7 @@ class Question3VC: QuestionBaseVC {
         super.viewDidLoad()
 
         setupUpperContainerView()
+        setupImageView()
         setupBottomContainerView()
         self.view.sendSubviewToBack(tableView3)
         self.view.bringSubviewToFront(imageView3)
@@ -80,6 +82,14 @@ class Question3VC: QuestionBaseVC {
             instructionVC.view.bottomAnchor.constraint(equalTo: upperContainerView.bottomAnchor, constant: 0)
         ])
         instructionVC.didMove(toParent: self)
+    }
+    
+    fileprivate func setupImageView() {
+        view.addSubview(imageView3)
+        NSLayoutConstraint.activate([
+            imageView3.centerXAnchor.constraint(equalTo: upperContainerView.centerXAnchor, constant: 0),
+            imageView3.topAnchor.constraint(equalTo: upperContainerView.topAnchor, constant: 25)
+        ])
     }
     
     fileprivate func setupBottomContainerView() {
