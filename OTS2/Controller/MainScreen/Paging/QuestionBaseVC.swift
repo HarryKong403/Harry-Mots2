@@ -103,13 +103,7 @@ class QuestionBaseVC: UIViewController {
     }
 
 
-    /**
-     Set parameters into the button view.
-     https://developer.apple.com/reference/uikit/uiviewcontroller/1621405-didmovetoparentviewcontroller
-
-     - parameter view: a view didMoveToParentViewController function gives.
-     */
-
+   
     func prepareButtonView(view: ButtonsVC) {
         view.promptString = question.prompt
         view.question_id = question.id
