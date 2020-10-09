@@ -200,6 +200,14 @@ will be auto-recorded</string>
             </objects>
             <point key="canvasLocation" x="3134.4070278184477" y="1395.703125"/>
         </scene>
+        <!--Question9VC-->
+        <scene sceneID="c0K-E2-C2f">
+            <objects>
+                <viewControllerPlaceholder storyboardIdentifier="Question9VC" storyboardName="Question9VC" referencedIdentifier="Question9VC" id="xTi-oa-IX1" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="jRc-kr-0Ef" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="5143" y="1845"/>
+        </scene>
     </scenes>
     <resources>
         <image name="Beppe" width="193" height="268"/>

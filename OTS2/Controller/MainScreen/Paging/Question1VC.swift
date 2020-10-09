@@ -68,11 +68,11 @@ class Question1VC: QuestionBaseVC {
             button1.trailingAnchor.constraint(equalTo: imageView1.leadingAnchor, constant: -8),
             button1.topAnchor.constraint(equalTo: imageView1.topAnchor, constant: 0),
             button2.trailingAnchor.constraint(equalTo: imageView1.leadingAnchor, constant: -8),
-            button2.topAnchor.constraint(equalTo: button1.bottomAnchor, constant: 8),
+            button2.topAnchor.constraint(equalTo: button1.bottomAnchor, constant: 15),
             button8.leadingAnchor.constraint(equalTo: imageView1.trailingAnchor, constant: 8),
             button8.topAnchor.constraint(equalTo: imageView1.topAnchor, constant: 0),
             button9.leadingAnchor.constraint(equalTo: imageView1.trailingAnchor, constant: 8),
-            button9.topAnchor.constraint(equalTo: button8.bottomAnchor, constant: 8),
+            button9.topAnchor.constraint(equalTo: button8.bottomAnchor, constant: 15),
             
             button3.topAnchor.constraint(equalTo: imageView1.bottomAnchor, constant: 15),
             button3.leadingAnchor.constraint(equalTo: button2.leadingAnchor, constant: 0),
