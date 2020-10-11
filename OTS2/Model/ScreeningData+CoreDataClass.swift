@@ -13,6 +13,7 @@ import UIKit
 
 
 public class ScreeningData: NSManagedObject {
+    
     func initialize() {
         let uuid = CFUUIDCreate(nil)
         self.id = CFUUIDCreateString(nil, uuid) as String

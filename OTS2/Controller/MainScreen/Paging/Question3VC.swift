@@ -14,10 +14,7 @@ class Question3VC: QuestionBaseVC {
     
     fileprivate lazy var tableView3: UITableView = {
         var tableView = UITableView()
-        tableView.register(UITableViewCell.self, forCellReuseIdentifier: "Cell")
-        tableView.isScrollEnabled = false
-        tableView.delegate = dataSource
-        tableView.dataSource = dataSource
+        tableView.translatesAutoresizingMaskIntoConstraints = false
         return tableView
     }()
     
@@ -42,9 +39,14 @@ class Question3VC: QuestionBaseVC {
 
         setupUpperContainerView()
         setupImageView()
+        setupTableView()
         setupBottomContainerView()
-        self.view.sendSubviewToBack(tableView3)
-        self.view.bringSubviewToFront(imageView3)
+        tableView3.register(UITableViewCell.self, forCellReuseIdentifier: "Cell")
+        tableView3.isScrollEnabled = false
+        tableView3.delegate = dataSource
+        tableView3.dataSource = dataSource
+//        self.view.sendSubviewToBack(tableView3)
+//        self.view.bringSubviewToFront(imageView3)
         
         dataSource.question = question
         
@@ -58,6 +60,19 @@ class Question3VC: QuestionBaseVC {
         setImage_(imageView: imageView3)
         
     }
+    
+    
+    fileprivate func setupTableView() {
+        
+        view.addSubview(tableView3)
+        
+        NSLayoutConstraint.activate([
+            tableView3.topAnchor.constraint(equalTo: imageView3.bottomAnchor, constant: 8),
+            tableView3.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
+            tableView3.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20)
+        ])
+    }
+    
     
     fileprivate func setupUpperContainerView() {
         
@@ -77,7 +92,7 @@ class Question3VC: QuestionBaseVC {
         instructionVC.view.translatesAutoresizingMaskIntoConstraints = false
         upperContainerView.addSubview(instructionVC.view)
         NSLayoutConstraint.activate([
-            instructionVC.view.topAnchor.constraint(equalTo: upperContainerView.topAnchor, constant: 0),
+            instructionVC.view.topAnchor.constraint(equalTo: upperContainerView.safeAreaLayoutGuide.topAnchor, constant: 0),
             instructionVC.view.leadingAnchor.constraint(equalTo: upperContainerView.leadingAnchor, constant: 0),
             instructionVC.view.trailingAnchor.constraint(equalTo: upperContainerView.trailingAnchor, constant: 0),
             instructionVC.view.bottomAnchor.constraint(equalTo: upperContainerView.bottomAnchor, constant: 0)
@@ -88,8 +103,9 @@ class Question3VC: QuestionBaseVC {
     fileprivate func setupImageView() {
         view.addSubview(imageView3)
         NSLayoutConstraint.activate([
-            imageView3.centerXAnchor.constraint(equalTo: upperContainerView.centerXAnchor, constant: 0),
-            imageView3.topAnchor.constraint(equalTo: upperContainerView.topAnchor, constant: 25)
+            
+            imageView3.topAnchor.constraint(equalTo: upperContainerView.bottomAnchor, constant: 25),
+            imageView3.centerXAnchor.constraint(equalTo: upperContainerView.centerXAnchor, constant: 0)
         ])
     }
     
@@ -98,6 +114,7 @@ class Question3VC: QuestionBaseVC {
         bottomContainerView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(bottomContainerView)
         NSLayoutConstraint.activate([
+            bottomContainerView.topAnchor.constraint(equalTo: tableView3.bottomAnchor, constant: 0),
             bottomContainerView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
             bottomContainerView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
             bottomContainerView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: 0),

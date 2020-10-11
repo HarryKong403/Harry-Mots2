@@ -33,12 +33,6 @@ class QuestionBaseVC: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
       
-        let arrayData = Slps2_Plist.instance.getData()
-        arrayData.forEach { (dic) in
-            if let cat_name = dic["instruction"] {
-                print(cat_name)
-            }
-        }
     }
 
     override func viewWillAppear(_ animated: Bool) {

@@ -55,6 +55,7 @@ class Question11VC: QuestionBaseVC {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        
         textview?.speak_automatically = false
         setImage_(imageView: imageView11)
         goBackButton.isHidden = true
@@ -135,12 +136,9 @@ class Question11VC: QuestionBaseVC {
                 if x1 != 0 && x2 != 0 && y1 != 0 && y2 != 0 {
                     let width = abs(x2 - x1)
                     let height = abs(y2 - y1)
-//                    print ("width = ", width)
-//                    print ("height = ", height)
                     
                     let rect = CGRect(x: x1, y: y1, width: width + 0.1 , height: height + 0.1)
-//                    print ("x = ", x1)
-//                    print ("y = ", y1)
+
                     
                     correctAreas.append(rect)
                 } else {

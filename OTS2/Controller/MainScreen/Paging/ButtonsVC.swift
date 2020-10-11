@@ -120,7 +120,6 @@ class ButtonsVC: UIViewController {
             play_Button.isHidden = true
         }
         
-        
     }
     
     fileprivate func preparePlusOneButton() {
@@ -191,6 +190,7 @@ class ButtonsVC: UIViewController {
     
     // MARK: - Actions
     @objc func handleZeroPressed(button: UIButton) {
+        
         guard let currentInfo = ScreeningDataManager.instance.currentInfo() else { return }
         currentInfo.setAnswered(id: question_id, judge: "Failed")
         if let category_accuracy = currentInfo.accuracy(categoryID: question.category_id) {
