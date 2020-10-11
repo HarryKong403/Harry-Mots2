@@ -27,6 +27,10 @@ class Question9VC: QuestionBaseVC {
     fileprivate let button2 = CustomButtonVC1(frame: .zero, title: "btn2")
     fileprivate let button3 = CustomButtonVC1(frame: .zero, title: "btn3")
     
+    fileprivate var verticalStackView = UIStackView()
+    
+    
+    // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -36,26 +40,32 @@ class Question9VC: QuestionBaseVC {
         setupBottomContainerView()
     }
     
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        
+        setImage_(imageView: imageView9)
+        loadButtons(num_of_buttons: 3)
+    }
     
     
+    // MARK: - Setup UI
     fileprivate func setupButtons() {
         
-        
-        let stackView = UIStackView(arrangedSubviews: [
+        verticalStackView = UIStackView(arrangedSubviews: [
             button1,
             button2,
             button3
         ])
         
-        view.addSubview(stackView)
-        stackView.translatesAutoresizingMaskIntoConstraints = false
-        stackView.axis = .horizontal
-        stackView.alignment = .center
-        stackView.distribution = .fillEqually
-        stackView.spacing = 15
+        view.addSubview(verticalStackView)
+        verticalStackView.translatesAutoresizingMaskIntoConstraints = false
+        verticalStackView.axis = .horizontal
+        verticalStackView.alignment = .center
+        verticalStackView.distribution = .fillEqually
+        verticalStackView.spacing = 15
         NSLayoutConstraint.activate([
-            stackView.topAnchor.constraint(equalTo: imageView9.bottomAnchor, constant: 25),
-            stackView.centerXAnchor.constraint(equalTo: imageView9.centerXAnchor, constant: 0)
+            verticalStackView.topAnchor.constraint(equalTo: imageView9.bottomAnchor, constant: 25),
+            verticalStackView.centerXAnchor.constraint(equalTo: imageView9.centerXAnchor, constant: 0)
         ])
     }
     
@@ -101,6 +111,8 @@ class Question9VC: QuestionBaseVC {
         bottomContainerView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(bottomContainerView)
         NSLayoutConstraint.activate([
+            
+            bottomContainerView.topAnchor.constraint(equalTo: verticalStackView.bottomAnchor, constant: 8),
             bottomContainerView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
             bottomContainerView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
             bottomContainerView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: 0),

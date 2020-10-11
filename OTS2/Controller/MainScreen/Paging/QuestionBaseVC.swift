@@ -32,7 +32,13 @@ class QuestionBaseVC: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
+      
+        let arrayData = Slps2_Plist.instance.getData()
+        arrayData.forEach { (dic) in
+            if let cat_name = dic["instruction"] {
+                print(cat_name)
+            }
+        }
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -80,12 +86,7 @@ class QuestionBaseVC: UIViewController {
     }
 
 
-    /**
-     Set texts into the instruction view.
-     https://developer.apple.com/reference/uikit/uiviewcontroller/1621405-didmovetoparentviewcontroller
-
-     - parameter view: a view didMoveToParentViewController function gives.
-     */
+    
     func prepareInstructionView(view: InstructionVC) {
         view.category_label.text = question.category_name
         view.instruction_label.text = question.instruction
@@ -114,10 +115,6 @@ class QuestionBaseVC: UIViewController {
     }
 
 
-    /*
-     If the next page records automatically, show recording notice.
-     If this page records automatically, show a recording indicator.
-     */
     func showRecordingIndicatorIfNeeded() {
         if AudioRecordingValue().value == true {
 

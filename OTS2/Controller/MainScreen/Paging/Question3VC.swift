@@ -54,6 +54,7 @@ class Question3VC: QuestionBaseVC {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
+        textview?.speak_automatically = false
         setImage_(imageView: imageView3)
         
     }

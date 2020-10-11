@@ -85,12 +85,13 @@ class Question1VC: QuestionBaseVC {
             button7.topAnchor.constraint(equalTo: imageView1.bottomAnchor, constant: 15),
             button7.leadingAnchor.constraint(equalTo: button6.trailingAnchor, constant: 8)
         ])
+        
     }
     fileprivate func setupImageView() {
         
         view.addSubview(imageView1)
         NSLayoutConstraint.activate([
-            imageView1.topAnchor.constraint(equalTo: upperContainerView.bottomAnchor, constant: 0),
+            imageView1.topAnchor.constraint(equalTo: upperContainerView.bottomAnchor, constant: 15),
             imageView1.centerXAnchor.constraint(equalTo: upperContainerView.centerXAnchor, constant: 0)
         ])
     }

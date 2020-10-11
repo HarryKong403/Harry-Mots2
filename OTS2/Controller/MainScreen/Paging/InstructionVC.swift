@@ -89,10 +89,16 @@ class InstructionVC: UIViewController {
     fileprivate func setupViews() {
         
         view.addSubview(verticalStackView)
-        verticalStackView.topAnchor.constraint(equalTo: view.topAnchor, constant: 0).isActive = true
+        verticalStackView.addArrangedSubviews([
+            category_label,
+            instruction_label,
+            question_label
+        ])
+        verticalStackView.topAnchor.constraint(equalTo: view.topAnchor, constant: 30).isActive = true
         verticalStackView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20).isActive = true
         verticalStackView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20).isActive = true
         verticalStackView.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: 0).isActive = true
+    
         let spacing: CGFloat = 40
         let topSpacing: CGFloat = 10
         view.addSubview(refresh_Button)

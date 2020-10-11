@@ -86,9 +86,112 @@ final public class Database {
         // read a csv file
         var questions = [Question]()
 
-        let path: String = Bundle.main.path(forResource: "slps2", ofType: "csv")!
+        Slps2_Plist.instance.getData().forEach { (dic) in
+            
+            var que = Question()
+            
+            if let id_ = dic["id"], let id = Int(id_) {
+                que.id = id
+            }
+            
+            if let category_id_ = dic["category_id"], let category_id = Int(category_id_) {
+                que.category_id = category_id
+            }
+            
+            if let tts_id_ = dic["tts_id"], let tts_id = Int(tts_id_) {
+                que.tts_id = tts_id
+            }
+            
+            if let age_ = dic["age"], let age = Int(age_) {
+                que.age = age
+            }
+            
+            if let category_name = dic["category_name"] {
+                que.category_name = category_name
+            }
+            
+            if let short_category_name = dic["short_category_name"] {
+                que.short_category_name = short_category_name
+            }
+            
+            if let instruction = dic["instruction"] {
+                que.instruction = instruction
+            }
+            
+            if let prompt = dic["prompt"] {
+                que.prompt = prompt
+            }
+            
+            if let is_articulation = dic["is_articulation"] {
+                que.is_articulation = is_articulation
+            }
+
+            if let is_grammatical = dic["is_grammatical"] {
+                que.is_grammatical = is_grammatical
+            }
+            
+            if let question = dic["question"] {
+                que.question = question
+            }
+
+            if let tts1 = dic["tts1"] {
+                que.tts1 = tts1
+            }
+            
+            if let tts2 = dic["tts2"] {
+                que.tts2 = tts2
+            }
+
+            if let image = dic["image"] {
+                que.image = image
+            }
+            
+            if let question_type_ = dic["question_type"], let question_type = Int(question_type_) {
+                que.question_type = question_type
+            }
+
+            if let max_selection_ = dic["max_selection"], let max_selection = Int(max_selection_) {
+                que.max_selection = max_selection
+            }
+            
+            if let auto_recording = dic["auto_recording"] {
+                if EnableContinuousRecordingMode().value == true {
+                    que.auto_recording = "yes"
+                } else {
+                    que.auto_recording = auto_recording
+                }
+            }
+
+            if let duration_ = dic["duration"], let duration = Int(duration_) {
+                que.duration = duration
+            }
+            
+            if let dependency_ = dic["dependency"], let dependency = Int(dependency_) {
+                que.dependency = dependency
+            }
+            
+            // Load the button
+            for i in 1..<16 {
+                var button = Button()
+                if let picture = dic["button\(i)"] {
+                    button.picture = picture
+                }
+
+                if let description = dic["button_description\(i)"] {
+                    button.description = description
+                }
+
+                if !(button.picture.isEmpty && button.description.isEmpty) {
+                    que.buttons.append(button)
+                }
+            }
+            
+            questions.append(que)
+        }
+      /*  let path: String = Bundle.main.path(forResource: "slps2", ofType: "csv")!
         let text = try? String(contentsOfFile: path, encoding: String.Encoding.utf8)
-        let csv = ParserString(with: text!)
+        let csv = CSVSwift(with: text!)
+    
         if let keyRows = csv.keyedRows {
 
 
@@ -194,7 +297,7 @@ final public class Database {
                 questions.append(q)
             }
 
-        }
+        } */
 
         return questions
     }()
