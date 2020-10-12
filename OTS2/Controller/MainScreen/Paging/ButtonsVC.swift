@@ -104,6 +104,7 @@ class ButtonsVC: UIViewController {
         player.audioRecorder?.stop()
     }
     
+  
     fileprivate func preparePlayButton() {
         
         if AudioRecordingValue().value == true && question.auto_recording == "no" {

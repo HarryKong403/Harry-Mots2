@@ -22,15 +22,59 @@ class Question1VC: QuestionBaseVC {
         return imageView
     }()
     
-    fileprivate let button1 = CustomButtonVC1()
-    fileprivate let button2 = CustomButtonVC1()
-    fileprivate let button3 = CustomButtonVC1()
-    fileprivate let button4 = CustomButtonVC1()
-    fileprivate let button5 = CustomButtonVC1()
-    fileprivate let button6 = CustomButtonVC1()
-    fileprivate let button7 = CustomButtonVC1()
-    fileprivate let button8 = CustomButtonVC1()
-    fileprivate let button9 = CustomButtonVC1()
+    fileprivate let button1: UIButton = {
+        let button = CustomButtonVC1(type: .system)
+        button.tag = 1
+        return button
+    }()
+    
+    fileprivate let button2: UIButton = {
+        let button = CustomButtonVC1(type: .system)
+        button.tag = 2
+        return button
+    }()
+    
+    fileprivate let button3: UIButton = {
+        let button = CustomButtonVC1(type: .system)
+        button.tag = 3
+        return button
+    }()
+    
+    fileprivate let button4: UIButton = {
+        let button = CustomButtonVC1(type: .system)
+        button.tag = 4
+        return button
+    }()
+    
+    fileprivate let button5: UIButton = {
+        let button = CustomButtonVC1(type: .system)
+        button.tag = 5
+        return button
+    }()
+    
+    fileprivate let button6: UIButton = {
+        let button = CustomButtonVC1(type: .system)
+        button.tag = 6
+        return button
+    }()
+    
+    fileprivate let button7: UIButton = {
+        let button = CustomButtonVC1(type: .system)
+        button.tag = 7
+        return button
+    }()
+    
+    fileprivate let button8: UIButton = {
+        let button = CustomButtonVC1(type: .system)
+        button.tag = 8
+        return button
+    }()
+    
+    fileprivate let button9: UIButton = {
+        let button = CustomButtonVC1(type: .system)
+        button.tag = 9
+        return button
+    }()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -69,11 +113,6 @@ class Question1VC: QuestionBaseVC {
             button1.topAnchor.constraint(equalTo: imageView1.topAnchor, constant: 0),
             button2.trailingAnchor.constraint(equalTo: imageView1.leadingAnchor, constant: -8),
             button2.topAnchor.constraint(equalTo: button1.bottomAnchor, constant: 15),
-            button8.leadingAnchor.constraint(equalTo: imageView1.trailingAnchor, constant: 8),
-            button8.topAnchor.constraint(equalTo: imageView1.topAnchor, constant: 0),
-            button9.leadingAnchor.constraint(equalTo: imageView1.trailingAnchor, constant: 8),
-            button9.topAnchor.constraint(equalTo: button8.bottomAnchor, constant: 15),
-            
             button3.topAnchor.constraint(equalTo: imageView1.bottomAnchor, constant: 15),
             button3.leadingAnchor.constraint(equalTo: button2.leadingAnchor, constant: 0),
             button4.topAnchor.constraint(equalTo: imageView1.bottomAnchor, constant: 15),
@@ -83,7 +122,10 @@ class Question1VC: QuestionBaseVC {
             button6.topAnchor.constraint(equalTo: imageView1.bottomAnchor, constant: 15),
             button6.leadingAnchor.constraint(equalTo: button5.trailingAnchor, constant: 8),
             button7.topAnchor.constraint(equalTo: imageView1.bottomAnchor, constant: 15),
-            button7.leadingAnchor.constraint(equalTo: button6.trailingAnchor, constant: 8)
+            button7.leadingAnchor.constraint(equalTo: button6.trailingAnchor, constant: 8),
+            button8.leadingAnchor.constraint(equalTo: imageView1.trailingAnchor, constant: 8),
+            button9.topAnchor.constraint(equalTo: button8.bottomAnchor, constant: 15),
+            button9.leadingAnchor.constraint(equalTo: imageView1.trailingAnchor, constant: 9)
         ])
         
     }
@@ -160,6 +202,7 @@ class CustomButtonVC1: UIButton {
         self.layer.borderWidth = 0.5
         self.layer.borderColor = UIColor.systemBlue.cgColor
         self.translatesAutoresizingMaskIntoConstraints = false
+        self.imageView?.contentMode = .scaleAspectFit
         self.widthAnchor.constraint(equalToConstant: 100).isActive = true
         self.heightAnchor.constraint(equalToConstant: 100).isActive = true
     }

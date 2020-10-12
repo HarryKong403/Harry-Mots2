@@ -14,6 +14,60 @@ class Question5VC: QuestionBaseVC {
     fileprivate let upperContainerView = UIView()
     fileprivate let bottomContainerView = UIView()
     
+    let button1: UIButton = {
+        let button = CustomButtonVC1(type: .system)
+        button.tag = 1
+        return button
+    }()
+    
+    let button2: UIButton = {
+        let button = CustomButtonVC1(type: .system)
+        button.tag = 2
+        return button
+    }()
+    
+    let button3: UIButton = {
+        let button = CustomButtonVC1(type: .system)
+        button.tag = 3
+        return button
+    }()
+    
+    let button4: UIButton = {
+        let button = CustomButtonVC1(type: .system)
+        button.tag = 4
+        return button
+    }()
+    
+    let button5: UIButton = {
+        let button = CustomButtonVC1(type: .system)
+        button.tag = 5
+        return button
+    }()
+    
+    let button6: UIButton = {
+        let button = CustomButtonVC1(type: .system)
+        button.tag = 6
+        return button
+    }()
+    
+    let button7: UIButton = {
+        let button = CustomButtonVC1(type: .system)
+        button.tag = 7
+        return button
+    }()
+    
+    let button8: UIButton = {
+        let button = CustomButtonVC1(type: .system)
+        button.tag = 8
+        return button
+    }()
+    
+    let button9: UIButton = {
+        let button = CustomButtonVC1(type: .system)
+        button.tag = 9
+        return button
+    }()
+    
     // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -59,19 +113,6 @@ class Question5VC: QuestionBaseVC {
     
     fileprivate func setup9Button() {
         
-        let button1 = CustomButtonVC1()
-        let button2 = CustomButtonVC1()
-        let button3 = CustomButtonVC1()
-        
-        button1.backgroundColor = .systemYellow
-        button1.translatesAutoresizingMaskIntoConstraints = false
-        
-        button2.backgroundColor = .systemPink
-        button2.translatesAutoresizingMaskIntoConstraints = false
-        
-        button3.backgroundColor = .systemTeal
-        button3.translatesAutoresizingMaskIntoConstraints = false
-        
         let horizontalStack1 = ButtonsStackView(arrangedSubviews: [
             button1,
             button2,
@@ -80,38 +121,12 @@ class Question5VC: QuestionBaseVC {
         
         horizontalStack1.translatesAutoresizingMaskIntoConstraints = false
         
-        let button4 = CustomButtonVC1()
-        let button5 = CustomButtonVC1()
-        let button6 = CustomButtonVC1()
-        
-        button4.backgroundColor = .systemRed
-        button4.translatesAutoresizingMaskIntoConstraints = false
-        
-        button5.backgroundColor = .systemGreen
-        button5.translatesAutoresizingMaskIntoConstraints = false
-        
-        button6.backgroundColor = .systemGray
-        button6.translatesAutoresizingMaskIntoConstraints = false
         
         let horizontalStack2 = ButtonsStackView(arrangedSubviews: [
             button4,
             button5,
             button6
         ])
-        
-        
-        let button7 = CustomButtonVC1()
-        let button8 = CustomButtonVC1()
-        let button9 = CustomButtonVC1()
-        
-        button7.backgroundColor = .systemOrange
-        button7.translatesAutoresizingMaskIntoConstraints = false
-        
-        button8.backgroundColor = .systemIndigo
-        button8.translatesAutoresizingMaskIntoConstraints = false
-        
-        button9.backgroundColor = .systemTeal
-        button9.translatesAutoresizingMaskIntoConstraints = false
         
         let horizontalStack3 = ButtonsStackView(arrangedSubviews: [
             button7,
@@ -172,7 +187,7 @@ class ButtonsStackView: UIStackView {
         super.init(frame: frame)
         self.axis = .horizontal
         self.distribution = .fillEqually
-        self.alignment = .fill
+        self.alignment = .center
         self.spacing = 8
     }
     

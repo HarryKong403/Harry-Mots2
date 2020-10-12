@@ -16,18 +16,31 @@ class Question9VC: QuestionBaseVC {
     fileprivate let imageView9: UIImageView = {
         let imageView = UIImageView()
         imageView.contentMode = .scaleAspectFit
-        imageView.backgroundColor = .systemPink
         imageView.translatesAutoresizingMaskIntoConstraints = false
         imageView.widthAnchor.constraint(equalToConstant: 500).isActive = true
         imageView.heightAnchor.constraint(equalToConstant: 500).isActive = true
         return imageView
     }()
     
-    fileprivate let button1 = CustomButtonVC1()
-    fileprivate let button2 = CustomButtonVC1()
-    fileprivate let button3 = CustomButtonVC1()
-
-  
+    fileprivate let button1: UIButton = {
+        let button = CustomButtonVC1(type: .system)
+        button.tag = 1
+        return button
+    }()
+    
+    fileprivate let button2: UIButton = {
+        let button = CustomButtonVC1(type: .system)
+        button.tag = 2
+        return button
+    }()
+    
+    fileprivate let button3: UIButton = {
+        let button = CustomButtonVC1(type: .system)
+        button.tag = 3
+        return button
+    }()
+    
+    
     
     fileprivate var verticalStackView = UIStackView()
     
@@ -134,8 +147,7 @@ class Question9VC: QuestionBaseVC {
             buttonsVC.view.trailingAnchor.constraint(equalTo: bottomContainerView.trailingAnchor, constant: 0),
             buttonsVC.view.bottomAnchor.constraint(equalTo: bottomContainerView.bottomAnchor, constant: 0)
         ])
-        
-        buttonsVC.didMove(toParent: self)
+    
     }
     
 }
