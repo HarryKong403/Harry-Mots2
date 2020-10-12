@@ -21,6 +21,11 @@
 		8B32CA5C252911A600208D47 /* ButtonsVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B32CA5B252911A600208D47 /* ButtonsVC.swift */; };
 		8B32CA612529710E00208D47 /* slps2.csv in Resources */ = {isa = PBXBuildFile; fileRef = 8B32CA5F2529710E00208D47 /* slps2.csv */; };
 		8B44B5D825338BED0095455C /* Media.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8B44B5D725338BED0095455C /* Media.xcassets */; };
+		8B44B5DC2533CFD80095455C /* Question7VC.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B44B5DB2533CFD80095455C /* Question7VC.storyboard */; };
+		8B44B5E02533D0650095455C /* Question14VC.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B44B5DF2533D0650095455C /* Question14VC.storyboard */; };
+		8B44B5E32533D0AF0095455C /* Question10VC.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B44B5E22533D0AF0095455C /* Question10VC.storyboard */; };
+		8B44B5E72533D0F60095455C /* Question12VC.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B44B5E62533D0F60095455C /* Question12VC.storyboard */; };
+		8B44B5EB2533D1310095455C /* Question13VC.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B44B5EA2533D1310095455C /* Question13VC.storyboard */; };
 		8B5850E32515459500FF6E5E /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8B5850E22515459500FF6E5E /* GoogleService-Info.plist */; };
 		8B65FD5725154C6700E5EC7F /* ChangeEmailController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B65FD5625154C6700E5EC7F /* ChangeEmailController.swift */; };
 		8B65FD5A25154C7400E5EC7F /* Settings.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B65FD5925154C7400E5EC7F /* Settings.storyboard */; };
@@ -114,6 +119,8 @@
 		8BA26D20250C0E5D009598CC /* SoundManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA26D1F250C0E5D009598CC /* SoundManager.swift */; };
 		8BA26D22250C0EF6009598CC /* Queue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BA26D21250C0EF6009598CC /* Queue.swift */; };
 		8BA26D2D250C7E14009598CC /* splash.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 8BA26D2C250C7E14009598CC /* splash.mp4 */; };
+		8BA76A412534042E00662CDC /* Question16VC.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8BA76A402534042E00662CDC /* Question16VC.storyboard */; };
+		8BA76A49253407CA00662CDC /* Question15VC.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8BA76A48253407CA00662CDC /* Question15VC.storyboard */; };
 		8BABDEBD250ED5C9002D5B01 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BABDEBC250ED5C9002D5B01 /* Extensions.swift */; };
 		8BBACCA3252BA3BC00BB1A01 /* Question11VC.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8BBACCA2252BA3BC00BB1A01 /* Question11VC.storyboard */; };
 		8BBACCA6252BA46700BB1A01 /* Question5VC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BBACCA5252BA46700BB1A01 /* Question5VC.swift */; };
@@ -146,6 +153,11 @@
 		8B32CA5B252911A600208D47 /* ButtonsVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonsVC.swift; sourceTree = "<group>"; };
 		8B32CA5F2529710E00208D47 /* slps2.csv */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = slps2.csv; sourceTree = "<group>"; };
 		8B44B5D725338BED0095455C /* Media.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Media.xcassets; sourceTree = "<group>"; };
+		8B44B5DB2533CFD80095455C /* Question7VC.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Question7VC.storyboard; sourceTree = "<group>"; };
+		8B44B5DF2533D0650095455C /* Question14VC.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Question14VC.storyboard; sourceTree = "<group>"; };
+		8B44B5E22533D0AF0095455C /* Question10VC.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Question10VC.storyboard; sourceTree = "<group>"; };
+		8B44B5E62533D0F60095455C /* Question12VC.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Question12VC.storyboard; sourceTree = "<group>"; };
+		8B44B5EA2533D1310095455C /* Question13VC.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Question13VC.storyboard; sourceTree = "<group>"; };
 		8B584FFC25153FC400FF6E5E /* OTS2.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OTS2.entitlements; sourceTree = "<group>"; };
 		8B5850E22515459500FF6E5E /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		8B65FD5625154C6700E5EC7F /* ChangeEmailController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangeEmailController.swift; sourceTree = "<group>"; };
@@ -243,6 +255,8 @@
 		8BA26D1F250C0E5D009598CC /* SoundManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundManager.swift; sourceTree = "<group>"; };
 		8BA26D21250C0EF6009598CC /* Queue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Queue.swift; sourceTree = "<group>"; };
 		8BA26D2C250C7E14009598CC /* splash.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = splash.mp4; sourceTree = "<group>"; };
+		8BA76A402534042E00662CDC /* Question16VC.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Question16VC.storyboard; sourceTree = "<group>"; };
+		8BA76A48253407CA00662CDC /* Question15VC.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Question15VC.storyboard; sourceTree = "<group>"; };
 		8BABDEBC250ED5C9002D5B01 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
 		8BBACCA2252BA3BC00BB1A01 /* Question11VC.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Question11VC.storyboard; sourceTree = "<group>"; };
 		8BBACCA5252BA46700BB1A01 /* Question5VC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Question5VC.swift; sourceTree = "<group>"; };
@@ -454,9 +468,16 @@
 				8B824AB3252A9CC300298A0B /* Question3VC.storyboard */,
 				8BBACCA9252BDB0D00BB1A01 /* Question5VC.storyboard */,
 				8B6AE54D253120280003B2A4 /* Question6VC.storyboard */,
+				8B44B5DB2533CFD80095455C /* Question7VC.storyboard */,
 				8B6AE51E2530FF3C0003B2A4 /* Question8VC.storyboard */,
 				8B6AE5162530F4450003B2A4 /* Question9VC.storyboard */,
+				8B44B5E22533D0AF0095455C /* Question10VC.storyboard */,
 				8BBACCA2252BA3BC00BB1A01 /* Question11VC.storyboard */,
+				8B44B5E62533D0F60095455C /* Question12VC.storyboard */,
+				8B44B5EA2533D1310095455C /* Question13VC.storyboard */,
+				8B44B5DF2533D0650095455C /* Question14VC.storyboard */,
+				8BA76A48253407CA00662CDC /* Question15VC.storyboard */,
+				8BA76A402534042E00662CDC /* Question16VC.storyboard */,
 			);
 			path = Storyboard;
 			sourceTree = "<group>";
@@ -613,7 +634,9 @@
 				8B9E0B85252047C7005C13FD /* Overview.storyboard in Resources */,
 				8B9E0B7E25204601005C13FD /* Profile.storyboard in Resources */,
 				8B77C829250AED720067F649 /* Info.storyboard in Resources */,
+				8BA76A412534042E00662CDC /* Question16VC.storyboard in Resources */,
 				8B77C811250ADAA90067F649 /* Screen.storyboard in Resources */,
+				8B44B5E32533D0AF0095455C /* Question10VC.storyboard in Resources */,
 				8B9E0B9225204BD1005C13FD /* Result.storyboard in Resources */,
 				8B77C7F6250A94940067F649 /* LaunchScreen.storyboard in Resources */,
 				8B9E9C852514032C00BF5C92 /* Statistics_Report.html in Resources */,
@@ -621,22 +644,27 @@
 				8BBACCA3252BA3BC00BB1A01 /* Question11VC.storyboard in Resources */,
 				8B882468252E3D2900967F1A /* Question1VC.storyboard in Resources */,
 				8BA26D14250BF9C6009598CC /* hope_to_see_you_some_day.mp3 in Resources */,
+				8B44B5EB2533D1310095455C /* Question13VC.storyboard in Resources */,
 				8B6AE54A25311FDE0003B2A4 /* Question0VC.storyboard in Resources */,
 				8BA26D1C250BFA22009598CC /* thank_you.mp3 in Resources */,
 				8BA26D1E250BFA32009598CC /* welcome_1.m4a in Resources */,
 				8BA26D2D250C7E14009598CC /* splash.mp4 in Resources */,
 				8B6AE52625310F680003B2A4 /* Question2VC.storyboard in Resources */,
 				8B9E0B8E25204971005C13FD /* AudioList.storyboard in Resources */,
+				8B44B5E02533D0650095455C /* Question14VC.storyboard in Resources */,
 				8BA26D18250BF9FC009598CC /* screener_title.mp3 in Resources */,
 				8B5850E32515459500FF6E5E /* GoogleService-Info.plist in Resources */,
+				8BA76A49253407CA00662CDC /* Question15VC.storyboard in Resources */,
 				8B6AE5172530F4450003B2A4 /* Question9VC.storyboard in Resources */,
 				8B6AE51F2530FF3C0003B2A4 /* Question8VC.storyboard in Resources */,
+				8B44B5E72533D0F60095455C /* Question12VC.storyboard in Resources */,
 				8B77C7F3250A94940067F649 /* Assets.xcassets in Resources */,
 				8BA26D16250BF9DA009598CC /* I'm beppe.m4a in Resources */,
 				8B80E34D251E761C0052E2FF /* MainScreen.storyboard in Resources */,
 				8B65FD5A25154C7400E5EC7F /* Settings.storyboard in Resources */,
 				8BA26D1A250BFA10009598CC /* SLP_screener_2.mp3 in Resources */,
 				8B6AE54E253120280003B2A4 /* Question6VC.storyboard in Resources */,
+				8B44B5DC2533CFD80095455C /* Question7VC.storyboard in Resources */,
 				8B75FB94252689C8008FAB39 /* PageView.storyboard in Resources */,
 				8B32CA612529710E00208D47 /* slps2.csv in Resources */,
 				8B77C7EE250A94900067F649 /* Main.storyboard in Resources */,

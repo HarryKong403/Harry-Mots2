@@ -208,50 +208,6 @@ will be auto-recorded</string>
             </objects>
             <point key="canvasLocation" x="5143" y="1845"/>
         </scene>
-        <!--Question7VC-->
-        <scene sceneID="U4N-dF-vcp">
-            <objects>
-                <viewController storyboardIdentifier="Question7VC" id="xEZ-LZ-jjr" customClass="Question7VC" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="yoE-9h-FGL">
-                        <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <containerView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="bhu-iS-74V">
-                                <rect key="frame" x="0.0" y="0.0" width="1024" height="150"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="150" id="0pj-Cm-iQj"/>
-                                </constraints>
-                                <connections>
-                                    <segue destination="0TV-L4-Co1" kind="embed" identifier="Instruction" id="TGB-eo-dKg"/>
-                                </connections>
-                            </containerView>
-                            <containerView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vkt-iw-Vb9">
-                                <rect key="frame" x="20" y="1226" width="984" height="120"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="120" id="8Wt-CX-eGH"/>
-                                </constraints>
-                                <connections>
-                                    <segue destination="BcK-dY-w3V" kind="embed" identifier="Buttons" id="YWe-wg-WQp"/>
-                                </connections>
-                            </containerView>
-                        </subviews>
-                        <viewLayoutGuide key="safeArea" id="vXN-PZ-96H"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                        <constraints>
-                            <constraint firstItem="bhu-iS-74V" firstAttribute="top" secondItem="vXN-PZ-96H" secondAttribute="top" id="ItS-98-1pV"/>
-                            <constraint firstItem="bhu-iS-74V" firstAttribute="top" secondItem="vXN-PZ-96H" secondAttribute="top" id="TRr-0N-o3W"/>
-                            <constraint firstItem="vkt-iw-Vb9" firstAttribute="leading" secondItem="vXN-PZ-96H" secondAttribute="leading" constant="20" id="VNN-DY-nhS"/>
-                            <constraint firstItem="bhu-iS-74V" firstAttribute="leading" secondItem="vXN-PZ-96H" secondAttribute="leading" id="l20-Yr-rCy"/>
-                            <constraint firstItem="vXN-PZ-96H" firstAttribute="trailing" secondItem="vkt-iw-Vb9" secondAttribute="trailing" constant="20" id="m5o-MO-zFD"/>
-                            <constraint firstItem="vkt-iw-Vb9" firstAttribute="bottom" secondItem="vXN-PZ-96H" secondAttribute="bottom" id="n0g-Xe-9NK"/>
-                            <constraint firstItem="bhu-iS-74V" firstAttribute="trailing" secondItem="vXN-PZ-96H" secondAttribute="trailing" id="vGa-nM-T7m"/>
-                        </constraints>
-                    </view>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="JKn-T4-jfn" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="2057.8125" y="863.98243045387983"/>
-        </scene>
         <!--Question8VC-->
         <scene sceneID="9Zq-rG-6og">
             <objects>
@@ -284,33 +240,61 @@ will be auto-recorded</string>
             </objects>
             <point key="canvasLocation" x="3540" y="543"/>
         </scene>
-        <!--InstructionVC-->
-        <scene sceneID="OCR-wq-OSn">
+        <!--Question7VC-->
+        <scene sceneID="oxB-sW-Udb">
             <objects>
-                <viewController id="0TV-L4-Co1" customClass="InstructionVC" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="Pmd-Mq-6qL">
-                        <rect key="frame" x="0.0" y="0.0" width="1024" height="150"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                    </view>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="cxH-xy-vXb" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <viewControllerPlaceholder storyboardIdentifier="Question7VC" storyboardName="Question7VC" referencedIdentifier="Question7VC" id="J9r-7L-Rqr" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="VFK-Ov-rMC" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2066" y="488"/>
+            <point key="canvasLocation" x="1310" y="1280"/>
         </scene>
-        <!--ButtonsVC-->
-        <scene sceneID="Kif-JM-qvy">
+        <!--Question14VC-->
+        <scene sceneID="Nct-Ys-6uf">
             <objects>
-                <viewController id="BcK-dY-w3V" customClass="ButtonsVC" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="XOh-qe-KLI">
-                        <rect key="frame" x="0.0" y="0.0" width="984" height="120"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                    </view>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="GTG-jr-6Ya" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <viewControllerPlaceholder storyboardIdentifier="Question14VC" storyboardName="Question14VC" referencedIdentifier="Question14VC" id="gg7-Ac-luU" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="igp-Dl-FWF" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1836" y="1236"/>
+            <point key="canvasLocation" x="759" y="2809"/>
+        </scene>
+        <!--Question10VC-->
+        <scene sceneID="vM9-pR-jkN">
+            <objects>
+                <viewControllerPlaceholder storyboardIdentifier="Question10VC" storyboardName="Question10VC" referencedIdentifier="Question10VC" id="U7W-Md-jVU" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="NQT-Lv-Tz1" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3127" y="3439"/>
+        </scene>
+        <!--Question12VC-->
+        <scene sceneID="Aaa-qb-C7p">
+            <objects>
+                <viewControllerPlaceholder storyboardIdentifier="Question12VC" storyboardName="Question12VC" referencedIdentifier="Question12VC" id="nRO-uj-PtJ" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="fay-Wv-lxd" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="4370" y="4074"/>
+        </scene>
+        <!--Question13VC-->
+        <scene sceneID="aQe-qa-BQl">
+            <objects>
+                <viewControllerPlaceholder storyboardIdentifier="Question13VC" storyboardName="Question13VC" referencedIdentifier="Question13VC" id="Glg-5J-aWq" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="UWj-BM-YRx" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="5554" y="4775"/>
+        </scene>
+        <!--Question16VC-->
+        <scene sceneID="ggs-DW-V1b">
+            <objects>
+                <viewControllerPlaceholder storyboardIdentifier="Question16VC" storyboardName="Question16VC" referencedIdentifier="Question16VC" id="sCo-1z-n6A" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="OZ6-ta-gjI" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="6091" y="5513"/>
+        </scene>
+        <!--Question15VC-->
+        <scene sceneID="6cc-mK-xbn">
+            <objects>
+                <viewControllerPlaceholder storyboardIdentifier="Question15VC" storyboardName="Question15VC" referencedIdentifier="Question15VC" id="lhd-Wz-AGU" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="40h-i3-dfy" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1048" y="6531"/>
         </scene>
     </scenes>
     <resources>

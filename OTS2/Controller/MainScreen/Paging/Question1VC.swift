@@ -22,15 +22,15 @@ class Question1VC: QuestionBaseVC {
         return imageView
     }()
     
-    fileprivate let button1 = CustomButtonVC1(frame: .zero, title: "btn1")
-    fileprivate let button2 = CustomButtonVC1(frame: .zero, title: "btn2")
-    fileprivate let button3 = CustomButtonVC1(frame: .zero, title: "btn3")
-    fileprivate let button4 = CustomButtonVC1(frame: .zero, title: "btn4")
-    fileprivate let button5 = CustomButtonVC1(frame: .zero, title: "btn5")
-    fileprivate let button6 = CustomButtonVC1(frame: .zero, title: "btn6")
-    fileprivate let button7 = CustomButtonVC1(frame: .zero, title: "btn7")
-    fileprivate let button8 = CustomButtonVC1(frame: .zero, title: "btn8")
-    fileprivate let button9 = CustomButtonVC1(frame: .zero, title: "btn9")
+    fileprivate let button1 = CustomButtonVC1()
+    fileprivate let button2 = CustomButtonVC1()
+    fileprivate let button3 = CustomButtonVC1()
+    fileprivate let button4 = CustomButtonVC1()
+    fileprivate let button5 = CustomButtonVC1()
+    fileprivate let button6 = CustomButtonVC1()
+    fileprivate let button7 = CustomButtonVC1()
+    fileprivate let button8 = CustomButtonVC1()
+    fileprivate let button9 = CustomButtonVC1()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -103,7 +103,7 @@ class Question1VC: QuestionBaseVC {
         upperContainerView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(upperContainerView)
         NSLayoutConstraint.activate([
-            upperContainerView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 0),
+            upperContainerView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 8),
             upperContainerView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 0),
             upperContainerView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: 0),
             upperContainerView.heightAnchor.constraint(equalToConstant: 150)
@@ -153,13 +153,12 @@ class Question1VC: QuestionBaseVC {
 
 class CustomButtonVC1: UIButton {
     
-     init(frame: CGRect, title: String) {
+    override init(frame: CGRect) {
         super.init(frame: frame)
         self.layer.cornerRadius = 5
         self.clipsToBounds = true
         self.layer.borderWidth = 0.5
         self.layer.borderColor = UIColor.systemBlue.cgColor
-        self.setTitle(title, for: .normal)
         self.translatesAutoresizingMaskIntoConstraints = false
         self.widthAnchor.constraint(equalToConstant: 100).isActive = true
         self.heightAnchor.constraint(equalToConstant: 100).isActive = true

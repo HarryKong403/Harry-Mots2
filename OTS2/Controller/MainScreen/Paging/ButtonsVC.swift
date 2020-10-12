@@ -145,23 +145,24 @@ class ButtonsVC: UIViewController {
     fileprivate func setupUI() {
         
         // Do any additional setup after loading the view.
-        zero_Button.widthAnchor.constraint(equalToConstant: 100).isActive = true
-        zero_Button.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        let spacing: CGFloat = 80
+        zero_Button.widthAnchor.constraint(equalToConstant: spacing).isActive = true
+        zero_Button.heightAnchor.constraint(equalToConstant: spacing).isActive = true
         
-        play_Button.widthAnchor.constraint(equalToConstant: 100).isActive = true
-        play_Button.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        play_Button.widthAnchor.constraint(equalToConstant: spacing).isActive = true
+        play_Button.heightAnchor.constraint(equalToConstant: spacing).isActive = true
         
-        record_Button.widthAnchor.constraint(equalToConstant: 100).isActive = true
-        record_Button.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        record_Button.widthAnchor.constraint(equalToConstant: spacing).isActive = true
+        record_Button.heightAnchor.constraint(equalToConstant: spacing).isActive = true
         
-        prompt_Button.widthAnchor.constraint(equalToConstant: 100).isActive = true
-        prompt_Button.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        prompt_Button.widthAnchor.constraint(equalToConstant: spacing).isActive = true
+        prompt_Button.heightAnchor.constraint(equalToConstant: spacing).isActive = true
         
-        note_Button.widthAnchor.constraint(equalToConstant: 100).isActive = true
-        note_Button.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        note_Button.widthAnchor.constraint(equalToConstant: spacing).isActive = true
+        note_Button.heightAnchor.constraint(equalToConstant: spacing).isActive = true
         
-        plus_Button.widthAnchor.constraint(equalToConstant: 100).isActive = true
-        plus_Button.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        plus_Button.widthAnchor.constraint(equalToConstant: spacing).isActive = true
+        plus_Button.heightAnchor.constraint(equalToConstant: spacing).isActive = true
         
         view.addSubview(horizontalStackView)
         horizontalStackView.addArrangedSubviews([
@@ -179,12 +180,6 @@ class ButtonsVC: UIViewController {
         horizontalStackView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: 0).isActive = true
         horizontalStackView.bottomAnchor.constraint(equalTo: view.bottomAnchor).isActive = true
         
-        zero_Button.addTarget(self, action: #selector(handleZeroPressed(button:)), for: .touchUpInside)
-        play_Button.addTarget(self, action: #selector(handlePlayPressed(button:)), for: .touchUpInside)
-        prompt_Button.addTarget(self, action: #selector(handlePromptPressed(button:)), for: .touchUpInside)
-        record_Button.addTarget(self, action: #selector(handleRecordPressed(button:)), for: .touchUpInside)
-        note_Button.addTarget(self, action: #selector(handleNotePressed(button:)), for: .touchUpInside)
-        plus_Button.addTarget(self, action: #selector(handlePlusPressed(button:)), for: .touchUpInside)
     }
     
     

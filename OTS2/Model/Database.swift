@@ -115,7 +115,7 @@ final public class Database {
             }
             
             if let instruction = dic["instruction"] {
-                que.instruction = instruction
+                que.instruction = instruction.replacingOccurrences(of: "\\([^()]*\\)", with: "", options: [.regularExpression])
             }
             
             if let prompt = dic["prompt"] {
@@ -175,10 +175,12 @@ final public class Database {
                 var button = Button()
                 if let picture = dic["button\(i)"] {
                     button.picture = picture
+                    print(picture)
                 }
 
                 if let description = dic["button_description\(i)"] {
                     button.description = description
+                    print("button desc:", description)
                 }
 
                 if !(button.picture.isEmpty && button.description.isEmpty) {

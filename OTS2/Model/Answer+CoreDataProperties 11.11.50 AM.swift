@@ -13,9 +13,9 @@ import CoreData
 
 extension Answer {
 
-//    @nonobjc public class func fetchRequest() -> NSFetchRequest<Answer> {
-//        return NSFetchRequest<Answer>(entityName: "Answer")
-//    }
+    @nonobjc public class func fetchRequest() -> NSFetchRequest<Answer> {
+        return NSFetchRequest<Answer>(entityName: "Answer")
+    }
 
     @NSManaged public var button: Array<Int>
     @NSManaged public var id: NSNumber

@@ -36,8 +36,8 @@ class Question11VC: QuestionBaseVC {
         let button = UIButton()
         button.setImage(#imageLiteral(resourceName: "GoBack"), for: .normal)
         button.translatesAutoresizingMaskIntoConstraints = false
-        button.widthAnchor.constraint(equalToConstant: 100).isActive = true
-        button.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        button.widthAnchor.constraint(equalToConstant: 80).isActive = true
+        button.heightAnchor.constraint(equalToConstant: 80).isActive = true
         button.imageView?.contentMode = .scaleAspectFit
         return button
     }()

@@ -59,9 +59,9 @@ class Question5VC: QuestionBaseVC {
     
     fileprivate func setup9Button() {
         
-        let button1 = CustomButtonVC1(frame: .zero, title: "btn1")
-        let button2 = CustomButtonVC1(frame: .zero, title: "btn2")
-        let button3 = CustomButtonVC1(frame: .zero, title: "btn3")
+        let button1 = CustomButtonVC1()
+        let button2 = CustomButtonVC1()
+        let button3 = CustomButtonVC1()
         
         button1.backgroundColor = .systemYellow
         button1.translatesAutoresizingMaskIntoConstraints = false
@@ -80,9 +80,9 @@ class Question5VC: QuestionBaseVC {
         
         horizontalStack1.translatesAutoresizingMaskIntoConstraints = false
         
-        let button4 = CustomButtonVC1(frame: .zero, title: "btn4")
-        let button5 = CustomButtonVC1(frame: .zero, title: "btn5")
-        let button6 = CustomButtonVC1(frame: .zero, title: "btn6")
+        let button4 = CustomButtonVC1()
+        let button5 = CustomButtonVC1()
+        let button6 = CustomButtonVC1()
         
         button4.backgroundColor = .systemRed
         button4.translatesAutoresizingMaskIntoConstraints = false
@@ -100,9 +100,9 @@ class Question5VC: QuestionBaseVC {
         ])
         
         
-        let button7 = CustomButtonVC1(frame: .zero, title: "btn7")
-        let button8 = CustomButtonVC1(frame: .zero, title: "btn8")
-        let button9 = CustomButtonVC1(frame: .zero, title: "btn9")
+        let button7 = CustomButtonVC1()
+        let button8 = CustomButtonVC1()
+        let button9 = CustomButtonVC1()
         
         button7.backgroundColor = .systemOrange
         button7.translatesAutoresizingMaskIntoConstraints = false

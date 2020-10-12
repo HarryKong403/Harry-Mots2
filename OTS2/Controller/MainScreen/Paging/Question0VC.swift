@@ -12,12 +12,32 @@ class Question0VC: QuestionBaseVC {
     
     fileprivate let upperContainerView = UIView()
     fileprivate let bottomContainerView = UIView()
+    fileprivate let imageView0: UIImageView = {
+        let imageView = UIImageView()
+        imageView.contentMode = .scaleAspectFit
+        imageView.backgroundColor = .systemYellow
+        imageView.translatesAutoresizingMaskIntoConstraints = false
+        return imageView
+    }()
     
     override func viewDidLoad() {
         super.viewDidLoad()
         
         setupUpperContainerView()
+        setupImageView()
         setupBottomContainerView()
+    }
+    
+    fileprivate func setupImageView() {
+        
+        view.addSubview(imageView0)
+        NSLayoutConstraint.activate([
+            
+            imageView0.topAnchor.constraint(equalTo: upperContainerView.bottomAnchor, constant: 20),
+            imageView0.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 50),
+            imageView0.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -50),
+        ])
+        
     }
     
     fileprivate func setupUpperContainerView() {
@@ -52,6 +72,7 @@ class Question0VC: QuestionBaseVC {
         bottomContainerView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(bottomContainerView)
         NSLayoutConstraint.activate([
+            bottomContainerView.topAnchor.constraint(equalTo: imageView0.bottomAnchor, constant: 20),
             bottomContainerView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
             bottomContainerView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
             bottomContainerView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: 0),

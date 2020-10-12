@@ -13,9 +13,9 @@ import CoreData
 
 extension ScreeningData {
 
-//    @nonobjc public class func fetchRequest() -> NSFetchRequest<ScreeningData> {
-//        return NSFetchRequest<ScreeningData>(entityName: "ScreeningData")
-//    }
+    @nonobjc public class func fetchRequest() -> NSFetchRequest<ScreeningData> {
+        return NSFetchRequest<ScreeningData>(entityName: "ScreeningData")
+    }
 
     @NSManaged public var accuracy_for_category: Dictionary<Int, Double>
     @NSManaged public var articulation_question_excluded: Bool

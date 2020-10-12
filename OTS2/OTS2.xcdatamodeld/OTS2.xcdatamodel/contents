@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="17192" systemVersion="19G2021" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="YES" userDefinedModelVersionIdentifier="">
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="17192" systemVersion="19H2" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="YES" userDefinedModelVersionIdentifier="">
     <entity name="Answer" representedClassName=".Answer" syncable="YES">
-        <attribute name="button" optional="YES" attributeType="Transformable"/>
+        <attribute name="button" optional="YES" attributeType="Transformable" valueTransformerName="NSValueTransformer"/>
         <attribute name="id" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="memo" optional="YES" attributeType="String"/>
         <attribute name="result" optional="YES" attributeType="String"/>
         <relationship name="data" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="ScreeningData" inverseName="answers" inverseEntity="ScreeningData"/>
     </entity>
     <entity name="ScreeningData" representedClassName=".ScreeningData" syncable="YES">
-        <attribute name="accuracy_for_category" optional="YES" attributeType="Transformable"/>
+        <attribute name="accuracy_for_category" optional="YES" attributeType="Transformable" valueTransformerName="NSValueTransformer"/>
         <attribute name="articulation_question_excluded" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
         <attribute name="articulation_question_only" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
         <attribute name="comprehension" optional="YES" attributeType="Decimal" defaultValueString="0.0"/>
         <attribute name="date_of_birth" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="elapsed_time" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
-        <attribute name="elapsed_time_dic" optional="YES" attributeType="Transformable"/>
+        <attribute name="elapsed_time_dic" optional="YES" attributeType="Transformable" valueTransformerName="NSTranformerValue"/>
         <attribute name="enthnicity" optional="YES" attributeType="String"/>
         <attribute name="family_name" optional="YES" attributeType="String"/>
         <attribute name="gender" optional="YES" attributeType="String"/>
@@ -26,9 +26,9 @@
         <attribute name="intelligibility" optional="YES" attributeType="Decimal" defaultValueString="0.0"/>
         <attribute name="last_read_question_id" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="native_language" optional="YES" attributeType="String"/>
-        <attribute name="num_of_prompt_shown" optional="YES" attributeType="Transformable"/>
+        <attribute name="num_of_prompt_shown" optional="YES" attributeType="Transformable" valueTransformerName="NSValueTransformer"/>
         <attribute name="problem_solving" optional="YES" attributeType="Decimal" defaultValueString="0.0"/>
-        <attribute name="removed_categories_id" optional="YES" attributeType="Transformable"/>
+        <attribute name="removed_categories_id" optional="YES" attributeType="Transformable" valueTransformerName=""/>
         <attribute name="room" optional="YES" attributeType="String"/>
         <attribute name="screening_date" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="specialist_name" optional="YES" attributeType="String"/>

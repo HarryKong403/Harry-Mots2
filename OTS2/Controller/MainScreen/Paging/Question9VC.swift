@@ -23,9 +23,11 @@ class Question9VC: QuestionBaseVC {
         return imageView
     }()
     
-    fileprivate let button1 = CustomButtonVC1(frame: .zero, title: "btn1")
-    fileprivate let button2 = CustomButtonVC1(frame: .zero, title: "btn2")
-    fileprivate let button3 = CustomButtonVC1(frame: .zero, title: "btn3")
+    fileprivate let button1 = CustomButtonVC1()
+    fileprivate let button2 = CustomButtonVC1()
+    fileprivate let button3 = CustomButtonVC1()
+
+  
     
     fileprivate var verticalStackView = UIStackView()
     
@@ -38,6 +40,7 @@ class Question9VC: QuestionBaseVC {
         setupImageView()
         setupButtons()
         setupBottomContainerView()
+
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -67,6 +70,7 @@ class Question9VC: QuestionBaseVC {
             verticalStackView.topAnchor.constraint(equalTo: imageView9.bottomAnchor, constant: 25),
             verticalStackView.centerXAnchor.constraint(equalTo: imageView9.centerXAnchor, constant: 0)
         ])
+        
     }
     
     

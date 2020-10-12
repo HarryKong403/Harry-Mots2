@@ -11,7 +11,7 @@ class TableViewDataSource: NSObject, UITableViewDelegate, UITableViewDataSource 
     
     public func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
-        let cell = tableView.dequeueReusableCell(withIdentifier: "Cell", for: indexPath)
+        let cell = tableView.dequeueReusableCell(withIdentifier: "Cell3_4VC", for: indexPath)
         
         if question.buttons.count >= indexPath.row {
             if let image = UIImage(named: question.buttons[indexPath.row].picture)?.withRenderingMode(UIImage.RenderingMode.alwaysOriginal) {
@@ -61,6 +61,7 @@ class TableViewDataSource: NSObject, UITableViewDelegate, UITableViewDataSource 
     
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        
         let max_selection = question.max_selection
         
         if let items = ScreeningDataManager.instance.currentInfo()?.find_answer_by_question_id(id: question.id)?.button {
