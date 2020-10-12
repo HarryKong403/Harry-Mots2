@@ -99,18 +99,18 @@ class InstructionVC: UIViewController {
         verticalStackView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20).isActive = true
         verticalStackView.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: 0).isActive = true
     
-        let spacing: CGFloat = 10
+        let spacing: CGFloat = 8
         let topSpacing: CGFloat = 4
         view.addSubview(refresh_Button)
         refresh_Button.widthAnchor.constraint(equalToConstant: 80).isActive = true
         refresh_Button.heightAnchor.constraint(equalToConstant: 80).isActive = true
-        refresh_Button.topAnchor.constraint(equalTo: view.topAnchor, constant: topSpacing).isActive = true
+        refresh_Button.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: topSpacing).isActive = true
         refresh_Button.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -spacing).isActive = true
         
         view.addSubview(nowRecording)
         nowRecording.widthAnchor.constraint(equalToConstant: 80).isActive = true
         nowRecording.heightAnchor.constraint(equalToConstant: 80).isActive = true
-        nowRecording.topAnchor.constraint(equalTo: view.topAnchor, constant: topSpacing).isActive = true
+        nowRecording.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: topSpacing).isActive = true
         nowRecording.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: spacing).isActive = true
         
         // Do any additional setup after loading the view.

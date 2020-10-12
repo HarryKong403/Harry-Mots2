@@ -10,6 +10,7 @@ import UIKit
 
 class Question0VC: QuestionBaseVC {
     
+    // MARK: - Properties
     fileprivate let upperContainerView = UIView()
     fileprivate let bottomContainerView = UIView()
     fileprivate let imageView0: UIImageView = {
@@ -20,6 +21,7 @@ class Question0VC: QuestionBaseVC {
         return imageView
     }()
     
+    // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -27,6 +29,13 @@ class Question0VC: QuestionBaseVC {
         setupImageView()
         setupBottomContainerView()
     }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        setImage_(imageView: imageView0)
+    }
+    
+    // MARK: - Setup UI
     
     fileprivate func setupImageView() {
         
