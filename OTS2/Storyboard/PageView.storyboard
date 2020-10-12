@@ -73,13 +73,13 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="CategoryName" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="HOj-jb-zSq">
-                                <rect key="frame" x="353" y="250" width="318.5" height="64.5"/>
+                                <rect key="frame" x="40" y="250" width="944" height="64.5"/>
                                 <fontDescription key="fontDescription" name="PingFangHK-Regular" family="PingFang HK" pointSize="46"/>
                                 <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Qns-Qj-0Z9">
-                                <rect key="frame" x="147.5" y="1005.5" width="729.5" height="190.5"/>
+                                <rect key="frame" x="20" y="1005.5" width="984" height="190.5"/>
                                 <string key="text">Note:
 If enabled in settings,
 the audio of all questions in the next category
@@ -94,6 +94,8 @@ will be auto-recorded</string>
                         <constraints>
                             <constraint firstItem="HOj-jb-zSq" firstAttribute="centerX" secondItem="8FA-1S-2cf" secondAttribute="centerX" id="0eO-LU-jco"/>
                             <constraint firstItem="tVn-Tg-0AS" firstAttribute="trailing" secondItem="EYY-Zj-eR7" secondAttribute="trailing" id="2Vq-eo-Icb"/>
+                            <constraint firstItem="Qns-Qj-0Z9" firstAttribute="leading" secondItem="EYY-Zj-eR7" secondAttribute="leading" constant="20" id="6bh-Dw-OBY"/>
+                            <constraint firstItem="HOj-jb-zSq" firstAttribute="leading" secondItem="EYY-Zj-eR7" secondAttribute="leading" constant="40" id="844-jK-5bJ"/>
                             <constraint firstItem="HOj-jb-zSq" firstAttribute="top" secondItem="EYY-Zj-eR7" secondAttribute="top" constant="250" id="8DW-xm-q8j"/>
                             <constraint firstItem="aUC-dt-nya" firstAttribute="leading" secondItem="EYY-Zj-eR7" secondAttribute="leading" constant="100" id="98e-D7-fBo"/>
                             <constraint firstItem="tVn-Tg-0AS" firstAttribute="top" secondItem="EYY-Zj-eR7" secondAttribute="top" id="9yY-iY-guU"/>
@@ -102,8 +104,10 @@ will be auto-recorded</string>
                             <constraint firstItem="EYY-Zj-eR7" firstAttribute="trailing" secondItem="2QU-pQ-34h" secondAttribute="trailing" constant="100" id="GWS-IF-Ccz"/>
                             <constraint firstItem="aUC-dt-nya" firstAttribute="top" secondItem="EYY-Zj-eR7" secondAttribute="top" constant="100" id="Hxh-Y5-5pa"/>
                             <constraint firstItem="tVn-Tg-0AS" firstAttribute="leading" secondItem="8FA-1S-2cf" secondAttribute="leading" id="P98-EM-9f3"/>
+                            <constraint firstItem="EYY-Zj-eR7" firstAttribute="trailing" secondItem="Qns-Qj-0Z9" secondAttribute="trailing" constant="20" id="c5K-JT-5cm"/>
                             <constraint firstItem="qdX-rb-u5u" firstAttribute="centerX" secondItem="8FA-1S-2cf" secondAttribute="centerX" id="ex4-Gq-D7z"/>
                             <constraint firstItem="qdX-rb-u5u" firstAttribute="centerY" secondItem="8FA-1S-2cf" secondAttribute="centerY" id="hTU-Iq-emg"/>
+                            <constraint firstItem="EYY-Zj-eR7" firstAttribute="trailing" secondItem="HOj-jb-zSq" secondAttribute="trailing" constant="40" id="hi0-1z-Bhx"/>
                             <constraint firstItem="EYY-Zj-eR7" firstAttribute="bottom" secondItem="Qns-Qj-0Z9" secondAttribute="bottom" constant="150" id="oiv-MA-hCl"/>
                             <constraint firstItem="Qns-Qj-0Z9" firstAttribute="centerX" secondItem="8FA-1S-2cf" secondAttribute="centerX" id="uwI-Ug-kK3"/>
                         </constraints>

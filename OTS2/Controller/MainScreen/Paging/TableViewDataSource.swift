@@ -11,7 +11,7 @@ class TableViewDataSource: NSObject, UITableViewDelegate, UITableViewDataSource 
     
     public func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
-        let cell = tableView.dequeueReusableCell(withIdentifier: "Cell3_4VC", for: indexPath)
+        let cell = tableView.dequeueReusableCell(withIdentifier: "Cell", for: indexPath)
         
         if question.buttons.count >= indexPath.row {
             if let image = UIImage(named: question.buttons[indexPath.row].picture)?.withRenderingMode(UIImage.RenderingMode.alwaysOriginal) {

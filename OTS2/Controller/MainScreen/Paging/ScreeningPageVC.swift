@@ -180,7 +180,7 @@ class ScreeningPageVC: UIViewController {
         case is CongratulationsVC:
             self.navigationItem.title = "Congratulations"
         default:
-            // pageIndex -> question のテーブル
+            // pageIndex 
             let questionTable = Database.instance.getQuestionTable()
             guard let lastPageIndex = Array(questionTable.keys).max() else { return }
             self.navigationItem.title = "Page Index = \(vc.pageIndex + 1)/\(lastPageIndex + 1), ID = \(vc.question.id)"

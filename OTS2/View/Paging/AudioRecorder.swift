@@ -32,7 +32,7 @@ class AudioRecorder2: NSObject {
         ]
 
         do {
-            recorder = try AVAudioRecorder(url: url as URL, settings: recordSettings)
+             recorder = try AVAudioRecorder(url: url as URL, settings: recordSettings) 
             let session = AVAudioSession.sharedInstance()
             try session.setCategory(AVAudioSession.Category(rawValue: convertFromAVAudioSessionCategory(AVAudioSession.Category.playAndRecord)), mode: session.mode)
             try session.setActive(true)

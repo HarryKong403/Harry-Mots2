@@ -41,7 +41,7 @@ class Question3VC: QuestionBaseVC {
         setupImageView()
         setupTableView()
         setupBottomContainerView()
-        tableView3.register(UITableViewCell.self, forCellReuseIdentifier: "Cell3_4VC")
+        tableView3.register(UITableViewCell.self, forCellReuseIdentifier: "Cell")
         tableView3.isScrollEnabled = false
         dataSource.question = question
         self.tableView3.delegate = dataSource
