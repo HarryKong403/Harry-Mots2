@@ -165,6 +165,8 @@ extension QuestionBaseVC {
                 button.layer.borderColor = UIColor.blue.cgColor
                 button.layer.borderWidth = 1
                 button.layer.cornerRadius = 5
+                button.titleLabel?.font = UIFont.systemFont(ofSize: 20, weight: .bold)
+                button.clipsToBounds = true
                 button.isEnabled = true
             }
         }

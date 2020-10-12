@@ -14,13 +14,13 @@ class Question2VC: QuestionBaseVC {
     fileprivate let upperContainerView = UIView()
     fileprivate let bottomContainerView = UIView()
     
-    fileprivate let button1 = VC2Buttons(frame: .zero, tag: 1)
+    fileprivate let button1 = VC2Buttons(frame: .zero, tag: 1, width: 300)
     
-    fileprivate let button2 = VC2Buttons(frame: .zero, tag: 2)
+    fileprivate let button2 = VC2Buttons(frame: .zero, tag: 2, width: 300)
     
-    fileprivate let button3 = VC2Buttons(frame: .zero, tag: 3)
+    fileprivate let button3 = VC2Buttons(frame: .zero, tag: 3, width: 300)
     
-    fileprivate let button4 = VC2Buttons(frame: .zero, tag: 4)
+    fileprivate let button4 = VC2Buttons(frame: .zero, tag: 4, width: 300)
     
     fileprivate var verticalStack = UIStackView()
     
@@ -124,13 +124,13 @@ class Question2VC: QuestionBaseVC {
 
 class VC2Buttons : UIButton {
     
-    init(frame: CGRect, tag: Int) {
+    init(frame: CGRect, tag: Int, width: CGFloat) {
         super.init(frame: frame)
         self.tag = tag
         self.translatesAutoresizingMaskIntoConstraints = false
         self.imageView?.contentMode = .scaleAspectFit
-        self.widthAnchor.constraint(equalToConstant: 300).isActive = true
-        self.heightAnchor.constraint(equalToConstant: 300).isActive = true
+        self.widthAnchor.constraint(equalToConstant: width).isActive = true
+        self.heightAnchor.constraint(equalToConstant: width).isActive = true
     }
     
     required init?(coder: NSCoder) {
