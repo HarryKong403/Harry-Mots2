@@ -14,16 +14,28 @@ class Question2VC: QuestionBaseVC {
     fileprivate let upperContainerView = UIView()
     fileprivate let bottomContainerView = UIView()
     
+    fileprivate let button1 = VC2Buttons(frame: .zero, tag: 1)
+    
+    fileprivate let button2 = VC2Buttons(frame: .zero, tag: 2)
+    
+    fileprivate let button3 = VC2Buttons(frame: .zero, tag: 3)
+    
+    fileprivate let button4 = VC2Buttons(frame: .zero, tag: 4)
+    
+    fileprivate var verticalStack = UIStackView()
+    
     // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
         
         setupUpperContainerView()
+        setupButtons()
         setupBottomContainerView()
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        loadButtons(num_of_buttons: 4)
     }
     
     
@@ -54,12 +66,39 @@ class Question2VC: QuestionBaseVC {
         instructionVC.didMove(toParent: self)
     }
     
+    fileprivate func setupButtons() {
+        
+        let horizontalStack1 = UIStackView(arrangedSubviews: [
+            button1,
+            button2
+        ], axis: .horizontal, spacing: 8, alignment: .center, distribution: .fillEqually)
+        
+        let horizontalStack2 = UIStackView(arrangedSubviews: [
+            button3,
+            button4
+        ], axis: .horizontal, spacing: 8, alignment: .center, distribution: .fillEqually)
+        
+        verticalStack = UIStackView(arrangedSubviews: [
+            horizontalStack1,
+            horizontalStack2
+        ], axis: .vertical, spacing: 0, alignment: .center, distribution: .fillEqually)
+        
+        view.addSubview(verticalStack)
+        verticalStack.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            
+            verticalStack.topAnchor.constraint(equalTo: upperContainerView.bottomAnchor, constant: 8),
+            verticalStack.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 8),
+            verticalStack.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -8)
+        ])
+    }
     
     fileprivate func setupBottomContainerView() {
         
         bottomContainerView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(bottomContainerView)
         NSLayoutConstraint.activate([
+            bottomContainerView.topAnchor.constraint(equalTo: verticalStack.bottomAnchor, constant: 8),
             bottomContainerView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
             bottomContainerView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
             bottomContainerView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: 0),
@@ -81,4 +120,20 @@ class Question2VC: QuestionBaseVC {
         buttonsVC.didMove(toParent: self)
     }
  
+}
+
+class VC2Buttons : UIButton {
+    
+    init(frame: CGRect, tag: Int) {
+        super.init(frame: frame)
+        self.tag = tag
+        self.translatesAutoresizingMaskIntoConstraints = false
+        self.imageView?.contentMode = .scaleAspectFit
+        self.widthAnchor.constraint(equalToConstant: 300).isActive = true
+        self.heightAnchor.constraint(equalToConstant: 300).isActive = true
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
 }
