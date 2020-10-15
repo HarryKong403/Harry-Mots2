@@ -35,10 +35,10 @@ class StatisticsReportViewController: UIViewController, MFMailComposeViewControl
     
     
     func createInvoiceAsHTML() {
-        if let invoiceHTML = composer.renderInvoice(model: model) {
-            webView.loadHTMLString(invoiceHTML, baseURL: URL(fileURLWithPath: Bundle.main.bundlePath))
-            //            HTMLContent = invoiceHTML
-        }
+//        if let invoiceHTML = composer.renderInvoice(model: model) {
+//            webView.loadHTMLString(invoiceHTML, baseURL: URL(fileURLWithPath: Bundle.main.bundlePath))
+//            //            HTMLContent = invoiceHTML
+//        }
     }
     
     func dispatch_async_main(block: @escaping () -> ()) {

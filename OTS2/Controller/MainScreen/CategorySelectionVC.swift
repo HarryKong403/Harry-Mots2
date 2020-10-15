@@ -21,6 +21,8 @@ class CategorySelectionVC: UITableViewController {
         let categoryList = Database.instance.getCategoryList()
         self.categories = categoryList
         
+        navigationController?.navigationItem.rightBarButtonItem = UIBarButtonItem(title: "next", style: .done, target: self, action: nil)
+        
     }
 
     // MARK: - Table view data source
@@ -48,4 +50,39 @@ class CategorySelectionVC: UITableViewController {
         true
     }
    
+    @IBAction func nextButton_Pressed(_ sender: Any) {
+        
+        if let info = ScreeningDataManager.instance.new() {
+            
+            info.grammatical_question_excluded = !ShowGrammaticalQuestions().value as NSNumber
+            info.articulation_question_excluded = !ShowArticulationQuestions().value as NSNumber
+            info.articulation_question_only = OnlyDoArticulationQuestions().value as NSNumber
+            
+            Database.instance.pickupQuestions()
+            let questions = Database.instance.getQuestions()
+            
+            for question in questions {
+                let answer = Answer.create() 
+                
+                answer.id = question.id as NSNumber
+                
+                info.addAnswer(answer: answer)
+                //            }
+                // This is where the selected age and time limit values are saved
+                info.target_age = Database.instance.target_age as NSNumber
+                info.time_limit = Database.instance.time_limit as NSNumber
+                
+                print(info.target_age!)
+                print(info.time_limit!)
+                
+                info.removed_categories_id = Database.instance.removed_category_id
+                ScreeningDataManager.instance.save()
+                
+                let vc = MainScreenTabBarController()
+                let nav = UINavigationController(rootViewController: vc)
+                nav.modalPresentationStyle = .fullScreen
+                present(nav, animated: true, completion: nil)
+            }
+        }
+    }
 }

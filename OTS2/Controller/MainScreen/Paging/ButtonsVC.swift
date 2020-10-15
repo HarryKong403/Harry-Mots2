@@ -190,7 +190,7 @@ class ButtonsVC: UIViewController {
         guard let currentInfo = ScreeningDataManager.instance.currentInfo() else { return }
         currentInfo.setAnswered(id: question_id, judge: "Failed")
         if let category_accuracy = currentInfo.accuracy(categoryID: question.category_id) {
-            currentInfo.accuracy_for_category[question_id] = category_accuracy
+            currentInfo.accuracy_for_category![question_id] = category_accuracy
         }
         ScreeningDataManager.instance.save()
         prepareZeroButton()
@@ -243,10 +243,10 @@ class ButtonsVC: UIViewController {
             promptPopup?.presentPointingAtView(prompt_Button, containerView: view, animated: true)
             
             if let info = ScreeningDataManager.instance.currentInfo() {
-                if info.num_of_prompt_shown[question_id] == nil {
-                    info.num_of_prompt_shown[question_id] = 0
+                if info.num_of_prompt_shown![question_id] == nil {
+                    info.num_of_prompt_shown![question_id] = 0
                 }
-                info.num_of_prompt_shown[question_id]! += 1
+                info.num_of_prompt_shown![question_id]! += 1
             }
             
             promptIsShown = true
@@ -284,7 +284,7 @@ class ButtonsVC: UIViewController {
         
         //  ; Calculate correct answer rate by category
         if let category_accuracy = info.accuracy(categoryID: question.category_id) {
-            info.accuracy_for_category[question.category_id] = category_accuracy
+            info.accuracy_for_category![question.category_id] = category_accuracy
         }
         
         ScreeningDataManager.instance.save()

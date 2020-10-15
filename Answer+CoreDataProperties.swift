@@ -2,7 +2,7 @@
 //  Answer+CoreDataProperties.swift
 //  OTS2
 //
-//  Created by Avisa Poshtkouhi on 9/19/20.
+//  Created by Avisa Poshtkouhi on 10/15/20.
 //  Copyright © 2020 Avisa Poshtkouhi. All rights reserved.
 //
 //
@@ -17,11 +17,11 @@ extension Answer {
         return NSFetchRequest<Answer>(entityName: "Answer")
     }
 
-    @NSManaged public var button: Array<Int>
-    @NSManaged public var id: NSNumber
-    @NSManaged public var memo: String
-    @NSManaged public var result: String
-    @NSManaged public var data: ScreeningData
+    @NSManaged public var button: Array<Int>?
+    @NSManaged public var id: NSNumber?
+    @NSManaged public var memo: String?
+    @NSManaged public var result: String?
+    @NSManaged public var data: ScreeningData?
 
 }
 

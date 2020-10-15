@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import CoreData
 
 class ScreenTableViewController: UITableViewController {
 
@@ -21,6 +22,7 @@ class ScreenTableViewController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
+//        ScreeningDataManager.instance.fetchResultController?.delegate = self
         addEditButton()
         tableView.separatorStyle = .none
         exitButton = navigationItem.leftBarButtonItem!
@@ -121,7 +123,7 @@ class ScreenTableViewController: UITableViewController {
             var id_to_Erase = [String]()
 
             for indexPath in selectedRows {
-                id_to_Erase.append(data[indexPath.row].id)
+                id_to_Erase.append(data[indexPath.row].id!)
             }
 
             for id in id_to_Erase {
@@ -135,8 +137,9 @@ class ScreenTableViewController: UITableViewController {
             tableView.reloadData()
         } else {
             // Erase everything
-            for data in ScreeningDataManager.instance.getData() {
-                ScreeningDataManager.instance.deleteRecord(identifier: data.id)
+            let getData = ScreeningDataManager.instance.getData()
+            for data in getData {
+                ScreeningDataManager.instance.deleteRecord(identifier: data.id!)
             }
 
             tableView.reloadData()
@@ -185,14 +188,14 @@ class ScreenTableViewController: UITableViewController {
         let grade = data.grade
         
         var name = ""
-        if family_name.isEmpty == true {
-            name = first_name
+        if family_name!.isEmpty == true {
+            name = first_name!
         } else {
-            name = first_name + " " + family_name
+            name = first_name! + " " + family_name!
         }
         
-        if grade.isEmpty != true {
-            cell.student_name_label.text = name + "-" + grade
+        if grade!.isEmpty != true {
+            cell.student_name_label.text = name + "-" + grade!
         } else {
             cell.student_name_label.text = name
         }
@@ -201,8 +204,8 @@ class ScreenTableViewController: UITableViewController {
         formatter.dateStyle = .medium
         formatter.timeStyle = .none
         
-        let date_of_birth = formatter.string(from: data.date_of_birth)
-        let screenDate = formatter.string(from: data.screening_date)
+        let date_of_birth = formatter.string(from: data.date_of_birth ?? Date())
+        let screenDate = formatter.string(from: data.screening_date ?? Date())
         
         cell.date_of_birth_Label.text = date_of_birth
         cell.screening_date_Label.text = screenDate
@@ -234,9 +237,9 @@ class ScreenTableViewController: UITableViewController {
             default:
                 cell.time_limit_imageView.image = UIImage(named: "unlimited")
                 break
-            }
-        
+        }
         return cell
+        
     }
     
 
@@ -249,7 +252,8 @@ class ScreenTableViewController: UITableViewController {
         if isEditing {
             updateButtonsToMatchTableState()
         } else {
-            load(id: ScreeningDataManager.instance.getData()[indexPath.row].id)
+            let getData = ScreeningDataManager.instance.getData()
+            load(id: getData[indexPath.row].id!)
         }
     }
     
@@ -338,3 +342,6 @@ class ScreenTableViewController: UITableViewController {
 }
 
 
+//extension ScreenTableViewController: NSFetchedResultsControllerDelegate {
+//    
+//}

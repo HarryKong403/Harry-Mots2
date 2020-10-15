@@ -71,8 +71,8 @@ class QuestionBaseVC: UIViewController {
                 var text = "It took \(durationText) until now. Estimated time is \(estimatedTime)."
 
                  //time limit
-                if info.time_limit.intValue < 999 {
-                    text += " Target time is \(info.time_limit) minutes."
+                if info.time_limit!.intValue < 999 {
+                    text += " Target time is \(String(describing: info.time_limit)) minutes."
                 }
                 Auxiliary.showMessage(title: "Halfway", body: text)
             }
@@ -209,7 +209,7 @@ extension QuestionBaseVC {
         //  ; Get the current button status
         if let answer = ScreeningDataManager.instance.currentInfo()?.find_answer_by_question_id(id: question_id) {
             var queue = Queue()
-            queue.items = answer.button
+            queue.items = answer.button!
 
             let id = sender.tag
             if let index = queue.items.firstIndex(of: id) {
@@ -236,10 +236,10 @@ extension QuestionBaseVC {
 
         if let answer = ScreeningDataManager.instance.currentInfo()?.find_answer_by_question_id(id: question.id) {
             // add checkmark
-            for each in answer.button {
+            for each in answer.button! {
                 if let button = self.view.viewWithTag(each) as? UIButton {
 
-                    if let checkmark = checkMarkFactory_.instance(), let index = answer.button.firstIndex(of: each) {
+                    if let checkmark = checkMarkFactory_.instance(), let index = answer.button!.firstIndex(of: each) {
                         checkmark.number = index + 1
                         checkmark.checked = true
                         checkmark.isOpaque = false

@@ -62,54 +62,55 @@ class StatisticsReportModel {
         if let data = data {
             return data
         } else {
-            return fetchFromCoreData()
+            return fetchFromCoreData()!
         }
     }
     
-    private func fetchFromCoreData() -> [ScreeningData] {
+    private func fetchFromCoreData() -> [ScreeningData]? {
+        return nil
         
-        let appDel = UIApplication.shared.delegate as! AppDelegate
-        let context = appDel.managedObjectContext
-        let screeingRequest = NSFetchRequest<NSFetchRequestResult>.init(entityName: "ScreeningData")
-        screeingRequest.returnsObjectsAsFaults = false
-        let entityDescription = NSEntityDescription.entity(forEntityName: "ScreeningData", in: context)
-        let fetchRequest = NSFetchRequest<NSFetchRequestResult>()
-        fetchRequest.entity = entityDescription
-        
-        var predicates = [NSPredicate]()
-        var p = NSPredicate(value: true)
-        
-        p = predicateDate(attribute: "screening_date", criterion: search_all_time_period, from: begin_time_period, to: end_time_period)
-        predicates.append(p)
-
-        p = predicateStudentName()
-        predicates.append(p)
-
-        p = stringPredicate(attribute: "specialist_name", criterion: search_all_clinicians_names, strings: clinician_names)
-        predicates.append(p)
-
-        p = stringPredicate(attribute: "teachers_name", criterion: search_all_teacher_names, strings: teacher_names)
-        predicates.append(p)
-
-        p = stringPredicate(attribute: "room", criterion: search_all_locations, strings: locations)
-        predicates.append(p)
-
-        p = predicateDate(attribute: "date_of_birth", criterion: search_all_date_of_birth, from: begin_of_birth_date, to: end_of_birth_date)
-        predicates.append(p)
-
-        p = stringPredicate(attribute: "grade", criterion: search_all_grades, strings: grades)
-        predicates.append(p)
-
-        p = stringPredicate(attribute: "native_language", criterion: search_all_native_language, strings: native_languages)
-        predicates.append(p)
-
-        p = stringPredicate(attribute: "ethnicity", criterion: search_all_ethnicities, strings: ethnicities)
-        predicates.append(p)
-        
-        let players = try! context.fetch(fetchRequest) as! [ScreeningData]
-        let gender_filtered = genderFilter(data: players)
-    
-        return dayOfTheDayFilter(data: gender_filtered)
+//        let appDel = UIApplication.shared.delegate as! AppDelegate
+//        let context = appDel.managedObjectContext
+//        let screeingRequest = NSFetchRequest<NSFetchRequestResult>.init(entityName: "ScreeningData")
+//        screeingRequest.returnsObjectsAsFaults = false
+//        let entityDescription = NSEntityDescription.entity(forEntityName: "ScreeningData", in: context)
+//        let fetchRequest = NSFetchRequest<NSFetchRequestResult>()
+//        fetchRequest.entity = entityDescription
+//
+//        var predicates = [NSPredicate]()
+//        var p = NSPredicate(value: true)
+//
+//        p = predicateDate(attribute: "screening_date", criterion: search_all_time_period, from: begin_time_period, to: end_time_period)
+//        predicates.append(p)
+//
+//        p = predicateStudentName()
+//        predicates.append(p)
+//
+//        p = stringPredicate(attribute: "specialist_name", criterion: search_all_clinicians_names, strings: clinician_names)
+//        predicates.append(p)
+//
+//        p = stringPredicate(attribute: "teachers_name", criterion: search_all_teacher_names, strings: teacher_names)
+//        predicates.append(p)
+//
+//        p = stringPredicate(attribute: "room", criterion: search_all_locations, strings: locations)
+//        predicates.append(p)
+//
+//        p = predicateDate(attribute: "date_of_birth", criterion: search_all_date_of_birth, from: begin_of_birth_date, to: end_of_birth_date)
+//        predicates.append(p)
+//
+//        p = stringPredicate(attribute: "grade", criterion: search_all_grades, strings: grades)
+//        predicates.append(p)
+//
+//        p = stringPredicate(attribute: "native_language", criterion: search_all_native_language, strings: native_languages)
+//        predicates.append(p)
+//
+//        p = stringPredicate(attribute: "ethnicity", criterion: search_all_ethnicities, strings: ethnicities)
+//        predicates.append(p)
+//
+//        let players = try! context.fetch(fetchRequest) as! [ScreeningData]
+//        let gender_filtered = genderFilter(data: players)
+//
+//        return dayOfTheDayFilter(data: gender_filtered)
     }
     
     private func predicateDate(attribute: String, criterion: Bool, from: Date, to: Date) -> NSPredicate {
@@ -179,7 +180,7 @@ class StatisticsReportModel {
         
         for each in data {
             
-            let date = each.screening_date.weekday
+            guard let date = each.screening_date?.weekday else { return []}
             if let weekDay = WeekDay(rawValue: date) {
                 if include_days.contains(weekDay) {
                     filteredDate.append(each)
@@ -194,12 +195,13 @@ class StatisticsReportModel {
         if search_all_time_period == false {
             var filteredData = [ScreeningData]()
             for each in data {
-                if begin_time_period <= each.screening_date && each.screening_date <= end_time_period {
+                if begin_time_period <= each.screening_date! && each.screening_date! <= end_time_period {
                     filteredData.append(each)
+                    
                 }
             }
             return filteredData
         }
         return data
     }
- }
+}

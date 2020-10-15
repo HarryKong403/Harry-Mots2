@@ -12,28 +12,28 @@ class StatisticsViewController: FormViewController {
     
     // MARK: - Properties
     var full_name_Dic = Dictionary<String, (firstname: String, lastname: String)>()
-    let data = ScreeningDataManager.instance.getData()
+    let data = [ScreeningData]()
     
     //MARK: - LifeCycle
     override func viewDidLoad() {
         super.viewDidLoad()
 
         navigationItem.title = "Statistics Report Generator"
-        
-        addCategory(data: data)
-        addSpan(data: data)
-        addTimePeriod(data: data)
-        addExclusiveDays(data: data)
-        addStudentsName(data: data)
-        addCliniciansName(data: data)
-        addTeachersName(data: data)
-        addLocation(data: data)
-        addAgeRange(data: data)
-        addGrade(data: data)
-        addNativeLanguage(data: data)
-        addEthnicity(data: data)
-        addGender(data: data)
-        addGraphGeneration(data: data)
+//        guard let data = ScreeningDataManager.instance.getData() else { return }
+//        addCategory(data: data)
+//        addSpan(data: data)
+//        addTimePeriod(data: data)
+//        addExclusiveDays(data: data)
+//        addStudentsName(data: data)
+//        addCliniciansName(data: data)
+//        addTeachersName(data: data)
+//        addLocation(data: data)
+//        addAgeRange(data: data)
+//        addGrade(data: data)
+//        addNativeLanguage(data: data)
+//        addEthnicity(data: data)
+//        addGender(data: data)
+//        addGraphGeneration(data: data)
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -48,6 +48,9 @@ class StatisticsViewController: FormViewController {
     
     // MARK: - Navigation
     @IBAction func generateReport(sender: UIBarButtonItem) {
+        
+        let data = ScreeningDataManager.instance.getData()
+
         if data.isEmpty {
             Auxiliary.showMessage(title: "Error", body: "Recent screening data is needed to generate a report.")
         } else {

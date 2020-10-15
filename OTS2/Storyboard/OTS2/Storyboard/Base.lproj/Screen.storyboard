@@ -408,7 +408,7 @@
             </objects>
             <point key="canvasLocation" x="3611.7187499999995" y="-56.222547584187403"/>
         </scene>
-        <!--Category SelectionVC-->
+        <!--Select Screening Categories-->
         <scene sceneID="jf7-6a-j6i">
             <objects>
                 <tableViewController storyboardIdentifier="CategorySelectionVC" id="wmb-X4-ni4" customClass="CategorySelectionVC" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
@@ -464,7 +464,13 @@
                             <outlet property="delegate" destination="wmb-X4-ni4" id="zzz-r5-SNq"/>
                         </connections>
                     </tableView>
-                    <navigationItem key="navigationItem" id="f7I-gM-yOE"/>
+                    <navigationItem key="navigationItem" title="Select Screening Categories" id="f7I-gM-yOE">
+                        <barButtonItem key="rightBarButtonItem" title="next" id="lMl-HN-cmK">
+                            <connections>
+                                <action selector="nextButton_Pressed:" destination="wmb-X4-ni4" id="AN5-XT-CGK"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="4As-EC-jqz" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -491,7 +497,7 @@
     </scenes>
     <inferredMetricsTieBreakers>
         <segue reference="7AM-Kt-VUw"/>
-        <segue reference="YXD-Wq-vUx"/>
+        <segue reference="trP-9c-A1o"/>
     </inferredMetricsTieBreakers>
     <resources>
         <image name="10min" width="417" height="417"/>

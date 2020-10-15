@@ -50,7 +50,7 @@ class MainScreenTabBarController: UITabBarController {
 
         //Extract Screening Data from User Data
         if let screening_data = ScreeningDataManager.instance.load(id: id) {
-            for answer in screening_data.answers {
+            for answer in screening_data.answers! {
                 if answer is Answer {
                     let a = answer as! Answer
                     selected_questions.append(a.id as! Int)
