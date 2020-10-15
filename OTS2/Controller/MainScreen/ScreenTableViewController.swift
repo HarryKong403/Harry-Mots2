@@ -33,7 +33,6 @@ class ScreenTableViewController: UITableViewController {
         ScreeningDataManager.instance.save()
         sort_kind()
         updateButtonsToMatchTableState()
-        
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -279,6 +278,7 @@ class ScreenTableViewController: UITableViewController {
     }
  
     fileprivate func sort_kind() {
+        
         let sortKind = SortInLoadingScreen().value
         
         switch (sortKind) {

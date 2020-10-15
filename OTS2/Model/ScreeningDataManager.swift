@@ -96,14 +96,15 @@ final class ScreeningDataManager {
     var sortType: sortBy = sortBy.dates
 
     func getData() -> [ScreeningData] {
+        
         let request = NSFetchRequest<NSFetchRequestResult>(entityName: "ScreeningData")
         request.returnsObjectsAsFaults = false
         let sortDescriptor = NSSortDescriptor(key: sortType.rawValue, ascending: false)
         request.sortDescriptors = [sortDescriptor]
 
-        let data = (try? context.fetch(request)) as! [ScreeningData]?
+        guard let data = try? context.fetch(request) as? [ScreeningData] else { return [] }
 
-        return data!
+        return data
     }
 
 

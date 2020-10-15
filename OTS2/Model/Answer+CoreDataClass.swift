@@ -14,15 +14,15 @@ import UIKit
 
 public class Answer: NSManagedObject {
     
-    static func create() -> Answer
+    static func create() -> Answer?
     {
         let appDel = UIApplication.shared.delegate as! AppDelegate
         let context = appDel.managedObjectContext
         let screeningRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "Answer")
         screeningRequest.returnsObjectsAsFaults = false
         
-        let entity = NSEntityDescription.entity(forEntityName: "Answer", in: context)
-        let answer = Answer(entity: entity!, insertInto: context)
+        guard let entity = NSEntityDescription.entity(forEntityName: "Answer", in: context) else { return .none }
+        let answer = Answer(entity: entity, insertInto: context)
         
         answer.id = 0
         answer.memo = ""

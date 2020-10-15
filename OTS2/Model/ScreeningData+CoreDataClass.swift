@@ -11,7 +11,6 @@ import Foundation
 import CoreData
 import UIKit
 
-
 public class ScreeningData: NSManagedObject {
     
     func initialize() {

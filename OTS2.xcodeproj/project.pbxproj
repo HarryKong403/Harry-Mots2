@@ -80,7 +80,6 @@
 		8B77F4672517E4B700AECF05 /* StatisticsReportModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B77F4662517E4B700AECF05 /* StatisticsReportModel.swift */; };
 		8B77F46A2517F66F00AECF05 /* DateExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B77F4692517F66F00AECF05 /* DateExtension.swift */; };
 		8B77F46E251807E800AECF05 /* StatisticsReportComposer+Calc.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B77F46D251807E800AECF05 /* StatisticsReportComposer+Calc.swift */; };
-		8B7910C0251ABDEB00C92E16 /* ScreeningCategoriesTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7910BF251ABDEB00C92E16 /* ScreeningCategoriesTableViewController.swift */; };
 		8B7D75C92527A9920095CE5D /* Question3VC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7D75C82527A9920095CE5D /* Question3VC.swift */; };
 		8B7D76C12527C20C0095CE5D /* AutoRecorderNoticeController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7D76C02527C20C0095CE5D /* AutoRecorderNoticeController.swift */; };
 		8B7D76C52527CBEB0095CE5D /* TableViewDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7D76C42527CBEB0095CE5D /* TableViewDataSource.swift */; };
@@ -103,6 +102,8 @@
 		8B92A9EC251432CF0065322F /* SignupViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B92A9EB251432CF0065322F /* SignupViewController.swift */; };
 		8B92AA702514698D0065322F /* Validate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B92AA6F2514698D0065322F /* Validate.swift */; };
 		8B92AA7325146A3E0065322F /* Auxiliary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B92AA7225146A3E0065322F /* Auxiliary.swift */; };
+		8B981813253804E7009F2C8B /* CategoryViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B981812253804E7009F2C8B /* CategoryViewCell.swift */; };
+		8B981818253805EA009F2C8B /* CategorySelectionVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B981817253805EA009F2C8B /* CategorySelectionVC.swift */; };
 		8B9E0B7E25204601005C13FD /* Profile.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B9E0B7C25204601005C13FD /* Profile.storyboard */; };
 		8B9E0B85252047C7005C13FD /* Overview.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B9E0B83252047C7005C13FD /* Overview.storyboard */; };
 		8B9E0B8E25204971005C13FD /* AudioList.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B9E0B8C25204971005C13FD /* AudioList.storyboard */; };
@@ -216,7 +217,6 @@
 		8B77F4662517E4B700AECF05 /* StatisticsReportModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsReportModel.swift; sourceTree = "<group>"; };
 		8B77F4692517F66F00AECF05 /* DateExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateExtension.swift; sourceTree = "<group>"; };
 		8B77F46D251807E800AECF05 /* StatisticsReportComposer+Calc.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatisticsReportComposer+Calc.swift"; sourceTree = "<group>"; };
-		8B7910BF251ABDEB00C92E16 /* ScreeningCategoriesTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningCategoriesTableViewController.swift; sourceTree = "<group>"; };
 		8B7D75C82527A9920095CE5D /* Question3VC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Question3VC.swift; sourceTree = "<group>"; };
 		8B7D76C02527C20C0095CE5D /* AutoRecorderNoticeController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoRecorderNoticeController.swift; sourceTree = "<group>"; };
 		8B7D76C42527CBEB0095CE5D /* TableViewDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableViewDataSource.swift; sourceTree = "<group>"; };
@@ -239,6 +239,8 @@
 		8B92A9EB251432CF0065322F /* SignupViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignupViewController.swift; sourceTree = "<group>"; };
 		8B92AA6F2514698D0065322F /* Validate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Validate.swift; sourceTree = "<group>"; };
 		8B92AA7225146A3E0065322F /* Auxiliary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Auxiliary.swift; sourceTree = "<group>"; };
+		8B981812253804E7009F2C8B /* CategoryViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryViewCell.swift; sourceTree = "<group>"; };
+		8B981817253805EA009F2C8B /* CategorySelectionVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategorySelectionVC.swift; sourceTree = "<group>"; };
 		8B9E0B7D25204601005C13FD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Profile.storyboard; sourceTree = "<group>"; };
 		8B9E0B84252047C7005C13FD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Overview.storyboard; sourceTree = "<group>"; };
 		8B9E0B8D25204971005C13FD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/AudioList.storyboard; sourceTree = "<group>"; };
@@ -385,7 +387,7 @@
 				8B869E3325242738000670AF /* ScreenTableViewController.swift */,
 				8B7788FE251A84EC00CC9DDC /* AgeRangeViewController.swift */,
 				8B778901251A8D2900CC9DDC /* SelectTimeLimitViewController.swift */,
-				8B7910BF251ABDEB00C92E16 /* ScreeningCategoriesTableViewController.swift */,
+				8B981817253805EA009F2C8B /* CategorySelectionVC.swift */,
 				8B80E350251E76700052E2FF /* MainScreenTabBarController.swift */,
 				8B80E355251EB2590052E2FF /* ProfileTableViewController.swift */,
 				8B80E358251EC0350052E2FF /* OverviewController.swift */,
@@ -517,10 +519,19 @@
 		8B77C800250A954B0067F649 /* View */ = {
 			isa = PBXGroup;
 			children = (
+				8B9818112538049B009F2C8B /* Screen */,
 				8B75FB7525264F2A008FAB39 /* Paging */,
 				8B75FB7625264F40008FAB39 /* Settings */,
 			);
 			path = View;
+			sourceTree = "<group>";
+		};
+		8B9818112538049B009F2C8B /* Screen */ = {
+			isa = PBXGroup;
+			children = (
+				8B981812253804E7009F2C8B /* CategoryViewCell.swift */,
+			);
+			path = Screen;
 			sourceTree = "<group>";
 		};
 		8B9E9C83251402E400BF5C92 /* HTML */ = {
@@ -728,6 +739,7 @@
 				8BBCAD99251982FC007F2AF2 /*  StatisticsReportComposer+EthnicityGraph.swift in Sources */,
 				8B75FB91252687D9008FAB39 /* NoteVC.swift in Sources */,
 				8B92A9DE25142C7D0065322F /* GlobalSettings.swift in Sources */,
+				8B981818253805EA009F2C8B /* CategorySelectionVC.swift in Sources */,
 				8B77F4642517E25D00AECF05 /* StatisticsReportComposer.swift in Sources */,
 				8B6AE52D25311DBC0003B2A4 /* Question6VC.swift in Sources */,
 				8B80E359251EC0350052E2FF /* OverviewController.swift in Sources */,
@@ -756,6 +768,7 @@
 				8B75FB8B252675AC008FAB39 /* VoiceRecorder.swift in Sources */,
 				8BBCAD9F25198426007F2AF2 /* StatisticsReportComposer+Numbers.swift in Sources */,
 				8B77C80C250AAF0D0067F649 /* MP4ViewController.swift in Sources */,
+				8B981813253804E7009F2C8B /* CategoryViewCell.swift in Sources */,
 				8B75FB9E2526C64C008FAB39 /* CongratulationsVC.swift in Sources */,
 				8B869E3425242738000670AF /* ScreenTableViewController.swift in Sources */,
 				8B250FAE2515D284006F0DFB /* GraphTitles.swift in Sources */,
@@ -796,7 +809,6 @@
 				8B7D76C12527C20C0095CE5D /* AutoRecorderNoticeController.swift in Sources */,
 				8BBCAD962519821B007F2AF2 /* StatisticsReportComposer+IntelligibilityLevel.swift in Sources */,
 				8B75FB7B25264FDD008FAB39 /* SwiftPopTipView.swift in Sources */,
-				8B7910C0251ABDEB00C92E16 /* ScreeningCategoriesTableViewController.swift in Sources */,
 				8B1E589225327A5E00CDCCA2 /* Slps2_Plist.swift in Sources */,
 				8BABDEBD250ED5C9002D5B01 /* Extensions.swift in Sources */,
 				8B77C7E9250A94900067F649 /* SceneDelegate.swift in Sources */,
@@ -948,6 +960,7 @@
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = "";
 			};
 			name = Debug;
 		};
@@ -1002,6 +1015,7 @@
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = "";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
