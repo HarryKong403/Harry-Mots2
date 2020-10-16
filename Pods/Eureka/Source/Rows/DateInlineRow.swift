@@ -36,7 +36,7 @@ extension DatePickerRowProtocol {
     func configurePickerStyle(_ cell: DatePickerCell, _ mode: UIDatePicker.Mode = .dateAndTime) {
         cell.datePicker.datePickerMode = mode
         if #available(iOS 14.0, *) {
-            cell.datePicker.preferredDatePickerStyle = .inline
+            cell.datePicker.preferredDatePickerStyle = .wheels
             cell.datePicker.preferredDatePickerStyle = .wheels
         }
         else if #available(iOS 13.4, *) {

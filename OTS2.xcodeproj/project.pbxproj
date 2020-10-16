@@ -136,6 +136,7 @@
 		8BBCAD99251982FC007F2AF2 /*  StatisticsReportComposer+EthnicityGraph.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BBCAD98251982FC007F2AF2 /*  StatisticsReportComposer+EthnicityGraph.swift */; };
 		8BBCAD9C251983C4007F2AF2 /* StatisticsReportComposer+AverageScore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BBCAD9B251983C4007F2AF2 /* StatisticsReportComposer+AverageScore.swift */; };
 		8BBCAD9F25198426007F2AF2 /* StatisticsReportComposer+Numbers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BBCAD9E25198426007F2AF2 /* StatisticsReportComposer+Numbers.swift */; };
+		8BCF39BC253A0ED200657FE9 /* ScreenDataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BCF39BB253A0ED200657FE9 /* ScreenDataManager.swift */; };
 		8BD2FB1D252500AC00806ADD /* Screening.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8BD2FB1B252500AC00806ADD /* Screening.storyboard */; };
 /* End PBXBuildFile section */
 
@@ -272,6 +273,7 @@
 		8BBCAD98251982FC007F2AF2 /*  StatisticsReportComposer+EthnicityGraph.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = " StatisticsReportComposer+EthnicityGraph.swift"; sourceTree = "<group>"; };
 		8BBCAD9B251983C4007F2AF2 /* StatisticsReportComposer+AverageScore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatisticsReportComposer+AverageScore.swift"; sourceTree = "<group>"; };
 		8BBCAD9E25198426007F2AF2 /* StatisticsReportComposer+Numbers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatisticsReportComposer+Numbers.swift"; sourceTree = "<group>"; };
+		8BCF39BB253A0ED200657FE9 /* ScreenDataManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenDataManager.swift; sourceTree = "<group>"; };
 		8BD2FB1C252500AC00806ADD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Screening.storyboard; sourceTree = "<group>"; };
 		B6739745DF7EC08099544673 /* Pods_OTS2.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_OTS2.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		D563B7E2FC4F274D5952B2A1 /* Pods-OTS2.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OTS2.debug.xcconfig"; path = "Target Support Files/Pods-OTS2/Pods-OTS2.debug.xcconfig"; sourceTree = "<group>"; };
@@ -501,6 +503,7 @@
 				8B96BF7F253903C300B53224 /* Answer+CoreDataProperties.swift */,
 				8B96BF80253903C300B53224 /* ScreeningData+CoreDataClass.swift */,
 				8B96BF81253903C300B53224 /* ScreeningData+CoreDataProperties.swift */,
+				8BCF39BB253A0ED200657FE9 /* ScreenDataManager.swift */,
 				8BA26D1F250C0E5D009598CC /* SoundManager.swift */,
 				8BA26D21250C0EF6009598CC /* Queue.swift */,
 				8B71A720250D56B100FA1CF2 /* Constants.swift */,
@@ -764,6 +767,7 @@
 				8B96BF83253903C300B53224 /* Answer+CoreDataProperties.swift in Sources */,
 				8B250FA52515C933006F0DFB /* StatisticsViewController+Row.swift in Sources */,
 				8B778902251A8D2900CC9DDC /* SelectTimeLimitViewController.swift in Sources */,
+				8BCF39BC253A0ED200657FE9 /* ScreenDataManager.swift in Sources */,
 				8B75FB8B252675AC008FAB39 /* VoiceRecorder.swift in Sources */,
 				8BBCAD9F25198426007F2AF2 /* StatisticsReportComposer+Numbers.swift in Sources */,
 				8B77C80C250AAF0D0067F649 /* MP4ViewController.swift in Sources */,
