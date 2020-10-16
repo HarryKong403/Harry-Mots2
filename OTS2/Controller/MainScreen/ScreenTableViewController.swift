@@ -144,6 +144,19 @@ class ScreenTableViewController: UITableViewController {
         
         return UITableView.automaticDimension
     }
+    
+    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        guard let categoryId = categories?[indexPath.row].id else { return }
+        load(id: categoryId)
+    }
+    
+    private func load(id: String) {
+        
+        let next = MainScreenTabBarController()
+        next.modalPresentationStyle = .fullScreen
+        next.load(id: id)
+        present(next, animated: true, completion: nil)
+    }
 
     // MARK: - Actions
     

@@ -147,7 +147,7 @@ class ScreeningDataManager {
     
     func currentInfo() -> ScreeningData? {
         
-//        assert(info != nil, "Screening Info")
+        assert(info != nil, "Screening Info")
         return info
     }
     

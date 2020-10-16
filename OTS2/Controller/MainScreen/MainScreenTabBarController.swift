@@ -47,21 +47,23 @@ class MainScreenTabBarController: UITabBarController {
 
         // Extract Question [] from ScreeningData, extract ID and put it in an array
         var selected_questions = [Int]()
-
+        
         //Extract Screening Data from User Data
         if let screening_data = ScreeningDataManager.instance.load(id: id) {
-            for answer in screening_data.answers! {
-                if answer is Answer {
-                    let a = answer as! Answer
-                    selected_questions.append(a.id as! Int)
+            if let answers = screening_data.answers {
+                for answer in answers {
+                    if answer is Answer {
+                        let a = answer as! Answer
+                        selected_questions.append(a.id as! Int)
+                    }
                 }
             }
-
+            
             selected_questions = selected_questions.sorted()
-
+            
             // Put the array in Database and create a read method in Database
             Database.instance.load_questions_by_id(selectedQuestionIDs: selected_questions)
-
+            
         }
     }
     
@@ -80,6 +82,28 @@ extension UIImage {
 
         let scaledImage = UIGraphicsGetImageFromCurrentImageContext()
         return scaledImage!
+    }
+    
+    
+    func load(id: String) {
+        
+        var selected_questions = [Int]()
+        
+        if let screening_data = ScreeningDataManager.instance.load(id: id) {
+            if let answers = screening_data.answers {
+                for answer in answers {
+                    if answer is Answer {
+                        let a = answer as! Answer
+                        selected_questions.append(a.id as! Int)
+                    }
+                }
+            }
+            
+            selected_questions = selected_questions.sorted()
+            
+            Database.instance.load_questions_by_id(selectedQuestionIDs: selected_questions)
+            
+        }
     }
 
 }
