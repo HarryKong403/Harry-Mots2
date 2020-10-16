@@ -78,7 +78,7 @@ class Question7VC: QuestionBaseVC {
     
     fileprivate let goBackButton: UIButton = {
         let button = UIButton(type: .system)
-        button.setImage(#imageLiteral(resourceName: "GoBack"), for: .normal)
+        button.setImage(#imageLiteral(resourceName: "GoBack").withRenderingMode(.alwaysOriginal), for: .normal)
         button.translatesAutoresizingMaskIntoConstraints = false
         button.widthAnchor.constraint(equalToConstant: 100).isActive = true
         button.heightAnchor.constraint(equalToConstant: 100).isActive = true
@@ -194,7 +194,7 @@ class Question7VC: QuestionBaseVC {
         
         NSLayoutConstraint.activate([
             hiddenButton.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            hiddenButton.topAnchor.constraint(equalTo: view.topAnchor, constant: 200),
+            hiddenButton.topAnchor.constraint(equalTo: view.topAnchor, constant: 300),
             subscriptionButton.topAnchor.constraint(equalTo: imageView7.topAnchor),
             subscriptionButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
             omissionButton.topAnchor.constraint(equalTo: subscriptionButton.bottomAnchor, constant: 30),
@@ -204,7 +204,7 @@ class Question7VC: QuestionBaseVC {
             tapButton.topAnchor.constraint(equalTo: imageView7.bottomAnchor, constant: 12),
             tapButton.centerXAnchor.constraint(equalTo: imageView7.centerXAnchor),
             goBackButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -12),
-            goBackButton.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: 12),
+            goBackButton.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -12),
             wordLabel.topAnchor.constraint(equalTo: tapButton.bottomAnchor, constant: 8),
             wordLabel.centerXAnchor.constraint(equalTo: tapButton.centerXAnchor)
         ])
@@ -258,6 +258,7 @@ class Question7VC: QuestionBaseVC {
             hiddenButton.isHidden = false
             hiddenImageView.isHidden = true
             goBackButton.isHidden = true
+            imageView7.isHidden = false
         }
     }
     
@@ -272,6 +273,7 @@ class Question7VC: QuestionBaseVC {
         for i in [2, 3, 4] {
             if let button = self.view.viewWithTag(i) as? UIButton {
                 button.isHidden = true
+                imageView7.isHidden = true
             }
         }
         
