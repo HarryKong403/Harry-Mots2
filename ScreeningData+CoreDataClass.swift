@@ -63,8 +63,11 @@ public class ScreeningData: NSManagedObject {
     
     // Updated correct answer rate by category
     func updateAccuracyForCategory() {
+        
         Database.instance.loadAllQuestions()
+        
         let questions = Database.instance.rspQuestions + Database.instance.grammarticalQuestions + Database.instance.articulationQuestions
+        
         var category_set = Set<Int>()
         
         questions.forEach{
@@ -80,7 +83,9 @@ public class ScreeningData: NSManagedObject {
     func updateAccuracyForCategoryIfNeeded()
     {
         Database.instance.loadAllQuestions()
+        
         let questions = Database.instance.rspQuestions + Database.instance.grammarticalQuestions + Database.instance.articulationQuestions
+        
         var category_set = Set<Int>()
         
         questions.forEach{

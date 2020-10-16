@@ -10,8 +10,6 @@ import UIKit
 import CoreData
 
 class ScreenTableViewController: UITableViewController {
-
-
     
     // MARK: - Properties
     var categories: [ScreeningData]?

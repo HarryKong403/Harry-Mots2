@@ -30,6 +30,16 @@ class CategorySelectionVC: UITableViewController {
     override func numberOfSections(in tableView: UITableView) -> Int {
         return 1
     }
+    
+    override func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+        let view = UIView()
+        view.backgroundColor = #colorLiteral(red: 0.9999126792, green: 1, blue: 0.9998814464, alpha: 1)
+        return view
+    }
+    
+    override func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+        return 35
+    }
 
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return categories.count
@@ -67,7 +77,7 @@ class CategorySelectionVC: UITableViewController {
                 answer.id = question.id as NSNumber
                 
                 info.addAnswer(answer: answer)
-                //            }
+            
                 // This is where the selected age and time limit values are saved
                 info.target_age = Database.instance.target_age as NSNumber
                 info.time_limit = Database.instance.time_limit as NSNumber
