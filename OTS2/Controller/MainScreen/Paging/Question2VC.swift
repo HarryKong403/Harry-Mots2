@@ -131,6 +131,7 @@ class VC2Buttons : UIButton {
         self.imageView?.contentMode = .scaleAspectFit
         self.widthAnchor.constraint(equalToConstant: width).isActive = true
         self.heightAnchor.constraint(equalToConstant: width).isActive = true
+        self.titleLabel?.textAlignment = .center
     }
     
     required init?(coder: NSCoder) {

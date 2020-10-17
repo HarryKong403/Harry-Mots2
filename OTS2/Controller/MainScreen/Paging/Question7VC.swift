@@ -24,7 +24,7 @@ class Question7VC: QuestionBaseVC {
     
     fileprivate let imageView7: UIImageView = {
         let imageView = UIImageView()
-        imageView.contentMode = .scaleAspectFill
+        imageView.contentMode = .scaleAspectFit
         imageView.translatesAutoresizingMaskIntoConstraints = false
         imageView.widthAnchor.constraint(equalToConstant: 400).isActive = true
         imageView.heightAnchor.constraint(equalToConstant: 400).isActive = true
@@ -39,7 +39,6 @@ class Question7VC: QuestionBaseVC {
     
     fileprivate let distortionButton = Button7VC(frame: .zero, title: "Distorstion", tagButton: 4)
     
-    fileprivate let tapButton = Button7VC(frame: .zero, title: "Tap here to show picture only",sizeFont: 8, tagButton: 0)
     
     fileprivate let goBackButton: UIButton = {
         let button = UIButton(type: .system)
@@ -143,7 +142,7 @@ class Question7VC: QuestionBaseVC {
         NSLayoutConstraint.activate([
             hiddenImageView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             hiddenImageView.centerYAnchor.constraint(equalTo: view.centerYAnchor),
-            imageView7.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            imageView7.centerXAnchor.constraint(equalTo: upperContainerView.centerXAnchor),
             imageView7.centerYAnchor.constraint(equalTo: view.centerYAnchor)
         ])
     }
@@ -153,25 +152,23 @@ class Question7VC: QuestionBaseVC {
         view.addSubview(subscriptionButton)
         view.addSubview(omissionButton)
         view.addSubview(distortionButton)
-        view.addSubview(tapButton)
         view.addSubview(goBackButton)
         view.addSubview(wordLabel)
         
         NSLayoutConstraint.activate([
             hiddenButton.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            hiddenButton.topAnchor.constraint(equalTo: view.topAnchor, constant: 300),
+            hiddenButton.topAnchor.constraint(equalTo: upperContainerView.bottomAnchor, constant: 8),
+            hiddenButton.bottomAnchor.constraint(equalTo: imageView7.topAnchor, constant: -8),
             subscriptionButton.topAnchor.constraint(equalTo: imageView7.topAnchor),
             subscriptionButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
             omissionButton.topAnchor.constraint(equalTo: subscriptionButton.bottomAnchor, constant: 30),
             omissionButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
             distortionButton.topAnchor.constraint(equalTo: omissionButton.bottomAnchor, constant: 30),
             distortionButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-            tapButton.topAnchor.constraint(equalTo: imageView7.bottomAnchor, constant: 12),
-            tapButton.centerXAnchor.constraint(equalTo: imageView7.centerXAnchor),
             goBackButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -12),
             goBackButton.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -12),
-            wordLabel.topAnchor.constraint(equalTo: tapButton.bottomAnchor, constant: 8),
-            wordLabel.centerXAnchor.constraint(equalTo: tapButton.centerXAnchor)
+            wordLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 12),
+            wordLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -12)
         ])
         
         goBackButton.isHidden = true
@@ -186,6 +183,7 @@ class Question7VC: QuestionBaseVC {
         bottomContainerView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(bottomContainerView)
         NSLayoutConstraint.activate([
+            bottomContainerView.topAnchor.constraint(equalTo: wordLabel.bottomAnchor, constant: 0),
             bottomContainerView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
             bottomContainerView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
             bottomContainerView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: 0),

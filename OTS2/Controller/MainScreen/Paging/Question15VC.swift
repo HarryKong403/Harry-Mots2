@@ -16,9 +16,8 @@ class Question15VC: QuestionBaseVC {
     fileprivate let imageView15: UIImageView = {
         let imageView = UIImageView()
         imageView.contentMode = .scaleAspectFill
-        imageView.backgroundColor = .systemBlue
         imageView.translatesAutoresizingMaskIntoConstraints = false
-        imageView.widthAnchor.constraint(equalToConstant: 700).isActive = true
+        imageView.widthAnchor.constraint(equalToConstant: 400).isActive = true
         imageView.heightAnchor.constraint(equalToConstant: 400).isActive = true
         return imageView
     }()
@@ -26,10 +25,9 @@ class Question15VC: QuestionBaseVC {
     fileprivate let hiddenImageView: UIImageView = {
         let imageView = UIImageView()
         imageView.contentMode = .scaleAspectFill
-        imageView.backgroundColor = .systemBlue
         imageView.translatesAutoresizingMaskIntoConstraints = false
         imageView.widthAnchor.constraint(equalToConstant: 700).isActive = true
-        imageView.heightAnchor.constraint(equalToConstant: 400).isActive = true
+        imageView.heightAnchor.constraint(equalToConstant: 700).isActive = true
         return imageView
     }()
     
@@ -37,6 +35,7 @@ class Question15VC: QuestionBaseVC {
     fileprivate let button2 = VC2Buttons(frame: .zero, tag: 2, width: 130)
     fileprivate let button3 = VC2Buttons(frame: .zero, tag: 3, width: 130)
     fileprivate let button4 = VC2Buttons(frame: .zero, tag: 4, width: 130)
+    fileprivate let button5 = VC2Buttons(frame: .zero, tag: 5, width: 130)
     fileprivate let tapButton = Button7VC(frame: .zero, title: "Show picture only", sizeFont: 14, tagButton: 0)
     fileprivate let goBackButton: UIButton = {
        let button = UIButton()
@@ -115,7 +114,8 @@ class Question15VC: QuestionBaseVC {
             button1,
             button2,
             button3,
-            button4
+            button4,
+            button5
         ], axis: .horizontal, spacing: 0, alignment: .center, distribution: .fillEqually)
         
         view.addSubview(horizontalStack)
