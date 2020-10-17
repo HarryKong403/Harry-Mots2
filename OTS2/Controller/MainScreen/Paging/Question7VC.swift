@@ -31,7 +31,7 @@ class Question7VC: QuestionBaseVC {
         return imageView
     }()
     
-    fileprivate let hiddenButton = Button7VC(frame: .zero, title: "Hidden", tagButton: 0)
+    fileprivate let hiddenButton = Button7VC(frame: .zero, title: "Show Picture", tagButton: 0)
     
     fileprivate let subscriptionButton = Button7VC(frame: .zero, title: "Subscription", tagButton: 2)
     
