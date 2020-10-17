@@ -13,17 +13,70 @@ class Question12VC: QuestionBaseVC {
     // MARK: - properties
     fileprivate let upperContainerView = UIView()
     fileprivate let bottomContainerView = UIView()
+    fileprivate let wordLabel: UILabel = {
+        let label = UILabel()
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.font = UIFont.systemFont(ofSize: 65, weight: .medium)
+        label.textAlignment = .center
+        return label
+    }()
+    
+    fileprivate let button1 = Button7VC(frame: .zero, title: "1", tagButton: 1)
+    fileprivate let button2 = Button7VC(frame: .zero, title: "2", tagButton: 2)
+    fileprivate let button3 = Button7VC(frame: .zero, title: "3", tagButton: 3)
+    fileprivate let button4 = Button7VC(frame: .zero, title: "4", tagButton: 4)
+    fileprivate let button5 = Button7VC(frame: .zero, title: "5", tagButton: 5)
+    fileprivate let button6 = Button7VC(frame: .zero, title: "6", tagButton: 6)
+    fileprivate let button7 = Button7VC(frame: .zero, title: "7", tagButton: 7)
+    fileprivate let button8 = Button7VC(frame: .zero, title: "8", tagButton: 8)
+    fileprivate let button9 = Button7VC(frame: .zero, title: "9", tagButton: 9)
+    
+    fileprivate var horizontalStack = UIStackView()
     
     // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        checkMarkFactory_ = CheckMarkXFactory()
+
         setupUpperContainerView()
+        setupLabel()
+        setupButtons()
         setupBottomContainerView()
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        
+        var numbers:[String] = [String]()
+
+        switch(question.image) {
+        case "four":
+            numbers.append(random())
+            numbers.append(random())
+            numbers.append(random())
+            numbers.append(random())
+        case "five":
+            numbers.append(random())
+            numbers.append(random())
+            numbers.append(random())
+            numbers.append(random())
+            numbers.append(random())
+        default:
+            numbers.append(random())
+            numbers.append(random())
+            numbers.append(random())
+            numbers.append(random())
+            numbers.append(random())
+            numbers.append(random())
+        }
+
+        let string:String = numbers.joined(separator: " - ")
+        wordLabel.text = "\(string)"
+        textview?.tts_script2 = "\(string)"
+        
+        loadButtons(num_of_buttons: 9)
+
     }
     
     // MARK: - Setup UI
@@ -53,11 +106,44 @@ class Question12VC: QuestionBaseVC {
         instructionVC.didMove(toParent: self)
     }
     
+    fileprivate func setupLabel() {
+        
+        view.addSubview(wordLabel)
+        NSLayoutConstraint.activate([
+            wordLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            wordLabel.centerYAnchor.constraint(equalTo: view.centerYAnchor)
+        ])
+    }
+    
+    fileprivate func setupButtons() {
+        
+        horizontalStack = UIStackView(arrangedSubviews: [
+            button1,
+            button2,
+            button3,
+            button4,
+            button5,
+            button6,
+            button7,
+            button8,
+            button9
+        ], axis: .horizontal, spacing: 0, alignment: .center, distribution: .fillEqually)
+        
+        view.addSubview(horizontalStack)
+        
+        horizontalStack.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            horizontalStack.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 12),
+            horizontalStack.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -12)
+        ])
+    }
+    
     fileprivate func setupBottomContainerView() {
         
         bottomContainerView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(bottomContainerView)
         NSLayoutConstraint.activate([
+            bottomContainerView.topAnchor.constraint(equalTo: horizontalStack.bottomAnchor),
             bottomContainerView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
             bottomContainerView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
             bottomContainerView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: 0),
@@ -79,5 +165,9 @@ class Question12VC: QuestionBaseVC {
         buttonsVC.didMove(toParent: self)
     }
     
+    // MARK: - Random Questions
+    func random() -> String {
+        return String(arc4random_uniform(9) + 1)
+    }
     
 }
