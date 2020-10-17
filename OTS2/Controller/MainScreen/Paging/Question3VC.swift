@@ -21,7 +21,6 @@ class Question3VC: QuestionBaseVC {
     fileprivate var imageView3: UIImageView = {
         var imageView = UIImageView()
         imageView.contentMode = .scaleAspectFill
-        imageView.backgroundColor = .systemIndigo
         imageView.translatesAutoresizingMaskIntoConstraints = false
         imageView.widthAnchor.constraint(equalToConstant: 315).isActive = true
         imageView.heightAnchor.constraint(equalToConstant: 315).isActive = true

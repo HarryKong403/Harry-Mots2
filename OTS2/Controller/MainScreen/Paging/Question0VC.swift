@@ -16,7 +16,6 @@ class Question0VC: QuestionBaseVC {
     fileprivate let imageView0: UIImageView = {
         let imageView = UIImageView()
         imageView.contentMode = .scaleAspectFit
-        imageView.backgroundColor = .systemYellow
         imageView.translatesAutoresizingMaskIntoConstraints = false
         return imageView
     }()

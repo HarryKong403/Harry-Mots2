@@ -31,50 +31,15 @@ class Question7VC: QuestionBaseVC {
         return imageView
     }()
     
-    fileprivate let hiddenButton: UIButton = {
-        let button = UIButton(type: .system)
-        button.setTitle("Hidden", for: .normal)
-        button.tag = 0
-        button.titleLabel?.font = UIFont.systemFont(ofSize: 16, weight: .heavy)
-        button.translatesAutoresizingMaskIntoConstraints = false
-        return button
-    }()
+    fileprivate let hiddenButton = Button7VC(frame: .zero, title: "Hidden", tagButton: 0)
     
-    fileprivate let subscriptionButton: UIButton = {
-        let button = UIButton(type: .system)
-        button.setTitle("Subscription", for: .normal)
-        button.tag = 1
-        button.titleLabel?.font = UIFont.systemFont(ofSize: 16, weight: .heavy)
-        button.translatesAutoresizingMaskIntoConstraints = false
-        return button
-    }()
+    fileprivate let subscriptionButton = Button7VC(frame: .zero, title: "Subscription", tagButton: 1)
     
-    fileprivate let omissionButton: UIButton = {
-        let button = UIButton(type: .system)
-        button.setTitle("Omission", for: .normal)
-        button.tag = 2
-        button.titleLabel?.font = UIFont.systemFont(ofSize: 16, weight: .heavy)
-        button.translatesAutoresizingMaskIntoConstraints = false
-        return button
-    }()
+    fileprivate let omissionButton = Button7VC(frame: .zero, title: "Omission", tagButton: 2)
     
-    fileprivate let distortionButton: UIButton = {
-        let button = UIButton(type: .system)
-        button.setTitle("Distorstion", for: .normal)
-        button.tag = 3
-        button.titleLabel?.font = UIFont.systemFont(ofSize: 16, weight: .heavy)
-        button.translatesAutoresizingMaskIntoConstraints = false
-        return button
-    }()
+    fileprivate let distortionButton = Button7VC(frame: .zero, title: "Distorstion", tagButton: 3)
     
-    fileprivate let tapButton: UIButton = {
-        let button = UIButton(type: .system)
-        button.setTitle("Tap here to show picture only", for: .normal)
-        button.tag = 4
-        button.titleLabel?.font = UIFont.systemFont(ofSize: 16, weight: .heavy)
-        button.translatesAutoresizingMaskIntoConstraints = false
-        return button
-    }()
+    fileprivate let tapButton = Button7VC(frame: .zero, title: "Tap here to show picture only",sizeFont: 12, tagButton: 4)
     
     fileprivate let goBackButton: UIButton = {
         let button = UIButton(type: .system)
@@ -273,7 +238,6 @@ class Question7VC: QuestionBaseVC {
         for i in [2, 3, 4] {
             if let button = self.view.viewWithTag(i) as? UIButton {
                 button.isHidden = true
-                imageView7.isHidden = true
             }
         }
         
@@ -281,6 +245,7 @@ class Question7VC: QuestionBaseVC {
         hiddenButton.isHidden = true
         hiddenImageView.isHidden = false
         goBackButton.isHidden = false
+        imageView7.isHidden = true
         textview?.speakWithTSId()
     }
     
@@ -304,5 +269,37 @@ class Question7VC: QuestionBaseVC {
 
         goBackButton.isHidden = false
         textview?.speakWithTSId()
+    }
+}
+
+
+class Button7VC: UIButton {
+    var title: String!
+    var sizeFont: CGFloat!
+    var tagButton: Int!
+    init(frame: CGRect, title: String = "Default",sizeFont: CGFloat = 16, tagButton: Int) {
+        super.init(frame: frame)
+        self.title = title
+        self.sizeFont = sizeFont
+        self.tagButton = tagButton
+        self.translatesAutoresizingMaskIntoConstraints = false
+        phaseTwo()
+    }
+    
+    func phaseTwo() {
+        self.setTitle(title, for: .normal)
+        self.tag = tagButton
+        self.titleLabel?.font = UIFont.systemFont(ofSize: sizeFont, weight: .heavy)
+        self.translatesAutoresizingMaskIntoConstraints = false
+        self.setTitleColor(UIColor.gray, for: .normal)
+        self.widthAnchor.constraint(equalToConstant: 150).isActive = true
+        self.heightAnchor.constraint(equalToConstant: 50).isActive = true
+        self.layer.cornerRadius = 5
+        self.layer.borderWidth = 0.4
+        self.clipsToBounds = true
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
     }
 }
