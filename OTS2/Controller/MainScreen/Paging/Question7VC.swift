@@ -33,13 +33,13 @@ class Question7VC: QuestionBaseVC {
     
     fileprivate let hiddenButton = Button7VC(frame: .zero, title: "Hidden", tagButton: 0)
     
-    fileprivate let subscriptionButton = Button7VC(frame: .zero, title: "Subscription", tagButton: 1)
+    fileprivate let subscriptionButton = Button7VC(frame: .zero, title: "Subscription", tagButton: 2)
     
-    fileprivate let omissionButton = Button7VC(frame: .zero, title: "Omission", tagButton: 2)
+    fileprivate let omissionButton = Button7VC(frame: .zero, title: "Omission", tagButton: 3)
     
-    fileprivate let distortionButton = Button7VC(frame: .zero, title: "Distorstion", tagButton: 3)
+    fileprivate let distortionButton = Button7VC(frame: .zero, title: "Distorstion", tagButton: 4)
     
-    fileprivate let tapButton = Button7VC(frame: .zero, title: "Tap here to show picture only",sizeFont: 12, tagButton: 4)
+    fileprivate let tapButton = Button7VC(frame: .zero, title: "Tap here to show picture only",sizeFont: 8, tagButton: 0)
     
     fileprivate let goBackButton: UIButton = {
         let button = UIButton(type: .system)
@@ -296,6 +296,7 @@ class Button7VC: UIButton {
         self.heightAnchor.constraint(equalToConstant: 50).isActive = true
         self.layer.cornerRadius = 5
         self.layer.borderWidth = 0.4
+        self.layer.borderColor = UIColor.gray.cgColor
         self.clipsToBounds = true
     }
     

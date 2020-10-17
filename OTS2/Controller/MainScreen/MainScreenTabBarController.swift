@@ -15,7 +15,6 @@ class MainScreenTabBarController: UITabBarController {
         super.viewDidLoad()
         
         view.backgroundColor = .white
-    
         
         self.viewControllers = [
            generateNavController(storyboardName: "Profile", vcName: "ProfileTableViewController", image: #imageLiteral(resourceName: "Profile"), selectedImage: #imageLiteral(resourceName: "Profile(unselected)")),
@@ -24,7 +23,6 @@ class MainScreenTabBarController: UITabBarController {
             generateNavController(storyboardName: "AudioList", vcName: "AudioListTableViewController", image: #imageLiteral(resourceName: "AudioList"), selectedImage: #imageLiteral(resourceName: "AudioList(unselected)")),
             generateNavController(storyboardName: "Result", vcName: "ResultTableViewController", image: #imageLiteral(resourceName: "Result"), selectedImage: #imageLiteral(resourceName: "Result(unselected)"))
         ]
-        
         
     }
     

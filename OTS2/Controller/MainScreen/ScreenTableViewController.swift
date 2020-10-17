@@ -21,6 +21,7 @@ class ScreenTableViewController: UITableViewController {
         categories = ScreeningDataManager.instance.getData()
         ScreeningDataManager.instance.fetchResultController.delegate = self
         tableView.separatorStyle = .none
+       
     }
     
     override func viewWillAppear(_ animated: Bool) {
