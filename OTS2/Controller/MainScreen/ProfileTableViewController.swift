@@ -38,8 +38,7 @@ class ProfileTableViewController: UITableViewController {
         navigationItem.leftBarButtonItem = UIBarButtonItem(title: "Back", style: .plain, target: self, action: #selector(handleBackButton))
         tableView.allowsSelection = true
         tableView.separatorStyle = .none
-//        navigationItem.leftBarButtonItem = UIBarButtonItem(title: "Back", style: .plain, target: self, action: #selector(handleBackButton))
-        
+
         setupDatePicker()
         
         setupPickerView()

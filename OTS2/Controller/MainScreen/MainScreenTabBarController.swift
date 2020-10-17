@@ -16,6 +16,7 @@ class MainScreenTabBarController: UITabBarController {
         
         view.backgroundColor = .white
         
+       
         self.viewControllers = [
            generateNavController(storyboardName: "Profile", vcName: "ProfileTableViewController", image: #imageLiteral(resourceName: "Profile"), selectedImage: #imageLiteral(resourceName: "Profile(unselected)")),
             generateNavController(storyboardName: "Overview", vcName: "OverviewController", image: #imageLiteral(resourceName: "Overview"), selectedImage: #imageLiteral(resourceName: "Overview(unselected)")),
@@ -65,6 +66,10 @@ class MainScreenTabBarController: UITabBarController {
         }
     }
     
+    // MARK: - @objc func
+    @objc fileprivate func handleBackButton() {
+        dismiss(animated: true, completion: nil)
+    }
     
 }
 

@@ -28,6 +28,8 @@ class ScreeningPageVC: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        navigationItem.leftBarButtonItem = UIBarButtonItem(title: "Back", style: .plain, target: self, action: #selector(handleBackButton))
+        
         self.pageVC.delegate = self
         self.pageVC.dataSource = self.customDataSourcePageVC
         
@@ -184,6 +186,7 @@ class ScreeningPageVC: UIViewController {
             let questionTable = Database.instance.getQuestionTable()
             guard let lastPageIndex = Array(questionTable.keys).max() else { return }
             self.navigationItem.title = "Page Index = \(vc.pageIndex + 1)/\(lastPageIndex + 1), ID = \(vc.question.id)"
+           
         }
 
 
@@ -192,6 +195,10 @@ class ScreeningPageVC: UIViewController {
         if AudioRecordingValue().value == true {
             toggleAutoRecording(vc: vc)
         }
+    }
+    
+    @objc fileprivate func handleBackButton() {
+        dismiss(animated: true, completion: nil)
     }
 
     // TIMER
