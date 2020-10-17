@@ -32,7 +32,7 @@ class QuestionBaseVC: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
+      
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -71,8 +71,8 @@ class QuestionBaseVC: UIViewController {
                 var text = "It took \(durationText) until now. Estimated time is \(estimatedTime)."
 
                  //time limit
-                if info.time_limit.intValue < 999 {
-                    text += " Target time is \(info.time_limit) minutes."
+                if info.time_limit!.intValue < 999 {
+                    text += " Target time is \(String(describing: info.time_limit)) minutes."
                 }
                 Auxiliary.showMessage(title: "Halfway", body: text)
             }
@@ -80,12 +80,7 @@ class QuestionBaseVC: UIViewController {
     }
 
 
-    /**
-     Set texts into the instruction view.
-     https://developer.apple.com/reference/uikit/uiviewcontroller/1621405-didmovetoparentviewcontroller
-
-     - parameter view: a view didMoveToParentViewController function gives.
-     */
+    
     func prepareInstructionView(view: InstructionVC) {
         view.category_label.text = question.category_name
         view.instruction_label.text = question.instruction
@@ -103,13 +98,7 @@ class QuestionBaseVC: UIViewController {
     }
 
 
-    /**
-     Set parameters into the button view.
-     https://developer.apple.com/reference/uikit/uiviewcontroller/1621405-didmovetoparentviewcontroller
-
-     - parameter view: a view didMoveToParentViewController function gives.
-     */
-
+   
     func prepareButtonView(view: ButtonsVC) {
         view.promptString = question.prompt
         view.question_id = question.id
@@ -120,10 +109,6 @@ class QuestionBaseVC: UIViewController {
     }
 
 
-    /*
-     If the next page records automatically, show recording notice.
-     If this page records automatically, show a recording indicator.
-     */
     func showRecordingIndicatorIfNeeded() {
         if AudioRecordingValue().value == true {
 
@@ -180,6 +165,8 @@ extension QuestionBaseVC {
                 button.layer.borderColor = UIColor.blue.cgColor
                 button.layer.borderWidth = 1
                 button.layer.cornerRadius = 5
+                button.titleLabel?.font = UIFont.systemFont(ofSize: 20, weight: .bold)
+                button.clipsToBounds = true
                 button.isEnabled = true
             }
         }
@@ -222,7 +209,7 @@ extension QuestionBaseVC {
         //  ; Get the current button status
         if let answer = ScreeningDataManager.instance.currentInfo()?.find_answer_by_question_id(id: question_id) {
             var queue = Queue()
-            queue.items = answer.button
+            queue.items = answer.button!
 
             let id = sender.tag
             if let index = queue.items.firstIndex(of: id) {
@@ -249,10 +236,10 @@ extension QuestionBaseVC {
 
         if let answer = ScreeningDataManager.instance.currentInfo()?.find_answer_by_question_id(id: question.id) {
             // add checkmark
-            for each in answer.button {
+            for each in answer.button! {
                 if let button = self.view.viewWithTag(each) as? UIButton {
 
-                    if let checkmark = checkMarkFactory_.instance(), let index = answer.button.firstIndex(of: each) {
+                    if let checkmark = checkMarkFactory_.instance(), let index = answer.button!.firstIndex(of: each) {
                         checkmark.number = index + 1
                         checkmark.checked = true
                         checkmark.isOpaque = false

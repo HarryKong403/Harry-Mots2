@@ -10,13 +10,7 @@ import UIKit
 
 class AgeRangeViewController: UIViewController {
     
-    // MARK: - Properties
-    @IBOutlet var two_three_age_label: UIButton!
-    @IBOutlet var four_five_age_label: UIButton!
-    @IBOutlet var seven_eight_age_label: UIButton!
-    @IBOutlet var nine_age_label: UIButton!
-    @IBOutlet var ten_age_label: UIButton!
-
+ 
     
     // MARK: - Lifecycle
     override func viewDidLoad() {
@@ -26,26 +20,27 @@ class AgeRangeViewController: UIViewController {
     }
     
 
-    // MARK: - Actions
-    @IBAction func button_presses(sender: UIButton) {
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        super.prepare(for: segue, sender: sender)
         
-        performSegue(withIdentifier: "ShowTimeLimit", sender: nil)
+        let backItem = UIBarButtonItem()
+        backItem.title = navigationItem.title
+        navigationItem.backBarButtonItem = backItem
         
-        switch sender.tag {
-        case 0:
+        switch segue.identifier {
+        case "age_2_3":
             Database.instance.setAge(minAge: 2, maxAge: 3)
-        case 1:
+        case "age_4_5":
             Database.instance.setAge(minAge: 3, maxAge: 5)
-        case 2:
+        case "age_6_7":
             Database.instance.setAge(minAge: 5, maxAge: 7)
-        case 3:
+        case "age_8_9":
             Database.instance.setAge(minAge: 6, maxAge: 9)
-        case 4:
+        case "age_10":
             Database.instance.setAge(minAge: 7, maxAge: 10)
         default:
-            print("None Selected")
+            print("None selected")
         }
-        
     }
     
     

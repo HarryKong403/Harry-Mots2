@@ -10,12 +10,6 @@ import UIKit
 
 class SelectTimeLimitViewController: UIViewController {
     
-    // MARK: - properties
-    @IBOutlet var five_minLabel: UIButton!
-    @IBOutlet var ten_minLabel: UIButton!
-    @IBOutlet var twenty_minLabel: UIButton!
-    @IBOutlet var thirty_minLabel: UIButton!
-    @IBOutlet var unlimited_minLabel: UIButton!
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -24,20 +18,20 @@ class SelectTimeLimitViewController: UIViewController {
     }
     
 
-    // MARK: - Action
-    @IBAction func button_pressed(sender: UIButton) {
-         performSegue(withIdentifier: "ShowScreeningCategories", sender: nil)
+   // MARK: - Navigation
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        super.prepare(for: segue, sender: sender)
         
-        switch sender.tag {
-        case 0:
+        switch segue.identifier {
+        case "5min":
             Database.instance.time_limit = 5
-        case 1:
+        case "10min":
             Database.instance.time_limit = 10
-        case 2:
+        case "20min":
             Database.instance.time_limit = 20
-        case 3:
+        case "30min":
             Database.instance.time_limit = 30
-        case 4:
+        case "unlimited":
             Database.instance.time_limit = 999
         default:
             break

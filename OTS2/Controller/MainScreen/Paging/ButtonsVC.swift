@@ -10,6 +10,8 @@ import UIKit
 
 class ButtonsVC: UIViewController {
     
+    // MARK: - Properties
+    
     var play_Button: UIButton = {
         let button = UIButton(type: .system)
         button.setImage(#imageLiteral(resourceName: "play").withRenderingMode(.alwaysOriginal), for: .normal)
@@ -55,6 +57,7 @@ class ButtonsVC: UIViewController {
         return stackView
     }()
     
+    
     // MARK: - Properties
     let player = VoiceRecorder()
     var promptIsShown = false
@@ -75,6 +78,8 @@ class ButtonsVC: UIViewController {
     var time: Double = 0
     var elapsed: Double = 0
     var status: Bool = false
+    var nowRecording = false
+    var nowPlaying = false
     
 
    // MARK: - LifeCycle
@@ -86,32 +91,79 @@ class ButtonsVC: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        
+        preparePlayButton()
+        preparePlusOneButton()
+        prepareZeroButton()
     }
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
+        
+        player.audioPlayer?.stop()
+        player.audioRecorder?.stop()
+    }
+    
+  
+    fileprivate func preparePlayButton() {
+        
+        if AudioRecordingValue().value == true && question.auto_recording == "no" {
+            let player = VoiceRecorder()
+            player.question_id = question_id
+            
+            if player.audioFileAvailable() == true {
+                play_Button.isHidden = false
+            } else {
+                play_Button.isHidden = true
+            }
+        } else {
+            record_Button.isHidden = true
+            play_Button.isHidden = true
+        }
+        
+    }
+    
+    fileprivate func preparePlusOneButton() {
+        
+        guard let currentInfo = ScreeningDataManager.instance.currentInfo() else { return }
+        if let answer = currentInfo.find_answer_by_question_id(id: question_id) {
+            if answer.result == "Passed" {
+                setPlusOnePushed()
+            }
+        }
+    }
+    
+    fileprivate func prepareZeroButton() {
+        
+        guard let currentInfo = ScreeningDataManager.instance.currentInfo() else { return }
+        if let answer = currentInfo.find_answer_by_question_id(id: question_id) {
+            if answer.result == "Failed" {
+                setZeroPushed()
+            }
+        }
     }
     
     fileprivate func setupUI() {
         
         // Do any additional setup after loading the view.
-        zero_Button.widthAnchor.constraint(equalToConstant: 100).isActive = true
-        zero_Button.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        let spacing: CGFloat = 80
+        zero_Button.widthAnchor.constraint(equalToConstant: spacing).isActive = true
+        zero_Button.heightAnchor.constraint(equalToConstant: spacing).isActive = true
         
-        play_Button.widthAnchor.constraint(equalToConstant: 100).isActive = true
-        play_Button.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        play_Button.widthAnchor.constraint(equalToConstant: spacing).isActive = true
+        play_Button.heightAnchor.constraint(equalToConstant: spacing).isActive = true
         
-        record_Button.widthAnchor.constraint(equalToConstant: 100).isActive = true
-        record_Button.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        record_Button.widthAnchor.constraint(equalToConstant: spacing).isActive = true
+        record_Button.heightAnchor.constraint(equalToConstant: spacing).isActive = true
         
-        prompt_Button.widthAnchor.constraint(equalToConstant: 100).isActive = true
-        prompt_Button.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        prompt_Button.widthAnchor.constraint(equalToConstant: spacing).isActive = true
+        prompt_Button.heightAnchor.constraint(equalToConstant: spacing).isActive = true
         
-        note_Button.widthAnchor.constraint(equalToConstant: 100).isActive = true
-        note_Button.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        note_Button.widthAnchor.constraint(equalToConstant: spacing).isActive = true
+        note_Button.heightAnchor.constraint(equalToConstant: spacing).isActive = true
         
-        plus_Button.widthAnchor.constraint(equalToConstant: 100).isActive = true
-        plus_Button.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        plus_Button.widthAnchor.constraint(equalToConstant: spacing).isActive = true
+        plus_Button.heightAnchor.constraint(equalToConstant: spacing).isActive = true
         
         view.addSubview(horizontalStackView)
         horizontalStackView.addArrangedSubviews([
@@ -129,26 +181,58 @@ class ButtonsVC: UIViewController {
         horizontalStackView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: 0).isActive = true
         horizontalStackView.bottomAnchor.constraint(equalTo: view.bottomAnchor).isActive = true
         
-        zero_Button.addTarget(self, action: #selector(handleZeroPressed(button:)), for: .touchUpInside)
-        play_Button.addTarget(self, action: #selector(handlePlayPressed(button:)), for: .touchUpInside)
-        prompt_Button.addTarget(self, action: #selector(handlePromptPressed(button:)), for: .touchUpInside)
-        record_Button.addTarget(self, action: #selector(handleRecordPressed(button:)), for: .touchUpInside)
-        note_Button.addTarget(self, action: #selector(handleNotePressed(button:)), for: .touchUpInside)
-        plus_Button.addTarget(self, action: #selector(handlePlusPressed(button:)), for: .touchUpInside)
     }
     
     
     // MARK: - Actions
     @objc func handleZeroPressed(button: UIButton) {
-        print(123)
+        
+        guard let currentInfo = ScreeningDataManager.instance.currentInfo() else { return }
+        currentInfo.setAnswered(id: question_id, judge: "Failed")
+        if let category_accuracy = currentInfo.accuracy(categoryID: question.category_id) {
+            currentInfo.accuracy_for_category![question_id] = category_accuracy
+        }
+        ScreeningDataManager.instance.save()
+        prepareZeroButton()
+        setSwipeGesture(value: true)
+        nextPage()
     }
     
     @objc func handlePlayPressed(button: UIButton) {
-        print("Paly here")
+        if nowRecording == false {
+            player.question_id = question_id
+            player.question_category = question.category_name
+            player.setupAudioRecorder()
+            player.audioRecorder?.record()
+            play_Button.isHidden = true
+        } else {
+            player.stopRecording()
+            record_Button.setImage(UIImage(named: "SLPS_StartRecord"), for: .normal)
+            nowRecording = false
+            play_Button.isHidden = true
+        }
     }
     
     @objc func handleRecordPressed(button: UIButton) {
-        print("Record here")
+        if nowRecording == false {
+            player.question_id = question_id
+            player.question_category = question.category_name
+            player.setupAudioRecorder()
+            player.audioRecorder?.record()
+            
+            play_Button.isHidden = true
+            
+            record_Button.setImage(UIImage(named: "stop.circle.fill"), for: .normal)
+            
+            nowRecording = true
+        } else {
+            player.stopRecording()
+            
+            record_Button.setImage(#imageLiteral(resourceName: "SLPS_StartRecord").withRenderingMode(.alwaysOriginal), for: .normal)
+            nowRecording = false
+         
+            play_Button.isHidden = false
+        }
     }
     
     @objc func handlePromptPressed(button: UIButton) {
@@ -159,10 +243,10 @@ class ButtonsVC: UIViewController {
             promptPopup?.presentPointingAtView(prompt_Button, containerView: view, animated: true)
             
             if let info = ScreeningDataManager.instance.currentInfo() {
-                if info.num_of_prompt_shown[question_id] == nil {
-                    info.num_of_prompt_shown[question_id] = 0
+                if info.num_of_prompt_shown![question_id] == nil {
+                    info.num_of_prompt_shown![question_id] = 0
                 }
-                info.num_of_prompt_shown[question_id]! += 1
+                info.num_of_prompt_shown![question_id]! += 1
             }
             
             promptIsShown = true
@@ -200,14 +284,55 @@ class ButtonsVC: UIViewController {
         
         //  ; Calculate correct answer rate by category
         if let category_accuracy = info.accuracy(categoryID: question.category_id) {
-            info.accuracy_for_category[question.category_id] = category_accuracy
+            info.accuracy_for_category![question.category_id] = category_accuracy
         }
         
         ScreeningDataManager.instance.save()
+        setPlusOnePushed()
         setSwipeGesture(value: true)
-//        nextPage()
+        nextPage()
+    }
+    
+    @objc func nextPage() {
+        if let parentViewController = self.parent {
+            if let pageViewController = parentViewController.parent {
+                if let screening = pageViewController.parent {
+                    if screening is ScreeningPageVC {
+                        let vc = screening as! ScreeningPageVC
+                        vc.nextPage()
+                    }
+                }
+            }
+        }
+        
+        // stopwatch
+        // Calculate total time since timer started in seconds
+        time = Date().timeIntervalSinceReferenceDate - Double(startTime)
+        
+        // Calculate minutes
+        minutes = Int(time / 60.0)
+        time -= (TimeInterval(minutes) * 60)
+            
+        // Calculate seconds
+        seconds = time
+        time -= TimeInterval(seconds)
+        
+        print("Seconds: ",seconds)
+        
+        secondsArray.append(seconds)
+        print("Seconds Array: ", secondsArray)
+        
+        populateDiffSecsArray()
+        print("Diff Seconds Array: ", diffSecondsArray)
+
     }
 
+    func populateDiffSecsArray() {
+        // populate diffSecondsArray
+        for i in 1 ..< secondsArray.count {
+            diffSecondsArray.append(secondsArray[i] - secondsArray[i - 1])
+        }
+    }
     
     func setSwipeGesture(value: Bool) {
         
@@ -218,23 +343,44 @@ class ButtonsVC: UIViewController {
         }
     }
     
-    func setPlus1Pushed() {
-          let image = UIImage(named: "+1_pushed")
+    func setPlusOnePushed() {
+          let image = #imageLiteral(resourceName: "+1")
           plus_Button.setImage(image, for: .normal)
 
-          let image2 = UIImage(named: "0")
+          let image2 = #imageLiteral(resourceName: "0_pushed")
           zero_Button.setImage(image2, for: .normal)
           
       }
 
-    func set0Pushed() {
-        let image = UIImage(named: "0_pushed")
+    func setZeroPushed() {
+        let image = #imageLiteral(resourceName: "0_pushed")
         zero_Button.setImage(image, for: .normal)
 
-        let image2 = UIImage(named: "+1")
+        let image2 = #imageLiteral(resourceName: "+1")
         plus_Button.setImage(image2, for: .normal)
         
     }
+    
+ /*   func startAnimation() {
+        UIView.animate(withDuration: 1,
+                       delay: 0,
+                       options: [.repeat, .autoreverse, .curveEaseInOut],
+                       animations: {
+                        () in
+                        self.record_Button.transform = CGAffineTransform(scaleX: 0.9, y: 0.9)
+                       }, completion: {
+                        (Bool) in
+                        
+                       })
+        
+      
+    }
+    
+    func stopAnimation() {
+        record_Button.layer.removeAllAnimations()
+    } */
+
+  
     
 }
 
@@ -242,6 +388,12 @@ extension ButtonsVC: SwiftPopTipViewDelegate {
     
     func popTipViewWasDismissedByUser(_ popTipView: SwiftPopTipView) {
         promptIsShown = false
+    }
+    
+    override func didMove(toParent parent: UIViewController?) {
+        if let parent = parent as? QuestionBaseVC {
+            parent.prepareButtonView(view: self)
+        }
     }
     
 }

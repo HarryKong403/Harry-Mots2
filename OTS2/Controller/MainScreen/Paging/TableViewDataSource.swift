@@ -61,6 +61,7 @@ class TableViewDataSource: NSObject, UITableViewDelegate, UITableViewDataSource 
     
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        
         let max_selection = question.max_selection
         
         if let items = ScreeningDataManager.instance.currentInfo()?.find_answer_by_question_id(id: question.id)?.button {

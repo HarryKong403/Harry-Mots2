@@ -49,7 +49,7 @@ class ScreeningPageVC: UIViewController {
     private func installTimerInterrupts() {
         if let info = ScreeningDataManager.instance.currentInfo() {
 
-            if 0 < Int(truncating: info.time_limit) && Int(truncating: info.time_limit) < 999 {
+            if 0 < Int(truncating: info.time_limit!) && Int(truncating: info.time_limit!) < 999 {
                 timer = Timer.scheduledTimer(
                     timeInterval: 1.0,
                     target:self,
@@ -65,7 +65,7 @@ class ScreeningPageVC: UIViewController {
     @objc private func timerAction(sender: Timer) {
         if let info = ScreeningDataManager.instance.currentInfo() {
             let duration = info.getDuration()
-            let time_limit = Int(truncating: info.time_limit) * 60 // minutes
+            let time_limit = Int(truncating: info.time_limit!) * 60 // minutes
 
             if time_limit - duration < 0 {
                 Auxiliary.showMessage(title: "Time is up!", body: "")
@@ -87,7 +87,7 @@ class ScreeningPageVC: UIViewController {
     func moveToTheLastPageViewed() {
 
         guard let currentInfo = ScreeningDataManager.instance.currentInfo() else { return }
-        let last_read_question_id = Int(truncating: currentInfo.last_read_question_id)
+        let last_read_question_id = Int(truncating: currentInfo.last_read_question_id!)
         
         let questions = Database.instance.getQuestionTable()
 
@@ -178,12 +178,12 @@ class ScreeningPageVC: UIViewController {
 
         switch vc {
         case is CongratulationsVC:
-            parent?.title = "Congratulations"
+            self.navigationItem.title = "Congratulations"
         default:
-            // pageIndex -> question のテーブル
+            // pageIndex 
             let questionTable = Database.instance.getQuestionTable()
             guard let lastPageIndex = Array(questionTable.keys).max() else { return }
-            parent?.title = "Page Index = \(vc.pageIndex + 1)/\(lastPageIndex + 1), ID = \(vc.question.id)"
+            self.navigationItem.title = "Page Index = \(vc.pageIndex + 1)/\(lastPageIndex + 1), ID = \(vc.question.id)"
         }
 
 
@@ -221,12 +221,12 @@ class ScreeningPageVC: UIViewController {
         
         if !lastOpennedCategory.isEmpty {
             if let info = ScreeningDataManager.instance.currentInfo() {
-                if info.elapsed_time_dic[lastOpennedCategory] == nil {
+                if info.elapsed_time_dic![lastOpennedCategory] == nil {
                     // nil, Register for the first time
-                    info.elapsed_time_dic[lastOpennedCategory] = elapsed_time
+                    info.elapsed_time_dic![lastOpennedCategory] = elapsed_time
                 } else {
                     // Registered, add time to date
-                    info.elapsed_time_dic[lastOpennedCategory]! += elapsed_time
+                    info.elapsed_time_dic![lastOpennedCategory]! += elapsed_time
                 }
             }
         }
@@ -290,12 +290,12 @@ class ScreeningPageVC: UIViewController {
         
         if !lastOpennedCategory.isEmpty {
             if let info = ScreeningDataManager.instance.currentInfo() {
-                if info.elapsed_time_dic[lastOpennedCategory] == nil {
+                if info.elapsed_time_dic![lastOpennedCategory] == nil {
                     
-                    info.elapsed_time_dic[lastOpennedCategory] = elapsed_time
+                    info.elapsed_time_dic![lastOpennedCategory] = elapsed_time
                 } else {
                    
-                    info.elapsed_time_dic[lastOpennedCategory]! += elapsed_time
+                    info.elapsed_time_dic![lastOpennedCategory]! += elapsed_time
                 }
             }
         }
@@ -348,3 +348,4 @@ extension ScreeningPageVC: UIPageViewControllerDelegate {
     
     
 }
+

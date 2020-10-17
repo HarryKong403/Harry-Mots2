@@ -9,6 +9,7 @@
 import Foundation
 import AVFoundation
 
+
 class SoundManager: NSObject, AVAudioPlayerDelegate {
     
     static let shared = SoundManager()

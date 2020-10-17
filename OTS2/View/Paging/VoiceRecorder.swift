@@ -22,18 +22,18 @@ class VoiceRecorder: NSObject, AVAudioPlayerDelegate {
 
 
     func load() -> Bool {
-        let info = ScreeningDataManager.instance.currentInfo()!
+        guard let info = ScreeningDataManager.instance.currentInfo() else { return false }
         let audio_directory_path = NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0] + "/\(info.id)/"
 
 
         do {
             try FileManager.default.createDirectory(atPath: audio_directory_path, withIntermediateDirectories: true, attributes: nil)
 
-            let aaaaaa = "\(audio_directory_path)" + getAudioFileName()
-            let bbbbbb = NSURL(fileURLWithPath: aaaaaa)
+            let filename = "\(audio_directory_path)" + getAudioFileName()
+            let filenameURL = NSURL(fileURLWithPath: filename)
 
             do {
-                audioPlayer = try AVAudioPlayer(contentsOf: bbbbbb as URL)
+                audioPlayer = try AVAudioPlayer(contentsOf: filenameURL as URL)
                 audioPlayer?.delegate = self
                 let audioSession = AVAudioSession.sharedInstance()
                 try audioSession.setCategory(AVAudioSession.Category(rawValue: convertFromAVAudioSessionCategory(AVAudioSession.Category.playAndRecord)), mode: audioSession.mode)
@@ -52,16 +52,16 @@ class VoiceRecorder: NSObject, AVAudioPlayerDelegate {
 
 
     func getAudioDirectoryPath() -> String {
-        let info = ScreeningDataManager.instance.currentInfo()!
+        guard let info = ScreeningDataManager.instance.currentInfo() else { return ""}
         return NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0] + "/\(info.id)/"
     }
 
     func audioFileAvailable() -> Bool {
         let audio_directory_path = getAudioDirectoryPath()
-        let aaaaaa = "\(audio_directory_path)" + getAudioFileName()
+        let audioFilePath = "\(audio_directory_path)" + getAudioFileName()
 
 
-        return FileManager.default.fileExists(atPath: aaaaaa)
+        return FileManager.default.fileExists(atPath: audioFilePath)
     }
 
     func getAudioFileName() -> String {
@@ -117,9 +117,8 @@ class VoiceRecorder: NSObject, AVAudioPlayerDelegate {
 
     func setupAudioRecorder() {
 
-        // 録音用URLを設定
 
-        let info = ScreeningDataManager.instance.currentInfo()!
+        guard let info = ScreeningDataManager.instance.currentInfo() else { return }
 
         let audio_directory_path = NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0] + "/\(info.id)/"
 
@@ -128,7 +127,7 @@ class VoiceRecorder: NSObject, AVAudioPlayerDelegate {
         let aaaaaa = "\(audio_directory_path)" + getAudioFileName()
         let bbbbbb = NSURL(fileURLWithPath: aaaaaa)
 
-        // 録音設定
+
         let recordSettings: [String: AnyObject] =
             [
                 AVFormatIDKey: Int(kAudioFormatMPEG4AAC) as AnyObject,

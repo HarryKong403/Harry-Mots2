@@ -22,9 +22,6 @@ class AutoRecordedNoticeVC: QuestionBaseVC, UIGestureRecognizerDelegate {
         let tapGesture: UITapGestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(AutoRecordedNoticeVC.tapped))
         tapGesture.delegate = self
         self.view.addGestureRecognizer(tapGesture)
-
-
-
         cautionLabel.text = warns_that_the_capacity_will_be_used_up_when_recording_is_ON()
     }
 
@@ -34,11 +31,13 @@ class AutoRecordedNoticeVC: QuestionBaseVC, UIGestureRecognizerDelegate {
     }
 
     override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
         category_nameLabel.text = question.category_name
     }
 
 
     override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
         TextToSpeech.sharedInstance.stopSpeaking()
 
     }
@@ -49,7 +48,9 @@ class AutoRecordedNoticeVC: QuestionBaseVC, UIGestureRecognizerDelegate {
     }
 
     @objc func tapped(sender: UITapGestureRecognizer) {
+        
         if let parentViewController = self.parent {
+            
             if let pageViewController = parentViewController.parent {
 
                 (pageViewController as? ScreeningPageVC)?.nextPage()
