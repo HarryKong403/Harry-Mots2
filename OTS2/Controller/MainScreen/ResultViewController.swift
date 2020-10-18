@@ -13,7 +13,7 @@ import Charts
 
 class ResultViewController: UIViewController {
     
-    lazy var contentViewSize = CGSize(width: self.view.frame.width, height: self.view.frame.height + 1000) //Step One
+    lazy var contentViewSize = CGSize(width: self.view.frame.width, height: self.view.frame.height + 2000) //Step One
     
     lazy var scrollView : UIScrollView = {
         let view = UIScrollView()
@@ -47,7 +47,6 @@ class ResultViewController: UIViewController {
     fileprivate let info_TableView: UITableView = {
        let tableView = UITableView()
         tableView.translatesAutoresizingMaskIntoConstraints = false
-        tableView.backgroundColor = .green
         tableView.widthAnchor.constraint(equalToConstant: 700).isActive = true
         tableView.heightAnchor.constraint(equalToConstant: 450).isActive = true
        return tableView
@@ -98,12 +97,65 @@ class ResultViewController: UIViewController {
         return view
     }()
     
+    fileprivate let summary_Label: UILabel = {
+        let label = UILabel()
+        label.text = "Summary"
+        label.font = UIFont.systemFont(ofSize: 25, weight: .medium)
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.textAlignment = .left
+        label.textColor = UIColor.systemBlue.withAlphaComponent(0.8)
+        return label
+    }()
     
+    fileprivate let summary_TableView: UITableView = {
+       let tableView = UITableView()
+        tableView.translatesAutoresizingMaskIntoConstraints = false
+        tableView.widthAnchor.constraint(equalToConstant: 700).isActive = true
+        tableView.heightAnchor.constraint(equalToConstant: 600).isActive = true
+       return tableView
+    }()
+    
+    fileprivate let detail_Label: UILabel = {
+        let label = UILabel()
+        label.text = "Detail"
+        label.font = UIFont.systemFont(ofSize: 25, weight: .medium)
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.textAlignment = .left
+        label.textColor = UIColor.systemBlue.withAlphaComponent(0.8)
+        return label
+    }()
+    
+    fileprivate let detail_TableView: UITableView = {
+       let tableView = UITableView()
+        tableView.translatesAutoresizingMaskIntoConstraints = false
+        tableView.widthAnchor.constraint(equalToConstant: 700).isActive = true
+        tableView.heightAnchor.constraint(equalToConstant: 200).isActive = true
+       return tableView
+    }()
+    
+    fileprivate let fin_Label: UILabel = {
+       let label = UILabel()
+        label.text = "The result of this screener does not determine if the studentpatient have any kind of language or articulation related disability. It provides a quick indication that further evaluation could be needed."
+        label.textColor = UIColor.gray
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.numberOfLines = 0
+        label.textAlignment = .left
+        label.widthAnchor.constraint(equalToConstant: 700).isActive = true
+        label.heightAnchor.constraint(equalToConstant: 100).isActive = true
+        return label
+    }()
 
     // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
 
+       setupUI()
+    }
+
+
+    // MARK: - Setup UI's
+    fileprivate func setupUI() {
+        
         self.view.addSubview(scrollView)
         
         // constrain the scroll view to 8-pts on each side
@@ -120,6 +172,11 @@ class ResultViewController: UIViewController {
         scrollView.addSubview(overview_Label)
         scrollView.addSubview(radarChartView)
         scrollView.addSubview(barChartView)
+        scrollView.addSubview(summary_Label)
+        scrollView.addSubview(summary_TableView)
+        scrollView.addSubview(detail_Label)
+        scrollView.addSubview(detail_TableView)
+        scrollView.addSubview(fin_Label)
         
         NSLayoutConstraint.activate([
             result_Label.topAnchor.constraint(equalTo: scrollView.topAnchor, constant: 12),
@@ -137,22 +194,18 @@ class ResultViewController: UIViewController {
             radarChartView.topAnchor.constraint(equalTo: overview_Label.bottomAnchor, constant: 8),
             radarChartView.centerXAnchor.constraint(equalTo: scrollView.centerXAnchor),
             barChartView.topAnchor.constraint(equalTo: radarChartView.bottomAnchor, constant: 8),
-            barChartView.centerXAnchor.constraint(equalTo: radarChartView.centerXAnchor)
+            barChartView.centerXAnchor.constraint(equalTo: radarChartView.centerXAnchor),
+            summary_Label.topAnchor.constraint(equalTo: barChartView.bottomAnchor, constant: 8),
+            summary_Label.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor, constant: 20),
+            summary_TableView.topAnchor.constraint(equalTo: summary_Label.bottomAnchor, constant: 8),
+            summary_TableView.centerXAnchor.constraint(equalTo: scrollView.centerXAnchor),
+            detail_Label.topAnchor.constraint(equalTo: summary_TableView.bottomAnchor, constant: 8),
+            detail_Label.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor, constant: 20),
+            detail_TableView.topAnchor.constraint(equalTo: detail_Label.bottomAnchor, constant: 8),
+            detail_TableView.centerXAnchor.constraint(equalTo: scrollView.centerXAnchor),
+            fin_Label.topAnchor.constraint(equalTo: detail_TableView.bottomAnchor, constant: 8),
+            fin_Label.centerXAnchor.constraint(equalTo: scrollView.centerXAnchor)
         ])
         
     }
-
-
-    // MARK: - Setup UI's
-    
-    fileprivate func setupUI() {
-
-        
-        
-        
-        
-      
-        
-    }
-
 }
