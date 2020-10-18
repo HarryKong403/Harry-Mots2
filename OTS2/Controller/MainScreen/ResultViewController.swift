@@ -9,8 +9,19 @@
 import UIKit
 import MessageUI
 import SVProgressHUD
+import Charts
 
 class ResultViewController: UIViewController {
+    
+    lazy var contentViewSize = CGSize(width: self.view.frame.width, height: self.view.frame.height + 1000) //Step One
+    
+    lazy var scrollView : UIScrollView = {
+        let view = UIScrollView()
+        view.contentSize = contentViewSize
+        view.backgroundColor = .white
+        view.translatesAutoresizingMaskIntoConstraints = false
+        return view
+    }()
 
     // MARK: - properties
     fileprivate let result_Label: UILabel = {
@@ -68,43 +79,79 @@ class ResultViewController: UIViewController {
         label.textAlignment = .left
         return label
     }()
+    
+    fileprivate let radarChartView: RadarChartView = {
+        let view = RadarChartView()
+        view.translatesAutoresizingMaskIntoConstraints = false
+        view.backgroundColor = .systemRed
+        view.widthAnchor.constraint(equalToConstant: 700).isActive = true
+        view.heightAnchor.constraint(equalToConstant: 700).isActive = true
+        return view
+    }()
+    
+    fileprivate let barChartView: BarChartView = {
+        let view = BarChartView()
+        view.translatesAutoresizingMaskIntoConstraints = false
+        view.backgroundColor = .systemBlue
+        view.widthAnchor.constraint(equalToConstant: 700).isActive = true
+        view.heightAnchor.constraint(equalToConstant: 700).isActive = true
+        return view
+    }()
+    
+    
 
     // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        setupUI()
+        self.view.addSubview(scrollView)
+        
+        // constrain the scroll view to 8-pts on each side
+        scrollView.leftAnchor.constraint(equalTo: view.leftAnchor, constant: 12.0).isActive = true
+        scrollView.topAnchor.constraint(equalTo: view.topAnchor, constant: 12.0).isActive = true
+        scrollView.rightAnchor.constraint(equalTo: view.rightAnchor, constant: -12.0).isActive = true
+        scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -12.0).isActive = true
+    
+        scrollView.addSubview(result_Label)
+        scrollView.addSubview(screening_Label)
+        scrollView.addSubview(info_TableView)
+        scrollView.addSubview(analysis_Label)
+        scrollView.addSubview(ratingButton)
+        scrollView.addSubview(overview_Label)
+        scrollView.addSubview(radarChartView)
+        scrollView.addSubview(barChartView)
+        
+        NSLayoutConstraint.activate([
+            result_Label.topAnchor.constraint(equalTo: scrollView.topAnchor, constant: 12),
+            result_Label.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor, constant: 20),
+            screening_Label.topAnchor.constraint(equalTo: result_Label.bottomAnchor, constant: 8),
+            screening_Label.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor, constant: 20),
+            info_TableView.topAnchor.constraint(equalTo: screening_Label.bottomAnchor, constant: 8),
+            info_TableView.centerXAnchor.constraint(equalTo: scrollView.centerXAnchor),
+            analysis_Label.topAnchor.constraint(equalTo: info_TableView.bottomAnchor, constant: 8),
+            analysis_Label.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor, constant: 20),
+            ratingButton.topAnchor.constraint(equalTo: analysis_Label.bottomAnchor, constant: 8),
+            ratingButton.centerXAnchor.constraint(equalTo: scrollView.centerXAnchor),
+            overview_Label.topAnchor.constraint(equalTo: ratingButton.bottomAnchor, constant: 8),
+            overview_Label.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor, constant: 20),
+            radarChartView.topAnchor.constraint(equalTo: overview_Label.bottomAnchor, constant: 8),
+            radarChartView.centerXAnchor.constraint(equalTo: scrollView.centerXAnchor),
+            barChartView.topAnchor.constraint(equalTo: radarChartView.bottomAnchor, constant: 8),
+            barChartView.centerXAnchor.constraint(equalTo: radarChartView.centerXAnchor)
+        ])
+        
     }
 
 
     // MARK: - Setup UI's
     
     fileprivate func setupUI() {
+
         
-        view.addSubview(result_Label)
-        view.addSubview(screening_Label)
-        view.addSubview(info_TableView)
-        view.addSubview(analysis_Label)
-        view.addSubview(ratingButton)
-        view.addSubview(overview_Label)
         
-        NSLayoutConstraint.activate([
-            result_Label.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 12),
-            result_Label.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-            result_Label.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -12),
-            screening_Label.topAnchor.constraint(equalTo: result_Label.bottomAnchor, constant: 25),
-            screening_Label.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-            info_TableView.topAnchor.constraint(equalTo: screening_Label.bottomAnchor, constant: 12),
-            info_TableView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            analysis_Label.topAnchor.constraint(equalTo: info_TableView.bottomAnchor, constant: 8),
-            analysis_Label.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-            analysis_Label.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
-            ratingButton.topAnchor.constraint(equalTo: analysis_Label.bottomAnchor, constant: 8),
-            ratingButton.centerXAnchor.constraint(equalTo: analysis_Label.centerXAnchor),
-            overview_Label.topAnchor.constraint(equalTo: ratingButton.bottomAnchor, constant: 8),
-            overview_Label.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-            overview_Label.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20)
-        ])
+        
+        
+      
         
     }
 

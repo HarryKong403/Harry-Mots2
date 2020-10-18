@@ -25,6 +25,8 @@ class MainScreenTabBarController: UITabBarController {
             generateNavController(storyboardName: "Result", vcName: "ResultViewController", image: #imageLiteral(resourceName: "Result"), selectedImage: #imageLiteral(resourceName: "Result(unselected)"))
         ]
         
+      
+        
     }
     
    

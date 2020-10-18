@@ -14,7 +14,7 @@
 
     pod 'Firebase/Firestore'
     pod 'Firebase/Auth'
-    # pod 'FlatUIKit'
+    pod 'Charts'
 
     pod 'SVProgressHUD'
     pod 'SwifterSwift'

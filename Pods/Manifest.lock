@@ -218,6 +218,9 @@ PODS:
   - BoringSSL-GRPC/Implementation (0.0.7):
     - BoringSSL-GRPC/Interface (= 0.0.7)
   - BoringSSL-GRPC/Interface (0.0.7)
+  - Charts (3.6.0):
+    - Charts/Core (= 3.6.0)
+  - Charts/Core (3.6.0)
   - EAIntroView (2.12.0):
     - EARestrictedScrollView (~> 1.1.0)
   - EARestrictedScrollView (1.1.0)
@@ -367,6 +370,7 @@ PODS:
   - TextAttributes (2.0.2)
 
 DEPENDENCIES:
+  - Charts
   - EAIntroView
   - EARestrictedScrollView
   - Eureka
@@ -383,6 +387,7 @@ SPEC REPOS:
   trunk:
     - abseil
     - BoringSSL-GRPC
+    - Charts
     - EAIntroView
     - EARestrictedScrollView
     - Eureka
@@ -411,6 +416,7 @@ SPEC REPOS:
 SPEC CHECKSUMS:
   abseil: 6c8eb7892aefa08d929b39f9bb108e5367e3228f
   BoringSSL-GRPC: 8edf627ee524575e2f8d19d56f068b448eea3879
+  Charts: b1e3a1f5a1c9ba5394438ca3b91bd8c9076310af
   EAIntroView: 249559079ddfdbe80e5bcb755c04c3b964b2ac27
   EARestrictedScrollView: b0c2a3f92fb2610bb44d71c5e4893777c89e45ef
   Eureka: 49239596c9d2eed9ab523990c34de62b6feac9f0
@@ -436,6 +442,6 @@ SPEC CHECKSUMS:
   SwiftMessages: 633304165351b8e3dcbb81a71f8efcd86f9c1669
   TextAttributes: 89905fb52c36de587010f335bd4071463d9c6d9b
 
-PODFILE CHECKSUM: 2a51af50eb1e09a27882aab2eeaf1142929e84c8
+PODFILE CHECKSUM: 786628499480ceff1b9653019ac2c1ea81509223
 
 COCOAPODS: 1.9.3

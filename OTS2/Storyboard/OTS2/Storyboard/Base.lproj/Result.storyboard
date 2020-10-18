@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="17156" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="17156" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="gS7-4b-qRA">
     <device id="ipad12_9rounded" orientation="portrait" layout="fullscreen" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17125"/>
@@ -27,7 +27,7 @@
         <!--Item-->
         <scene sceneID="1OB-Sv-XKW">
             <objects>
-                <navigationController storyboardIdentifier="UINavigationController-gS7-4b-qRA" automaticallyAdjustsScrollViewInsets="NO" id="gS7-4b-qRA" sceneMemberID="viewController">
+                <navigationController storyboardIdentifier="UINavigationController-gS7-4b-qRA" id="gS7-4b-qRA" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Item" id="wvA-sf-uiG"/>
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="Dud-Kk-Zcx">
