@@ -108,7 +108,7 @@ class CustomDataSourcePageVC: NSObject {
             let y = frame.height / 2 - size / 2
 
             let last_question_image_view = UIImageView(frame: CGRect(x: x, y: y, width: size, height: size))
-            last_question_image_view.image = UIImage(named: "questionmark.diamond")
+            last_question_image_view.image = UIImage(named: "questionmark.diamond")?.withRenderingMode(.alwaysOriginal)
 
             dataViewController.view.addSubview(last_question_image_view)
         }

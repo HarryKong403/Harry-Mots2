@@ -22,7 +22,7 @@ class MainScreenTabBarController: UITabBarController {
             generateNavController(storyboardName: "Overview", vcName: "OverviewController", image: #imageLiteral(resourceName: "Overview"), selectedImage: #imageLiteral(resourceName: "Overview(unselected)")),
             generateNavController(storyboardName: "Screening", vcName: "ScreeningPageVC", image: #imageLiteral(resourceName: "Screening"), selectedImage: #imageLiteral(resourceName: "Screening(unselected)")),
             generateNavController(storyboardName: "AudioList", vcName: "AudioListTableViewController", image: #imageLiteral(resourceName: "AudioList"), selectedImage: #imageLiteral(resourceName: "AudioList(unselected)")),
-            generateNavController(storyboardName: "Result", vcName: "ResultTableViewController", image: #imageLiteral(resourceName: "Result"), selectedImage: #imageLiteral(resourceName: "Result(unselected)"))
+            generateNavController(storyboardName: "Result", vcName: "ResultViewController", image: #imageLiteral(resourceName: "Result"), selectedImage: #imageLiteral(resourceName: "Result(unselected)"))
         ]
         
     }

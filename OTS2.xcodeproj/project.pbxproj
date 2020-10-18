@@ -27,6 +27,8 @@
 		8B44B5E72533D0F60095455C /* Question12VC.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B44B5E62533D0F60095455C /* Question12VC.storyboard */; };
 		8B44B5EB2533D1310095455C /* Question13VC.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B44B5EA2533D1310095455C /* Question13VC.storyboard */; };
 		8B5850E32515459500FF6E5E /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8B5850E22515459500FF6E5E /* GoogleService-Info.plist */; };
+		8B58FDC4253BDFC00075EB58 /* ResultViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B58FDC3253BDFC00075EB58 /* ResultViewController.swift */; };
+		8B58FDCA253BE1780075EB58 /* Result.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B58FDC8253BE1780075EB58 /* Result.storyboard */; };
 		8B65FD5725154C6700E5EC7F /* ChangeEmailController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B65FD5625154C6700E5EC7F /* ChangeEmailController.swift */; };
 		8B65FD5A25154C7400E5EC7F /* Settings.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B65FD5925154C7400E5EC7F /* Settings.storyboard */; };
 		8B6A3C7F251D2CE500D41E96 /* ScreenTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B6A3C7E251D2CE500D41E96 /* ScreenTableViewCell.swift */; };
@@ -85,7 +87,6 @@
 		8B80E356251EB25A0052E2FF /* ProfileTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B80E355251EB2590052E2FF /* ProfileTableViewController.swift */; };
 		8B80E359251EC0350052E2FF /* OverviewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B80E358251EC0350052E2FF /* OverviewController.swift */; };
 		8B80E35F251EC0C00052E2FF /* AudioListTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B80E35E251EC0C00052E2FF /* AudioListTableViewController.swift */; };
-		8B80E362251EC0D20052E2FF /* ResultTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B80E361251EC0D20052E2FF /* ResultTableViewController.swift */; };
 		8B824A4F252A408200298A0B /* CustomDataSourcePageVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B824A4E252A408200298A0B /* CustomDataSourcePageVC.swift */; };
 		8B824AB4252A9CC300298A0B /* Question3VC.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B824AB3252A9CC300298A0B /* Question3VC.storyboard */; };
 		8B824AB7252AC64400298A0B /* Question11VC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B824AB6252AC64400298A0B /* Question11VC.swift */; };
@@ -107,7 +108,6 @@
 		8B9E0B7E25204601005C13FD /* Profile.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B9E0B7C25204601005C13FD /* Profile.storyboard */; };
 		8B9E0B85252047C7005C13FD /* Overview.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B9E0B83252047C7005C13FD /* Overview.storyboard */; };
 		8B9E0B8E25204971005C13FD /* AudioList.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B9E0B8C25204971005C13FD /* AudioList.storyboard */; };
-		8B9E0B9225204BD1005C13FD /* Result.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B9E0B9125204BD1005C13FD /* Result.storyboard */; };
 		8B9E9C852514032C00BF5C92 /* Statistics_Report.html in Resources */ = {isa = PBXBuildFile; fileRef = 8B9E9C842514032C00BF5C92 /* Statistics_Report.html */; };
 		8BA26D10250BF9AC009598CC /* all_done.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 8BA26D0F250BF9AC009598CC /* all_done.mp3 */; };
 		8BA26D12250BF9BB009598CC /* all_finished.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 8BA26D11250BF9BB009598CC /* all_finished.mp3 */; };
@@ -161,6 +161,8 @@
 		8B44B5EA2533D1310095455C /* Question13VC.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Question13VC.storyboard; sourceTree = "<group>"; };
 		8B584FFC25153FC400FF6E5E /* OTS2.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OTS2.entitlements; sourceTree = "<group>"; };
 		8B5850E22515459500FF6E5E /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		8B58FDC3253BDFC00075EB58 /* ResultViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultViewController.swift; sourceTree = "<group>"; };
+		8B58FDC9253BE1780075EB58 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Result.storyboard; sourceTree = "<group>"; };
 		8B65FD5625154C6700E5EC7F /* ChangeEmailController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangeEmailController.swift; sourceTree = "<group>"; };
 		8B65FD5925154C7400E5EC7F /* Settings.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Settings.storyboard; sourceTree = "<group>"; };
 		8B6A3C7E251D2CE500D41E96 /* ScreenTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenTableViewCell.swift; sourceTree = "<group>"; };
@@ -222,7 +224,6 @@
 		8B80E355251EB2590052E2FF /* ProfileTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileTableViewController.swift; sourceTree = "<group>"; };
 		8B80E358251EC0350052E2FF /* OverviewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewController.swift; sourceTree = "<group>"; };
 		8B80E35E251EC0C00052E2FF /* AudioListTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioListTableViewController.swift; sourceTree = "<group>"; };
-		8B80E361251EC0D20052E2FF /* ResultTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultTableViewController.swift; sourceTree = "<group>"; };
 		8B824A4E252A408200298A0B /* CustomDataSourcePageVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomDataSourcePageVC.swift; sourceTree = "<group>"; };
 		8B824AB3252A9CC300298A0B /* Question3VC.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Question3VC.storyboard; sourceTree = "<group>"; };
 		8B824AB6252AC64400298A0B /* Question11VC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Question11VC.swift; sourceTree = "<group>"; };
@@ -244,7 +245,6 @@
 		8B9E0B7D25204601005C13FD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Profile.storyboard; sourceTree = "<group>"; };
 		8B9E0B84252047C7005C13FD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Overview.storyboard; sourceTree = "<group>"; };
 		8B9E0B8D25204971005C13FD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/AudioList.storyboard; sourceTree = "<group>"; };
-		8B9E0B9125204BD1005C13FD /* Result.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Result.storyboard; sourceTree = SOURCE_ROOT; };
 		8B9E9C842514032C00BF5C92 /* Statistics_Report.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = Statistics_Report.html; sourceTree = "<group>"; };
 		8BA26D0F250BF9AC009598CC /* all_done.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = all_done.mp3; sourceTree = "<group>"; };
 		8BA26D11250BF9BB009598CC /* all_finished.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = all_finished.mp3; sourceTree = "<group>"; };
@@ -392,7 +392,7 @@
 				8B80E355251EB2590052E2FF /* ProfileTableViewController.swift */,
 				8B80E358251EC0350052E2FF /* OverviewController.swift */,
 				8B80E35E251EC0C00052E2FF /* AudioListTableViewController.swift */,
-				8B80E361251EC0D20052E2FF /* ResultTableViewController.swift */,
+				8B58FDC3253BDFC00075EB58 /* ResultViewController.swift */,
 				8B869E2D2523ADAA000670AF /* NativeLanguageTableViewController.swift */,
 				8B75FB7125264DE7008FAB39 /* Paging */,
 			);
@@ -460,7 +460,7 @@
 				8B9E0B83252047C7005C13FD /* Overview.storyboard */,
 				8BD2FB1B252500AC00806ADD /* Screening.storyboard */,
 				8B9E0B8C25204971005C13FD /* AudioList.storyboard */,
-				8B9E0B9125204BD1005C13FD /* Result.storyboard */,
+				8B58FDC8253BE1780075EB58 /* Result.storyboard */,
 				8B65FD5925154C7400E5EC7F /* Settings.storyboard */,
 				8B77C827250AED720067F649 /* Info.storyboard */,
 				8B75FB93252689C8008FAB39 /* PageView.storyboard */,
@@ -648,7 +648,6 @@
 				8BA76A412534042E00662CDC /* Question16VC.storyboard in Resources */,
 				8B77C811250ADAA90067F649 /* Screen.storyboard in Resources */,
 				8B44B5E32533D0AF0095455C /* Question10VC.storyboard in Resources */,
-				8B9E0B9225204BD1005C13FD /* Result.storyboard in Resources */,
 				8B77C7F6250A94940067F649 /* LaunchScreen.storyboard in Resources */,
 				8B9E9C852514032C00BF5C92 /* Statistics_Report.html in Resources */,
 				8BD2FB1D252500AC00806ADD /* Screening.storyboard in Resources */,
@@ -661,6 +660,7 @@
 				8BA26D1E250BFA32009598CC /* welcome_1.m4a in Resources */,
 				8BA26D2D250C7E14009598CC /* splash.mp4 in Resources */,
 				8B6AE52625310F680003B2A4 /* Question2VC.storyboard in Resources */,
+				8B58FDCA253BE1780075EB58 /* Result.storyboard in Resources */,
 				8B9E0B8E25204971005C13FD /* AudioList.storyboard in Resources */,
 				8B44B5E02533D0650095455C /* Question14VC.storyboard in Resources */,
 				8BA26D18250BF9FC009598CC /* screener_title.mp3 in Resources */,
@@ -736,6 +736,7 @@
 			files = (
 				8BBCAD8A25197B9B007F2AF2 /* StatisticsReportComposer+NV3D.swift in Sources */,
 				8BBCAD8D25197C41007F2AF2 /* StatisticsReportComposer+SpanGraph.swift in Sources */,
+				8B58FDC4253BDFC00075EB58 /* ResultViewController.swift in Sources */,
 				8BBCAD99251982FC007F2AF2 /*  StatisticsReportComposer+EthnicityGraph.swift in Sources */,
 				8B75FB91252687D9008FAB39 /* NoteVC.swift in Sources */,
 				8B92A9DE25142C7D0065322F /* GlobalSettings.swift in Sources */,
@@ -780,7 +781,6 @@
 				8BBCAD9C251983C4007F2AF2 /* StatisticsReportComposer+AverageScore.swift in Sources */,
 				8B65FD5725154C6700E5EC7F /* ChangeEmailController.swift in Sources */,
 				8B7D76C52527CBEB0095CE5D /* TableViewDataSource.swift in Sources */,
-				8B80E362251EC0D20052E2FF /* ResultTableViewController.swift in Sources */,
 				8B7788FF251A84EC00CC9DDC /* AgeRangeViewController.swift in Sources */,
 				8B824AB7252AC64400298A0B /* Question11VC.swift in Sources */,
 				8B250FA82515CA1D006F0DFB /* CustomCells.swift in Sources */,
@@ -827,6 +827,14 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXVariantGroup section */
+		8B58FDC8253BE1780075EB58 /* Result.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				8B58FDC9253BE1780075EB58 /* Base */,
+			);
+			name = Result.storyboard;
+			sourceTree = "<group>";
+		};
 		8B77C7EC250A94900067F649 /* Main.storyboard */ = {
 			isa = PBXVariantGroup;
 			children = (

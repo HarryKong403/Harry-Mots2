@@ -23,8 +23,8 @@
                         <segue destination="24E-Qn-j0r" kind="relationship" relationship="viewControllers" id="mDU-hL-8Iy"/>
                         <segue destination="c84-PX-cxn" kind="relationship" relationship="viewControllers" id="dar-c7-cmb"/>
                         <segue destination="nEJ-in-SnJ" kind="relationship" relationship="viewControllers" id="Qc2-wC-AmG"/>
-                        <segue destination="tgq-ll-X7p" kind="relationship" relationship="viewControllers" id="bPp-GZ-OP8"/>
                         <segue destination="VoV-Tg-7l7" kind="relationship" relationship="viewControllers" id="iGC-yv-15F"/>
+                        <segue destination="Qmd-c1-1Zb" kind="relationship" relationship="viewControllers" id="nYc-ZY-nig"/>
                     </connections>
                 </tabBarController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="fid-KJ-NLN" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -85,16 +85,6 @@
             </objects>
             <point key="canvasLocation" x="4908" y="-2115"/>
         </scene>
-        <!--Result-->
-        <scene sceneID="IVe-dj-z7O">
-            <objects>
-                <viewControllerPlaceholder storyboardName="Result" id="tgq-ll-X7p" sceneMemberID="viewController">
-                    <tabBarItem key="tabBarItem" title="Item" id="1yC-ZI-jhD"/>
-                </viewControllerPlaceholder>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="iTy-4q-3mS" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="5431" y="-700"/>
-        </scene>
         <!--Screening-->
         <scene sceneID="FPf-78-bEI">
             <objects>
@@ -104,6 +94,24 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="BTu-8O-E6Q" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="4939" y="-1271"/>
+        </scene>
+        <!--UINavigationController-gS7-4b-qRA-->
+        <scene sceneID="crS-kL-CL4">
+            <objects>
+                <viewControllerPlaceholder storyboardName="Result" referencedIdentifier="UINavigationController-gS7-4b-qRA" id="Qmd-c1-1Zb" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Item" id="ouF-lb-IXd"/>
+                </viewControllerPlaceholder>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="ckr-OG-T0A" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="6787.5" y="67.642752562225468"/>
+        </scene>
+        <!--ResultViewController-->
+        <scene sceneID="gMF-hN-nBc">
+            <objects>
+                <viewControllerPlaceholder storyboardIdentifier="ResultViewController" storyboardName="Result" referencedIdentifier="ResultViewController" id="rHM-e4-UvA" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="lSV-TT-ZW3" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="7512.8906249999991" y="67.642752562225468"/>
         </scene>
     </scenes>
 </document>
