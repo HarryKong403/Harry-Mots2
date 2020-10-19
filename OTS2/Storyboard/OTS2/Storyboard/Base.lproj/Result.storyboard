@@ -18,7 +18,24 @@
                         <viewLayoutGuide key="safeArea" id="0kZ-a1-Wxo"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
-                    <navigationItem key="navigationItem" title="Result" id="tuj-X2-WaF"/>
+                    <navigationItem key="navigationItem" title="Result" id="tuj-X2-WaF">
+                        <rightBarButtonItems>
+                            <barButtonItem title="Mail" id="Cyi-84-ysr">
+                                <connections>
+                                    <action selector="mailBarButton_Pressed:" destination="8De-tt-tyI" id="90P-Vg-Bb1"/>
+                                </connections>
+                            </barButtonItem>
+                            <barButtonItem title="Gmail" id="yJj-TJ-Bqu">
+                                <connections>
+                                    <action selector="gmailBarButton_Pressed:" destination="8De-tt-tyI" id="54n-fe-860"/>
+                                </connections>
+                            </barButtonItem>
+                        </rightBarButtonItems>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="gmailBarButton" destination="yJj-TJ-Bqu" id="eZN-qy-DGO"/>
+                        <outlet property="mailBarButton" destination="Cyi-84-ysr" id="wsW-S3-c8i"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="jnB-Xi-NvU" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>

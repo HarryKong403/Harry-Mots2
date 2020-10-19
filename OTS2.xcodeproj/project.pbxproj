@@ -123,6 +123,7 @@
 		8BA76A412534042E00662CDC /* Question16VC.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8BA76A402534042E00662CDC /* Question16VC.storyboard */; };
 		8BA76A49253407CA00662CDC /* Question15VC.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8BA76A48253407CA00662CDC /* Question15VC.storyboard */; };
 		8BABDEBD250ED5C9002D5B01 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BABDEBC250ED5C9002D5B01 /* Extensions.swift */; };
+		8BB4F7AF253D46F700975328 /* TableDataSourceOfResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BB4F7AE253D46F700975328 /* TableDataSourceOfResult.swift */; };
 		8BBACCA3252BA3BC00BB1A01 /* Question11VC.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8BBACCA2252BA3BC00BB1A01 /* Question11VC.storyboard */; };
 		8BBACCA6252BA46700BB1A01 /* Question5VC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BBACCA5252BA46700BB1A01 /* Question5VC.swift */; };
 		8BBACCAA252BDB0D00BB1A01 /* Question5VC.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8BBACCA9252BDB0D00BB1A01 /* Question5VC.storyboard */; };
@@ -260,6 +261,7 @@
 		8BA76A402534042E00662CDC /* Question16VC.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Question16VC.storyboard; sourceTree = "<group>"; };
 		8BA76A48253407CA00662CDC /* Question15VC.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Question15VC.storyboard; sourceTree = "<group>"; };
 		8BABDEBC250ED5C9002D5B01 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
+		8BB4F7AE253D46F700975328 /* TableDataSourceOfResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableDataSourceOfResult.swift; sourceTree = "<group>"; };
 		8BBACCA2252BA3BC00BB1A01 /* Question11VC.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Question11VC.storyboard; sourceTree = "<group>"; };
 		8BBACCA5252BA46700BB1A01 /* Question5VC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Question5VC.swift; sourceTree = "<group>"; };
 		8BBACCA9252BDB0D00BB1A01 /* Question5VC.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Question5VC.storyboard; sourceTree = "<group>"; };
@@ -303,6 +305,7 @@
 		8B58FDCD253BFBA00075EB58 /* Result */ = {
 			isa = PBXGroup;
 			children = (
+				8BB4F7AE253D46F700975328 /* TableDataSourceOfResult.swift */,
 			);
 			path = Result;
 			sourceTree = "<group>";
@@ -757,6 +760,7 @@
 				8B77F46E251807E800AECF05 /* StatisticsReportComposer+Calc.swift in Sources */,
 				8B71A721250D56B200FA1CF2 /* Constants.swift in Sources */,
 				8B250FAB2515CC6E006F0DFB /* FloatLabelTextField.swift in Sources */,
+				8BB4F7AF253D46F700975328 /* TableDataSourceOfResult.swift in Sources */,
 				8B6AE53325311EBF0003B2A4 /* Question10VC.swift in Sources */,
 				8B96BF85253903C300B53224 /* ScreeningData+CoreDataProperties.swift in Sources */,
 				8B7D76C82527E4C20095CE5D /* ScreeningPageVC.swift in Sources */,

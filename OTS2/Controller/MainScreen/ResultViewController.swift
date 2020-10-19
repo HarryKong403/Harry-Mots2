@@ -13,6 +13,10 @@ import Charts
 
 class ResultViewController: UIViewController {
     
+    @IBOutlet weak var mailBarButton: UIBarButtonItem!
+    
+    @IBOutlet weak var gmailBarButton: UIBarButtonItem!
+    
     lazy var contentViewSize = CGSize(width: self.view.frame.width, height: self.view.frame.height + 2000) //Step One
     
     lazy var scrollView : UIScrollView = {
@@ -44,11 +48,15 @@ class ResultViewController: UIViewController {
         return label
     }()
     
+    fileprivate var infoTableHeight: CGFloat!
+    
     fileprivate let info_TableView: UITableView = {
        let tableView = UITableView()
+        tableView.tag = 1000
         tableView.translatesAutoresizingMaskIntoConstraints = false
         tableView.widthAnchor.constraint(equalToConstant: 700).isActive = true
-        tableView.heightAnchor.constraint(equalToConstant: 450).isActive = true
+        tableView.heightAnchor.constraint(equalToConstant: 550).isActive = true
+        tableView.allowsSelection = false
        return tableView
     }()
     
@@ -109,9 +117,11 @@ class ResultViewController: UIViewController {
     
     fileprivate let summary_TableView: UITableView = {
        let tableView = UITableView()
+        tableView.tag = 2000
         tableView.translatesAutoresizingMaskIntoConstraints = false
         tableView.widthAnchor.constraint(equalToConstant: 700).isActive = true
-        tableView.heightAnchor.constraint(equalToConstant: 600).isActive = true
+        tableView.heightAnchor.constraint(equalToConstant: 950).isActive = true
+        tableView.allowsSelection = false
        return tableView
     }()
     
@@ -130,6 +140,7 @@ class ResultViewController: UIViewController {
         tableView.translatesAutoresizingMaskIntoConstraints = false
         tableView.widthAnchor.constraint(equalToConstant: 700).isActive = true
         tableView.heightAnchor.constraint(equalToConstant: 200).isActive = true
+        tableView.allowsSelection = false
        return tableView
     }()
     
@@ -144,15 +155,27 @@ class ResultViewController: UIViewController {
         label.heightAnchor.constraint(equalToConstant: 100).isActive = true
         return label
     }()
-
+    
+    fileprivate let tableViewDatasource = TableDataSourceOfResult()
+    
     // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
-
-       setupUI()
+        
+        
+        setupUI()
+        setupSummaryAndInfoTableView()
+        infoTableHeight = info_TableView.contentSize.height
     }
-
-
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        
+        info_TableView.reloadData()
+        summary_TableView.reloadData()
+    }
+    
+    
     // MARK: - Setup UI's
     fileprivate func setupUI() {
         
@@ -208,4 +231,29 @@ class ResultViewController: UIViewController {
         ])
         
     }
+    
+    // MARK: - Actions
+    @IBAction func mailBarButton_Pressed(_ sender: Any) {
+        
+        print("Mail Button Pressed")
+    }
+    
+    
+    @IBAction func gmailBarButton_Pressed(_ sender: Any) {
+        
+        print("Gmail Button Pressed")
+    }
+    
+    
+    // MARK: - TableViews Datasource and Delegate
+    
+    fileprivate func setupSummaryAndInfoTableView() {
+        
+        info_TableView.dataSource = tableViewDatasource
+        info_TableView.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
+        
+        summary_TableView.dataSource = tableViewDatasource
+        summary_TableView.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
+    }
+    
 }
