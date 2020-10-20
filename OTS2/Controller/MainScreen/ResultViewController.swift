@@ -17,7 +17,7 @@ class ResultViewController: UIViewController {
     
     @IBOutlet weak var gmailBarButton: UIBarButtonItem!
     
-    lazy var contentViewSize = CGSize(width: self.view.frame.width, height: self.view.frame.height + 2000) //Step One
+    lazy var contentViewSize = CGSize(width: self.view.frame.width, height: self.view.frame.height + 5000) //Step One
     
     lazy var scrollView : UIScrollView = {
         let view = UIScrollView()
@@ -125,7 +125,7 @@ class ResultViewController: UIViewController {
        return tableView
     }()
     
-    fileprivate let detail_Label: UILabel = {
+     fileprivate let detail_Label: UILabel = {
         let label = UILabel()
         label.text = "Detail"
         label.font = UIFont.systemFont(ofSize: 25, weight: .medium)
@@ -135,11 +135,10 @@ class ResultViewController: UIViewController {
         return label
     }()
     
-    fileprivate let detail_TableView: UITableView = {
+    fileprivate lazy var detail_TableView: UITableView = {
        let tableView = UITableView()
         tableView.translatesAutoresizingMaskIntoConstraints = false
         tableView.widthAnchor.constraint(equalToConstant: 700).isActive = true
-        tableView.heightAnchor.constraint(equalToConstant: 200).isActive = true
         tableView.allowsSelection = false
        return tableView
     }()
@@ -157,6 +156,8 @@ class ResultViewController: UIViewController {
     }()
     
     fileprivate let tableViewDatasource = TableDataSourceOfResult()
+    fileprivate let detailDataSource = TableViewDataSourceOfDetail()
+    var detail_TableView_HeightConstraint: NSLayoutConstraint!
     
     // MARK: - Lifecycle
     override func viewDidLoad() {
@@ -165,7 +166,6 @@ class ResultViewController: UIViewController {
         
         setupUI()
         setupSummaryAndInfoTableView()
-        infoTableHeight = info_TableView.contentSize.height
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -173,6 +173,14 @@ class ResultViewController: UIViewController {
         
         info_TableView.reloadData()
         summary_TableView.reloadData()
+        
+//        self.detail_TableView.addObserver(self, forKeyPath: "contentSize", options: .new, context: nil)
+        self.detail_TableView.reloadData()
+    }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+//        self.detail_TableView.removeObserver(self, forKeyPath: "contentSize")
     }
     
     
@@ -230,6 +238,9 @@ class ResultViewController: UIViewController {
             fin_Label.centerXAnchor.constraint(equalTo: scrollView.centerXAnchor)
         ])
         
+        detail_TableView_HeightConstraint = detail_TableView.heightAnchor.constraint(equalToConstant: 300)
+        detail_TableView_HeightConstraint.constant = CGFloat(Database.instance.Questions.count * 65 )
+        detail_TableView_HeightConstraint.isActive = true
     }
     
     // MARK: - Actions
@@ -254,6 +265,38 @@ class ResultViewController: UIViewController {
         
         summary_TableView.dataSource = tableViewDatasource
         summary_TableView.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
+        
+        detail_TableView.dataSource = detailDataSource
+        detail_TableView.delegate = self
+        detail_TableView.register(DetailTableViewCell.self, forCellReuseIdentifier: "DetailTableViewCell")
+        
     }
+   
+    
+    // MARK: - Add observer
+ /*   override class func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
+        if keyPath == "contentSize" {
+
+            if object is UITableView {
+                // Accesses the value associated with the given key for reading and writing.
+                if let newValue = change?[.newKey] {
+                    let newSize = newValue as! CGSize
+                
+                   
+                }
+            }
+        }
+    } */
     
 }
+
+extension ResultViewController: UITableViewDelegate {
+    
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        return 65
+    }
+   
+}
+
+
+

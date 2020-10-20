@@ -347,7 +347,7 @@ final public class Database {
     private func loadQuestions() {
 
         //TODO: in case Questions.count != 0, recover error.
-        assert(Questions.count != 0, "new table is empty")
+//        assert(Questions.count != 0, "new table is empty")
     }
 
 

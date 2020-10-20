@@ -138,6 +138,8 @@
 		8BBCAD9C251983C4007F2AF2 /* StatisticsReportComposer+AverageScore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BBCAD9B251983C4007F2AF2 /* StatisticsReportComposer+AverageScore.swift */; };
 		8BBCAD9F25198426007F2AF2 /* StatisticsReportComposer+Numbers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BBCAD9E25198426007F2AF2 /* StatisticsReportComposer+Numbers.swift */; };
 		8BCF39BC253A0ED200657FE9 /* ScreenDataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BCF39BB253A0ED200657FE9 /* ScreenDataManager.swift */; };
+		8BCFBE42253E3C7B00E4CF54 /* TableViewDataSourceOfDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BCFBE41253E3C7B00E4CF54 /* TableViewDataSourceOfDetail.swift */; };
+		8BCFBE45253E3D8600E4CF54 /* DetailTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BCFBE44253E3D8600E4CF54 /* DetailTableViewCell.swift */; };
 		8BD2FB1D252500AC00806ADD /* Screening.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8BD2FB1B252500AC00806ADD /* Screening.storyboard */; };
 /* End PBXBuildFile section */
 
@@ -276,6 +278,8 @@
 		8BBCAD9B251983C4007F2AF2 /* StatisticsReportComposer+AverageScore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatisticsReportComposer+AverageScore.swift"; sourceTree = "<group>"; };
 		8BBCAD9E25198426007F2AF2 /* StatisticsReportComposer+Numbers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatisticsReportComposer+Numbers.swift"; sourceTree = "<group>"; };
 		8BCF39BB253A0ED200657FE9 /* ScreenDataManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenDataManager.swift; sourceTree = "<group>"; };
+		8BCFBE41253E3C7B00E4CF54 /* TableViewDataSourceOfDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableViewDataSourceOfDetail.swift; sourceTree = "<group>"; };
+		8BCFBE44253E3D8600E4CF54 /* DetailTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailTableViewCell.swift; sourceTree = "<group>"; };
 		8BD2FB1C252500AC00806ADD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Screening.storyboard; sourceTree = "<group>"; };
 		B6739745DF7EC08099544673 /* Pods_OTS2.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_OTS2.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		D563B7E2FC4F274D5952B2A1 /* Pods-OTS2.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OTS2.debug.xcconfig"; path = "Target Support Files/Pods-OTS2/Pods-OTS2.debug.xcconfig"; sourceTree = "<group>"; };
@@ -306,6 +310,8 @@
 			isa = PBXGroup;
 			children = (
 				8BB4F7AE253D46F700975328 /* TableDataSourceOfResult.swift */,
+				8BCFBE41253E3C7B00E4CF54 /* TableViewDataSourceOfDetail.swift */,
+				8BCFBE44253E3D8600E4CF54 /* DetailTableViewCell.swift */,
 			);
 			path = Result;
 			sourceTree = "<group>";
@@ -763,6 +769,7 @@
 				8BB4F7AF253D46F700975328 /* TableDataSourceOfResult.swift in Sources */,
 				8B6AE53325311EBF0003B2A4 /* Question10VC.swift in Sources */,
 				8B96BF85253903C300B53224 /* ScreeningData+CoreDataProperties.swift in Sources */,
+				8BCFBE45253E3D8600E4CF54 /* DetailTableViewCell.swift in Sources */,
 				8B7D76C82527E4C20095CE5D /* ScreeningPageVC.swift in Sources */,
 				8B75FB7325264E2E008FAB39 /* QuestionBaseVC.swift in Sources */,
 				8B80E35F251EC0C00052E2FF /* AudioListTableViewController.swift in Sources */,
@@ -824,6 +831,7 @@
 				8B75FB7B25264FDD008FAB39 /* SwiftPopTipView.swift in Sources */,
 				8B1E589225327A5E00CDCCA2 /* Slps2_Plist.swift in Sources */,
 				8BABDEBD250ED5C9002D5B01 /* Extensions.swift in Sources */,
+				8BCFBE42253E3C7B00E4CF54 /* TableViewDataSourceOfDetail.swift in Sources */,
 				8B77C7E9250A94900067F649 /* SceneDelegate.swift in Sources */,
 				8B6AE52325310EFF0003B2A4 /* Question2VC.swift in Sources */,
 				8BBACCA6252BA46700BB1A01 /* Question5VC.swift in Sources */,
