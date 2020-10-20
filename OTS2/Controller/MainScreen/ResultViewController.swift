@@ -17,7 +17,7 @@ class ResultViewController: UIViewController {
     
     @IBOutlet weak var gmailBarButton: UIBarButtonItem!
     
-    lazy var contentViewSize = CGSize(width: self.view.frame.width, height: self.view.frame.height + 5000) //Step One
+    lazy var contentViewSize = CGSize(width: self.view.frame.width, height: self.view.frame.height + 5550) //Step One
     
     lazy var scrollView : UIScrollView = {
         let view = UIScrollView()
@@ -55,7 +55,6 @@ class ResultViewController: UIViewController {
         tableView.tag = 1000
         tableView.translatesAutoresizingMaskIntoConstraints = false
         tableView.widthAnchor.constraint(equalToConstant: 700).isActive = true
-        tableView.heightAnchor.constraint(equalToConstant: 550).isActive = true
         tableView.allowsSelection = false
        return tableView
     }()
@@ -120,7 +119,6 @@ class ResultViewController: UIViewController {
         tableView.tag = 2000
         tableView.translatesAutoresizingMaskIntoConstraints = false
         tableView.widthAnchor.constraint(equalToConstant: 700).isActive = true
-        tableView.heightAnchor.constraint(equalToConstant: 950).isActive = true
         tableView.allowsSelection = false
        return tableView
     }()
@@ -158,6 +156,8 @@ class ResultViewController: UIViewController {
     fileprivate let tableViewDatasource = TableDataSourceOfResult()
     fileprivate let detailDataSource = TableViewDataSourceOfDetail()
     var detail_TableView_HeightConstraint: NSLayoutConstraint!
+    var summary_TableView_HeightConstraint: NSLayoutConstraint!
+    var info_TableView_HeightConstraint: NSLayoutConstraint!
     
     // MARK: - Lifecycle
     override func viewDidLoad() {
@@ -238,9 +238,20 @@ class ResultViewController: UIViewController {
             fin_Label.centerXAnchor.constraint(equalTo: scrollView.centerXAnchor)
         ])
         
+        // Fix the detailTableView Height
         detail_TableView_HeightConstraint = detail_TableView.heightAnchor.constraint(equalToConstant: 300)
         detail_TableView_HeightConstraint.constant = CGFloat(Database.instance.Questions.count * 65 )
         detail_TableView_HeightConstraint.isActive = true
+        
+        // Fix the summaryTableView Height
+       summary_TableView_HeightConstraint = summary_TableView.heightAnchor.constraint(equalToConstant: 950)
+        summary_TableView_HeightConstraint.isActive = true
+        summary_TableView_HeightConstraint.constant = CGFloat(tableViewDatasource.numberOfRowsOfSummaryTable() * 42 + 50)
+        
+        // Fix the infoTableView Height
+       info_TableView_HeightConstraint = info_TableView.heightAnchor.constraint(equalToConstant: 550)
+        info_TableView_HeightConstraint.isActive = true
+        info_TableView_HeightConstraint.constant = CGFloat(tableViewDatasource.numberOfRowsOfInfomationTable() * 42 + 40)
     }
     
     // MARK: - Actions

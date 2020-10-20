@@ -36,7 +36,7 @@ class TableDataSourceOfResult: NSObject, UITableViewDataSource {
     }
     
     // MARK: - Info
-    fileprivate func numberOfRowsOfInfomationTable() -> Int {
+     func numberOfRowsOfInfomationTable() -> Int {
         //return 10
         return 11
     }
@@ -122,7 +122,7 @@ class TableDataSourceOfResult: NSObject, UITableViewDataSource {
     
     
     // MARK: - Summary
-    fileprivate func numberOfRowsOfSummaryTable() -> Int {
+     func numberOfRowsOfSummaryTable() -> Int {
         
         return Database.instance.overviewInfo.count + 9
     }
