@@ -88,10 +88,11 @@ class CategorySelectionVC: UITableViewController {
                 info.removed_categories_id = Database.instance.removed_category_id
                 ScreeningDataManager.instance.save()
                 
-                let vc = MainScreenTabBarController()
+               /* let vc = MainScreenTabBarController()
                 let nav = UINavigationController(rootViewController: vc)
                 nav.modalPresentationStyle = .fullScreen
-                present(nav, animated: true, completion: nil)
+                present(nav, animated: true, completion: nil) */
+                navigationController?.popToRootViewController(animated: true)
             }
         }
     }

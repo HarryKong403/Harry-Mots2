@@ -84,14 +84,19 @@ class ScreenTableViewController: UITableViewController {
             switch data.target_age {
             case 3:
                 cell.age_range_imageView.image = UIImage(named: "SLPS_Age2_3")
+                cell.student_age_label.text = "2-3"
             case 5:
                 cell.age_range_imageView.image = UIImage(named: "SLPS_Age4_5")
+                cell.student_age_label.text = "4-5"
             case 7:
                 cell.age_range_imageView.image = UIImage(named: "SLPS_Age6_7")
+                cell.student_age_label.text = "6-7"
             case 9:
                 cell.age_range_imageView.image = UIImage(named: "SLPS_Age8_9")
+                cell.student_age_label.text = "8-9"
             case 10:
                 cell.age_range_imageView.image = UIImage(named: "SLPS_Age10+")
+                cell.student_age_label.text = "10+"
             default:
                 break
             }
