@@ -19,9 +19,9 @@ class TableViewDataSourceOfDetail: NSObject, UITableViewDataSource {
         
         let cell: DetailTableViewCell = tableView.dequeueReusableCell(withIdentifier: "DetailTableViewCell", for: indexPath) as! DetailTableViewCell
         if indexPath.row == 0 {
-            cell.firstLabel.text = "Questions"
-            cell.secondLabel.text = "Notes"
-            cell.thirdLabel.text = "Selected Answers"
+            cell.firstLabel.text = " Questions"
+            cell.secondLabel.text = " Notes"
+            cell.thirdLabel.text = " Selected Answers"
             cell.playButton.isHidden = true
             cell.backgroundColor = UIColor(red: 230/255, green: 255/255, blue: 230/255, alpha: 1.0)
         } else {
@@ -37,7 +37,7 @@ class TableViewDataSourceOfDetail: NSObject, UITableViewDataSource {
                 numberfPrompt += Int(numOfPrompt.total)
                 
                 cell.question_id = question.id
-                cell.firstLabel.text = "\(numberfPrompt)" + question.question
+                cell.firstLabel.text = "number of prompt: \(numberfPrompt)" + "\n" + question.question
                 
                 if let answer: Answer = info.find_answer_by_question_id(id: question.id) {
                     

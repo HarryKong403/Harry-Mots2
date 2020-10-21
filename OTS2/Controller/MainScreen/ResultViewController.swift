@@ -17,7 +17,7 @@ class ResultViewController: UIViewController {
     
     @IBOutlet weak var gmailBarButton: UIBarButtonItem!
     
-    lazy var contentViewSize = CGSize(width: self.view.frame.width, height: self.view.frame.height + 5550) //Step One
+    lazy var contentViewSize = CGSize(width: self.view.frame.width, height: self.view.frame.height + 7000) //Step One
     
     lazy var scrollView : UIScrollView = {
         let view = UIScrollView()
@@ -162,8 +162,7 @@ class ResultViewController: UIViewController {
     // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
-        
-        
+     
         setupUI()
         setupSummaryAndInfoTableView()
     }
@@ -240,7 +239,7 @@ class ResultViewController: UIViewController {
         
         // Fix the detailTableView Height
         detail_TableView_HeightConstraint = detail_TableView.heightAnchor.constraint(equalToConstant: 300)
-        detail_TableView_HeightConstraint.constant = CGFloat(Database.instance.Questions.count * 65 )
+        detail_TableView_HeightConstraint.constant = CGFloat(Database.instance.Questions.count * 75 + 300)
         detail_TableView_HeightConstraint.isActive = true
         
         // Fix the summaryTableView Height
@@ -266,16 +265,20 @@ class ResultViewController: UIViewController {
         print("Gmail Button Pressed")
     }
     
+    @IBAction func exitButton_Pressed(_ sender: Any) {
+        
+        dismiss(animated: true, completion: nil)
+    }
     
     // MARK: - TableViews Datasource and Delegate
     
     fileprivate func setupSummaryAndInfoTableView() {
         
         info_TableView.dataSource = tableViewDatasource
-        info_TableView.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
+        info_TableView.register(UITableViewCell.self, forCellReuseIdentifier: "infoCell")
         
         summary_TableView.dataSource = tableViewDatasource
-        summary_TableView.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
+        summary_TableView.register(UITableViewCell.self, forCellReuseIdentifier: "summaryCell")
         
         detail_TableView.dataSource = detailDataSource
         detail_TableView.delegate = self
@@ -299,12 +302,13 @@ class ResultViewController: UIViewController {
         }
     } */
     
+    
 }
 
 extension ResultViewController: UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 65
+        return 100
     }
    
 }

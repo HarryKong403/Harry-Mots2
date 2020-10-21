@@ -43,7 +43,7 @@ class TableDataSourceOfResult: NSObject, UITableViewDataSource {
     
     fileprivate func cellOfInformationTable(indexPath: IndexPath) -> UITableViewCell {
         
-        let cell = UITableViewCell(style: UITableViewCell.CellStyle.value1, reuseIdentifier: "cell")
+        let cell = UITableViewCell(style: UITableViewCell.CellStyle.value1, reuseIdentifier: "infoCell")
         if let info = ScreeningDataManager.instance.currentInfo() {
             let formatter = DateFormatter()
             
@@ -122,45 +122,45 @@ class TableDataSourceOfResult: NSObject, UITableViewDataSource {
     
     
     // MARK: - Summary
+    
      func numberOfRowsOfSummaryTable() -> Int {
         
         return Database.instance.overviewInfo.count + 9
     }
     
-    fileprivate func cellOfSummaryTable(indexPath: IndexPath) -> UITableViewCell {
+     func cellOfSummaryTable(indexPath: IndexPath) -> UITableViewCell {
         
-        let cell = UITableViewCell(style: UITableViewCell.CellStyle.value1, reuseIdentifier: "cell")
-        let overviews = Database.instance.overviewInfo
-        let count = overviews.count
+        let cell = UITableViewCell(style: UITableViewCell.CellStyle.value1, reuseIdentifier: "summaryCell")
+        
+        let overview = Database.instance.overviewInfo
+        let count = Database.instance.overviewInfo.count
         
         if let info = ScreeningDataManager.instance.currentInfo() {
-            
-            if (indexPath.row < count) {
-                
-                let overview = overviews[indexPath.row]
-                
-                cell.textLabel?.text = overview.category_name + ":"
-                
-                if let accuracy = info.accuracy(categoryID: overview.category_id) {
-                    
-                    cell.detailTextLabel?.text = String(format: "%.1f", String(accuracy * 100) + "%Passed")
-                    
+            if( indexPath.row < count ) {
+                let ov = overview[indexPath.row]
+                cell.textLabel?.text = ov.category_name + ":"
+
+                if let accuracy = info.accuracy(categoryID: ov.category_id) {
+                    cell.detailTextLabel?.text = NSString(format: "%.1f", accuracy * 100) as String + "% passed"
                 } else {
-                    cell.detailTextLabel?.text = "Not Answered yet."
+                    cell.detailTextLabel?.text = "Not answered yet."
                 }
-                
             } else {
-                
-                switch (indexPath.row) {
+                switch(indexPath.row) {
                 case count:
-                    cell.textLabel?.text = "Total Score:"
-                    let attributedTextFont = TextAttributes().font(name: "AvenirNext-Bold", size: 17)
-                    cell.detailTextLabel?.attributedText = NSAttributedString(string: calculateTotalPercentage(), attributes: attributedTextFont)
-                case count + 1:
-                    cell.textLabel?.text = "Total Percentage:"
-                    let attributedText = TextAttributes()
+                    cell.textLabel?.text = "Total score:"
+
+                    let attrs = TextAttributes()
                         .font(name: "AvenirNext-Bold", size: 17)
-                    cell.detailTextLabel?.attributedText = NSAttributedString(string: calculateTotalPercentage(), attributes: attributedText)
+                    cell.detailTextLabel?.attributedText = NSAttributedString(string: calculateTotalScore(), attributes: attrs)
+
+                case count + 1:
+                    cell.textLabel?.text = "Total percentage:"
+
+                    let attrs = TextAttributes()
+                        .font(name: "AvenirNext-Bold", size: 17)
+                    cell.detailTextLabel?.attributedText = NSAttributedString(string: calculateTotalPercentage(), attributes: attrs)
+
                 case count + 2:
                     let question_num = Database.instance.getQuestions().count
                     cell.textLabel?.text = "Question(s) not answered:"
@@ -181,23 +181,26 @@ class TableDataSourceOfResult: NSObject, UITableViewDataSource {
                     default:
                         break
                     }
+                    
                 case count + 4:
                     cell.textLabel?.text = "Duration:"
                     cell.detailTextLabel?.text = calculate_Duration()
-                    
+
                 case count + 5:
                     cell.textLabel?.text = "Time limit:"
-                    
+            
                     if info.time_limit == 999 {
                         cell.detailTextLabel?.text = "Unlimited."
                     } else {
-                        if let timeLimit = info.time_limit {
-                            cell.detailTextLabel?.text = "\(timeLimit) minutes."
+                        if let infoTimeLimit = info.time_limit {
+                            cell.detailTextLabel?.text = "\(infoTimeLimit) minutes."
                         }
                     }
+                    
                 case count + 6:
                     cell.textLabel?.text = "Excluded categories:"
                     cell.detailTextLabel?.text = getExcludedCategoryName()
+
                 case count + 7:
                     cell.textLabel?.text = "Most not answered category:"
                     if getMostNotAnsweredByCategoryName().isEmpty {
@@ -206,22 +209,31 @@ class TableDataSourceOfResult: NSObject, UITableViewDataSource {
                     else {
                         cell.detailTextLabel?.text = getMostNotAnsweredByCategoryName()
                     }
-                    
+
                 case count + 8:
                     cell.textLabel?.text = "Number of times that prompts are shown:"
-                    cell.detailTextLabel?.text = "\(getNumberOfPromptShown()) prompt"
+                    cell.detailTextLabel?.text = getNumberOfPromptShown()
+
                 default:
                     break
+
                 }
-                
+
             }
         }
+
         return cell
     }
     
     
     // MARK: - Related Calculated
-    fileprivate func calculateTotalPercentage() -> String {
+    
+    func calculateTotalScore() -> String {
+        let score = totalScore()
+        return "\(score.0) of \(score.1) passed"
+    }
+    
+     func calculateTotalPercentage() -> String {
         
         let score = totalScore()
         if (score.1 == 0) {
@@ -229,11 +241,11 @@ class TableDataSourceOfResult: NSObject, UITableViewDataSource {
         } else {
             let percentage = Double(score.0) / Double(score.1)
             let formatted = String(format: "%.2f", percentage * 100)
-            return (formatted as String) + "%Passed"
+            return (formatted as String) + " %Passed"
         }
     }
     
-    fileprivate func numOfNotAnsweredQuestion() -> Int {
+     func numOfNotAnsweredQuestion() -> Int {
         
         var unAnswered = 0
         
@@ -243,7 +255,7 @@ class TableDataSourceOfResult: NSObject, UITableViewDataSource {
         return unAnswered
     }
     
-    fileprivate func numOfNotAnsweredInCategory(category_id: Int) -> Int {
+     func numOfNotAnsweredInCategory(category_id: Int) -> Int {
         
         var unAnswered = 0
         if let info = ScreeningDataManager.instance.currentInfo() {
@@ -260,7 +272,7 @@ class TableDataSourceOfResult: NSObject, UITableViewDataSource {
         return unAnswered
     }
     
-    fileprivate func totalScore() -> (passed: Int, answered: Int) {
+     func totalScore() -> (passed: Int, answered: Int) {
         
         var passed = 0
         var answered = 0
@@ -283,7 +295,7 @@ class TableDataSourceOfResult: NSObject, UITableViewDataSource {
         return (passed, answered)
     }
     
-    fileprivate func calculate_Duration() -> String {
+     func calculate_Duration() -> String {
         var result = ""
         if let info = ScreeningDataManager.instance.currentInfo() {
             print(info)
@@ -298,7 +310,7 @@ class TableDataSourceOfResult: NSObject, UITableViewDataSource {
         return result
     }
     
-    fileprivate func getExcludedCategoryName() -> String {
+     func getExcludedCategoryName() -> String {
         
         var result = ""
         if let info = ScreeningDataManager.instance.currentInfo() {
@@ -314,7 +326,7 @@ class TableDataSourceOfResult: NSObject, UITableViewDataSource {
         return result
     }
     
-    fileprivate func getMostNotAnsweredByCategoryName() -> String {
+     func getMostNotAnsweredByCategoryName() -> String {
         
         let overviews = Database.instance.overviewInfo
         
@@ -333,7 +345,7 @@ class TableDataSourceOfResult: NSObject, UITableViewDataSource {
        return result
     }
     
-    fileprivate func getNumberOfPromptShown() -> String {
+     func getNumberOfPromptShown() -> String {
         
         var num = 0
         

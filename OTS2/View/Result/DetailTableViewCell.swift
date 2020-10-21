@@ -13,8 +13,10 @@ class DetailTableViewCell: UITableViewCell {
      let firstLabel: UILabel = {
        let label = UILabel()
         label.text = "First Label"
-        label.font = UIFont.systemFont(ofSize: 17, weight: .medium)
+        label.font = UIFont.systemFont(ofSize: 14, weight: .medium)
+        label.numberOfLines = 0
         label.textColor = UIColor.darkGray
+        label.textAlignment = .left
         return label
     }()
     
@@ -23,6 +25,7 @@ class DetailTableViewCell: UITableViewCell {
         label.text = "Second Label"
         label.font = UIFont.systemFont(ofSize: 17, weight: .medium)
         label.textColor = UIColor.darkGray
+        label.textAlignment = .left
         return label
     }()
     
@@ -30,6 +33,7 @@ class DetailTableViewCell: UITableViewCell {
        let label = UILabel()
         label.text = "Third Label"
         label.font = UIFont.systemFont(ofSize: 17, weight: .medium)
+        label.textAlignment = .left
         label.textColor = UIColor.darkGray
         return label
     }()
