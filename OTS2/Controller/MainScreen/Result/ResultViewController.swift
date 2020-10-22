@@ -100,8 +100,8 @@ class ResultViewController: UIViewController {
         return view
     }()
     
-    fileprivate let barChartView: BarChartView = {
-        let view = BarChartView()
+    fileprivate let barChartView: HorizontalBarChartView = {
+        let view = HorizontalBarChartView()
         view.translatesAutoresizingMaskIntoConstraints = false
         view.widthAnchor.constraint(equalToConstant: 700).isActive = true
         view.heightAnchor.constraint(equalToConstant: 700).isActive = true
@@ -239,7 +239,7 @@ class ResultViewController: UIViewController {
         yAxis.addLimitLine(ll)
         
         
-        chartDataSet.colors = ChartColorTemplates.pastel()
+        chartDataSet.colors = ChartColorTemplates.joyful()
         chartDataSet.fillColor = UIColor.systemGreen
         chartDataSet.drawFilledEnabled = true
         chartDataSet.lineWidth = 2.0
@@ -257,9 +257,15 @@ class ResultViewController: UIViewController {
         let labels = score.map { $0.categoryName }
         let values = score.map { $0.score }
         
-        var entries = [BarChartDataEntry]()
-        for x in 0..<labels.count {
-            entries.append(BarChartDataEntry(x: values[x], y: values[x]))
+        barChartView.animate(yAxisDuration: 2.0)
+        barChartView.noDataText = "You need to provide data for the chart."
+        
+        var dataEntries: [BarChartDataEntry] = []
+        
+        for i in 0..<labels.count {
+            
+            let dataEntry = BarChartDataEntry(x: Double(i), y: values[i])
+            dataEntries.append(dataEntry)
         }
         
         // zoom
@@ -284,11 +290,11 @@ class ResultViewController: UIViewController {
 
         
         let xAxis = barChartView.xAxis
-        xAxis.labelPosition = .bottomInside
+        xAxis.labelPosition = .bottom
         xAxis.drawLabelsEnabled = true
         xAxis.labelCount = labels.count
         
-        // TODO: Weakにすべき？
+        // TODO
         xAxis.valueFormatter = BarAxisFormatDelegate()
         
         let passPercentage = Double(PassPercentageValue().value)
@@ -296,9 +302,10 @@ class ResultViewController: UIViewController {
         leftAxis.addLimitLine(ll)
         
         
-        let chartDataSet = BarChartDataSet(entries: entries, label: "")
+        let chartDataSet = BarChartDataSet(entries: dataEntries, label: "")
         let chartData = BarChartData(dataSet: chartDataSet)
         barChartView.data = chartData
+
 
     }
     

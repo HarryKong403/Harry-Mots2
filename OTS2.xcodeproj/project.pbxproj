@@ -318,6 +318,14 @@
 			path = Result;
 			sourceTree = "<group>";
 		};
+		8B74C5A625423D2500E6530B /* Result */ = {
+			isa = PBXGroup;
+			children = (
+				8B58FDC3253BDFC00075EB58 /* ResultViewController.swift */,
+			);
+			path = Result;
+			sourceTree = "<group>";
+		};
 		8B75FB7125264DE7008FAB39 /* Paging */ = {
 			isa = PBXGroup;
 			children = (
@@ -410,7 +418,7 @@
 				8B80E355251EB2590052E2FF /* ProfileTableViewController.swift */,
 				8B80E358251EC0350052E2FF /* OverviewController.swift */,
 				8B80E35E251EC0C00052E2FF /* AudioListTableViewController.swift */,
-				8B58FDC3253BDFC00075EB58 /* ResultViewController.swift */,
+				8B74C5A625423D2500E6530B /* Result */,
 				8B869E2D2523ADAA000670AF /* NativeLanguageTableViewController.swift */,
 				8B6A28E72540C45D00931784 /* IntelligibilityVC.swift */,
 				8B75FB7125264DE7008FAB39 /* Paging */,
