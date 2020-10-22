@@ -31,21 +31,23 @@ class TableViewDataSourceOfDetail: NSObject, UITableViewDataSource {
             let question:Question = Database.instance.Questions[indexPath.row - 1]
             
             var numberfPrompt = 0
+            
             if let info = ScreeningDataManager.instance.currentInfo() {
                 let numOfPrompt = info.numberOfResponse(categoryID: question.id)
                 
                 numberfPrompt += Int(numOfPrompt.total)
                 
                 cell.question_id = question.id
+                
                 cell.firstLabel.text = "number of prompt: \(numberfPrompt)" + "\n" + question.question
                 
                 if let answer: Answer = info.find_answer_by_question_id(id: question.id) {
                     
                     cell.secondLabel.text = answer.memo
                     
+                    let selectedButtons: [String] = answer.button.map({$0 - 1}).map({question.buttons[0].description})
                     
-                    
-//                    cell.thirdLabel.text = selectedButtons.joined(separator: "\n")
+                    cell.thirdLabel.text = selectedButtons.joined(separator: "\n")
                 }
             }
             

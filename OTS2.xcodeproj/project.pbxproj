@@ -31,6 +31,7 @@
 		8B58FDCA253BE1780075EB58 /* Result.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B58FDC8253BE1780075EB58 /* Result.storyboard */; };
 		8B65FD5725154C6700E5EC7F /* ChangeEmailController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B65FD5625154C6700E5EC7F /* ChangeEmailController.swift */; };
 		8B65FD5A25154C7400E5EC7F /* Settings.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B65FD5925154C7400E5EC7F /* Settings.storyboard */; };
+		8B6A28E82540C45D00931784 /* IntelligibilityVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B6A28E72540C45D00931784 /* IntelligibilityVC.swift */; };
 		8B6A3C7F251D2CE500D41E96 /* ScreenTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B6A3C7E251D2CE500D41E96 /* ScreenTableViewCell.swift */; };
 		8B6AE5132530F3B40003B2A4 /* Question9VC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B6AE5122530F3B40003B2A4 /* Question9VC.swift */; };
 		8B6AE5172530F4450003B2A4 /* Question9VC.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B6AE5162530F4450003B2A4 /* Question9VC.storyboard */; };
@@ -168,6 +169,7 @@
 		8B58FDC9253BE1780075EB58 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Result.storyboard; sourceTree = "<group>"; };
 		8B65FD5625154C6700E5EC7F /* ChangeEmailController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangeEmailController.swift; sourceTree = "<group>"; };
 		8B65FD5925154C7400E5EC7F /* Settings.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Settings.storyboard; sourceTree = "<group>"; };
+		8B6A28E72540C45D00931784 /* IntelligibilityVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntelligibilityVC.swift; sourceTree = "<group>"; };
 		8B6A3C7E251D2CE500D41E96 /* ScreenTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenTableViewCell.swift; sourceTree = "<group>"; };
 		8B6AE5122530F3B40003B2A4 /* Question9VC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Question9VC.swift; sourceTree = "<group>"; };
 		8B6AE5162530F4450003B2A4 /* Question9VC.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Question9VC.storyboard; sourceTree = "<group>"; };
@@ -410,6 +412,7 @@
 				8B80E35E251EC0C00052E2FF /* AudioListTableViewController.swift */,
 				8B58FDC3253BDFC00075EB58 /* ResultViewController.swift */,
 				8B869E2D2523ADAA000670AF /* NativeLanguageTableViewController.swift */,
+				8B6A28E72540C45D00931784 /* IntelligibilityVC.swift */,
 				8B75FB7125264DE7008FAB39 /* Paging */,
 			);
 			path = MainScreen;
@@ -776,6 +779,7 @@
 				8B77C7E7250A94900067F649 /* AppDelegate.swift in Sources */,
 				8B6AE54125311F640003B2A4 /* Question15VC.swift in Sources */,
 				8B250FA22515C3EB006F0DFB /* StringExtension.swift in Sources */,
+				8B6A28E82540C45D00931784 /* IntelligibilityVC.swift in Sources */,
 				8B92AA7325146A3E0065322F /* Auxiliary.swift in Sources */,
 				8B250F7B2515A247006F0DFB /* Database.swift in Sources */,
 				8B250F6925156EC1006F0DFB /* ChangePasswordViewController.swift in Sources */,

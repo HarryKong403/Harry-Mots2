@@ -70,6 +70,11 @@ class ResultViewController: UIViewController {
         let button = UIButton(type: .system)
         button.setTitle("Change Rating", for: .normal)
         button.setTitleColor(UIColor.systemBlue, for: .normal)
+        button.backgroundColor = UIColor.systemBlue.withAlphaComponent(0.1)
+        button.layer.borderWidth = 0.4
+        button.layer.borderColor = UIColor.systemBlue.cgColor
+        button.layer.cornerRadius = 12
+        button.clipsToBounds = true
         button.translatesAutoresizingMaskIntoConstraints = false
         button.widthAnchor.constraint(equalToConstant: 150).isActive = true
         button.heightAnchor.constraint(equalToConstant: 50).isActive = true
@@ -137,6 +142,7 @@ class ResultViewController: UIViewController {
        let tableView = UITableView()
         tableView.translatesAutoresizingMaskIntoConstraints = false
         tableView.widthAnchor.constraint(equalToConstant: 700).isActive = true
+        tableView.isScrollEnabled = false
         tableView.allowsSelection = false
        return tableView
     }()
@@ -172,14 +178,11 @@ class ResultViewController: UIViewController {
         
         info_TableView.reloadData()
         summary_TableView.reloadData()
-        
-//        self.detail_TableView.addObserver(self, forKeyPath: "contentSize", options: .new, context: nil)
         self.detail_TableView.reloadData()
     }
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-//        self.detail_TableView.removeObserver(self, forKeyPath: "contentSize")
     }
     
     
@@ -238,8 +241,8 @@ class ResultViewController: UIViewController {
         ])
         
         // Fix the detailTableView Height
-        detail_TableView_HeightConstraint = detail_TableView.heightAnchor.constraint(equalToConstant: 300)
-        detail_TableView_HeightConstraint.constant = CGFloat(Database.instance.Questions.count * 75 + 300)
+        detail_TableView_HeightConstraint = detail_TableView.heightAnchor.constraint(equalToConstant: 500)
+        detail_TableView_HeightConstraint.constant = CGFloat(Database.instance.Questions.count * 75)
         detail_TableView_HeightConstraint.isActive = true
         
         // Fix the summaryTableView Height
@@ -251,6 +254,9 @@ class ResultViewController: UIViewController {
        info_TableView_HeightConstraint = info_TableView.heightAnchor.constraint(equalToConstant: 550)
         info_TableView_HeightConstraint.isActive = true
         info_TableView_HeightConstraint.constant = CGFloat(tableViewDatasource.numberOfRowsOfInfomationTable() * 42 + 40)
+        
+        // Add Action to ratingButton
+        self.ratingButton.addTarget(self, action: #selector(handleRatingButton), for: .touchUpInside)
     }
     
     // MARK: - Actions
@@ -270,6 +276,14 @@ class ResultViewController: UIViewController {
         dismiss(animated: true, completion: nil)
     }
     
+    @objc fileprivate func handleRatingButton() {
+        let storyboard = UIStoryboard(name: "Result", bundle: nil)
+        let intelligibilityViewController = storyboard.instantiateViewController(withIdentifier: "IntelligibilityVC") as? IntelligibilityVC
+        intelligibilityViewController?.modalPresentationStyle = .formSheet
+        intelligibilityViewController?.parent_ = self
+        present(intelligibilityViewController!, animated: true, completion: nil)
+    }
+    
     // MARK: - TableViews Datasource and Delegate
     
     fileprivate func setupSummaryAndInfoTableView() {
@@ -285,30 +299,13 @@ class ResultViewController: UIViewController {
         detail_TableView.register(DetailTableViewCell.self, forCellReuseIdentifier: "DetailTableViewCell")
         
     }
-   
-    
-    // MARK: - Add observer
- /*   override class func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
-        if keyPath == "contentSize" {
-
-            if object is UITableView {
-                // Accesses the value associated with the given key for reading and writing.
-                if let newValue = change?[.newKey] {
-                    let newSize = newValue as! CGSize
-                
-                   
-                }
-            }
-        }
-    } */
-    
     
 }
 
 extension ResultViewController: UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 100
+        return 75
     }
    
 }
