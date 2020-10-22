@@ -23,6 +23,7 @@ class ResultViewController: UIViewController {
         let view = UIScrollView()
         view.contentSize = contentViewSize
         view.backgroundColor = .white
+        view.bounces = false
         view.translatesAutoresizingMaskIntoConstraints = false
         return view
     }()
@@ -94,7 +95,6 @@ class ResultViewController: UIViewController {
     fileprivate let radarChartView: RadarChartView = {
         let view = RadarChartView()
         view.translatesAutoresizingMaskIntoConstraints = false
-        view.backgroundColor = .systemRed
         view.widthAnchor.constraint(equalToConstant: 700).isActive = true
         view.heightAnchor.constraint(equalToConstant: 700).isActive = true
         return view
@@ -103,7 +103,6 @@ class ResultViewController: UIViewController {
     fileprivate let barChartView: BarChartView = {
         let view = BarChartView()
         view.translatesAutoresizingMaskIntoConstraints = false
-        view.backgroundColor = .systemBlue
         view.widthAnchor.constraint(equalToConstant: 700).isActive = true
         view.heightAnchor.constraint(equalToConstant: 700).isActive = true
         return view
@@ -169,6 +168,8 @@ class ResultViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
      
+        barChartView.delegate = self
+        radarChartView.delegate = self
         setupUI()
         setupSummaryAndInfoTableView()
     }
@@ -185,6 +186,121 @@ class ResultViewController: UIViewController {
         super.viewWillDisappear(animated)
     }
     
+    // MARK: - LayoutSubViews for Charts
+    
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        
+        setupRadarChartView()
+        setupBarChartView()
+    }
+    
+    fileprivate func setupRadarChartView() {
+        
+        // Add data to the chart
+        let score = scoring()
+        
+        let labels = score.map { $0.categoryName }
+        let values = score.map { $0.score }
+        
+        var entries = [RadarChartDataEntry]()
+        for x in 0..<labels.count {
+            entries.append(RadarChartDataEntry(value: values[x], data: values[x]))
+        }
+    
+        
+        let chartDataSet = RadarChartDataSet(entries: entries, label: "")
+        
+        let color = ChartColorTemplates.vordiplom()[2]
+        chartDataSet.setColor(color)
+        chartDataSet.fillColor = color
+        chartDataSet.drawFilledEnabled = true
+        chartDataSet.lineWidth = 2.0
+        
+        radarChartView.chartDescription?.text = ""
+        radarChartView.legend.enabled = false
+        radarChartView.rotationEnabled = false
+        radarChartView.dragDecelerationEnabled = false
+        radarChartView.extraRightOffset = 30
+        radarChartView.extraLeftOffset = 30
+        
+        let xAxis = radarChartView.xAxis
+        xAxis.labelPosition = .top
+        xAxis.drawLabelsEnabled = true
+        xAxis.labelCount = labels.count
+        xAxis.valueFormatter = RadarAxisFormatDelegate()
+
+        let yAxis = radarChartView.yAxis
+        yAxis.axisMaximum = 100
+        yAxis.axisMinimum = 0
+        yAxis.drawLabelsEnabled = false
+        let passPercentage = Double(PassPercentageValue().value)
+        let ll = ChartLimitLine(limit: passPercentage, label: "")
+        yAxis.addLimitLine(ll)
+        
+        
+        chartDataSet.colors = ChartColorTemplates.pastel()
+        chartDataSet.fillColor = UIColor.systemGreen
+        chartDataSet.drawFilledEnabled = true
+        chartDataSet.lineWidth = 2.0
+        
+        let data = RadarChartData(dataSet: chartDataSet)
+        radarChartView.data = data
+       
+    }
+    
+    fileprivate func setupBarChartView() {
+        
+        // Add data to the chart
+        let score = scoring()
+        
+        let labels = score.map { $0.categoryName }
+        let values = score.map { $0.score }
+        
+        var entries = [BarChartDataEntry]()
+        for x in 0..<labels.count {
+            entries.append(BarChartDataEntry(x: values[x], y: values[x]))
+        }
+        
+        // zoom
+        barChartView.pinchZoomEnabled = false
+        barChartView.doubleTapToZoomEnabled = false
+        barChartView.scaleXEnabled = false
+        barChartView.scaleYEnabled = false
+        
+        barChartView.extraRightOffset = 30
+        barChartView.extraBottomOffset = 20
+        barChartView.drawGridBackgroundEnabled = false
+        barChartView.chartDescription?.text = ""
+        
+        barChartView.legend.enabled = false
+        
+        // drag
+        barChartView.dragEnabled = false
+        
+        let leftAxis = barChartView.leftAxis
+        leftAxis.axisMaximum = 100
+        leftAxis.axisMinimum = 0
+
+        
+        let xAxis = barChartView.xAxis
+        xAxis.labelPosition = .bottomInside
+        xAxis.drawLabelsEnabled = true
+        xAxis.labelCount = labels.count
+        
+        // TODO: Weakにすべき？
+        xAxis.valueFormatter = BarAxisFormatDelegate()
+        
+        let passPercentage = Double(PassPercentageValue().value)
+        let ll = ChartLimitLine(limit: passPercentage, label: "")
+        leftAxis.addLimitLine(ll)
+        
+        
+        let chartDataSet = BarChartDataSet(entries: entries, label: "")
+        let chartData = BarChartData(dataSet: chartDataSet)
+        barChartView.data = chartData
+
+    }
     
     // MARK: - Setup UI's
     fileprivate func setupUI() {
@@ -312,3 +428,96 @@ extension ResultViewController: UITableViewDelegate {
 
 
 
+extension ResultViewController: ChartViewDelegate {
+    
+    func scoring() -> [(categoryName: String, score: Double)] {
+        var score = [(categoryName: String, score: Double)]()
+        
+        
+        if let info = ScreeningDataManager.instance.currentInfo() {
+            for each_category in Database.instance.overviewInfo {
+                var answered = 0
+                var passed = 0
+                
+                let questions = Database.instance.getQuestionIDs(forId: each_category.category_id)
+                
+                for question in questions {
+                    if let answer = info.find_answer_by_question_id(id: question) {
+                        if( answer.result == "Passed" ) {
+                            answered += 1
+                            passed += 1
+                        }
+                        
+                        if( answer.result == "Failed" ) {
+                            answered += 1
+                        }
+                    }
+                }
+                
+                var y = 0.0
+                
+                if( answered != 0 ) {
+                    y = Double(passed) / Double(answered) * 100
+                }
+                
+                let x = (each_category.category_name, y)
+                
+                score.append(x)
+            }
+        }
+        
+        return score
+    }
+    
+    class RadarAxisFormatDelegate: NSObject, IAxisValueFormatter {
+        
+        func getShortCategories() -> [String] {
+            var categories = [String]()
+
+            for each_category in Database.instance.overviewInfo {
+                categories.append(each_category.short_category_name)
+            }
+
+            return categories
+        }
+
+        func stringForValue(_ value: Double, axis: AxisBase?) -> String {
+
+            let labels = getShortCategories()
+
+            if( 0 <= value && value < Double(labels.count) )
+            {
+                return labels[Int(value)]
+            }
+
+            return "???"
+        }
+    }
+    
+    class BarAxisFormatDelegate: NSObject, IAxisValueFormatter {
+        func getCategories() -> [String] {
+            var categories = [String]()
+            
+            for each_category in Database.instance.overviewInfo {
+                categories.append(each_category.category_name)
+            }
+            
+            return categories
+        }
+        
+
+        func stringForValue(_ value: Double, axis: AxisBase?) -> String {
+            
+            let labels = getCategories()
+            
+            if( 0 <= value && value < Double(labels.count) )
+            {
+                return labels[Int(value)]
+            }
+            
+            return "???"
+        }
+    }
+
+    
+}
