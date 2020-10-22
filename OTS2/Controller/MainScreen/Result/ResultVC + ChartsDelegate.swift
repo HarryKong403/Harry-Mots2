@@ -9,7 +9,7 @@
 import UIKit
 import Charts
 
-extension ResultViewController: ChartViewDelegate {
+extension ResultScrollView: ChartViewDelegate {
     
     func scoring() -> [(categoryName: String, score: Double)] {
         

@@ -10,7 +10,7 @@ import UIKit
 import Charts
 
 
-extension ResultViewController {
+extension ResultScrollView {
     
     func setupRadarChartView() {
        
@@ -34,20 +34,20 @@ extension ResultViewController {
        chartDataSet.drawFilledEnabled = true
        chartDataSet.lineWidth = 2.0
        
-        scrollView.radarChartView.chartDescription?.text = ""
-        scrollView.radarChartView.legend.enabled = false
-        scrollView.radarChartView.rotationEnabled = false
-        scrollView.radarChartView.dragDecelerationEnabled = false
-        scrollView.radarChartView.extraRightOffset = 30
-        scrollView.radarChartView.extraLeftOffset = 30
+        radarChartView.chartDescription?.text = ""
+        radarChartView.legend.enabled = false
+        radarChartView.rotationEnabled = false
+        radarChartView.dragDecelerationEnabled = false
+        radarChartView.extraRightOffset = 30
+        radarChartView.extraLeftOffset = 30
        
-        let xAxis = scrollView.radarChartView.xAxis
+        let xAxis = radarChartView.xAxis
        xAxis.labelPosition = .top
        xAxis.drawLabelsEnabled = true
        xAxis.labelCount = labels.count
        xAxis.valueFormatter = RadarAxisFormatDelegate()
 
-        let yAxis = scrollView.radarChartView.yAxis
+        let yAxis = radarChartView.yAxis
        yAxis.axisMaximum = 100
        yAxis.axisMinimum = 0
        yAxis.drawLabelsEnabled = false
@@ -62,7 +62,7 @@ extension ResultViewController {
        chartDataSet.lineWidth = 2.0
        
        let data = RadarChartData(dataSet: chartDataSet)
-        scrollView.radarChartView.data = data
+       radarChartView.data = data
       
    }
    

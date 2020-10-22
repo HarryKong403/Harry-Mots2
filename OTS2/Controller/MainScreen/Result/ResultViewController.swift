@@ -33,11 +33,7 @@ class ResultViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        scrollView.barChartView.delegate = self
-        scrollView.radarChartView.delegate = self
         setupScrollView()
-        scrollView.setupUI()
-        scrollView.setupSummaryAndInfoTableView()
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -65,6 +61,8 @@ class ResultViewController: UIViewController {
         // Add Action to ratingButton
         scrollView.ratingButton.addTarget(self, action: #selector(handleRatingButton), for: .touchUpInside)
         scrollView.detail_TableView.delegate = self
+        scrollView.setupUI()
+        scrollView.setupSummaryAndInfoTableView()
     }
     
     // MARK: - LayoutSubViews for Charts
@@ -72,12 +70,9 @@ class ResultViewController: UIViewController {
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         
-        setupRadarChartView()
-        setupBarChartView()
+        scrollView.setupRadarChartView()
+        scrollView.setupBarChartView()
     }
-    
-   
-  
     
     // MARK: - Actions
     @IBAction func mailBarButton_Pressed(_ sender: Any) {

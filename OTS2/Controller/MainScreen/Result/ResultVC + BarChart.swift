@@ -9,7 +9,7 @@
 import UIKit
 import Charts
 
-extension ResultViewController {
+extension ResultScrollView {
     
      func setupBarChartView() {
         
@@ -19,8 +19,8 @@ extension ResultViewController {
         let labels = score.map { $0.categoryName }
         let values = score.map { $0.score }
         
-        scrollView.barChartView.animate(yAxisDuration: 2.0)
-        scrollView.barChartView.noDataText = "You need to provide data for the chart."
+        barChartView.animate(yAxisDuration: 2.0)
+        barChartView.noDataText = "You need to provide data for the chart."
         
         var dataEntries: [BarChartDataEntry] = []
         
@@ -31,27 +31,27 @@ extension ResultViewController {
         }
         
         // zoom
-        scrollView.barChartView.pinchZoomEnabled = false
-        scrollView.barChartView.doubleTapToZoomEnabled = false
-        scrollView.barChartView.scaleXEnabled = false
-        scrollView.barChartView.scaleYEnabled = false
+        barChartView.pinchZoomEnabled = false
+        barChartView.doubleTapToZoomEnabled = false
+        barChartView.scaleXEnabled = false
+        barChartView.scaleYEnabled = false
         
-        scrollView.barChartView.extraRightOffset = 30
-        scrollView.barChartView.extraBottomOffset = 20
-        scrollView.barChartView.drawGridBackgroundEnabled = false
-        scrollView.barChartView.chartDescription?.text = ""
+        barChartView.extraRightOffset = 30
+        barChartView.extraBottomOffset = 20
+        barChartView.drawGridBackgroundEnabled = false
+        barChartView.chartDescription?.text = ""
         
-        scrollView.barChartView.legend.enabled = false
+        barChartView.legend.enabled = false
         
         // drag
-        scrollView.barChartView.dragEnabled = false
+        barChartView.dragEnabled = false
         
-        let leftAxis = scrollView.barChartView.leftAxis
+        let leftAxis = barChartView.leftAxis
         leftAxis.axisMaximum = 100
         leftAxis.axisMinimum = 0
 
         
-        let xAxis = scrollView.barChartView.xAxis
+        let xAxis = barChartView.xAxis
         xAxis.labelPosition = .bottom
         xAxis.drawLabelsEnabled = true
         xAxis.labelCount = labels.count
@@ -66,7 +66,7 @@ extension ResultViewController {
         
         let chartDataSet = BarChartDataSet(entries: dataEntries, label: "")
         let chartData = BarChartData(dataSet: chartDataSet)
-        scrollView.barChartView.data = chartData
+        barChartView.data = chartData
 
 
     }

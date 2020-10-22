@@ -217,6 +217,9 @@ class ResultScrollView: UIScrollView {
         info_TableView_HeightConstraint.isActive = true
         info_TableView_HeightConstraint.constant = CGFloat(tableViewDatasource.numberOfRowsOfInfomationTable() * 42 + 40)
         
+        self.barChartView.delegate = self
+        self.radarChartView.delegate = self
+        
     }
     
     // MARK: - TableViews Datasource and Delegate
@@ -231,6 +234,7 @@ class ResultScrollView: UIScrollView {
         
         detail_TableView.dataSource = detailDataSource
         detail_TableView.register(DetailTableViewCell.self, forCellReuseIdentifier: "DetailTableViewCell")
+        
         
     }
     
