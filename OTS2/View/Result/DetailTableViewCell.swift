@@ -10,6 +10,8 @@ import UIKit
 
 class DetailTableViewCell: UITableViewCell {
 
+    // MARK: - Properties
+    
      let firstLabel: UILabel = {
        let label = UILabel()
         label.text = "First Label"
@@ -64,8 +66,25 @@ class DetailTableViewCell: UITableViewCell {
         return button
     }()
     
+    fileprivate let divider: UIView = {
+        let view = UIView()
+        view.backgroundColor = .lightGray
+        view.translatesAutoresizingMaskIntoConstraints = false
+        view.widthAnchor.constraint(equalToConstant: 2).isActive = true
+        return view
+    }()
+    
+    fileprivate let divider2: UIView = {
+        let view = UIView()
+        view.backgroundColor = .lightGray
+        view.translatesAutoresizingMaskIntoConstraints = false
+        view.widthAnchor.constraint(equalToConstant: 2).isActive = true
+        return view
+    }()
+    
     var question_id: Int?
     let player = VoiceRecorder()
+    var nowPlaying = false
     
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
@@ -81,8 +100,14 @@ class DetailTableViewCell: UITableViewCell {
     fileprivate func setupViews() {
         
         let horizontalStack = UIStackView(arrangedSubviews: [
-            firstLabel,
-            secondLabel,
+            UIStackView(arrangedSubviews: [
+                firstLabel,
+                divider
+            ], axis: .horizontal, spacing: 8, alignment: .fill, distribution: .fill),
+            UIStackView(arrangedSubviews: [
+                secondLabel,
+                divider2
+            ], axis: .horizontal, spacing: 8, alignment: .fill, distribution: .fill),
             thirdLabel,
             playButton
         ], axis: .horizontal, spacing: 0, alignment: .center, distribution: .fillEqually)
@@ -92,10 +117,12 @@ class DetailTableViewCell: UITableViewCell {
         horizontalStack.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             horizontalStack.topAnchor.constraint(equalTo: contentView.topAnchor),
-            horizontalStack.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
+            horizontalStack.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 12),
             horizontalStack.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
             horizontalStack.bottomAnchor.constraint(equalTo: contentView.bottomAnchor)
         ])
+        
+        playButton.addTarget(self, action: #selector(handlePlayButton), for: .touchUpInside)
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {
@@ -103,5 +130,32 @@ class DetailTableViewCell: UITableViewCell {
 
         // Configure the view for the selected state
     }
-
+    
+    func showPlayButtonIfNeeded() {
+        if let id = question_id {
+            player.question_id = id
+            if player.load() == true {
+                playButton.isHidden = false
+            }
+        }
+    }
+    
+    @objc func handlePlayButton() {
+        
+        if let id = question_id {
+            if nowPlaying == false {
+                nowPlaying = true
+                player.question_id = id
+                player.play {
+                    self.playButton.setImage(UIImage(named: "SLPS_Play"), for: .normal)
+                    self.nowPlaying = false
+                }
+                
+                playButton.setImage(UIImage(named: "stop"), for: .normal)
+            } else {
+                player.stopPlaying()
+            }
+        }
+    }
+    
 }
