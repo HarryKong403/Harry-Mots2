@@ -7,7 +7,6 @@
 //
 
 import UIKit
-import TextAttributes
 
 class SliderBar: CALayer {
     
