@@ -19,6 +19,10 @@ class IntelligibilityVC: UIViewController {
     var parent_: ResultViewController?
     let comprehensionSlider = UISlider()
     
+    let comprehensionSlider = RangeSlider(frame: .zero)
+    let problemSolvingSlider = RangeSlider(frame: .zero)
+    let intelligibilitySlider = RangeSlider(frame: .zero)
+    
     // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
