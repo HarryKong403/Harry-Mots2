@@ -94,10 +94,10 @@ class ResultViewController: UIViewController {
     // MARK: - Actions
     @objc fileprivate func handleRatingButton() {
         let storyboard = UIStoryboard(name: "Result", bundle: nil)
-        let intelligibilityViewController = storyboard.instantiateViewController(withIdentifier: "IntelligibilityVC") as? IntelligibilityVC
-        intelligibilityViewController?.modalPresentationStyle = .formSheet
-        intelligibilityViewController?.parent_ = self
-        present(intelligibilityViewController!, animated: true, completion: nil)
+        guard let intelligibilityViewController = storyboard.instantiateViewController(withIdentifier: "IntelligibilityVC") as? IntelligibilityVC else { return }
+        intelligibilityViewController.modalPresentationStyle = .formSheet
+        intelligibilityViewController.parent_ = self
+        present(intelligibilityViewController, animated: true, completion: nil)
     }
     
 }

@@ -34,17 +34,17 @@ class TableViewDataSourceOfDetail: NSObject, UITableViewDataSource {
             
             if let info = ScreeningDataManager.instance.currentInfo() {
                 
-                if let numOfPrompt = info.num_of_prompt_shown {
+                 let numOfPrompt = info.num_of_prompt_shown
                     
                     numberfPrompt += Int(numOfPrompt.count)
-                }
+                
                 
                 cell.question_id = question.id
                 let attributedText = NSMutableAttributedString(string: question.question + "\n", attributes: [NSAttributedString.Key.font: UIFont.systemFont(ofSize: 15, weight: .regular), NSAttributedString.Key.foregroundColor: UIColor.black])
                 
-                attributedText.append(NSAttributedString(string:  "number of prompt: \(numberfPrompt)", attributes: [NSAttributedString.Key.font: UIFont.systemFont(ofSize: 14, weight: .heavy), NSAttributedString.Key.foregroundColor: UIColor.gray]))
+                attributedText.append(NSAttributedString(string: "number of prompt: \(numberfPrompt)", attributes: [NSAttributedString.Key.font: UIFont.systemFont(ofSize: 14, weight: .heavy), NSAttributedString.Key.foregroundColor: UIColor.gray]))
                 
-               /* cell.firstLabel.text = "number of prompt: \(numberfPrompt)" + "\n" + question.question */
+                /* cell.firstLabel.text = "number of prompt: \(numberfPrompt)" + "\n" + question.question */
                 
                 cell.firstLabel.attributedText = attributedText
                 

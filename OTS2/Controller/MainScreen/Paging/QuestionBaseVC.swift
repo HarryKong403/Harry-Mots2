@@ -71,7 +71,7 @@ class QuestionBaseVC: UIViewController {
                 var text = "It took \(durationText) until now. Estimated time is \(estimatedTime)."
 
                  //time limit
-                if info.time_limit!.intValue < 999 {
+                if info.time_limit.intValue < 999 {
                     text += " Target time is \(String(describing: info.time_limit)) minutes."
                 }
                 Auxiliary.showMessage(title: "Halfway", body: text)

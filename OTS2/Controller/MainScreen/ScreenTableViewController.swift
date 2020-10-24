@@ -59,14 +59,14 @@ class ScreenTableViewController: UITableViewController {
             let grade = data.grade
             
             var name = ""
-            if family_name!.isEmpty == true {
-                name = first_name!
+            if family_name.isEmpty == true {
+                name = first_name
             } else {
-                name = first_name! + " " + family_name!
+                name = first_name + " " + family_name
             }
             
-            if grade!.isEmpty != true {
-                cell.student_name_label.text = name + "-" + grade!
+            if grade.isEmpty != true {
+                cell.student_name_label.text = name + "-" + grade
             } else {
                 cell.student_name_label.text = name
             }
@@ -75,8 +75,8 @@ class ScreenTableViewController: UITableViewController {
             formatter.dateStyle = .medium
             formatter.timeStyle = .none
             
-            let date_of_birth = formatter.string(from: data.date_of_birth ?? Date())
-            let screenDate = formatter.string(from: data.screening_date ?? Date())
+            let date_of_birth = formatter.string(from: data.date_of_birth)
+            let screenDate = formatter.string(from: data.screening_date)
             
             cell.date_of_birth_Label.text = date_of_birth
             cell.screening_date_Label.text = screenDate

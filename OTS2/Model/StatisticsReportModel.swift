@@ -180,7 +180,7 @@ class StatisticsReportModel {
         
         for each in data {
             
-            guard let date = each.screening_date?.weekday else { return []}
+            let date = each.screening_date.weekday
             if let weekDay = WeekDay(rawValue: date) {
                 if include_days.contains(weekDay) {
                     filteredDate.append(each)
@@ -195,7 +195,7 @@ class StatisticsReportModel {
         if search_all_time_period == false {
             var filteredData = [ScreeningData]()
             for each in data {
-                if begin_time_period <= each.screening_date! && each.screening_date! <= end_time_period {
+                if begin_time_period <= each.screening_date && each.screening_date <= end_time_period {
                     filteredData.append(each)
                     
                 }

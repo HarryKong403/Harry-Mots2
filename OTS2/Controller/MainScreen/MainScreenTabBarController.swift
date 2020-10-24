@@ -51,14 +51,14 @@ class MainScreenTabBarController: UITabBarController {
         
         //Extract Screening Data from User Data
         if let screening_data = ScreeningDataManager.instance.load(id: id) {
-            if let answers = screening_data.answers {
+             let answers = screening_data.answers
                 for answer in answers {
                     if answer is Answer {
                         let a = answer as! Answer
                         selected_questions.append(a.id as! Int)
                     }
                 }
-            }
+            
             
             selected_questions = selected_questions.sorted()
             
@@ -95,14 +95,13 @@ extension UIImage {
         var selected_questions = [Int]()
         
         if let screening_data = ScreeningDataManager.instance.load(id: id) {
-            if let answers = screening_data.answers {
+             let answers = screening_data.answers
                 for answer in answers {
                     if answer is Answer {
                         let a = answer as! Answer
                         selected_questions.append(a.id as! Int)
                     }
                 }
-            }
             
             selected_questions = selected_questions.sorted()
             

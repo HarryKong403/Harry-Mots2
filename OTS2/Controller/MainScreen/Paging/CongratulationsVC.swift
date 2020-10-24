@@ -40,8 +40,8 @@ class CongratulationsVC: QuestionBaseVC, SwiftPopTipViewDelegate, CAAnimationDel
                 convertFromNSAttributedStringKey(NSAttributedString.Key.strokeWidth) : -2.0,
                 ] as [String : Any]
 
-            guard let studentName = info.student_name else { return }
-            guard let student_familyname = info.family_name else { return }
+             let studentName = info.student_name
+             let student_familyname = info.family_name 
             
             let attributedText = NSAttributedString(string: "All Finished\n\(studentName) \(student_familyname)", attributes: convertToOptionalNSAttributedStringKeyDictionary(strokeTextAttributes))
            

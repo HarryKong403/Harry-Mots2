@@ -52,10 +52,10 @@ class TableDataSourceOfResult: NSObject, UITableViewDataSource {
             case 0:
                 cell.textLabel!.text = "Screening Date"
                 formatter.dateFormat = "yyyy/MM/dd HH:mm:ss"
-                if let screeningDate = info.screening_date {
+                 let screeningDate = info.screening_date
                     let date = formatter.string(from: screeningDate)
                     cell.detailTextLabel!.text = date
-                }
+            
                 
             // overall screening time (became case 1 while the rest increase by 1)
             case 1:
@@ -66,17 +66,18 @@ class TableDataSourceOfResult: NSObject, UITableViewDataSource {
                 
             case 2:
                 cell.textLabel!.text = "Child's Name"
-                if let studentName = info.student_name, let familyName = info.family_name {
+                let studentName = info.student_name
+                let familyName = info.family_name
                 cell.detailTextLabel!.text = "\(studentName) \(familyName)"
-                }
+                
                 
             case 3:
                 cell.textLabel!.text = "Date of Birth"
                 formatter.dateFormat = "yyyy/MM/dd"
-                if let dateOfBirth = info.date_of_birth {
-                    let date = formatter.string(from: dateOfBirth)
-                    cell.detailTextLabel!.text = date
-                }
+                let dateOfBirth = info.date_of_birth
+                let date = formatter.string(from: dateOfBirth)
+                cell.detailTextLabel!.text = date
+                
                 
             case 4:
                 cell.textLabel!.text = "Age"
@@ -100,15 +101,22 @@ class TableDataSourceOfResult: NSObject, UITableViewDataSource {
                 
             case 9:
                 cell.textLabel!.text = "Vision Test"
-                if let testVisionDate = info.vision_test_date, let testVisionResult = info.vision_result, let screeningDate = info.screening_date {
-                    cell.detailTextLabel?.attributedText = Auxiliary.handleHtml(string: Auxiliary.twoYearCheck(date: testVisionDate, screeningDate: screeningDate, age: info.age().year, result: testVisionResult))
-                }
+                let testVisionDate = info.vision_test_date
+                let testVisionResult = info.vision_result
+                let screeningDate = info.screening_date
+                
+                cell.detailTextLabel?.attributedText = Auxiliary.handleHtml(string: Auxiliary.twoYearCheck(date: testVisionDate, screeningDate: screeningDate, age: info.age().year, result: testVisionResult))
+                
                 
             case 10:
                 cell.textLabel!.text = "Hearing Test"
-                if let hearingTestDate = info.hearing_test_date, let screeningDate = info.screening_date, let hearingResult = info.hearing_result {
-                    cell.detailTextLabel?.attributedText = Auxiliary.handleHtml(string: Auxiliary.twoYearCheck(date: hearingTestDate, screeningDate: screeningDate, age: info.age().year, result: hearingResult))
-                }
+                
+                let hearingTestDate = info.hearing_test_date
+                let screeningDate = info.screening_date
+                let hearingResult = info.hearing_result
+                
+                cell.detailTextLabel?.attributedText = Auxiliary.handleHtml(string: Auxiliary.twoYearCheck(date: hearingTestDate, screeningDate: screeningDate, age: info.age().year, result: hearingResult))
+                
                 
             default:
                 cell.textLabel!.text = "other"
@@ -192,9 +200,8 @@ class TableDataSourceOfResult: NSObject, UITableViewDataSource {
                     if info.time_limit == 999 {
                         cell.detailTextLabel?.text = "Unlimited."
                     } else {
-                        if let infoTimeLimit = info.time_limit {
-                            cell.detailTextLabel?.text = "\(infoTimeLimit) minutes."
-                        }
+                        let infoTimeLimit = info.time_limit
+                        cell.detailTextLabel?.text = "\(infoTimeLimit) minutes."
                     }
                     
                 case count + 6:
@@ -277,33 +284,32 @@ class TableDataSourceOfResult: NSObject, UITableViewDataSource {
         var passed = 0
         var answered = 0
         if let info = ScreeningDataManager.instance.currentInfo() {
-            if let answers = info.answers {
-                for answer in answers {
-                    if answer is Answer {
-                        if (answer as! Answer).result == "Passed" {
-                            answered += 1
-                            passed += 1
-                        }
-                        
-                        if (answer as! Answer).result == "Failed" {
-                            answered += 1
-                        }
+            let answers = info.answers
+            for answer in answers {
+                if answer is Answer {
+                    if (answer as! Answer).result == "Passed" {
+                        answered += 1
+                        passed += 1
+                    }
+                    
+                    if (answer as! Answer).result == "Failed" {
+                        answered += 1
                     }
                 }
             }
+            
         }
         return (passed, answered)
     }
     
-     func calculate_Duration() -> String {
+    func calculate_Duration() -> String {
         var result = ""
         if let info = ScreeningDataManager.instance.currentInfo() {
             print(info)
-            if let removedCategory = info.removed_categories_id {
-                for category in removedCategory {
-                    result = Database.instance.getDeselectedCategoriesTitle(id: category)
-                    print(category)
-                }
+            let removedCategory = info.removed_categories_id
+            for category in removedCategory {
+                result = Database.instance.getDeselectedCategoriesTitle(id: category)
+                print(category)
             }
         }
         print(result)
@@ -315,11 +321,10 @@ class TableDataSourceOfResult: NSObject, UITableViewDataSource {
         var result = ""
         if let info = ScreeningDataManager.instance.currentInfo() {
             print(info)
-            if let removedCategory = info.removed_categories_id {
-                for category in removedCategory {
-                    result = Database.instance.getDeselectedCategoriesTitle(id: category)
-                    print(category)
-                }
+            let removedCategory = info.removed_categories_id
+            for category in removedCategory {
+                result = Database.instance.getDeselectedCategoriesTitle(id: category)
+                print(category)
             }
         }
         print(result)
