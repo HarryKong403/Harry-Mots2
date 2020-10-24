@@ -32,7 +32,7 @@ extension ScreeningData {
     @NSManaged public var hearing_result: String
     @NSManaged public var hearing_test_date: Date
     @NSManaged public var id: String
-    @NSManaged public var intelligibility: Int16
+    @NSManaged public var intelligibility: NSNumber
     @NSManaged public var last_read_question_id: NSNumber
     @NSManaged public var native_language: String
     @NSManaged public var num_of_prompt_shown: Dictionary<Int, Int>

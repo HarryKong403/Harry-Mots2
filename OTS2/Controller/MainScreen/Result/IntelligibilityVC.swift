@@ -62,7 +62,10 @@ class IntelligibilityVC: UIViewController {
         intelligibilitySliderContainerView.frame = intelligibilitySliderContainerView.frame
         
         if let info = ScreeningDataManager.instance.currentInfo() {
-            comprehension_Slider.upperValue = CGFloat(info.comprehension?.doubleValue)
+            
+            comprehension_Slider.upperValue = CGFloat(info.comprehension.doubleValue)
+            problemSolving_Slider.upperValue = CGFloat(info.comprehension.doubleValue)
+            intelligibility_Slider.upperValue = CGFloat(info.intelligibility.doubleValue)
             
         }
     }
@@ -70,19 +73,44 @@ class IntelligibilityVC: UIViewController {
     func initializeViews() {
         
         view.addSubview(comprehension_Slider)
+        comprehension_Slider.addTarget(self, action: #selector(comprehensionValueChanged(_:)), for: .valueChanged)
         
         
         view.addSubview(problemSolving_Slider)
-        
+        problemSolving_Slider.addTarget(self, action: #selector(problemSolvingValueChanged(_:)), for: .valueChanged)
         
         view.addSubview(intelligibility_Slider)
-        
+        intelligibility_Slider.addTarget(self, action: #selector(intelligibilityValueChanged(_:)), for: .valueChanged)
     }
     
 
    // MARK: - Actions
     
     @IBAction func doneButton_Pressed(_ sender: Any) {
+        // Impooooooostanttttttttt
+    }
+    
+    @objc func comprehensionValueChanged(_ slider: RangeSlider) {
+        
+        if let info = ScreeningDataManager.instance.currentInfo() {
+            info.comprehension = slider.upperValue as NSNumber
+        }
+        ScreeningDataManager.instance.save()
+    }
+    
+    @objc func problemSolvingValueChanged(_ slider: RangeSlider) {
+        if let info = ScreeningDataManager.instance.currentInfo() {
+            info.problem_solving = slider.upperValue as NSNumber
+        }
+        ScreeningDataManager.instance.save()
+    }
+
+    @objc func intelligibilityValueChanged(_ slider: RangeSlider) {
+        
+        if let info = ScreeningDataManager.instance.currentInfo() {
+            info.intelligibility = slider.upperValue as NSNumber
+        }
+        ScreeningDataManager.instance.save()
     }
     
 }
