@@ -51,6 +51,9 @@
 		8B6AE54A25311FDE0003B2A4 /* Question0VC.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B6AE54925311FDE0003B2A4 /* Question0VC.storyboard */; };
 		8B6AE54E253120280003B2A4 /* Question6VC.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B6AE54D253120280003B2A4 /* Question6VC.storyboard */; };
 		8B71A721250D56B200FA1CF2 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B71A720250D56B100FA1CF2 /* Constants.swift */; };
+		8B71CC9425466AEC007337F7 /* RangeSlider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B71CC9325466AEC007337F7 /* RangeSlider.swift */; };
+		8B71CC9725466B58007337F7 /* SliderLayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B71CC9625466B58007337F7 /* SliderLayer.swift */; };
+		8B71CC9A25466C10007337F7 /* SliderBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B71CC9925466C10007337F7 /* SliderBar.swift */; };
 		8B74C5A925423E9D00E6530B /* ResultVC + BarChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B74C5A825423E9C00E6530B /* ResultVC + BarChart.swift */; };
 		8B74C5AC25423F5400E6530B /* ResultVC + ChartsDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B74C5AB25423F5400E6530B /* ResultVC + ChartsDelegate.swift */; };
 		8B74C5AF25423FA500E6530B /* ResultVC + RadarChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B74C5AE25423FA500E6530B /* ResultVC + RadarChart.swift */; };
@@ -193,6 +196,9 @@
 		8B6AE54925311FDE0003B2A4 /* Question0VC.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Question0VC.storyboard; sourceTree = "<group>"; };
 		8B6AE54D253120280003B2A4 /* Question6VC.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Question6VC.storyboard; sourceTree = "<group>"; };
 		8B71A720250D56B100FA1CF2 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		8B71CC9325466AEC007337F7 /* RangeSlider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangeSlider.swift; sourceTree = "<group>"; };
+		8B71CC9625466B58007337F7 /* SliderLayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SliderLayer.swift; sourceTree = "<group>"; };
+		8B71CC9925466C10007337F7 /* SliderBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SliderBar.swift; sourceTree = "<group>"; };
 		8B74C5A825423E9C00E6530B /* ResultVC + BarChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ResultVC + BarChart.swift"; sourceTree = "<group>"; };
 		8B74C5AB25423F5400E6530B /* ResultVC + ChartsDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ResultVC + ChartsDelegate.swift"; sourceTree = "<group>"; };
 		8B74C5AE25423FA500E6530B /* ResultVC + RadarChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ResultVC + RadarChart.swift"; sourceTree = "<group>"; };
@@ -326,6 +332,17 @@
 			path = Result;
 			sourceTree = "<group>";
 		};
+		8B71CC9125466AC3007337F7 /* Intelligibility */ = {
+			isa = PBXGroup;
+			children = (
+				8B6A28E72540C45D00931784 /* IntelligibilityVC.swift */,
+				8B71CC9325466AEC007337F7 /* RangeSlider.swift */,
+				8B71CC9625466B58007337F7 /* SliderLayer.swift */,
+				8B71CC9925466C10007337F7 /* SliderBar.swift */,
+			);
+			path = Intelligibility;
+			sourceTree = "<group>";
+		};
 		8B74C5A625423D2500E6530B /* Result */ = {
 			isa = PBXGroup;
 			children = (
@@ -334,7 +351,7 @@
 				8B74C5A825423E9C00E6530B /* ResultVC + BarChart.swift */,
 				8B74C5AB25423F5400E6530B /* ResultVC + ChartsDelegate.swift */,
 				8B74C5AE25423FA500E6530B /* ResultVC + RadarChart.swift */,
-				8B6A28E72540C45D00931784 /* IntelligibilityVC.swift */,
+				8B71CC9125466AC3007337F7 /* Intelligibility */,
 			);
 			path = Result;
 			sourceTree = "<group>";
@@ -788,6 +805,7 @@
 				8B74C5AC25423F5400E6530B /* ResultVC + ChartsDelegate.swift in Sources */,
 				8B7D75C92527A9920095CE5D /* Question3VC.swift in Sources */,
 				8B77C7F1250A94900067F649 /* OTS2.xcdatamodeld in Sources */,
+				8B71CC9725466B58007337F7 /* SliderLayer.swift in Sources */,
 				8B77F46E251807E800AECF05 /* StatisticsReportComposer+Calc.swift in Sources */,
 				8B71A721250D56B200FA1CF2 /* Constants.swift in Sources */,
 				8B250FAB2515CC6E006F0DFB /* FloatLabelTextField.swift in Sources */,
@@ -802,6 +820,7 @@
 				8B6AE54125311F640003B2A4 /* Question15VC.swift in Sources */,
 				8B250FA22515C3EB006F0DFB /* StringExtension.swift in Sources */,
 				8B6A28E82540C45D00931784 /* IntelligibilityVC.swift in Sources */,
+				8B71CC9425466AEC007337F7 /* RangeSlider.swift in Sources */,
 				8B92AA7325146A3E0065322F /* Auxiliary.swift in Sources */,
 				8B250F7B2515A247006F0DFB /* Database.swift in Sources */,
 				8B250F6925156EC1006F0DFB /* ChangePasswordViewController.swift in Sources */,
@@ -810,6 +829,7 @@
 				8B80E351251E76700052E2FF /* MainScreenTabBarController.swift in Sources */,
 				8B77C818250ADD1C0067F649 /* InfoViewController.swift in Sources */,
 				8B6A3C7F251D2CE500D41E96 /* ScreenTableViewCell.swift in Sources */,
+				8B71CC9A25466C10007337F7 /* SliderBar.swift in Sources */,
 				8BBCAD9325197D9F007F2AF2 /* CustomPrintPageRenderer.swift in Sources */,
 				8B96BF83253903C300B53224 /* Answer+CoreDataProperties.swift in Sources */,
 				8B250FA52515C933006F0DFB /* StatisticsViewController+Row.swift in Sources */,
