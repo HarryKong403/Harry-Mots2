@@ -11,7 +11,11 @@ import MessageUI
 import SVProgressHUD
 import Charts
 
-class ResultViewController: UIViewController {
+class ResultViewController: UIViewController, SwiftPopTipViewDelegate {
+    func popTipViewWasDismissedByUser(_ popTipView: SwiftPopTipView) {
+        poptipview = nil
+    }
+    
     
     @IBOutlet weak var mailBarButton: UIBarButtonItem!
     
@@ -28,6 +32,7 @@ class ResultViewController: UIViewController {
         return view
     }()
 
+    var poptipview: SwiftPopTipView?
    
     // MARK: - Lifecycle
     override func viewDidLoad() {
@@ -42,10 +47,16 @@ class ResultViewController: UIViewController {
         scrollView.info_TableView.reloadData()
         scrollView.summary_TableView.reloadData()
         scrollView.detail_TableView.reloadData()
+        
+        updateIntelligibilityText()
     }
     
-    override func viewWillDisappear(_ animated: Bool) {
-        super.viewWillDisappear(animated)
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        
+        Auxiliary.showScrollableNotice(time: 3)
+        showIntelligibilityAtFirstTime()
+
     }
     
     func setupScrollView() {
@@ -94,6 +105,7 @@ class ResultViewController: UIViewController {
     
     // MARK: - Actions
     @objc fileprivate func handleRatingButton() {
+      
         let storyboard = UIStoryboard(name: "Result", bundle: nil)
         guard let intelligibilityViewController = storyboard.instantiateViewController(withIdentifier: "IntelligibilityVC") as? IntelligibilityVC else { return }
         intelligibilityViewController.modalPresentationStyle = .formSheet

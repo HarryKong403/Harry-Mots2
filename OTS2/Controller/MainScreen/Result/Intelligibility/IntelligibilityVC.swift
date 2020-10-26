@@ -186,7 +186,7 @@ class IntelligibilityVC: UIViewController {
     
     @objc func handleDoneButton() {
         if let parent = parent_ {
-            parent.updateIntelligibilitText()
+            parent.updateIntelligibilityText()
         }
         dismiss(animated: true, completion: nil)
     }

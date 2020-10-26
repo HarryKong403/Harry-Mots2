@@ -225,6 +225,8 @@ class ResultScrollView: UIScrollView {
         self.barChartView.delegate = self
         self.radarChartView.delegate = self
         
+        
+        
     }
     
     // MARK: - TableViews Datasource and Delegate

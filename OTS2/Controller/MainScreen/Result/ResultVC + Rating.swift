@@ -10,7 +10,7 @@ import UIKit
 
 extension ResultViewController {
     
-    func updateIntelligibilitText() {
+    func updateIntelligibilityText() {
         scrollView.analysis_Label.text = generateReview()
     }
     
@@ -77,10 +77,10 @@ extension ResultViewController {
     func showIntelligibility() {
 
         let storyboard = UIStoryboard(name: "Result", bundle: nil)
-        let intelligibilityViewController = storyboard.instantiateViewController(withIdentifier: "IntelligibilityVC") as? IntelligibilityVC
-        intelligibilityViewController?.modalPresentationStyle = .formSheet
-        intelligibilityViewController?.parent_ = self
-        present(intelligibilityViewController!, animated: true, completion: nil)
+        guard let intelligibilityViewController = storyboard.instantiateViewController(withIdentifier: "IntelligibilityVC") as? IntelligibilityVC else { return }
+        intelligibilityViewController.modalPresentationStyle = .formSheet
+        intelligibilityViewController.parent_ = self
+        present(intelligibilityViewController, animated: true, completion: nil)
     }
     
     func generateReview() -> String {
