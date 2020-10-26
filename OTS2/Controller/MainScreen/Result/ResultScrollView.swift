@@ -46,7 +46,11 @@ class ResultScrollView: UIScrollView {
      let analysis_Label: UILabel = {
         let label = UILabel()
         label.text = "Analysis"
+        label.numberOfLines = 0
+        label.textAlignment = .left
         label.translatesAutoresizingMaskIntoConstraints = false
+        label.widthAnchor.constraint(equalToConstant: 700).isActive = true
+        label.heightAnchor.constraint(equalToConstant: 150).isActive = true
         return label
     }()
     
@@ -182,6 +186,7 @@ class ResultScrollView: UIScrollView {
             info_TableView.centerXAnchor.constraint(equalTo: self.centerXAnchor),
             analysis_Label.topAnchor.constraint(equalTo: info_TableView.bottomAnchor, constant: 8),
             analysis_Label.leadingAnchor.constraint(equalTo: self.leadingAnchor, constant: 20),
+            analysis_Label.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -20),
             ratingButton.topAnchor.constraint(equalTo: analysis_Label.bottomAnchor, constant: 8),
             ratingButton.centerXAnchor.constraint(equalTo: self.centerXAnchor),
             overview_Label.topAnchor.constraint(equalTo: ratingButton.bottomAnchor, constant: 8),

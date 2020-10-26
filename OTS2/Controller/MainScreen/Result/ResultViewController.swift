@@ -88,6 +88,7 @@ class ResultViewController: UIViewController {
     
     @IBAction func exitButton_Pressed(_ sender: Any) {
         
+        
         dismiss(animated: true, completion: nil)
     }
     
