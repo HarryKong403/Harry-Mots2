@@ -186,7 +186,6 @@ class ResultScrollView: UIScrollView {
             info_TableView.centerXAnchor.constraint(equalTo: self.centerXAnchor),
             analysis_Label.topAnchor.constraint(equalTo: info_TableView.bottomAnchor, constant: 8),
             analysis_Label.leadingAnchor.constraint(equalTo: self.leadingAnchor, constant: 20),
-            analysis_Label.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -20),
             ratingButton.topAnchor.constraint(equalTo: analysis_Label.bottomAnchor, constant: 8),
             ratingButton.centerXAnchor.constraint(equalTo: self.centerXAnchor),
             overview_Label.topAnchor.constraint(equalTo: ratingButton.bottomAnchor, constant: 8),

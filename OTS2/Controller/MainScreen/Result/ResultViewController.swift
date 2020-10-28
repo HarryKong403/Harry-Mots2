@@ -11,7 +11,7 @@ import MessageUI
 import SVProgressHUD
 import Charts
 
-class ResultViewController: UIViewController, SwiftPopTipViewDelegate {
+class ResultViewController: UIViewController, SwiftPopTipViewDelegate, MFMailComposeViewControllerDelegate {
     func popTipViewWasDismissedByUser(_ popTipView: SwiftPopTipView) {
         poptipview = nil
     }

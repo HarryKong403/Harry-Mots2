@@ -132,6 +132,8 @@
 		8BA76A49253407CA00662CDC /* Question15VC.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8BA76A48253407CA00662CDC /* Question15VC.storyboard */; };
 		8BABDEBD250ED5C9002D5B01 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BABDEBC250ED5C9002D5B01 /* Extensions.swift */; };
 		8BADC7822547719A00036CC5 /* ResultVC + Rating.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BADC7812547719A00036CC5 /* ResultVC + Rating.swift */; };
+		8BB2BA122549E28700623872 /* ResultVC+ mail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BB2BA112549E28700623872 /* ResultVC+ mail.swift */; };
+		8BB2BA162549F26B00623872 /* HTMLGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BB2BA152549F26B00623872 /* HTMLGenerator.swift */; };
 		8BB4F7AF253D46F700975328 /* TableDataSourceOfResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BB4F7AE253D46F700975328 /* TableDataSourceOfResult.swift */; };
 		8BBACCA3252BA3BC00BB1A01 /* Question11VC.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8BBACCA2252BA3BC00BB1A01 /* Question11VC.storyboard */; };
 		8BBACCA6252BA46700BB1A01 /* Question5VC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BBACCA5252BA46700BB1A01 /* Question5VC.swift */; };
@@ -281,6 +283,8 @@
 		8BA76A48253407CA00662CDC /* Question15VC.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Question15VC.storyboard; sourceTree = "<group>"; };
 		8BABDEBC250ED5C9002D5B01 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
 		8BADC7812547719A00036CC5 /* ResultVC + Rating.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ResultVC + Rating.swift"; sourceTree = "<group>"; };
+		8BB2BA112549E28700623872 /* ResultVC+ mail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ResultVC+ mail.swift"; sourceTree = "<group>"; };
+		8BB2BA152549F26B00623872 /* HTMLGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTMLGenerator.swift; sourceTree = "<group>"; };
 		8BB4F7AE253D46F700975328 /* TableDataSourceOfResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableDataSourceOfResult.swift; sourceTree = "<group>"; };
 		8BBACCA2252BA3BC00BB1A01 /* Question11VC.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Question11VC.storyboard; sourceTree = "<group>"; };
 		8BBACCA5252BA46700BB1A01 /* Question5VC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Question5VC.swift; sourceTree = "<group>"; };
@@ -354,6 +358,7 @@
 				8B74C5AB25423F5400E6530B /* ResultVC + ChartsDelegate.swift */,
 				8B74C5AE25423FA500E6530B /* ResultVC + RadarChart.swift */,
 				8BADC7812547719A00036CC5 /* ResultVC + Rating.swift */,
+				8BB2BA112549E28700623872 /* ResultVC+ mail.swift */,
 				8B71CC9125466AC3007337F7 /* Intelligibility */,
 			);
 			path = Result;
@@ -571,6 +576,7 @@
 				8B250FAD2515D284006F0DFB /* GraphTitles.swift */,
 				8B77F4662517E4B700AECF05 /* StatisticsReportModel.swift */,
 				8B1E589125327A5E00CDCCA2 /* Slps2_Plist.swift */,
+				8BB2BA152549F26B00623872 /* HTMLGenerator.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -817,6 +823,7 @@
 				8B6AE53325311EBF0003B2A4 /* Question10VC.swift in Sources */,
 				8B96BF85253903C300B53224 /* ScreeningData+CoreDataProperties.swift in Sources */,
 				8BCFBE45253E3D8600E4CF54 /* DetailTableViewCell.swift in Sources */,
+				8BB2BA162549F26B00623872 /* HTMLGenerator.swift in Sources */,
 				8B7D76C82527E4C20095CE5D /* ScreeningPageVC.swift in Sources */,
 				8B75FB7325264E2E008FAB39 /* QuestionBaseVC.swift in Sources */,
 				8B80E35F251EC0C00052E2FF /* AudioListTableViewController.swift in Sources */,
@@ -879,6 +886,7 @@
 				8B824A4F252A408200298A0B /* CustomDataSourcePageVC.swift in Sources */,
 				8B92A9EC251432CF0065322F /* SignupViewController.swift in Sources */,
 				8B7D76C12527C20C0095CE5D /* AutoRecorderNoticeController.swift in Sources */,
+				8BB2BA122549E28700623872 /* ResultVC+ mail.swift in Sources */,
 				8BBCAD962519821B007F2AF2 /* StatisticsReportComposer+IntelligibilityLevel.swift in Sources */,
 				8B75FB7B25264FDD008FAB39 /* SwiftPopTipView.swift in Sources */,
 				8B1E589225327A5E00CDCCA2 /* Slps2_Plist.swift in Sources */,
