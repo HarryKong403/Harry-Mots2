@@ -114,28 +114,28 @@ class HTMLGenerator: NSObject {
             s += "</tr>"
         }
 
-        let x = TableViewDataSourceOfResult()
+        let x = TableDataSourceOfResult()
 
 
         s += "<tr>"
         s += "<td>Total score</td>"
-        s += "<td><strong>\(x.calcTotalScore())</strong></td>"
+        s += "<td><strong>\(x.calculateTotalScore())</strong></td>"
         s += "</tr>"
 
         s += "<tr>"
         s += "<td>Total percentage</td>"
-        s += "<td><strong>\(x.calcTotalPercentage())</strong></td>"
+        s += "<td><strong>\(x.calculateTotalPercentage())</strong></td>"
         s += "</tr>"
 
         let question_num = Database.instance.getQuestions().count
         s += "<tr>"
         s += "<td>Question not answered</td>"
-        s += "<td>\(x.calc_num_of_not_answered_questions()) of \(question_num) questions unanswered.</td>"
+        s += "<td>\(x.numOfNotAnsweredQuestion()) of \(question_num) questions unanswered.</td>"
         s += "</tr>"
 
         s += "<tr>"
         s += "<td>Duration</td>"
-        s += "<td>\(x.calc_duration())</td>"
+        s += "<td>\(x.calculate_Duration())</td>"
         s += "</tr>"
 
         s += "<tr>"
@@ -147,16 +147,16 @@ class HTMLGenerator: NSObject {
         }
         s += "</tr>"
 
-        if !x.get_most_not_answered_category_name().isEmpty {
+        if !x.getMostNotAnsweredByCategoryName().isEmpty {
             s += "<tr>"
             s += "<td>Most not answered category</td>"
-            s += "<td>\(x.get_most_not_answered_category_name())</td>"
+            s += "<td>\(x.getMostNotAnsweredByCategoryName())</td>"
             s += "</tr>"
         }
 
         s += "<tr>"
         s += "<td>Number of times that prompts are shown</td>"
-        s += "<td>\(x.get_num_of_times_prompts_shown())</td>"
+        s += "<td>\(x.getNumberOfPromptShown())</td>"
         s += "</tr>"
 
         return s
