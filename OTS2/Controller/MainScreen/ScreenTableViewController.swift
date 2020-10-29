@@ -179,6 +179,12 @@ class ScreenTableViewController: UITableViewController {
             setEditing(false, animated: false)
         }
     }
+    
+    
+    // MARK: - Status Bar Hidden
+    override var prefersStatusBarHidden: Bool {
+        true
+    }
 
 }
 
