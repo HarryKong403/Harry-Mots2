@@ -105,16 +105,6 @@ class VoiceRecorder: NSObject, AVAudioPlayerDelegate {
     }
 
 
-
-
-
-
-
-
-
-
-
-
     func setupAudioRecorder() {
 
 

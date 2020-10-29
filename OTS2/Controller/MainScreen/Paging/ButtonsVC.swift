@@ -180,17 +180,19 @@ class ButtonsVC: UIViewController {
         horizontalStackView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 0).isActive = true
         horizontalStackView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: 0).isActive = true
         horizontalStackView.bottomAnchor.constraint(equalTo: view.bottomAnchor).isActive = true
-        
+        zero_Button.addTarget(self, action: #selector(handleZeroPressed), for: .touchUpInside)
+        plus_Button.addTarget(self, action: #selector(handlePlusPressed), for: .touchUpInside)
+        prompt_Button.addTarget(self, action: #selector(handlePromptPressed), for: .touchUpInside)
     }
     
     
     // MARK: - Actions
-    @objc func handleZeroPressed(button: UIButton) {
+    @objc func handleZeroPressed() {
         
         guard let currentInfo = ScreeningDataManager.instance.currentInfo() else { return }
         currentInfo.setAnswered(id: question_id, judge: "Failed")
         if let category_accuracy = currentInfo.accuracy(categoryID: question.category_id) {
-            currentInfo.accuracy_for_category![question_id] = category_accuracy
+            currentInfo.accuracy_for_category[question_id] = category_accuracy
         }
         ScreeningDataManager.instance.save()
         prepareZeroButton()
@@ -235,7 +237,7 @@ class ButtonsVC: UIViewController {
         }
     }
     
-    @objc func handlePromptPressed(button: UIButton) {
+    @objc func handlePromptPressed() {
         if promptIsShown == false {
             promptPopup = SwiftPopTipView(message: promptString)
             promptPopup?.delegate = self
@@ -243,10 +245,10 @@ class ButtonsVC: UIViewController {
             promptPopup?.presentPointingAtView(prompt_Button, containerView: view, animated: true)
             
             if let info = ScreeningDataManager.instance.currentInfo() {
-                if info.num_of_prompt_shown![question_id] == nil {
-                    info.num_of_prompt_shown![question_id] = 0
+                if info.num_of_prompt_shown[question_id] == nil {
+                    info.num_of_prompt_shown[question_id] = 0
                 }
-                info.num_of_prompt_shown![question_id]! += 1
+                info.num_of_prompt_shown[question_id]! += 1
             }
             
             promptIsShown = true
@@ -277,14 +279,14 @@ class ButtonsVC: UIViewController {
         present(noteVC, animated: true, completion: nil)
     }
     
-    @objc func handlePlusPressed(button: UIButton) {
+    @objc func handlePlusPressed() {
         
         guard let info = ScreeningDataManager.instance.currentInfo() else { return }
         info.setAnswered(id: question_id, judge: "Passed")
         
         //  ; Calculate correct answer rate by category
         if let category_accuracy = info.accuracy(categoryID: question.category_id) {
-            info.accuracy_for_category![question.category_id] = category_accuracy
+            info.accuracy_for_category[question.category_id] = category_accuracy
         }
         
         ScreeningDataManager.instance.save()

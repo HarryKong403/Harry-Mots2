@@ -117,7 +117,8 @@ public final class WeekDayRow: Row<WeekDayCell>, RowType {
     required public init(tag: String?) {
         super.init(tag: tag)
         displayValueFor = nil
-        cellProvider = CellProvider<WeekDayCell>(nibName: "WeekDaysCell")
+        cellProvider = CellProvider<WeekDayCell>()
+//        cellProvider = CellProvider<WeekDayCell>(nibName: "WeekDaysCell")
     }
 }
 

@@ -59,14 +59,14 @@ class ScreenTableViewController: UITableViewController {
             let grade = data.grade
             
             var name = ""
-            if family_name!.isEmpty == true {
-                name = first_name!
+            if family_name.isEmpty == true {
+                name = first_name
             } else {
-                name = first_name! + " " + family_name!
+                name = first_name + " " + family_name
             }
             
-            if grade!.isEmpty != true {
-                cell.student_name_label.text = name + "-" + grade!
+            if grade.isEmpty != true {
+                cell.student_name_label.text = name + "-" + grade
             } else {
                 cell.student_name_label.text = name
             }
@@ -75,8 +75,8 @@ class ScreenTableViewController: UITableViewController {
             formatter.dateStyle = .medium
             formatter.timeStyle = .none
             
-            let date_of_birth = formatter.string(from: data.date_of_birth ?? Date())
-            let screenDate = formatter.string(from: data.screening_date ?? Date())
+            let date_of_birth = formatter.string(from: data.date_of_birth)
+            let screenDate = formatter.string(from: data.screening_date)
             
             cell.date_of_birth_Label.text = date_of_birth
             cell.screening_date_Label.text = screenDate
@@ -84,14 +84,19 @@ class ScreenTableViewController: UITableViewController {
             switch data.target_age {
             case 3:
                 cell.age_range_imageView.image = UIImage(named: "SLPS_Age2_3")
+                cell.student_age_label.text = "2-3"
             case 5:
                 cell.age_range_imageView.image = UIImage(named: "SLPS_Age4_5")
+                cell.student_age_label.text = "4-5"
             case 7:
                 cell.age_range_imageView.image = UIImage(named: "SLPS_Age6_7")
+                cell.student_age_label.text = "6-7"
             case 9:
                 cell.age_range_imageView.image = UIImage(named: "SLPS_Age8_9")
+                cell.student_age_label.text = "8-9"
             case 10:
                 cell.age_range_imageView.image = UIImage(named: "SLPS_Age10+")
+                cell.student_age_label.text = "10+"
             default:
                 break
             }
@@ -173,6 +178,12 @@ class ScreenTableViewController: UITableViewController {
             Database.instance.dropExcludedQuestions()
             setEditing(false, animated: false)
         }
+    }
+    
+    
+    // MARK: - Status Bar Hidden
+    override var prefersStatusBarHidden: Bool {
+        true
     }
 
 }

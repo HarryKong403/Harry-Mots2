@@ -82,16 +82,17 @@ class CategorySelectionVC: UITableViewController {
                 info.target_age = Database.instance.target_age as NSNumber
                 info.time_limit = Database.instance.time_limit as NSNumber
                 
-                print(info.target_age!)
-                print(info.time_limit!)
+                print(info.target_age)
+                print(info.time_limit)
                 
                 info.removed_categories_id = Database.instance.removed_category_id
                 ScreeningDataManager.instance.save()
                 
-                let vc = MainScreenTabBarController()
+               /* let vc = MainScreenTabBarController()
                 let nav = UINavigationController(rootViewController: vc)
                 nav.modalPresentationStyle = .fullScreen
-                present(nav, animated: true, completion: nil)
+                present(nav, animated: true, completion: nil) */
+                navigationController?.popToRootViewController(animated: true)
             }
         }
     }

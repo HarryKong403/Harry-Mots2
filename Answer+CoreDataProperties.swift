@@ -17,11 +17,11 @@ extension Answer {
         return NSFetchRequest<Answer>(entityName: "Answer")
     }
 
-    @NSManaged public var button: Array<Int>?
-    @NSManaged public var id: NSNumber?
-    @NSManaged public var memo: String?
-    @NSManaged public var result: String?
-    @NSManaged public var data: ScreeningData?
+    @NSManaged public var button: Array<Int>
+    @NSManaged public var id: NSNumber
+    @NSManaged public var memo: String
+    @NSManaged public var result: String
+    @NSManaged public var data: ScreeningData
 
 }
 

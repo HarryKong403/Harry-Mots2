@@ -392,8 +392,8 @@ class SwiftPopTipView: UIView {
             superview = containerView
         }
         
-        let targetRelativeOrigin = targetView.superview!.convert(targetView.frame.origin, to:superview)
-        let containerRelativeOrigin = superview!.convert(containerView.frame.origin, to:superview)
+        guard let targetRelativeOrigin = targetView.superview?.convert(targetView.frame.origin, to:superview) else { return }
+        guard let containerRelativeOrigin = superview?.convert(containerView.frame.origin, to:superview) else { return }
         
         var pointerY: CGFloat
         

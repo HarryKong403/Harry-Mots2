@@ -22,8 +22,10 @@ class MainScreenTabBarController: UITabBarController {
             generateNavController(storyboardName: "Overview", vcName: "OverviewController", image: #imageLiteral(resourceName: "Overview"), selectedImage: #imageLiteral(resourceName: "Overview(unselected)")),
             generateNavController(storyboardName: "Screening", vcName: "ScreeningPageVC", image: #imageLiteral(resourceName: "Screening"), selectedImage: #imageLiteral(resourceName: "Screening(unselected)")),
             generateNavController(storyboardName: "AudioList", vcName: "AudioListTableViewController", image: #imageLiteral(resourceName: "AudioList"), selectedImage: #imageLiteral(resourceName: "AudioList(unselected)")),
-            generateNavController(storyboardName: "Result", vcName: "ResultTableViewController", image: #imageLiteral(resourceName: "Result"), selectedImage: #imageLiteral(resourceName: "Result(unselected)"))
+            generateNavController(storyboardName: "Result", vcName: "ResultViewController", image: #imageLiteral(resourceName: "Result"), selectedImage: #imageLiteral(resourceName: "Result(unselected)"))
         ]
+        
+      
         
     }
     
@@ -49,14 +51,14 @@ class MainScreenTabBarController: UITabBarController {
         
         //Extract Screening Data from User Data
         if let screening_data = ScreeningDataManager.instance.load(id: id) {
-            if let answers = screening_data.answers {
+             let answers = screening_data.answers
                 for answer in answers {
                     if answer is Answer {
                         let a = answer as! Answer
                         selected_questions.append(a.id as! Int)
                     }
                 }
-            }
+            
             
             selected_questions = selected_questions.sorted()
             
@@ -93,14 +95,13 @@ extension UIImage {
         var selected_questions = [Int]()
         
         if let screening_data = ScreeningDataManager.instance.load(id: id) {
-            if let answers = screening_data.answers {
+             let answers = screening_data.answers
                 for answer in answers {
                     if answer is Answer {
                         let a = answer as! Answer
                         selected_questions.append(a.id as! Int)
                     }
                 }
-            }
             
             selected_questions = selected_questions.sorted()
             
