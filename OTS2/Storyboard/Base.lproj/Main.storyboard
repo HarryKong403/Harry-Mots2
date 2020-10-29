@@ -26,10 +26,10 @@
             </objects>
             <point key="canvasLocation" x="149" y="-12"/>
         </scene>
-        <!--Page View Controller-->
+        <!--Walk Through PageVC-->
         <scene sceneID="EiZ-6f-Nox">
             <objects>
-                <pageViewController autoresizesArchivedViewToFullSize="NO" transitionStyle="pageCurl" navigationOrientation="horizontal" spineLocation="min" id="Pgn-Z8-WYQ" sceneMemberID="viewController"/>
+                <pageViewController storyboardIdentifier="WalkThroughPageVC" autoresizesArchivedViewToFullSize="NO" transitionStyle="pageCurl" navigationOrientation="horizontal" spineLocation="min" id="Pgn-Z8-WYQ" customClass="WalkThroughPageVC" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController"/>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="KRm-NH-a5a" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="728" y="-678"/>
@@ -45,7 +45,7 @@
                             <containerView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="xEo-hx-dyd">
                                 <rect key="frame" x="71" y="50" width="882" height="1159"/>
                                 <connections>
-                                    <segue destination="Pgn-Z8-WYQ" kind="embed" id="uPp-ed-c0D"/>
+                                    <segue destination="Pgn-Z8-WYQ" kind="embed" id="VXo-SX-UKj"/>
                                 </connections>
                             </containerView>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="hpW-68-gN0">
@@ -123,6 +123,36 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="V07-Pc-8qm" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1371.6796875" y="-676.42752562225473"/>
+        </scene>
+        <!--Walk Through ContentVC-->
+        <scene sceneID="h0Y-E7-Sq2">
+            <objects>
+                <viewController storyboardIdentifier="WalkThroughContentVC" id="QAX-YF-UG6" customClass="WalkThroughContentVC" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="L89-t2-TCc">
+                        <rect key="frame" x="0.0" y="0.0" width="882" height="1152"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="ssG-py-KpN">
+                                <rect key="frame" x="0.0" y="0.0" width="882" height="1152"/>
+                            </imageView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="SXK-bH-UKL"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="ssG-py-KpN" firstAttribute="leading" secondItem="SXK-bH-UKL" secondAttribute="leading" id="Egi-jT-zqM"/>
+                            <constraint firstItem="SXK-bH-UKL" firstAttribute="bottom" secondItem="ssG-py-KpN" secondAttribute="bottom" id="YjT-Jz-p9J"/>
+                            <constraint firstItem="ssG-py-KpN" firstAttribute="top" secondItem="SXK-bH-UKL" secondAttribute="top" id="eHR-af-iJw"/>
+                            <constraint firstItem="SXK-bH-UKL" firstAttribute="trailing" secondItem="ssG-py-KpN" secondAttribute="trailing" id="sbq-VM-zui"/>
+                        </constraints>
+                    </view>
+                    <size key="freeformSize" width="882" height="1152"/>
+                    <connections>
+                        <outlet property="tutorial_ImageView" destination="ssG-py-KpN" id="0jq-Nj-Cos"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="uBt-5F-lX5" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2059" y="-700"/>
         </scene>
         <!--Title View Controller-->
         <scene sceneID="OII-6U-Lin">
