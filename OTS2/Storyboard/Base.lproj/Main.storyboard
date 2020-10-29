@@ -34,28 +34,89 @@
             </objects>
             <point key="canvasLocation" x="728" y="-678"/>
         </scene>
-        <!--View Controller-->
+        <!--Master View Controller-->
         <scene sceneID="d67-Xt-2cf">
             <objects>
-                <viewController id="qem-yZ-2dA" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="MasterViewController" id="qem-yZ-2dA" customClass="MasterViewController" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Ojz-de-Cqf">
                         <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <containerView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="xEo-hx-dyd">
-                                <rect key="frame" x="71" y="50" width="881" height="1159"/>
+                                <rect key="frame" x="71" y="50" width="882" height="1159"/>
                                 <connections>
                                     <segue destination="Pgn-Z8-WYQ" kind="embed" id="uPp-ed-c0D"/>
                                 </connections>
                             </containerView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="hpW-68-gN0">
+                                <rect key="frame" x="71" y="1217" width="882" height="129"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ZYb-IH-yX8">
+                                        <rect key="frame" x="718" y="39.5" width="149" height="50"/>
+                                        <color key="backgroundColor" red="0.90588235294117647" green="0.29803921568627451" blue="0.23529411764705882" alpha="1" colorSpace="calibratedRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="149" id="2AP-P0-WNB"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                        <state key="normal" title="Next">
+                                            <color key="titleColor" red="0.89796030520000003" green="0.89808970690000001" blue="0.89793205259999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        </state>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                <integer key="value" value="12"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ZQU-U0-zeb">
+                                        <rect key="frame" x="15" y="39.5" width="150" height="50"/>
+                                        <color key="backgroundColor" red="0.93725490196078431" green="0.93725490196078431" blue="0.95686274509803915" alpha="1" colorSpace="calibratedRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="150" id="G3t-UH-rbN"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                        <state key="normal" title="Skip">
+                                            <color key="titleColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </state>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                <integer key="value" value="12"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                    </button>
+                                    <pageControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="3" translatesAutoresizingMaskIntoConstraints="NO" id="MO0-R3-y7i">
+                                        <rect key="frame" x="329" y="50.5" width="237" height="28"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="237" id="0Xe-D5-dpH"/>
+                                        </constraints>
+                                    </pageControl>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemGreenColor"/>
+                                <constraints>
+                                    <constraint firstItem="ZQU-U0-zeb" firstAttribute="bottom" secondItem="ZYb-IH-yX8" secondAttribute="bottom" id="6b0-vC-8az"/>
+                                    <constraint firstItem="MO0-R3-y7i" firstAttribute="leading" secondItem="hpW-68-gN0" secondAttribute="leading" constant="329" id="8gU-dx-bPo"/>
+                                    <constraint firstAttribute="trailing" secondItem="ZYb-IH-yX8" secondAttribute="trailing" constant="15" id="HD9-be-BG6"/>
+                                    <constraint firstItem="MO0-R3-y7i" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="ZQU-U0-zeb" secondAttribute="trailing" constant="8" symbolic="YES" id="Mih-JZ-eqa"/>
+                                    <constraint firstItem="ZQU-U0-zeb" firstAttribute="top" secondItem="ZYb-IH-yX8" secondAttribute="top" id="XEa-fo-KNa"/>
+                                    <constraint firstItem="ZQU-U0-zeb" firstAttribute="top" secondItem="hpW-68-gN0" secondAttribute="top" constant="39.5" id="aCD-Mk-tib"/>
+                                    <constraint firstItem="ZQU-U0-zeb" firstAttribute="centerY" secondItem="hpW-68-gN0" secondAttribute="centerY" id="alg-3z-ROA"/>
+                                    <constraint firstItem="ZQU-U0-zeb" firstAttribute="firstBaseline" secondItem="ZYb-IH-yX8" secondAttribute="firstBaseline" id="ch6-Fg-23N"/>
+                                    <constraint firstItem="ZQU-U0-zeb" firstAttribute="leading" secondItem="hpW-68-gN0" secondAttribute="leading" constant="15" id="fiS-Jg-xvu"/>
+                                    <constraint firstItem="MO0-R3-y7i" firstAttribute="top" secondItem="hpW-68-gN0" secondAttribute="top" constant="50.5" id="glp-9m-KCg"/>
+                                    <constraint firstItem="MO0-R3-y7i" firstAttribute="centerY" secondItem="ZYb-IH-yX8" secondAttribute="centerY" id="xJo-gI-1Lb"/>
+                                    <constraint firstItem="ZYb-IH-yX8" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="MO0-R3-y7i" secondAttribute="trailing" constant="8" symbolic="YES" id="zsN-GG-CT6"/>
+                                </constraints>
+                            </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="0K8-wi-2eC"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="0K8-wi-2eC" firstAttribute="trailing" secondItem="xEo-hx-dyd" secondAttribute="trailing" constant="72" id="64A-8c-Cnt"/>
-                            <constraint firstItem="xEo-hx-dyd" firstAttribute="top" secondItem="0K8-wi-2eC" secondAttribute="top" constant="50" id="a3d-W5-io3"/>
-                            <constraint firstItem="xEo-hx-dyd" firstAttribute="leading" secondItem="0K8-wi-2eC" secondAttribute="leading" constant="71" id="guD-Se-DGx"/>
-                            <constraint firstItem="0K8-wi-2eC" firstAttribute="bottom" secondItem="xEo-hx-dyd" secondAttribute="bottom" constant="137" id="ipp-HE-8LR"/>
+                            <constraint firstItem="xEo-hx-dyd" firstAttribute="leading" secondItem="hpW-68-gN0" secondAttribute="leading" id="2J8-rg-7p8"/>
+                            <constraint firstItem="hpW-68-gN0" firstAttribute="top" secondItem="xEo-hx-dyd" secondAttribute="bottom" constant="8" symbolic="YES" id="Lad-H5-xBb"/>
+                            <constraint firstItem="xEo-hx-dyd" firstAttribute="top" secondItem="0K8-wi-2eC" secondAttribute="top" constant="50" id="aeI-Ms-bXr"/>
+                            <constraint firstItem="xEo-hx-dyd" firstAttribute="leading" secondItem="0K8-wi-2eC" secondAttribute="leading" constant="71" id="boh-su-0hP"/>
+                            <constraint firstItem="hpW-68-gN0" firstAttribute="bottom" secondItem="0K8-wi-2eC" secondAttribute="bottom" id="jWD-61-WHW"/>
+                            <constraint firstItem="xEo-hx-dyd" firstAttribute="centerX" secondItem="Ojz-de-Cqf" secondAttribute="centerX" id="vol-L0-GV8"/>
+                            <constraint firstItem="xEo-hx-dyd" firstAttribute="trailing" secondItem="hpW-68-gN0" secondAttribute="trailing" id="wG9-br-cly"/>
                         </constraints>
                     </view>
                 </viewController>
@@ -163,6 +224,9 @@
         </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemGreenColor">
+            <color red="0.20392156862745098" green="0.7803921568627451" blue="0.34901960784313724" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>
