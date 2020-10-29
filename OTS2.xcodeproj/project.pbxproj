@@ -152,6 +152,8 @@
 		8BCFBE42253E3C7B00E4CF54 /* TableViewDataSourceOfDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BCFBE41253E3C7B00E4CF54 /* TableViewDataSourceOfDetail.swift */; };
 		8BCFBE45253E3D8600E4CF54 /* DetailTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BCFBE44253E3D8600E4CF54 /* DetailTableViewCell.swift */; };
 		8BD2FB1D252500AC00806ADD /* Screening.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8BD2FB1B252500AC00806ADD /* Screening.storyboard */; };
+		8BE430B8254B41AE00FA1760 /* HTML in Resources */ = {isa = PBXBuildFile; fileRef = 8BE430B7254B41AE00FA1760 /* HTML */; };
+		8BE430C1254B6C9000FA1760 /* MasterViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BE430C0254B6C9000FA1760 /* MasterViewController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -303,6 +305,8 @@
 		8BCFBE41253E3C7B00E4CF54 /* TableViewDataSourceOfDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableViewDataSourceOfDetail.swift; sourceTree = "<group>"; };
 		8BCFBE44253E3D8600E4CF54 /* DetailTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailTableViewCell.swift; sourceTree = "<group>"; };
 		8BD2FB1C252500AC00806ADD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Screening.storyboard; sourceTree = "<group>"; };
+		8BE430B7254B41AE00FA1760 /* HTML */ = {isa = PBXFileReference; lastKnownFileType = folder; path = HTML; sourceTree = "<group>"; };
+		8BE430C0254B6C9000FA1760 /* MasterViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MasterViewController.swift; sourceTree = "<group>"; };
 		B6739745DF7EC08099544673 /* Pods_OTS2.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_OTS2.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		D563B7E2FC4F274D5952B2A1 /* Pods-OTS2.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OTS2.debug.xcconfig"; path = "Target Support Files/Pods-OTS2/Pods-OTS2.debug.xcconfig"; sourceTree = "<group>"; };
 		EC2FE9EC92186B0101584203 /* Pods-OTS2.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OTS2.release.xcconfig"; path = "Target Support Files/Pods-OTS2/Pods-OTS2.release.xcconfig"; sourceTree = "<group>"; };
@@ -551,6 +555,7 @@
 		8B77C7FE250A952E0067F649 /* Controller */ = {
 			isa = PBXGroup;
 			children = (
+				8BE430BE254B6C7500FA1760 /* WalkThrough */,
 				8B77C80B250AAF0D0067F649 /* MP4ViewController.swift */,
 				8B77C80D250AB1E00067F649 /* TitleViewController.swift */,
 				8B7788F8251A745800CC9DDC /* Settings Controllers */,
@@ -603,6 +608,7 @@
 		8B9E9C83251402E400BF5C92 /* HTML */ = {
 			isa = PBXGroup;
 			children = (
+				8BE430B7254B41AE00FA1760 /* HTML */,
 				8B9E9C842514032C00BF5C92 /* Statistics_Report.html */,
 			);
 			path = HTML;
@@ -634,6 +640,14 @@
 				8B77F4692517F66F00AECF05 /* DateExtension.swift */,
 			);
 			path = Helper;
+			sourceTree = "<group>";
+		};
+		8BE430BE254B6C7500FA1760 /* WalkThrough */ = {
+			isa = PBXGroup;
+			children = (
+				8BE430C0254B6C9000FA1760 /* MasterViewController.swift */,
+			);
+			path = WalkThrough;
 			sourceTree = "<group>";
 		};
 		CEC260CB8DFFCA1D175AB4FE /* Pods */ = {
@@ -714,6 +728,7 @@
 				8BA76A412534042E00662CDC /* Question16VC.storyboard in Resources */,
 				8B77C811250ADAA90067F649 /* Screen.storyboard in Resources */,
 				8B44B5E32533D0AF0095455C /* Question10VC.storyboard in Resources */,
+				8BE430B8254B41AE00FA1760 /* HTML in Resources */,
 				8B77C7F6250A94940067F649 /* LaunchScreen.storyboard in Resources */,
 				8B9E9C852514032C00BF5C92 /* Statistics_Report.html in Resources */,
 				8BD2FB1D252500AC00806ADD /* Screening.storyboard in Resources */,
@@ -862,6 +877,7 @@
 				8B7788FF251A84EC00CC9DDC /* AgeRangeViewController.swift in Sources */,
 				8B824AB7252AC64400298A0B /* Question11VC.swift in Sources */,
 				8B250FA82515CA1D006F0DFB /* CustomCells.swift in Sources */,
+				8BE430C1254B6C9000FA1760 /* MasterViewController.swift in Sources */,
 				8BBCAD8625197B33007F2AF2 /* StatisticsReportComposer+Graph.swift in Sources */,
 				8B92A9DB25142B1C0065322F /* MyStepperCell.swift in Sources */,
 				8B869E2E2523ADAA000670AF /* NativeLanguageTableViewController.swift in Sources */,
