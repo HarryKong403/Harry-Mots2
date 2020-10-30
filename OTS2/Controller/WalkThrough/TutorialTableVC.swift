@@ -68,22 +68,6 @@ class TutorialTableVC: UIViewController, UITableViewDataSource, UITableViewDeleg
 
         // Configure the cell...
         cell.textLabel?.text = tutorial_List[indexPath.row]
-        switch indexPath.row {
-        case 0:
-            print("Show Preface")
-        case 1:
-            print("Loading Screen")
-        case 2:
-            print("Getting Started")
-        case 3:
-            print("Main Screen")
-        case 4:
-            print("Screening Mode")
-        case 5:
-            print("Result")
-        default:
-            print("Preface")
-        }
 
         cell.textLabel?.textColor = UIColor.white
         cell.textLabel?.font = UIFont.systemFont(ofSize: 20, weight: .medium)
@@ -110,6 +94,23 @@ class TutorialTableVC: UIViewController, UITableViewDataSource, UITableViewDeleg
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         
         tableView.cellForRow(at: indexPath)?.textLabel?.textColor = #colorLiteral(red: 0.1294117719, green: 0.2156862766, blue: 0.06666667014, alpha: 1)
+        
+        switch indexPath.row {
+        case 0:
+            print("Show Preface")
+        case 1:
+            print("Loading Screen")
+        case 2:
+            print("Getting Started")
+        case 3:
+            print("Main Screen")
+        case 4:
+            print("Screening Mode")
+        case 5:
+            print("Result")
+        default:
+            print("Preface")
+        }
     }
     
     func tableView(_ tableView: UITableView, didDeselectRowAt indexPath: IndexPath) {
