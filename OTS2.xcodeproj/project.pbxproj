@@ -167,6 +167,7 @@
 		8BE430FF254B834400FA1760 /* Tutorial Student Profile Page.png in Resources */ = {isa = PBXBuildFile; fileRef = 8BE430FE254B834400FA1760 /* Tutorial Student Profile Page.png */; };
 		8BE43102254B837500FA1760 /* Tutorial Time Limit Page.png in Resources */ = {isa = PBXBuildFile; fileRef = 8BE43101254B837500FA1760 /* Tutorial Time Limit Page.png */; };
 		8BE43105254B838400FA1760 /* Tutorial Settings Page.png in Resources */ = {isa = PBXBuildFile; fileRef = 8BE43104254B838400FA1760 /* Tutorial Settings Page.png */; };
+		8BE43108254BB7DA00FA1760 /* TutorialTableVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BE43107254BB7DA00FA1760 /* TutorialTableVC.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -333,6 +334,7 @@
 		8BE430FE254B834400FA1760 /* Tutorial Student Profile Page.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Tutorial Student Profile Page.png"; sourceTree = "<group>"; };
 		8BE43101254B837500FA1760 /* Tutorial Time Limit Page.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Tutorial Time Limit Page.png"; sourceTree = "<group>"; };
 		8BE43104254B838400FA1760 /* Tutorial Settings Page.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Tutorial Settings Page.png"; sourceTree = "<group>"; };
+		8BE43107254BB7DA00FA1760 /* TutorialTableVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorialTableVC.swift; sourceTree = "<group>"; };
 		B6739745DF7EC08099544673 /* Pods_OTS2.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_OTS2.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		D563B7E2FC4F274D5952B2A1 /* Pods-OTS2.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OTS2.debug.xcconfig"; path = "Target Support Files/Pods-OTS2/Pods-OTS2.debug.xcconfig"; sourceTree = "<group>"; };
 		EC2FE9EC92186B0101584203 /* Pods-OTS2.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OTS2.release.xcconfig"; path = "Target Support Files/Pods-OTS2/Pods-OTS2.release.xcconfig"; sourceTree = "<group>"; };
@@ -685,6 +687,7 @@
 				8BE430C5254B7B9400FA1760 /* WalkThroughPageVC.swift */,
 				8BE430C8254B7BCF00FA1760 /* WalkThroughContentVC.swift */,
 				8BE430C0254B6C9000FA1760 /* MasterViewController.swift */,
+				8BE43107254BB7DA00FA1760 /* TutorialTableVC.swift */,
 			);
 			path = WalkThrough;
 			sourceTree = "<group>";
@@ -942,6 +945,7 @@
 				8B96BF82253903C300B53224 /* Answer+CoreDataClass.swift in Sources */,
 				8B250F6F25157ED2006F0DFB /* StatisticsViewController.swift in Sources */,
 				8B6AE5132530F3B40003B2A4 /* Question9VC.swift in Sources */,
+				8BE43108254BB7DA00FA1760 /* TutorialTableVC.swift in Sources */,
 				8BBCAD9025197D0C007F2AF2 /* StatisticsReportComposer+AgeGraph.swift in Sources */,
 				8B6AE53D25311F400003B2A4 /* Question14VC.swift in Sources */,
 				8B77F4672517E4B700AECF05 /* StatisticsReportModel.swift in Sources */,

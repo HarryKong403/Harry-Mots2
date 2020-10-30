@@ -26,6 +26,27 @@
             </objects>
             <point key="canvasLocation" x="149" y="-12"/>
         </scene>
+        <!--Tutorial TableVC-->
+        <scene sceneID="cWw-Zb-o8d">
+            <objects>
+                <tableViewController storyboardIdentifier="TutorialTableVC" id="Ixe-XG-V8d" customClass="TutorialTableVC" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" id="hxC-cw-Qnd">
+                        <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <connections>
+                            <outlet property="dataSource" destination="Ixe-XG-V8d" id="1WK-Tf-roX"/>
+                            <outlet property="delegate" destination="Ixe-XG-V8d" id="DMc-OF-Ehk"/>
+                        </connections>
+                    </tableView>
+                    <connections>
+                        <segue destination="8ET-QN-fyk" kind="presentation" identifier="pushToTutorial" modalPresentationStyle="fullScreen" id="TrQ-Ug-Bxl"/>
+                    </connections>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Rou-ox-DJz" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="101" y="-676"/>
+        </scene>
         <!--Walk Through PageVC-->
         <scene sceneID="EiZ-6f-Nox">
             <objects>
@@ -246,6 +267,9 @@
             <point key="canvasLocation" x="651.5625" y="788.87262079062953"/>
         </scene>
     </scenes>
+    <inferredMetricsTieBreakers>
+        <segue reference="TrQ-Ug-Bxl"/>
+    </inferredMetricsTieBreakers>
     <resources>
         <image name="Beppe" width="193" height="268"/>
         <image name="Motor Skills Screener 2" width="1576" height="2048"/>

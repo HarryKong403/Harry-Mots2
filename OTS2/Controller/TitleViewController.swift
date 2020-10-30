@@ -50,6 +50,11 @@ class TitleViewController: UIViewController {
         if UIDevice.current.orientation.isPortrait {
             jumpBeppe(sender: UIButton())
         }
+        
+        if FirstLaunch().hasInitiated == true {
+            performSegue(withIdentifier: "pushToTutorial", sender: nil)
+            FirstLaunch().hasInitiated = true
+        }
     }
     
     override func viewWillAppear(_ animated: Bool) {
