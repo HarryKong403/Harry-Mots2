@@ -8,30 +8,62 @@
 
 import UIKit
 
-class TutorialTableVC: UITableViewController {
+class TutorialTableVC: UIViewController, UITableViewDataSource, UITableViewDelegate {
+    
+    @IBOutlet weak var tutorial_TB: UITableView!
+    
+    @IBOutlet weak var footer_View: UIView!
     
     fileprivate let tutorial_List = ["Preface", "Loading Screen", "Getting Started", "Main Screen", "Screening Mode", "Result"]
+    
+    fileprivate let footerLabel: UILabel = {
+        let label = UILabel()
+        label.text = "Neuro Leap Corp"
+        label.textColor = UIColor.white
+        label.backgroundColor = #colorLiteral(red: 0.2029162943, green: 0.3836544156, blue: 0.184253782, alpha: 1)
+        label.textAlignment = .center
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.heightAnchor.constraint(equalToConstant: 150).isActive = true
+        label.font = UIFont.systemFont(ofSize: 25, weight: .medium)
+        return label
+    }()
+    
 
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        tableView.register(UITableViewCell.self, forCellReuseIdentifier: "Cell")
+        
+        tutorial_TB.register(UITableViewCell.self, forCellReuseIdentifier: "Cell")
+        tutorial_TB.separatorStyle = .none
+        tutorial_TB.backgroundColor = #colorLiteral(red: 0.1305671036, green: 0.2172281146, blue: 0.0660071224, alpha: 1)
+
+        tutorial_TB.dataSource = self
+        tutorial_TB.delegate = self
+        
+        footer_View.addSubview(footerLabel)
+        NSLayoutConstraint.activate([
+            footerLabel.topAnchor.constraint(equalTo: footer_View.topAnchor),
+            footerLabel.leadingAnchor.constraint(equalTo: footer_View.leadingAnchor),
+            footerLabel.trailingAnchor.constraint(equalTo: footer_View.trailingAnchor),
+            footerLabel.bottomAnchor.constraint(equalTo: footer_View.bottomAnchor)
+        ])
+      
     }
 
     // MARK: - Table view data source
 
-    override func numberOfSections(in tableView: UITableView) -> Int {
+     func numberOfSections(in tableView: UITableView) -> Int {
         // #warning Incomplete implementation, return the number of sections
         return 1
     }
 
-    override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         // #warning Incomplete implementation, return the number of rows
         return tutorial_List.count
     }
 
    
-    override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "Cell", for: indexPath)
 
         // Configure the cell...
@@ -53,26 +85,26 @@ class TutorialTableVC: UITableViewController {
             print("Preface")
         }
 
+        cell.textLabel?.textColor = UIColor.white
+        cell.textLabel?.font = UIFont.systemFont(ofSize: 20, weight: .medium)
+        cell.backgroundColor = #colorLiteral(red: 0.1305671036, green: 0.2172281146, blue: 0.0660071224, alpha: 1)
         return cell
     }
    
-
-    override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
-        return "Thank you for downloadin OTS2"
-    }
     
-    override func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
         let label = UILabel()
         let attributedText = NSMutableAttributedString(string: "Thank you for downloading this App", attributes: [NSAttributedString.Key.font: UIFont.systemFont(ofSize: 25, weight: .medium), NSAttributedString.Key.foregroundColor: UIColor.white])
         attributedText.append(NSAttributedString(string: "\nPlease select each category to learn how it works", attributes: [NSAttributedString.Key.font: UIFont.systemFont(ofSize: 14, weight: .medium), NSAttributedString.Key.foregroundColor: UIColor.white]))
         label.attributedText = attributedText
         label.textAlignment = .center
         label.numberOfLines = 0
-        label.backgroundColor = #colorLiteral(red: 0.202496469, green: 0.3873339891, blue: 0.1846633852, alpha: 1)
+        label.backgroundColor = #colorLiteral(red: 0.2029162943, green: 0.3836544156, blue: 0.184253782, alpha: 1)
         return label
     }
    
-    override func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
         return 150
     }
+   
 }
