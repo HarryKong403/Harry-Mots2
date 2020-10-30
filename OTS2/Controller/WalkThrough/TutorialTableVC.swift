@@ -57,5 +57,21 @@ class TutorialTableVC: UITableViewController {
     }
    
 
+    override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
+        return "Thank you for downloadin OTS2"
+    }
+    
+    override func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+        let label = UILabel()
+        label.text = "Thank you for downloading OTS2 🥰"
+        label.textAlignment = .center
+        label.font = UIFont.systemFont(ofSize: 25, weight: .medium)
+        label.textColor = .gray
+        label.backgroundColor = UIColor.green.withAlphaComponent(0.1)
+        return label
+    }
    
+    override func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+        return 80
+    }
 }

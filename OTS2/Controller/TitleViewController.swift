@@ -51,9 +51,10 @@ class TitleViewController: UIViewController {
             jumpBeppe(sender: UIButton())
         }
         
-        if FirstLaunch().hasInitiated == true {
-            performSegue(withIdentifier: "pushToTutorial", sender: nil)
-            FirstLaunch().hasInitiated = true
+
+        let storyboard = UIStoryboard(name: "Main", bundle: nil)
+        if let tutorial_TableVC = storyboard.instantiateViewController(identifier: "TutorialTableVC") as? TutorialTableVC {
+            self.present(tutorial_TableVC, animated: true, completion: nil)
         }
     }
     
