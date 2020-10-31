@@ -58,13 +58,11 @@ class WalkThroughViewController: UIViewController {
     
     @IBAction func nextButton_Pressed(_ sender: Any) {
         
-        guard let pageNumber = walkThroughPageVC?.pageImages.count else { return }
-        
         if let index = walkThroughPageVC?.currentIndex {
             switch index {
-            case 0...pageNumber-1:
+            case 0...5:
                 walkThroughPageVC?.forwardPage()
-            case pageNumber:
+            case 5:
                 dismiss(animated: true, completion: nil)
             default:
                 break
@@ -82,14 +80,13 @@ class WalkThroughViewController: UIViewController {
     
     // MARK: - SetupUI
     func updateUI() {
-        guard let pageNumber = walkThroughPageVC?.pageImages.count else { return }
         
         if let index = walkThroughPageVC?.currentIndex {
             switch index {
-            case 0...pageNumber-1:
+            case 0...5:
                 next_BT.setTitle("Next", for: .normal)
                 skip_BT.isHidden = false
-            case pageNumber:
+            case 5:
                 next_BT.setTitle("Finished", for: .normal)
                 skip_BT.isHidden = true
             default:
