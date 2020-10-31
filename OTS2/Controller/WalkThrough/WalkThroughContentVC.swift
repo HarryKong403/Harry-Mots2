@@ -8,7 +8,7 @@
 
 import UIKit
 
-class WalkThroughContentVC: UIPageViewController {
+class WalkThroughContentVC: UIViewController {
 
     // MARK: - Outlets
     @IBOutlet weak var tutorial_ImageView: UIImageView!
@@ -16,22 +16,22 @@ class WalkThroughContentVC: UIPageViewController {
     @IBOutlet weak var title_LB: UILabel! {
         didSet {
             title_LB.font = UIFont.systemFont(ofSize: 24, weight: .medium)
+            title_LB.numberOfLines = 0
         }
     }
     @IBOutlet weak var description_LB: UILabel! {
         didSet {
             description_LB.font = UIFont.systemFont(ofSize: 17, weight: .medium)
+            description_LB.numberOfLines = 0
         }
     }
     
-    @IBOutlet weak var page_Control: UIPageControl!
-    
-    @IBOutlet weak var skip_BT: UIButton!
-    
+
     // MARK: - properties
     var image_TutorialName = ""
     var title_Label = ""
     var desc_Label = ""
+    var index = 0
     
     // MARK: - Lifecycle
     override func viewDidLoad() {
@@ -42,11 +42,6 @@ class WalkThroughContentVC: UIPageViewController {
         description_LB.text = desc_Label
     }
     
-    // MARK: - Actions
-    @IBAction func pageControll_Swipe(_ sender: Any) {
-    }
-    
-  
-    @IBAction func skipBT_Pressed(_ sender: Any) {
-    }
 }
+
+

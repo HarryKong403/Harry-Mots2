@@ -153,7 +153,7 @@
 		8BCFBE45253E3D8600E4CF54 /* DetailTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BCFBE44253E3D8600E4CF54 /* DetailTableViewCell.swift */; };
 		8BD2FB1D252500AC00806ADD /* Screening.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8BD2FB1B252500AC00806ADD /* Screening.storyboard */; };
 		8BE430B8254B41AE00FA1760 /* HTML in Resources */ = {isa = PBXBuildFile; fileRef = 8BE430B7254B41AE00FA1760 /* HTML */; };
-		8BE430C1254B6C9000FA1760 /* MasterViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BE430C0254B6C9000FA1760 /* MasterViewController.swift */; };
+		8BE430C1254B6C9000FA1760 /* WalkThroughViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BE430C0254B6C9000FA1760 /* WalkThroughViewController.swift */; };
 		8BE430C6254B7B9400FA1760 /* WalkThroughPageVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BE430C5254B7B9400FA1760 /* WalkThroughPageVC.swift */; };
 		8BE430C9254B7BCF00FA1760 /* WalkThroughContentVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BE430C8254B7BCF00FA1760 /* WalkThroughContentVC.swift */; };
 		8BE430E8254B82CD00FA1760 /* Tutorial Result Email Page.png in Resources */ = {isa = PBXBuildFile; fileRef = 8BE430E7254B82CD00FA1760 /* Tutorial Result Email Page.png */; };
@@ -320,7 +320,7 @@
 		8BCFBE44253E3D8600E4CF54 /* DetailTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailTableViewCell.swift; sourceTree = "<group>"; };
 		8BD2FB1C252500AC00806ADD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Screening.storyboard; sourceTree = "<group>"; };
 		8BE430B7254B41AE00FA1760 /* HTML */ = {isa = PBXFileReference; lastKnownFileType = folder; path = HTML; sourceTree = "<group>"; };
-		8BE430C0254B6C9000FA1760 /* MasterViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MasterViewController.swift; sourceTree = "<group>"; };
+		8BE430C0254B6C9000FA1760 /* WalkThroughViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkThroughViewController.swift; sourceTree = "<group>"; };
 		8BE430C5254B7B9400FA1760 /* WalkThroughPageVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkThroughPageVC.swift; sourceTree = "<group>"; };
 		8BE430C8254B7BCF00FA1760 /* WalkThroughContentVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkThroughContentVC.swift; sourceTree = "<group>"; };
 		8BE430E7254B82CD00FA1760 /* Tutorial Result Email Page.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Tutorial Result Email Page.png"; sourceTree = "<group>"; };
@@ -686,7 +686,7 @@
 			children = (
 				8BE430C5254B7B9400FA1760 /* WalkThroughPageVC.swift */,
 				8BE430C8254B7BCF00FA1760 /* WalkThroughContentVC.swift */,
-				8BE430C0254B6C9000FA1760 /* MasterViewController.swift */,
+				8BE430C0254B6C9000FA1760 /* WalkThroughViewController.swift */,
 				8BE43107254BB7DA00FA1760 /* TutorialTableVC.swift */,
 			);
 			path = WalkThrough;
@@ -931,7 +931,7 @@
 				8B7788FF251A84EC00CC9DDC /* AgeRangeViewController.swift in Sources */,
 				8B824AB7252AC64400298A0B /* Question11VC.swift in Sources */,
 				8B250FA82515CA1D006F0DFB /* CustomCells.swift in Sources */,
-				8BE430C1254B6C9000FA1760 /* MasterViewController.swift in Sources */,
+				8BE430C1254B6C9000FA1760 /* WalkThroughViewController.swift in Sources */,
 				8BBCAD8625197B33007F2AF2 /* StatisticsReportComposer+Graph.swift in Sources */,
 				8B92A9DB25142B1C0065322F /* MyStepperCell.swift in Sources */,
 				8B869E2E2523ADAA000670AF /* NativeLanguageTableViewController.swift in Sources */,

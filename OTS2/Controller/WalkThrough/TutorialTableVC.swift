@@ -98,6 +98,11 @@ class TutorialTableVC: UIViewController, UITableViewDataSource, UITableViewDeleg
         switch indexPath.row {
         case 0:
             print("Show Preface")
+            let storyboard = UIStoryboard(name: "Main", bundle: nil)
+            if let walkthroughViewController = storyboard.instantiateViewController(withIdentifier: "WalkThroughViewController") as? WalkThroughViewController {
+                walkthroughViewController.modalPresentationStyle = .fullScreen
+                    present(walkthroughViewController, animated: true, completion: nil)
+                }
         case 1:
             print("Loading Screen")
         case 2:
