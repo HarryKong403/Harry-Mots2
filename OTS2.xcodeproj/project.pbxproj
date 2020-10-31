@@ -685,8 +685,8 @@
 			isa = PBXGroup;
 			children = (
 				8BE430C5254B7B9400FA1760 /* WalkThroughPageVC.swift */,
-				8BE430C8254B7BCF00FA1760 /* WalkThroughContentVC.swift */,
 				8BE430C0254B6C9000FA1760 /* WalkThroughViewController.swift */,
+				8BE430C8254B7BCF00FA1760 /* WalkThroughContentVC.swift */,
 				8BE43107254BB7DA00FA1760 /* TutorialTableVC.swift */,
 			);
 			path = WalkThrough;

@@ -8,8 +8,8 @@
 
 import UIKit
 
-class WalkThroughViewController: UIViewController {
-    
+class WalkThroughViewController: UIViewController, WalkThroughPageVCDelegate {
+  
     // MARK: - properties
     var walkThroughPageVC: WalkThroughPageVC?
     
@@ -52,6 +52,7 @@ class WalkThroughViewController: UIViewController {
         let destination = segue.destination
         if let pageVC = destination as? WalkThroughPageVC {
             walkThroughPageVC = pageVC
+            pageVC.walkThroughPageDelegate = self
         }
     }
     // MARK: - Actions
@@ -96,4 +97,10 @@ class WalkThroughViewController: UIViewController {
             page_ControlWlak.currentPage = index
         }
     }
+    
+    func didUpdatePageIndex(currentIndex: Int) {
+        updateUI()
+    }
+    
+    
 }

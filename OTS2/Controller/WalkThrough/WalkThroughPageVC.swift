@@ -8,7 +8,11 @@
 
 import UIKit
 
-class WalkThroughPageVC: UIPageViewController, UIPageViewControllerDataSource {
+protocol WalkThroughPageVCDelegate: class {
+    func didUpdatePageIndex(currentIndex: Int)
+}
+
+class WalkThroughPageVC: UIPageViewController, UIPageViewControllerDataSource, UIPageViewControllerDelegate {
     
     // MARK: - properties
     var pageHeadings = [String]()
@@ -16,6 +20,7 @@ class WalkThroughPageVC: UIPageViewController, UIPageViewControllerDataSource {
     var pageSubHeadings = [String]()
     
     var currentIndex = 0
+    weak var walkThroughPageDelegate: WalkThroughPageVCDelegate?
     
 
     // MARK: - Lifecycle
@@ -25,6 +30,7 @@ class WalkThroughPageVC: UIPageViewController, UIPageViewControllerDataSource {
         
         // Set the data source to itself
         dataSource = self
+        delegate = self
         
         // Create the first walkthrough screen
         if let startingViewController = contentViewController(at: 0) {
@@ -73,6 +79,17 @@ class WalkThroughPageVC: UIPageViewController, UIPageViewControllerDataSource {
         currentIndex += 1
         if let nextVC = contentViewController(at: currentIndex) {
             setViewControllers([nextVC], direction: .forward, animated: true, completion: nil)
+        }
+    }
+    
+    // MARK: - PageControlerDelegate
+    func pageViewController(_ pageViewController: UIPageViewController, didFinishAnimating finished: Bool, previousViewControllers: [UIViewController], transitionCompleted completed: Bool) {
+        
+        if completed {
+            if let contentViewController = pageViewController.viewControllers?.first as? WalkThroughContentVC {
+                currentIndex = contentViewController.index
+                walkThroughPageDelegate?.didUpdatePageIndex(currentIndex: contentViewController.index)
+            }
         }
     }
     
