@@ -94,10 +94,11 @@
                                 <rect key="frame" x="71" y="1217" width="882" height="129"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ZYb-IH-yX8">
-                                        <rect key="frame" x="718" y="39.5" width="149" height="50"/>
+                                        <rect key="frame" x="717" y="39.5" width="150" height="50"/>
                                         <color key="backgroundColor" red="0.90588235294117647" green="0.29803921568627451" blue="0.23529411764705882" alpha="1" colorSpace="calibratedRGB"/>
                                         <constraints>
-                                            <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="149" id="2AP-P0-WNB"/>
+                                            <constraint firstAttribute="height" constant="50" id="Txw-rJ-zgD"/>
+                                            <constraint firstAttribute="width" constant="150" id="wMs-vc-Js2"/>
                                         </constraints>
                                         <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
                                         <state key="normal" title="Next">
@@ -108,12 +109,16 @@
                                                 <integer key="value" value="12"/>
                                             </userDefinedRuntimeAttribute>
                                         </userDefinedRuntimeAttributes>
+                                        <connections>
+                                            <action selector="nextButton_Pressed:" destination="qem-yZ-2dA" eventType="touchUpInside" id="R8r-UF-XZD"/>
+                                        </connections>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ZQU-U0-zeb">
                                         <rect key="frame" x="15" y="39.5" width="150" height="50"/>
                                         <color key="backgroundColor" red="0.93725490196078431" green="0.93725490196078431" blue="0.95686274509803915" alpha="1" colorSpace="calibratedRGB"/>
                                         <constraints>
-                                            <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="150" id="G3t-UH-rbN"/>
+                                            <constraint firstAttribute="width" constant="150" id="LY2-rO-cNJ"/>
+                                            <constraint firstAttribute="height" constant="50" id="PTS-XT-Yqg"/>
                                         </constraints>
                                         <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
                                         <state key="normal" title="Skip">
@@ -124,28 +129,30 @@
                                                 <integer key="value" value="12"/>
                                             </userDefinedRuntimeAttribute>
                                         </userDefinedRuntimeAttributes>
+                                        <connections>
+                                            <action selector="skipButton_Pressed:" destination="qem-yZ-2dA" eventType="touchUpInside" id="NR0-TV-aCz"/>
+                                        </connections>
                                     </button>
                                     <pageControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="3" translatesAutoresizingMaskIntoConstraints="NO" id="MO0-R3-y7i">
-                                        <rect key="frame" x="329" y="50.5" width="237" height="28"/>
+                                        <rect key="frame" x="376" y="39.5" width="130" height="50"/>
                                         <constraints>
-                                            <constraint firstAttribute="width" constant="237" id="0Xe-D5-dpH"/>
+                                            <constraint firstAttribute="width" constant="130" id="ap3-Y5-4aY"/>
+                                            <constraint firstAttribute="height" constant="50" id="gZr-Rl-Kch"/>
                                         </constraints>
                                     </pageControl>
                                 </subviews>
                                 <color key="backgroundColor" red="0.20291629429999999" green="0.38365441560000002" blue="0.184253782" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <constraints>
-                                    <constraint firstItem="ZQU-U0-zeb" firstAttribute="bottom" secondItem="ZYb-IH-yX8" secondAttribute="bottom" id="6b0-vC-8az"/>
-                                    <constraint firstItem="MO0-R3-y7i" firstAttribute="leading" secondItem="hpW-68-gN0" secondAttribute="leading" constant="329" id="8gU-dx-bPo"/>
-                                    <constraint firstAttribute="trailing" secondItem="ZYb-IH-yX8" secondAttribute="trailing" constant="15" id="HD9-be-BG6"/>
-                                    <constraint firstItem="MO0-R3-y7i" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="ZQU-U0-zeb" secondAttribute="trailing" constant="8" symbolic="YES" id="Mih-JZ-eqa"/>
-                                    <constraint firstItem="ZQU-U0-zeb" firstAttribute="top" secondItem="ZYb-IH-yX8" secondAttribute="top" id="XEa-fo-KNa"/>
-                                    <constraint firstItem="ZQU-U0-zeb" firstAttribute="top" secondItem="hpW-68-gN0" secondAttribute="top" constant="39.5" id="aCD-Mk-tib"/>
-                                    <constraint firstItem="ZQU-U0-zeb" firstAttribute="centerY" secondItem="hpW-68-gN0" secondAttribute="centerY" id="alg-3z-ROA"/>
-                                    <constraint firstItem="ZQU-U0-zeb" firstAttribute="firstBaseline" secondItem="ZYb-IH-yX8" secondAttribute="firstBaseline" id="ch6-Fg-23N"/>
-                                    <constraint firstItem="ZQU-U0-zeb" firstAttribute="leading" secondItem="hpW-68-gN0" secondAttribute="leading" constant="15" id="fiS-Jg-xvu"/>
-                                    <constraint firstItem="MO0-R3-y7i" firstAttribute="top" secondItem="hpW-68-gN0" secondAttribute="top" constant="50.5" id="glp-9m-KCg"/>
-                                    <constraint firstItem="MO0-R3-y7i" firstAttribute="centerY" secondItem="ZYb-IH-yX8" secondAttribute="centerY" id="xJo-gI-1Lb"/>
-                                    <constraint firstItem="ZYb-IH-yX8" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="MO0-R3-y7i" secondAttribute="trailing" constant="8" symbolic="YES" id="zsN-GG-CT6"/>
+                                    <constraint firstItem="MO0-R3-y7i" firstAttribute="centerY" secondItem="hpW-68-gN0" secondAttribute="centerY" id="CI7-SF-EVb"/>
+                                    <constraint firstAttribute="bottom" secondItem="ZYb-IH-yX8" secondAttribute="bottom" constant="39.5" id="Et5-fx-xwk"/>
+                                    <constraint firstItem="ZQU-U0-zeb" firstAttribute="centerY" secondItem="hpW-68-gN0" secondAttribute="centerY" id="MGi-d9-2RN"/>
+                                    <constraint firstItem="ZYb-IH-yX8" firstAttribute="top" secondItem="hpW-68-gN0" secondAttribute="top" constant="39.5" id="UZ1-mG-bOS"/>
+                                    <constraint firstItem="ZQU-U0-zeb" firstAttribute="top" secondItem="hpW-68-gN0" secondAttribute="top" constant="39.5" id="XbS-mI-Jvh"/>
+                                    <constraint firstItem="ZYb-IH-yX8" firstAttribute="centerY" secondItem="hpW-68-gN0" secondAttribute="centerY" id="bK1-nZ-z1f"/>
+                                    <constraint firstItem="MO0-R3-y7i" firstAttribute="centerX" secondItem="hpW-68-gN0" secondAttribute="centerX" id="f4D-qX-ucp"/>
+                                    <constraint firstAttribute="trailing" secondItem="ZYb-IH-yX8" secondAttribute="trailing" constant="15" id="hYb-G1-s47"/>
+                                    <constraint firstAttribute="bottom" secondItem="ZQU-U0-zeb" secondAttribute="bottom" constant="39.5" id="ivQ-sz-XsH"/>
+                                    <constraint firstItem="ZQU-U0-zeb" firstAttribute="leading" secondItem="hpW-68-gN0" secondAttribute="leading" constant="15" id="zMi-0b-3TR"/>
                                 </constraints>
                             </view>
                         </subviews>

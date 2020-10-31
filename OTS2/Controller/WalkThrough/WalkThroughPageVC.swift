@@ -64,6 +64,20 @@ class WalkThroughPageVC: UIPageViewController, UIPageViewControllerDataSource {
             pageContentViewController.index = index
             return pageContentViewController
         }
-        return nil }
+        return nil
+        
+    }
+    
+    // MARK: - ForwardPage()
+    func forwardPage() {
+        currentIndex += 1
+        if let nextVC = contentViewController(at: currentIndex) {
+            setViewControllers([nextVC], direction: .forward, animated: true, completion: nil)
+        }
+    }
+    
+}
+
+class PrefaceWalkThroughVC: WalkThroughPageVC {
     
 }
