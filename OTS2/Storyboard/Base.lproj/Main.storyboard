@@ -183,48 +183,49 @@
             <objects>
                 <viewController storyboardIdentifier="WalkThroughContentVC" id="QAX-YF-UG6" customClass="WalkThroughContentVC" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="L89-t2-TCc">
-                        <rect key="frame" x="0.0" y="0.0" width="882" height="1159"/>
+                        <rect key="frame" x="0.0" y="0.0" width="700" height="1000"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="ssG-py-KpN">
-                                <rect key="frame" x="91" y="100" width="700" height="800"/>
+                                <rect key="frame" x="50" y="100" width="600" height="600"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="800" id="NSk-mM-Xm9"/>
-                                    <constraint firstAttribute="width" constant="700" id="v8x-V7-xIb"/>
+                                    <constraint firstAttribute="width" constant="600" id="2GW-pb-XkR"/>
+                                    <constraint firstAttribute="height" constant="600" id="Lmo-OD-EyO"/>
+                                    <constraint firstAttribute="width" secondItem="ssG-py-KpN" secondAttribute="height" multiplier="1:1" id="aQe-vZ-BhQ"/>
                                 </constraints>
                             </imageView>
-                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Lni-zA-azR">
-                                <rect key="frame" x="91" y="908" width="700" height="120"/>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="Lni-zA-azR">
+                                <rect key="frame" x="50" y="712" width="600" height="100"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Cq8-Ul-5B3">
-                                        <rect key="frame" x="329.5" y="0.0" width="41.5" height="99.5"/>
+                                        <rect key="frame" x="279.5" y="0.0" width="41.5" height="64.5"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="m2v-gj-GP6">
-                                        <rect key="frame" x="329.5" y="99.5" width="41.5" height="20.5"/>
+                                        <rect key="frame" x="279.5" y="79.5" width="41.5" height="20.5"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                 </subviews>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="120" id="xm2-hn-AZx"/>
+                                    <constraint firstAttribute="height" constant="100" id="E7V-vh-BqF"/>
                                 </constraints>
                             </stackView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="SXK-bH-UKL"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="ssG-py-KpN" firstAttribute="centerX" secondItem="L89-t2-TCc" secondAttribute="centerX" id="5aX-1l-Nad"/>
-                            <constraint firstItem="ssG-py-KpN" firstAttribute="top" secondItem="SXK-bH-UKL" secondAttribute="top" constant="100" id="NFT-YG-jFl"/>
-                            <constraint firstItem="SXK-bH-UKL" firstAttribute="trailing" secondItem="Lni-zA-azR" secondAttribute="trailing" constant="91" id="gKn-uA-HvF"/>
-                            <constraint firstItem="Lni-zA-azR" firstAttribute="leading" secondItem="SXK-bH-UKL" secondAttribute="leading" constant="91" id="iSt-Sd-jSp"/>
-                            <constraint firstItem="Lni-zA-azR" firstAttribute="top" secondItem="ssG-py-KpN" secondAttribute="bottom" constant="8" id="tFQ-fY-w9P"/>
+                            <constraint firstItem="SXK-bH-UKL" firstAttribute="trailing" secondItem="Lni-zA-azR" secondAttribute="trailing" constant="50" id="C5e-hy-x3a"/>
+                            <constraint firstItem="ssG-py-KpN" firstAttribute="top" secondItem="SXK-bH-UKL" secondAttribute="top" constant="100" id="E3z-ii-gDb"/>
+                            <constraint firstItem="ssG-py-KpN" firstAttribute="centerX" secondItem="L89-t2-TCc" secondAttribute="centerX" id="dD2-Up-VlW"/>
+                            <constraint firstItem="Lni-zA-azR" firstAttribute="top" secondItem="ssG-py-KpN" secondAttribute="bottom" constant="12" id="lMm-wh-VJv"/>
+                            <constraint firstItem="Lni-zA-azR" firstAttribute="leading" secondItem="SXK-bH-UKL" secondAttribute="leading" constant="50" id="wU1-SV-7St"/>
                         </constraints>
                     </view>
-                    <size key="freeformSize" width="882" height="1159"/>
+                    <size key="freeformSize" width="700" height="1000"/>
                     <connections>
                         <outlet property="description_LB" destination="m2v-gj-GP6" id="sqZ-cy-PLV"/>
                         <outlet property="title_LB" destination="Cq8-Ul-5B3" id="paX-fj-ie9"/>

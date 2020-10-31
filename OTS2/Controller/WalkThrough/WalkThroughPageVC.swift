@@ -15,9 +15,22 @@ protocol WalkThroughPageVCDelegate: class {
 class WalkThroughPageVC: UIPageViewController, UIPageViewControllerDataSource, UIPageViewControllerDelegate {
     
     // MARK: - properties
-    var pageHeadings = [String]()
-    var pageImages = [String]()
-    var pageSubHeadings = [String]()
+    var pageHeadings = [
+        "Thank you for downloading this App.", "There are three buttons on the title page. The left one is the Settings button.",
+        "To get information about out App, please press the right button.",
+        "Press the middle button to start screening in the App."]
+    var pageImages = [
+        "tutorial_1",
+        "tutorial(settingIcon)",
+        "tutorial(getinfo)",
+        "tutorial(startSLPS)"
+    ]
+    var pageSubHeadings = [
+        "Please swipe to continue the tutorial slide show.",
+        "The Setting view will be shown.",
+        "The Info view will be shown.",
+        "It is the main function of this application."
+    ]
     
     var currentIndex = 0
     weak var walkThroughPageDelegate: WalkThroughPageVCDelegate?
@@ -97,4 +110,38 @@ class WalkThroughPageVC: UIPageViewController, UIPageViewControllerDataSource, U
 
 class PrefaceWalkThroughVC: WalkThroughPageVC {
     
+    override var pageHeadings: [String] {
+        didSet {
+            pageHeadings = [
+                "Thank you for downloading this App.", "There are three buttons on the title page. The left one is the Settings button.",
+                "To get information about out App, please press the right button.",
+                "Press the middle button to start screening in the App."]
+        }
+    }
+    
+    override var pageSubHeadings: [String] {
+        didSet {
+            pageSubHeadings = [
+                "Please swipe to continue the tutorial slide show.",
+                "The Setting view will be shown.",
+                "The Info view will be shown.",
+                "It is the main function of this application."
+            ]
+        }
+    }
+    
+    override var pageImages: [String] {
+        didSet {
+            pageImages = [
+                "tutorial_1",
+                "tutorial(settingIcon)",
+                "tutorial(getinfo)",
+                "tutorial(startSLPS)"
+            ]
+        }
+    }
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+    }
 }
