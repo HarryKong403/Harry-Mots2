@@ -24,6 +24,7 @@ class WalkThroughContentVC: UIViewController {
             title_LB.textColor = UIColor.white
         }
     }
+    
     @IBOutlet weak var description_LB: UILabel! {
         didSet {
             description_LB.font = UIFont.systemFont(ofSize: 17, weight: .medium)

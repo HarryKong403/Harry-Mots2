@@ -13,7 +13,6 @@ class WalkThroughViewController: UIViewController, WalkThroughPageVCDelegate {
     // MARK: - properties
     var walkThroughPageVC: WalkThroughPageVC?
     
-    
     // MARK: - Outlets
     
     @IBOutlet weak var next_BT: UIButton! {
@@ -104,3 +103,6 @@ class WalkThroughViewController: UIViewController, WalkThroughPageVCDelegate {
     
     
 }
+
+
+

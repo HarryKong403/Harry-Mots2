@@ -10,6 +10,7 @@ import UIKit
 
 class TutorialTableVC: UIViewController, UITableViewDataSource, UITableViewDelegate {
     
+   
     @IBOutlet weak var tutorial_TB: UITableView!
     
     @IBOutlet weak var footer_View: UIView!
@@ -27,8 +28,8 @@ class TutorialTableVC: UIViewController, UITableViewDataSource, UITableViewDeleg
         label.font = UIFont.systemFont(ofSize: 25, weight: .medium)
         return label
     }()
+  
     
-
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -107,6 +108,12 @@ class TutorialTableVC: UIViewController, UITableViewDataSource, UITableViewDeleg
             
         case 1:
             print("Loading Screen")
+            let storyboard = UIStoryboard(name: "Main", bundle: nil)
+            if let walkthroughViewController = storyboard.instantiateViewController(withIdentifier: "LoadingWalkVC") as? LoadingWalkVC {
+                walkthroughViewController.modalPresentationStyle = .fullScreen
+                present(walkthroughViewController, animated: true, completion: nil)
+            }
+            
         case 2:
             print("Getting Started")
         case 3:
@@ -123,4 +130,6 @@ class TutorialTableVC: UIViewController, UITableViewDataSource, UITableViewDeleg
     func tableView(_ tableView: UITableView, didDeselectRowAt indexPath: IndexPath) {
         tableView.cellForRow(at: indexPath)?.textLabel?.textColor = .white
     }
+  
+   
 }
