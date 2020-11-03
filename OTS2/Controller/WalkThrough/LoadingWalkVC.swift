@@ -36,6 +36,8 @@ class LoadingWalkVC: UIViewController , WalkThroughPageVCDelegate {
     }
     
     @IBOutlet weak var page_ControlWlak: UIPageControl!
+
+  
     
     // MARK: - Lifecycle
     override func viewDidLoad() {

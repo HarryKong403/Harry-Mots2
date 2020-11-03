@@ -26,13 +26,14 @@ class WalkThroughPageVC: UIPageViewController, UIPageViewControllerDataSource, U
         "tutorial(getinfo)",
         "tutorial(startSLPS)"
     ]
+   
     var pageSubHeadings = [
         "Please swipe to continue the tutorial slide show.",
         "The Setting view will be shown.",
         "The Info view will be shown.",
         "It is the main function of this application."
     ]
-    
+
     var currentIndex = 0
     weak var walkThroughPageDelegate: WalkThroughPageVCDelegate?
     
@@ -109,4 +110,6 @@ class WalkThroughPageVC: UIPageViewController, UIPageViewControllerDataSource, U
     }
     
 }
+
+
 

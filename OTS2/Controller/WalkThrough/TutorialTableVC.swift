@@ -9,6 +9,28 @@
 import UIKit
 
 class TutorialTableVC: UIViewController, UITableViewDataSource, UITableViewDelegate {
+  
+    var gspageHeadings = [
+        "To enter a new screening profile, tap the New button.",
+        "This screen enables the clinician to quickly select Age Range, and later put in the exact birthday.",
+        "You can choose time limits for screening from 10 minutes up to Unlimited.",
+        "You can enable and disable categories of questions that you want to use.",
+        "On the Recent Screening Data page the two icons in every row would be the Time Limit and the Age Range that you've selected."
+    ]
+    var gspageImages = [
+        "tutorial(new)",
+        "tutorial(selectage)",
+        "tutorial(selecttimelimit)",
+        "tutorial(selectcategory)",
+        "recent_screening_data"
+    ]
+    var gspageSubHeadings = [
+        "",
+        "Selecting the 2-3 years button, will filter out questions that are typically above the age range.",
+        "If you choose Unlimited, all the questions will be shown for that age range. By selecting  a time limit, the App will let you choose categories of questions that would be within the selected time frame.",
+        "7 / 9 means that 6 out of 9 questions will be selected. If you desire criterion based screening then for consistency always select Unlimited. If you have selected Unlimited time frame, the Select Screening Categories page will not appear.",
+        ""
+    ]
     
    
     @IBOutlet weak var tutorial_TB: UITableView!
@@ -99,7 +121,6 @@ class TutorialTableVC: UIViewController, UITableViewDataSource, UITableViewDeleg
         switch indexPath.row {
         case 0:
             print("Show Preface")
-            
             let storyboard = UIStoryboard(name: "Main", bundle: nil)
             if let walkthroughViewController = storyboard.instantiateViewController(withIdentifier: "WalkThroughViewController") as? WalkThroughViewController {
                 walkthroughViewController.modalPresentationStyle = .fullScreen
@@ -116,12 +137,23 @@ class TutorialTableVC: UIViewController, UITableViewDataSource, UITableViewDeleg
             
         case 2:
             print("Getting Started")
+            let storyboard = UIStoryboard(name: "Main", bundle: nil)
+            if let walkthroughViewController = storyboard.instantiateViewController(withIdentifier: "GettingStartedVC") as? GettingStartedVC {
+                walkthroughViewController.modalPresentationStyle = .fullScreen
+                present(walkthroughViewController, animated: true, completion: nil)
+            }
+            
         case 3:
             print("Main Screen")
         case 4:
             print("Screening Mode")
         case 5:
             print("Result")
+            let storyboard = UIStoryboard(name: "Main", bundle: nil)
+            if let walkthroughViewController = storyboard.instantiateViewController(withIdentifier: "ResultVC") as? ResultVC {
+                walkthroughViewController.modalPresentationStyle = .fullScreen
+                present(walkthroughViewController, animated: true, completion: nil)
+            }
         default:
             print("Preface")
         }
@@ -131,5 +163,5 @@ class TutorialTableVC: UIViewController, UITableViewDataSource, UITableViewDeleg
         tableView.cellForRow(at: indexPath)?.textLabel?.textColor = .white
     }
   
-   
+
 }
