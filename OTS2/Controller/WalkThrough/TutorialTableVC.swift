@@ -121,39 +121,24 @@ class TutorialTableVC: UIViewController, UITableViewDataSource, UITableViewDeleg
         switch indexPath.row {
         case 0:
             print("Show Preface")
-            let storyboard = UIStoryboard(name: "Main", bundle: nil)
-            if let walkthroughViewController = storyboard.instantiateViewController(withIdentifier: "WalkThroughViewController") as? WalkThroughViewController {
-                walkthroughViewController.modalPresentationStyle = .fullScreen
-                present(walkthroughViewController, animated: true, completion: nil)
-            }
-            
+            let walkVC = WalkThroughViewController()
+            walkVC.modalPresentationStyle = .fullScreen
+            PAGES = PAGE1
+            present(walkVC, animated: true, completion: nil)
         case 1:
             print("Loading Screen")
-            let storyboard = UIStoryboard(name: "Main", bundle: nil)
-            if let walkthroughViewController = storyboard.instantiateViewController(withIdentifier: "LoadingWalkVC") as? LoadingWalkVC {
-                walkthroughViewController.modalPresentationStyle = .fullScreen
-                present(walkthroughViewController, animated: true, completion: nil)
-            }
-            
         case 2:
             print("Getting Started")
-            let storyboard = UIStoryboard(name: "Main", bundle: nil)
-            if let walkthroughViewController = storyboard.instantiateViewController(withIdentifier: "GettingStartedVC") as? GettingStartedVC {
-                walkthroughViewController.modalPresentationStyle = .fullScreen
-                present(walkthroughViewController, animated: true, completion: nil)
-            }
-            
         case 3:
             print("Main Screen")
         case 4:
             print("Screening Mode")
         case 5:
             print("Result")
-            let storyboard = UIStoryboard(name: "Main", bundle: nil)
-            if let walkthroughViewController = storyboard.instantiateViewController(withIdentifier: "ResultVC") as? ResultVC {
-                walkthroughViewController.modalPresentationStyle = .fullScreen
-                present(walkthroughViewController, animated: true, completion: nil)
-            }
+            let walkVC = WalkThroughViewController()
+            walkVC.modalPresentationStyle = .fullScreen
+            PAGES = PAGE5
+            present(walkVC, animated: true, completion: nil)
         default:
             print("Preface")
         }
