@@ -127,6 +127,10 @@ class TutorialTableVC: UIViewController, UITableViewDataSource, UITableViewDeleg
             present(walkVC, animated: true, completion: nil)
         case 1:
             print("Loading Screen")
+            let walkVC = WalkThroughViewController()
+            walkVC.modalPresentationStyle = .fullScreen
+            PAGES = PAGE2
+            present(walkVC, animated: true, completion: nil)
         case 2:
             print("Getting Started")
         case 3:

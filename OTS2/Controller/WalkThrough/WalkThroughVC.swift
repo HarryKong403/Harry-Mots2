@@ -21,6 +21,13 @@ let PAGE1 = [
     Page(title_image: "tutorial(startSLPS)", title: "Press the middle button to start screening in the App.", sub_title: "It is the main function of this application.")
 ]
 
+let PAGE2 = [
+    Page(title_image: "recent_screening_data", title: "First, you will see is the Recent Screeening Data View.", sub_title: "These are the screening data that you have created."),
+    Page(title_image: "student_profile_summary", title: "Here is a summary of a student's profile.", sub_title: "Here is the highlighted area shows the summary of a student profile."),
+    Page(title_image: "tutorial(timelimit)", title: "The highlighted area is an icon that shows the time limit.", sub_title: "We'll explain later what is meant by the time limit."),
+    Page(title_image: "tutorial(age)", title: "The highlighted area is an icon that shows the child's age range.", sub_title: "We'll explain later what is meant by the age range.")
+]
+
 let PAGE5 = [
     Page(title_image: "tutorial(result_report)", title: "In the Result Screen,", sub_title: "It is possible to export the screening report as an email."),
     Page(title_image: "tutorial(gmail)", title: "For security reasons, Google only allows images which are coming from trusted source.", sub_title: "This highlighted button is for Gmail-type email client only.")
