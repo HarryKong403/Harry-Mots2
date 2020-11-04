@@ -28,9 +28,35 @@ let PAGE2 = [
     Page(title_image: "tutorial(age)", title: "The highlighted area is an icon that shows the child's age range.", sub_title: "We'll explain later what is meant by the age range.")
 ]
 
+let PAGE3 = [
+    Page(title_image: "tutorial(new)", title: "To enter a new screening profile, tap the New button.", sub_title: ""),
+    Page(title_image: "tutorial(selectage)", title: "This screen enables the clinician to quickly select Age Range, and later put in the exact birthday.", sub_title: "Selecting the 2-3 years button, will filter out questions that are typically above the age range."),
+    Page(title_image: "tutorial(selecttimelimit)", title: "You can choose time limits for screening from 10 minutes up to Unlimited.", sub_title: "If you choose Unlimited, all the questions will be shown for that age range. By selecting a time limit, the App will let you choose categories of questions that would be within the selected time frame."),
+    Page(title_image: "tutorial(selectcategory)", title: "You can enable and disable categories of questions that you want to use.", sub_title: "7/9 means that 6 out of 9 questions will be selected. If you desire criterion based screening then for consistency always select Unlimited. If you have selected Unlimited time frame, the Select Screening Categories page will not appear."),
+    Page(title_image: "recent_screening_data", title: "On the Recent Screening Data page the two icons in every row would be the Time Limit and the Age Range that you've selected.", sub_title: "")
+]
+
+let PAGE4 = [
+    Page(title_image: "tutorial(scoring)", title: "In the Screening Mode, there are some buttons in the lower part.", sub_title: "For scoring, press +1 on the right to score correct, or press 0 for incorrect."),
+    Page(title_image: "tutorial(recording)", title: "The highlighted button is the recording button", sub_title: "that records yours and the child's voices. After recording a play button will appear and the recording would be added to the following three locations: 1. List of Audio files, 2. Result page by each item, and 3. attached to the email."),
+    Page(title_image: "tutorial(note)", title: "The Picture Only Mode", sub_title: "In the several kinds of questions, there is a balloon that can be pressed, which would remove all surrounding text and icons, called picture-only mode."),
+    Page(title_image: "tutorial(goback)", title: "The Go Back Button", sub_title: "In the picture-only mode, use the \"Go back\" button to return to normal mode."),
+    Page(title_image: "tutorial(goback)", title: "The Body Parts Questions", sub_title: "The child or the Clinician can touch an appropriate point on the shown body. Then the App would judge correct or incorrect automatically, for your convenience, and move to the next question.")
+]
+
 let PAGE5 = [
     Page(title_image: "tutorial(result_report)", title: "In the Result Screen,", sub_title: "It is possible to export the screening report as an email."),
     Page(title_image: "tutorial(gmail)", title: "For security reasons, Google only allows images which are coming from trusted source.", sub_title: "This highlighted button is for Gmail-type email client only.")
+]
+
+let PAGE6 = [
+    Page(title_image: "tutorial(screeningMain)", title: "This is the Screening Main Screen.", sub_title: "When you begin a new screening you will be shown the Profile Page."),
+    Page(title_image: "tutorial(profile)", title: "There are five buttons on the lower part of the page.", sub_title: "The first button is the Profile button which shows the Profile Page."),
+    Page(title_image: "tutorial(overview)", title: "The second button shows the Overview Page.", sub_title: "The Overview Page enables you to jump to any category"),
+    Page(title_image: "tutorial(screening)", title: "If you go to other parts of the Screening App, the third button takes you back to where you left off within the Screening.", sub_title: ""),
+    Page(title_image: "tutorial(audio)", title: "The fourth button shows the Audio page that lists all recorded audio files.", sub_title: ""),
+    Page(title_image: "tutorial(result)", title:  "The fifth button shows the Result screen."
+         , sub_title: "You can move to the Result screen any time you want.")
 ]
 
 var PAGES: [Page]?
@@ -110,7 +136,17 @@ class WalkThroughViewController: UIViewController, UIPageViewControllerDataSourc
         
         self.pageController.didMove(toParent: self)
         next_Button.addTarget(self, action: #selector(handleNextButton), for: .touchUpInside)
+        skip_Button.addTarget(self, action: #selector(handleSkipButton), for: .touchUpInside)
+    }
+    
+    @objc func handleSkipButton() {
+       /* currentIndex -= 1
+        guard currentIndex > 0 else { return }
+        let nextVC = viewControllerAtIndex(at: currentIndex)
+        self.pageController.setViewControllers([nextVC], direction: .reverse, animated: true, completion: nil)
+        pageControl.currentPage = currentIndex */
         
+        dismiss(animated: true, completion: nil)
     }
     
     @objc func handleNextButton() {
@@ -215,7 +251,7 @@ class ContentViewController: UIViewController {
     
     fileprivate let subTitleLabel: UILabel = {
         let label = UILabel()
-        label.font = UIFont.systemFont(ofSize: 17, weight: .medium)
+        label.font = UIFont.systemFont(ofSize: 14, weight: .medium)
         label.numberOfLines = 0
         label.textColor = UIColor.white
         label.textAlignment = .center
@@ -241,7 +277,7 @@ class ContentViewController: UIViewController {
             subTitleLabel
         ])
         verticalStack.axis = .vertical
-        verticalStack.spacing = 15
+        verticalStack.spacing = 0
         verticalStack.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(pageImageView)
         view.addSubview(verticalStack)
@@ -249,7 +285,7 @@ class ContentViewController: UIViewController {
         NSLayoutConstraint.activate([
             pageImageView.topAnchor.constraint(equalTo: view.topAnchor, constant: 50),
             pageImageView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            verticalStack.topAnchor.constraint(equalTo: pageImageView.bottomAnchor, constant: 8),
+            verticalStack.topAnchor.constraint(equalTo: pageImageView.bottomAnchor, constant: 0),
             verticalStack.heightAnchor.constraint(equalToConstant: 130),
             verticalStack.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -12),
             verticalStack.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 50),
