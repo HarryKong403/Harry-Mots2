@@ -41,7 +41,7 @@ let PAGE4 = [
     Page(title_image: "tutorial(recording)", title: "The highlighted button is the recording button", sub_title: "that records yours and the child's voices. After recording a play button will appear and the recording would be added to the following three locations: 1. List of Audio files, 2. Result page by each item, and 3. attached to the email."),
     Page(title_image: "tutorial(note)", title: "The Picture Only Mode", sub_title: "In the several kinds of questions, there is a balloon that can be pressed, which would remove all surrounding text and icons, called picture-only mode."),
     Page(title_image: "tutorial(goback)", title: "The Go Back Button", sub_title: "In the picture-only mode, use the \"Go back\" button to return to normal mode."),
-    Page(title_image: "tutorial(goback)", title: "The Body Parts Questions", sub_title: "The child or the Clinician can touch an appropriate point on the shown body. Then the App would judge correct or incorrect automatically, for your convenience, and move to the next question.")
+    Page(title_image: "tutorial(goback)", title: "The Body Parts Questions", sub_title: "The child or the Clinician can touch an appropriate point on the shown body. Then the App would judge correct and suggest or incorrect answer automatically, for your convenience, and move to the next question.")
 ]
 
 let PAGE5 = [
@@ -61,17 +61,13 @@ let PAGE6 = [
 
 var PAGES: [Page]?
 
-class WalkThroughViewController: UIViewController, UIPageViewControllerDataSource {
+class WalkThroughViewController: UIViewController, UIPageViewControllerDataSource, UIPageViewControllerDelegate {
     
     var pageController: UIPageViewController!
     
     
-    
-    fileprivate let pageControl: UIPageControl = {
-        let pageControl = UIPageControl.appearance()
-        pageControl.pageIndicatorTintColor = UIColor.lightGray
-        pageControl.currentPageIndicatorTintColor = UIColor.black
-        pageControl.backgroundColor = UIColor.white
+    fileprivate var pageControl: UIPageControl = {
+        let pageControl = UIPageControl()
         pageControl.backgroundColor = #colorLiteral(red: 0.2029162943, green: 0.3836544156, blue: 0.184253782, alpha: 1)
         return pageControl
     }()
@@ -81,6 +77,7 @@ class WalkThroughViewController: UIViewController, UIPageViewControllerDataSourc
         button.setTitle("Next", for: .normal)
         button.setTitleColor(UIColor.white, for: .normal)
         button.backgroundColor = #colorLiteral(red: 0.8773585558, green: 0.4243094921, blue: 0.350076437, alpha: 1)
+        button.titleLabel?.font = UIFont.systemFont(ofSize: 14, weight: .medium)
         button.translatesAutoresizingMaskIntoConstraints = false
         button.widthAnchor.constraint(equalToConstant: 150).isActive = true
         button.heightAnchor.constraint(equalToConstant: 50).isActive = true
@@ -92,7 +89,8 @@ class WalkThroughViewController: UIViewController, UIPageViewControllerDataSourc
     fileprivate let skip_Button: UIButton = {
         let button = UIButton(type: .system)
         button.setTitle("Skip", for: .normal)
-        button.setTitleColor(UIColor.gray, for: .normal)
+        button.setTitleColor(UIColor.darkGray, for: .normal)
+        button.titleLabel?.font = UIFont.systemFont(ofSize: 14, weight: .medium)
         button.backgroundColor = #colorLiteral(red: 0.9486508965, green: 0.9500082135, blue: 0.963294208, alpha: 1)
         button.translatesAutoresizingMaskIntoConstraints = false
         button.widthAnchor.constraint(equalToConstant: 150).isActive = true
@@ -109,15 +107,18 @@ class WalkThroughViewController: UIViewController, UIPageViewControllerDataSourc
         // Do any additional setup after loading the view.
         
         view.backgroundColor = #colorLiteral(red: 0.2029162943, green: 0.3836544156, blue: 0.184253782, alpha: 1)
+        configurePageControl()
         
         self.pageController = UIPageViewController(transitionStyle: .scroll, navigationOrientation: .horizontal, options: nil)
-        self.pageController.dataSource = self
+       
         self.addChild(self.pageController)
         pageController.view.translatesAutoresizingMaskIntoConstraints = false
-        
+
         self.pageController.setViewControllers([self.viewControllerAtIndex(at: 0)], direction: .forward, animated: true, completion: nil)
         
-//        self.pageControl.currentPage = currentIndex
+        pageController.delegate = self
+        pageController.dataSource = self
+        
         
         view.addSubview(pageController.view)
         view.addSubview(next_Button)
@@ -139,6 +140,17 @@ class WalkThroughViewController: UIViewController, UIPageViewControllerDataSourc
         skip_Button.addTarget(self, action: #selector(handleSkipButton), for: .touchUpInside)
     }
     
+    func configurePageControl() {
+        pageControl = UIPageControl(frame: CGRect(x: 0,y: UIScreen.main.bounds.maxY - 80,width: UIScreen.main.bounds.width,height: 50))
+        self.pageControl.numberOfPages = PAGES!.count
+        self.pageControl.currentPage = 0
+        self.pageControl.alpha = 0.5
+        self.pageControl.tintColor = UIColor.black
+        self.pageControl.pageIndicatorTintColor = UIColor.white
+        self.pageControl.currentPageIndicatorTintColor = UIColor.black
+        self.view.addSubview(pageControl)
+    }
+    
     @objc func handleSkipButton() {
        /* currentIndex -= 1
         guard currentIndex > 0 else { return }
@@ -150,9 +162,10 @@ class WalkThroughViewController: UIViewController, UIPageViewControllerDataSourc
     }
     
     @objc func handleNextButton() {
-        let index = self.currentIndex
+        
         guard let numberOfPages = PAGES?.count else { return }
-        switch index {
+        
+        switch self.currentIndex {
         case 0..<numberOfPages - 1:
             self.forwardPage()
         case numberOfPages - 1:
@@ -161,10 +174,10 @@ class WalkThroughViewController: UIViewController, UIPageViewControllerDataSourc
             break
         }
         
-        pageControl.currentPage = numberOfPages
+        self.pageControl.currentPage = self.currentIndex
     }
-   
- 
+  
+    
     func viewControllerAtIndex(at index: Int) -> ContentViewController {
         
         guard let pageCount = PAGES?.count else { return ContentViewController()}
@@ -175,7 +188,6 @@ class WalkThroughViewController: UIViewController, UIPageViewControllerDataSourc
         
         let contentVC = ContentViewController()
         contentVC.pageIndex = index
-        
         return contentVC
     }
     
@@ -184,7 +196,7 @@ class WalkThroughViewController: UIViewController, UIPageViewControllerDataSourc
         currentIndex += 1
         let nextVC = viewControllerAtIndex(at: currentIndex)
         self.pageController.setViewControllers([nextVC], direction: .forward, animated: true, completion: nil)
-        pageControl.currentPage = currentIndex
+        self.pageControl.currentPage = currentIndex
     }
     
 }
@@ -215,13 +227,7 @@ extension WalkThroughViewController {
         return self.viewControllerAtIndex(at: index)
     }
     
-    func presentationCount(for pageViewController: UIPageViewController) -> Int {
-        return PAGES?.count ?? 0
-    }
     
-    func presentationIndex(for pageViewController: UIPageViewController) -> Int {
-        return 0
-    }
 }
 
 
