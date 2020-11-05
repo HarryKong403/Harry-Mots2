@@ -169,6 +169,7 @@ class WalkThroughViewController: UIViewController, UIPageViewControllerDataSourc
         case 0..<numberOfPages - 1:
             self.forwardPage()
         case numberOfPages - 1:
+            UserDefaults.standard.set(true, forKey: "hasViewedWalkthrough")
             dismiss(animated: true, completion: nil)
         default:
             break
