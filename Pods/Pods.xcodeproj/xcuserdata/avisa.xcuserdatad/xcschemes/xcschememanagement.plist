@@ -15,10 +15,14 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 			<integer>29</integer>
 =======
 			<integer>28</integer>
 >>>>>>> setting
+=======
+			<integer>0</integer>
+>>>>>>> screen
 		</dict>
 		<key>Crashlytics.xcscheme</key>
 		<dict>
