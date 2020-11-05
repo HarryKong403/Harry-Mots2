@@ -26,6 +26,48 @@
             </objects>
             <point key="canvasLocation" x="149" y="-12"/>
         </scene>
+        <!--Tutorial TableVC-->
+        <scene sceneID="cVa-ur-lbr">
+            <objects>
+                <viewController storyboardIdentifier="TutorialTableVC" id="L7i-cJ-zUz" customClass="TutorialTableVC" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Apo-3c-uyf">
+                        <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="Mea-G4-fuL">
+                                <rect key="frame" x="0.0" y="0.0" width="1024" height="1196"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </tableView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="19S-uP-RYP">
+                                <rect key="frame" x="0.0" y="1196" width="1024" height="150"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="150" id="quA-FU-S32"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="oBx-Wi-T9D"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="oBx-Wi-T9D" firstAttribute="bottom" secondItem="19S-uP-RYP" secondAttribute="bottom" id="29A-Rj-QIs"/>
+                            <constraint firstItem="19S-uP-RYP" firstAttribute="top" secondItem="Mea-G4-fuL" secondAttribute="bottom" id="7Qk-6e-yPX"/>
+                            <constraint firstItem="Mea-G4-fuL" firstAttribute="top" secondItem="oBx-Wi-T9D" secondAttribute="top" id="GZd-Mm-RXn"/>
+                            <constraint firstItem="oBx-Wi-T9D" firstAttribute="trailing" secondItem="Mea-G4-fuL" secondAttribute="trailing" id="Hyz-wJ-zkv"/>
+                            <constraint firstItem="19S-uP-RYP" firstAttribute="leading" secondItem="oBx-Wi-T9D" secondAttribute="leading" id="Wiu-Qu-ocz"/>
+                            <constraint firstItem="oBx-Wi-T9D" firstAttribute="bottom" secondItem="Mea-G4-fuL" secondAttribute="bottom" constant="150" id="iJ0-tn-flU"/>
+                            <constraint firstItem="oBx-Wi-T9D" firstAttribute="trailing" secondItem="19S-uP-RYP" secondAttribute="trailing" id="m4q-n8-hg1"/>
+                            <constraint firstItem="Mea-G4-fuL" firstAttribute="leading" secondItem="oBx-Wi-T9D" secondAttribute="leading" id="pAN-ER-7CU"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="footer_View" destination="19S-uP-RYP" id="Y5M-CA-M2y"/>
+                        <outlet property="tutorial_TB" destination="Mea-G4-fuL" id="mir-Wa-hna"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="E1V-Pd-f57" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2.9296875" y="-666.32503660322106"/>
+        </scene>
         <!--Title View Controller-->
         <scene sceneID="OII-6U-Lin">
             <objects>
@@ -123,6 +165,9 @@
         <image name="Motor Skills Screener 2" width="1576" height="2048"/>
         <systemColor name="labelColor">
             <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
     </resources>
 </document>

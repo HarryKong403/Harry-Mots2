@@ -113,6 +113,7 @@
 		8B96BF85253903C300B53224 /* ScreeningData+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B96BF81253903C300B53224 /* ScreeningData+CoreDataProperties.swift */; };
 		8B981813253804E7009F2C8B /* CategoryViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B981812253804E7009F2C8B /* CategoryViewCell.swift */; };
 		8B981818253805EA009F2C8B /* CategorySelectionVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B981817253805EA009F2C8B /* CategorySelectionVC.swift */; };
+		8B9D24B0255226590025D09C /* WalkThroughVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B9D24AF255226590025D09C /* WalkThroughVC.swift */; };
 		8B9E0B7E25204601005C13FD /* Profile.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B9E0B7C25204601005C13FD /* Profile.storyboard */; };
 		8B9E0B85252047C7005C13FD /* Overview.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B9E0B83252047C7005C13FD /* Overview.storyboard */; };
 		8B9E0B8E25204971005C13FD /* AudioList.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B9E0B8C25204971005C13FD /* AudioList.storyboard */; };
@@ -152,6 +153,19 @@
 		8BCFBE42253E3C7B00E4CF54 /* TableViewDataSourceOfDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BCFBE41253E3C7B00E4CF54 /* TableViewDataSourceOfDetail.swift */; };
 		8BCFBE45253E3D8600E4CF54 /* DetailTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BCFBE44253E3D8600E4CF54 /* DetailTableViewCell.swift */; };
 		8BD2FB1D252500AC00806ADD /* Screening.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8BD2FB1B252500AC00806ADD /* Screening.storyboard */; };
+		8BE430B8254B41AE00FA1760 /* HTML in Resources */ = {isa = PBXBuildFile; fileRef = 8BE430B7254B41AE00FA1760 /* HTML */; };
+		8BE430E8254B82CD00FA1760 /* Tutorial Result Email Page.png in Resources */ = {isa = PBXBuildFile; fileRef = 8BE430E7254B82CD00FA1760 /* Tutorial Result Email Page.png */; };
+		8BE430EB254B82DA00FA1760 /* Tutorial About Us Page.png in Resources */ = {isa = PBXBuildFile; fileRef = 8BE430EA254B82DA00FA1760 /* Tutorial About Us Page.png */; };
+		8BE430EE254B82EE00FA1760 /* Tutorial Age Page.png in Resources */ = {isa = PBXBuildFile; fileRef = 8BE430ED254B82EE00FA1760 /* Tutorial Age Page.png */; };
+		8BE430F0254B82F500FA1760 /* Tutorial Audio Page.png in Resources */ = {isa = PBXBuildFile; fileRef = 8BE430EF254B82F500FA1760 /* Tutorial Audio Page.png */; };
+		8BE430F3254B830200FA1760 /* Tutorial Data Page.png in Resources */ = {isa = PBXBuildFile; fileRef = 8BE430F2254B830200FA1760 /* Tutorial Data Page.png */; };
+		8BE430F6254B832400FA1760 /* Tutorial Main Page.png in Resources */ = {isa = PBXBuildFile; fileRef = 8BE430F5254B832400FA1760 /* Tutorial Main Page.png */; };
+		8BE430F9254B832D00FA1760 /* Tutorial Overview Page.png in Resources */ = {isa = PBXBuildFile; fileRef = 8BE430F8254B832D00FA1760 /* Tutorial Overview Page.png */; };
+		8BE430FC254B833D00FA1760 /* Tutorial Result Page.png in Resources */ = {isa = PBXBuildFile; fileRef = 8BE430FB254B833C00FA1760 /* Tutorial Result Page.png */; };
+		8BE430FF254B834400FA1760 /* Tutorial Student Profile Page.png in Resources */ = {isa = PBXBuildFile; fileRef = 8BE430FE254B834400FA1760 /* Tutorial Student Profile Page.png */; };
+		8BE43102254B837500FA1760 /* Tutorial Time Limit Page.png in Resources */ = {isa = PBXBuildFile; fileRef = 8BE43101254B837500FA1760 /* Tutorial Time Limit Page.png */; };
+		8BE43105254B838400FA1760 /* Tutorial Settings Page.png in Resources */ = {isa = PBXBuildFile; fileRef = 8BE43104254B838400FA1760 /* Tutorial Settings Page.png */; };
+		8BE43108254BB7DA00FA1760 /* TutorialTableVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BE43107254BB7DA00FA1760 /* TutorialTableVC.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -264,6 +278,7 @@
 		8B96BF81253903C300B53224 /* ScreeningData+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ScreeningData+CoreDataProperties.swift"; sourceTree = SOURCE_ROOT; };
 		8B981812253804E7009F2C8B /* CategoryViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryViewCell.swift; sourceTree = "<group>"; };
 		8B981817253805EA009F2C8B /* CategorySelectionVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategorySelectionVC.swift; sourceTree = "<group>"; };
+		8B9D24AF255226590025D09C /* WalkThroughVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkThroughVC.swift; sourceTree = "<group>"; };
 		8B9E0B7D25204601005C13FD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Profile.storyboard; sourceTree = "<group>"; };
 		8B9E0B84252047C7005C13FD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Overview.storyboard; sourceTree = "<group>"; };
 		8B9E0B8D25204971005C13FD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/AudioList.storyboard; sourceTree = "<group>"; };
@@ -303,6 +318,19 @@
 		8BCFBE41253E3C7B00E4CF54 /* TableViewDataSourceOfDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableViewDataSourceOfDetail.swift; sourceTree = "<group>"; };
 		8BCFBE44253E3D8600E4CF54 /* DetailTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailTableViewCell.swift; sourceTree = "<group>"; };
 		8BD2FB1C252500AC00806ADD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Screening.storyboard; sourceTree = "<group>"; };
+		8BE430B7254B41AE00FA1760 /* HTML */ = {isa = PBXFileReference; lastKnownFileType = folder; path = HTML; sourceTree = "<group>"; };
+		8BE430E7254B82CD00FA1760 /* Tutorial Result Email Page.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Tutorial Result Email Page.png"; sourceTree = "<group>"; };
+		8BE430EA254B82DA00FA1760 /* Tutorial About Us Page.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Tutorial About Us Page.png"; sourceTree = "<group>"; };
+		8BE430ED254B82EE00FA1760 /* Tutorial Age Page.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Tutorial Age Page.png"; sourceTree = "<group>"; };
+		8BE430EF254B82F500FA1760 /* Tutorial Audio Page.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Tutorial Audio Page.png"; sourceTree = "<group>"; };
+		8BE430F2254B830200FA1760 /* Tutorial Data Page.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Tutorial Data Page.png"; sourceTree = "<group>"; };
+		8BE430F5254B832400FA1760 /* Tutorial Main Page.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Tutorial Main Page.png"; sourceTree = "<group>"; };
+		8BE430F8254B832D00FA1760 /* Tutorial Overview Page.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Tutorial Overview Page.png"; sourceTree = "<group>"; };
+		8BE430FB254B833C00FA1760 /* Tutorial Result Page.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Tutorial Result Page.png"; sourceTree = "<group>"; };
+		8BE430FE254B834400FA1760 /* Tutorial Student Profile Page.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Tutorial Student Profile Page.png"; sourceTree = "<group>"; };
+		8BE43101254B837500FA1760 /* Tutorial Time Limit Page.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Tutorial Time Limit Page.png"; sourceTree = "<group>"; };
+		8BE43104254B838400FA1760 /* Tutorial Settings Page.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Tutorial Settings Page.png"; sourceTree = "<group>"; };
+		8BE43107254BB7DA00FA1760 /* TutorialTableVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorialTableVC.swift; sourceTree = "<group>"; };
 		B6739745DF7EC08099544673 /* Pods_OTS2.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_OTS2.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		D563B7E2FC4F274D5952B2A1 /* Pods-OTS2.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OTS2.debug.xcconfig"; path = "Target Support Files/Pods-OTS2/Pods-OTS2.debug.xcconfig"; sourceTree = "<group>"; };
 		EC2FE9EC92186B0101584203 /* Pods-OTS2.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OTS2.release.xcconfig"; path = "Target Support Files/Pods-OTS2/Pods-OTS2.release.xcconfig"; sourceTree = "<group>"; };
@@ -551,6 +579,7 @@
 		8B77C7FE250A952E0067F649 /* Controller */ = {
 			isa = PBXGroup;
 			children = (
+				8BE430BE254B6C7500FA1760 /* WalkThrough */,
 				8B77C80B250AAF0D0067F649 /* MP4ViewController.swift */,
 				8B77C80D250AB1E00067F649 /* TitleViewController.swift */,
 				8B7788F8251A745800CC9DDC /* Settings Controllers */,
@@ -603,7 +632,19 @@
 		8B9E9C83251402E400BF5C92 /* HTML */ = {
 			isa = PBXGroup;
 			children = (
+				8BE430B7254B41AE00FA1760 /* HTML */,
 				8B9E9C842514032C00BF5C92 /* Statistics_Report.html */,
+				8BE430E7254B82CD00FA1760 /* Tutorial Result Email Page.png */,
+				8BE430EA254B82DA00FA1760 /* Tutorial About Us Page.png */,
+				8BE430ED254B82EE00FA1760 /* Tutorial Age Page.png */,
+				8BE430EF254B82F500FA1760 /* Tutorial Audio Page.png */,
+				8BE430F2254B830200FA1760 /* Tutorial Data Page.png */,
+				8BE430F5254B832400FA1760 /* Tutorial Main Page.png */,
+				8BE430F8254B832D00FA1760 /* Tutorial Overview Page.png */,
+				8BE430FB254B833C00FA1760 /* Tutorial Result Page.png */,
+				8BE430FE254B834400FA1760 /* Tutorial Student Profile Page.png */,
+				8BE43101254B837500FA1760 /* Tutorial Time Limit Page.png */,
+				8BE43104254B838400FA1760 /* Tutorial Settings Page.png */,
 			);
 			path = HTML;
 			sourceTree = "<group>";
@@ -634,6 +675,15 @@
 				8B77F4692517F66F00AECF05 /* DateExtension.swift */,
 			);
 			path = Helper;
+			sourceTree = "<group>";
+		};
+		8BE430BE254B6C7500FA1760 /* WalkThrough */ = {
+			isa = PBXGroup;
+			children = (
+				8BE43107254BB7DA00FA1760 /* TutorialTableVC.swift */,
+				8B9D24AF255226590025D09C /* WalkThroughVC.swift */,
+			);
+			path = WalkThrough;
 			sourceTree = "<group>";
 		};
 		CEC260CB8DFFCA1D175AB4FE /* Pods */ = {
@@ -708,32 +758,44 @@
 				8B44B5D825338BED0095455C /* Media.xcassets in Resources */,
 				8BA26D12250BF9BB009598CC /* all_finished.mp3 in Resources */,
 				8BA26D10250BF9AC009598CC /* all_done.mp3 in Resources */,
+				8BE430FC254B833D00FA1760 /* Tutorial Result Page.png in Resources */,
+				8BE430EB254B82DA00FA1760 /* Tutorial About Us Page.png in Resources */,
 				8B9E0B85252047C7005C13FD /* Overview.storyboard in Resources */,
 				8B9E0B7E25204601005C13FD /* Profile.storyboard in Resources */,
+				8BE430EE254B82EE00FA1760 /* Tutorial Age Page.png in Resources */,
 				8B77C829250AED720067F649 /* Info.storyboard in Resources */,
 				8BA76A412534042E00662CDC /* Question16VC.storyboard in Resources */,
 				8B77C811250ADAA90067F649 /* Screen.storyboard in Resources */,
 				8B44B5E32533D0AF0095455C /* Question10VC.storyboard in Resources */,
+				8BE430B8254B41AE00FA1760 /* HTML in Resources */,
 				8B77C7F6250A94940067F649 /* LaunchScreen.storyboard in Resources */,
 				8B9E9C852514032C00BF5C92 /* Statistics_Report.html in Resources */,
+				8BE430FF254B834400FA1760 /* Tutorial Student Profile Page.png in Resources */,
 				8BD2FB1D252500AC00806ADD /* Screening.storyboard in Resources */,
 				8BBACCA3252BA3BC00BB1A01 /* Question11VC.storyboard in Resources */,
 				8B882468252E3D2900967F1A /* Question1VC.storyboard in Resources */,
 				8BA26D14250BF9C6009598CC /* hope_to_see_you_some_day.mp3 in Resources */,
 				8B44B5EB2533D1310095455C /* Question13VC.storyboard in Resources */,
+				8BE43105254B838400FA1760 /* Tutorial Settings Page.png in Resources */,
 				8B6AE54A25311FDE0003B2A4 /* Question0VC.storyboard in Resources */,
 				8BA26D1C250BFA22009598CC /* thank_you.mp3 in Resources */,
+				8BE430F9254B832D00FA1760 /* Tutorial Overview Page.png in Resources */,
+				8BE430E8254B82CD00FA1760 /* Tutorial Result Email Page.png in Resources */,
 				8BA26D1E250BFA32009598CC /* welcome_1.m4a in Resources */,
 				8BA26D2D250C7E14009598CC /* splash.mp4 in Resources */,
 				8B6AE52625310F680003B2A4 /* Question2VC.storyboard in Resources */,
 				8B58FDCA253BE1780075EB58 /* Result.storyboard in Resources */,
 				8B9E0B8E25204971005C13FD /* AudioList.storyboard in Resources */,
+				8BE43102254B837500FA1760 /* Tutorial Time Limit Page.png in Resources */,
 				8B44B5E02533D0650095455C /* Question14VC.storyboard in Resources */,
 				8BA26D18250BF9FC009598CC /* screener_title.mp3 in Resources */,
+				8BE430F0254B82F500FA1760 /* Tutorial Audio Page.png in Resources */,
 				8B5850E32515459500FF6E5E /* GoogleService-Info.plist in Resources */,
+				8BE430F6254B832400FA1760 /* Tutorial Main Page.png in Resources */,
 				8BA76A49253407CA00662CDC /* Question15VC.storyboard in Resources */,
 				8B6AE5172530F4450003B2A4 /* Question9VC.storyboard in Resources */,
 				8B6AE51F2530FF3C0003B2A4 /* Question8VC.storyboard in Resources */,
+				8BE430F3254B830200FA1760 /* Tutorial Data Page.png in Resources */,
 				8B44B5E72533D0F60095455C /* Question12VC.storyboard in Resources */,
 				8B77C7F3250A94940067F649 /* Assets.xcassets in Resources */,
 				8BA26D16250BF9DA009598CC /* I'm beppe.m4a in Resources */,
@@ -849,6 +911,7 @@
 				8B75FB8B252675AC008FAB39 /* VoiceRecorder.swift in Sources */,
 				8BBCAD9F25198426007F2AF2 /* StatisticsReportComposer+Numbers.swift in Sources */,
 				8B77C80C250AAF0D0067F649 /* MP4ViewController.swift in Sources */,
+				8B9D24B0255226590025D09C /* WalkThroughVC.swift in Sources */,
 				8B74C5AF25423FA500E6530B /* ResultVC + RadarChart.swift in Sources */,
 				8B981813253804E7009F2C8B /* CategoryViewCell.swift in Sources */,
 				8B75FB9E2526C64C008FAB39 /* CongratulationsVC.swift in Sources */,
@@ -875,6 +938,7 @@
 				8B96BF82253903C300B53224 /* Answer+CoreDataClass.swift in Sources */,
 				8B250F6F25157ED2006F0DFB /* StatisticsViewController.swift in Sources */,
 				8B6AE5132530F3B40003B2A4 /* Question9VC.swift in Sources */,
+				8BE43108254BB7DA00FA1760 /* TutorialTableVC.swift in Sources */,
 				8BBCAD9025197D0C007F2AF2 /* StatisticsReportComposer+AgeGraph.swift in Sources */,
 				8B6AE53D25311F400003B2A4 /* Question14VC.swift in Sources */,
 				8B77F4672517E4B700AECF05 /* StatisticsReportModel.swift in Sources */,
