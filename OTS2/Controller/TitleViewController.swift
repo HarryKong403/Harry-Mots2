@@ -50,16 +50,6 @@ class TitleViewController: UIViewController {
         if UIDevice.current.orientation.isPortrait {
             jumpBeppe(sender: UIButton())
         }
-        
-        if UserDefaults.standard.bool(forKey: "hasViewedWalkthrough") {
-            return
-        }
-        
-        let storyboard = UIStoryboard(name: "Main", bundle: nil)
-        if let tutorial_TableVC = storyboard.instantiateViewController(identifier: "TutorialTableVC") as? TutorialTableVC {
-            self.present(tutorial_TableVC, animated: true, completion: nil)
-        }
-        
     }
     
     override func viewWillAppear(_ animated: Bool) {

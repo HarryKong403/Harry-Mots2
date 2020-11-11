@@ -19,7 +19,6 @@ class MP4ViewController: UIViewController {
         initiateSplashVideo()
     }
     
-    
     // MARK: - Video Actions
     func initiateSplashVideo() {
         if let videoPath = Bundle.main.path(forResource: "splash", ofType: "mp4") {
