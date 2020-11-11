@@ -48,22 +48,22 @@ public class WeekDayCell : Cell<Set<WeekDay>>, CellType {
     open override func update() {
         row.title = nil
         super.update()
-        let value = row.value
-        mondayButton.isSelected = value?.contains(.monday) ?? false
-        tuesdayButton.isSelected = value?.contains(.tuesday) ?? false
-        wednesdayButton.isSelected = value?.contains(.wednesday) ?? false
-        thursdayButton.isSelected = value?.contains(.thursday) ?? false
-        fridayButton.isSelected = value?.contains(.friday) ?? false
-        saturdayButton.isSelected = value?.contains(.saturday) ?? false
-        sundayButton.isSelected = value?.contains(.sunday) ?? false
+        guard let value = row.value else { return }
+//        mondayButton.isSelected = value.contains(.monday)
+//        tuesdayButton.isSelected = value.contains(.tuesday)
+//        wednesdayButton.isSelected = value.contains(.wednesday)
+//        thursdayButton.isSelected = value.contains(.thursday)
+//        fridayButton.isSelected = value.contains(.friday)
+//        saturdayButton.isSelected = value.contains(.saturday)
+//        sundayButton.isSelected = value.contains(.sunday)
         
-        mondayButton.alpha = row.isDisabled ? 0.6 : 1.0
-        tuesdayButton.alpha = mondayButton.alpha
-        wednesdayButton.alpha = mondayButton.alpha
-        thursdayButton.alpha = mondayButton.alpha
-        fridayButton.alpha = mondayButton.alpha
-        saturdayButton.alpha = mondayButton.alpha
-        sundayButton.alpha = mondayButton.alpha
+//        mondayButton.alpha = row.isDisabled ? 0.6 : 1.0
+//        tuesdayButton.alpha = mondayButton.alpha
+//        wednesdayButton.alpha = mondayButton.alpha
+//        thursdayButton.alpha = mondayButton.alpha
+//        fridayButton.alpha = mondayButton.alpha
+//        saturdayButton.alpha = mondayButton.alpha
+//        sundayButton.alpha = mondayButton.alpha
     }
     
     @IBAction func dayTapped(_ sender: UIButton) {
