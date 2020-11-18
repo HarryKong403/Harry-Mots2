@@ -45,14 +45,6 @@ class InstructionVC: UIViewController {
         return imageView
     }()
     
-    let verticalStackView: UIStackView = {
-        let stackView = UIStackView()
-        stackView.translatesAutoresizingMaskIntoConstraints = false
-        stackView.axis = .vertical
-        stackView.alignment = .center
-        stackView.spacing = 15
-        return stackView
-    }()
     
     // MARK: - Properties
     var prompt_string = ""
@@ -88,12 +80,19 @@ class InstructionVC: UIViewController {
     
     fileprivate func setupViews() {
         
-        view.addSubview(verticalStackView)
-        verticalStackView.addArrangedSubviews([
+        let verticalStackView = UIStackView(arrangedSubviews: [
             category_label,
             instruction_label,
             question_label
         ])
+        
+        verticalStackView.axis = .vertical
+        verticalStackView.alignment = .center
+        verticalStackView.spacing = 15
+        verticalStackView.translatesAutoresizingMaskIntoConstraints = false
+        
+        view.addSubview(verticalStackView)
+        
         verticalStackView.topAnchor.constraint(equalTo: view.topAnchor, constant: 30).isActive = true
         verticalStackView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20).isActive = true
         verticalStackView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20).isActive = true

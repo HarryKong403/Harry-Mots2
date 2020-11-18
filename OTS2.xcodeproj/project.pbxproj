@@ -14,7 +14,6 @@
 		8B250F6F25157ED2006F0DFB /* StatisticsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B250F6E25157ED2006F0DFB /* StatisticsViewController.swift */; };
 		8B250F7B2515A247006F0DFB /* Database.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B250F7A2515A247006F0DFB /* Database.swift */; };
 		8B250FA22515C3EB006F0DFB /* StringExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B250FA12515C3EB006F0DFB /* StringExtension.swift */; };
-		8B250FA52515C933006F0DFB /* StatisticsViewController+Row.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B250FA42515C933006F0DFB /* StatisticsViewController+Row.swift */; };
 		8B250FA82515CA1D006F0DFB /* CustomCells.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B250FA72515CA1D006F0DFB /* CustomCells.swift */; };
 		8B250FAB2515CC6E006F0DFB /* FloatLabelTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B250FAA2515CC6E006F0DFB /* FloatLabelTextField.swift */; };
 		8B250FAE2515D284006F0DFB /* GraphTitles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B250FAD2515D284006F0DFB /* GraphTitles.swift */; };
@@ -175,7 +174,6 @@
 		8B250F6E25157ED2006F0DFB /* StatisticsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsViewController.swift; sourceTree = "<group>"; };
 		8B250F7A2515A247006F0DFB /* Database.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Database.swift; sourceTree = "<group>"; };
 		8B250FA12515C3EB006F0DFB /* StringExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringExtension.swift; sourceTree = "<group>"; };
-		8B250FA42515C933006F0DFB /* StatisticsViewController+Row.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StatisticsViewController+Row.swift"; sourceTree = "<group>"; };
 		8B250FA72515CA1D006F0DFB /* CustomCells.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomCells.swift; sourceTree = "<group>"; };
 		8B250FAA2515CC6E006F0DFB /* FloatLabelTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatLabelTextField.swift; sourceTree = "<group>"; };
 		8B250FAD2515D284006F0DFB /* GraphTitles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraphTitles.swift; sourceTree = "<group>"; };
@@ -467,7 +465,6 @@
 				8B65FD5625154C6700E5EC7F /* ChangeEmailController.swift */,
 				8B250F6825156EC1006F0DFB /* ChangePasswordViewController.swift */,
 				8B250F6E25157ED2006F0DFB /* StatisticsViewController.swift */,
-				8B250FA42515C933006F0DFB /* StatisticsViewController+Row.swift */,
 				8B77F4602517DA7000AECF05 /* StatisticsReportViewController.swift */,
 			);
 			path = "Settings Controllers";
@@ -905,7 +902,6 @@
 				8B71CC9A25466C10007337F7 /* SliderBar.swift in Sources */,
 				8BBCAD9325197D9F007F2AF2 /* CustomPrintPageRenderer.swift in Sources */,
 				8B96BF83253903C300B53224 /* Answer+CoreDataProperties.swift in Sources */,
-				8B250FA52515C933006F0DFB /* StatisticsViewController+Row.swift in Sources */,
 				8B778902251A8D2900CC9DDC /* SelectTimeLimitViewController.swift in Sources */,
 				8BCF39BC253A0ED200657FE9 /* ScreenDataManager.swift in Sources */,
 				8B75FB8B252675AC008FAB39 /* VoiceRecorder.swift in Sources */,

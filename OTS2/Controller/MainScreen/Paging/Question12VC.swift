@@ -31,7 +31,7 @@ class Question12VC: QuestionBaseVC {
     fileprivate let button8 = Button7VC(frame: .zero, title: "8", tagButton: 8)
     fileprivate let button9 = Button7VC(frame: .zero, title: "9", tagButton: 9)
     
-    fileprivate var horizontalStack = UIStackView()
+   
     
     // MARK: - Lifecycle
     override func viewDidLoad() {
@@ -115,9 +115,11 @@ class Question12VC: QuestionBaseVC {
         ])
     }
     
+    var horizontalStack = UIStackView()
+    
     fileprivate func setupButtons() {
         
-        horizontalStack = UIStackView(arrangedSubviews: [
+         horizontalStack = UIStackView(arrangedSubviews: [
             button1,
             button2,
             button3,
@@ -127,7 +129,12 @@ class Question12VC: QuestionBaseVC {
             button7,
             button8,
             button9
-        ], axis: .horizontal, spacing: 0, alignment: .center, distribution: .fillEqually)
+        ])
+        
+        horizontalStack.axis = .horizontal
+        horizontalStack.spacing = 0
+        horizontalStack.alignment = .center
+        horizontalStack.distribution = .fillEqually
         
         view.addSubview(horizontalStack)
         

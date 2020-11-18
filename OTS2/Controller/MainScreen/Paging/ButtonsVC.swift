@@ -48,15 +48,6 @@ class ButtonsVC: UIViewController {
         return button
     }()
     
-    lazy var horizontalStackView: UIStackView = {
-       let stackView = UIStackView()
-        stackView.axis = .horizontal
-        stackView.alignment = .center
-        stackView.spacing = 15
-        stackView.translatesAutoresizingMaskIntoConstraints = false
-        return stackView
-    }()
-    
     
     // MARK: - Properties
     let player = VoiceRecorder()
@@ -164,9 +155,9 @@ class ButtonsVC: UIViewController {
         
         plus_Button.widthAnchor.constraint(equalToConstant: spacing).isActive = true
         plus_Button.heightAnchor.constraint(equalToConstant: spacing).isActive = true
+       
         
-        view.addSubview(horizontalStackView)
-        horizontalStackView.addArrangedSubviews([
+        let horizontalStackView = UIStackView(arrangedSubviews: [
             zero_Button,
             record_Button,
             prompt_Button,
@@ -175,6 +166,13 @@ class ButtonsVC: UIViewController {
             note_Button,
             plus_Button
         ])
+        
+        horizontalStackView.axis = .horizontal
+        horizontalStackView.alignment = .center
+        horizontalStackView.spacing = 15
+        horizontalStackView.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(horizontalStackView)
+        
         
         horizontalStackView.topAnchor.constraint(equalTo: view.topAnchor).isActive = true
         horizontalStackView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 0).isActive = true

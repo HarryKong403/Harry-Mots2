@@ -99,18 +99,36 @@ class DetailTableViewCell: UITableViewCell {
    
     fileprivate func setupViews() {
         
+        let vStack1 = UIStackView(arrangedSubviews: [
+            firstLabel,
+            divider
+        ])
+        
+        vStack1.axis = .horizontal
+        vStack1.spacing = 8
+        vStack1.alignment = .fill
+        vStack1.distribution = .fill
+        
+        let vStack2 = UIStackView(arrangedSubviews: [
+            secondLabel,
+            divider2
+        ])
+        vStack2.axis = .horizontal
+        vStack2.spacing = 8
+        vStack2.alignment = .fill
+        vStack2.distribution = .fill
+        
         let horizontalStack = UIStackView(arrangedSubviews: [
-            UIStackView(arrangedSubviews: [
-                firstLabel,
-                divider
-            ], axis: .horizontal, spacing: 8, alignment: .fill, distribution: .fill),
-            UIStackView(arrangedSubviews: [
-                secondLabel,
-                divider2
-            ], axis: .horizontal, spacing: 8, alignment: .fill, distribution: .fill),
+            vStack1,
+            vStack2,
             thirdLabel,
             playButton
-        ], axis: .horizontal, spacing: 0, alignment: .center, distribution: .fillEqually)
+        ])
+        
+        horizontalStack.axis = .horizontal
+        horizontalStack.spacing = 0
+        horizontalStack.alignment = .center
+        horizontalStack.distribution = .fillEqually
         
         self.contentView.addSubview(horizontalStack)
         

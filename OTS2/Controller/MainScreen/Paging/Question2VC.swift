@@ -71,17 +71,32 @@ class Question2VC: QuestionBaseVC {
         let horizontalStack1 = UIStackView(arrangedSubviews: [
             button1,
             button2
-        ], axis: .horizontal, spacing: 8, alignment: .center, distribution: .fillEqually)
+        ])
+        horizontalStack1.axis = .horizontal
+        horizontalStack1.spacing = 8
+        horizontalStack1.alignment = .center
+        horizontalStack1.distribution = .fillEqually
         
         let horizontalStack2 = UIStackView(arrangedSubviews: [
             button3,
             button4
-        ], axis: .horizontal, spacing: 8, alignment: .center, distribution: .fillEqually)
+        ])
+        
+        horizontalStack2.axis = .horizontal
+        horizontalStack2.spacing = 8
+        horizontalStack2.alignment = .center
+        horizontalStack2.distribution = .fillEqually
+        
         
         verticalStack = UIStackView(arrangedSubviews: [
             horizontalStack1,
             horizontalStack2
-        ], axis: .vertical, spacing: 0, alignment: .center, distribution: .fillEqually)
+        ])
+        
+        verticalStack.axis = .vertical
+        verticalStack.spacing = 0
+        verticalStack.alignment = .center
+        verticalStack.distribution = .fillEqually
         
         view.addSubview(verticalStack)
         verticalStack.translatesAutoresizingMaskIntoConstraints = false
