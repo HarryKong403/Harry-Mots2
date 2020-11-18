@@ -13,9 +13,12 @@ struct StatisticsContentView: View {
     @State private var receptiveState = false
     @State private var grammaticalState = false
     @State private var articulationState = false
+    @State private var pickerTag: Int = 0
     
     var body: some View {
             Form {
+                
+                // Categories
                 Section(header: Text("INCLUDE CATEGORIES")) {
                     VStack(alignment: .leading) {
                        Categories(category: "Receptive & Expressive Language", status: $receptiveState)
@@ -28,6 +31,19 @@ struct StatisticsContentView: View {
                             .foregroundColor(.secondary)
                         Categories(category: "Articulation Questions", status: $articulationState)
                     }
+                }
+                
+                // Span
+                Section(header: Text("SPAN")) {
+                    
+                    Picker(selection: $pickerTag, label: Text("span")) {
+                        Text("Daily").tag(0)
+                        Text("Weekly").tag(1)
+                        Text("Monthly").tag(2)
+                        Text("Quarterly").tag(3)
+                        Text("Anual").tag(4)
+                    }
+                    .pickerStyle(SegmentedPickerStyle())
                 }
             }
     }
