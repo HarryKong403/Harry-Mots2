@@ -11,20 +11,64 @@ import Combine
 
 struct StatisticsContentView: View {
     
+    let graphList = [
+        GraphList(title: "Graph 1. Average Completion Time by Age"),
+        GraphList(title: "Graph 2. Average Completion Time by Category"),
+        GraphList(title: "Graph 3. Average Comprehension Level by Age"),
+        GraphList(title: "Graph 4. Average Comprehension Level by Ethnicity"),
+        GraphList(title: "Graph 5. Average Comprehension Level by Gender"),
+        GraphList(title: "Graph 6. Average Comprehension Level by Native Language"),
+        GraphList(title: "Graph 7. Average Intelligibility Level by Age"),
+        GraphList(title: "Graph 8. Average Intelligibility Level by Ethnicity"),
+        GraphList(title: "Graph 9. Average Intelligibility Level by Gender"),
+        GraphList(title: "Graph 10. Average Intelligibility Level by Native Language"),
+        GraphList(title: "Graph 11. Average Problem Solving Level by Age"),
+        GraphList(title: "Graph 12. Average Problem Solving Level by Ethnicity"),
+        GraphList(title: "Graph 13. Average Problem Solving Level by Gender"),
+        GraphList(title: "Graph 14. Average Problem Solving Level by Native Language"),
+        GraphList(title: "Graph 15. Average Scores by Age"),
+        GraphList(title: "Graph 16. Average Scores by Category"),
+        GraphList(title: "Graph 17. Average Scores by Ethnicity"),
+        GraphList(title: "Graph 18. Average Scores by Gender"),
+        GraphList(title: "Graph 19. Average Scores by Grade"),
+        GraphList(title: "Graph 20. Average Scores by Native Language"),
+        GraphList(title: "Graph 21. Average Scores per by Location"),
+        GraphList(title: "Graph 22. Number of Children per Age"),
+        GraphList(title: "Graph 23. Number of Screenings per Grade"),
+        GraphList(title: "Graph 24. Number of Screenings per Location"),
+        GraphList(title: "Graph 25. Number of Screenings per Selected Time Period"),
+        GraphList(title: "Graph 26. Number of Screenings per Ethnicity"),
+        GraphList(title: "Graph 27. Number of Screenings per Native Language")
+        
+    ]
+    
     @State private var receptiveState = false
     @State private var grammaticalState = false
     @State private var articulationState = false
     @State private var pickerTag: Int = 0
     @State private var timePeriodState = true
     @State private var weekDaysState = [false, false, false, false, false, false, false]
+    @State private var allNamesState = true
+    @State private var clinicianNameState = true
+    @State private var teacherNameState = true
+    @State private var locationState = true
+    @State private var ageRangeState = true
+    @State private var gradeState = true
+    @State private var toggleState = true
+    @State private var ethnicityState = true
+    @State private var maleState = false
+    @State private var femaleState = false
+    @State private var otherGenderState = false
+    @State private var graphState = false
     
     var body: some View {
-            Form {
-                
+        
+        
+        Form {
                 // Categories
                 Section(header: Text("INCLUDE CATEGORIES")) {
                     VStack(alignment: .leading) {
-                       Categories(category: "Receptive & Expressive Language", status: $receptiveState)
+                        Categories(category: "Receptive & Expressive Language", status: $receptiveState)
                         Divider()
                             .frame(height: 1)
                             .foregroundColor(.secondary)
@@ -66,7 +110,89 @@ struct StatisticsContentView: View {
                         }
                     }
                 }
+            Group {
+                // All names
+                Section(header: Text("Search all names")) {
+                    Toggle(isOn: $allNamesState) {
+                        Text("Search all names")
+                    }
+                }
+                
+                // Clinician's name
+                Section(header: Text("CLINICIAN'S NAME")) {
+                    Toggle(isOn: $clinicianNameState) {
+                        Text("Search all clinician names")
+                    }
+                }
+                
+                // Teacher's name
+                Section(header: Text("TEACHER'S NAME")) {
+                    Toggle(isOn: $teacherNameState) {
+                        Text("Search all teacher's name")
+                    }
+                }
+                
+                // Locations
+                Section(header: Text("locations".uppercased())) {
+                    Toggle(isOn: $locationState) {
+                        Text("Search all locations")
+                    }
+                }
+                
+                // Ages
+                Section(header: Text("Age range".uppercased())) {
+                    Toggle(isOn: $ageRangeState) {
+                        Text("Search all ages")
+                    }
+                }
+                
+                // Grades
+                Section(header: Text("grade".uppercased())) {
+                    Toggle(isOn: $gradeState) {
+                        Text("Search all grades")
+                    }
+                }
+                
+                // Languages
+                Section(header: Text("native language".uppercased())) {
+                    Toggle(isOn: $toggleState) {
+                        Text("Search all languages")
+                    }
+                }
+                
+                // Ethnicity
+                Section(header: Text("ethnicity".uppercased())) {
+                    Toggle(isOn: $ethnicityState) {
+                        Text("Search all ethnicity")
+                    }
+                }
+                
+                // Gender
+                Section(header: Text("gender".uppercased())) {
+                    VStack(alignment: .leading) {
+                        Categories(category: "Male", status: $maleState)
+                        Divider()
+                            .frame(height: 1)
+                            .foregroundColor(.secondary)
+                        Categories(category: "Female", status: $femaleState)
+                        Divider()
+                            .frame(height: 1)
+                            .foregroundColor(.secondary)
+                        Categories(category: "Other", status: $otherGenderState)
+                    }
+                }
+                
+                // Graph Generation
+                Section(header: Text("graph generation".uppercased())) {
+                    ForEach(0 ..< graphList.count, id: \.self) { index in
+                        
+                        Categories(category: graphList[index].title, status: $graphState)
+                        
+                        
+                    }
+                }
             }
+        }
     }
 }
 
@@ -144,3 +270,12 @@ enum WeekDaysPicker: Int, CaseIterable {
         }
     }
 }
+
+
+
+struct GraphList: Identifiable {
+    var id = UUID()
+    var title: String
+}
+
+
