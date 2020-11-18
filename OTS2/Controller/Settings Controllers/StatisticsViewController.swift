@@ -21,6 +21,7 @@ class StatisticsViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        navigationItem.title = "Statistics Report Generator"
         setupHC()
 
     }

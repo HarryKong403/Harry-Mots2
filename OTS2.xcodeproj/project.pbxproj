@@ -356,6 +356,14 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
+		8B1B16692564EF35002DA754 /* SwiftUI */ = {
+			isa = PBXGroup;
+			children = (
+				8B1B16642564E78F002DA754 /* StatisticsContentView.swift */,
+			);
+			path = SwiftUI;
+			sourceTree = "<group>";
+		};
 		8B58FDCD253BFBA00075EB58 /* Result */ = {
 			isa = PBXGroup;
 			children = (
@@ -468,7 +476,7 @@
 				8B250F6825156EC1006F0DFB /* ChangePasswordViewController.swift */,
 				8B250F6E25157ED2006F0DFB /* StatisticsViewController.swift */,
 				8B77F4602517DA7000AECF05 /* StatisticsReportViewController.swift */,
-				8B1B16642564E78F002DA754 /* StatisticsContentView.swift */,
+				8B1B16692564EF35002DA754 /* SwiftUI */,
 			);
 			path = "Settings Controllers";
 			sourceTree = "<group>";
