@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		5DC1C935F50180B9FDF20B29 /* Pods_OTS2.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B6739745DF7EC08099544673 /* Pods_OTS2.framework */; };
+		8B1B16652564E78F002DA754 /* StatisticsContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B1B16642564E78F002DA754 /* StatisticsContentView.swift */; };
 		8B1E588D2532710300CDCCA2 /* slps2.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8B1E588C2532710200CDCCA2 /* slps2.plist */; };
 		8B1E589225327A5E00CDCCA2 /* Slps2_Plist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B1E589125327A5E00CDCCA2 /* Slps2_Plist.swift */; };
 		8B250F6925156EC1006F0DFB /* ChangePasswordViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B250F6825156EC1006F0DFB /* ChangePasswordViewController.swift */; };
@@ -168,6 +169,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		8B1B16642564E78F002DA754 /* StatisticsContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsContentView.swift; sourceTree = "<group>"; };
 		8B1E588C2532710200CDCCA2 /* slps2.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = slps2.plist; sourceTree = "<group>"; };
 		8B1E589125327A5E00CDCCA2 /* Slps2_Plist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Slps2_Plist.swift; sourceTree = "<group>"; };
 		8B250F6825156EC1006F0DFB /* ChangePasswordViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangePasswordViewController.swift; sourceTree = "<group>"; };
@@ -466,6 +468,7 @@
 				8B250F6825156EC1006F0DFB /* ChangePasswordViewController.swift */,
 				8B250F6E25157ED2006F0DFB /* StatisticsViewController.swift */,
 				8B77F4602517DA7000AECF05 /* StatisticsReportViewController.swift */,
+				8B1B16642564E78F002DA754 /* StatisticsContentView.swift */,
 			);
 			path = "Settings Controllers";
 			sourceTree = "<group>";
@@ -892,6 +895,7 @@
 				8B6A28E82540C45D00931784 /* IntelligibilityVC.swift in Sources */,
 				8B71CC9425466AEC007337F7 /* RangeSlider.swift in Sources */,
 				8B92AA7325146A3E0065322F /* Auxiliary.swift in Sources */,
+				8B1B16652564E78F002DA754 /* StatisticsContentView.swift in Sources */,
 				8B250F7B2515A247006F0DFB /* Database.swift in Sources */,
 				8B250F6925156EC1006F0DFB /* ChangePasswordViewController.swift in Sources */,
 				8B74C5B2254240B400E6530B /* ResultScrollView.swift in Sources */,

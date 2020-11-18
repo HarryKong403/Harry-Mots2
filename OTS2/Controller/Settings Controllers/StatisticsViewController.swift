@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import SwiftUI
 
 class StatisticsViewController: UIViewController {
     
@@ -14,13 +15,35 @@ class StatisticsViewController: UIViewController {
     var full_name_Dic = Dictionary<String, (firstname: String, lastname: String)>()
     let data = ScreeningDataManager.instance.getData()
     
+    let statisticsContentViewInHC = UIHostingController(rootView: StatisticsContentView())
+    
     //MARK: - LifeCycle
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        view.backgroundColor = .green
+        setupHC()
 
     }
-   
     
+    // MARK: - Setup SwiftUI ContentView
+    fileprivate func setupHC() {
+        
+        addChild(statisticsContentViewInHC)
+        view.addSubview(statisticsContentViewInHC.view)
+        statisticsContentViewInHC.didMove(toParent: self)
+        
+        statisticsContentViewInHC.view.translatesAutoresizingMaskIntoConstraints = false
+        
+        NSLayoutConstraint.activate([
+            statisticsContentViewInHC.view.topAnchor.constraint(equalTo: view.topAnchor),
+            statisticsContentViewInHC.view.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            statisticsContentViewInHC.view.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            statisticsContentViewInHC.view.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+        ])
+    }
+   
+    // MARK: - Status bar hidden
+    override var prefersStatusBarHidden: Bool {
+        true
+    }
 }
