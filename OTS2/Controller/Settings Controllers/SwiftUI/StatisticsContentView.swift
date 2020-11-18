@@ -7,6 +7,7 @@
 //
 
 import SwiftUI
+import Combine
 
 struct StatisticsContentView: View {
     
@@ -14,6 +15,8 @@ struct StatisticsContentView: View {
     @State private var grammaticalState = false
     @State private var articulationState = false
     @State private var pickerTag: Int = 0
+    @State private var timePeriodState = true
+    @State private var weekDaysState = [false, false, false, false, false, false, false]
     
     var body: some View {
             Form {
@@ -45,6 +48,24 @@ struct StatisticsContentView: View {
                     }
                     .pickerStyle(SegmentedPickerStyle())
                 }
+                
+                // Time period
+                Section(header: Text("EXCLUDE DAYS")) {
+                    Toggle(isOn: $timePeriodState) {
+                        Text("Search all time period")
+                    }
+                }
+                
+                // WeekDays
+                Section(header: Text("EXCLUDE DAYS")) {
+                    HStack(alignment: .center) {
+                        HStack {
+                            ForEach(WeekDaysPicker.allCases, id: \.self) { day in
+                                ExcludeDays(state: $weekDaysState[day.rawValue], title: day.text)
+                            }
+                        }
+                    }
+                }
             }
     }
 }
@@ -73,4 +94,53 @@ struct Categories: View {
         }
     }
     
+}
+
+struct ExcludeDays: View {
+    
+    @Binding var state: Bool
+    var title: String
+    
+    var body: some View {
+        
+        HStack {
+            Image("checkmark")
+                .foregroundColor(state ? Color(.systemBlue) : Color(.systemGray6))
+            Text(title)
+        }
+        .onTapGesture {
+            self.state.toggle()
+        }
+        Spacer()
+    }
+}
+
+enum WeekDaysPicker: Int, CaseIterable {
+    case sun, mon, tue, wed, th, fri, sat
+    
+    init(type: Int) {
+        switch type {
+        case 0: self = .sun
+        case 1: self = .mon
+        case 2: self = .tue
+        case 3: self = .wed
+        case 4: self = .th
+        case 5: self = .fri
+        case 6: self = .sat
+        default:
+            self = .sun
+        }
+    }
+    
+    var text: String {
+        switch self {
+        case .sun: return "Sun"
+        case .mon: return "Mon"
+        case .tue: return "Tue"
+        case .wed: return "Wed"
+        case .th: return "Th"
+        case .fri: return "Fri"
+        case .sat: return "Sat"
+        }
+    }
 }
