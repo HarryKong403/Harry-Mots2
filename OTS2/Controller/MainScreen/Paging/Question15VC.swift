@@ -116,7 +116,12 @@ class Question15VC: QuestionBaseVC {
             button3,
             button4,
             button5
-        ], axis: .horizontal, spacing: 0, alignment: .center, distribution: .fillEqually)
+        ])
+        
+        horizontalStack.axis = .horizontal
+        horizontalStack.spacing = 0
+        horizontalStack.alignment = .center
+        horizontalStack.distribution = .fillEqually
         
         view.addSubview(horizontalStack)
         view.addSubview(tapButton)

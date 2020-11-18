@@ -1,0 +1,282 @@
+//
+//  StatisticsContentView.swift
+//  OTS2
+//
+//  Created by Avisa Poshtkouhi on 11/17/20.
+//  Copyright © 2020 Avisa Poshtkouhi. All rights reserved.
+//
+
+import SwiftUI
+import Combine
+
+struct StatisticsContentView: View {
+    
+    let graphList = [
+        GraphList(title: "Graph 1. Average Completion Time by Age"),
+        GraphList(title: "Graph 2. Average Completion Time by Category"),
+        GraphList(title: "Graph 3. Average Comprehension Level by Age"),
+        GraphList(title: "Graph 4. Average Comprehension Level by Ethnicity"),
+        GraphList(title: "Graph 5. Average Comprehension Level by Gender"),
+        GraphList(title: "Graph 6. Average Comprehension Level by Native Language"),
+        GraphList(title: "Graph 7. Average Intelligibility Level by Age"),
+        GraphList(title: "Graph 8. Average Intelligibility Level by Ethnicity"),
+        GraphList(title: "Graph 9. Average Intelligibility Level by Gender"),
+        GraphList(title: "Graph 10. Average Intelligibility Level by Native Language"),
+        GraphList(title: "Graph 11. Average Problem Solving Level by Age"),
+        GraphList(title: "Graph 12. Average Problem Solving Level by Ethnicity"),
+        GraphList(title: "Graph 13. Average Problem Solving Level by Gender"),
+        GraphList(title: "Graph 14. Average Problem Solving Level by Native Language"),
+        GraphList(title: "Graph 15. Average Scores by Age"),
+        GraphList(title: "Graph 16. Average Scores by Category"),
+        GraphList(title: "Graph 17. Average Scores by Ethnicity"),
+        GraphList(title: "Graph 18. Average Scores by Gender"),
+        GraphList(title: "Graph 19. Average Scores by Grade"),
+        GraphList(title: "Graph 20. Average Scores by Native Language"),
+        GraphList(title: "Graph 21. Average Scores per by Location"),
+        GraphList(title: "Graph 22. Number of Children per Age"),
+        GraphList(title: "Graph 23. Number of Screenings per Grade"),
+        GraphList(title: "Graph 24. Number of Screenings per Location"),
+        GraphList(title: "Graph 25. Number of Screenings per Selected Time Period"),
+        GraphList(title: "Graph 26. Number of Screenings per Ethnicity"),
+        GraphList(title: "Graph 27. Number of Screenings per Native Language")
+        
+    ]
+    
+    @State private var receptiveState = false
+    @State private var grammaticalState = false
+    @State private var articulationState = false
+    @State private var pickerTag: Int = 0
+    @State private var timePeriodState = true
+    @State private var weekDaysState = [false, false, false, false, false, false, false]
+    @State private var allNamesState = true
+    @State private var clinicianNameState = true
+    @State private var teacherNameState = true
+    @State private var locationState = true
+    @State private var ageRangeState = true
+    @State private var gradeState = true
+    @State private var toggleState = true
+    @State private var ethnicityState = true
+    @State private var maleState = false
+    @State private var femaleState = false
+    @State private var otherGenderState = false
+    @State private var graphsState = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+    
+    var body: some View {
+        
+        
+        Form {
+                // Categories
+                Section(header: Text("INCLUDE CATEGORIES")) {
+                    VStack(alignment: .leading) {
+                        Categories(category: "Receptive & Expressive Language", status: $receptiveState)
+                        Divider()
+                            .frame(height: 1)
+                            .foregroundColor(.secondary)
+                        Categories(category: "Grammatical Questions", status: $grammaticalState)
+                        Divider()
+                            .frame(height: 1)
+                            .foregroundColor(.secondary)
+                        Categories(category: "Articulation Questions", status: $articulationState)
+                    }
+                }
+                
+                // Span
+                Section(header: Text("SPAN")) {
+                    
+                    Picker(selection: $pickerTag, label: Text("span")) {
+                        Text("Daily").tag(0)
+                        Text("Weekly").tag(1)
+                        Text("Monthly").tag(2)
+                        Text("Quarterly").tag(3)
+                        Text("Anual").tag(4)
+                    }
+                    .pickerStyle(SegmentedPickerStyle())
+                }
+                
+                // Time period
+                Section(header: Text("EXCLUDE DAYS")) {
+                    Toggle(isOn: $timePeriodState) {
+                        Text("Search all time period")
+                    }
+                }
+                
+                // WeekDays
+                Section(header: Text("EXCLUDE DAYS")) {
+                    HStack(alignment: .center) {
+                        HStack {
+                            ForEach(WeekDaysPicker.allCases, id: \.self) { day in
+                                ExcludeDays(state: $weekDaysState[day.rawValue], title: day.text)
+                            }
+                        }
+                    }
+                }
+            Group {
+                // All names
+                Section(header: Text("Search all names")) {
+                    Toggle(isOn: $allNamesState) {
+                        Text("Search all names")
+                    }
+                }
+                
+                // Clinician's name
+                Section(header: Text("CLINICIAN'S NAME")) {
+                    Toggle(isOn: $clinicianNameState) {
+                        Text("Search all clinician names")
+                    }
+                }
+                
+                // Teacher's name
+                Section(header: Text("TEACHER'S NAME")) {
+                    Toggle(isOn: $teacherNameState) {
+                        Text("Search all teacher's name")
+                    }
+                }
+                
+                // Locations
+                Section(header: Text("locations".uppercased())) {
+                    Toggle(isOn: $locationState) {
+                        Text("Search all locations")
+                    }
+                }
+                
+                // Ages
+                Section(header: Text("Age range".uppercased())) {
+                    Toggle(isOn: $ageRangeState) {
+                        Text("Search all ages")
+                    }
+                }
+                
+                // Grades
+                Section(header: Text("grade".uppercased())) {
+                    Toggle(isOn: $gradeState) {
+                        Text("Search all grades")
+                    }
+                }
+                
+                // Languages
+                Section(header: Text("native language".uppercased())) {
+                    Toggle(isOn: $toggleState) {
+                        Text("Search all languages")
+                    }
+                }
+                
+                // Ethnicity
+                Section(header: Text("ethnicity".uppercased())) {
+                    Toggle(isOn: $ethnicityState) {
+                        Text("Search all ethnicity")
+                    }
+                }
+                
+                // Gender
+                Section(header: Text("gender".uppercased())) {
+                    VStack(alignment: .leading) {
+                        Categories(category: "Male", status: $maleState)
+                        Divider()
+                            .frame(height: 1)
+                            .foregroundColor(.secondary)
+                        Categories(category: "Female", status: $femaleState)
+                        Divider()
+                            .frame(height: 1)
+                            .foregroundColor(.secondary)
+                        Categories(category: "Other", status: $otherGenderState)
+                    }
+                }
+                
+                // Graph Generation
+                Section(header: Text("graph generation".uppercased())) {
+                    ForEach(0 ..< graphList.count, id: \.self) { index in
+                        
+                        Categories(category: graphList[index].title, status: $graphsState[index])
+            
+                    }
+                   
+                }
+            }
+        }
+    }
+}
+
+struct StatisticsContentView_Previews: PreviewProvider {
+    static var previews: some View {
+        StatisticsContentView()
+    }
+}
+
+struct Categories: View {
+    
+    var category: String
+    @Binding var status: Bool
+    
+    var body: some View {
+        HStack {
+            Image(systemName: status ? "square" : "checkmark.square")
+                .font(.title)
+                .foregroundColor(.orange)
+                .onTapGesture {
+                    self.status.toggle()
+                }
+            
+            Text(category)
+        }
+    }
+    
+}
+
+struct ExcludeDays: View {
+    
+    @Binding var state: Bool
+    var title: String
+    
+    var body: some View {
+        
+        HStack {
+            Image("checkmark")
+                .foregroundColor(state ? Color(.systemBlue) : Color(.systemGray6))
+            Text(title)
+        }
+        .onTapGesture {
+            self.state.toggle()
+        }
+        Spacer()
+    }
+}
+
+enum WeekDaysPicker: Int, CaseIterable {
+    case sun, mon, tue, wed, th, fri, sat
+    
+    init(type: Int) {
+        switch type {
+        case 0: self = .sun
+        case 1: self = .mon
+        case 2: self = .tue
+        case 3: self = .wed
+        case 4: self = .th
+        case 5: self = .fri
+        case 6: self = .sat
+        default:
+            self = .sun
+        }
+    }
+    
+    var text: String {
+        switch self {
+        case .sun: return "Sun"
+        case .mon: return "Mon"
+        case .tue: return "Tue"
+        case .wed: return "Wed"
+        case .th: return "Th"
+        case .fri: return "Fri"
+        case .sat: return "Sat"
+        }
+    }
+}
+
+
+
+struct GraphList: Identifiable {
+    var id = UUID()
+    var title: String
+}
+
+
+

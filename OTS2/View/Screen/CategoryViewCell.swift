@@ -42,13 +42,13 @@ class CategoryViewCell: UITableViewCell {
         
         for (key, value) in Array(categoryList).sorted(by: {$0.0 < $1.0}) {
             if (value.num != 0) {
-                sender.title = Database.instance.getTitle(id: key)
+//                sender.title = Database.instance.getTitle(id: key)
                 if sender.isOn == true {
                     Database.instance.addSelectedCategory(category_id: key)
-                    sender.title = Database.instance.getTitle(id: key)
+//                    sender.title = Database.instance.getTitle(id: key)
                 } else {
                     Database.instance.removeSelectedCategory(category_id: key)
-                    sender.title = Database.instance.getTitle(id: key)
+//                    sender.title = Database.instance.getTitle(id: key)
                 }
                 
             }

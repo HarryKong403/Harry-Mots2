@@ -102,13 +102,19 @@ class Question14VC: QuestionBaseVC {
         button3.backgroundColor = .brown
         button4.backgroundColor = .gray
         button5.backgroundColor = .brown
+       
         let horizontalStack1 = UIStackView(arrangedSubviews: [
             button1,
             button2,
             button3,
             button4,
             button5
-        ], axis: .horizontal, spacing: 0, alignment: .center, distribution: .fillEqually)
+        ])
+       
+        horizontalStack1.axis = .horizontal
+        horizontalStack1.spacing = 0
+        horizontalStack1.alignment = .center
+        horizontalStack1.distribution = .fillEqually
         
         let horizontalStack2 = UIStackView(arrangedSubviews: [
             button6,
@@ -116,7 +122,12 @@ class Question14VC: QuestionBaseVC {
             button8,
             button9,
             button10
-        ], axis: .horizontal, spacing: 0, alignment: .center, distribution: .fillEqually)
+        ])
+        
+        horizontalStack2.axis = .horizontal
+        horizontalStack2.spacing = 0
+        horizontalStack2.alignment = .center
+        horizontalStack2.distribution = .fillEqually
         
         button6.backgroundColor = .gray
         button7.backgroundColor = .brown
@@ -130,7 +141,12 @@ class Question14VC: QuestionBaseVC {
             button13,
             button14,
             button15
-        ], axis: .horizontal, spacing: 0, alignment: .center, distribution: .fillEqually)
+        ])
+        
+        horizontalStack3.axis = .horizontal
+        horizontalStack3.spacing = 0
+        horizontalStack3.alignment = .center
+        horizontalStack3.distribution = .fillEqually
         
         button11.backgroundColor = .brown
         button12.backgroundColor = .gray
@@ -142,7 +158,12 @@ class Question14VC: QuestionBaseVC {
             horizontalStack1,
             horizontalStack2,
             horizontalStack3
-        ], axis: .vertical, spacing: 0, alignment: .fill, distribution: .fill)
+        ])
+        
+        verticalStack.axis = .vertical
+        verticalStack.spacing = 0
+        verticalStack.alignment = .fill
+        verticalStack.distribution = .fill
         
         verticalStack.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(verticalStack)

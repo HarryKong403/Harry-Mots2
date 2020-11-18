@@ -93,6 +93,7 @@ class CategorySelectionVC: UITableViewController {
                 nav.modalPresentationStyle = .fullScreen
                 present(nav, animated: true, completion: nil) */
                 navigationController?.popToRootViewController(animated: true)
+//                dismiss(animated: true, completion: nil)
             }
         }
     }
