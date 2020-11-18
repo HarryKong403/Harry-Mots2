@@ -59,7 +59,7 @@ struct StatisticsContentView: View {
     @State private var maleState = false
     @State private var femaleState = false
     @State private var otherGenderState = false
-    @State private var graphState = false
+    @State private var graphsState = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
     
     var body: some View {
         
@@ -186,10 +186,10 @@ struct StatisticsContentView: View {
                 Section(header: Text("graph generation".uppercased())) {
                     ForEach(0 ..< graphList.count, id: \.self) { index in
                         
-                        Categories(category: graphList[index].title, status: $graphState)
-                        
-                        
+                        Categories(category: graphList[index].title, status: $graphsState[index])
+            
                     }
+                   
                 }
             }
         }
@@ -277,5 +277,6 @@ struct GraphList: Identifiable {
     var id = UUID()
     var title: String
 }
+
 
 
