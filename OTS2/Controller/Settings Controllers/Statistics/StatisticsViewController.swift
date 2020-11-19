@@ -6,7 +6,6 @@
 //  Copyright © 2020 Avisa Poshtkouhi. All rights reserved.
 //
 
-import UIKit
 import SwiftUI
 
 class StatisticsViewController: UIViewController {
@@ -42,7 +41,13 @@ class StatisticsViewController: UIViewController {
             statisticsContentViewInHC.view.bottomAnchor.constraint(equalTo: view.bottomAnchor)
         ])
     }
+    
+    // MARK: - Generate Button Pressed
    
+    @IBAction func generate_ButtonTapped(_ sender: Any) {
+        print("generate")
+        
+    }
     // MARK: - Status bar hidden
     override var prefersStatusBarHidden: Bool {
         true

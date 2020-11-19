@@ -8,7 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		5DC1C935F50180B9FDF20B29 /* Pods_OTS2.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B6739745DF7EC08099544673 /* Pods_OTS2.framework */; };
-		8B1B16652564E78F002DA754 /* StatisticsContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B1B16642564E78F002DA754 /* StatisticsContentView.swift */; };
 		8B1E588D2532710300CDCCA2 /* slps2.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8B1E588C2532710200CDCCA2 /* slps2.plist */; };
 		8B1E589225327A5E00CDCCA2 /* Slps2_Plist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B1E589125327A5E00CDCCA2 /* Slps2_Plist.swift */; };
 		8B250F6925156EC1006F0DFB /* ChangePasswordViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B250F6825156EC1006F0DFB /* ChangePasswordViewController.swift */; };
@@ -29,6 +28,8 @@
 		8B5850E32515459500FF6E5E /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8B5850E22515459500FF6E5E /* GoogleService-Info.plist */; };
 		8B58FDC4253BDFC00075EB58 /* ResultViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B58FDC3253BDFC00075EB58 /* ResultViewController.swift */; };
 		8B58FDCA253BE1780075EB58 /* Result.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B58FDC8253BE1780075EB58 /* Result.storyboard */; };
+		8B5B9F6B25670A3700568974 /* StatisticsContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B5B9F6A25670A3600568974 /* StatisticsContentView.swift */; };
+		8B5B9F6F25670AA000568974 /* StatisticsReportViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B5B9F6E25670AA000568974 /* StatisticsReportViewModel.swift */; };
 		8B65FD5725154C6700E5EC7F /* ChangeEmailController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B65FD5625154C6700E5EC7F /* ChangeEmailController.swift */; };
 		8B65FD5A25154C7400E5EC7F /* Settings.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B65FD5925154C7400E5EC7F /* Settings.storyboard */; };
 		8B6A28E82540C45D00931784 /* IntelligibilityVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B6A28E72540C45D00931784 /* IntelligibilityVC.swift */; };
@@ -169,7 +170,6 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		8B1B16642564E78F002DA754 /* StatisticsContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsContentView.swift; sourceTree = "<group>"; };
 		8B1E588C2532710200CDCCA2 /* slps2.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = slps2.plist; sourceTree = "<group>"; };
 		8B1E589125327A5E00CDCCA2 /* Slps2_Plist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Slps2_Plist.swift; sourceTree = "<group>"; };
 		8B250F6825156EC1006F0DFB /* ChangePasswordViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangePasswordViewController.swift; sourceTree = "<group>"; };
@@ -191,6 +191,8 @@
 		8B5850E22515459500FF6E5E /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		8B58FDC3253BDFC00075EB58 /* ResultViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultViewController.swift; sourceTree = "<group>"; };
 		8B58FDC9253BE1780075EB58 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Result.storyboard; sourceTree = "<group>"; };
+		8B5B9F6A25670A3600568974 /* StatisticsContentView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticsContentView.swift; sourceTree = "<group>"; };
+		8B5B9F6E25670AA000568974 /* StatisticsReportViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StatisticsReportViewModel.swift; sourceTree = "<group>"; };
 		8B65FD5625154C6700E5EC7F /* ChangeEmailController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangeEmailController.swift; sourceTree = "<group>"; };
 		8B65FD5925154C7400E5EC7F /* Settings.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Settings.storyboard; sourceTree = "<group>"; };
 		8B6A28E72540C45D00931784 /* IntelligibilityVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntelligibilityVC.swift; sourceTree = "<group>"; };
@@ -356,14 +358,6 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		8B1B16692564EF35002DA754 /* SwiftUI */ = {
-			isa = PBXGroup;
-			children = (
-				8B1B16642564E78F002DA754 /* StatisticsContentView.swift */,
-			);
-			path = SwiftUI;
-			sourceTree = "<group>";
-		};
 		8B58FDCD253BFBA00075EB58 /* Result */ = {
 			isa = PBXGroup;
 			children = (
@@ -372,6 +366,17 @@
 				8BCFBE44253E3D8600E4CF54 /* DetailTableViewCell.swift */,
 			);
 			path = Result;
+			sourceTree = "<group>";
+		};
+		8B5B9F632567084500568974 /* Statistics */ = {
+			isa = PBXGroup;
+			children = (
+				8B250F6E25157ED2006F0DFB /* StatisticsViewController.swift */,
+				8B5B9F6A25670A3600568974 /* StatisticsContentView.swift */,
+				8B5B9F6E25670AA000568974 /* StatisticsReportViewModel.swift */,
+				8B77F4602517DA7000AECF05 /* StatisticsReportViewController.swift */,
+			);
+			path = Statistics;
 			sourceTree = "<group>";
 		};
 		8B71CC9125466AC3007337F7 /* Intelligibility */ = {
@@ -474,9 +479,7 @@
 				8B92A9EB251432CF0065322F /* SignupViewController.swift */,
 				8B65FD5625154C6700E5EC7F /* ChangeEmailController.swift */,
 				8B250F6825156EC1006F0DFB /* ChangePasswordViewController.swift */,
-				8B250F6E25157ED2006F0DFB /* StatisticsViewController.swift */,
-				8B77F4602517DA7000AECF05 /* StatisticsReportViewController.swift */,
-				8B1B16692564EF35002DA754 /* SwiftUI */,
+				8B5B9F632567084500568974 /* Statistics */,
 			);
 			path = "Settings Controllers";
 			sourceTree = "<group>";
@@ -903,10 +906,11 @@
 				8B6A28E82540C45D00931784 /* IntelligibilityVC.swift in Sources */,
 				8B71CC9425466AEC007337F7 /* RangeSlider.swift in Sources */,
 				8B92AA7325146A3E0065322F /* Auxiliary.swift in Sources */,
-				8B1B16652564E78F002DA754 /* StatisticsContentView.swift in Sources */,
+				8B5B9F6B25670A3700568974 /* StatisticsContentView.swift in Sources */,
 				8B250F7B2515A247006F0DFB /* Database.swift in Sources */,
 				8B250F6925156EC1006F0DFB /* ChangePasswordViewController.swift in Sources */,
 				8B74C5B2254240B400E6530B /* ResultScrollView.swift in Sources */,
+				8B5B9F6F25670AA000568974 /* StatisticsReportViewModel.swift in Sources */,
 				8B96BF84253903C300B53224 /* ScreeningData+CoreDataClass.swift in Sources */,
 				8B80E351251E76700052E2FF /* MainScreenTabBarController.swift in Sources */,
 				8B77C818250ADD1C0067F649 /* InfoViewController.swift in Sources */,

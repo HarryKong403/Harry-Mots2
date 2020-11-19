@@ -11,7 +11,7 @@ import Combine
 
 struct StatisticsContentView: View {
     
-    let graphList = [
+   @State var graphList = [
         GraphList(title: "Graph 1. Average Completion Time by Age"),
         GraphList(title: "Graph 2. Average Completion Time by Category"),
         GraphList(title: "Graph 3. Average Comprehension Level by Age"),
@@ -42,15 +42,62 @@ struct StatisticsContentView: View {
         
     ]
     
+    var span = "Day"
+    
+    var search_all_time_period = true
+    var begin_time_period = Date()
+    var end_time_period = Date()
+    
+    var include_days = Set<WeekDay>()
+    
+    var search_all_name = true
+    var names = [(firstname: String, lastname: String)]()
+    
+    var search_all_clinicians_names = true
+    var clinician_names = [String]()
+    
+    var search_all_teacher_names = true
+    var teacher_names = [String]()
+    
+    var search_all_locations = true
+    var locations = [String]()
+    
+    var search_all_date_of_birth = true
+    var begin_of_birth_date = Date()
+    var end_of_birth_date = Date()
+    
+    var search_all_grades = true
+    var grades = [String]()
+    
+    var include_receptive_expressive_language = true
+    var include_grammatical_question = true
+    var include_articulation = true
+    
+    var search_all_native_language = true
+    var native_languages = [String]()
+    
+    var search_all_ethnicities = true
+    var ethnicities = [String]()
+    
+    var include_male = true
+    var include_female = true
+    var include_other = true
+    
+    
     @State private var receptiveState = false
     @State private var grammaticalState = false
     @State private var articulationState = false
     @State private var pickerTag: Int = 0
     @State private var timePeriodState = true
+    @State private var startDateState = Date()
+    @State private var endDateState = Date()
     @State private var weekDaysState = [false, false, false, false, false, false, false]
     @State private var allNamesState = true
+    @State private var allNameStateList = [String]()
     @State private var clinicianNameState = true
+    @State private var clinicianNameStateList = [String]()
     @State private var teacherNameState = true
+    @State private var teachersNameList = [String]()
     @State private var locationState = true
     @State private var ageRangeState = true
     @State private var gradeState = true
@@ -59,6 +106,7 @@ struct StatisticsContentView: View {
     @State private var maleState = false
     @State private var femaleState = false
     @State private var otherGenderState = false
+    @State private var studentNameState = ""
     @State private var graphsState = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
     
     var body: some View {
@@ -68,15 +116,15 @@ struct StatisticsContentView: View {
                 // Categories
                 Section(header: Text("INCLUDE CATEGORIES")) {
                     VStack(alignment: .leading) {
-                        Categories(category: "Receptive & Expressive Language", status: $receptiveState)
+                        CategoriesView(category: "Receptive & Expressive Language", status: $receptiveState)
                         Divider()
                             .frame(height: 1)
                             .foregroundColor(.secondary)
-                        Categories(category: "Grammatical Questions", status: $grammaticalState)
+                        CategoriesView(category: "Grammatical Questions", status: $grammaticalState)
                         Divider()
                             .frame(height: 1)
                             .foregroundColor(.secondary)
-                        Categories(category: "Articulation Questions", status: $articulationState)
+                        CategoriesView(category: "Articulation Questions", status: $articulationState)
                     }
                 }
                 
@@ -92,20 +140,30 @@ struct StatisticsContentView: View {
                     }
                     .pickerStyle(SegmentedPickerStyle())
                 }
-                
-                // Time period
-                Section(header: Text("EXCLUDE DAYS")) {
+            
+            // Time period
+            Section(header: Text("EXCLUDE DAYS")) {
+                VStack {
                     Toggle(isOn: $timePeriodState) {
                         Text("Search all time period")
                     }
+                    
+                    if !timePeriodState {
+                        
+                        DatePicker("Earliest Screening Data", selection: $startDateState)
+                        DatePicker("Latest Screening Data", selection: $endDateState)
+                        
+                    }
+                    
                 }
-                
+            }
+            
                 // WeekDays
                 Section(header: Text("EXCLUDE DAYS")) {
                     HStack(alignment: .center) {
                         HStack {
                             ForEach(WeekDaysPicker.allCases, id: \.self) { day in
-                                ExcludeDays(state: $weekDaysState[day.rawValue], title: day.text)
+                                ExcludeDaysView(state: $weekDaysState[day.rawValue], title: day.text)
                             }
                         }
                     }
@@ -116,6 +174,13 @@ struct StatisticsContentView: View {
                     Toggle(isOn: $allNamesState) {
                         Text("Search all names")
                     }
+                    if !allNamesState {
+                        Picker(selection: $allNameStateList, label: Text("Student Name")) {
+                            ForEach(0 ..< allNameStateList.count, id: \.self) { index in
+                                Text(allNameStateList[index])
+                            }
+                        }
+                    }
                 }
                 
                 // Clinician's name
@@ -123,12 +188,28 @@ struct StatisticsContentView: View {
                     Toggle(isOn: $clinicianNameState) {
                         Text("Search all clinician names")
                     }
+                    
+                    if !clinicianNameState {
+                        Picker(selection: $clinicianNameStateList, label: Text("Clinician's Name")) {
+                            ForEach(0 ..< clinicianNameStateList.count, id: \.self) { index  in
+                                Text(clinicianNameStateList[index])
+                            }
+                        }
+                    }
                 }
                 
                 // Teacher's name
                 Section(header: Text("TEACHER'S NAME")) {
                     Toggle(isOn: $teacherNameState) {
                         Text("Search all teacher's name")
+                    }
+                    
+                    if !teacherNameState {
+                        Picker(selection: $teachersNameList, label: Text("Teacher's Name")) {
+                            ForEach(0 ..< teachersNameList.count, id: \.self) { index  in
+                                Text(teachersNameList[index])
+                            }
+                        }
                     }
                 }
                 
@@ -170,15 +251,15 @@ struct StatisticsContentView: View {
                 // Gender
                 Section(header: Text("gender".uppercased())) {
                     VStack(alignment: .leading) {
-                        Categories(category: "Male", status: $maleState)
+                        CategoriesView(category: "Male", status: $maleState)
                         Divider()
                             .frame(height: 1)
                             .foregroundColor(.secondary)
-                        Categories(category: "Female", status: $femaleState)
+                        CategoriesView(category: "Female", status: $femaleState)
                         Divider()
                             .frame(height: 1)
                             .foregroundColor(.secondary)
-                        Categories(category: "Other", status: $otherGenderState)
+                        CategoriesView(category: "Other", status: $otherGenderState)
                     }
                 }
                 
@@ -186,7 +267,7 @@ struct StatisticsContentView: View {
                 Section(header: Text("graph generation".uppercased())) {
                     ForEach(0 ..< graphList.count, id: \.self) { index in
                         
-                        Categories(category: graphList[index].title, status: $graphsState[index])
+                        CategoriesView(category: graphList[index].title, status: $graphsState[index])
             
                     }
                    
@@ -202,7 +283,7 @@ struct StatisticsContentView_Previews: PreviewProvider {
     }
 }
 
-struct Categories: View {
+struct CategoriesView: View {
     
     var category: String
     @Binding var status: Bool
@@ -222,7 +303,7 @@ struct Categories: View {
     
 }
 
-struct ExcludeDays: View {
+struct ExcludeDaysView: View {
     
     @Binding var state: Bool
     var title: String

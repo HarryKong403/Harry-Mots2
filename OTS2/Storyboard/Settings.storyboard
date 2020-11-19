@@ -19,7 +19,11 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
                     <navigationItem key="navigationItem" id="Tyk-U3-i24">
-                        <barButtonItem key="rightBarButtonItem" title="Generate" id="hv4-9u-DTn"/>
+                        <barButtonItem key="rightBarButtonItem" title="Generate" id="hv4-9u-DTn">
+                            <connections>
+                                <action selector="generate_ButtonTapped:" destination="1li-pd-3cc" id="PQZ-m3-ezH"/>
+                            </connections>
+                        </barButtonItem>
                     </navigationItem>
                     <connections>
                         <segue destination="6Ih-AM-9DE" kind="show" identifier="GenerateStatisticsReport" id="NWL-hE-Kwb"/>
