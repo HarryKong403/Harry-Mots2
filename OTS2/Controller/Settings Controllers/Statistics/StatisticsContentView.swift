@@ -99,10 +99,15 @@ struct StatisticsContentView: View {
     @State private var teacherNameState = true
     @State private var teachersNameList = [String]()
     @State private var locationState = true
+    @State private var nameLocationsState = [String]()
     @State private var ageRangeState = true
+    @State private var allAgeRangeState = [String]()
     @State private var gradeState = true
+    @State private var allGradeState = [String]()
     @State private var toggleState = true
+    @State private var nativeLanguageState = [String]()
     @State private var ethnicityState = true
+    @State private var ethnicityListState = [String]()
     @State private var maleState = false
     @State private var femaleState = false
     @State private var otherGenderState = false
@@ -218,12 +223,28 @@ struct StatisticsContentView: View {
                     Toggle(isOn: $locationState) {
                         Text("Search all locations")
                     }
+                    
+                    if !locationState {
+                        Picker(selection: $nameLocationsState, label: Text("Location's Name")) {
+                            ForEach(0 ..< nameLocationsState.count, id: \.self) { index  in
+                                Text(nameLocationsState[index])
+                            }
+                        }
+                    }
                 }
                 
                 // Ages
                 Section(header: Text("Age range".uppercased())) {
                     Toggle(isOn: $ageRangeState) {
                         Text("Search all ages")
+                    }
+                    
+                    if !ageRangeState {
+                        Picker(selection: $allAgeRangeState, label: Text("Location's Name")) {
+                            ForEach(0 ..< allAgeRangeState.count, id: \.self) { index  in
+                                Text(allAgeRangeState[index])
+                            }
+                        }
                     }
                 }
                 
@@ -232,6 +253,15 @@ struct StatisticsContentView: View {
                     Toggle(isOn: $gradeState) {
                         Text("Search all grades")
                     }
+                    
+                    if !gradeState {
+                        Picker(selection: $allGradeState, label: Text("Location's Name")) {
+                            ForEach(0 ..< allGradeState.count, id: \.self) { index  in
+                                Text(allGradeState[index])
+                            }
+                        }
+
+                    }
                 }
                 
                 // Languages
@@ -239,12 +269,30 @@ struct StatisticsContentView: View {
                     Toggle(isOn: $toggleState) {
                         Text("Search all languages")
                     }
+                    
+                    if !toggleState {
+                        Picker(selection: $nativeLanguageState, label: Text("Location's Name")) {
+                            ForEach(0 ..< nativeLanguageState.count, id: \.self) { index  in
+                                Text(nativeLanguageState[index])
+                            }
+                        }
+
+                    }
                 }
                 
                 // Ethnicity
                 Section(header: Text("ethnicity".uppercased())) {
                     Toggle(isOn: $ethnicityState) {
                         Text("Search all ethnicity")
+                    }
+                    
+                    if !ethnicityState {
+                        Picker(selection: $ethnicityListState, label: Text("Location's Name")) {
+                            ForEach(0 ..< ethnicityListState.count, id: \.self) { index  in
+                                Text(ethnicityListState[index])
+                            }
+                        }
+
                     }
                 }
                 
