@@ -16,7 +16,6 @@
 		8B250FA22515C3EB006F0DFB /* StringExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B250FA12515C3EB006F0DFB /* StringExtension.swift */; };
 		8B250FA82515CA1D006F0DFB /* CustomCells.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B250FA72515CA1D006F0DFB /* CustomCells.swift */; };
 		8B250FAB2515CC6E006F0DFB /* FloatLabelTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B250FAA2515CC6E006F0DFB /* FloatLabelTextField.swift */; };
-		8B250FAE2515D284006F0DFB /* GraphTitles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B250FAD2515D284006F0DFB /* GraphTitles.swift */; };
 		8B32CA5C252911A600208D47 /* ButtonsVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B32CA5B252911A600208D47 /* ButtonsVC.swift */; };
 		8B32CA612529710E00208D47 /* slps2.csv in Resources */ = {isa = PBXBuildFile; fileRef = 8B32CA5F2529710E00208D47 /* slps2.csv */; };
 		8B44B5D825338BED0095455C /* Media.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8B44B5D725338BED0095455C /* Media.xcassets */; };
@@ -178,7 +177,6 @@
 		8B250FA12515C3EB006F0DFB /* StringExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringExtension.swift; sourceTree = "<group>"; };
 		8B250FA72515CA1D006F0DFB /* CustomCells.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomCells.swift; sourceTree = "<group>"; };
 		8B250FAA2515CC6E006F0DFB /* FloatLabelTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatLabelTextField.swift; sourceTree = "<group>"; };
-		8B250FAD2515D284006F0DFB /* GraphTitles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraphTitles.swift; sourceTree = "<group>"; };
 		8B32CA5B252911A600208D47 /* ButtonsVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonsVC.swift; sourceTree = "<group>"; };
 		8B32CA5F2529710E00208D47 /* slps2.csv */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = slps2.csv; sourceTree = "<group>"; };
 		8B44B5D725338BED0095455C /* Media.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Media.xcassets; sourceTree = "<group>"; };
@@ -613,7 +611,6 @@
 				8B71A720250D56B100FA1CF2 /* Constants.swift */,
 				8B250F7A2515A247006F0DFB /* Database.swift */,
 				8B250FA12515C3EB006F0DFB /* StringExtension.swift */,
-				8B250FAD2515D284006F0DFB /* GraphTitles.swift */,
 				8B77F4662517E4B700AECF05 /* StatisticsReportModel.swift */,
 				8B1E589125327A5E00CDCCA2 /* Slps2_Plist.swift */,
 				8BB2BA152549F26B00623872 /* HTMLGenerator.swift */,
@@ -928,7 +925,6 @@
 				8B981813253804E7009F2C8B /* CategoryViewCell.swift in Sources */,
 				8B75FB9E2526C64C008FAB39 /* CongratulationsVC.swift in Sources */,
 				8B869E3425242738000670AF /* ScreenTableViewController.swift in Sources */,
-				8B250FAE2515D284006F0DFB /* GraphTitles.swift in Sources */,
 				8B6AE53625311EE80003B2A4 /* Question12VC.swift in Sources */,
 				8B6AE52A25311D8B0003B2A4 /* Question0VC.swift in Sources */,
 				8BBCAD9C251983C4007F2AF2 /* StatisticsReportComposer+AverageScore.swift in Sources */,
