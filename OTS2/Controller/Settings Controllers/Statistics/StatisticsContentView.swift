@@ -11,87 +11,25 @@ import Combine
 
 struct StatisticsContentView: View {
     
-   @State var graphList = [
-        GraphList(title: "Graph 1. Average Completion Time by Age"),
-        GraphList(title: "Graph 2. Average Completion Time by Category"),
-        GraphList(title: "Graph 3. Average Comprehension Level by Age"),
-        GraphList(title: "Graph 4. Average Comprehension Level by Ethnicity"),
-        GraphList(title: "Graph 5. Average Comprehension Level by Gender"),
-        GraphList(title: "Graph 6. Average Comprehension Level by Native Language"),
-        GraphList(title: "Graph 7. Average Intelligibility Level by Age"),
-        GraphList(title: "Graph 8. Average Intelligibility Level by Ethnicity"),
-        GraphList(title: "Graph 9. Average Intelligibility Level by Gender"),
-        GraphList(title: "Graph 10. Average Intelligibility Level by Native Language"),
-        GraphList(title: "Graph 11. Average Problem Solving Level by Age"),
-        GraphList(title: "Graph 12. Average Problem Solving Level by Ethnicity"),
-        GraphList(title: "Graph 13. Average Problem Solving Level by Gender"),
-        GraphList(title: "Graph 14. Average Problem Solving Level by Native Language"),
-        GraphList(title: "Graph 15. Average Scores by Age"),
-        GraphList(title: "Graph 16. Average Scores by Category"),
-        GraphList(title: "Graph 17. Average Scores by Ethnicity"),
-        GraphList(title: "Graph 18. Average Scores by Gender"),
-        GraphList(title: "Graph 19. Average Scores by Grade"),
-        GraphList(title: "Graph 20. Average Scores by Native Language"),
-        GraphList(title: "Graph 21. Average Scores per by Location"),
-        GraphList(title: "Graph 22. Number of Children per Age"),
-        GraphList(title: "Graph 23. Number of Screenings per Grade"),
-        GraphList(title: "Graph 24. Number of Screenings per Location"),
-        GraphList(title: "Graph 25. Number of Screenings per Selected Time Period"),
-        GraphList(title: "Graph 26. Number of Screenings per Ethnicity"),
-        GraphList(title: "Graph 27. Number of Screenings per Native Language")
-        
-    ]
+    @ObservedObject var statisticsVM = StatisticsReportViewModel()
     
-    var span = "Day"
+    @State var span = ["Daily", "Weekly", "Monthly", "Quarterly" , "Anual"]
     
-    var search_all_time_period = true
-    var begin_time_period = Date()
-    var end_time_period = Date()
     
-    var include_days = Set<WeekDay>()
     
-    var search_all_name = true
-    var names = [(firstname: String, lastname: String)]()
-    
-    var search_all_clinicians_names = true
-    var clinician_names = [String]()
-    
-    var search_all_teacher_names = true
-    var teacher_names = [String]()
-    
-    var search_all_locations = true
-    var locations = [String]()
-    
-    var search_all_date_of_birth = true
-    var begin_of_birth_date = Date()
-    var end_of_birth_date = Date()
-    
-    var search_all_grades = true
-    var grades = [String]()
-    
-    var include_receptive_expressive_language = true
-    var include_grammatical_question = true
-    var include_articulation = true
-    
-    var search_all_native_language = true
-    var native_languages = [String]()
-    
-    var search_all_ethnicities = true
-    var ethnicities = [String]()
-    
-    var include_male = true
-    var include_female = true
-    var include_other = true
+   
     
     
     @State private var receptiveState = false
     @State private var grammaticalState = false
     @State private var articulationState = false
-    @State private var pickerTag: Int = 0
+    @State private var pickerTag = 0
     @State private var timePeriodState = true
     @State private var startDateState = Date()
     @State private var endDateState = Date()
+    
     @State private var weekDaysState = [false, false, false, false, false, false, false]
+    
     @State private var allNamesState = true
     @State private var allNameStateList = [String]()
     @State private var clinicianNameState = true
@@ -112,7 +50,7 @@ struct StatisticsContentView: View {
     @State private var femaleState = false
     @State private var otherGenderState = false
     @State private var studentNameState = ""
-    @State private var graphsState = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+    @State private var graphsState = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
     
     var body: some View {
         
@@ -137,11 +75,9 @@ struct StatisticsContentView: View {
                 Section(header: Text("SPAN")) {
                     
                     Picker(selection: $pickerTag, label: Text("span")) {
-                        Text("Daily").tag(0)
-                        Text("Weekly").tag(1)
-                        Text("Monthly").tag(2)
-                        Text("Quarterly").tag(3)
-                        Text("Anual").tag(4)
+                        ForEach(0 ..< span.count) {
+                            Text(self.span[$0])
+                        }
                     }
                     .pickerStyle(SegmentedPickerStyle())
                 }
@@ -322,6 +258,36 @@ struct StatisticsContentView: View {
                 }
             }
         }
+        .onAppear() {
+            self.receptiveState = statisticsVM.include_receptive_expressive_language
+            self.grammaticalState = statisticsVM.include_grammatical_question
+            self.articulationState = statisticsVM.include_articulation
+            self.clinicianNameState = statisticsVM.search_all_clinicians_names
+            self.clinicianNameStateList = statisticsVM.clinician_names
+            
+//            self.weekDaysState = statisticsVM.include_days
+            
+            self.timePeriodState = statisticsVM.search_all_time_period
+            self.startDateState = statisticsVM.begin_time_period
+            self.endDateState = statisticsVM.end_time_period
+            self.allNamesState = statisticsVM.search_all_name
+            self.allNameStateList = statisticsVM.names
+            self.locationState = statisticsVM.search_all_locations
+            self.nameLocationsState = statisticsVM.locations
+            self.teacherNameState = statisticsVM.search_all_teacher_names
+            self.teachersNameList = statisticsVM.teacher_names
+            self.ethnicityState = statisticsVM.search_all_ethnicities
+            self.ethnicityListState = statisticsVM.ethnicities
+            self.gradeState = statisticsVM.search_all_grades
+            self.allGradeState = statisticsVM.grades
+            self.otherGenderState = statisticsVM.include_other
+            self.maleState = statisticsVM.include_male
+            self.femaleState = statisticsVM.include_female
+            self.toggleState = statisticsVM.search_all_native_language
+            self.nativeLanguageState = statisticsVM.native_languages
+            
+//            self.graphList = statisticsVM.graph_generation
+        }
     }
 }
 
@@ -371,31 +337,32 @@ struct ExcludeDaysView: View {
 }
 
 enum WeekDaysPicker: Int, CaseIterable {
-    case sun, mon, tue, wed, th, fri, sat
+    case monday, tuesday, wednesday, thursday, friday, saturday, sunday
+
     
     init(type: Int) {
         switch type {
-        case 0: self = .sun
-        case 1: self = .mon
-        case 2: self = .tue
-        case 3: self = .wed
-        case 4: self = .th
-        case 5: self = .fri
-        case 6: self = .sat
+        case 0: self = .sunday
+        case 1: self = .monday
+        case 2: self = .tuesday
+        case 3: self = .wednesday
+        case 4: self = .thursday
+        case 5: self = .friday
+        case 6: self = .saturday
         default:
-            self = .sun
+            self = .sunday
         }
     }
     
     var text: String {
         switch self {
-        case .sun: return "Sun"
-        case .mon: return "Mon"
-        case .tue: return "Tue"
-        case .wed: return "Wed"
-        case .th: return "Th"
-        case .fri: return "Fri"
-        case .sat: return "Sat"
+        case .sunday: return "Sun"
+        case .monday: return "Mon"
+        case .tuesday: return "Tue"
+        case .wednesday: return "Wed"
+        case .thursday: return "Th"
+        case .friday: return "Fri"
+        case .saturday: return "Sat"
         }
     }
 }
@@ -405,7 +372,38 @@ enum WeekDaysPicker: Int, CaseIterable {
 struct GraphList: Identifiable {
     var id = UUID()
     var title: String
+    
 }
 
 
 
+ var graphList = [
+    GraphList(title: "Graph 1. Average Completion Time by Age"),
+    GraphList(title: "Graph 2. Average Completion Time by Category"),
+    GraphList(title: "Graph 3. Average Comprehension Level by Age"),
+    GraphList(title: "Graph 4. Average Comprehension Level by Ethnicity"),
+    GraphList(title: "Graph 5. Average Comprehension Level by Gender"),
+    GraphList(title: "Graph 6. Average Comprehension Level by Native Language"),
+    GraphList(title: "Graph 7. Average Intelligibility Level by Age"),
+    GraphList(title: "Graph 8. Average Intelligibility Level by Ethnicity"),
+    GraphList(title: "Graph 9. Average Intelligibility Level by Gender"),
+    GraphList(title: "Graph 10. Average Intelligibility Level by Native Language"),
+    GraphList(title: "Graph 11. Average Problem Solving Level by Age"),
+    GraphList(title: "Graph 12. Average Problem Solving Level by Ethnicity"),
+    GraphList(title: "Graph 13. Average Problem Solving Level by Gender"),
+    GraphList(title: "Graph 14. Average Problem Solving Level by Native Language"),
+    GraphList(title: "Graph 15. Average Scores by Age"),
+    GraphList(title: "Graph 16. Average Scores by Category"),
+    GraphList(title: "Graph 17. Average Scores by Ethnicity"),
+    GraphList(title: "Graph 18. Average Scores by Gender"),
+    GraphList(title: "Graph 19. Average Scores by Grade"),
+    GraphList(title: "Graph 20. Average Scores by Native Language"),
+    GraphList(title: "Graph 21. Average Scores per by Location"),
+    GraphList(title: "Graph 22. Number of Children per Age"),
+    GraphList(title: "Graph 23. Number of Screenings per Grade"),
+    GraphList(title: "Graph 24. Number of Screenings per Location"),
+    GraphList(title: "Graph 25. Number of Screenings per Selected Time Period"),
+    GraphList(title: "Graph 26. Number of Screenings per Ethnicity"),
+    GraphList(title: "Graph 27. Number of Screenings per Native Language")
+    
+]

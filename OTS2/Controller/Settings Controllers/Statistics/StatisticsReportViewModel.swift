@@ -8,52 +8,52 @@
 
 import Foundation
 import CoreData
-import UIKit
+import SwiftUI
 
-class StatisticsReportViewModel {
+class StatisticsReportViewModel: ObservableObject {
     
     var span = "Day"
     
-    var search_all_time_period = true
-    var begin_time_period = Date()
-    var end_time_period = Date()
+   @Published var search_all_time_period = true
+    @Published var begin_time_period = Date()
+    @Published var end_time_period = Date()
     
-    var include_days = Set<WeekDay>()
+    @Published var include_days = [Int]()
     
-    var search_all_name = true
-    var names = [(firstname: String, lastname: String)]()
+    @Published var search_all_name = true
+    @Published var names = [String]()
     
-    var search_all_clinicians_names = true
-    var clinician_names = [String]()
+    @Published var search_all_clinicians_names = true
+    @Published var clinician_names = [String]()
     
-    var search_all_teacher_names = true
-    var teacher_names = [String]()
+    @Published var search_all_teacher_names = true
+    @Published var teacher_names = [String]()
     
-    var search_all_locations = true
-    var locations = [String]()
+    @Published var search_all_locations = true
+    @Published var locations = [String]()
     
-    var search_all_date_of_birth = true
-    var begin_of_birth_date = Date()
-    var end_of_birth_date = Date()
+    @Published var search_all_date_of_birth = true
+    @Published var begin_of_birth_date = Date()
+    @Published var end_of_birth_date = Date()
     
-    var search_all_grades = true
-    var grades = [String]()
+    @Published var search_all_grades = true
+    @Published var grades = [String]()
     
-    var include_receptive_expressive_language = true
-    var include_grammatical_question = true
-    var include_articulation = true
+    @Published var include_receptive_expressive_language = true
+    @Published var include_grammatical_question = true
+    @Published var include_articulation = true
     
-    var search_all_native_language = true
-    var native_languages = [String]()
+    @Published var search_all_native_language = true
+    @Published var native_languages = [String]()
     
-    var search_all_ethnicities = true
-    var ethnicities = [String]()
+    @Published var search_all_ethnicities = true
+    @Published var ethnicities = [String]()
     
-    var include_male = true
-    var include_female = true
-    var include_other = true
+    @Published var include_male = true
+    @Published var include_female = true
+    @Published var include_other = true
     
-    var graph_generation = Dictionary<Int, Bool>()
+    @Published var graph_generation = [graphList]
     
    
     var data: [ScreeningData]? = nil
@@ -130,8 +130,8 @@ class StatisticsReportViewModel {
         if search_all_name == false {
             var namePredicates = [NSPredicate]()
             for each in names {
-                let x = NSPredicate(format: "student_name = %@ OR student_name = nil", each.firstname)
-                let y = NSPredicate(format: "family_name = %@ OR family_name = nil", each.lastname)
+                let x = NSPredicate(format: "student_name = %@ OR student_name = nil", each)
+                let y = NSPredicate(format: "family_name = %@ OR family_name = nil", each)
                 let z = NSCompoundPredicate(andPredicateWithSubpredicates: [x, y])
                 namePredicates.append(z)
             }
@@ -176,17 +176,18 @@ class StatisticsReportViewModel {
     }
     
     private func dayOfTheDayFilter(data: [ScreeningData]) -> [ScreeningData] {
-        
+
         var filteredDate = [ScreeningData]()
-        
+
         for each in data {
-            
+
             let date = each.screening_date.weekday
-            if let weekDay = WeekDay(rawValue: date) {
-                if include_days.contains(weekDay) {
-                    filteredDate.append(each)
-                }
+            let weekDay = WeekDaysPicker(type: date)
+            if include_days.contains(weekDay.rawValue) {
+                filteredDate.append(each)
+                
             }
+
         }
         return filteredDate
     }
