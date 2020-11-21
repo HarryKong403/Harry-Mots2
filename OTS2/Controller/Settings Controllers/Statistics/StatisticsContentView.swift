@@ -45,7 +45,8 @@ struct StatisticsContentView: View {
     @State private var femaleState = false
     @State private var otherGenderState = false
     @State private var studentNameState = ""
-    @State private var graphsState = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+    @State private var graphState = GraphTitleViewModel()
+    @State private var weekDayPick = WeekDayPickerViewModel()
     
     var body: some View {
         
@@ -99,7 +100,7 @@ struct StatisticsContentView: View {
                     HStack(alignment: .center) {
                         HStack {
                             ForEach(WeekDaysPicker.allCases, id: \.self) { day in
-                                ExcludeDaysView(state: $weekDaysState[day.rawValue], title: day.text)
+                                ExcludeDaysView(state: $weekDayPick.status, title: weekDayPick.wkp.text)
                             }
                         }
                     }
@@ -244,9 +245,9 @@ struct StatisticsContentView: View {
                 
                 // Graph Generation
                 Section(header: Text("graph generation".uppercased())) {
-                    ForEach(0 ..< graphList.count, id: \.self) { index in
+                    ForEach(0 ..< graphState.graphList.count, id: \.self) { index in
                         
-                        CategoriesView(category: graphList[index].title, status: $graphsState[index])
+                        CategoriesView(category: graphState.graphList[index].title, status: $graphState.graphList[index].status)
             
                     }
                    
@@ -260,7 +261,7 @@ struct StatisticsContentView: View {
             self.clinicianNameState = statisticsVM.search_all_clinicians_names
             self.clinicianNameStateList = statisticsVM.clinician_names
             
-//            self.weekDaysState = statisticsVM.include_days
+            self.weekDayPick = self.statisticsVM.weekDayPicker
             
             self.timePeriodState = statisticsVM.search_all_time_period
             self.startDateState = statisticsVM.begin_time_period
@@ -281,7 +282,7 @@ struct StatisticsContentView: View {
             self.toggleState = statisticsVM.search_all_native_language
             self.nativeLanguageState = statisticsVM.native_languages
             
-//            self.graphList = statisticsVM.graph_generation
+            self.graphState = statisticsVM.graph_generation
         }
     }
 }
@@ -332,6 +333,7 @@ struct ExcludeDaysView: View {
 }
 
 enum WeekDaysPicker: Int, CaseIterable {
+    
     case monday, tuesday, wednesday, thursday, friday, saturday, sunday
 
     
@@ -362,43 +364,61 @@ enum WeekDaysPicker: Int, CaseIterable {
     }
 }
 
-
+class WeekDayPickerViewModel {
+    
+    var status: Bool
+    var wkp: WeekDaysPicker
+    
+    init() {
+        self.wkp = WeekDaysPicker(type: 0)
+        self.status = false
+    }
+}
 
 struct GraphList: Identifiable {
     var id = UUID()
     var title: String
-    
+    var status: Bool
 }
 
 
 
- var graphList = [
-    GraphList(title: "Graph 1. Average Completion Time by Age"),
-    GraphList(title: "Graph 2. Average Completion Time by Category"),
-    GraphList(title: "Graph 3. Average Comprehension Level by Age"),
-    GraphList(title: "Graph 4. Average Comprehension Level by Ethnicity"),
-    GraphList(title: "Graph 5. Average Comprehension Level by Gender"),
-    GraphList(title: "Graph 6. Average Comprehension Level by Native Language"),
-    GraphList(title: "Graph 7. Average Intelligibility Level by Age"),
-    GraphList(title: "Graph 8. Average Intelligibility Level by Ethnicity"),
-    GraphList(title: "Graph 9. Average Intelligibility Level by Gender"),
-    GraphList(title: "Graph 10. Average Intelligibility Level by Native Language"),
-    GraphList(title: "Graph 11. Average Problem Solving Level by Age"),
-    GraphList(title: "Graph 12. Average Problem Solving Level by Ethnicity"),
-    GraphList(title: "Graph 13. Average Problem Solving Level by Gender"),
-    GraphList(title: "Graph 14. Average Problem Solving Level by Native Language"),
-    GraphList(title: "Graph 15. Average Scores by Age"),
-    GraphList(title: "Graph 16. Average Scores by Category"),
-    GraphList(title: "Graph 17. Average Scores by Ethnicity"),
-    GraphList(title: "Graph 18. Average Scores by Gender"),
-    GraphList(title: "Graph 19. Average Scores by Grade"),
-    GraphList(title: "Graph 20. Average Scores by Native Language"),
-    GraphList(title: "Graph 21. Average Scores per by Location"),
-    GraphList(title: "Graph 22. Number of Children per Age"),
-    GraphList(title: "Graph 23. Number of Screenings per Grade"),
-    GraphList(title: "Graph 24. Number of Screenings per Location"),
-    GraphList(title: "Graph 25. Number of Screenings per Selected Time Period"),
-    GraphList(title: "Graph 26. Number of Screenings per Ethnicity"),
-    GraphList(title: "Graph 27. Number of Screenings per Native Language")
+
+class GraphTitleViewModel {
     
-]
+     var graphList: [GraphList]
+    
+    init() {
+        self.graphList = [
+            GraphList(title: "Graph 1. Average Completion Time by Age", status: true),
+            GraphList(title: "Graph 2. Average Completion Time by Category", status: true),
+            GraphList(title: "Graph 3. Average Comprehension Level by Age", status: true),
+            GraphList(title: "Graph 4. Average Comprehension Level by Ethnicity", status: true),
+            GraphList(title: "Graph 5. Average Comprehension Level by Gender", status: true),
+            GraphList(title: "Graph 6. Average Comprehension Level by Native Language", status: true),
+            GraphList(title: "Graph 7. Average Intelligibility Level by Age", status: true),
+            GraphList(title: "Graph 8. Average Intelligibility Level by Ethnicity", status: true),
+            GraphList(title: "Graph 9. Average Intelligibility Level by Gender", status: true),
+            GraphList(title: "Graph 10. Average Intelligibility Level by Native Language", status: true),
+            GraphList(title: "Graph 11. Average Problem Solving Level by Age", status: true),
+            GraphList(title: "Graph 12. Average Problem Solving Level by Ethnicity", status: true),
+            GraphList(title: "Graph 13. Average Problem Solving Level by Gender", status: true),
+            GraphList(title: "Graph 14. Average Problem Solving Level by Native Language", status: true),
+            GraphList(title: "Graph 15. Average Scores by Age", status: true),
+            GraphList(title: "Graph 16. Average Scores by Category", status: true),
+            GraphList(title: "Graph 17. Average Scores by Ethnicity", status: true),
+            GraphList(title: "Graph 18. Average Scores by Gender", status: true),
+            GraphList(title: "Graph 19. Average Scores by Grade", status: true),
+            GraphList(title: "Graph 20. Average Scores by Native Language", status: true),
+            GraphList(title: "Graph 21. Average Scores per by Location", status: true),
+            GraphList(title: "Graph 22. Number of Children per Age", status: true),
+            GraphList(title: "Graph 23. Number of Screenings per Grade", status: true),
+            GraphList(title: "Graph 24. Number of Screenings per Location", status: true),
+            GraphList(title: "Graph 25. Number of Screenings per Selected Time Period", status: true),
+            GraphList(title: "Graph 26. Number of Screenings per Ethnicity", status: true),
+            GraphList(title: "Graph 27. Number of Screenings per Native Language", status: true)
+            
+        ]
+    }
+}
+

@@ -53,8 +53,9 @@ class StatisticsReportViewModel: ObservableObject {
     @Published var include_female = true
     @Published var include_other = true
     
-    @Published var graph_generation = [graphList]
-    
+   
+    @Published var graph_generation = GraphTitleViewModel()
+    @Published var weekDayPicker = WeekDayPickerViewModel()
    
     var data: [ScreeningData]? = nil
     
