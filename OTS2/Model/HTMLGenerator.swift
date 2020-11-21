@@ -6,9 +6,10 @@
 //  Copyright © 2020 Avisa Poshtkouhi. All rights reserved.
 //
 
-import UIKit
+import SwiftUI
 
-class HTMLGenerator: NSObject {
+class HTMLGenerator: ObservableObject {
+    
     static func HTML(html_name: String) -> String {
         var s = ""
 
@@ -231,6 +232,5 @@ class HTMLGenerator: NSObject {
             return "\(count) \(singular)s"
         }
     }
-
 
 }
