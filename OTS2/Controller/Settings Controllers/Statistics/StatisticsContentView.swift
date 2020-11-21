@@ -15,11 +15,6 @@ struct StatisticsContentView: View {
     
     @State var span = ["Daily", "Weekly", "Monthly", "Quarterly" , "Anual"]
     
-    
-    
-   
-    
-    
     @State private var receptiveState = false
     @State private var grammaticalState = false
     @State private var articulationState = false
@@ -176,7 +171,7 @@ struct StatisticsContentView: View {
                     }
                     
                     if !ageRangeState {
-                        Picker(selection: $allAgeRangeState, label: Text("Location's Name")) {
+                        Picker(selection: $allAgeRangeState, label: Text("List of Ages")) {
                             ForEach(0 ..< allAgeRangeState.count, id: \.self) { index  in
                                 Text(allAgeRangeState[index])
                             }
@@ -191,7 +186,7 @@ struct StatisticsContentView: View {
                     }
                     
                     if !gradeState {
-                        Picker(selection: $allGradeState, label: Text("Location's Name")) {
+                        Picker(selection: $allGradeState, label: Text("List of Grades")) {
                             ForEach(0 ..< allGradeState.count, id: \.self) { index  in
                                 Text(allGradeState[index])
                             }
@@ -207,7 +202,7 @@ struct StatisticsContentView: View {
                     }
                     
                     if !toggleState {
-                        Picker(selection: $nativeLanguageState, label: Text("Location's Name")) {
+                        Picker(selection: $nativeLanguageState, label: Text("List of Languages")) {
                             ForEach(0 ..< nativeLanguageState.count, id: \.self) { index  in
                                 Text(nativeLanguageState[index])
                             }
@@ -223,7 +218,7 @@ struct StatisticsContentView: View {
                     }
                     
                     if !ethnicityState {
-                        Picker(selection: $ethnicityListState, label: Text("Location's Name")) {
+                        Picker(selection: $ethnicityListState, label: Text("Ethnicity's List")) {
                             ForEach(0 ..< ethnicityListState.count, id: \.self) { index  in
                                 Text(ethnicityListState[index])
                             }
@@ -293,7 +288,7 @@ struct StatisticsContentView: View {
 
 struct StatisticsContentView_Previews: PreviewProvider {
     static var previews: some View {
-        StatisticsContentView()
+            StatisticsContentView()
     }
 }
 

@@ -11,7 +11,6 @@ import SwiftUI
 class StatisticsViewController: UIViewController {
     
     // MARK: - Properties
-    var full_name_Dic = Dictionary<String, (firstname: String, lastname: String)>()
     let data = ScreeningDataManager.instance.getData()
     
     let statisticsContentViewInHC = UIHostingController(rootView: StatisticsContentView())
@@ -44,10 +43,15 @@ class StatisticsViewController: UIViewController {
     
     // MARK: - Generate Button Pressed
    
-    @IBAction func generate_ButtonTapped(_ sender: Any) {
-        print("generate")
-        
+    @IBAction func generate_Button(_ sender: Any) {
+        if data.isEmpty {
+            Auxiliary.showMessage(title: "Error", body: "Recent screening data is needed to generate a report.")
+        } else {
+            let vc = StatisticsReportVC()
+            navigationController?.pushViewController(vc, animated: true)
+        }
     }
+  
     // MARK: - Status bar hidden
     override var prefersStatusBarHidden: Bool {
         true
