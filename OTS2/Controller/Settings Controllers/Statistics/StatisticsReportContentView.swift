@@ -13,7 +13,8 @@ struct StatisticsReportContentView: View {
     
     var body: some View {
         
-       WebView()
+        WebView().environmentObject(StatisticsReportComposer())
+          
     }
 }
 
@@ -25,6 +26,8 @@ struct StatisticsReportContentView_Previews: PreviewProvider {
 
 
 struct WebView: UIViewRepresentable {
+  
+    @EnvironmentObject var statisticsComposeVM: StatisticsReportComposer
     
     func makeUIView(context: Context) -> WKWebView {
        return WKWebView()
@@ -32,22 +35,13 @@ struct WebView: UIViewRepresentable {
     }
     
     func updateUIView(_ uiView: WKWebView, context: Context) {
-        do {
-            
-            guard let filePath = Bundle.main.path(forResource: "Statistics_Report", ofType: "html")
-            else {
-                // File Error
-                print ("File reading error")
-                return
+
+            guard let filePath_generate = statisticsComposeVM.renderInVoice(model: statisticsComposeVM.statisticsVM) else { return }
+            DispatchQueue.main.async {
+                uiView.loadHTMLString(filePath_generate, baseURL: URL(fileURLWithPath: Bundle.main.bundlePath))
                 
             }
-            
-            let contents =  try String(contentsOfFile: filePath, encoding: .utf8)
-            let baseUrl = URL(fileURLWithPath: filePath)
-            uiView.loadHTMLString(contents as String, baseURL: baseUrl)
-        }
-        catch {
-            print ("File HTML error")
+           
         }
     }
-}
+

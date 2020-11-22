@@ -9,8 +9,9 @@
 import Foundation
 import CoreData
 import SwiftUI
+import Combine
 
-class StatisticsReportViewModel: ObservableObject {
+ class StatisticsReportViewModel: ObservableObject {
     
     var span = "Day"
     
@@ -55,7 +56,7 @@ class StatisticsReportViewModel: ObservableObject {
     
    
     @Published var graph_generation = GraphTitleViewModel()
-    @Published var weekDayPicker = WeekDayPickerViewModel()
+//    @Published var weekDayPicker = WeekDayPickerViewModel()
    
     var data: [ScreeningData]? = nil
     

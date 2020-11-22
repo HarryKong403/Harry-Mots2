@@ -11,7 +11,7 @@ import Combine
 
 struct StatisticsContentView: View {
     
-    @ObservedObject var statisticsVM = StatisticsReportViewModel()
+     var statisticsVM: StatisticsReportViewModel
     
     @State var span = ["Daily", "Weekly", "Monthly", "Quarterly" , "Anual"]
     
@@ -45,8 +45,37 @@ struct StatisticsContentView: View {
     @State private var femaleState = false
     @State private var otherGenderState = false
     @State private var studentNameState = ""
-    @State private var graphState = GraphTitleViewModel()
-    @State private var weekDayPick = WeekDayPickerViewModel()
+    @State private var graphState =  [
+        GraphList(title: "Graph 1. Average Completion Time by Age", status: true),
+        GraphList(title: "Graph 2. Average Completion Time by Category", status: true),
+        GraphList(title: "Graph 3. Average Comprehension Level by Age", status: true),
+        GraphList(title: "Graph 4. Average Comprehension Level by Ethnicity", status: true),
+        GraphList(title: "Graph 5. Average Comprehension Level by Gender", status: true),
+        GraphList(title: "Graph 6. Average Comprehension Level by Native Language", status: true),
+        GraphList(title: "Graph 7. Average Intelligibility Level by Age", status: true),
+        GraphList(title: "Graph 8. Average Intelligibility Level by Ethnicity", status: true),
+        GraphList(title: "Graph 9. Average Intelligibility Level by Gender", status: true),
+        GraphList(title: "Graph 10. Average Intelligibility Level by Native Language", status: true),
+        GraphList(title: "Graph 11. Average Problem Solving Level by Age", status: true),
+        GraphList(title: "Graph 12. Average Problem Solving Level by Ethnicity", status: true),
+        GraphList(title: "Graph 13. Average Problem Solving Level by Gender", status: true),
+        GraphList(title: "Graph 14. Average Problem Solving Level by Native Language", status: true),
+        GraphList(title: "Graph 15. Average Scores by Age", status: true),
+        GraphList(title: "Graph 16. Average Scores by Category", status: true),
+        GraphList(title: "Graph 17. Average Scores by Ethnicity", status: true),
+        GraphList(title: "Graph 18. Average Scores by Gender", status: true),
+        GraphList(title: "Graph 19. Average Scores by Grade", status: true),
+        GraphList(title: "Graph 20. Average Scores by Native Language", status: true),
+        GraphList(title: "Graph 21. Average Scores per by Location", status: true),
+        GraphList(title: "Graph 22. Number of Children per Age", status: true),
+        GraphList(title: "Graph 23. Number of Screenings per Grade", status: true),
+        GraphList(title: "Graph 24. Number of Screenings per Location", status: true),
+        GraphList(title: "Graph 25. Number of Screenings per Selected Time Period", status: true),
+        GraphList(title: "Graph 26. Number of Screenings per Ethnicity", status: true),
+        GraphList(title: "Graph 27. Number of Screenings per Native Language", status: true)
+        
+    ]
+//    @State private var weekDayPick = WeekDayPickerViewModel()
     
     var body: some View {
         
@@ -94,16 +123,19 @@ struct StatisticsContentView: View {
                     
                 }
             }
-            
+            // ********************************************************** //
                 // WeekDays
                 Section(header: Text("EXCLUDE DAYS")) {
+                    
                     HStack(alignment: .center) {
                         HStack {
                             ForEach(WeekDaysPicker.allCases, id: \.self) { day in
-                                ExcludeDaysView(state: $weekDayPick.status, title: weekDayPick.wkp.text)
+                                ExcludeDaysView(state: $weekDaysState[day.rawValue], title: day.text)
                             }
                         }
                     }
+        
+                
                 }
             Group {
                 // All names
@@ -245,9 +277,9 @@ struct StatisticsContentView: View {
                 
                 // Graph Generation
                 Section(header: Text("graph generation".uppercased())) {
-                    ForEach(0 ..< graphState.graphList.count, id: \.self) { index in
+                    ForEach(0 ..< graphState.count, id: \.self) { index in
                         
-                        CategoriesView(category: graphState.graphList[index].title, status: $graphState.graphList[index].status)
+                        CategoriesView(category: graphState[index].title, status: $graphState[index].status)
             
                     }
                    
@@ -261,7 +293,7 @@ struct StatisticsContentView: View {
             self.clinicianNameState = statisticsVM.search_all_clinicians_names
             self.clinicianNameStateList = statisticsVM.clinician_names
             
-            self.weekDayPick = self.statisticsVM.weekDayPicker
+//            self.weekDayPick = self.statisticsVM.weekDayPicker
             
             self.timePeriodState = statisticsVM.search_all_time_period
             self.startDateState = statisticsVM.begin_time_period
@@ -282,14 +314,14 @@ struct StatisticsContentView: View {
             self.toggleState = statisticsVM.search_all_native_language
             self.nativeLanguageState = statisticsVM.native_languages
             
-            self.graphState = statisticsVM.graph_generation
+//            self.graphState = statisticsVM.graph_generation
         }
     }
 }
 
 struct StatisticsContentView_Previews: PreviewProvider {
     static var previews: some View {
-            StatisticsContentView()
+        StatisticsContentView(statisticsVM: StatisticsReportViewModel())
     }
 }
 
@@ -313,6 +345,9 @@ struct CategoriesView: View {
     
 }
 
+
+
+
 struct ExcludeDaysView: View {
     
     @Binding var state: Bool
@@ -332,8 +367,11 @@ struct ExcludeDaysView: View {
     }
 }
 
-enum WeekDaysPicker: Int, CaseIterable {
+enum WeekDaysPicker: Int, CaseIterable, Identifiable {
     
+    var id: UUID {
+        return UUID()
+    }
     case monday, tuesday, wednesday, thursday, friday, saturday, sunday
 
     
@@ -364,16 +402,7 @@ enum WeekDaysPicker: Int, CaseIterable {
     }
 }
 
-class WeekDayPickerViewModel {
-    
-    var status: Bool
-    var wkp: WeekDaysPicker
-    
-    init() {
-        self.wkp = WeekDaysPicker(type: 0)
-        self.status = false
-    }
-}
+
 
 struct GraphList: Identifiable {
     var id = UUID()
