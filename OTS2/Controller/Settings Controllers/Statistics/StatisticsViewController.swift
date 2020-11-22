@@ -13,7 +13,7 @@ class StatisticsViewController: UIViewController {
     // MARK: - Properties
     let data = ScreeningDataManager.instance.getData()
     
-    let statisticsContentViewInHC = UIHostingController(rootView: StatisticsContentView())
+    let statisticsContentViewInHC = UIHostingController(rootView: StatisticsContentView(statisticsVM: StatisticsReportViewModel()))
     
     //MARK: - LifeCycle
     override func viewDidLoad() {
