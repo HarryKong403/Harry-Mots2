@@ -80,6 +80,8 @@
 		8B77C818250ADD1C0067F649 /* InfoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B77C817250ADD1C0067F649 /* InfoViewController.swift */; };
 		8B77C829250AED720067F649 /* Info.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B77C827250AED720067F649 /* Info.storyboard */; };
 		8B77F46A2517F66F00AECF05 /* DateExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B77F4692517F66F00AECF05 /* DateExtension.swift */; };
+		8B7A4135256C39000097A288 /* SettingsVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7A4134256C39000097A288 /* SettingsVC.swift */; };
+		8B7A4139256C39840097A288 /* SettingsCV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7A4138256C39840097A288 /* SettingsCV.swift */; };
 		8B7D75C92527A9920095CE5D /* Question3VC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7D75C82527A9920095CE5D /* Question3VC.swift */; };
 		8B7D76C12527C20C0095CE5D /* AutoRecorderNoticeController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7D76C02527C20C0095CE5D /* AutoRecorderNoticeController.swift */; };
 		8B7D76C52527CBEB0095CE5D /* TableViewDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7D76C42527CBEB0095CE5D /* TableViewDataSource.swift */; };
@@ -233,6 +235,8 @@
 		8B77C817250ADD1C0067F649 /* InfoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoViewController.swift; sourceTree = "<group>"; };
 		8B77C828250AED720067F649 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Info.storyboard; sourceTree = "<group>"; };
 		8B77F4692517F66F00AECF05 /* DateExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateExtension.swift; sourceTree = "<group>"; };
+		8B7A4134256C39000097A288 /* SettingsVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsVC.swift; sourceTree = "<group>"; };
+		8B7A4138256C39840097A288 /* SettingsCV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsCV.swift; sourceTree = "<group>"; };
 		8B7D75C82527A9920095CE5D /* Question3VC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Question3VC.swift; sourceTree = "<group>"; };
 		8B7D76C02527C20C0095CE5D /* AutoRecorderNoticeController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoRecorderNoticeController.swift; sourceTree = "<group>"; };
 		8B7D76C42527CBEB0095CE5D /* TableViewDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableViewDataSource.swift; sourceTree = "<group>"; };
@@ -438,6 +442,8 @@
 		8B7788F8251A745800CC9DDC /* Settings Controllers */ = {
 			isa = PBXGroup;
 			children = (
+				8B7A4134256C39000097A288 /* SettingsVC.swift */,
+				8B7A4138256C39840097A288 /* SettingsCV.swift */,
 				8B92A9D52514254E0065322F /* SettingsViewController.swift */,
 				8B92A9EB251432CF0065322F /* SignupViewController.swift */,
 				8B65FD5625154C6700E5EC7F /* ChangeEmailController.swift */,
@@ -908,6 +914,7 @@
 				8B6AE53D25311F400003B2A4 /* Question14VC.swift in Sources */,
 				8B77F46A2517F66F00AECF05 /* DateExtension.swift in Sources */,
 				8B92A9D62514254E0065322F /* SettingsViewController.swift in Sources */,
+				8B7A4139256C39840097A288 /* SettingsCV.swift in Sources */,
 				8B75FB9B2526A20B008FAB39 /* AudioRecorder.swift in Sources */,
 				8BA26D22250C0EF6009598CC /* Queue.swift in Sources */,
 				8B824A4F252A408200298A0B /* CustomDataSourcePageVC.swift in Sources */,
@@ -915,6 +922,7 @@
 				8B7D76C12527C20C0095CE5D /* AutoRecorderNoticeController.swift in Sources */,
 				8BB2BA122549E28700623872 /* ResultVC+ mail.swift in Sources */,
 				8B75FB7B25264FDD008FAB39 /* SwiftPopTipView.swift in Sources */,
+				8B7A4135256C39000097A288 /* SettingsVC.swift in Sources */,
 				8B1E589225327A5E00CDCCA2 /* Slps2_Plist.swift in Sources */,
 				8BABDEBD250ED5C9002D5B01 /* Extensions.swift in Sources */,
 				8BCFBE42253E3C7B00E4CF54 /* TableViewDataSourceOfDetail.swift in Sources */,

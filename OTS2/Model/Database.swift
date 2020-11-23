@@ -52,10 +52,10 @@ struct Question {
     var auto_recording = ""
     var duration = 0
     var dependency: Int? = nil
-    var buttons = [Button]()
+    var buttons = [ButtonStruct]()
 }
 
-struct Button {
+struct ButtonStruct {
     var picture: String = ""
     var description: String = ""
 }
@@ -172,7 +172,7 @@ final public class Database {
             
             // Load the button
             for i in 1..<16 {
-                var button = Button()
+                var button = ButtonStruct()
                 if let picture = dic["button\(i)"] {
                     button.picture = picture
                     print(picture)

@@ -35,13 +35,13 @@ struct WebView: UIViewRepresentable {
     }
     
     func updateUIView(_ uiView: WKWebView, context: Context) {
-
-            guard let filePath_generate = statisticsComposeVM.renderInVoice(model: statisticsComposeVM.statisticsVM) else { return }
-            DispatchQueue.main.async {
-                uiView.loadHTMLString(filePath_generate, baseURL: URL(fileURLWithPath: Bundle.main.bundlePath))
-                
-            }
-           
+        
+        guard let filePath_generate = statisticsComposeVM.renderInVoice(model: statisticsComposeVM.statisticsVM) else { return }
+        DispatchQueue.main.async {
+            uiView.loadHTMLString(filePath_generate, baseURL: URL(fileURLWithPath: Bundle.main.bundlePath))
+            
         }
+        
     }
+}
 

@@ -18,13 +18,7 @@
                         <viewLayoutGuide key="safeArea" id="RGs-63-MzG"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
-                    <navigationItem key="navigationItem" id="Tyk-U3-i24">
-                        <barButtonItem key="rightBarButtonItem" title="Generate" id="cWI-7f-eMS">
-                            <connections>
-                                <action selector="generate_Button:" destination="1li-pd-3cc" id="E6A-3D-s3L"/>
-                            </connections>
-                        </barButtonItem>
-                    </navigationItem>
+                    <navigationItem key="navigationItem" id="Tyk-U3-i24"/>
                     <connections>
                         <segue destination="6Ih-AM-9DE" kind="push" identifier="" id="NWL-hE-Kwb"/>
                     </connections>
@@ -71,20 +65,20 @@
             </objects>
             <point key="canvasLocation" x="2045.5078124999998" y="148.90190336749632"/>
         </scene>
-        <!--Settings View Controller-->
+        <!--Settings Page-->
         <scene sceneID="yUs-V8-BFB">
             <objects>
-                <viewController id="yfl-yB-usR" customClass="SettingsViewController" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="SettingsVC" id="yfl-yB-usR" customClass="SettingsVC" customModule="OTS2" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="cLl-mY-ixS">
                         <rect key="frame" x="0.0" y="0.0" width="1024" height="1366"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <viewLayoutGuide key="safeArea" id="2lV-82-ImE"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
-                    <navigationItem key="navigationItem" id="Ef5-tR-cfD">
+                    <navigationItem key="navigationItem" title="Settings Page" id="Ef5-tR-cfD">
                         <barButtonItem key="leftBarButtonItem" title="Exit" id="nTP-8I-lxl">
                             <connections>
-                                <action selector="exitButtonWithSender:" destination="yfl-yB-usR" id="jav-cy-GuF"/>
+                                <action selector="didPressedExitWith_sender:" destination="yfl-yB-usR" id="Hau-Ip-83r"/>
                             </connections>
                         </barButtonItem>
                     </navigationItem>
