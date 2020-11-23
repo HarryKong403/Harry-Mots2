@@ -5,7 +5,7 @@
 //  Created by Avisa Poshtkouhi on 9/18/20.
 //  Copyright © 2020 Avisa Poshtkouhi. All rights reserved.
 //
-
+import UIKit
 import SwiftUI
 
 class StatisticsViewController: UIViewController {
@@ -20,6 +20,7 @@ class StatisticsViewController: UIViewController {
         super.viewDidLoad()
         
         navigationItem.title = "Statistics Report Generator"
+        navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Generate", style: .plain, target: self, action: #selector(handleGenerateButton))
         setupHC()
 
     }
@@ -43,7 +44,10 @@ class StatisticsViewController: UIViewController {
     
     // MARK: - Generate Button Pressed
    
-    @IBAction func generate_Button(_ sender: Any) {
+   
+    
+    
+    @objc fileprivate func handleGenerateButton() {
         if data.isEmpty {
             Auxiliary.showMessage(title: "Error", body: "Recent screening data is needed to generate a report.")
         } else {

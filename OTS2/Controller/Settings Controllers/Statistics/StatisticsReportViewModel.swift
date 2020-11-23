@@ -14,6 +14,14 @@ import Combine
  class StatisticsReportViewModel: ObservableObject {
     
     var span = "Day"
+//    init() {
+//        UserDefaults.standard.register(defaults: [
+//            "userDefault.standard.search_all_time_period": false,
+//            "userDefault.standard.beginPeriod": Date(),
+//            "userDefault.standard.endPeriod": Date(),
+//            "userDefault.standard.includeDays": Set<Int>()
+//        ])
+//    }
     
    @Published var search_all_time_period = true
     @Published var begin_time_period = Date()

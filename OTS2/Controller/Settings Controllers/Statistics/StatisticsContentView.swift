@@ -5,7 +5,7 @@
 //  Created by Avisa Poshtkouhi on 11/17/20.
 //  Copyright © 2020 Avisa Poshtkouhi. All rights reserved.
 //
-
+import Foundation
 import SwiftUI
 import Combine
 
@@ -373,7 +373,7 @@ enum WeekDaysPicker: Int, CaseIterable, Identifiable {
         return UUID()
     }
     case monday, tuesday, wednesday, thursday, friday, saturday, sunday
-
+    
     
     init(type: Int) {
         switch type {
@@ -415,39 +415,56 @@ struct GraphList: Identifiable {
 
 class GraphTitleViewModel {
     
-     var graphList: [GraphList]
+    static let graphList = [
+        GraphList(title: "Graph 1. Average Completion Time by Age", status: true),
+        
+        GraphList(title: "Graph 2. Average Completion Time by Category", status: true),
+        
+        GraphList(title: "Graph 3. Average Comprehension Level by Age", status: true),
+        
+        GraphList(title: "Graph 4. Average Comprehension Level by Ethnicity", status: true),
+        GraphList(title: "Graph 5. Average Comprehension Level by Gender", status: true),
+        GraphList(title: "Graph 6. Average Comprehension Level by Native Language", status: true),
+        GraphList(title: "Graph 7. Average Intelligibility Level by Age", status: true),
+        GraphList(title: "Graph 8. Average Intelligibility Level by Ethnicity", status: true),
+        GraphList(title: "Graph 9. Average Intelligibility Level by Gender", status: true),
+        GraphList(title: "Graph 10. Average Intelligibility Level by Native Language", status: true),
+        GraphList(title: "Graph 11. Average Problem Solving Level by Age", status: true),
+        GraphList(title: "Graph 12. Average Problem Solving Level by Ethnicity", status: true),
+        GraphList(title: "Graph 13. Average Problem Solving Level by Gender", status: true),
+        GraphList(title: "Graph 14. Average Problem Solving Level by Native Language", status: true),
+        GraphList(title: "Graph 15. Average Scores by Age", status: true),
+        GraphList(title: "Graph 16. Average Scores by Category", status: true),
+        GraphList(title: "Graph 17. Average Scores by Ethnicity", status: true),
+        GraphList(title: "Graph 18. Average Scores by Gender", status: true),
+        GraphList(title: "Graph 19. Average Scores by Grade", status: true),
+        GraphList(title: "Graph 20. Average Scores by Native Language", status: true),
+        GraphList(title: "Graph 21. Average Scores per by Location", status: true),
+        GraphList(title: "Graph 22. Number of Children per Age", status: true),
+        GraphList(title: "Graph 23. Number of Screenings per Grade", status: true),
+        GraphList(title: "Graph 24. Number of Screenings per Location", status: true),
+        GraphList(title: "Graph 25. Number of Screenings per Selected Time Period", status: true),
+        GraphList(title: "Graph 26. Number of Screenings per Ethnicity", status: true),
+        GraphList(title: "Graph 27. Number of Screenings per Native Language", status: true)
+        
+    ]
     
-    init() {
-        self.graphList = [
-            GraphList(title: "Graph 1. Average Completion Time by Age", status: true),
-            GraphList(title: "Graph 2. Average Completion Time by Category", status: true),
-            GraphList(title: "Graph 3. Average Comprehension Level by Age", status: true),
-            GraphList(title: "Graph 4. Average Comprehension Level by Ethnicity", status: true),
-            GraphList(title: "Graph 5. Average Comprehension Level by Gender", status: true),
-            GraphList(title: "Graph 6. Average Comprehension Level by Native Language", status: true),
-            GraphList(title: "Graph 7. Average Intelligibility Level by Age", status: true),
-            GraphList(title: "Graph 8. Average Intelligibility Level by Ethnicity", status: true),
-            GraphList(title: "Graph 9. Average Intelligibility Level by Gender", status: true),
-            GraphList(title: "Graph 10. Average Intelligibility Level by Native Language", status: true),
-            GraphList(title: "Graph 11. Average Problem Solving Level by Age", status: true),
-            GraphList(title: "Graph 12. Average Problem Solving Level by Ethnicity", status: true),
-            GraphList(title: "Graph 13. Average Problem Solving Level by Gender", status: true),
-            GraphList(title: "Graph 14. Average Problem Solving Level by Native Language", status: true),
-            GraphList(title: "Graph 15. Average Scores by Age", status: true),
-            GraphList(title: "Graph 16. Average Scores by Category", status: true),
-            GraphList(title: "Graph 17. Average Scores by Ethnicity", status: true),
-            GraphList(title: "Graph 18. Average Scores by Gender", status: true),
-            GraphList(title: "Graph 19. Average Scores by Grade", status: true),
-            GraphList(title: "Graph 20. Average Scores by Native Language", status: true),
-            GraphList(title: "Graph 21. Average Scores per by Location", status: true),
-            GraphList(title: "Graph 22. Number of Children per Age", status: true),
-            GraphList(title: "Graph 23. Number of Screenings per Grade", status: true),
-            GraphList(title: "Graph 24. Number of Screenings per Location", status: true),
-            GraphList(title: "Graph 25. Number of Screenings per Selected Time Period", status: true),
-            GraphList(title: "Graph 26. Number of Screenings per Ethnicity", status: true),
-            GraphList(title: "Graph 27. Number of Screenings per Native Language", status: true)
-            
-        ]
+    static var original = graphList
+    
+    static func getPlaceHolder() -> String {
+        var graph_No = ""
+        for graph in original {
+            for _ in graph.title {
+                graph_No += graph.title.number
+            }
+        }
+        return graph_No
     }
+    
 }
 
+extension String {
+    var number: String {
+        return filter { "0"..."9" ~= $0 }
+    }
+}
