@@ -8,10 +8,10 @@
 
 
 import SwiftUI
+import Combine
 
 class SettingsVC: UIViewController {
     
-    let settingsContentVC = UIHostingController(rootView: SettingsCV())
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -20,7 +20,9 @@ class SettingsVC: UIViewController {
     }
     
     // MARK: Setup View
-    fileprivate func setupSettingsCV() {
+     func setupSettingsCV() {
+        
+        let settingsContentVC = UIHostingController(rootView: SettingsCV().environmentObject(SettingStore()))
         
         addChild(settingsContentVC)
         view.addSubview(settingsContentVC.view)
