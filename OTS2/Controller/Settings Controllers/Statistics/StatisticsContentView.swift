@@ -11,13 +11,13 @@ import Combine
 
 struct StatisticsContentView: View {
     
-     var statisticsVM: StatisticsReportViewModel
+    @EnvironmentObject var statisticsVM: StatisticsReportViewModel
     
     @State var span = ["Daily", "Weekly", "Monthly", "Quarterly" , "Anual"]
     
-    @State private var receptiveState = false
-    @State private var grammaticalState = false
-    @State private var articulationState = false
+    @State private var receptiveState = true
+    @State private var grammaticalState = true
+    @State private var articulationState = true
     @State private var pickerTag = 0
     @State private var timePeriodState = true
     @State private var startDateState = Date()
@@ -76,10 +76,9 @@ struct StatisticsContentView: View {
         
     ]
 //    @State private var weekDayPick = WeekDayPickerViewModel()
-    
+   
     var body: some View {
-        
-        
+        Group {
         Form {
                 // Categories
                 Section(header: Text("INCLUDE CATEGORIES")) {
@@ -293,7 +292,7 @@ struct StatisticsContentView: View {
             self.clinicianNameState = statisticsVM.search_all_clinicians_names
             self.clinicianNameStateList = statisticsVM.clinician_names
             
-//            self.weekDayPick = self.statisticsVM.weekDayPicker
+            //            self.weekDayPick = self.statisticsVM.weekDayPicker
             
             self.timePeriodState = statisticsVM.search_all_time_period
             self.startDateState = statisticsVM.begin_time_period
@@ -314,14 +313,53 @@ struct StatisticsContentView: View {
             self.toggleState = statisticsVM.search_all_native_language
             self.nativeLanguageState = statisticsVM.native_languages
             
-//            self.graphState = statisticsVM.graph_generation
+            //            self.graphState = statisticsVM.graph_generation
+        }
+            Button {
+                self.statisticsVM.search_all_time_period = self.timePeriodState
+                self.statisticsVM.begin_time_period = self.startDateState
+                self.statisticsVM.end_time_period = self.endDateState
+                self.statisticsVM.search_all_name = self.allNamesState
+                self.statisticsVM.names = self.allNameStateList
+                self.statisticsVM.search_all_clinicians_names = self.clinicianNameState
+                self.statisticsVM.clinician_names = self.clinicianNameStateList
+                self.statisticsVM.search_all_teacher_names = self.teacherNameState
+                self.statisticsVM.teacher_names = self.teachersNameList
+                self.statisticsVM.search_all_locations = self.locationState
+                self.statisticsVM.locations = self.nameLocationsState
+                self.statisticsVM.search_all_grades = self.gradeState
+                self.statisticsVM.grades = self.allGradeState
+                self.statisticsVM.include_receptive_expressive_language = self.receptiveState
+                self.statisticsVM.include_grammatical_question = self.grammaticalState
+                self.statisticsVM.include_articulation = self.articulationState
+                self.statisticsVM.include_receptive_expressive_language = self.toggleState
+                self.statisticsVM.native_languages = self.nativeLanguageState
+                self.statisticsVM.search_all_ethnicities = self.ethnicityState
+                self.statisticsVM.ethnicities = self.ethnicityListState
+                self.statisticsVM.include_male = self.maleState
+                self.statisticsVM.include_female = self.femaleState
+                self.statisticsVM.include_other = self.otherGenderState
+                
+            } label: {
+                VStack {
+                Text("Save")
+                    .font(.title)
+                    .foregroundColor(Color(.systemGreen))
+                Text("First press the save button, then go for generate report.")
+                    .font(.system(size: 12))
+                    .bold()
+                    .foregroundColor(Color(.systemBlue))
+                }
+            }
         }
     }
+    
 }
+
 
 struct StatisticsContentView_Previews: PreviewProvider {
     static var previews: some View {
-        StatisticsContentView(statisticsVM: StatisticsReportViewModel())
+        StatisticsContentView().environmentObject(StatisticsReportViewModel())
     }
 }
 
@@ -332,7 +370,7 @@ struct CategoriesView: View {
     
     var body: some View {
         HStack {
-            Image(systemName: status ? "square" : "checkmark.square")
+            Image(systemName: status ? "checkmark.square" : "square")
                 .font(.title)
                 .foregroundColor(.orange)
                 .onTapGesture {

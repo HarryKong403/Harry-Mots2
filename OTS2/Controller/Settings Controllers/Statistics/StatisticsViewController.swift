@@ -13,7 +13,6 @@ class StatisticsViewController: UIViewController {
     // MARK: - Properties
     let data = ScreeningDataManager.instance.getData()
     
-    let statisticsContentViewInHC = UIHostingController(rootView: StatisticsContentView(statisticsVM: StatisticsReportViewModel()))
     
     //MARK: - LifeCycle
     override func viewDidLoad() {
@@ -27,6 +26,8 @@ class StatisticsViewController: UIViewController {
     
     // MARK: - Setup SwiftUI ContentView
     fileprivate func setupHC() {
+        
+        let statisticsContentViewInHC = UIHostingController(rootView: StatisticsContentView().environmentObject(StatisticsReportViewModel()))
         
         addChild(statisticsContentViewInHC)
         view.addSubview(statisticsContentViewInHC.view)

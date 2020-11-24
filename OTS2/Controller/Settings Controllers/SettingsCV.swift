@@ -11,6 +11,9 @@ import Combine
 
 struct SettingsCV: View {
     
+    @Environment(\.presentationMode) var mode
+    @EnvironmentObject var settingStore: SettingStore
+    
     @State private var is_speech_Enabled = true
     @State private var speed_Slider = 0.0
     @State private var is_Slider_editing = false
@@ -30,7 +33,7 @@ struct SettingsCV: View {
     
     
     var body: some View {
-        
+        Group {
         Form {
             
             // section 1.
@@ -90,7 +93,6 @@ struct SettingsCV: View {
             
             // Section 3.
             Section(header: Text("audio recording".uppercased())) {
-                
                 Toggle(isOn: $is_audio_recording) {
                     Text("Audio recording enabled")
                 }
@@ -98,13 +100,16 @@ struct SettingsCV: View {
                 Toggle(isOn: $is_recording_mode) {
                     Text("Enable Continuous Recording Mode")
                 }
+                
             }
+            
             
             // Section 4.
             Section(header: Text("minimum instruction".uppercased())) {
                 Toggle(isOn: $min_instruction) {
                     Text("Minimum instruction enabled")
                 }
+                
             }
             
             // Section 5.
@@ -112,20 +117,21 @@ struct SettingsCV: View {
                 HStack {
                     Text("Default clinician's name")
                     Spacer(minLength: 250)
-                TextField("Enter default clinician's first and lastname", text: $clinician_name)
+                    TextField("Enter default clinician's first and lastname", text: $clinician_name)
+                    
                 }
                 
                 HStack {
                     Text("Default email")
                     Spacer(minLength: 350)
-                TextField("Enter default clinician's email address", text: $clinician_email)
+                    TextField("Enter default clinician's email address", text: $clinician_email)
+                    
                 }
             }
             
             // Section 6.
             Section(header: Text("Question Categories".uppercased()), footer: Text("These options above affect only when you create a new screening data. In other words, questions in existing data will not be changed even if you change question categories")
                         .font(.system(size: 12))) {
-                
                 Toggle(isOn: $show_articulation_ques) {
                     Text("Show articulation questions")
                 }
@@ -137,6 +143,7 @@ struct SettingsCV: View {
                 Toggle(isOn: $grammatical_ques) {
                     Text("Show grammatical questions")
                 }
+                
             }
             
             // Section 7.
@@ -157,7 +164,7 @@ struct SettingsCV: View {
                         Text("%\(self.min_percentage_pass_student)")
                     }
                 }
-                
+
             }
             
             // Section 8.
@@ -170,12 +177,56 @@ struct SettingsCV: View {
             }
             
         }
+     /*   .onAppear() {
+            self.is_speech_Enabled = self.settingStore.is_speech_Enabled
+            self.speed_Slider = self.settingStore.speed_Slider
+            self.is_Slider_editing = self.settingStore.is_Slider_editing
+            self.pitch_Slider = self.settingStore.pitch_Slider
+            self.is_Pitch_Slider_editing = self.settingStore.is_Pitch_Slider_editing
+            self.volume_Slider = self.settingStore.volume_Slider
+            self.is_volume_Slider_editing = self.settingStore.is_volume_Slider_editing
+            self.is_audio_recording = self.settingStore.is_audio_recording
+            self.is_recording_mode = self.settingStore.is_recording_mode
+            self.min_instruction = self.settingStore.min_instruction
+            self.clinician_name = self.settingStore.clinician_name
+            self.clinician_email = self.settingStore.clinician_email
+            self.show_articulation_ques = self.settingStore.show_articulation_ques
+            self.only_articulation_ques = self.settingStore.only_articulation_ques
+            self.grammatical_ques = self.settingStore.grammatical_ques
+            self.min_percentage_pass_student = self.settingStore.min_percentage_pass_student
+            print(self.min_percentage_pass_student)
+            print(self.clinician_email)
+        } */
+        }
+        Button {
+            self.settingStore.is_speech_Enabled = self.is_speech_Enabled
+            self.settingStore.speed_Slider = self.speed_Slider
+            self.settingStore.is_Slider_editing = self.is_Slider_editing
+            self.settingStore.pitch_Slider = self.pitch_Slider
+            self.settingStore.is_Pitch_Slider_editing = self.is_Pitch_Slider_editing
+            self.settingStore.volume_Slider = self.volume_Slider
+            self.settingStore.is_volume_Slider_editing = self.is_volume_Slider_editing
+            self.settingStore.is_audio_recording = self.is_audio_recording
+            self.settingStore.is_recording_mode = self.is_recording_mode
+            self.settingStore.min_instruction = self.min_instruction
+            self.settingStore.clinician_name = self.clinician_name
+            self.settingStore.clinician_email = self.clinician_email
+            self.settingStore.show_articulation_ques = self.show_articulation_ques
+            self.settingStore.grammatical_ques = self.grammatical_ques
+            self.settingStore.min_percentage_pass_student = self.min_percentage_pass_student
+            self.mode.wrappedValue.dismiss()
+        } label: {
+            Text("Save")
+                .font(.title)
+                .foregroundColor(Color(.systemGreen))
+        }
+
     }
 }
 
 struct SettingsCV_Previews: PreviewProvider {
     static var previews: some View {
-        SettingsCV()
+        SettingsCV().environmentObject(SettingStore())
     }
 }
 
