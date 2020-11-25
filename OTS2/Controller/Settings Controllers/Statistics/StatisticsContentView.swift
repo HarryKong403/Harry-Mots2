@@ -13,17 +13,19 @@ struct StatisticsContentView: View {
     
     @EnvironmentObject var statisticsVM: StatisticsReportViewModel
     
-    @State var span = ["Daily", "Weekly", "Monthly", "Quarterly" , "Anual"]
+    @State var span = Span.all
+    @State var selectedSpan = 0
     
     @State private var receptiveState = true
     @State private var grammaticalState = true
     @State private var articulationState = true
-    @State private var pickerTag = 0
+//    @State private var pickerTag = 0
     @State private var timePeriodState = true
     @State private var startDateState = Date()
     @State private var endDateState = Date()
     
-    @State private var weekDaysState = [false, false, false, false, false, false, false]
+    @State private var weekDaysName: [String] = ["Mon", "Tue", "Wed", "Th", "Fri", "Sat", "Sun"]
+    @State private var selectionDays: [String] = []
     
     @State private var allNamesState = true
     @State private var allNameStateList = [String]()
@@ -94,11 +96,10 @@ struct StatisticsContentView: View {
                         CategoriesView(category: "Articulation Questions", status: $articulationState)
                     }
                 }
-                
+              // ******************************************** //
                 // Span
                 Section(header: Text("SPAN")) {
-                    
-                    Picker(selection: $pickerTag, label: Text("span")) {
+                    Picker("span", selection: $selectedSpan) {
                         ForEach(0 ..< span.count) {
                             Text(self.span[$0])
                         }
@@ -122,20 +123,26 @@ struct StatisticsContentView: View {
                     
                 }
             }
+        
             // ********************************************************** //
-                // WeekDays
-                Section(header: Text("EXCLUDE DAYS")) {
-                    
-                    HStack(alignment: .center) {
-                        HStack {
-                            ForEach(WeekDaysPicker.allCases, id: \.self) { day in
-                                ExcludeDaysView(state: $weekDaysState[day.rawValue], title: day.text)
+            // WeekDays
+            Section(header: Text("EXCLUDE DAYS")) {
+                List {
+                    ForEach(self.weekDaysName, id: \.self) { item in
+                        MultipleSelectionRowWeekDay(title: item, isSelected: self.selectionDays.contains(item)) {
+                            if self.selectionDays.contains(item) {
+                                self.selectionDays.removeAll(where: { $0 == item })
+                            }
+                            else {
+                                self.selectionDays.append(item)
                             }
                         }
                     }
-        
-                
                 }
+                
+            }
+            
+            
             Group {
                 // All names
                 Section(header: Text("Search all names")) {
@@ -292,8 +299,6 @@ struct StatisticsContentView: View {
             self.clinicianNameState = statisticsVM.search_all_clinicians_names
             self.clinicianNameStateList = statisticsVM.clinician_names
             
-            //            self.weekDayPick = self.statisticsVM.weekDayPicker
-            
             self.timePeriodState = statisticsVM.search_all_time_period
             self.startDateState = statisticsVM.begin_time_period
             self.endDateState = statisticsVM.end_time_period
@@ -312,10 +317,12 @@ struct StatisticsContentView: View {
             self.femaleState = statisticsVM.include_female
             self.toggleState = statisticsVM.search_all_native_language
             self.nativeLanguageState = statisticsVM.native_languages
-            
+           
             //            self.graphState = statisticsVM.graph_generation
         }
             Button {
+                
+                self.statisticsVM.selectedSpan = self.selectedSpan
                 self.statisticsVM.search_all_time_period = self.timePeriodState
                 self.statisticsVM.begin_time_period = self.startDateState
                 self.statisticsVM.end_time_period = self.endDateState
@@ -339,6 +346,8 @@ struct StatisticsContentView: View {
                 self.statisticsVM.include_male = self.maleState
                 self.statisticsVM.include_female = self.femaleState
                 self.statisticsVM.include_other = self.otherGenderState
+                self.statisticsVM.include_days = self.selectionDays
+                self.statisticsVM.weekDayNames = self.weekDaysName
                 
             } label: {
                 VStack {
@@ -353,7 +362,7 @@ struct StatisticsContentView: View {
             }
         }
     }
-    
+
 }
 
 
@@ -383,59 +392,42 @@ struct CategoriesView: View {
     
 }
 
-
-
-
-struct ExcludeDaysView: View {
-    
-    @Binding var state: Bool
-    var title: String
-    
-    var body: some View {
-        
-        HStack {
-            Image("checkmark")
-                .foregroundColor(state ? Color(.systemBlue) : Color(.systemGray6))
-            Text(title)
-        }
-        .onTapGesture {
-            self.state.toggle()
-        }
-        Spacer()
-    }
+enum Span: Int, CaseIterable, Identifiable {
+    case Daily, Weekly, Monthly, Quarterly, Anually
+    static var all: [String] = Span.allCases.map { $0.name }
 }
 
-enum WeekDaysPicker: Int, CaseIterable, Identifiable {
-    
+extension Span {
     var id: UUID {
         return UUID()
     }
-    case monday, tuesday, wednesday, thursday, friday, saturday, sunday
-    
-    
-    init(type: Int) {
-        switch type {
-        case 0: self = .sunday
-        case 1: self = .monday
-        case 2: self = .tuesday
-        case 3: self = .wednesday
-        case 4: self = .thursday
-        case 5: self = .friday
-        case 6: self = .saturday
-        default:
-            self = .sunday
+    var name: String {
+        switch self {
+        case .Daily: return "Daily"
+        case .Weekly: return "Weekly"
+        case .Monthly: return "Monthly"
+        case .Quarterly: return "Quarterly"
+        case .Anually: return "Anually"
         }
     }
+}
+
+
+struct MultipleSelectionRowWeekDay: View {
     
-    var text: String {
-        switch self {
-        case .sunday: return "Sun"
-        case .monday: return "Mon"
-        case .tuesday: return "Tue"
-        case .wednesday: return "Wed"
-        case .thursday: return "Th"
-        case .friday: return "Fri"
-        case .saturday: return "Sat"
+    var title: String
+    var isSelected: Bool
+    var action: () -> Void
+    
+    var body: some View {
+        HStack {
+        Text(self.title)
+            Button(action: self.action) {
+                if self.isSelected {
+                    Image(systemName: "checkmark")
+                }
+            }
+            .padding()
         }
     }
 }

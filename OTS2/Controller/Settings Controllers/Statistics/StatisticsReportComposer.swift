@@ -135,7 +135,7 @@ extension StatisticsReportComposer {
 
         generator_settings += "<tr>\n"
         generator_settings += "<td>Time Span</td>\n"
-        generator_settings += "<td>\(model.span)</td>\n"
+        generator_settings += "<td>\(model.span[model.selectedSpan])</td>\n"
         generator_settings += "</tr>\n"
 
         return generator_settings
@@ -172,26 +172,26 @@ extension StatisticsReportComposer {
             generator_settings += "None."
         } else {
             var day_of_week = [String]()
-            if model.include_days.contains(WeekDaysPicker.sunday.rawValue) {
-                day_of_week.append("Sunday")
-            }
-            if model.include_days.contains(WeekDaysPicker.monday.rawValue) {
+            if model.include_days.contains(model.weekDayNames[0]) {
                 day_of_week.append("Monday")
             }
-            if model.include_days.contains(WeekDaysPicker.tuesday.rawValue) {
+            if model.include_days.contains(model.weekDayNames[1]) {
                 day_of_week.append("Tuesday")
             }
-            if model.include_days.contains(WeekDaysPicker.wednesday.rawValue) {
+            if model.include_days.contains(model.weekDayNames[2]) {
                 day_of_week.append("Wednesday")
             }
-            if model.include_days.contains(WeekDaysPicker.thursday.rawValue) {
+            if model.include_days.contains(model.weekDayNames[3]) {
                 day_of_week.append("Thursday")
             }
-            if model.include_days.contains(WeekDaysPicker.friday.rawValue) {
+            if model.include_days.contains(model.weekDayNames[4]) {
                 day_of_week.append("Friday")
             }
-            if model.include_days.contains(WeekDaysPicker.saturday.rawValue) {
+            if model.include_days.contains(model.weekDayNames[5]) {
                 day_of_week.append("Saturday")
+            }
+            if model.include_days.contains(model.weekDayNames[6]) {
+                day_of_week.append("Sunday")
             }
 
             generator_settings += "<td><ui><li>\(day_of_week.joined(separator: "</li>\n<li>"))</li></ui></td>"

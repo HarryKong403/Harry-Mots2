@@ -13,13 +13,15 @@ import Combine
 
  class StatisticsReportViewModel: ObservableObject {
     
-    var span = "Day"
     init() {
         UserDefaults.standard.register(defaults: [
+            
+            "userDefault.standard.selectedSpan": 0,
             "userDefault.standard.search_all_time_period": true,
             "userDefault.standard.beginPeriod": Date(),
             "userDefault.standard.endPeriod": Date(),
-//            "userDefault.standard.includeDays": Set<Int>()
+            "userDefault.standard.includeDays": [String](),
+            
             "userDefault.standard.all_name": true,
             "userDefault.standard.names": [String](),
             "userDefault.standard.search_all_clinicians_names": true,
@@ -43,6 +45,14 @@ import Combine
         ])
     }
     
+    @Published var span = Span.all
+    
+    @Published var selectedSpan: Int = UserDefaults.standard.integer(forKey: "userDefault.standard.selectedSpan") {
+        didSet {
+            UserDefaults.standard.set(selectedSpan, forKey: "userDefault.standard.selectedSpan")
+        }
+    }
+    
     @Published var search_all_time_period: Bool = UserDefaults.standard.bool(forKey: "userDefault.standard.search_all_time_period") {
         didSet {
             UserDefaults.standard.set(search_all_time_period, forKey: "userDefault.standard.search_all_time_period")
@@ -59,7 +69,13 @@ import Combine
         }
     }
     
-    @Published var include_days = [Int]()
+    @Published var include_days: [String] = UserDefaults.standard.stringArray(forKey: "userDefault.standard.includeDays") ?? [String]()  {
+        didSet {
+            UserDefaults.standard.set(include_days, forKey: "userDefault.standard.includeDays")
+        }
+    }
+    
+    @Published var weekDayNames: [String] = ["Mon", "Tue", "Wed", "Th", "Fri", "Sat", "Sun"]
     
     @Published var search_all_name: Bool = UserDefaults.standard.bool(forKey: "userDefault.standard.all_name") {
         didSet {
@@ -182,7 +198,7 @@ import Combine
     
    
     @Published var graph_generation = GraphTitleViewModel()
-//    @Published var weekDayPicker = WeekDayPickerViewModel()
+   
    
     var data: [ScreeningData]? = nil
     
@@ -310,8 +326,8 @@ import Combine
         for each in data {
 
             let date = each.screening_date.weekday
-            let weekDay = WeekDaysPicker(type: date)
-            if include_days.contains(weekDay.rawValue) {
+            let weekDay = weekDayNames[date]
+            if include_days.contains(weekDay) {
                 filteredDate.append(each)
                 
             }
