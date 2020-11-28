@@ -39,7 +39,7 @@ class Question15VC: QuestionBaseVC {
     fileprivate let tapButton = Button7VC(frame: .zero, title: "Show picture only", sizeFont: 14, tagButton: 0)
     fileprivate let goBackButton: UIButton = {
        let button = UIButton()
-        button.setImage(#imageLiteral(resourceName: "SLPS_GoBack").withRenderingMode(.alwaysOriginal), for: .normal)
+        button.setImage(#imageLiteral(resourceName: "GoBack").withRenderingMode(.alwaysOriginal), for: .normal)
         button.translatesAutoresizingMaskIntoConstraints = false
         button.widthAnchor.constraint(equalToConstant: 100).isActive = true
         button.heightAnchor.constraint(equalToConstant: 100).isActive = true
