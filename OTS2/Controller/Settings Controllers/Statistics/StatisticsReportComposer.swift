@@ -45,53 +45,71 @@ final class StatisticsReportComposer: ObservableObject {
             
             var results = ""
             
-            HTMLContent = HTMLContent.replacingOccurrences(of: "#GENERATOR_SETTINGS#", with: generator_settings)
-            HTMLContent = HTMLContent.replacingOccurrences(of: "#Result#", with: results)
+            results += getGeneralData(model: model)
+            results += maxNumQuestions(model: model)
+            results += lowestResult(model: model)
+            results += highestResult(model: model)
+            results += percentage_Passed_Child(model: model)
+            results += average(model: model)
+            results += median(model: model)
             
-//            let functions = [
-//                1: self.Graph1,
-//                2: self.Graph2,
-//                3: self.Graph3,
-//                4: self.Graph4,
-//                5: self.Graph5,
-//                6: self.Graph6,
-//                7: self.Graph7,
-//                8: self.Graph8,
-//                9: self.Graph9,
-//                10: self.Graph10,
-//                11: self.Graph11,
-//                12: self.Graph12,
-//                13: self.Graph13,
-//                14: self.Graph14,
-//                15: self.Graph15,
-//                16: self.Graph16,
-//                17: self.Graph17,
-//                18: self.Graph18,
-//                19: self.Graph19,
-//                20: self.Graph20,
-//                21: self.Graph21,
-//                22: self.Graph22,
-//                23: self.Graph23,
-//                24: self.Graph24,
+            HTMLContent = HTMLContent.replacingOccurrences(of: "#GENERATOR_SETTINGS#", with: generator_settings)
+            HTMLContent = HTMLContent.replacingOccurrences(of: "#RESULT#", with: results)
+            
+            
+            GraphTitles.sort()
+            let placeholder = GraphTitles.getPlaceholders()
+            HTMLContent = HTMLContent.replacingOccurrences(of: "#Graphs#", with: placeholder)
+            
+            
+            let functions = [
+                1: self.Graph1,
+                2: self.Graph2,
+                3: self.Graph3,
+                4: self.Graph4,
+                5: self.Graph5,
+                6: self.Graph6,
+                7: self.Graph7,
+                8: self.Graph8,
+                9: self.Graph9,
+                10: self.Graph10,
+                11: self.Graph11,
+                12: self.Graph12,
+                13: self.Graph13,
+                14: self.Graph14,
+                15: self.Graph15,
+                16: self.Graph16,
+                17: self.Graph17,
+                18: self.Graph18,
+                19: self.Graph19,
+                20: self.Graph20,
+                21: self.Graph21,
+                22: self.Graph22,
+                23: self.Graph23,
+                24: self.Graph24,
 //                25: self.Graph25,
 //                26: self.Graph26,
 //                27: self.Graph27
-//          /  ]
+           ]
             
-            let placeHolder = GraphTitleViewModel.getPlaceHolder()
-            HTMLContent = HTMLContent.replacingOccurrences(of: "#Graphs", with: placeHolder)
-            let graphArray = GraphTitleViewModel.original
-//            graphArray.forEach { (graphList) in
-//                let graphTitle = graphList.id
-//                if let graphFunc = functions[Int(placeHolder) ?? 0] {
-//                    let title = "<h3>Graph \(placeHolder) \(graphList.title)</h3>\n"
-//                    let graph = graphFunc(model)
-//                    let g = title + graph
-//
-//                    HTMLContent = HTMLContent.replacingOccurrences(of: "#Graph \(placeHolder)#", with: g)
-//                }
-//            }
-            return HTMLContent
+            let graphArray = GraphTitles.getArray()
+            
+            graphArray.forEach {
+                
+                let graphTitleToBeShown = $0.key
+                let value = GraphTitles.graphs[graphTitleToBeShown]!
+                let functionNumber = GraphTitles.original[graphTitleToBeShown]!
+
+                if let graphFunc = functions[functionNumber] {
+                    let title = "<h3>Graph \(value) \(graphTitleToBeShown)</h3>\n"
+                    let graph = graphFunc(model)
+                    let g = title + graph
+                    
+                    HTMLContent = HTMLContent.replacingOccurrences(of: "#Graph \(value)#", with: g)
+                }
+            }
+    
+         return HTMLContent
            
             
         } catch {
@@ -508,7 +526,7 @@ extension StatisticsReportComposer {
         html += ".showControls(false);\n"
 
         //html += "chart.valueFormat(d3.format('\(format)'));\n" ORIGINAL
-        if percentage == true{
+        if percentage == true {
             html += "chart.valueFormat(d3.format(\".0%\"));\n"
         }else{
             html += "chart.valueFormat(d3.format(\"d\"));\n"
@@ -613,3 +631,139 @@ extension StatisticsReportComposer {
 
 }
 
+extension StatisticsReportComposer {
+    
+   internal func getGeneralData(model: StatisticsReportViewModel) -> String {
+        var generator_settings = ""
+
+        generator_settings += "<tr>\n"
+        generator_settings += "<td>Number of selected record(s)</td>\n"
+
+
+        generator_settings += "<td>\(getData(model: model).count)</td>\n"
+
+        return generator_settings
+    }
+    
+    internal func max_num_ques(model: StatisticsReportViewModel) -> String {
+        var generator_settings = ""
+
+        generator_settings += "<tr>\n"
+        generator_settings += "<td>Maximum number of questions</td>\n"
+
+        Database.instance.loadAllQuestions()
+        let count = Database.instance.rspQuestions.count + Database.instance.grammarticalQuestions.count + Database.instance.articulationQuestions.count
+
+        generator_settings += "<td>\(count)</td>\n"
+
+        return generator_settings
+    }
+    
+    internal func lowestResult(model: StatisticsReportViewModel) -> String {
+        var generator_settings = ""
+
+        generator_settings += "<tr>\n"
+        generator_settings += "<td>Lowest Result</td>\n"
+
+        let minimum = getData(model: model)
+            .compactMap {$0.accuracyForStatistics(rsp: model.include_receptive_expressive_language, grammartical: model.include_grammatical_question, articulation: model.include_articulation)}
+            .reduce(999) { min($0, $1) }
+
+        if minimum <= 1.0 {
+            generator_settings += "<td>\(NSString(format: "%.1f", minimum * 100)) % passed</td>\n"
+        } else {
+            generator_settings += "<td>No data</td>\n"
+        }
+
+        return generator_settings
+    }
+    
+    internal func highestResult(model: StatisticsReportViewModel) -> String {
+        var generator_settings = ""
+
+        generator_settings += "<tr>\n"
+        generator_settings += "<td>Highest Result</td>\n"
+
+        let maximum = getData(model: model)
+            .compactMap {$0.accuracyForStatistics(rsp: model.include_receptive_expressive_language, grammartical: model.include_grammatical_question, articulation: model.include_articulation)}
+            .reduce(-1) { max($0, $1) }
+
+        if maximum >= 0 {
+            generator_settings += "<td>\(NSString(format: "%.1f", maximum * 100)) % passed</td>\n"
+        } else {
+            generator_settings += "<td>No data</td>\n"
+        }
+
+
+        return generator_settings
+    }
+    
+    internal func percentage_Passed_Child(model: StatisticsReportViewModel) -> String {
+        var generator_settings = ""
+
+        generator_settings += "<tr>\n"
+        generator_settings += "<td>Percentage of children that passed the screening based on pass criteria</td>\n"
+
+
+        let total = getData(model: model)
+            .compactMap {$0.accuracyForStatistics(rsp: model.include_receptive_expressive_language, grammartical: model.include_grammatical_question, articulation: model.include_articulation)}
+
+        if total.count != 0 {
+            let passed = total.filter { PassPercentageValue().value < Int($0 * 100) }
+            let 割合 = Double(passed.count) / Double(total.count)
+            generator_settings += "<td>\(NSString(format: "%.1f", 割合 * 100)) %</td>\n"
+        } else {
+            generator_settings += "<td>No data</td>\n"
+        }
+
+
+        return generator_settings
+    }
+    
+    internal func average(model: StatisticsReportViewModel) -> String {
+        var generator_settings = ""
+
+        generator_settings += "<tr>\n"
+        generator_settings += "<td>Average</td>\n"
+
+        let total = getData(model: model)
+            .compactMap {$0.accuracyForStatistics(rsp: model.include_receptive_expressive_language, grammartical: model.include_grammatical_question, articulation: model.include_articulation)}
+            .map { $0 * 100 }
+        let sum = total.reduce(0, +)
+
+
+        if total.count != 0 {
+            let 割合 = Double(sum) / Double(total.count)
+            generator_settings += "<td>\(NSString(format: "%.1f", 割合)) %</td>\n"
+        } else {
+            generator_settings += "<td>No data</td>\n"
+        }
+
+
+        return generator_settings
+    }
+    
+    internal func median(model: StatisticsReportViewModel) -> String {
+        var generator_settings = ""
+
+        generator_settings += "<tr>\n"
+        generator_settings += "<td>Median</td>\n"
+
+        let data = getData(model: model)
+
+        let scores = data.compactMap({(value: ScreeningData) -> Double? in value.accuracyForStatistics(rsp: model.include_receptive_expressive_language, grammartical: model.include_grammatical_question, articulation: model.include_articulation)
+        }).map { $0 * 100 }.sorted()
+
+        if scores.count != 0 {
+            let index = Int(Double(scores.count) / 2.0)
+
+            generator_settings += "<td>\(NSString(format: "%.1f", scores[index])) %</td>\n"
+        } else {
+            generator_settings += "<td>No data</td>\n"
+        }
+
+
+        return generator_settings
+    }
+
+}

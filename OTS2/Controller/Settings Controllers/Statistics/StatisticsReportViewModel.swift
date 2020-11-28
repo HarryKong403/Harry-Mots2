@@ -42,7 +42,9 @@ import Combine
             "userDefault.standard.include_male": true,
             "userDefault.standard.include_female": true,
             "userDefault.standard.include_other": true
+//            "userDefault.standard.graph_selected": [String]()
         ])
+   
     }
     
     @Published var span = Span.all
@@ -196,13 +198,10 @@ import Combine
         }
     }
     
-   
-    @Published var graph_generation = GraphTitleViewModel()
+    @Published var graphList = [Bool](repeating: false, count: GraphList.allCases.count)
    
    
     var data: [ScreeningData]? = nil
-    
-   
     
     func getData() -> [ScreeningData] {
         if let data = data {
@@ -211,6 +210,8 @@ import Combine
             return fetchFromCoreData()!
         }
     }
+    
+
     
     private func fetchFromCoreData() -> [ScreeningData]? {
         
@@ -224,6 +225,32 @@ import Combine
 
         var predicates = [NSPredicate]()
         var p = NSPredicate(value: true)
+        
+//        @NSManaged public var accuracy_for_category: Dictionary<Int, Double>
+//        @NSManaged public var articulation_question_excluded: NSNumber
+//        @NSManaged public var articulation_question_only: NSNumber
+//        @NSManaged public var comprehension: NSNumber
+//        @NSManaged public var elapsed_time: NSNumber
+//        @NSManaged public var elapsed_time_dic: Dictionary<String, Int>
+////        @NSManaged public var enthnicity: String
+//        @NSManaged public var family_name: String
+//        @NSManaged public var gender: String
+//        @NSManaged public var grammatical_question_excluded: NSNumber
+//        @NSManaged public var hearing_result: String
+//        @NSManaged public var hearing_test_date: Date
+//        @NSManaged public var id: String
+//        @NSManaged public var intelligibility: NSNumber
+//        @NSManaged public var last_read_question_id: NSNumber
+//        @NSManaged public var num_of_prompt_shown: Dictionary<Int, Int>
+////        @NSManaged public var problem_solving: NSNumber
+//        @NSManaged public var removed_categories_id: Set<Int>
+//        @NSManaged public var student_name: String
+//        @NSManaged public var target_age: NSNumber
+//        @NSManaged public var time_limit: NSNumber
+////        @NSManaged public var vision_result: String
+//        @NSManaged public var vision_test_date: Date
+//        @NSManaged public var answers: NSSet
+
 
         p = predicateDate(attribute: "screening_date", criterion: search_all_time_period, from: begin_time_period, to: end_time_period)
         predicates.append(p)
@@ -249,7 +276,7 @@ import Combine
         p = stringPredicate(attribute: "native_language", criterion: search_all_native_language, strings: native_languages)
         predicates.append(p)
 
-        p = stringPredicate(attribute: "ethnicity", criterion: search_all_ethnicities, strings: ethnicities)
+        p = stringPredicate(attribute: "enthnicity", criterion: search_all_ethnicities, strings: ethnicities)
         predicates.append(p)
 
         let players = try! context.fetch(fetchRequest) as! [ScreeningData]

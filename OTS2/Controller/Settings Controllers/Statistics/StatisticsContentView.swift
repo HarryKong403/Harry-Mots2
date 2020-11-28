@@ -47,37 +47,7 @@ struct StatisticsContentView: View {
     @State private var femaleState = false
     @State private var otherGenderState = false
     @State private var studentNameState = ""
-    @State private var graphState =  [
-        GraphList(title: "Graph 1. Average Completion Time by Age", status: true),
-        GraphList(title: "Graph 2. Average Completion Time by Category", status: true),
-        GraphList(title: "Graph 3. Average Comprehension Level by Age", status: true),
-        GraphList(title: "Graph 4. Average Comprehension Level by Ethnicity", status: true),
-        GraphList(title: "Graph 5. Average Comprehension Level by Gender", status: true),
-        GraphList(title: "Graph 6. Average Comprehension Level by Native Language", status: true),
-        GraphList(title: "Graph 7. Average Intelligibility Level by Age", status: true),
-        GraphList(title: "Graph 8. Average Intelligibility Level by Ethnicity", status: true),
-        GraphList(title: "Graph 9. Average Intelligibility Level by Gender", status: true),
-        GraphList(title: "Graph 10. Average Intelligibility Level by Native Language", status: true),
-        GraphList(title: "Graph 11. Average Problem Solving Level by Age", status: true),
-        GraphList(title: "Graph 12. Average Problem Solving Level by Ethnicity", status: true),
-        GraphList(title: "Graph 13. Average Problem Solving Level by Gender", status: true),
-        GraphList(title: "Graph 14. Average Problem Solving Level by Native Language", status: true),
-        GraphList(title: "Graph 15. Average Scores by Age", status: true),
-        GraphList(title: "Graph 16. Average Scores by Category", status: true),
-        GraphList(title: "Graph 17. Average Scores by Ethnicity", status: true),
-        GraphList(title: "Graph 18. Average Scores by Gender", status: true),
-        GraphList(title: "Graph 19. Average Scores by Grade", status: true),
-        GraphList(title: "Graph 20. Average Scores by Native Language", status: true),
-        GraphList(title: "Graph 21. Average Scores per by Location", status: true),
-        GraphList(title: "Graph 22. Number of Children per Age", status: true),
-        GraphList(title: "Graph 23. Number of Screenings per Grade", status: true),
-        GraphList(title: "Graph 24. Number of Screenings per Location", status: true),
-        GraphList(title: "Graph 25. Number of Screenings per Selected Time Period", status: true),
-        GraphList(title: "Graph 26. Number of Screenings per Ethnicity", status: true),
-        GraphList(title: "Graph 27. Number of Screenings per Native Language", status: true)
-        
-    ]
-//    @State private var weekDayPick = WeekDayPickerViewModel()
+    @State var graphList = [Bool](repeating: false, count: GraphList.allCases.count)
    
     var body: some View {
         Group {
@@ -283,43 +253,48 @@ struct StatisticsContentView: View {
                 
                 // Graph Generation
                 Section(header: Text("graph generation".uppercased())) {
-                    ForEach(0 ..< graphState.count, id: \.self) { index in
-                        
-                        CategoriesView(category: graphState[index].title, status: $graphState[index].status)
-            
+                    List {
+                        ForEach(0 ..< graphList.count, id: \.self) { i in
+                            Toggle(isOn: self.$graphList[i], label: {
+                                Text( "\(i + 1): " + GraphList.allCases[i].rawValue)
+                                    .font(.system(size: 12))
+                            })
+                            .toggleStyle(CheckmarkToggleStyle())
+                        }
                     }
-                   
+                    
                 }
             }
         }
-        .onAppear() {
-            self.receptiveState = statisticsVM.include_receptive_expressive_language
-            self.grammaticalState = statisticsVM.include_grammatical_question
-            self.articulationState = statisticsVM.include_articulation
-            self.clinicianNameState = statisticsVM.search_all_clinicians_names
-            self.clinicianNameStateList = statisticsVM.clinician_names
-            
-            self.timePeriodState = statisticsVM.search_all_time_period
-            self.startDateState = statisticsVM.begin_time_period
-            self.endDateState = statisticsVM.end_time_period
-            self.allNamesState = statisticsVM.search_all_name
-            self.allNameStateList = statisticsVM.names
-            self.locationState = statisticsVM.search_all_locations
-            self.nameLocationsState = statisticsVM.locations
-            self.teacherNameState = statisticsVM.search_all_teacher_names
-            self.teachersNameList = statisticsVM.teacher_names
-            self.ethnicityState = statisticsVM.search_all_ethnicities
-            self.ethnicityListState = statisticsVM.ethnicities
-            self.gradeState = statisticsVM.search_all_grades
-            self.allGradeState = statisticsVM.grades
-            self.otherGenderState = statisticsVM.include_other
-            self.maleState = statisticsVM.include_male
-            self.femaleState = statisticsVM.include_female
-            self.toggleState = statisticsVM.search_all_native_language
-            self.nativeLanguageState = statisticsVM.native_languages
-           
-            //            self.graphState = statisticsVM.graph_generation
         }
+//        .onAppear() {
+//            self.receptiveState = statisticsVM.include_receptive_expressive_language
+//            self.grammaticalState = statisticsVM.include_grammatical_question
+//            self.articulationState = statisticsVM.include_articulation
+//            self.clinicianNameState = statisticsVM.search_all_clinicians_names
+//            self.clinicianNameStateList = statisticsVM.clinician_names
+//            
+//            self.timePeriodState = statisticsVM.search_all_time_period
+//            self.startDateState = statisticsVM.begin_time_period
+//            self.endDateState = statisticsVM.end_time_period
+//            self.allNamesState = statisticsVM.search_all_name
+//            self.allNameStateList = statisticsVM.names
+//            self.locationState = statisticsVM.search_all_locations
+////            self.nameLocationsState = statisticsVM.locations
+//            self.teacherNameState = statisticsVM.search_all_teacher_names
+//            self.teachersNameList = statisticsVM.teacher_names
+//            self.ethnicityState = statisticsVM.search_all_ethnicities
+//            self.ethnicityListState = statisticsVM.ethnicities
+//            self.gradeState = statisticsVM.search_all_grades
+//            self.allGradeState = statisticsVM.grades
+//            self.otherGenderState = statisticsVM.include_other
+//            self.maleState = statisticsVM.include_male
+//            self.femaleState = statisticsVM.include_female
+//            self.toggleState = statisticsVM.search_all_native_language
+//            self.nativeLanguageState = statisticsVM.native_languages
+//            self.graphSelected = statisticsVM.graphSelected
+//
+//        }
             Button {
                 
                 self.statisticsVM.selectedSpan = self.selectedSpan
@@ -348,6 +323,7 @@ struct StatisticsContentView: View {
                 self.statisticsVM.include_other = self.otherGenderState
                 self.statisticsVM.include_days = self.selectionDays
                 self.statisticsVM.weekDayNames = self.weekDaysName
+                self.statisticsVM.graphList = self.graphList
                 
             } label: {
                 VStack {
@@ -363,7 +339,6 @@ struct StatisticsContentView: View {
         }
     }
 
-}
 
 
 struct StatisticsContentView_Previews: PreviewProvider {
@@ -371,6 +346,7 @@ struct StatisticsContentView_Previews: PreviewProvider {
         StatisticsContentView().environmentObject(StatisticsReportViewModel())
     }
 }
+
 
 struct CategoriesView: View {
     
@@ -421,7 +397,8 @@ struct MultipleSelectionRowWeekDay: View {
     
     var body: some View {
         HStack {
-        Text(self.title)
+            Text(self.title)
+            Spacer()
             Button(action: self.action) {
                 if self.isSelected {
                     Image(systemName: "checkmark")
@@ -433,68 +410,53 @@ struct MultipleSelectionRowWeekDay: View {
 }
 
 
-
-struct GraphList: Identifiable {
-    var id = UUID()
-    var title: String
-    var status: Bool
+enum GraphList: String, CaseIterable, Hashable {
+    
+    case nspl = "Number of Screenings per Location"
+    case asl = "Average Scores per Location"
+    case nsg = "Number of Screenings per Grade"
+    case asc = "Average Scores by Category"
+    case nca = "Number of Children per Age"
+    case asa = "Average Scores by Age"
+    case nsstp = "Number of Screenings per Selected Time Period"
+    case actc = "Average Completion Time by Category"
+    case acta = "Average Completion Time by Age"
+    case aila = "Average Intelligibility Level by Age"
+    case ailna = "Average Intelligibility Level by Native Language"
+    case apslnl = "Average Problem Solving Level by Native Language"
+    case aslnl = "Average Comprehension Level by Native Language"
+    case aile = "Average Intelligibility Level by Ethnicity"
+    case apsle = "Average Problem Solving Level by Ethnicity"
+    case acle = "Average Comprehension Level by Ethnicity"
+    case apslg = "Average Problem Solving Level by Gender"
+    case aclg = "Average Comprehension Level by Gender"
+    case apsla = "Average Problem Solving Level by Age"
+    case acla = "Average Comprehension Level by Age"
+    case ase = "Average Scores by Ethnicity"
+    case asnl = "Average Scores by Native Language"
+    case asg = "Average Scores by Gender"
+    case ncnl = "Number of children by Native Language"
+    case nce = "Number of children by Ethnicity"
+    case ailg = "Average Intelligibility Level by Gender"
 }
 
-
-
-
-class GraphTitleViewModel {
-    
-    static let graphList = [
-        GraphList(title: "Graph 1. Average Completion Time by Age", status: true),
-        
-        GraphList(title: "Graph 2. Average Completion Time by Category", status: true),
-        
-        GraphList(title: "Graph 3. Average Comprehension Level by Age", status: true),
-        
-        GraphList(title: "Graph 4. Average Comprehension Level by Ethnicity", status: true),
-        GraphList(title: "Graph 5. Average Comprehension Level by Gender", status: true),
-        GraphList(title: "Graph 6. Average Comprehension Level by Native Language", status: true),
-        GraphList(title: "Graph 7. Average Intelligibility Level by Age", status: true),
-        GraphList(title: "Graph 8. Average Intelligibility Level by Ethnicity", status: true),
-        GraphList(title: "Graph 9. Average Intelligibility Level by Gender", status: true),
-        GraphList(title: "Graph 10. Average Intelligibility Level by Native Language", status: true),
-        GraphList(title: "Graph 11. Average Problem Solving Level by Age", status: true),
-        GraphList(title: "Graph 12. Average Problem Solving Level by Ethnicity", status: true),
-        GraphList(title: "Graph 13. Average Problem Solving Level by Gender", status: true),
-        GraphList(title: "Graph 14. Average Problem Solving Level by Native Language", status: true),
-        GraphList(title: "Graph 15. Average Scores by Age", status: true),
-        GraphList(title: "Graph 16. Average Scores by Category", status: true),
-        GraphList(title: "Graph 17. Average Scores by Ethnicity", status: true),
-        GraphList(title: "Graph 18. Average Scores by Gender", status: true),
-        GraphList(title: "Graph 19. Average Scores by Grade", status: true),
-        GraphList(title: "Graph 20. Average Scores by Native Language", status: true),
-        GraphList(title: "Graph 21. Average Scores per by Location", status: true),
-        GraphList(title: "Graph 22. Number of Children per Age", status: true),
-        GraphList(title: "Graph 23. Number of Screenings per Grade", status: true),
-        GraphList(title: "Graph 24. Number of Screenings per Location", status: true),
-        GraphList(title: "Graph 25. Number of Screenings per Selected Time Period", status: true),
-        GraphList(title: "Graph 26. Number of Screenings per Ethnicity", status: true),
-        GraphList(title: "Graph 27. Number of Screenings per Native Language", status: true)
-        
-    ]
-    
-    static var original = graphList
-    
-    static func getPlaceHolder() -> String {
-        var graph_No = ""
-        for graph in original {
-            for _ in graph.title {
-                graph_No += graph.title.number
+struct CheckmarkToggleStyle: ToggleStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack {
+            Button(action: {
+                withAnimation {
+                    configuration.$isOn.wrappedValue.toggle()
+                }
+            }) {
+                HStack {
+                    configuration.label.foregroundColor(.primary)
+                    Spacer()
+                    if configuration.isOn {
+                        Image(systemName: "checkmark").foregroundColor(.primary)
+                    }
+                }
             }
         }
-        return graph_No
     }
-    
 }
 
-extension String {
-    var number: String {
-        return filter { "0"..."9" ~= $0 }
-    }
-}
