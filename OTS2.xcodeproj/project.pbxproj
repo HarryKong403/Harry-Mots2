@@ -81,6 +81,7 @@
 		8B77C818250ADD1C0067F649 /* InfoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B77C817250ADD1C0067F649 /* InfoViewController.swift */; };
 		8B77C829250AED720067F649 /* Info.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B77C827250AED720067F649 /* Info.storyboard */; };
 		8B77F46A2517F66F00AECF05 /* DateExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B77F4692517F66F00AECF05 /* DateExtension.swift */; };
+		8B78C7E6257570AA00B4D272 /* ProfileContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B78C7E5257570AA00B4D272 /* ProfileContentView.swift */; };
 		8B7A4135256C39000097A288 /* SettingsVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7A4134256C39000097A288 /* SettingsVC.swift */; };
 		8B7A4139256C39840097A288 /* SettingsCV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7A4138256C39840097A288 /* SettingsCV.swift */; };
 		8B7A4163256C73440097A288 /* SettingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7A4162256C73440097A288 /* SettingStore.swift */; };
@@ -239,6 +240,7 @@
 		8B77C817250ADD1C0067F649 /* InfoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoViewController.swift; sourceTree = "<group>"; };
 		8B77C828250AED720067F649 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Info.storyboard; sourceTree = "<group>"; };
 		8B77F4692517F66F00AECF05 /* DateExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateExtension.swift; sourceTree = "<group>"; };
+		8B78C7E5257570AA00B4D272 /* ProfileContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileContentView.swift; sourceTree = "<group>"; };
 		8B7A4134256C39000097A288 /* SettingsVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsVC.swift; sourceTree = "<group>"; };
 		8B7A4138256C39840097A288 /* SettingsCV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsCV.swift; sourceTree = "<group>"; };
 		8B7A4162256C73440097A288 /* SettingStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingStore.swift; sourceTree = "<group>"; };
@@ -470,6 +472,7 @@
 				8B981817253805EA009F2C8B /* CategorySelectionVC.swift */,
 				8B80E350251E76700052E2FF /* MainScreenTabBarController.swift */,
 				8B80E355251EB2590052E2FF /* ProfileTableViewController.swift */,
+				8B78C7E5257570AA00B4D272 /* ProfileContentView.swift */,
 				8B80E358251EC0350052E2FF /* OverviewController.swift */,
 				8B80E35E251EC0C00052E2FF /* AudioListTableViewController.swift */,
 				8B74C5A625423D2500E6530B /* Result */,
@@ -856,6 +859,7 @@
 				8B74C5A925423E9D00E6530B /* ResultVC + BarChart.swift in Sources */,
 				8B981818253805EA009F2C8B /* CategorySelectionVC.swift in Sources */,
 				8B6AE52D25311DBC0003B2A4 /* Question6VC.swift in Sources */,
+				8B78C7E6257570AA00B4D272 /* ProfileContentView.swift in Sources */,
 				8B80E359251EC0350052E2FF /* OverviewController.swift in Sources */,
 				8B567A1F257196CC0001E631 /* GraphTitles.swift in Sources */,
 				8B74C5AC25423F5400E6530B /* ResultVC + ChartsDelegate.swift in Sources */,
