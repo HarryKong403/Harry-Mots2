@@ -15,7 +15,14 @@ struct ProfileContentView: View {
     @State private var child_lastname = ""
     @State private var gender = Gender.all
     @State private var genderSelected = 0
+    @State private var child_birthDate = Date()
+    @State private var child_age = Date()
+    @State private var languages = NativeLanguage.all
+    @State private var select_Language = 0
+    @State private var ethnicity = Ethnicity.all
+    @State private var select_ethnicity = 0
     
+   
     var dateFormatter: DateFormatter = {
         let dateFormatter = DateFormatter()
         dateFormatter.dateStyle = .medium
@@ -27,9 +34,8 @@ struct ProfileContentView: View {
             
             Section(header: Text("child's profile".uppercased())) {
                 VStack {
-                    DatePicker(selection: $screenDate, in: ...Date(), displayedComponents: .date) {
-                        Text("Screening Date")
-                    }
+                    DatePicker("Screening Date", selection: $screenDate, displayedComponents: .date)
+                    
                     TextFieldInputData(title: "Child's First Name", inputTextField: $child_firstname, spacing: 435, textForTextField: "Enter Child's first name")
                     TextFieldInputData(title: "Child's Last Name", inputTextField: $child_lastname, spacing: 435, textForTextField: "Enter Child's Last Name")
                     
@@ -44,7 +50,29 @@ struct ProfileContentView: View {
                     }
                 }
             }
+            
+            DatePicker("Child's Birthday", selection: $child_birthDate, displayedComponents: .date)
+            
+            
+            DatePicker("Child's Age", selection: $child_age, displayedComponents: .date)
+            
+            HStack {
+                Picker("Native Language", selection: $select_Language) {
+                    ForEach(0 ..< languages.count) {
+                        Text(self.languages[$0])
+                    }
+                }
+            }
+            
+            HStack {
+                Picker("Child's Ethnicity", selection: $select_ethnicity) {
+                    ForEach(0 ..< ethnicity.count) {
+                        Text(self.ethnicity[$0])
+                    }
+                }
+            }
         }
+        
     }
 }
 
@@ -86,6 +114,96 @@ struct TextFieldInputData: View {
             Text(title)
             Spacer(minLength: spacing)
             TextField(textForTextField, text: $inputTextField)
+        }
+    }
+}
+
+enum NativeLanguage: Int, CaseIterable, Identifiable {
+    case arabic, armenian, bengali, bulgarian, cherokee, chineseC, chineseS, chineseT, chineseTa, czech, danish, dutch, english, estonian, finnish, french, german, greek, gujarati, hebrew, hindi, hmong, hungarian, ilocano, persian, other
+    
+    static let all = NativeLanguage.allCases.map({$0.name})
+}
+
+enum Ethnicity: Int, CaseIterable, Identifiable {
+    case aborigine, african, africanS, alaska, asian, asianE, asianS, asianSA, belizean, european, hispanic, louisiana, melungeon, mestizos, middleEast, middleEastN, middleEastW, mulatto, multiracial, metis, nativeAmerican, other
+    static let all = Ethnicity.allCases.map { $0.name }
+}
+
+extension Ethnicity {
+    var id: UUID {
+        return UUID()
+    }
+    
+    var name: String {
+        switch self {
+        case .aborigine: return "Aborigine"
+        case .african: return "African"
+        case .africanS: return "African - South African"
+        case .alaska: return "Alaska Native"
+        case .asian: return "Asian - Central Asian"
+        case .asianE: return "Asian - East Asian"
+        case .asianS: return "Asian - South Asian"
+        case .asianSA: return "Asian - Southeast Asian"
+        case .belizean: return "Belizean"
+        case .european: return "European"
+        case .hispanic: return "Hispanic"
+        case .louisiana: return "Louisiana"
+        case .melungeon: return "Melungeon"
+        case .mestizos: return "Mestizos"
+        case .middleEast: return "MiddleEast"
+        case .middleEastN: return "MiddleEastern - North African"
+        case .middleEastW: return "MiddleEastern - Western Asian"
+        case .mulatto: return "Mulatto"
+        case .multiracial: return "Multiracial"
+        case .metis: return "Metis"
+        case .nativeAmerican: return "Native American"
+        case .other: return "Other"
+        }
+    }
+}
+
+extension Calendar {
+    var month: String {
+        return self.month
+    }
+    var year: String {
+        return self.year
+    }
+}
+
+extension NativeLanguage {
+    var id: UUID {
+        return UUID()
+    }
+    
+    var name: String {
+        switch self {
+        case .arabic: return "Arabic"
+        case .armenian: return "Armenian"
+        case .bengali: return "Bengali"
+        case .bulgarian: return "Bulgarian"
+        case .cherokee: return "Cherokee"
+        case .chineseC: return "Chinese - Cantonese"
+        case .chineseS: return "Chinese - Standard Mandarin"
+        case .chineseT: return "Chinese - Taishanese"
+        case .chineseTa: return "Chinese - Taiwanese"
+        case .czech: return "Czech"
+        case .danish: return "Danish"
+        case .dutch: return "Dutch"
+        case .english: return "English"
+        case .estonian: return "Estonian"
+        case .finnish: return "Finnish"
+        case .french: return "French"
+        case .german: return "German"
+        case .greek: return "Greek"
+        case .gujarati: return "Gujarati"
+        case .hebrew: return "Hebrew"
+        case .hindi: return "Hindi"
+        case .hmong: return "Hmong"
+        case .hungarian: return "Hungarian"
+        case .ilocano: return "Ilocano"
+        case .persian: return "Persian"
+        case .other: return "Other"
         }
     }
 }
