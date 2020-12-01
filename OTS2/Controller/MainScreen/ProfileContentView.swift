@@ -21,6 +21,15 @@ struct ProfileContentView: View {
     @State private var select_Language = 0
     @State private var ethnicity = Ethnicity.all
     @State private var select_ethnicity = 0
+    @State private var clinician_name = ""
+    @State private var teachers_name = ""
+    @State private var screen_location = ""
+    @State private var grade = ""
+    @State private var test = Test.all
+    @State private var test_passed_selected = 0
+    @State private var vision_test_Date = Date()
+    @State private var hearing_test_Date = Date()
+    @State private var test_failed_selected = 0
     
    
     var dateFormatter: DateFormatter = {
@@ -71,6 +80,40 @@ struct ProfileContentView: View {
                     }
                 }
             }
+            
+            Section(header: Text("test environment".uppercased())) {
+                
+                TextFieldInputData(title: "Clinician's Name", inputTextField: $clinician_name, spacing: 435, textForTextField: "Enter first and last name")
+                TextFieldInputData(title: "Teacher's Name", inputTextField: $teachers_name, spacing: 435, textForTextField: "Enter first and last name")
+                TextFieldInputData(title: "Screening Location", inputTextField: $screen_location, spacing: 374, textForTextField: "Enter screening location here")
+                TextFieldInputData(title: "Grade", inputTextField: $grade, spacing: 340, textForTextField: "Enter child's grade and/or group name/member")
+            }
+            
+            Section(header: Text("related tests".uppercased())) {
+                DatePicker("Vision Test Date", selection: $vision_test_Date, displayedComponents: .date)
+                
+                HStack(spacing: 220) {
+                    Text("Vision Test Passed")
+                    Picker("Vision Test Passed", selection: $test_passed_selected) {
+                        ForEach(0 ..< test.count) {
+                            Text(self.test[$0])
+                        }
+                    }
+                    .pickerStyle(SegmentedPickerStyle())
+                }
+                
+                DatePicker("Hearing Test Date", selection: $hearing_test_Date, displayedComponents: .date)
+                
+                HStack(spacing: 205) {
+                    Text("Hearing Test Passed")
+                    Picker("Vision Test Passed", selection: $test_failed_selected) {
+                        ForEach(0 ..< test.count) {
+                            Text(self.test[$0])
+                        }
+                    }
+                    .pickerStyle(SegmentedPickerStyle())
+                }
+            }
         }
         
     }
@@ -79,6 +122,24 @@ struct ProfileContentView: View {
 struct ProfileContentView_Previews: PreviewProvider {
     static var previews: some View {
         ProfileContentView()
+    }
+}
+
+enum Test: Int, CaseIterable, Identifiable {
+    case failed, passed
+    static let all = Test.allCases.map { $0.name }
+}
+
+extension Test {
+    var id: UUID {
+        return UUID()
+    }
+    
+    var name: String {
+        switch self {
+        case .passed: return "Passed"
+        case .failed: return "Failed"
+        }
     }
 }
 
