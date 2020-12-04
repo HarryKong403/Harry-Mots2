@@ -1,15 +1,16 @@
 {
   "images" : [
     {
+      "filename" : "cereal@3x 2.jpg",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
+      "filename" : "cereal@3x.jpg",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
-      "filename" : "cereal@3x.jpg",
       "idiom" : "universal",
       "scale" : "3x"
     }
