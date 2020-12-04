@@ -306,7 +306,7 @@ class TableDataSourceOfResult: NSObject, UITableViewDataSource {
         var result = ""
         if let info = ScreeningDataManager.instance.currentInfo() {
             print(info)
-            let removedCategory = info.removed_categories_id
+            let removedCategory = info.removed_categories_ID
             for category in removedCategory {
                 result = Database.instance.getDeselectedCategoriesTitle(id: category)
                 print(category)
@@ -321,7 +321,7 @@ class TableDataSourceOfResult: NSObject, UITableViewDataSource {
         var result = ""
         if let info = ScreeningDataManager.instance.currentInfo() {
             print(info)
-            let removedCategory = info.removed_categories_id
+            let removedCategory = info.removed_categories_ID
             for category in removedCategory {
                 result = Database.instance.getDeselectedCategoriesTitle(id: category)
                 print(category)

@@ -64,9 +64,9 @@ class CategorySelectionVC: UITableViewController {
         
         if let info = ScreeningDataManager.instance.new() {
             
-            info.grammatical_question_excluded = !ShowGrammaticalQuestions().value as NSNumber
-            info.articulation_question_excluded = !ShowArticulationQuestions().value as NSNumber
-            info.articulation_question_only = OnlyDoArticulationQuestions().value as NSNumber
+            info.grammatical_question_excluded = !ShowGrammaticalQuestions().value
+            info.articulation_questions_excluded = !ShowArticulationQuestions().value
+            info.articulation_question_only = OnlyDoArticulationQuestions().value
             
             Database.instance.pickupQuestions()
             let questions = Database.instance.getQuestions()
@@ -74,18 +74,18 @@ class CategorySelectionVC: UITableViewController {
             for question in questions {
                 let answer = Answer.create() 
                 
-                answer.id = question.id as NSNumber
+                answer.id = question.id
                 
                 info.addAnswer(answer: answer)
             
                 // This is where the selected age and time limit values are saved
-                info.target_age = Database.instance.target_age as NSNumber
-                info.time_limit = Database.instance.time_limit as NSNumber
+                info.target_age = Database.instance.target_age
+                info.time_limit = Database.instance.time_limit
                 
                 print(info.target_age)
                 print(info.time_limit)
                 
-                info.removed_categories_id = Database.instance.removed_category_id
+                info.removed_categories_ID = Database.instance.removed_category_id
                 ScreeningDataManager.instance.save()
                 
                /* let vc = MainScreenTabBarController()

@@ -12,17 +12,17 @@ import CoreData
 
 
 extension Answer {
-
+    
     @nonobjc public class func fetchRequest() -> NSFetchRequest<Answer> {
         return NSFetchRequest<Answer>(entityName: "Answer")
     }
-
+    
     @NSManaged public var button: Array<Int>
-    @NSManaged public var id: NSNumber
+    @NSManaged public var id: Int
     @NSManaged public var memo: String
     @NSManaged public var result: String
     @NSManaged public var data: ScreeningData
-
+    
 }
 
 extension Answer : Identifiable {

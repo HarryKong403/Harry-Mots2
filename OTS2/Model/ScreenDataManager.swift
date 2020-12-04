@@ -55,19 +55,19 @@ class ScreeningDataManager {
         screeningData.target_age = 0
         
         screeningData.grammatical_question_excluded = false
-        screeningData.articulation_question_excluded = false
+        screeningData.articulation_questions_excluded = false
         screeningData.articulation_question_only = false
         
         screeningData.elapsed_time_dic = Dictionary<String, Int>()
         
-        screeningData.enthnicity = ""
+        screeningData.ethnicity = ""
         screeningData.native_language = ""
         
         screeningData.num_of_prompt_shown = Dictionary<Int, Int>()
         
         screeningData.accuracy_for_category = Dictionary<Int, Double>()
         
-        screeningData.removed_categories_id = Set<Int>()
+        screeningData.removed_categories_ID = Set<Int>()
         
         
         return screeningData
@@ -126,7 +126,7 @@ class ScreeningDataManager {
         info = getData().filter{ $0.id == id }.first!
         if let time_limit = info?.time_limit
         {
-            if !(0 <= Int(truncating: time_limit) && Int(truncating: time_limit) <= 999) {
+            if !(0 <= time_limit && time_limit <= 999) {
                 info?.time_limit = 999
             }
         }

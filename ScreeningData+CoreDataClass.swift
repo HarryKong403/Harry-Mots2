@@ -11,7 +11,7 @@ import UIKit
 import CoreData
 
 
-public class ScreeningData: NSManagedObject {
+public final class ScreeningData: NSManagedObject {
     
     func addAnswer(answer: Answer) {
         let items = self.mutableSetValue(forKey: "answers")
@@ -31,7 +31,7 @@ public class ScreeningData: NSManagedObject {
             return (nil, 0, 0, 0)
         }
         
-        let answers_for_category = answer_set.filter{ question_ids.contains(Int(truncating: $0.id)) }
+        let answers_for_category = answer_set.filter { question_ids.contains($0.id) }
         
         answers_for_category.forEach {
             switch($0.result) {
@@ -168,7 +168,7 @@ public class ScreeningData: NSManagedObject {
             return nil
         }
         
-        let aws = Array(answers as! Set<Answer>).filter{ ids.contains(Int(truncating: $0.id)) }
+        let aws = Array(answers as! Set<Answer>).filter{ ids.contains($0.id) }
         
         for answer in aws {
             if answer.result == "Passed" {
@@ -270,7 +270,7 @@ public class ScreeningData: NSManagedObject {
     func find_answer_by_question_id(id: Int) -> Answer? {
         
         let answer_set = answers as! Set<Answer>
-        let array = answer_set.filter{ Int(truncating: $0.id) == id }
+        let array = answer_set.filter{ $0.id == id }
         let first_element = array.first
         
         if let answer = first_element

@@ -31,14 +31,14 @@ extension ResultViewController {
         return name
     }
     
-    func judge(value: NSNumber) -> String {
+    func judge(value: Int) -> String {
         
         let poor: Range<Int> = 1 ..< 4
         let fair: Range<Int> = 0 ..< 6
         let good: Range<Int> = 6 ..< 9
         let excellent: Range<Int> = 9 ..< 11
         
-        switch value.intValue {
+        switch value {
         case 0:
             return "was not rated"
 
@@ -65,9 +65,9 @@ extension ResultViewController {
             if info.comprehension == -1 || info.problem_solving == -1 || info.intelligibility == -1 {
                 
                 // initialize the slider control location on slider bar
-                info.comprehension = 5.0
-                info.problem_solving = 5.0
-                info.intelligibility = 5.0
+                info.comprehension = 5
+                info.problem_solving = 5
+                info.intelligibility = 5
 
                 showIntelligibility()
             }
@@ -131,7 +131,7 @@ extension ResultViewController {
             }
             
             var ex = ""
-            if info.articulation_question_excluded == true {
+            if info.articulation_questions_excluded == true {
                 if info.grammatical_question_excluded == true {
                     // articulation & grammar excluded.
                     ex = "Comprehension type questions were included in this screening and Grammatical and Articulation type questions were not included."
