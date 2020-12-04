@@ -537,7 +537,7 @@ extension StatisticsReportComposer {
                 }
                 
                 for answer in answer_set {
-                    let question_id = answer.id as! Int
+                    let question_id = answer.id
                     
                     if let category = categoryNameTable[question_id] {
                         if let elapsed_time = each.elapsed_time_dic[category.category_name] {
@@ -671,7 +671,7 @@ extension StatisticsReportComposer {
             var count = 0
 
             for each in dic[key]! {
-                let intelligibility = each.intelligibility as! Int
+                let intelligibility = each.intelligibility
                 if 1 <= intelligibility && intelligibility <= 10 {
                     sum += intelligibility
                     count += 1
@@ -730,7 +730,7 @@ extension StatisticsReportComposer {
             keys.append(key)
 
             for each in dic[key]! {
-                let intelligibility = each.intelligibility as! Int
+                let intelligibility = each.intelligibility
                 if 1 <= intelligibility && intelligibility <= 10 {
                     sum += intelligibility
                     count += 1
@@ -789,7 +789,7 @@ extension StatisticsReportComposer {
             keys.append(key)
 
             for each in dic[key]! {
-                let problem_solving = each.problem_solving as! Int
+                let problem_solving = each.problem_solving
                 if 1 <= problem_solving && problem_solving <= 10 {
                     sum += problem_solving
                     count += 1
@@ -844,7 +844,7 @@ extension StatisticsReportComposer {
             keys.append(key)
 
             for each in dic[key]! {
-                let comprehension = each.comprehension as! Int
+                let comprehension = each.comprehension
                 if 1 <= comprehension && comprehension <= 10 {
                     sum += comprehension
                     count += 1
@@ -899,7 +899,7 @@ extension StatisticsReportComposer {
             keys.append(key)
 
             for each in dic[key]! {
-                let problem_solving = each.problem_solving as! Int
+                let problem_solving = each.problem_solving
                 if 1 <= problem_solving && problem_solving <= 10 {
                     sum += problem_solving
                     count += 1
@@ -954,7 +954,7 @@ extension StatisticsReportComposer {
             keys.append(key)
 
             for each in dic[key]! {
-                let comprehension = each.comprehension as! Int
+                let comprehension = each.comprehension
                 if 1 <= comprehension && comprehension <= 10 {
                     sum += comprehension
                     count += 1
@@ -1010,7 +1010,7 @@ extension StatisticsReportComposer {
             var count = 0
             
             for each in dic[key]! {
-                let problem_solving = each.problem_solving as! Int
+                let problem_solving = each.problem_solving
                 if 1 <= problem_solving && problem_solving <= 10 {
                     sum += problem_solving
                     count += 1
@@ -1069,7 +1069,7 @@ extension StatisticsReportComposer {
             var count = 0
             
             for each in dic[key]! {
-                let comprehension = each.comprehension as! Int
+                let comprehension = each.comprehension
                 if 1 <= comprehension && comprehension <= 10 {
                     sum += comprehension
                     count += 1
@@ -1128,7 +1128,7 @@ extension StatisticsReportComposer {
             keys.append(key)
             
             for each in dic[key]! {
-                let intelligibility = each.intelligibility as! Int
+                let intelligibility = each.intelligibility
                 if 1 <= intelligibility && intelligibility <= 10 {
                     sum += intelligibility
                     count += 1
@@ -1163,7 +1163,7 @@ extension StatisticsReportComposer {
 
         for each in getData(model: model) {
 
-            let native_language = each.enthnicity
+            let native_language = each.ethnicity
 
             if dic[native_language] == nil {
                 dic[native_language] = [ScreeningData]()
@@ -1182,7 +1182,7 @@ extension StatisticsReportComposer {
             keys.append(key)
 
             for each in dic[key]! {
-                let intelligibility = each.intelligibility as! Int
+                let intelligibility = each.intelligibility
                 if 1 <= intelligibility && intelligibility <= 10 {
                     sum += intelligibility
                     count += 1
@@ -1222,7 +1222,7 @@ extension StatisticsReportComposer {
 
         for each in getData(model: model) {
 
-            let age_string = each.enthnicity
+            let age_string = each.ethnicity
 
             if dic[age_string] == nil {
                 dic[age_string] = [ScreeningData]()
@@ -1241,7 +1241,7 @@ extension StatisticsReportComposer {
             keys.append(key)
 
             for each in dic[key]! {
-                let problem_solving = each.problem_solving as! Int
+                let problem_solving = each.problem_solving
                 if 1 <= problem_solving && problem_solving <= 10 {
                     sum += problem_solving
                     count += 1
@@ -1277,7 +1277,7 @@ extension StatisticsReportComposer {
 
         for each in getData(model: model) {
 
-            let native_language = each.enthnicity
+            let native_language = each.ethnicity
 
             if dic[native_language] == nil {
                 dic[native_language] = [ScreeningData]()
@@ -1296,7 +1296,7 @@ extension StatisticsReportComposer {
             keys.append(key)
 
             for each in dic[key]! {
-                let comprehension = each.comprehension as! Int
+                let comprehension = each.comprehension
                 if 1 <= comprehension && comprehension <= 10 {
                     sum += comprehension
                     count += 1
@@ -1331,7 +1331,7 @@ extension StatisticsReportComposer {
 
         for each in getData(model: model) {
 
-            let age_string = each.enthnicity
+            let age_string = each.ethnicity
 
             if dic[age_string] == nil {
                 dic[age_string] = [ScreeningData]()

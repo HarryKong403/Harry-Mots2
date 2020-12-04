@@ -11,21 +11,21 @@ import UIKit
 import CoreData
 
 
-public class Answer: NSManagedObject {
+public final class Answer: NSManagedObject {
     
     static func create() -> Answer {
         
-           let appDelegate = UIApplication.shared.delegate as! AppDelegate
-            
-            let answer = Answer(context: appDelegate.persistentContainer.viewContext)
-            
-            answer.id = 0
-            answer.memo = ""
-            answer.result = "unanswered"
-            answer.button = [Int]()
-            
-            return answer
-       
+        let appDelegate = UIApplication.shared.delegate as! AppDelegate
+        
+        let answer = Answer(context: appDelegate.persistentContainer.viewContext)
+        
+        answer.id = 0
+        answer.memo = ""
+        answer.result = "unanswered"
+        answer.button = [Int]()
+        
+        return answer
+        
     }
     
 
