@@ -9,6 +9,7 @@
 import UIKit
 import CoreData
 import Foundation
+import SwiftUI
 
 enum sortBy: String {
     case dates = "screening_date"
@@ -55,7 +56,7 @@ class ScreeningDataManager {
         screeningData.target_age = 0
         
         screeningData.grammatical_question_excluded = false
-        screeningData.articulation_questions_excluded = false
+        screeningData.articulation_question_excluded = false
         screeningData.articulation_question_only = false
         
         screeningData.elapsed_time_dic = Dictionary<String, Int>()
@@ -69,6 +70,7 @@ class ScreeningDataManager {
         
         screeningData.removed_categories_ID = Set<Int>()
         
+        save()
         
         return screeningData
     }

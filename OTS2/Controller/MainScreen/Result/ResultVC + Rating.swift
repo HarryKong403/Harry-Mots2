@@ -131,7 +131,7 @@ extension ResultViewController {
             }
             
             var ex = ""
-            if info.articulation_questions_excluded == true {
+            if info.articulation_question_excluded == true {
                 if info.grammatical_question_excluded == true {
                     // articulation & grammar excluded.
                     ex = "Comprehension type questions were included in this screening and Grammatical and Articulation type questions were not included."

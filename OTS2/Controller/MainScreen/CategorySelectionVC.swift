@@ -65,7 +65,7 @@ class CategorySelectionVC: UITableViewController {
         if let info = ScreeningDataManager.instance.new() {
             
             info.grammatical_question_excluded = !ShowGrammaticalQuestions().value
-            info.articulation_questions_excluded = !ShowArticulationQuestions().value
+            info.articulation_question_excluded = !ShowArticulationQuestions().value
             info.articulation_question_only = OnlyDoArticulationQuestions().value
             
             Database.instance.pickupQuestions()
