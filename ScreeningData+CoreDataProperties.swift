@@ -41,7 +41,7 @@ extension ScreeningData {
     @NSManaged var answers: NSSet
     
     @NSManaged var grammatical_question_excluded: Bool
-    @NSManaged var articulation_questions_excluded: Bool
+    @NSManaged var articulation_question_excluded: Bool
     @NSManaged var articulation_question_only: Bool
 
     @NSManaged var elapsed_time_dic: Dictionary<String, Int>
