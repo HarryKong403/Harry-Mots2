@@ -1,21 +1,23 @@
 {
   "images" : [
     {
+      "filename" : "AudioList(unselected)@3x 2.png",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
+      "filename" : "AudioList(unselected)@3x 3.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
-      "idiom" : "universal",
       "filename" : "AudioList(unselected)@3x.png",
+      "idiom" : "universal",
       "scale" : "3x"
     }
   ],
   "info" : {
-    "version" : 1,
-    "author" : "xcode"
+    "author" : "xcode",
+    "version" : 1
   }
 }

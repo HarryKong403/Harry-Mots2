@@ -1,21 +1,23 @@
 {
   "images" : [
     {
-      "idiom" : "universal",
       "filename" : "502_bird.jpg",
+      "idiom" : "universal",
       "scale" : "1x"
     },
     {
+      "filename" : "502_bird 2.jpg",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
+      "filename" : "502_bird 3.jpg",
       "idiom" : "universal",
       "scale" : "3x"
     }
   ],
   "info" : {
-    "version" : 1,
-    "author" : "xcode"
+    "author" : "xcode",
+    "version" : 1
   }
 }

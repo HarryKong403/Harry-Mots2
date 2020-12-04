@@ -1,21 +1,23 @@
 {
   "images" : [
     {
-      "idiom" : "universal",
       "filename" : "504_fork.jpg",
+      "idiom" : "universal",
       "scale" : "1x"
     },
     {
+      "filename" : "504_fork 2.jpg",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
+      "filename" : "504_fork 3.jpg",
       "idiom" : "universal",
       "scale" : "3x"
     }
   ],
   "info" : {
-    "version" : 1,
-    "author" : "xcode"
+    "author" : "xcode",
+    "version" : 1
   }
 }

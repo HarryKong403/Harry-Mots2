@@ -1,11 +1,12 @@
 {
   "images" : [
     {
-      "idiom" : "universal",
       "filename" : "2519_see.jpg",
+      "idiom" : "universal",
       "scale" : "1x"
     },
     {
+      "filename" : "2519_see 2.jpg",
       "idiom" : "universal",
       "scale" : "2x"
     },
@@ -15,7 +16,7 @@
     }
   ],
   "info" : {
-    "version" : 1,
-    "author" : "xcode"
+    "author" : "xcode",
+    "version" : 1
   }
 }
