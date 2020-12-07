@@ -11,7 +11,12 @@ import Combine
 import CoreData
 
 struct SettingsCV: View {
+<<<<<<< HEAD
  
+=======
+    
+    @Environment(\.presentationMode) var mode
+>>>>>>> swiftUI
     
     @State private var is_speech_Enabled = true
     @State private var speed_Slider: Float = 0.0
@@ -32,7 +37,11 @@ struct SettingsCV: View {
     
     
     var body: some View {
+<<<<<<< HEAD
         
+=======
+    
+>>>>>>> swiftUI
         Form {
             
             // section 1.
@@ -195,9 +204,12 @@ struct SettingsCV: View {
             }
             
         }
+<<<<<<< HEAD
         
         
         
+=======
+>>>>>>> swiftUI
     }
 }
 
