@@ -14,11 +14,11 @@ struct SettingsCV: View {
     @Environment(\.presentationMode) var mode
     
     @State private var is_speech_Enabled = true
-    @State private var speed_Slider = 0.0
+    @State private var speed_Slider: Float = 0.0
     @State private var is_Slider_editing = false
-    @State private var pitch_Slider = 0.0
+    @State private var pitch_Slider: Float = 0.0
     @State private var is_Pitch_Slider_editing = false
-    @State private var volume_Slider = 0.0
+    @State private var volume_Slider: Float = 0.0
     @State private var is_volume_Slider_editing = false
     @State private var is_audio_recording = true
     @State private var is_recording_mode = true
@@ -46,17 +46,23 @@ struct SettingsCV: View {
             
             // section 2.
             Section(header: Text("text-to-speech".uppercased())) {
+    
                 Toggle(isOn: $is_speech_Enabled) {
                     Text("Enabled")
+                }
+                .onTapGesture {
+                    TextToSpeechEnabled().value = self.is_speech_Enabled
                 }
                 
                 // Speed Slider
                 HStack(spacing: 50) {
                     Text(" Speed")
+                    
                     Slider(
                         value: $speed_Slider,
                         in: 0 ... 1) { (editing) in
                         is_Slider_editing = editing
+                        TextToSpeechSpeedInValue().value = self.speed_Slider
                     }
                     
                     Text("\(speed_Slider, specifier: "%.1f")")
@@ -70,6 +76,7 @@ struct SettingsCV: View {
                         value: $pitch_Slider,
                         in: 0 ... 1) { (editing) in
                         is_Pitch_Slider_editing = editing
+                        TextToSpeechPitchValue().value = self.pitch_Slider
                     }
                     
                     Text("\(pitch_Slider, specifier: "%.1f")")
@@ -83,6 +90,7 @@ struct SettingsCV: View {
                         value: $volume_Slider,
                         in: 0 ... 1) { (editing) in
                         is_volume_Slider_editing = editing
+                        TextToSpeechVolumeValue().value = self.volume_Slider
                     }
                     
                     Text("\(volume_Slider, specifier: "%.1f")")
@@ -92,14 +100,20 @@ struct SettingsCV: View {
             
             // Section 3.
             Section(header: Text("audio recording".uppercased())) {
+                
                 Toggle(isOn: $is_audio_recording) {
                     Text("Audio recording enabled")
+                }
+                .onTapGesture {
+                    AudioRecordingValue().value = self.is_audio_recording
                 }
                 
                 Toggle(isOn: $is_recording_mode) {
                     Text("Enable Continuous Recording Mode")
                 }
-                
+                .onTapGesture {
+                    EnableContinuousRecordingMode().value = self.is_recording_mode
+                }
             }
             
             
@@ -108,7 +122,9 @@ struct SettingsCV: View {
                 Toggle(isOn: $min_instruction) {
                     Text("Minimum instruction enabled")
                 }
-                
+                .onTapGesture {
+                    MinimumInstructionValue().value = self.min_instruction
+                }
             }
             
             // Section 5.
@@ -116,15 +132,17 @@ struct SettingsCV: View {
                 HStack {
                     Text("Default clinician's name")
                     Spacer(minLength: 250)
-                    TextField("Enter default clinician's first and lastname", text: $clinician_name)
-                    
+                    TextField("Enter default clinician's first and lastname", text: $clinician_name, onCommit:  {
+                        DefaultSpecialistNameValue().value = self.clinician_name
+                    })
                 }
                 
                 HStack {
                     Text("Default email")
                     Spacer(minLength: 350)
-                    TextField("Enter default clinician's email address", text: $clinician_email)
-                    
+                    TextField("Enter default clinician's email address", text: $clinician_email, onCommit:  {
+                        DefaultMailAddressValue().value = self.clinician_email
+                    })
                 }
             }
             
@@ -134,35 +152,55 @@ struct SettingsCV: View {
                 Toggle(isOn: $show_articulation_ques) {
                     Text("Show articulation questions")
                 }
+                .onTapGesture {
+                    ShowArticulationQuestions().value = self.show_articulation_ques
+                }
                 
                 Toggle(isOn: $only_articulation_ques) {
                     Text("Only do articulation questions")
+                }
+                .onTapGesture {
+                    OnlyDoArticulationQuestions().value = self.only_articulation_ques
                 }
                 
                 Toggle(isOn: $grammatical_ques) {
                     Text("Show grammatical questions")
                 }
-                
+                .onTapGesture {
+                    ShowArticulationQuestions().value = self.grammatical_ques
+                }
             }
             
             // Section 7.
             Section(header: Text("student".uppercased())) {
-                Stepper {
-                    self.min_percentage_pass_student += 10
-                    if self.min_percentage_pass_student > 80 {
-                        self.min_percentage_pass_student = 80
-                    }
-                } onDecrement: {
-                    self.min_percentage_pass_student -= 10
-                    if self.min_percentage_pass_student < 10 {
-                        self.min_percentage_pass_student = 10
-                    }
+
+                Stepper(value: $min_percentage_pass_student, in: 10...80) { (_) in
+                    PassPercentageValue().value = self.min_percentage_pass_student
                 } label: {
                     HStack(spacing: 380) {
                         Text("Minimum percentage to pass")
                         Text("%\(self.min_percentage_pass_student)")
                     }
                 }
+
+
+//                Stepper {
+//                    self.min_percentage_pass_student += 10
+//                    if self.min_percentage_pass_student > 80 {
+//                        self.min_percentage_pass_student = 80
+//                    }
+//                } onDecrement: {
+//                    self.min_percentage_pass_student -= 10
+//                    if self.min_percentage_pass_student < 10 {
+//                        self.min_percentage_pass_student = 10
+//                    }
+//                } label: {
+//                    HStack(spacing: 380) {
+//                        Text("Minimum percentage to pass")
+//                        Text("%\(self.min_percentage_pass_student)")
+//                    }
+//                }
+                
 
             }
             
