@@ -13,6 +13,11 @@ class ScreenTableViewController: UITableViewController {
     
     // MARK: - Properties
     var categories: [ScreeningData]?
+    let dateFormatter: DateFormatter = {
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateStyle  = .medium
+        return dateFormatter
+    }()
     
     // MARK: - Lifecycle
     override func viewDidLoad() {
@@ -53,10 +58,10 @@ class ScreenTableViewController: UITableViewController {
         let cell = tableView.dequeueReusableCell(withIdentifier: "ScreenCell", for: indexPath) as! ScreenTableViewCell
         
         // Configure the cell...
-        if let data = categories?[indexPath.row] {
-            let first_name = data.student_name
-            let family_name = data.family_name
-            let grade = data.grade
+        if let dataItem = categories?[indexPath.row] {
+            let first_name = dataItem.student_name
+            let family_name = dataItem.family_name
+            let grade = dataItem.grade
             
             var name = ""
             if family_name.isEmpty == true {
@@ -71,17 +76,15 @@ class ScreenTableViewController: UITableViewController {
                 cell.student_name_label.text = name
             }
             
-            let formatter = DateFormatter()
-            formatter.dateStyle = .medium
-            formatter.timeStyle = .none
             
-            let date_of_birth = formatter.string(from: data.date_of_birth)
-            let screenDate = formatter.string(from: data.screening_date)
+//            /*******************************/
+            let date_of_birth = dateFormatter.string(from: Date())
+            let screenDate = dateFormatter.string(from: Date())
             
             cell.date_of_birth_Label.text = date_of_birth
             cell.screening_date_Label.text = screenDate
             
-            switch data.target_age {
+            switch dataItem.target_age {
             case 3:
                 cell.age_range_imageView.image = UIImage(named: "SLPS_Age2_3")
                 cell.student_age_label.text = "2-3"
@@ -101,7 +104,7 @@ class ScreenTableViewController: UITableViewController {
                 break
             }
         
-            switch data.time_limit {
+            switch dataItem.time_limit {
             case 5:
                 cell.time_limit_imageView.image = UIImage(named: "5min")
             case 10:

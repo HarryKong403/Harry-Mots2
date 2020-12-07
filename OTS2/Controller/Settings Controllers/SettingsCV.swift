@@ -8,18 +8,17 @@
 
 import SwiftUI
 import Combine
+import CoreData
 
 struct SettingsCV: View {
-    
-    @Environment(\.presentationMode) var mode
-    @EnvironmentObject var settingStore: SettingStore
+ 
     
     @State private var is_speech_Enabled = true
-    @State private var speed_Slider = 0.0
+    @State private var speed_Slider: Float = 0.0
     @State private var is_Slider_editing = false
-    @State private var pitch_Slider = 0.0
+    @State private var pitch_Slider: Float = 0.0
     @State private var is_Pitch_Slider_editing = false
-    @State private var volume_Slider = 0.0
+    @State private var volume_Slider: Float = 0.0
     @State private var is_volume_Slider_editing = false
     @State private var is_audio_recording = true
     @State private var is_recording_mode = true
@@ -33,7 +32,7 @@ struct SettingsCV: View {
     
     
     var body: some View {
-        Group {
+        
         Form {
             
             // section 1.
@@ -50,6 +49,9 @@ struct SettingsCV: View {
                 Toggle(isOn: $is_speech_Enabled) {
                     Text("Enabled")
                 }
+                .onTapGesture {
+                    TextToSpeechEnabled().value = self.is_speech_Enabled
+                }
                 
                 // Speed Slider
                 HStack(spacing: 50) {
@@ -58,6 +60,9 @@ struct SettingsCV: View {
                         value: $speed_Slider,
                         in: 0 ... 1) { (editing) in
                         is_Slider_editing = editing
+                    }
+                    .onTapGesture {
+                        TextToSpeechSpeedInValue().value = self.speed_Slider
                     }
                     
                     Text("\(speed_Slider, specifier: "%.1f")")
@@ -72,6 +77,9 @@ struct SettingsCV: View {
                         in: 0 ... 1) { (editing) in
                         is_Pitch_Slider_editing = editing
                     }
+                    .onTapGesture {
+                        TextToSpeechPitchValue().value = self.pitch_Slider
+                    }
                     
                     Text("\(pitch_Slider, specifier: "%.1f")")
                         .foregroundColor(is_Pitch_Slider_editing ? .red : Color(.systemBlue))
@@ -85,6 +93,9 @@ struct SettingsCV: View {
                         in: 0 ... 1) { (editing) in
                         is_volume_Slider_editing = editing
                     }
+                    .onTapGesture {
+                        TextToSpeechVolumeValue().value = self.volume_Slider
+                    }
                     
                     Text("\(volume_Slider, specifier: "%.1f")")
                         .foregroundColor(is_volume_Slider_editing ? .red : Color(.systemBlue))
@@ -96,9 +107,15 @@ struct SettingsCV: View {
                 Toggle(isOn: $is_audio_recording) {
                     Text("Audio recording enabled")
                 }
+                .onTapGesture {
+                    AudioRecordingValue().value = self.is_audio_recording
+                }
                 
                 Toggle(isOn: $is_recording_mode) {
                     Text("Enable Continuous Recording Mode")
+                }
+                .onTapGesture {
+                    EnableContinuousRecordingMode().value = self.is_recording_mode
                 }
                 
             }
@@ -109,6 +126,9 @@ struct SettingsCV: View {
                 Toggle(isOn: $min_instruction) {
                     Text("Minimum instruction enabled")
                 }
+                .onTapGesture {
+                    MinimumInstructionValue().value = self.min_instruction
+                }
                 
             }
             
@@ -118,14 +138,18 @@ struct SettingsCV: View {
                     Text("Default clinician's name")
                     Spacer(minLength: 250)
                     TextField("Enter default clinician's first and lastname", text: $clinician_name)
-                    
+                        .onTapGesture {
+                            DefaultSpecialistNameValue().value = self.clinician_name
+                        }
                 }
                 
                 HStack {
                     Text("Default email")
                     Spacer(minLength: 350)
                     TextField("Enter default clinician's email address", text: $clinician_email)
-                    
+                        .onTapGesture {
+                            DefaultMailAddressValue().value = self.clinician_email
+                        }
                 }
             }
             
@@ -135,98 +159,51 @@ struct SettingsCV: View {
                 Toggle(isOn: $show_articulation_ques) {
                     Text("Show articulation questions")
                 }
+                .onTapGesture {
+                    ShowArticulationQuestions().value = self.show_articulation_ques
+                }
                 
                 Toggle(isOn: $only_articulation_ques) {
                     Text("Only do articulation questions")
                 }
+                .onTapGesture {
+                    OnlyDoArticulationQuestions().value = self.only_articulation_ques
+                }
                 
                 Toggle(isOn: $grammatical_ques) {
                     Text("Show grammatical questions")
+                }
+                .onTapGesture {
+                    ShowGrammaticalQuestions().value = self.grammatical_ques
                 }
                 
             }
             
             // Section 7.
             Section(header: Text("student".uppercased())) {
-                Stepper {
-                    self.min_percentage_pass_student += 10
-                    if self.min_percentage_pass_student > 80 {
-                        self.min_percentage_pass_student = 80
-                    }
-                } onDecrement: {
-                    self.min_percentage_pass_student -= 10
-                    if self.min_percentage_pass_student < 10 {
-                        self.min_percentage_pass_student = 10
-                    }
+                
+                Stepper(value: $min_percentage_pass_student, in: 10...80) { (_) in
+                    PassPercentageValue().value = self.min_percentage_pass_student
                 } label: {
                     HStack(spacing: 380) {
                         Text("Minimum percentage to pass")
                         Text("%\(self.min_percentage_pass_student)")
                     }
                 }
-
-            }
-            
-            // Section 8.
-            Section(header: Text("administrator settings".uppercased()), footer: Text("This function requires Internet connection.")) {
-                NavigationLink(destination: MySignUpVC()) {
-                    Text("Sign up")
-                        .bold()
-                        .foregroundColor(Color(.systemBlue))
-                }
+                
+                
             }
             
         }
-     /*   .onAppear() {
-            self.is_speech_Enabled = self.settingStore.is_speech_Enabled
-            self.speed_Slider = self.settingStore.speed_Slider
-            self.is_Slider_editing = self.settingStore.is_Slider_editing
-            self.pitch_Slider = self.settingStore.pitch_Slider
-            self.is_Pitch_Slider_editing = self.settingStore.is_Pitch_Slider_editing
-            self.volume_Slider = self.settingStore.volume_Slider
-            self.is_volume_Slider_editing = self.settingStore.is_volume_Slider_editing
-            self.is_audio_recording = self.settingStore.is_audio_recording
-            self.is_recording_mode = self.settingStore.is_recording_mode
-            self.min_instruction = self.settingStore.min_instruction
-            self.clinician_name = self.settingStore.clinician_name
-            self.clinician_email = self.settingStore.clinician_email
-            self.show_articulation_ques = self.settingStore.show_articulation_ques
-            self.only_articulation_ques = self.settingStore.only_articulation_ques
-            self.grammatical_ques = self.settingStore.grammatical_ques
-            self.min_percentage_pass_student = self.settingStore.min_percentage_pass_student
-            print(self.min_percentage_pass_student)
-            print(self.clinician_email)
-        } */
-        }
-        Button {
-            self.settingStore.is_speech_Enabled = self.is_speech_Enabled
-            self.settingStore.speed_Slider = self.speed_Slider
-            self.settingStore.is_Slider_editing = self.is_Slider_editing
-            self.settingStore.pitch_Slider = self.pitch_Slider
-            self.settingStore.is_Pitch_Slider_editing = self.is_Pitch_Slider_editing
-            self.settingStore.volume_Slider = self.volume_Slider
-            self.settingStore.is_volume_Slider_editing = self.is_volume_Slider_editing
-            self.settingStore.is_audio_recording = self.is_audio_recording
-            self.settingStore.is_recording_mode = self.is_recording_mode
-            self.settingStore.min_instruction = self.min_instruction
-            self.settingStore.clinician_name = self.clinician_name
-            self.settingStore.clinician_email = self.clinician_email
-            self.settingStore.show_articulation_ques = self.show_articulation_ques
-            self.settingStore.grammatical_ques = self.grammatical_ques
-            self.settingStore.min_percentage_pass_student = self.min_percentage_pass_student
-            self.mode.wrappedValue.dismiss()
-        } label: {
-            Text("Save")
-                .font(.title)
-                .foregroundColor(Color(.systemGreen))
-        }
-
+        
+        
+        
     }
 }
 
 struct SettingsCV_Previews: PreviewProvider {
     static var previews: some View {
-        SettingsCV().environmentObject(SettingStore())
+        SettingsCV()
     }
 }
 

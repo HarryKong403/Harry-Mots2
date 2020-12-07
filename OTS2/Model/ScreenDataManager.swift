@@ -70,8 +70,6 @@ class ScreeningDataManager {
         
         screeningData.removed_categories_ID = Set<Int>()
         
-        save()
-        
         return screeningData
     }
     

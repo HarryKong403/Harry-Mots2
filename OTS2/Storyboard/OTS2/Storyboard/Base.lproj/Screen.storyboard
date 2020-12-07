@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="17156" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Zqa-Cb-c7g">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="17506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Zqa-Cb-c7g">
     <device id="ipad12_9rounded" orientation="portrait" layout="fullscreen" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17126"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17505"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="Stack View standard spacing" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -130,8 +130,8 @@
                                 </tableViewCellContentView>
                                 <connections>
                                     <outlet property="age_range_imageView" destination="mb1-ul-uuU" id="BWq-8p-hwW"/>
-                                    <outlet property="date_of_birth_Label" destination="NjP-Q5-wYU" id="rLx-aZ-c2o"/>
-                                    <outlet property="screening_date_Label" destination="1dI-t9-VwL" id="NKj-w7-BKR"/>
+                                    <outlet property="date_of_birth_Label" destination="NjP-Q5-wYU" id="Naj-EN-bue"/>
+                                    <outlet property="screening_date_Label" destination="1dI-t9-VwL" id="RpN-N4-f6V"/>
                                     <outlet property="student_age_label" destination="D9w-0j-PQd" id="YPA-gh-2l2"/>
                                     <outlet property="student_name_label" destination="jEn-sd-g5N" id="gOK-xZ-45a"/>
                                     <outlet property="time_limit_imageView" destination="VQo-hB-CQl" id="D5N-ZL-CzH"/>
@@ -496,9 +496,9 @@
     </inferredMetricsTieBreakers>
     <resources>
         <image name="10min" width="417" height="417"/>
-        <image name="20min" width="417" height="417"/>
-        <image name="30min" width="417" height="417"/>
-        <image name="5min" width="417" height="417"/>
+        <image name="20min" width="625.5" height="625.5"/>
+        <image name="30min" width="625.5" height="625.5"/>
+        <image name="5min" width="625.5" height="625.5"/>
         <image name="Age10" width="425.66665649414062" height="425.66665649414062"/>
         <image name="Age5-6" width="425.66665649414062" height="425.66665649414062"/>
         <image name="Age7_8" width="425.66665649414062" height="425.66665649414062"/>
