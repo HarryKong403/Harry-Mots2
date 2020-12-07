@@ -22,7 +22,7 @@ class SettingsVC: UIViewController {
     // MARK: Setup View
      func setupSettingsCV() {
         
-        let settingsContentVC = UIHostingController(rootView: SettingsCV().environmentObject(SettingStore()))
+        let settingsContentVC = UIHostingController(rootView: SettingsCV())
         
         addChild(settingsContentVC)
         view.addSubview(settingsContentVC.view)

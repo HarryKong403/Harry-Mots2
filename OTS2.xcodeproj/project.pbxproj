@@ -84,7 +84,6 @@
 		8B78C7E6257570AA00B4D272 /* ProfileContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B78C7E5257570AA00B4D272 /* ProfileContentView.swift */; };
 		8B7A4135256C39000097A288 /* SettingsVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7A4134256C39000097A288 /* SettingsVC.swift */; };
 		8B7A4139256C39840097A288 /* SettingsCV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7A4138256C39840097A288 /* SettingsCV.swift */; };
-		8B7A4163256C73440097A288 /* SettingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7A4162256C73440097A288 /* SettingStore.swift */; };
 		8B7D75C92527A9920095CE5D /* Question3VC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7D75C82527A9920095CE5D /* Question3VC.swift */; };
 		8B7D76C12527C20C0095CE5D /* AutoRecorderNoticeController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7D76C02527C20C0095CE5D /* AutoRecorderNoticeController.swift */; };
 		8B7D76C52527CBEB0095CE5D /* TableViewDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7D76C42527CBEB0095CE5D /* TableViewDataSource.swift */; };
@@ -243,7 +242,6 @@
 		8B78C7E5257570AA00B4D272 /* ProfileContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileContentView.swift; sourceTree = "<group>"; };
 		8B7A4134256C39000097A288 /* SettingsVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsVC.swift; sourceTree = "<group>"; };
 		8B7A4138256C39840097A288 /* SettingsCV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsCV.swift; sourceTree = "<group>"; };
-		8B7A4162256C73440097A288 /* SettingStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingStore.swift; sourceTree = "<group>"; };
 		8B7D75C82527A9920095CE5D /* Question3VC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Question3VC.swift; sourceTree = "<group>"; };
 		8B7D76C02527C20C0095CE5D /* AutoRecorderNoticeController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoRecorderNoticeController.swift; sourceTree = "<group>"; };
 		8B7D76C42527CBEB0095CE5D /* TableViewDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableViewDataSource.swift; sourceTree = "<group>"; };
@@ -453,7 +451,6 @@
 			children = (
 				8B7A4134256C39000097A288 /* SettingsVC.swift */,
 				8B7A4138256C39840097A288 /* SettingsCV.swift */,
-				8B7A4162256C73440097A288 /* SettingStore.swift */,
 				8B92A9D52514254E0065322F /* SettingsViewController.swift */,
 				8B92A9EB251432CF0065322F /* SignupViewController.swift */,
 				8B65FD5625154C6700E5EC7F /* ChangeEmailController.swift */,
@@ -901,7 +898,6 @@
 				8B75FB8B252675AC008FAB39 /* VoiceRecorder.swift in Sources */,
 				8B77C80C250AAF0D0067F649 /* MP4ViewController.swift in Sources */,
 				8B9D24B0255226590025D09C /* WalkThroughVC.swift in Sources */,
-				8B7A4163256C73440097A288 /* SettingStore.swift in Sources */,
 				8B9E7EF9256889A500782F67 /* StatisticsReportVC.swift in Sources */,
 				8B74C5AF25423FA500E6530B /* ResultVC + RadarChart.swift in Sources */,
 				8B981813253804E7009F2C8B /* CategoryViewCell.swift in Sources */,
