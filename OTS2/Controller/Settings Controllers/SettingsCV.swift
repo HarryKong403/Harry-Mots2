@@ -55,6 +55,7 @@ struct SettingsCV: View {
             
             // section 2.
             Section(header: Text("text-to-speech".uppercased())) {
+    
                 Toggle(isOn: $is_speech_Enabled) {
                     Text("Enabled")
                 }
@@ -65,10 +66,12 @@ struct SettingsCV: View {
                 // Speed Slider
                 HStack(spacing: 50) {
                     Text(" Speed")
+                    
                     Slider(
                         value: $speed_Slider,
                         in: 0 ... 1) { (editing) in
                         is_Slider_editing = editing
+                        TextToSpeechSpeedInValue().value = self.speed_Slider
                     }
                     .onTapGesture {
                         TextToSpeechSpeedInValue().value = self.speed_Slider
@@ -85,6 +88,7 @@ struct SettingsCV: View {
                         value: $pitch_Slider,
                         in: 0 ... 1) { (editing) in
                         is_Pitch_Slider_editing = editing
+                        TextToSpeechPitchValue().value = self.pitch_Slider
                     }
                     .onTapGesture {
                         TextToSpeechPitchValue().value = self.pitch_Slider
@@ -101,6 +105,7 @@ struct SettingsCV: View {
                         value: $volume_Slider,
                         in: 0 ... 1) { (editing) in
                         is_volume_Slider_editing = editing
+                        TextToSpeechVolumeValue().value = self.volume_Slider
                     }
                     .onTapGesture {
                         TextToSpeechVolumeValue().value = self.volume_Slider
@@ -113,6 +118,7 @@ struct SettingsCV: View {
             
             // Section 3.
             Section(header: Text("audio recording".uppercased())) {
+                
                 Toggle(isOn: $is_audio_recording) {
                     Text("Audio recording enabled")
                 }
@@ -126,7 +132,10 @@ struct SettingsCV: View {
                 .onTapGesture {
                     EnableContinuousRecordingMode().value = self.is_recording_mode
                 }
+<<<<<<< HEAD
                 
+=======
+>>>>>>> swiftUI
             }
             
             
@@ -138,7 +147,10 @@ struct SettingsCV: View {
                 .onTapGesture {
                     MinimumInstructionValue().value = self.min_instruction
                 }
+<<<<<<< HEAD
                 
+=======
+>>>>>>> swiftUI
             }
             
             // Section 5.
@@ -146,19 +158,31 @@ struct SettingsCV: View {
                 HStack {
                     Text("Default clinician's name")
                     Spacer(minLength: 250)
+<<<<<<< HEAD
                     TextField("Enter default clinician's first and lastname", text: $clinician_name)
                         .onTapGesture {
                             DefaultSpecialistNameValue().value = self.clinician_name
                         }
+=======
+                    TextField("Enter default clinician's first and lastname", text: $clinician_name, onCommit:  {
+                        DefaultSpecialistNameValue().value = self.clinician_name
+                    })
+>>>>>>> swiftUI
                 }
                 
                 HStack {
                     Text("Default email")
                     Spacer(minLength: 350)
+<<<<<<< HEAD
                     TextField("Enter default clinician's email address", text: $clinician_email)
                         .onTapGesture {
                             DefaultMailAddressValue().value = self.clinician_email
                         }
+=======
+                    TextField("Enter default clinician's email address", text: $clinician_email, onCommit:  {
+                        DefaultMailAddressValue().value = self.clinician_email
+                    })
+>>>>>>> swiftUI
                 }
             }
             
@@ -183,14 +207,23 @@ struct SettingsCV: View {
                     Text("Show grammatical questions")
                 }
                 .onTapGesture {
+<<<<<<< HEAD
                     ShowGrammaticalQuestions().value = self.grammatical_ques
                 }
                 
+=======
+                    ShowArticulationQuestions().value = self.grammatical_ques
+                }
+>>>>>>> swiftUI
             }
             
             // Section 7.
             Section(header: Text("student".uppercased())) {
+<<<<<<< HEAD
                 
+=======
+
+>>>>>>> swiftUI
                 Stepper(value: $min_percentage_pass_student, in: 10...80) { (_) in
                     PassPercentageValue().value = self.min_percentage_pass_student
                 } label: {

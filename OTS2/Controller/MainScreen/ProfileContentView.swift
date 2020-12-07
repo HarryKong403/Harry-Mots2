@@ -10,6 +10,8 @@ import SwiftUI
 
 struct ProfileContentView: View {
     
+    @Environment(\.managedObjectContext) var context
+    
     @State private var screenDate = Date()
     @State private var child_firstname = ""
     @State private var child_lastname = ""
@@ -44,13 +46,31 @@ struct ProfileContentView: View {
             Section(header: Text("child's profile".uppercased())) {
                 VStack {
                     DatePicker("Screening Date", selection: $screenDate, displayedComponents: .date)
+                        .onTapGesture {
+                            let item = ScreeningData(context: context)
+                            item.screening_date = self.screenDate
+                            try? context.save()
+                        }
                     
-                    TextFieldInputData(title: "Child's First Name", inputTextField: $child_firstname, spacing: 435, textForTextField: "Enter Child's first name")
-                    TextFieldInputData(title: "Child's Last Name", inputTextField: $child_lastname, spacing: 435, textForTextField: "Enter Child's Last Name")
+                    TextFieldInputData(title: "Child's First Name", inputTextField: $child_firstname, spacing: 435, textForTextField: "Enter Child's first name") {
+                        let item = ScreeningData(context: context)
+                        item.student_name = self.child_firstname
+                        try? context.save()
+                    }
+                    
+                    TextFieldInputData(title: "Child's Last Name", inputTextField: $child_lastname, spacing: 435, textForTextField: "Enter Child's Last Name") {
+                        let item = ScreeningData(context: context)
+                        item.student_name = self.child_firstname + self.child_lastname
+                        try? context.save()
+                    }
                     
                     HStack(spacing: 100) {
                         Text("Child's gender")
-                        Picker("Gender", selection: $genderSelected) {
+                        Picker("Gender", selection: $genderSelected.onChange({ (selected) in
+                            let item = ScreeningData(context: context)
+                            item.gender = self.gender[selected]
+                            try? context.save()
+                        })) {
                             ForEach(0 ..< gender.count) {
                                 Text(self.gender[$0])
                             }
@@ -61,20 +81,34 @@ struct ProfileContentView: View {
             }
             
             DatePicker("Child's Birthday", selection: $child_birthDate, displayedComponents: .date)
+                .onTapGesture {
+                    let item = ScreeningData(context: context)
+                    item.date_of_birth = self.child_birthDate
+                    try? context.save()
+                }
             
-            
+            // Fix
             DatePicker("Child's Age", selection: $child_age, displayedComponents: .date)
             
             HStack {
-                Picker("Native Language", selection: $select_Language) {
+                Picker("Native Language", selection: $select_Language.onChange({ (selected) in
+                    let item = ScreeningData(context: context)
+                    item.native_language = self.languages[selected]
+                    try? context.save()
+                })) {
                     ForEach(0 ..< languages.count) {
                         Text(self.languages[$0])
                     }
                 }
+                
             }
             
             HStack {
-                Picker("Child's Ethnicity", selection: $select_ethnicity) {
+                Picker("Child's Ethnicity", selection: $select_ethnicity.onChange({ (selected) in
+                    let item = ScreeningData(context: context)
+                    item.ethnicity = self.ethnicity[selected]
+                    try? context.save()
+                })) {
                     ForEach(0 ..< ethnicity.count) {
                         Text(self.ethnicity[$0])
                     }
@@ -83,35 +117,71 @@ struct ProfileContentView: View {
             
             Section(header: Text("test environment".uppercased())) {
                 
-                TextFieldInputData(title: "Clinician's Name", inputTextField: $clinician_name, spacing: 435, textForTextField: "Enter first and last name")
-                TextFieldInputData(title: "Teacher's Name", inputTextField: $teachers_name, spacing: 435, textForTextField: "Enter first and last name")
-                TextFieldInputData(title: "Screening Location", inputTextField: $screen_location, spacing: 374, textForTextField: "Enter screening location here")
-                TextFieldInputData(title: "Grade", inputTextField: $grade, spacing: 340, textForTextField: "Enter child's grade and/or group name/member")
+                TextFieldInputData(title: "Clinician's Name", inputTextField: $clinician_name, spacing: 435, textForTextField: "Enter first and last name") {
+                    let item = ScreeningData(context: context)
+                    item.specialist_name = self.clinician_name
+                    try? context.save()
+                }
+                TextFieldInputData(title: "Teacher's Name", inputTextField: $teachers_name, spacing: 435, textForTextField: "Enter first and last name") {
+                    let item = ScreeningData(context: context)
+                    item.teachers_name = self.teachers_name
+                    try? context.save()
+                }
+                TextFieldInputData(title: "Screening Location", inputTextField: $screen_location, spacing: 374, textForTextField: "Enter screening location here") {
+                    let item = ScreeningData(context: context)
+                    item.room = self.screen_location
+                    try? context.save()
+                }
+                TextFieldInputData(title: "Grade", inputTextField: $grade, spacing: 340, textForTextField: "Enter child's grade and/or group name/member") {
+                    let item = ScreeningData(context: context)
+                    item.grade = self.grade
+                    try? context.save()
+                }
             }
             
             Section(header: Text("related tests".uppercased())) {
                 DatePicker("Vision Test Date", selection: $vision_test_Date, displayedComponents: .date)
+                    .onTapGesture {
+                        let item = ScreeningData(context: context)
+                        item.vision_test_date = self.vision_test_Date
+                        try? context.save()
+                    }
                 
                 HStack(spacing: 220) {
                     Text("Vision Test Passed")
-                    Picker("Vision Test Passed", selection: $test_passed_selected) {
+                    Picker("Vision Test Passed", selection: $test_passed_selected.onChange({ (selected) in
+                        let item = ScreeningData(context: context)
+                        item.vision_result = self.test[selected]
+                        try? context.save()
+                    })) {
                         ForEach(0 ..< test.count) {
                             Text(self.test[$0])
                         }
                     }
                     .pickerStyle(SegmentedPickerStyle())
+                   
                 }
                 
                 DatePicker("Hearing Test Date", selection: $hearing_test_Date, displayedComponents: .date)
+                    .onTapGesture {
+                        let item = ScreeningData(context: context)
+                        item.hearing_test_date = self.hearing_test_Date
+                        try? context.save()
+                    }
                 
                 HStack(spacing: 205) {
                     Text("Hearing Test Passed")
-                    Picker("Vision Test Passed", selection: $test_failed_selected) {
+                    Picker("Vision Test Passed", selection: $test_failed_selected.onChange({ (selected) in
+                        let item = ScreeningData(context: context)
+                        item.hearing_result = self.test[selected]
+                        try? context.save()
+                    })) {
                         ForEach(0 ..< test.count) {
                             Text(self.test[$0])
                         }
                     }
                     .pickerStyle(SegmentedPickerStyle())
+                   
                 }
             }
         }
@@ -120,8 +190,10 @@ struct ProfileContentView: View {
 }
 
 struct ProfileContentView_Previews: PreviewProvider {
+    
     static var previews: some View {
-        ProfileContentView()
+        let context = ((UIApplication.shared.delegate) as! AppDelegate).persistentContainer.viewContext
+        ProfileContentView().environment(\.managedObjectContext, context)
     }
 }
 
@@ -169,12 +241,13 @@ struct TextFieldInputData: View {
     @Binding var inputTextField: String
     var spacing: CGFloat
     var textForTextField: String
+    var completion: () -> Void
     
     var body: some View {
         HStack {
             Text(title)
             Spacer(minLength: spacing)
-            TextField(textForTextField, text: $inputTextField)
+            TextField(textForTextField, text: $inputTextField, onCommit: completion)
         }
     }
 }
@@ -223,14 +296,6 @@ extension Ethnicity {
     }
 }
 
-extension Calendar {
-    var month: String {
-        return self.month
-    }
-    var year: String {
-        return self.year
-    }
-}
 
 extension NativeLanguage {
     var id: UUID {
@@ -266,5 +331,17 @@ extension NativeLanguage {
         case .persian: return "Persian"
         case .other: return "Other"
         }
+    }
+}
+
+
+extension Binding {
+    func onChange(_ handler: @escaping (Value) -> Void) -> Binding<Value> {
+        return Binding(
+            get: {self.wrappedValue},
+            set: { selection in
+                self.wrappedValue = selection
+                handler(selection)
+            })
     }
 }
