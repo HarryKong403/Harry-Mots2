@@ -75,8 +75,8 @@ class ScreenTableViewController: UITableViewController {
             formatter.dateStyle = .medium
             formatter.timeStyle = .none
             
-            let date_of_birth = formatter.string(from: data.date_of_birth)
-            let screenDate = formatter.string(from: data.screening_date)
+            let date_of_birth = formatter.string(from: Date())
+            let screenDate = formatter.string(from: Date())
             
             cell.date_of_birth_Label.text = date_of_birth
             cell.screening_date_Label.text = screenDate

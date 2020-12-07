@@ -13,11 +13,16 @@ class ProfileTableViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        navigationItem.leftBarButtonItem = UIBarButtonItem(title: "Exit", style: .plain, target: self, action: #selector(handleExit))
         setupUI()
     }
     
+    @objc fileprivate func handleExit() {
+        self.dismiss(animated: true, completion: nil)
+    }
+    
     fileprivate func setupUI() {
-        let profileContentView = UIHostingController(rootView: ProfileContentView())
+        let profileContentView = UIHostingController(rootView: ProfileContentView().environment(\.managedObjectContext, (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext))
         addChild(profileContentView)
         view.addSubview(profileContentView.view)
         profileContentView.view.translatesAutoresizingMaskIntoConstraints = false

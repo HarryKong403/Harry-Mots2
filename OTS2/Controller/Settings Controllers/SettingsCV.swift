@@ -183,25 +183,6 @@ struct SettingsCV: View {
                     }
                 }
 
-
-//                Stepper {
-//                    self.min_percentage_pass_student += 10
-//                    if self.min_percentage_pass_student > 80 {
-//                        self.min_percentage_pass_student = 80
-//                    }
-//                } onDecrement: {
-//                    self.min_percentage_pass_student -= 10
-//                    if self.min_percentage_pass_student < 10 {
-//                        self.min_percentage_pass_student = 10
-//                    }
-//                } label: {
-//                    HStack(spacing: 380) {
-//                        Text("Minimum percentage to pass")
-//                        Text("%\(self.min_percentage_pass_student)")
-//                    }
-//                }
-                
-
             }
             
             // Section 8.
