@@ -205,8 +205,6 @@ import Combine
     
     @Published var graphList = [Bool](repeating: false, count: GraphList.allCases.count)
    
-   
-    var data: [ScreeningData]? = nil
     
   
 
