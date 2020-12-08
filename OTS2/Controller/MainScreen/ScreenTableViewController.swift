@@ -77,14 +77,10 @@ class ScreenTableViewController: UITableViewController {
             }
             
             
-<<<<<<< HEAD
-//            /*******************************/
+
             let date_of_birth = dateFormatter.string(from: Date())
             let screenDate = dateFormatter.string(from: Date())
-=======
-            let date_of_birth = formatter.string(from: Date())
-            let screenDate = formatter.string(from: Date())
->>>>>>> swiftUI
+
             
             cell.date_of_birth_Label.text = date_of_birth
             cell.screening_date_Label.text = screenDate

@@ -11,12 +11,9 @@ import Combine
 import CoreData
 
 struct SettingsCV: View {
-<<<<<<< HEAD
- 
-=======
-    
+
     @Environment(\.presentationMode) var mode
->>>>>>> swiftUI
+
     
     @State private var is_speech_Enabled = true
     @State private var speed_Slider: Float = 0.0
@@ -37,11 +34,7 @@ struct SettingsCV: View {
     
     
     var body: some View {
-<<<<<<< HEAD
-        
-=======
-    
->>>>>>> swiftUI
+
         Form {
             
             // section 1.
@@ -56,26 +49,25 @@ struct SettingsCV: View {
             // section 2.
             Section(header: Text("text-to-speech".uppercased())) {
     
-                Toggle(isOn: $is_speech_Enabled) {
+                Toggle(isOn: $is_speech_Enabled.onChange { selected in
+                    TextToSpeechEnabled().value = selected
+                }) {
                     Text("Enabled")
                 }
-                .onTapGesture {
-                    TextToSpeechEnabled().value = self.is_speech_Enabled
-                }
+                
                 
                 // Speed Slider
                 HStack(spacing: 50) {
                     Text(" Speed")
                     
                     Slider(
-                        value: $speed_Slider,
+                        value: $speed_Slider.onChange { selected in
+                            TextToSpeechSpeedInValue().value = selected
+                        },
                         in: 0 ... 1) { (editing) in
                         is_Slider_editing = editing
-                        TextToSpeechSpeedInValue().value = self.speed_Slider
                     }
-                    .onTapGesture {
-                        TextToSpeechSpeedInValue().value = self.speed_Slider
-                    }
+                   
                     
                     Text("\(speed_Slider, specifier: "%.1f")")
                         .foregroundColor(is_Slider_editing ? .red : Color(.systemBlue))
@@ -85,13 +77,11 @@ struct SettingsCV: View {
                 HStack(spacing: 50) {
                     Text("   Pitch")
                     Slider(
-                        value: $pitch_Slider,
+                        value: $pitch_Slider.onChange { selected in
+                            TextToSpeechPitchValue().value = selected
+                        },
                         in: 0 ... 1) { (editing) in
                         is_Pitch_Slider_editing = editing
-                        TextToSpeechPitchValue().value = self.pitch_Slider
-                    }
-                    .onTapGesture {
-                        TextToSpeechPitchValue().value = self.pitch_Slider
                     }
                     
                     Text("\(pitch_Slider, specifier: "%.1f")")
@@ -102,13 +92,11 @@ struct SettingsCV: View {
                 HStack(spacing: 50) {
                     Text("Volume")
                     Slider(
-                        value: $volume_Slider,
+                        value: $volume_Slider.onChange { selected in
+                            TextToSpeechVolumeValue().value = selected
+                        },
                         in: 0 ... 1) { (editing) in
                         is_volume_Slider_editing = editing
-                        TextToSpeechVolumeValue().value = self.volume_Slider
-                    }
-                    .onTapGesture {
-                        TextToSpeechVolumeValue().value = self.volume_Slider
                     }
                     
                     Text("\(volume_Slider, specifier: "%.1f")")
@@ -119,38 +107,28 @@ struct SettingsCV: View {
             // Section 3.
             Section(header: Text("audio recording".uppercased())) {
                 
-                Toggle(isOn: $is_audio_recording) {
+                Toggle(isOn: $is_audio_recording.onChange { selected in
+                    AudioRecordingValue().value = selected
+                }) {
                     Text("Audio recording enabled")
                 }
-                .onTapGesture {
-                    AudioRecordingValue().value = self.is_audio_recording
-                }
                 
-                Toggle(isOn: $is_recording_mode) {
+                
+                Toggle(isOn: $is_recording_mode.onChange { selected in
+                    EnableContinuousRecordingMode().value = selected
+                }) {
                     Text("Enable Continuous Recording Mode")
                 }
-                .onTapGesture {
-                    EnableContinuousRecordingMode().value = self.is_recording_mode
-                }
-<<<<<<< HEAD
-                
-=======
->>>>>>> swiftUI
             }
             
             
             // Section 4.
             Section(header: Text("minimum instruction".uppercased())) {
-                Toggle(isOn: $min_instruction) {
+                Toggle(isOn: $min_instruction.onChange { selected in
+                    MinimumInstructionValue().value = selected
+                }) {
                     Text("Minimum instruction enabled")
                 }
-                .onTapGesture {
-                    MinimumInstructionValue().value = self.min_instruction
-                }
-<<<<<<< HEAD
-                
-=======
->>>>>>> swiftUI
             }
             
             // Section 5.
@@ -158,72 +136,50 @@ struct SettingsCV: View {
                 HStack {
                     Text("Default clinician's name")
                     Spacer(minLength: 250)
-<<<<<<< HEAD
-                    TextField("Enter default clinician's first and lastname", text: $clinician_name)
-                        .onTapGesture {
-                            DefaultSpecialistNameValue().value = self.clinician_name
-                        }
-=======
-                    TextField("Enter default clinician's first and lastname", text: $clinician_name, onCommit:  {
-                        DefaultSpecialistNameValue().value = self.clinician_name
+
+                    TextField("Enter default clinician's first and lastname", text: $clinician_name.onChange { selected in
+                        DefaultSpecialistNameValue().value = selected
                     })
->>>>>>> swiftUI
+
                 }
                 
                 HStack {
                     Text("Default email")
                     Spacer(minLength: 350)
-<<<<<<< HEAD
-                    TextField("Enter default clinician's email address", text: $clinician_email)
-                        .onTapGesture {
-                            DefaultMailAddressValue().value = self.clinician_email
-                        }
-=======
-                    TextField("Enter default clinician's email address", text: $clinician_email, onCommit:  {
-                        DefaultMailAddressValue().value = self.clinician_email
+
+                    TextField("Enter default clinician's email address", text: $clinician_email.onChange { selected in
+                        DefaultMailAddressValue().value = selected
                     })
->>>>>>> swiftUI
                 }
             }
             
             // Section 6.
             Section(header: Text("Question Categories".uppercased()), footer: Text("These options above affect only when you create a new screening data. In other words, questions in existing data will not be changed even if you change question categories")
                         .font(.system(size: 12))) {
-                Toggle(isOn: $show_articulation_ques) {
+                Toggle(isOn: $show_articulation_ques.onChange { selected in
+                    ShowArticulationQuestions().value = selected
+                }) {
                     Text("Show articulation questions")
                 }
-                .onTapGesture {
-                    ShowArticulationQuestions().value = self.show_articulation_ques
-                }
-                
-                Toggle(isOn: $only_articulation_ques) {
+                            
+                            
+                Toggle(isOn: $only_articulation_ques.onChange { selected in
+                    OnlyDoArticulationQuestions().value = selected
+                }) {
                     Text("Only do articulation questions")
                 }
-                .onTapGesture {
-                    OnlyDoArticulationQuestions().value = self.only_articulation_ques
-                }
-                
-                Toggle(isOn: $grammatical_ques) {
+                            
+                            
+                Toggle(isOn: $grammatical_ques.onChange { selected in
+                    ShowGrammaticalQuestions().value = selected
+                }) {
                     Text("Show grammatical questions")
                 }
-                .onTapGesture {
-<<<<<<< HEAD
-                    ShowGrammaticalQuestions().value = self.grammatical_ques
-                }
-                
-=======
-                    ShowArticulationQuestions().value = self.grammatical_ques
-                }
->>>>>>> swiftUI
             }
             
             // Section 7.
             Section(header: Text("student".uppercased())) {
-<<<<<<< HEAD
-                
-=======
 
->>>>>>> swiftUI
                 Stepper(value: $min_percentage_pass_student, in: 10...80) { (_) in
                     PassPercentageValue().value = self.min_percentage_pass_student
                 } label: {
@@ -237,12 +193,7 @@ struct SettingsCV: View {
             }
             
         }
-<<<<<<< HEAD
-        
-        
-        
-=======
->>>>>>> swiftUI
+
     }
 }
 
