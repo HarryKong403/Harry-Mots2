@@ -8,10 +8,20 @@
 import Foundation
 import SwiftUI
 import Combine
+import CoreData
 
 struct StatisticsContentView: View {
     
+    var fetchRequest: FetchRequest<ScreeningData>
+    var dataItems: FetchedResults<ScreeningData> { fetchRequest.wrappedValue }
     @EnvironmentObject var statisticsVM: StatisticsReportViewModel
+    
+    init() {
+        fetchRequest = FetchRequest(
+            entity: ScreeningData.entity(),
+            sortDescriptors: [NSSortDescriptor(keyPath: \ScreeningData.screening_date, ascending: true)
+            ])
+    }
     
     @State var span = Span.all
     @State var selectedSpan = 0
@@ -50,26 +60,34 @@ struct StatisticsContentView: View {
     @State var graphList = [Bool](repeating: false, count: GraphList.allCases.count)
    
     var body: some View {
-        Group {
+      
         Form {
                 // Categories
                 Section(header: Text("INCLUDE CATEGORIES")) {
                     VStack(alignment: .leading) {
-                        CategoriesView(category: "Receptive & Expressive Language", status: $receptiveState)
+                        CategoriesView(category: "Receptive & Expressive Language", status: $receptiveState.onChange { selected in
+                            self.statisticsVM.include_receptive_expressive_language = selected
+                        })
                         Divider()
                             .frame(height: 1)
                             .foregroundColor(.secondary)
-                        CategoriesView(category: "Grammatical Questions", status: $grammaticalState)
+                        CategoriesView(category: "Grammatical Questions", status: $grammaticalState.onChange { selected in
+                            self.statisticsVM.include_grammatical_question = selected
+                        })
                         Divider()
                             .frame(height: 1)
                             .foregroundColor(.secondary)
-                        CategoriesView(category: "Articulation Questions", status: $articulationState)
+                        CategoriesView(category: "Articulation Questions", status: $articulationState.onChange { selected in
+                            self.statisticsVM.include_articulation = selected
+                        })
                     }
                 }
               // ******************************************** //
                 // Span
                 Section(header: Text("SPAN")) {
-                    Picker("span", selection: $selectedSpan) {
+                    Picker("span", selection: $selectedSpan.onChange { selected in
+                        self.statisticsVM.selectedSpan = selected
+                    }) {
                         ForEach(0 ..< span.count) {
                             Text(self.span[$0])
                         }
@@ -80,19 +98,34 @@ struct StatisticsContentView: View {
             // Time period
             Section(header: Text("EXCLUDE DAYS")) {
                 VStack {
-                    Toggle(isOn: $timePeriodState) {
+                    Toggle(isOn: $timePeriodState.onChange { selected in
+                        self.statisticsVM.search_all_time_period = selected
+                    }) {
                         Text("Search all time period")
                     }
+                    .onAppear() {
+                        if !timePeriodState {
+                        
+                        }
+                    }
+              
                     
                     if !timePeriodState {
                         
-                        DatePicker("Earliest Screening Data", selection: $startDateState)
-                        DatePicker("Latest Screening Data", selection: $endDateState)
+                        DatePicker("Earliest Screening Data", selection: $startDateState.onChange { selected in
+                            self.statisticsVM.begin_time_period = selected
+                            
+                        })
+                        DatePicker("Latest Screening Data", selection: $endDateState.onChange { selected in
+                            self.statisticsVM.end_time_period = selected
+                        })
                         
                     }
                     
+                    
                 }
             }
+            
         
             // ********************************************************** //
             // WeekDays
@@ -105,8 +138,10 @@ struct StatisticsContentView: View {
                             }
                             else {
                                 self.selectionDays.append(item)
+                                self.statisticsVM.include_days = self.selectionDays
                             }
                         }
+                        
                     }
                 }
                 
@@ -116,11 +151,16 @@ struct StatisticsContentView: View {
             Group {
                 // All names
                 Section(header: Text("Search all names")) {
-                    Toggle(isOn: $allNamesState) {
+                    Toggle(isOn: $allNamesState.onChange { selected in
+                        self.statisticsVM.search_all_name = selected
+                    }) {
                         Text("Search all names")
                     }
+                    
                     if !allNamesState {
-                        Picker(selection: $allNameStateList, label: Text("Student Name")) {
+                        Picker(selection: $allNameStateList.onChange { selected in
+                            self.statisticsVM.names = selected
+                        }, label: Text("Student Name")) {
                             ForEach(0 ..< allNameStateList.count, id: \.self) { index in
                                 Text(allNameStateList[index])
                             }
@@ -130,12 +170,17 @@ struct StatisticsContentView: View {
                 
                 // Clinician's name
                 Section(header: Text("CLINICIAN'S NAME")) {
-                    Toggle(isOn: $clinicianNameState) {
+                    Toggle(isOn: $clinicianNameState.onChange { selected in
+                        self.statisticsVM.search_all_clinicians_names = selected
+                    }) {
                         Text("Search all clinician names")
                     }
                     
                     if !clinicianNameState {
-                        Picker(selection: $clinicianNameStateList, label: Text("Clinician's Name")) {
+                        Picker(selection: $clinicianNameStateList.onChange { selected in
+                            self.statisticsVM.clinician_names = selected
+                            
+                        }, label: Text("Clinician's Name")) {
                             ForEach(0 ..< clinicianNameStateList.count, id: \.self) { index  in
                                 Text(clinicianNameStateList[index])
                             }
@@ -145,12 +190,17 @@ struct StatisticsContentView: View {
                 
                 // Teacher's name
                 Section(header: Text("TEACHER'S NAME")) {
-                    Toggle(isOn: $teacherNameState) {
+                    Toggle(isOn: $teacherNameState.onChange { selected in
+                        self.statisticsVM.search_all_teacher_names = selected
+                    }) {
                         Text("Search all teacher's name")
                     }
                     
                     if !teacherNameState {
-                        Picker(selection: $teachersNameList, label: Text("Teacher's Name")) {
+                        Picker(selection: $teachersNameList.onChange { selected in
+                            self.statisticsVM.teacher_names = selected
+
+                        }, label: Text("Teacher's Name")) {
                             ForEach(0 ..< teachersNameList.count, id: \.self) { index  in
                                 Text(teachersNameList[index])
                             }
@@ -160,12 +210,16 @@ struct StatisticsContentView: View {
                 
                 // Locations
                 Section(header: Text("locations".uppercased())) {
-                    Toggle(isOn: $locationState) {
+                    Toggle(isOn: $locationState.onChange { selected in
+                        self.statisticsVM.search_all_locations = selected
+                    }) {
                         Text("Search all locations")
                     }
                     
                     if !locationState {
-                        Picker(selection: $nameLocationsState, label: Text("Location's Name")) {
+                        Picker(selection: $nameLocationsState.onChange { selected in
+                            self.statisticsVM.locations = selected
+                        }, label: Text("Location's Name")) {
                             ForEach(0 ..< nameLocationsState.count, id: \.self) { index  in
                                 Text(nameLocationsState[index])
                             }
@@ -190,12 +244,16 @@ struct StatisticsContentView: View {
                 
                 // Grades
                 Section(header: Text("grade".uppercased())) {
-                    Toggle(isOn: $gradeState) {
+                    Toggle(isOn: $gradeState.onChange { selected in
+                        self.statisticsVM.search_all_grades = selected
+                    }) {
                         Text("Search all grades")
                     }
                     
                     if !gradeState {
-                        Picker(selection: $allGradeState, label: Text("List of Grades")) {
+                        Picker(selection: $allGradeState.onChange { selected in
+                            self.statisticsVM.grades = selected
+                        }, label: Text("List of Grades")) {
                             ForEach(0 ..< allGradeState.count, id: \.self) { index  in
                                 Text(allGradeState[index])
                             }
@@ -206,12 +264,16 @@ struct StatisticsContentView: View {
                 
                 // Languages
                 Section(header: Text("native language".uppercased())) {
-                    Toggle(isOn: $toggleState) {
+                    Toggle(isOn: $toggleState.onChange { selected in
+                        self.statisticsVM.search_all_native_language = selected
+                    }) {
                         Text("Search all languages")
                     }
                     
                     if !toggleState {
-                        Picker(selection: $nativeLanguageState, label: Text("List of Languages")) {
+                        Picker(selection: $nativeLanguageState.onChange { selected in
+                            self.statisticsVM.native_languages = selected
+                        }, label: Text("List of Languages")) {
                             ForEach(0 ..< nativeLanguageState.count, id: \.self) { index  in
                                 Text(nativeLanguageState[index])
                             }
@@ -222,12 +284,16 @@ struct StatisticsContentView: View {
                 
                 // Ethnicity
                 Section(header: Text("ethnicity".uppercased())) {
-                    Toggle(isOn: $ethnicityState) {
+                    Toggle(isOn: $ethnicityState.onChange { selected in
+                        self.statisticsVM.search_all_ethnicities = selected
+                    }) {
                         Text("Search all ethnicity")
                     }
                     
                     if !ethnicityState {
-                        Picker(selection: $ethnicityListState, label: Text("Ethnicity's List")) {
+                        Picker(selection: $ethnicityListState.onChange { selected in
+                            self.statisticsVM.ethnicities = selected
+                        }, label: Text("Ethnicity's List")) {
                             ForEach(0 ..< ethnicityListState.count, id: \.self) { index  in
                                 Text(ethnicityListState[index])
                             }
@@ -239,15 +305,22 @@ struct StatisticsContentView: View {
                 // Gender
                 Section(header: Text("gender".uppercased())) {
                     VStack(alignment: .leading) {
-                        CategoriesView(category: "Male", status: $maleState)
+                        CategoriesView(category: "Male", status: $maleState.onChange {
+                            selected in
+                            self.statisticsVM.include_male = selected
+                        })
                         Divider()
                             .frame(height: 1)
                             .foregroundColor(.secondary)
-                        CategoriesView(category: "Female", status: $femaleState)
+                        CategoriesView(category: "Female", status: $femaleState.onChange { selected in
+                            self.statisticsVM.include_female = selected
+                        })
                         Divider()
                             .frame(height: 1)
                             .foregroundColor(.secondary)
-                        CategoriesView(category: "Other", status: $otherGenderState)
+                        CategoriesView(category: "Other", status: $otherGenderState.onChange { selected in
+                            self.statisticsVM.include_other = selected
+                        })
                     }
                 }
                 
@@ -267,83 +340,14 @@ struct StatisticsContentView: View {
             }
         }
         }
-//        .onAppear() {
-//            self.receptiveState = statisticsVM.include_receptive_expressive_language
-//            self.grammaticalState = statisticsVM.include_grammatical_question
-//            self.articulationState = statisticsVM.include_articulation
-//            self.clinicianNameState = statisticsVM.search_all_clinicians_names
-//            self.clinicianNameStateList = statisticsVM.clinician_names
-//            
-//            self.timePeriodState = statisticsVM.search_all_time_period
-//            self.startDateState = statisticsVM.begin_time_period
-//            self.endDateState = statisticsVM.end_time_period
-//            self.allNamesState = statisticsVM.search_all_name
-//            self.allNameStateList = statisticsVM.names
-//            self.locationState = statisticsVM.search_all_locations
-////            self.nameLocationsState = statisticsVM.locations
-//            self.teacherNameState = statisticsVM.search_all_teacher_names
-//            self.teachersNameList = statisticsVM.teacher_names
-//            self.ethnicityState = statisticsVM.search_all_ethnicities
-//            self.ethnicityListState = statisticsVM.ethnicities
-//            self.gradeState = statisticsVM.search_all_grades
-//            self.allGradeState = statisticsVM.grades
-//            self.otherGenderState = statisticsVM.include_other
-//            self.maleState = statisticsVM.include_male
-//            self.femaleState = statisticsVM.include_female
-//            self.toggleState = statisticsVM.search_all_native_language
-//            self.nativeLanguageState = statisticsVM.native_languages
-//            self.graphSelected = statisticsVM.graphSelected
-//
-//        }
-            Button {
-                
-                self.statisticsVM.selectedSpan = self.selectedSpan
-                self.statisticsVM.search_all_time_period = self.timePeriodState
-                self.statisticsVM.begin_time_period = self.startDateState
-                self.statisticsVM.end_time_period = self.endDateState
-                self.statisticsVM.search_all_name = self.allNamesState
-                self.statisticsVM.names = self.allNameStateList
-                self.statisticsVM.search_all_clinicians_names = self.clinicianNameState
-                self.statisticsVM.clinician_names = self.clinicianNameStateList
-                self.statisticsVM.search_all_teacher_names = self.teacherNameState
-                self.statisticsVM.teacher_names = self.teachersNameList
-                self.statisticsVM.search_all_locations = self.locationState
-                self.statisticsVM.locations = self.nameLocationsState
-                self.statisticsVM.search_all_grades = self.gradeState
-                self.statisticsVM.grades = self.allGradeState
-                self.statisticsVM.include_receptive_expressive_language = self.receptiveState
-                self.statisticsVM.include_grammatical_question = self.grammaticalState
-                self.statisticsVM.include_articulation = self.articulationState
-                self.statisticsVM.include_receptive_expressive_language = self.toggleState
-                self.statisticsVM.native_languages = self.nativeLanguageState
-                self.statisticsVM.search_all_ethnicities = self.ethnicityState
-                self.statisticsVM.ethnicities = self.ethnicityListState
-                self.statisticsVM.include_male = self.maleState
-                self.statisticsVM.include_female = self.femaleState
-                self.statisticsVM.include_other = self.otherGenderState
-                self.statisticsVM.include_days = self.selectionDays
-                self.statisticsVM.weekDayNames = self.weekDaysName
-                self.statisticsVM.graphList = self.graphList
-                
-            } label: {
-                VStack {
-                Text("Save")
-                    .font(.title)
-                    .foregroundColor(Color(.systemGreen))
-                Text("First press the save button, then go for generate report.")
-                    .font(.system(size: 12))
-                    .bold()
-                    .foregroundColor(Color(.systemBlue))
-                }
-            }
-        }
+
     }
 
 
 
 struct StatisticsContentView_Previews: PreviewProvider {
     static var previews: some View {
-        StatisticsContentView().environmentObject(StatisticsReportViewModel())
+        StatisticsContentView().environmentObject(StatisticsReportViewModel()).environment(\.managedObjectContext, (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext)
     }
 }
 
