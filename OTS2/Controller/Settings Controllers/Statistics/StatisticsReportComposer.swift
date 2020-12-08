@@ -395,7 +395,7 @@ extension StatisticsReportComposer {
         generator_settings += "<tr>\n"
         generator_settings += "<td>Lowest Result</td>\n"
 
-        let minimum = getData(model: model)
+        let minimum = model.dataItems
             .compactMap {$0.accuracyForStatistics(rsp: model.include_receptive_expressive_language, grammartical: model.include_grammatical_question, articulation: model.include_articulation)}
             .reduce(999) { min($0, $1) }
 
@@ -409,13 +409,13 @@ extension StatisticsReportComposer {
     }
 
     // Helper
-    func getData(model: StatisticsReportViewModel) -> [ScreeningData] {
-        if let data = data {
-            return data
-        }
-        data = model.getData()
-        return data!
-    }
+//    func getData(model: StatisticsReportViewModel) -> [ScreeningData] {
+//        if let data = data {
+//            return data
+//        }
+//        data = model.getData()
+//        return data!
+//    }
 }
 
 
@@ -640,7 +640,7 @@ extension StatisticsReportComposer {
         generator_settings += "<td>Number of selected record(s)</td>\n"
 
 
-        generator_settings += "<td>\(getData(model: model).count)</td>\n"
+    generator_settings += "<td>\(model.dataItems.count)</td>\n"
 
         return generator_settings
     }
@@ -665,7 +665,7 @@ extension StatisticsReportComposer {
         generator_settings += "<tr>\n"
         generator_settings += "<td>Lowest Result</td>\n"
 
-        let minimum = getData(model: model)
+        let minimum = model.dataItems
             .compactMap {$0.accuracyForStatistics(rsp: model.include_receptive_expressive_language, grammartical: model.include_grammatical_question, articulation: model.include_articulation)}
             .reduce(999) { min($0, $1) }
 
@@ -684,7 +684,7 @@ extension StatisticsReportComposer {
         generator_settings += "<tr>\n"
         generator_settings += "<td>Highest Result</td>\n"
 
-        let maximum = getData(model: model)
+        let maximum = model.dataItems
             .compactMap {$0.accuracyForStatistics(rsp: model.include_receptive_expressive_language, grammartical: model.include_grammatical_question, articulation: model.include_articulation)}
             .reduce(-1) { max($0, $1) }
 
@@ -705,7 +705,7 @@ extension StatisticsReportComposer {
         generator_settings += "<td>Percentage of children that passed the screening based on pass criteria</td>\n"
 
 
-        let total = getData(model: model)
+        let total = model.dataItems
             .compactMap {$0.accuracyForStatistics(rsp: model.include_receptive_expressive_language, grammartical: model.include_grammatical_question, articulation: model.include_articulation)}
 
         if total.count != 0 {
@@ -726,7 +726,7 @@ extension StatisticsReportComposer {
         generator_settings += "<tr>\n"
         generator_settings += "<td>Average</td>\n"
 
-        let total = getData(model: model)
+        let total = model.dataItems
             .compactMap {$0.accuracyForStatistics(rsp: model.include_receptive_expressive_language, grammartical: model.include_grammatical_question, articulation: model.include_articulation)}
             .map { $0 * 100 }
         let sum = total.reduce(0, +)
@@ -749,7 +749,7 @@ extension StatisticsReportComposer {
         generator_settings += "<tr>\n"
         generator_settings += "<td>Median</td>\n"
 
-        let data = getData(model: model)
+        let data = model.dataItems
 
         let scores = data.compactMap({(value: ScreeningData) -> Double? in value.accuracyForStatistics(rsp: model.include_receptive_expressive_language, grammartical: model.include_grammatical_question, articulation: model.include_articulation)
         }).map { $0 * 100 }.sorted()

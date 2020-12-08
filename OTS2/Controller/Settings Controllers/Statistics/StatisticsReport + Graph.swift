@@ -26,7 +26,7 @@ extension StatisticsReportComposer {
 
         var dic = Dictionary<String, [ScreeningData]>()
 
-        for each in getData(model: model) {
+        for each in model.dataItems {
             if each.room.isEmpty {
                 if dic["Unknown Location"] == nil {
                     dic["Unknown Location"] = [ScreeningData]()
@@ -65,7 +65,7 @@ extension StatisticsReportComposer {
         
         var dic = Dictionary<String, [ScreeningData]>()
         
-        for each in getData(model: model) {
+        for each in model.dataItems {
             if each.room.isEmpty {
                 if dic["Unknown Location"] == nil {
                     dic["Unknown Location"] = [ScreeningData]()
@@ -124,7 +124,7 @@ extension StatisticsReportComposer {
 
         var dic = Dictionary<String, [ScreeningData]>()
 
-        for each in getData(model: model) {
+        for each in model.dataItems {
             if each.grade.isEmpty {
                 if dic["Unknown Grade"] == nil {
                     dic["Unknown Grade"] = [ScreeningData]()
@@ -162,7 +162,7 @@ extension StatisticsReportComposer {
 
         var dic = Dictionary<String, [ScreeningData]>()
 
-        for each in getData(model: model) {
+        for each in model.dataItems {
             if each.grade.isEmpty {
                 if dic["Unknown Grade"] == nil {
                     dic["Unknown Grade"] = [ScreeningData]()
@@ -226,7 +226,7 @@ extension StatisticsReportComposer {
             categoryNameTable[question.category_id] = question.category_name
         }
 
-        for each in self.getData(model: model) {
+        for each in model.dataItems {
             
             each.updateAccuracyForCategoryIfNeeded()
             
@@ -291,7 +291,7 @@ extension StatisticsReportComposer {
             switch span {
             
             case "Daily":
-                for each in getData(model: model) {
+                for each in model.dataItems {
                     
                     let screeningDate = f.string(from: each.screening_date)
                     
@@ -303,7 +303,7 @@ extension StatisticsReportComposer {
                 
                 break
             case "Weekly":
-                for each in getData(model: model) {
+                for each in model.dataItems {
                     
                     let weekOfMonth = each.screening_date.weekOfMonth
                     let screeningDate: String!
@@ -333,7 +333,7 @@ extension StatisticsReportComposer {
                 
             case "Monthly":
                 
-                for each in getData(model: model) {
+                for each in model.dataItems {
                     
                     let screeningDate =  ", \(each.screening_date.year)"
                     
@@ -344,7 +344,7 @@ extension StatisticsReportComposer {
                 }
                 
             case "Quarterly":
-                for each in getData(model: model) {
+                for each in model.dataItems {
                     
                     let month = each.screening_date.month
                     let screeningDate: String!
@@ -367,7 +367,7 @@ extension StatisticsReportComposer {
                 
             case "Annual":
                 
-                for each in getData(model: model) {
+                for each in model.dataItems {
                     
                     let screeningDate = "\(each.screening_date.year)"
                     
@@ -416,7 +416,7 @@ extension StatisticsReportComposer {
 
         var dic = Dictionary<String, Int>()
 
-        for each in getData(model: model) {
+        for each in model.dataItems {
 
             let age_string = each.ageYearString()
 
@@ -461,7 +461,7 @@ extension StatisticsReportComposer {
 
         var dic = Dictionary<String, [ScreeningData]>()
 
-        for each in getData(model: model) {
+        for each in model.dataItems {
 
             let age_string = each.ageYearString()
 
@@ -528,7 +528,7 @@ extension StatisticsReportComposer {
             categoryNameTable[question.id] = (category_id: question.category_id, category_name: question.category_name)
         }
 
-        for each in getData(model: model) {
+        for each in model.dataItems {
             if let answer_set = each.answers as? Set<Answer>
             {
                 guard !answer_set.isEmpty else
@@ -590,7 +590,7 @@ extension StatisticsReportComposer {
 
         var dic = Dictionary<String, [ScreeningData]>()
 
-        for each in getData(model: model) {
+        for each in model.dataItems {
 
             let age_string = each.ageYearString()
 
@@ -651,7 +651,7 @@ extension StatisticsReportComposer {
 
         var dic = Dictionary<String, [ScreeningData]>()
 
-        for each in getData(model: model) {
+        for each in model.dataItems {
 
             let age_string = each.ageYearString()
 
@@ -709,7 +709,7 @@ extension StatisticsReportComposer {
 
         var dic = Dictionary<String, [ScreeningData]>()
 
-        for each in getData(model: model) {
+        for each in model.dataItems {
 
             let native_language = each.native_language
 
@@ -768,7 +768,7 @@ extension StatisticsReportComposer {
 
         var dic = Dictionary<String, [ScreeningData]>()
 
-        for each in getData(model: model) {
+        for each in model.dataItems {
 
             let age_string = each.native_language
 
@@ -823,7 +823,7 @@ extension StatisticsReportComposer {
 
         var dic = Dictionary<String, [ScreeningData]>()
 
-        for each in getData(model: model) {
+        for each in model.dataItems {
 
             let native_language = each.native_language
 
@@ -878,7 +878,7 @@ extension StatisticsReportComposer {
 
         var dic = Dictionary<String, [ScreeningData]>()
 
-        for each in getData(model: model) {
+        for each in model.dataItems {
 
             let age_string = each.gender
 
@@ -933,7 +933,7 @@ extension StatisticsReportComposer {
 
         var dic = Dictionary<String, [ScreeningData]>()
 
-        for each in getData(model: model) {
+        for each in model.dataItems {
 
             let native_language = each.gender
 
@@ -990,7 +990,7 @@ extension StatisticsReportComposer {
 
         var dic = Dictionary<String, [ScreeningData]>()
 
-        for each in getData(model: model) {
+        for each in model.dataItems {
 
             let age_string = each.ageYearString()
 
@@ -1049,7 +1049,7 @@ extension StatisticsReportComposer {
 
         var dic = Dictionary<String, [ScreeningData]>()
 
-        for each in getData(model: model) {
+        for each in model.dataItems {
 
             let native_language = each.ageYearString()
 
@@ -1107,7 +1107,7 @@ extension StatisticsReportComposer {
         
         var dic = Dictionary<String, [ScreeningData]>()
         
-        for each in getData(model: model) {
+        for each in model.dataItems {
             
             let native_language = each.gender
             
@@ -1161,7 +1161,7 @@ extension StatisticsReportComposer {
 
         var dic = Dictionary<String, [ScreeningData]>()
 
-        for each in getData(model: model) {
+        for each in model.dataItems {
 
             let native_language = each.ethnicity
 
@@ -1220,7 +1220,7 @@ extension StatisticsReportComposer {
 
         var dic = Dictionary<String, [ScreeningData]>()
 
-        for each in getData(model: model) {
+        for each in model.dataItems {
 
             let age_string = each.ethnicity
 
@@ -1275,7 +1275,7 @@ extension StatisticsReportComposer {
 
         var dic = Dictionary<String, [ScreeningData]>()
 
-        for each in getData(model: model) {
+        for each in model.dataItems {
 
             let native_language = each.ethnicity
 
@@ -1329,7 +1329,7 @@ extension StatisticsReportComposer {
 
         var dic = Dictionary<String, [ScreeningData]>()
 
-        for each in getData(model: model) {
+        for each in model.dataItems {
 
             let age_string = each.ethnicity
 
@@ -1384,7 +1384,7 @@ extension StatisticsReportComposer {
 
         var dic = Dictionary<String, [ScreeningData]>()
 
-        for each in getData(model: model) {
+        for each in model.dataItems {
 
             let age_string = each.native_language
 
@@ -1439,7 +1439,7 @@ extension StatisticsReportComposer {
 
         var dic = Dictionary<String, [ScreeningData]>()
 
-        for each in getData(model: model) {
+        for each in model.dataItems {
 
             let age_string = each.gender
 

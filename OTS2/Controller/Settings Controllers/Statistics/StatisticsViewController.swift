@@ -27,7 +27,7 @@ class StatisticsViewController: UIViewController {
     // MARK: - Setup SwiftUI ContentView
     fileprivate func setupHC() {
         
-        let statisticsContentViewInHC = UIHostingController(rootView: StatisticsContentView().environmentObject(StatisticsReportViewModel()))
+        let statisticsContentViewInHC = UIHostingController(rootView: StatisticsContentView().environmentObject(StatisticsReportViewModel()).environment(\.managedObjectContext, (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext))
         
         addChild(statisticsContentViewInHC)
         view.addSubview(statisticsContentViewInHC.view)
