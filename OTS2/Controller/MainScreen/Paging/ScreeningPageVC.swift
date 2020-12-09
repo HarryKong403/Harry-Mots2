@@ -46,6 +46,35 @@ class ScreeningPageVC: UIViewController {
         
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        
+        NotificationCenter.default.addObserver(self, selector: #selector(ScreeningPageVC.enterForeground), name: UIApplication.willEnterForegroundNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(ScreeningPageVC.enterBackground), name: UIApplication.didEnterBackgroundNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(ScreeningPageVC.willTerminate), name: UIApplication.willTerminateNotification, object: nil)
+
+        installTimerInterrupts()
+    }
+    
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+
+        NotificationCenter.default.removeObserver(self)
+
+        uninstallTimerInterrupts()
+        stopStopWatch()
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+
+        // Stop if recording
+        AudioRecorder2.instance.stop()
+
+        // Stop talking
+        TextToSpeech.sharedInstance.stopSpeaking()
+    }
+    
     var timer: Timer? = nil
     
     private func installTimerInterrupts() {

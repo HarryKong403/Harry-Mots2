@@ -12,6 +12,8 @@ import CoreData
 
 struct StatisticsContentView: View {
     
+    @Environment(\.managedObjectContext) var context
+    
     var fetchRequest: FetchRequest<ScreeningData>
     var dataItems: FetchedResults<ScreeningData> { fetchRequest.wrappedValue }
     @EnvironmentObject var statisticsVM: StatisticsReportViewModel
@@ -21,6 +23,7 @@ struct StatisticsContentView: View {
             entity: ScreeningData.entity(),
             sortDescriptors: [NSSortDescriptor(keyPath: \ScreeningData.screening_date, ascending: true)
             ])
+        
     }
     
     @State var span = Span.all
@@ -29,7 +32,6 @@ struct StatisticsContentView: View {
     @State private var receptiveState = true
     @State private var grammaticalState = true
     @State private var articulationState = true
-//    @State private var pickerTag = 0
     @State private var timePeriodState = true
     @State private var startDateState = Date()
     @State private var endDateState = Date()
@@ -66,12 +68,18 @@ struct StatisticsContentView: View {
                 Section(header: Text("INCLUDE CATEGORIES")) {
                     VStack(alignment: .leading) {
                         CategoriesView(category: "Receptive & Expressive Language", status: $receptiveState.onChange { selected in
+                            let item = ScreeningData(context: context)
+                            item.articulation_question_only = selected
+                            try? context.save()
                             self.statisticsVM.include_receptive_expressive_language = selected
                         })
                         Divider()
                             .frame(height: 1)
                             .foregroundColor(.secondary)
                         CategoriesView(category: "Grammatical Questions", status: $grammaticalState.onChange { selected in
+                            let item = ScreeningData(context: context)
+                            item.grammatical_question_excluded = selected
+                            try? context.save()
                             self.statisticsVM.include_grammatical_question = selected
                         })
                         Divider()
@@ -79,6 +87,9 @@ struct StatisticsContentView: View {
                             .foregroundColor(.secondary)
                         CategoriesView(category: "Articulation Questions", status: $articulationState.onChange { selected in
                             self.statisticsVM.include_articulation = selected
+                            let item = ScreeningData(context: context)
+                            item.articulation_question_excluded = selected
+                            try? context.save()
                         })
                     }
                 }
@@ -102,11 +113,6 @@ struct StatisticsContentView: View {
                         self.statisticsVM.search_all_time_period = selected
                     }) {
                         Text("Search all time period")
-                    }
-                    .onAppear() {
-                        if !timePeriodState {
-                        
-                        }
                     }
               
                     

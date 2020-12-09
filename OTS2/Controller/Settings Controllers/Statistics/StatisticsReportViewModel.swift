@@ -15,9 +15,11 @@ import Combine
     
     var fetchRequest: FetchRequest<ScreeningData>
     var dataItems: FetchedResults<ScreeningData> { fetchRequest.wrappedValue }
+    
     init() {
         
         fetchRequest = FetchRequest(entity: ScreeningData.entity(), sortDescriptors: [NSSortDescriptor(keyPath: \ScreeningData.screening_date, ascending: true)])
+        
         
         UserDefaults.standard.register(defaults: [
             
@@ -49,6 +51,9 @@ import Combine
             "userDefault.standard.include_other": true
 //            "userDefault.standard.graph_selected": [String]()
         ])
+        
+        
+        
    
     }
     
