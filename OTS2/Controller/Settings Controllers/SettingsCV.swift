@@ -32,7 +32,7 @@ struct SettingsCV: View {
     
     
     var body: some View {
-    
+        
         Form {
             
             // section 1.
@@ -46,13 +46,13 @@ struct SettingsCV: View {
             
             // section 2.
             Section(header: Text("text-to-speech".uppercased())) {
-    
+                
                 Toggle(isOn: $is_speech_Enabled.onChange { selected in
                     TextToSpeechEnabled().value = selected
                 }) {
                     Text("Enabled")
                 }
-               
+                
                 
                 // Speed Slider
                 HStack(spacing: 50) {
@@ -109,7 +109,7 @@ struct SettingsCV: View {
                 }) {
                     Text("Audio recording enabled")
                 }
-            
+                
                 
                 Toggle(isOn: $is_recording_mode.onChange { selected in
                     EnableContinuousRecordingMode().value = selected
@@ -155,25 +155,25 @@ struct SettingsCV: View {
                 }) {
                     Text("Show articulation questions")
                 }
-                
-                Toggle(isOn: $only_articulation_ques.onChange { selected in
-                    OnlyDoArticulationQuestions().value = selected
-                }) {
-                    Text("Only do articulation questions")
-                }
-               
-                
-                Toggle(isOn: $grammatical_ques.onChange { selected in
-                    ShowArticulationQuestions().value = selected
-                }) {
-                    Text("Show grammatical questions")
-                }
-               
-            }
+                            
+                            Toggle(isOn: $only_articulation_ques.onChange { selected in
+                                OnlyDoArticulationQuestions().value = selected
+                            }) {
+                                Text("Only do articulation questions")
+                            }
+                            
+                            
+                            Toggle(isOn: $grammatical_ques.onChange { selected in
+                                ShowArticulationQuestions().value = selected
+                            }) {
+                                Text("Show grammatical questions")
+                            }
+                            
+                        }
             
             // Section 7.
             Section(header: Text("student".uppercased())) {
-
+                
                 Stepper(value: $min_percentage_pass_student, in: 10...80) { (_) in
                     PassPercentageValue().value = self.min_percentage_pass_student
                 } label: {
@@ -182,7 +182,7 @@ struct SettingsCV: View {
                         Text("%\(self.min_percentage_pass_student)")
                     }
                 }
-
+                
             }
             
             // Section 8.

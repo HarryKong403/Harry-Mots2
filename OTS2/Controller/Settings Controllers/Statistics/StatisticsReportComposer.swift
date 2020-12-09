@@ -11,14 +11,30 @@ import WebKit
 import Combine
 
 
-final class StatisticsReportComposer: ObservableObject {
+final class StatisticsReportComposer:NSObject, ObservableObject {
     
     var statisticsVM: StatisticsReportViewModel
     
+    var fetchRequest: FetchRequest<ScreeningData>
+    var dataItems: FetchedResults<ScreeningData> { fetchRequest.wrappedValue }
+//    @EnvironmentObject var statisticsVM: StatisticsReportViewModel
+//    
+//    init() {
+//        fetchRequest = FetchRequest(
+//            entity: ScreeningData.entity(),
+//            sortDescriptors: [NSSortDescriptor(keyPath: \ScreeningData.screening_date, ascending: true)
+//            ])
+//    }
+    
     var pathToInvoiceHTMLTemplate = Bundle.main.path(forResource: "Statistics_Report", ofType: "html")
     var data: [ScreeningData]? = nil
-    init() {
+    override init() {
         self.statisticsVM = StatisticsReportViewModel()
+        fetchRequest = FetchRequest(
+            entity: ScreeningData.entity(),
+            sortDescriptors: [NSSortDescriptor(keyPath: \ScreeningData.screening_date, ascending: true)
+            ])
+        super.init()
     }
 
     func renderInVoice(model: StatisticsReportViewModel) -> String? {

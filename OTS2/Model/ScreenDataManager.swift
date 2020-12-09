@@ -24,7 +24,7 @@ class ScreeningDataManager {
     static let instance = ScreeningDataManager()
     let appDelegate = UIApplication.shared.delegate as! AppDelegate
     var fetchResultController: NSFetchedResultsController<ScreeningData>!
-    var info: ScreeningData? = nil
+    var info: ScreeningData?
     
     func new() -> ScreeningData? {
         
@@ -124,6 +124,7 @@ class ScreeningDataManager {
     func load(id: String) -> ScreeningData? {
         
         info = getData().filter{ $0.id == id }.first!
+        
         if let time_limit = info?.time_limit
         {
             if !(0 <= time_limit && time_limit <= 999) {
