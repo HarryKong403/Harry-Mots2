@@ -30,29 +30,21 @@ import Combine
             "userDefault.standard.includeDays": [String](),
             
             "userDefault.standard.all_name": true,
-            "userDefault.standard.names": [String](),
             "userDefault.standard.search_all_clinicians_names": true,
-            "userDefault.standard.clinician_names" : [String](),
             "userDefault.standard.search_all_teacher_names": true,
-            "userDefault.standard.teacher_names": [String](),
             "userDefault.standard.search_all_locations": true,
-            "userDefault.standard.locations": [String](),
             "userDefault.standard.search_all_grades": true,
-            "userDefault.standard.grades": [String](),
             "userDefault.standard.include_receptive_expressive_language": true,
             "userDefault.standard.include_grammatical_question": true,
             "userDefault.standard.include_articulation": true,
             "userDefault.standard.search_all_native_language": true,
             "userDefault.standard.native_languages": [String](),
             "userDefault.standard.search_all_ethnicities": true,
-            "userDefault.standard.ethnicities": [String](),
             "userDefault.standard.include_male": true,
             "userDefault.standard.include_female": true,
             "userDefault.standard.include_other": true
 //            "userDefault.standard.graph_selected": [String]()
         ])
-        
-        
         
    
     }
@@ -95,21 +87,10 @@ import Combine
         }
     }
     
-    @Published var names: [String] = UserDefaults.standard.array(forKey: "userDefault.standard.names") as? [String] ?? [String]() {
-        didSet {
-            UserDefaults.standard.set(names, forKey: "userDefault.standard.names")
-        }
-    }
     
     @Published var search_all_clinicians_names: Bool = UserDefaults.standard.bool(forKey: "userDefault.standard.search_all_clinicians_names") {
         didSet {
             UserDefaults.standard.set(search_all_clinicians_names, forKey: "userDefault.standard.search_all_clinicians_names")
-        }
-    }
-    
-    @Published var clinician_names: [String] = UserDefaults.standard.array(forKey:  "userDefault.standard.clinician_names") as? [String] ?? [String]() {
-        didSet {
-            UserDefaults.standard.set(clinician_names, forKey:  "userDefault.standard.clinician_names")
         }
     }
     
@@ -119,22 +100,13 @@ import Combine
         }
     }
     
-    @Published var teacher_names: [String] = UserDefaults.standard.array(forKey:  "userDefault.standard.teacher_names") as? [String] ?? [String]() {
-        didSet {
-            UserDefaults.standard.set(teacher_names, forKey:  "userDefault.standard.teacher_names")
-        }
-    }
     
     @Published var search_all_locations: Bool = UserDefaults.standard.bool(forKey: "userDefault.standard.search_all_locations") {
         didSet {
             UserDefaults.standard.set(search_all_locations, forKey: "userDefault.standard.search_all_locations")
         }
     }
-    @Published var locations: [String] = UserDefaults.standard.array(forKey: "userDefault.standard.locations") as? [String] ?? [String]() {
-        didSet {
-            UserDefaults.standard.set(locations, forKey: "userDefault.standard.locations")
-        }
-    }
+   
     
     @Published var search_all_date_of_birth = true
     @Published var begin_of_birth_date = Date()
@@ -174,20 +146,10 @@ import Combine
         }
     }
     
-    @Published var native_languages: [String] = UserDefaults.standard.array(forKey: "userDefault.standard.native_languages") as? [String] ?? [String]() {
-        didSet {
-            UserDefaults.standard.set(native_languages, forKey: "userDefault.standard.native_languages")
-        }
-    }
     
     @Published var search_all_ethnicities: Bool = UserDefaults.standard.bool(forKey: "userDefault.standard.search_all_ethnicities") {
         didSet {
             UserDefaults.standard.set(search_all_ethnicities, forKey: "userDefault.standard.search_all_ethnicities")
-        }
-    }
-    @Published var ethnicities: [String] = UserDefaults.standard.array(forKey: "userDefault.standard.ethnicities") as? [String] ?? [String]() {
-        didSet {
-            UserDefaults.standard.set(ethnicities, forKey: "userDefault.standard.ethnicities")
         }
     }
     
@@ -211,176 +173,78 @@ import Combine
     @Published var graphList = [Bool](repeating: false, count: GraphList.allCases.count)
    
     
-  
-
-    
-//    private func fetchFromCoreData() -> [ScreeningData]? {
-//
-//        let appDel = UIApplication.shared.delegate as! AppDelegate
-//        let context = appDel.persistentContainer.viewContext
-//        let screeingRequest = NSFetchRequest<NSFetchRequestResult>.init(entityName: "ScreeningData")
-//        screeingRequest.returnsObjectsAsFaults = false
-//        let entityDescription = NSEntityDescription.entity(forEntityName: "ScreeningData", in: context)
-//        let fetchRequest = NSFetchRequest<NSFetchRequestResult>()
-//        fetchRequest.entity = entityDescription
-//
-//        var predicates = [NSPredicate]()
-//        var p = NSPredicate(value: true)
-//
-//        @NSManaged public var accuracy_for_category: Dictionary<Int, Double>
-//        @NSManaged public var articulation_question_excluded: NSNumber
-//        @NSManaged public var articulation_question_only: NSNumber
-//        @NSManaged public var comprehension: NSNumber
-//        @NSManaged public var elapsed_time: NSNumber
-//        @NSManaged public var elapsed_time_dic: Dictionary<String, Int>
-////        @NSManaged public var enthnicity: String
-//        @NSManaged public var family_name: String
-//        @NSManaged public var gender: String
-//        @NSManaged public var grammatical_question_excluded: NSNumber
-//        @NSManaged public var hearing_result: String
-//        @NSManaged public var hearing_test_date: Date
-//        @NSManaged public var id: String
-//        @NSManaged public var intelligibility: NSNumber
-//        @NSManaged public var last_read_question_id: NSNumber
-//        @NSManaged public var num_of_prompt_shown: Dictionary<Int, Int>
-////        @NSManaged public var problem_solving: NSNumber
-//        @NSManaged public var removed_categories_id: Set<Int>
-//        @NSManaged public var student_name: String
-//        @NSManaged public var target_age: NSNumber
-//        @NSManaged public var time_limit: NSNumber
-////        @NSManaged public var vision_result: String
-//        @NSManaged public var vision_test_date: Date
-//        @NSManaged public var answers: NSSet
-
-
-//        p = predicateDate(attribute: "screening_date", criterion: search_all_time_period, from: begin_time_period, to: end_time_period)
-//        predicates.append(p)
-//
-//        p = predicateStudentName()
-//        predicates.append(p)
-//
-//        p = stringPredicate(attribute: "specialist_name", criterion: search_all_clinicians_names, strings: clinician_names)
-//        predicates.append(p)
-//
-//        p = stringPredicate(attribute: "teachers_name", criterion: search_all_teacher_names, strings: teacher_names)
-//        predicates.append(p)
-//
-//        p = stringPredicate(attribute: "room", criterion: search_all_locations, strings: locations)
-//        predicates.append(p)
-//
-//        p = predicateDate(attribute: "date_of_birth", criterion: search_all_date_of_birth, from: begin_of_birth_date, to: end_of_birth_date)
-////        predicates.append(p)
-//
-//        p = stringPredicate(attribute: "grade", criterion: search_all_grades, strings: grades)
-//        predicates.append(p)
-//
-//        p = stringPredicate(attribute: "native_language", criterion: search_all_native_language, strings: native_languages)
-//        predicates.append(p)
-//
-//        p = stringPredicate(attribute: "enthnicity", criterion: search_all_ethnicities, strings: ethnicities)
-//        predicates.append(p)
-//
-//        let players = try! context.fetch(fetchRequest) as! [ScreeningData]
-//        let gender_filtered = genderFilter(data: players)
-//
-//        return dayOfTheDayFilter(data: gender_filtered)
-//    }
-    
-    private func predicateDate(attribute: String, criterion: Bool, from: Date, to: Date) -> NSPredicate {
+    func getAllNameStudent() -> [String] {
         
-        if search_all_time_period == false {
-            let beginDate = NSPredicate(format: "\(attribute) >= %@", from as CVarArg)
-            let endDate = NSPredicate(format: "\(attribute) <= %@", to as CVarArg)
-            return NSCompoundPredicate(orPredicateWithSubpredicates: [beginDate, endDate])
+        var full_name = [String]()
+        
+        dataItems.filter { $0.student_name.isEmpty && !$0.family_name.isEmpty }.forEach {
+            let name = $0.family_name
+            full_name.append(name)
+        }
+        dataItems.filter { !$0.student_name.isEmpty && $0.family_name.isEmpty }.forEach {
+            let name = $0.student_name
+            full_name.append(name)
         }
         
-        return NSPredicate(value: true)
-    }
-    
-    private func predicateStudentName() -> NSPredicate {
-        
-        if search_all_name == false {
-            var namePredicates = [NSPredicate]()
-            for each in names {
-                let x = NSPredicate(format: "student_name = %@ OR student_name = nil", each)
-                let y = NSPredicate(format: "family_name = %@ OR family_name = nil", each)
-                let z = NSCompoundPredicate(andPredicateWithSubpredicates: [x, y])
-                namePredicates.append(z)
-            }
-        }
-        return NSPredicate(value: true)
-    }
-    
-    private func stringPredicate(attribute: String, criterion: Bool, strings: [String]) -> NSPredicate {
-        if criterion == false {
-            var orPredicate = [NSPredicate]()
-            for string in strings {
-                let x = NSPredicate(format: "\(attribute) = %@ OR \(attribute) = nil", string)
-                orPredicate.append(x)
-            }
-            
-            return NSCompoundPredicate(orPredicateWithSubpredicates: orPredicate)
+        dataItems.filter { !$0.student_name.isEmpty && !$0.family_name.isEmpty }.forEach {
+            let name = "\($0.student_name) \($0.family_name)"
+            full_name.append(name)
         }
         
-        return NSPredicate(value: true)
+        return full_name
+    }
+
+    func getSpecialistNames() -> [String] {
+        var names = [String]()
+        dataItems.forEach {
+            let name = $0.specialist_name
+            names.append(name)
+        }
+        return names
     }
     
-    private func genderFilter(data: [ScreeningData]) -> [ScreeningData] {
-        
-        let x = data.compactMap { (value: ScreeningData) -> ScreeningData? in
-            
-            if value.gender == "Male" && include_male == true {
-                return value
-            }
-            
-            if value.gender == "Female" && include_female == true {
-                return value
-            }
-
-            if value.gender == "Other" && include_other == true {
-                return value
-            }
-            
-            return nil
+    func getTeacherNames() -> [String] {
+        var names = [String]()
+        dataItems.forEach {
+            let name = $0.teachers_name
+            names.append(name)
         }
-        
-        return x
+        return names
     }
     
-//    private func dayOfTheDayFilter(data: [ScreeningData]) -> [ScreeningData] {
-//
-//        var filteredDate = [ScreeningData]()
-//
-//        for each in data {
-//
-//            let date = each.screening_date.weekday
-//            let weekDay = weekDayNames[date]
-//            if include_days.contains(weekDay) {
-//                filteredDate.append(each)
-//
-//            }
-//
-//        }
-//        return filteredDate
-//    }
-//
-    private func checkTimePeriod(data: [ScreeningData]) -> [ScreeningData] {
-        
-        if search_all_time_period == false {
-            var filteredData = [ScreeningData]()
-            for each in data {
-                if begin_time_period <= each.screening_date && each.screening_date <= end_time_period {
-                    filteredData.append(each)
-                    
-                }
-            }
-            return filteredData
+    func getLocationNames() -> [String] {
+        var names = [String]()
+        dataItems.forEach {
+            let name = $0.room
+            names.append(name)
         }
-        return data
+        return names
     }
-}
-
- 
-
-
-
+    
+    func getGradesList() -> [String] {
+        var names = [String]()
+        dataItems.forEach {
+            let name = $0.grade
+            names.append(name)
+        }
+        return names
+    }
+    
+    func getEthnicitiesList() -> [String] {
+        var names = [String]()
+        dataItems.forEach {
+            let name = $0.ethnicity
+            names.append(name)
+        }
+        return names
+    }
+    
+    func getNativeLanguageList() -> [String] {
+        var names = [String]()
+        dataItems.forEach {
+            let name = $0.native_language
+            names.append(name)
+        }
+        return names
+    }
+ }

@@ -41,36 +41,22 @@ struct ProfileContentView: View {
     }()
     
     var body: some View {
+        
+        VStack {
         Form {
             
             Section(header: Text("child's profile".uppercased())) {
                 VStack {
                     DatePicker("Screening Date", selection: $screenDate, displayedComponents: .date)
-                        .onTapGesture {
-                            let item = ScreeningData(context: context)
-                            item.screening_date = self.screenDate
-                            try? context.save()
-                        }
+                       
                     
-                    TextFieldInputData(title: "Child's First Name", inputTextField: $child_firstname, spacing: 435, textForTextField: "Enter Child's first name") {
-                        let item = ScreeningData(context: context)
-                        item.student_name = self.child_firstname
-                        try? context.save()
-                    }
+                    TextFieldInputData(title: "Child's First Name", inputTextField: $child_firstname, spacing: 435, textForTextField: "Enter Child's first name")
                     
-                    TextFieldInputData(title: "Child's Last Name", inputTextField: $child_lastname, spacing: 435, textForTextField: "Enter Child's Last Name") {
-                        let item = ScreeningData(context: context)
-                        item.student_name = self.child_firstname + self.child_lastname
-                        try? context.save()
-                    }
+                    TextFieldInputData(title: "Child's Last Name", inputTextField: $child_lastname, spacing: 435, textForTextField: "Enter Child's Last Name")
                     
                     HStack(spacing: 100) {
                         Text("Child's gender")
-                        Picker("Gender", selection: $genderSelected.onChange({ (selected) in
-                            let item = ScreeningData(context: context)
-                            item.gender = self.gender[selected]
-                            try? context.save()
-                        })) {
+                        Picker("Gender", selection: $genderSelected) {
                             ForEach(0 ..< gender.count) {
                                 Text(self.gender[$0])
                             }
@@ -81,21 +67,13 @@ struct ProfileContentView: View {
             }
             
             DatePicker("Child's Birthday", selection: $child_birthDate, displayedComponents: .date)
-                .onTapGesture {
-                    let item = ScreeningData(context: context)
-                    item.date_of_birth = self.child_birthDate
-                    try? context.save()
-                }
+                
             
             // Fix
             DatePicker("Child's Age", selection: $child_age, displayedComponents: .date)
             
             HStack {
-                Picker("Native Language", selection: $select_Language.onChange({ (selected) in
-                    let item = ScreeningData(context: context)
-                    item.native_language = self.languages[selected]
-                    try? context.save()
-                })) {
+                Picker("Native Language", selection: $select_Language) {
                     ForEach(0 ..< languages.count) {
                         Text(self.languages[$0])
                     }
@@ -104,11 +82,7 @@ struct ProfileContentView: View {
             }
             
             HStack {
-                Picker("Child's Ethnicity", selection: $select_ethnicity.onChange({ (selected) in
-                    let item = ScreeningData(context: context)
-                    item.ethnicity = self.ethnicity[selected]
-                    try? context.save()
-                })) {
+                Picker("Child's Ethnicity", selection: $select_ethnicity) {
                     ForEach(0 ..< ethnicity.count) {
                         Text(self.ethnicity[$0])
                     }
@@ -117,43 +91,22 @@ struct ProfileContentView: View {
             
             Section(header: Text("test environment".uppercased())) {
                 
-                TextFieldInputData(title: "Clinician's Name", inputTextField: $clinician_name, spacing: 435, textForTextField: "Enter first and last name") {
-                    let item = ScreeningData(context: context)
-                    item.specialist_name = self.clinician_name
-                    try? context.save()
-                }
-                TextFieldInputData(title: "Teacher's Name", inputTextField: $teachers_name, spacing: 435, textForTextField: "Enter first and last name") {
-                    let item = ScreeningData(context: context)
-                    item.teachers_name = self.teachers_name
-                    try? context.save()
-                }
-                TextFieldInputData(title: "Screening Location", inputTextField: $screen_location, spacing: 374, textForTextField: "Enter screening location here") {
-                    let item = ScreeningData(context: context)
-                    item.room = self.screen_location
-                    try? context.save()
-                }
-                TextFieldInputData(title: "Grade", inputTextField: $grade, spacing: 340, textForTextField: "Enter child's grade and/or group name/member") {
-                    let item = ScreeningData(context: context)
-                    item.grade = self.grade
-                    try? context.save()
-                }
+                TextFieldInputData(title: "Clinician's Name", inputTextField: $clinician_name, spacing: 435, textForTextField: "Enter first and last name")
+                
+                TextFieldInputData(title: "Teacher's Name", inputTextField: $teachers_name, spacing: 435, textForTextField: "Enter first and last name")
+                
+                TextFieldInputData(title: "Screening Location", inputTextField: $screen_location, spacing: 374, textForTextField: "Enter screening location here")
+                
+                TextFieldInputData(title: "Grade", inputTextField: $grade, spacing: 340, textForTextField: "Enter child's grade and/or group name/member")
             }
             
             Section(header: Text("related tests".uppercased())) {
                 DatePicker("Vision Test Date", selection: $vision_test_Date, displayedComponents: .date)
-                    .onTapGesture {
-                        let item = ScreeningData(context: context)
-                        item.vision_test_date = self.vision_test_Date
-                        try? context.save()
-                    }
+                    
                 
                 HStack(spacing: 220) {
                     Text("Vision Test Passed")
-                    Picker("Vision Test Passed", selection: $test_passed_selected.onChange({ (selected) in
-                        let item = ScreeningData(context: context)
-                        item.vision_result = self.test[selected]
-                        try? context.save()
-                    })) {
+                    Picker("Vision Test Passed", selection: $test_passed_selected) {
                         ForEach(0 ..< test.count) {
                             Text(self.test[$0])
                         }
@@ -163,19 +116,11 @@ struct ProfileContentView: View {
                 }
                 
                 DatePicker("Hearing Test Date", selection: $hearing_test_Date, displayedComponents: .date)
-                    .onTapGesture {
-                        let item = ScreeningData(context: context)
-                        item.hearing_test_date = self.hearing_test_Date
-                        try? context.save()
-                    }
+                    
                 
                 HStack(spacing: 205) {
                     Text("Hearing Test Passed")
-                    Picker("Vision Test Passed", selection: $test_failed_selected.onChange({ (selected) in
-                        let item = ScreeningData(context: context)
-                        item.hearing_result = self.test[selected]
-                        try? context.save()
-                    })) {
+                    Picker("Vision Test Passed", selection: $test_failed_selected) {
                         ForEach(0 ..< test.count) {
                             Text(self.test[$0])
                         }
@@ -186,6 +131,49 @@ struct ProfileContentView: View {
             }
         }
         
+            // Save Button Here
+            Button(action: {
+               
+                self.addProfile(screenDate, child_firstname, child_lastname, gender[genderSelected], child_birthDate, child_age, language: languages[select_Language], ethnicity: ethnicity[select_ethnicity], clinician_name, teachers_name, screen_location, grade, test[test_passed_selected], vision_test_Date, hearing_test: test[test_failed_selected], hearing_test_Date)
+            }) {
+                Text("Save")
+                    .font(.system(.headline, design: .rounded))
+                    .frame(minWidth: 0, maxWidth: .infinity)
+                    .padding()
+                    .foregroundColor(.white)
+                    .background(Color.purple)
+                    .cornerRadius(10)
+            }
+            .padding(.bottom)
+            .padding(.horizontal, 20)
+        
+        }
+      
+    }
+    
+   
+    private func addProfile(_ screenDate: Date, _ child_firstname: String, _ child_lastname: String, _ gender: String, _ child_birthDate: Date, _ child_Age: Date, language: String, ethnicity: String, _ clinician_name: String, _ teachers_name: String, _ screen_location: String, _ grade: String, _ vision_test: String, _ vision_test_date: Date, hearing_test: String, _ hearing_test_date: Date) {
+        
+        let dataItem = ScreeningData(context: context)
+        dataItem.screening_date = screenDate
+        dataItem.student_name = child_firstname
+        dataItem.family_name = child_lastname
+        dataItem.gender = gender
+        dataItem.date_of_birth = child_birthDate
+        dataItem.specialist_name = clinician_name
+        dataItem.teachers_name = teachers_name
+        dataItem.room = screen_location
+        dataItem.grade = grade
+        dataItem.vision_result = vision_test
+        dataItem.vision_test_date = vision_test_date
+        dataItem.hearing_result = hearing_test
+        dataItem.hearing_test_date = hearing_test_date
+        
+        do {
+            try context.save()
+        } catch {
+            print(error)
+        }
     }
 }
 
@@ -241,13 +229,12 @@ struct TextFieldInputData: View {
     @Binding var inputTextField: String
     var spacing: CGFloat
     var textForTextField: String
-    var completion: () -> Void
     
     var body: some View {
         HStack {
             Text(title)
             Spacer(minLength: spacing)
-            TextField(textForTextField, text: $inputTextField, onCommit: completion)
+            TextField(textForTextField, text: $inputTextField)
         }
     }
 }

@@ -246,7 +246,7 @@ extension StatisticsReportComposer {
         if model.search_all_name == true {
             generator_settings += "<td>All students</td>\n"
         } else {
-            let names = model.names.map {$0}
+            let names = model.getAllNameStudent().map {$0}
 
             generator_settings += "<td><ui><li>\(names.joined(separator: "</li>\n<li>"))</li></ui></td>"
             generator_settings += "</tr>\n"
@@ -264,7 +264,7 @@ extension StatisticsReportComposer {
         if model.search_all_clinicians_names == true {
             generator_settings += "<td>All clinicians</td>\n"
         } else {
-            generator_settings += "<td><ui><li>\(model.clinician_names.joined(separator: "</li>\n<li>"))</li></ui></td>"
+            generator_settings += "<td><ui><li>\(model.getSpecialistNames().joined(separator: "</li>\n<li>"))</li></ui></td>"
             generator_settings += "</tr>\n"
         }
 
@@ -281,7 +281,7 @@ extension StatisticsReportComposer {
         if model.search_all_teacher_names == true {
             generator_settings += "<td>All teachers</td>\n"
         } else {
-            generator_settings += "<td><ui><li>\(model.teacher_names.joined(separator: "</li>\n<li>"))</li></ui></td>"
+            generator_settings += "<td><ui><li>\(model.getTeacherNames().joined(separator: "</li>\n<li>"))</li></ui></td>"
             generator_settings += "</tr>\n"
         }
 
@@ -298,7 +298,7 @@ extension StatisticsReportComposer {
         if model.search_all_locations == true {
             generator_settings += "<td>All locations</td>\n"
         } else {
-            generator_settings += "<td><ui><li>\(model.locations.joined(separator: "</li>\n<li>"))</li></ui></td>"
+            generator_settings += "<td><ui><li>\(model.getLocationNames().joined(separator: "</li>\n<li>"))</li></ui></td>"
             generator_settings += "</tr>\n"
         }
 
@@ -315,7 +315,7 @@ extension StatisticsReportComposer {
         if model.search_all_grades == true {
             generator_settings += "<td>All grade(s)</td>\n"
         } else {
-            generator_settings += "<td><ui><li>\(model.grades.joined(separator: "</li>\n<li>"))</li></ui></td>"
+            generator_settings += "<td><ui><li>\(model.getGradesList().joined(separator: "</li>\n<li>"))</li></ui></td>"
             generator_settings += "</tr>\n"
         }
 
@@ -343,7 +343,7 @@ extension StatisticsReportComposer {
         if model.search_all_ethnicities == true {
             generator_settings += "<td>All ethnicity(ies)</td>\n"
         } else {
-            generator_settings += "<td><ui><li>\(model.ethnicities.joined(separator: "</li>\n<li>"))</li></ui></td>"
+            generator_settings += "<td><ui><li>\(model.getEthnicitiesList().joined(separator: "</li>\n<li>"))</li></ui></td>"
             generator_settings += "</tr>\n"
         }
 
@@ -359,7 +359,7 @@ extension StatisticsReportComposer {
         if model.search_all_native_language == true {
             generator_settings += "<td>All language(s)</td>\n"
         } else {
-            generator_settings += "<td><ui><li>\(model.native_languages.joined(separator: "</li>\n<li>"))</li></ui></td>"
+            generator_settings += "<td><ui><li>\(model.getNativeLanguageList().joined(separator: "</li>\n<li>"))</li></ui></td>"
             generator_settings += "</tr>\n"
         }
 
