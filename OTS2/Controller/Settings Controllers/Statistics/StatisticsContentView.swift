@@ -23,7 +23,7 @@ struct StatisticsContentView: View {
             entity: ScreeningData.entity(),
             sortDescriptors: [NSSortDescriptor(keyPath: \ScreeningData.screening_date, ascending: true)
             ])
-        
+       
     }
     
     @State var span = Span.all
@@ -40,24 +40,17 @@ struct StatisticsContentView: View {
     @State private var selectionDays: [String] = []
     
     @State private var allNamesState = true
-    @State private var allNameStateList = [String]()
     @State private var clinicianNameState = true
-    @State private var clinicianNameStateList = [String]()
     @State private var teacherNameState = true
-    @State private var teachersNameList = [String]()
     @State private var locationState = true
-    @State private var nameLocationsState = [String]()
     @State private var ageRangeState = true
     @State private var allAgeRangeState = [String]()
     @State private var gradeState = true
-    @State private var allGradeState = [String]()
     @State private var toggleState = true
-    @State private var nativeLanguageState = [String]()
     @State private var ethnicityState = true
-    @State private var ethnicityListState = [String]()
-    @State private var maleState = false
-    @State private var femaleState = false
-    @State private var otherGenderState = false
+    @State private var maleState = true
+    @State private var femaleState = true
+    @State private var otherGenderState = true
     @State private var studentNameState = ""
     @State var graphList = [Bool](repeating: false, count: GraphList.allCases.count)
    
@@ -108,9 +101,11 @@ struct StatisticsContentView: View {
             
             // Time period
             Section(header: Text("EXCLUDE DAYS")) {
+                
                 VStack {
                     Toggle(isOn: $timePeriodState.onChange { selected in
                         self.statisticsVM.search_all_time_period = selected
+                        
                     }) {
                         Text("Search all time period")
                     }
@@ -164,11 +159,11 @@ struct StatisticsContentView: View {
                     }
                     
                     if !allNamesState {
-                        Picker(selection: $allNameStateList.onChange { selected in
-                            self.statisticsVM.names = selected
-                        }, label: Text("Student Name")) {
-                            ForEach(0 ..< allNameStateList.count, id: \.self) { index in
-                                Text(allNameStateList[index])
+                        Picker("Student name", selection: $allNamesState.onChange { selected in
+                            self.statisticsVM.search_all_name = selected
+                        }) {
+                            ForEach(dataItems) { todoItem in
+                                StudentNames(todoItem: todoItem)
                             }
                         }
                     }
@@ -183,12 +178,11 @@ struct StatisticsContentView: View {
                     }
                     
                     if !clinicianNameState {
-                        Picker(selection: $clinicianNameStateList.onChange { selected in
-                            self.statisticsVM.clinician_names = selected
-                            
-                        }, label: Text("Clinician's Name")) {
-                            ForEach(0 ..< clinicianNameStateList.count, id: \.self) { index  in
-                                Text(clinicianNameStateList[index])
+                        Picker("Clinician's Name", selection: $clinicianNameState.onChange({ (selected) in
+                            self.statisticsVM.search_all_clinicians_names = selected
+                        })) {
+                            ForEach(dataItems) { dataItem in
+                                SpecialistNames(todoItem: dataItem)
                             }
                         }
                     }
@@ -203,12 +197,11 @@ struct StatisticsContentView: View {
                     }
                     
                     if !teacherNameState {
-                        Picker(selection: $teachersNameList.onChange { selected in
-                            self.statisticsVM.teacher_names = selected
-
-                        }, label: Text("Teacher's Name")) {
-                            ForEach(0 ..< teachersNameList.count, id: \.self) { index  in
-                                Text(teachersNameList[index])
+                        Picker("Teacher's name", selection: $teacherNameState.onChange({ (selected) in
+                            self.statisticsVM.search_all_teacher_names = selected
+                        })) {
+                            ForEach(dataItems) { dataItem in
+                                SpecialistNames(todoItem: dataItem)
                             }
                         }
                     }
@@ -223,11 +216,11 @@ struct StatisticsContentView: View {
                     }
                     
                     if !locationState {
-                        Picker(selection: $nameLocationsState.onChange { selected in
-                            self.statisticsVM.locations = selected
-                        }, label: Text("Location's Name")) {
-                            ForEach(0 ..< nameLocationsState.count, id: \.self) { index  in
-                                Text(nameLocationsState[index])
+                        Picker("Locations", selection: $locationState.onChange({ (selected) in
+                            self.statisticsVM.search_all_locations = selected
+                        })) {
+                            ForEach(dataItems) { dataItem in
+                                LocationNames(todoItem: dataItem)
                             }
                         }
                     }
@@ -257,14 +250,13 @@ struct StatisticsContentView: View {
                     }
                     
                     if !gradeState {
-                        Picker(selection: $allGradeState.onChange { selected in
-                            self.statisticsVM.grades = selected
-                        }, label: Text("List of Grades")) {
-                            ForEach(0 ..< allGradeState.count, id: \.self) { index  in
-                                Text(allGradeState[index])
+                        Picker("Grades", selection: $gradeState.onChange({ (selected) in
+                            self.statisticsVM.search_all_grades = selected
+                        })) {
+                            ForEach(dataItems) { dataItem in
+                                GradesList(todoItem: dataItem)
                             }
                         }
-
                     }
                 }
                 
@@ -277,11 +269,11 @@ struct StatisticsContentView: View {
                     }
                     
                     if !toggleState {
-                        Picker(selection: $nativeLanguageState.onChange { selected in
-                            self.statisticsVM.native_languages = selected
-                        }, label: Text("List of Languages")) {
-                            ForEach(0 ..< nativeLanguageState.count, id: \.self) { index  in
-                                Text(nativeLanguageState[index])
+                        Picker("Native Language", selection: $toggleState.onChange({ (selected) in
+                            self.statisticsVM.search_all_native_language = selected
+                        })) {
+                            ForEach(dataItems) { dataItem in
+                                NativeLanguageList(todoItem: dataItem)
                             }
                         }
 
@@ -297,11 +289,11 @@ struct StatisticsContentView: View {
                     }
                     
                     if !ethnicityState {
-                        Picker(selection: $ethnicityListState.onChange { selected in
-                            self.statisticsVM.ethnicities = selected
-                        }, label: Text("Ethnicity's List")) {
-                            ForEach(0 ..< ethnicityListState.count, id: \.self) { index  in
-                                Text(ethnicityListState[index])
+                        Picker("Ethnicity", selection: $ethnicityState.onChange({ (selected) in
+                            self.statisticsVM.search_all_ethnicities = selected
+                        })) {
+                            ForEach(dataItems) { dataItem in
+                                EthnicityList(todoItem: dataItem)
                             }
                         }
 
@@ -470,3 +462,144 @@ struct CheckmarkToggleStyle: ToggleStyle {
     }
 }
 
+
+
+struct StudentNames: View {
+    
+    @Environment(\.managedObjectContext) var context
+    
+    @ObservedObject var todoItem: ScreeningData
+    
+    var body: some View {
+        
+        List {
+            Text(todoItem.student_name + todoItem.family_name)
+        }
+        .onReceive(todoItem.objectWillChange) { (_) in
+            if self.todoItem.hasChanges {
+                try? context.save()
+            }
+        }
+
+    }
+}
+
+struct SpecialistNames: View {
+    
+    @Environment(\.managedObjectContext) var context
+    
+    @ObservedObject var todoItem: ScreeningData
+    
+    var body: some View {
+        
+        List {
+            Text(todoItem.specialist_name)
+        }
+        .onReceive(todoItem.objectWillChange) { (_) in
+            if self.todoItem.hasChanges {
+                try? context.save()
+            }
+        }
+
+    }
+}
+
+struct TeachersNames: View {
+    
+    @Environment(\.managedObjectContext) var context
+    
+    @ObservedObject var todoItem: ScreeningData
+    
+    var body: some View {
+        
+        List {
+            Text(todoItem.teachers_name)
+        }
+        .onReceive(todoItem.objectWillChange) { (_) in
+            if self.todoItem.hasChanges {
+                try? context.save()
+            }
+        }
+
+    }
+}
+
+struct LocationNames: View {
+    
+    @Environment(\.managedObjectContext) var context
+    
+    @ObservedObject var todoItem: ScreeningData
+    
+    var body: some View {
+        
+        List {
+            Text(todoItem.room)
+        }
+        .onReceive(todoItem.objectWillChange) { (_) in
+            if self.todoItem.hasChanges {
+                try? context.save()
+            }
+        }
+
+    }
+}
+
+struct GradesList: View {
+    
+    @Environment(\.managedObjectContext) var context
+    
+    @ObservedObject var todoItem: ScreeningData
+    
+    var body: some View {
+        
+        List {
+            Text(todoItem.grade)
+        }
+        .onReceive(todoItem.objectWillChange) { (_) in
+            if self.todoItem.hasChanges {
+                try? context.save()
+            }
+        }
+
+    }
+}
+
+struct EthnicityList: View {
+    
+    @Environment(\.managedObjectContext) var context
+    
+    @ObservedObject var todoItem: ScreeningData
+    
+    var body: some View {
+        
+        List {
+            Text(todoItem.ethnicity)
+        }
+        .onReceive(todoItem.objectWillChange) { (_) in
+            if self.todoItem.hasChanges {
+                try? context.save()
+            }
+        }
+
+    }
+}
+
+struct NativeLanguageList: View {
+    
+    @Environment(\.managedObjectContext) var context
+    
+    @ObservedObject var todoItem: ScreeningData
+    
+    var body: some View {
+        
+        List {
+            Text(todoItem.native_language)
+        }
+        .onReceive(todoItem.objectWillChange) { (_) in
+            if self.todoItem.hasChanges {
+                try? context.save()
+            }
+        }
+
+    }
+}

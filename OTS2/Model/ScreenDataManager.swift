@@ -38,12 +38,12 @@ class ScreeningDataManager {
         screeningData.hearing_test_date = Date()
         screeningData.last_read_question_id = 0
         
-        screeningData.student_name = "" // is a student's first name
-        screeningData.family_name = ""
-        screeningData.specialist_name = ""
-        screeningData.teachers_name = ""
-        screeningData.grade = ""
-        screeningData.room = ""
+        screeningData.student_name = "Avisa" // is a student's first name
+        screeningData.family_name = "Poshtkouhi"
+        screeningData.specialist_name = "Albin"
+        screeningData.teachers_name = "Marlon"
+        screeningData.grade = "80"
+        screeningData.room = "room 405"
         screeningData.comprehension = -1
         screeningData.problem_solving = -1
         screeningData.intelligibility = -1
