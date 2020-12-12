@@ -101,9 +101,9 @@ extension ResultViewController {
             let totalScore = datasource.totalScore()
             let percentage = datasource.calculateTotalPercentage()
             
-            let comprehension = judge(value: info.comprehension)
-            let problemSolving = judge(value: info.problem_solving)
-            let intelligibility = judge(value: info.intelligibility)
+            let comprehension = judge(value: info.comprehension.intValue)
+            let problemSolving = judge(value: info.problem_solving.intValue)
+            let intelligibility = judge(value: info.intelligibility.intValue)
             
             var firstGenderProunoun = ""
             var secondGenderProunoun = ""

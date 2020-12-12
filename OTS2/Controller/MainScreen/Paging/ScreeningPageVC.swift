@@ -80,7 +80,7 @@ class ScreeningPageVC: UIViewController {
     private func installTimerInterrupts() {
         if let info = ScreeningDataManager.instance.currentInfo() {
 
-            if 0 < info.time_limit && info.time_limit < 999 {
+            if 0 < info.time_limit.intValue && info.time_limit.intValue < 999 {
                 timer = Timer.scheduledTimer(
                     timeInterval: 1.0,
                     target:self,
@@ -96,7 +96,7 @@ class ScreeningPageVC: UIViewController {
     @objc private func timerAction(sender: Timer) {
         if let info = ScreeningDataManager.instance.currentInfo() {
             let duration = info.getDuration()
-            let time_limit = info.time_limit * 60 // minutes
+            let time_limit = info.time_limit.intValue * 60 // minutes
 
             if time_limit - duration < 0 {
                 Auxiliary.showMessage(title: "Time is up!", body: "")
@@ -124,7 +124,7 @@ class ScreeningPageVC: UIViewController {
 
         pageIndex = 0
 
-        let x = questions.filter { $0.1.id == last_read_question_id }
+        let x = questions.filter { $0.1.id == last_read_question_id.intValue }
         
         if let pageIndex = x.first?.0 {
             movePage(page: pageIndex)
@@ -148,7 +148,7 @@ class ScreeningPageVC: UIViewController {
             
             if let theQuestion = questionTable[pageIndex] {
                 
-                currentInfo.last_read_question_id = theQuestion.id
+                currentInfo.last_read_question_id = theQuestion.id as NSNumber
                 
             } else {
                 
@@ -157,7 +157,7 @@ class ScreeningPageVC: UIViewController {
                 for index in 0..<questionTable.count {
                     //  When you find even one, it ends
                     if let question = questionTable[index] {
-                        currentInfo.last_read_question_id = question.id
+                        currentInfo.last_read_question_id = question.id as NSNumber
                         break
                     }
                 }

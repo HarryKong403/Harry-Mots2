@@ -38,19 +38,19 @@ class ScreeningDataManager {
         screeningData.hearing_test_date = Date()
         screeningData.last_read_question_id = 0
         
-        screeningData.student_name = "Avisa" // is a student's first name
-        screeningData.family_name = "Poshtkouhi"
-        screeningData.specialist_name = "Albin"
-        screeningData.teachers_name = "Marlon"
-        screeningData.grade = "80"
-        screeningData.room = "room 405"
+        screeningData.student_name = "" // is a student's first name
+        screeningData.family_name = ""
+        screeningData.specialist_name = ""
+        screeningData.teachers_name = ""
+        screeningData.grade = ""
+        screeningData.room = ""
         screeningData.comprehension = -1
         screeningData.problem_solving = -1
         screeningData.intelligibility = -1
         
-        screeningData.hearing_result = "Passed"
-        screeningData.vision_result = "Passed"
-        screeningData.gender = "Male"
+        screeningData.hearing_result = ""
+        screeningData.vision_result = ""
+        screeningData.gender = ""
         
         screeningData.time_limit = 999
         screeningData.target_age = 0
@@ -125,7 +125,7 @@ class ScreeningDataManager {
         
         info = getData().filter{ $0.id == id }.first!
         
-        if let time_limit = info?.time_limit
+        if let time_limit = info?.time_limit.intValue
         {
             if !(0 <= time_limit && time_limit <= 999) {
                 info?.time_limit = 999

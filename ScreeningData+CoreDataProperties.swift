@@ -19,9 +19,9 @@ extension ScreeningData {
 
     
     @NSManaged public var id: String
-    @NSManaged var comprehension: Int
-    @NSManaged var problem_solving: Int
-    @NSManaged var intelligibility: Int
+    @NSManaged var comprehension: NSNumber
+    @NSManaged var problem_solving: NSNumber
+    @NSManaged var intelligibility: NSNumber
     @NSManaged var room: String
     @NSManaged var grade: String
     @NSManaged var specialist_name: String
@@ -31,12 +31,12 @@ extension ScreeningData {
     @NSManaged var hearing_result: String
     @NSManaged var vision_result: String
     @NSManaged var gender: String
-    @NSManaged var last_read_question_id: Int
+    @NSManaged var last_read_question_id: NSNumber
     @NSManaged var screening_date: Date
     @NSManaged var hearing_test_date: Date
     @NSManaged var date_of_birth: Date
     @NSManaged var vision_test_date: Date
-    @NSManaged var time_limit: Int
+    @NSManaged var time_limit: NSNumber
     @NSManaged var target_age: Int
     @NSManaged var answers: NSSet
     
@@ -57,21 +57,7 @@ extension ScreeningData {
 }
 
 // MARK: Generated accessors for answers
-extension ScreeningData {
 
-    @objc(addAnswersObject:)
-    @NSManaged public func addToAnswers(_ value: Answer)
-
-    @objc(removeAnswersObject:)
-    @NSManaged public func removeFromAnswers(_ value: Answer)
-
-    @objc(addAnswers:)
-    @NSManaged public func addToAnswers(_ values: NSSet)
-
-    @objc(removeAnswers:)
-    @NSManaged public func removeFromAnswers(_ values: NSSet)
-
-}
 
 extension ScreeningData : Identifiable {
 

@@ -47,7 +47,7 @@ class QuestionBaseVC: UIViewController {
 
     private func updateLastViewedQuestionID() {
         guard let currentInfo = ScreeningDataManager.instance.currentInfo() else { return }
-        currentInfo.last_read_question_id = question.id
+        currentInfo.last_read_question_id = question.id as NSNumber
         ScreeningDataManager.instance.save()
 
         showHalfwayAlert()
@@ -71,7 +71,7 @@ class QuestionBaseVC: UIViewController {
                 var text = "It took \(durationText) until now. Estimated time is \(estimatedTime)."
 
                  //time limit
-                if info.time_limit < 999 {
+                if info.time_limit.intValue < 999 {
                     text += " Target time is \(String(describing: info.time_limit)) minutes."
                 }
                 Auxiliary.showMessage(title: "Halfway", body: text)
