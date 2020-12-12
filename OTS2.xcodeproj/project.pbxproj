@@ -118,6 +118,7 @@
 		8B9BE5CA258475DB003AAE5A /* ScreeningDataOverviewInfo+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B9BE5C2258475DB003AAE5A /* ScreeningDataOverviewInfo+CoreDataClass.swift */; };
 		8B9BE5CB258475DB003AAE5A /* ScreeningDataOverviewInfo+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B9BE5C3258475DB003AAE5A /* ScreeningDataOverviewInfo+CoreDataProperties.swift */; };
 		8B9BE5CE25847649003AAE5A /* QuestionDatabaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B9BE5CD25847649003AAE5A /* QuestionDatabaseManager.swift */; };
+		8B9C2F1A258544B60051AA6F /* QuestionDatabaseManager  + extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B9C2F19258544B60051AA6F /* QuestionDatabaseManager  + extensions.swift */; };
 		8B9D24B0255226590025D09C /* WalkThroughVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B9D24AF255226590025D09C /* WalkThroughVC.swift */; };
 		8B9E0B7E25204601005C13FD /* Profile.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B9E0B7C25204601005C13FD /* Profile.storyboard */; };
 		8B9E0B85252047C7005C13FD /* Overview.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8B9E0B83252047C7005C13FD /* Overview.storyboard */; };
@@ -285,6 +286,7 @@
 		8B9BE5C2258475DB003AAE5A /* ScreeningDataOverviewInfo+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ScreeningDataOverviewInfo+CoreDataClass.swift"; sourceTree = SOURCE_ROOT; };
 		8B9BE5C3258475DB003AAE5A /* ScreeningDataOverviewInfo+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ScreeningDataOverviewInfo+CoreDataProperties.swift"; sourceTree = SOURCE_ROOT; };
 		8B9BE5CD25847649003AAE5A /* QuestionDatabaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionDatabaseManager.swift; sourceTree = "<group>"; };
+		8B9C2F19258544B60051AA6F /* QuestionDatabaseManager  + extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "QuestionDatabaseManager  + extensions.swift"; sourceTree = "<group>"; };
 		8B9D24AF255226590025D09C /* WalkThroughVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkThroughVC.swift; sourceTree = "<group>"; };
 		8B9E0B7D25204601005C13FD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Profile.storyboard; sourceTree = "<group>"; };
 		8B9E0B84252047C7005C13FD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = OTS2/Storyboard/Base.lproj/Overview.storyboard; sourceTree = "<group>"; };
@@ -612,6 +614,7 @@
 				8B71A720250D56B100FA1CF2 /* Constants.swift */,
 				8B250F7A2515A247006F0DFB /* Database.swift */,
 				8B9BE5CD25847649003AAE5A /* QuestionDatabaseManager.swift */,
+				8B9C2F19258544B60051AA6F /* QuestionDatabaseManager  + extensions.swift */,
 				8B250FA12515C3EB006F0DFB /* StringExtension.swift */,
 				8B1E589125327A5E00CDCCA2 /* Slps2_Plist.swift */,
 				8BB2BA152549F26B00623872 /* HTMLGenerator.swift */,
@@ -909,6 +912,7 @@
 				8B92AA7325146A3E0065322F /* Auxiliary.swift in Sources */,
 				8B5B9F6B25670A3700568974 /* StatisticsContentView.swift in Sources */,
 				8B250F7B2515A247006F0DFB /* Database.swift in Sources */,
+				8B9C2F1A258544B60051AA6F /* QuestionDatabaseManager  + extensions.swift in Sources */,
 				8B250F6925156EC1006F0DFB /* ChangePasswordViewController.swift in Sources */,
 				8B74C5B2254240B400E6530B /* ResultScrollView.swift in Sources */,
 				8B9E7EFC2568B6A800782F67 /* StatisticsReportContentView.swift in Sources */,

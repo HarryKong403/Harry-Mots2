@@ -126,10 +126,10 @@ extension AppDelegate {
         let context = persistentContainer.viewContext
         for item in items {
         let question = ScreeningDataQuestion(context: context)
-            question.id = Int32(item.id)!
-            question.category_id = Int32(item.category_id)!
-            question.tts_id = Int32(item.tts_id)!
-            question.age = Int32(item.age)!
+            question.id = Int(item.id)! as NSNumber
+            question.category_id = Int(item.category_id)! as NSNumber
+            question.tts_id = Int(item.tts_id)! as NSNumber
+            question.age = Int(item.age)! as NSNumber
             question.category_name = item.category_name
             question.short_category_name = item.short_category_name
             question.instruction = item.instruction
@@ -140,10 +140,10 @@ extension AppDelegate {
             question.tts1 = item.tts1
             question.tts2 = item.tts2
             question.image = item.image
-            question.question_type = Int32(item.question_type)!
-            question.max_selection = Int32(item.max_selection)!
-            question.duration = Int32(item.duration)!
-            question.dependency = Int32(item.dependency)!
+            question.question_type = Int(item.question_type)! as NSNumber
+            question.max_selection = Int(item.max_selection)! as NSNumber
+            question.duration = Int(item.duration)! as NSNumber
+            question.dependency = Int(item.dependency)! as NSNumber
             question.auto_recording = item.auto_recording
             var buttons: Set<ScreeningDataButton> = []
             let button1 = ScreeningDataButton(context: context)

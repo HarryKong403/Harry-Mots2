@@ -17,25 +17,25 @@ extension ScreeningDataQuestion {
         return NSFetchRequest<ScreeningDataQuestion>(entityName: "ScreeningDataQuestion")
     }
 
-    @NSManaged public var age: Int32
-    @NSManaged public var auto_recording: String?
-    @NSManaged public var category_id: Int32
-    @NSManaged public var category_name: String?
-    @NSManaged public var dependency: Int32
-    @NSManaged public var duration: Int32
-    @NSManaged public var id: Int32
-    @NSManaged public var image: String?
-    @NSManaged public var instruction: String?
-    @NSManaged public var is_articulation: String?
-    @NSManaged public var is_grammatical: String?
-    @NSManaged public var max_selection: Int32
-    @NSManaged public var prompt: String?
-    @NSManaged public var question: String?
-    @NSManaged public var question_type: Int32
-    @NSManaged public var short_category_name: String?
-    @NSManaged public var tts_id: Int32
-    @NSManaged public var tts1: String?
-    @NSManaged public var tts2: String?
+    @NSManaged public var age: NSNumber
+    @NSManaged public var auto_recording: String
+    @NSManaged public var category_id: NSNumber
+    @NSManaged public var category_name: String
+    @NSManaged public var dependency: NSNumber
+    @NSManaged public var duration: NSNumber
+    @NSManaged public var id: NSNumber
+    @NSManaged public var image: String
+    @NSManaged public var instruction: String
+    @NSManaged public var is_articulation: String
+    @NSManaged public var is_grammatical: String
+    @NSManaged public var max_selection: NSNumber
+    @NSManaged public var prompt: String
+    @NSManaged public var question: String
+    @NSManaged public var question_type: NSNumber
+    @NSManaged public var short_category_name: String
+    @NSManaged public var tts_id: NSNumber
+    @NSManaged public var tts1: String
+    @NSManaged public var tts2: String
     @NSManaged public var buttons: Set<ScreeningDataButton>?
 
 }
