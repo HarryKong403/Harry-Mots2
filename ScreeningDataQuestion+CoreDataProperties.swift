@@ -36,7 +36,7 @@ extension ScreeningDataQuestion {
     @NSManaged public var tts_id: Int32
     @NSManaged public var tts1: String?
     @NSManaged public var tts2: String?
-    @NSManaged public var buttons: NSSet?
+    @NSManaged public var buttons: Set<ScreeningDataButton>?
 
 }
 

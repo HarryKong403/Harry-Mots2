@@ -24,5 +24,12 @@ final class QuestionDatabaseManager {
 
     var categoryInfo = Dictionary<Int, ScreeningDataCategoryInfo>()
     
+    var total_duration = 0
     
+    func getQuestionData() {
+        
+        let appDel = UIApplication.shared.delegate as? AppDelegate
+        
+        appDel?.parseCSVFile()
+    }
 }
