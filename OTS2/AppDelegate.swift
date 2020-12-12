@@ -233,15 +233,15 @@ extension AppDelegate {
     
     func removeData() {
         // Remove the existing items
-        let fetchRequest = NSFetchRequest<MenuItem>(entityName: "MenuItem")
+        let fetchRequest = NSFetchRequest<ScreeningDataQuestion>(entityName: "ScreeningDataQuestion")
         let context = persistentContainer.viewContext
 
         do {
 
-            let menuItems = try context.fetch(fetchRequest)
+            let questions = try context.fetch(fetchRequest)
         
-            for menuItem in menuItems {
-                context.delete(menuItem)
+            for question in questions {
+                context.delete(question)
             }
             
             saveContext()

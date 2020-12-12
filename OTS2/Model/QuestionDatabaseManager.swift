@@ -11,9 +11,27 @@ import UIKit
 import CoreData
 
 
-final class QuestionDatabaseManager {
+final class QuestionDatabaseManager: NSObject {
     
     static let shared = QuestionDatabaseManager()
+    
+    private var screeningDataQuestion:[ScreeningDataQuestion]?
+    var fetchResultController: NSFetchedResultsController<ScreeningDataQuestion>!
+    
+    override init() {
+        if let appDelegate = (UIApplication.shared.delegate as? AppDelegate) {
+            let request: NSFetchRequest<ScreeningDataQuestion> = ScreeningDataQuestion.fetchRequest()
+            let context = appDelegate.persistentContainer.viewContext
+            do {
+                screeningDataQuestion = try context.fetch(request)
+            } catch {
+                print("Failed to retrieve record")
+                print(error)
+            }
+        }
+        super.init()
+    }
+    
     var time_limit = 999
     // unlimited
     var selected_category_id = Set<Int>()
@@ -26,10 +44,5 @@ final class QuestionDatabaseManager {
     
     var total_duration = 0
     
-    func getQuestionData() {
-        
-        let appDel = UIApplication.shared.delegate as? AppDelegate
-        
-        appDel?.parseCSVFile()
-    }
+   
 }
