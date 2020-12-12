@@ -537,7 +537,7 @@ extension StatisticsReportComposer {
                 }
                 
                 for answer in answer_set {
-                    let question_id = answer.id
+                    let question_id = answer.id.intValue
                     
                     if let category = categoryNameTable[question_id] {
                         if let elapsed_time = each.elapsed_time_dic[category.category_name] {
@@ -671,7 +671,7 @@ extension StatisticsReportComposer {
             var count = 0
 
             for each in dic[key]! {
-                let intelligibility = each.intelligibility
+                let intelligibility = each.intelligibility.intValue
                 if 1 <= intelligibility && intelligibility <= 10 {
                     sum += intelligibility
                     count += 1
@@ -730,7 +730,7 @@ extension StatisticsReportComposer {
             keys.append(key)
 
             for each in dic[key]! {
-                let intelligibility = each.intelligibility
+                let intelligibility = each.intelligibility.intValue
                 if 1 <= intelligibility && intelligibility <= 10 {
                     sum += intelligibility
                     count += 1
@@ -789,7 +789,7 @@ extension StatisticsReportComposer {
             keys.append(key)
 
             for each in dic[key]! {
-                let problem_solving = each.problem_solving
+                let problem_solving = each.problem_solving.intValue
                 if 1 <= problem_solving && problem_solving <= 10 {
                     sum += problem_solving
                     count += 1
@@ -844,7 +844,7 @@ extension StatisticsReportComposer {
             keys.append(key)
 
             for each in dic[key]! {
-                let comprehension = each.comprehension
+                let comprehension = each.comprehension.intValue
                 if 1 <= comprehension && comprehension <= 10 {
                     sum += comprehension
                     count += 1
@@ -899,7 +899,7 @@ extension StatisticsReportComposer {
             keys.append(key)
 
             for each in dic[key]! {
-                let problem_solving = each.problem_solving
+                let problem_solving = each.problem_solving.intValue
                 if 1 <= problem_solving && problem_solving <= 10 {
                     sum += problem_solving
                     count += 1
@@ -954,7 +954,7 @@ extension StatisticsReportComposer {
             keys.append(key)
 
             for each in dic[key]! {
-                let comprehension = each.comprehension
+                let comprehension = each.comprehension.intValue
                 if 1 <= comprehension && comprehension <= 10 {
                     sum += comprehension
                     count += 1
@@ -1010,7 +1010,7 @@ extension StatisticsReportComposer {
             var count = 0
             
             for each in dic[key]! {
-                let problem_solving = each.problem_solving
+                let problem_solving = each.problem_solving.intValue
                 if 1 <= problem_solving && problem_solving <= 10 {
                     sum += problem_solving
                     count += 1
@@ -1069,7 +1069,7 @@ extension StatisticsReportComposer {
             var count = 0
             
             for each in dic[key]! {
-                let comprehension = each.comprehension
+                let comprehension = each.comprehension.intValue
                 if 1 <= comprehension && comprehension <= 10 {
                     sum += comprehension
                     count += 1
@@ -1128,7 +1128,7 @@ extension StatisticsReportComposer {
             keys.append(key)
             
             for each in dic[key]! {
-                let intelligibility = each.intelligibility
+                let intelligibility = each.intelligibility.intValue
                 if 1 <= intelligibility && intelligibility <= 10 {
                     sum += intelligibility
                     count += 1
@@ -1182,7 +1182,7 @@ extension StatisticsReportComposer {
             keys.append(key)
 
             for each in dic[key]! {
-                let intelligibility = each.intelligibility
+                let intelligibility = each.intelligibility.intValue
                 if 1 <= intelligibility && intelligibility <= 10 {
                     sum += intelligibility
                     count += 1
@@ -1241,7 +1241,7 @@ extension StatisticsReportComposer {
             keys.append(key)
 
             for each in dic[key]! {
-                let problem_solving = each.problem_solving
+                let problem_solving = each.problem_solving.intValue
                 if 1 <= problem_solving && problem_solving <= 10 {
                     sum += problem_solving
                     count += 1
@@ -1296,7 +1296,7 @@ extension StatisticsReportComposer {
             keys.append(key)
 
             for each in dic[key]! {
-                let comprehension = each.comprehension
+                let comprehension = each.comprehension.intValue
                 if 1 <= comprehension && comprehension <= 10 {
                     sum += comprehension
                     count += 1

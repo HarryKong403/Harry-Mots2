@@ -31,7 +31,7 @@ public final class ScreeningData: NSManagedObject {
             return (nil, 0, 0, 0)
         }
         
-        let answers_for_category = answer_set.filter { question_ids.contains($0.id) }
+        let answers_for_category = answer_set.filter { question_ids.contains($0.id.intValue) }
         
         answers_for_category.forEach {
             switch($0.result) {
@@ -168,7 +168,7 @@ public final class ScreeningData: NSManagedObject {
             return nil
         }
         
-        let aws = Array(answers as! Set<Answer>).filter{ ids.contains($0.id) }
+        let aws = Array(answers as! Set<Answer>).filter{ ids.contains($0.id.intValue) }
         
         for answer in aws {
             if answer.result == "Passed" {
@@ -270,7 +270,7 @@ public final class ScreeningData: NSManagedObject {
     func find_answer_by_question_id(id: Int) -> Answer? {
         
         let answer_set = answers as! Set<Answer>
-        let array = answer_set.filter{ $0.id == id }
+        let array = answer_set.filter{ $0.id.intValue == id }
         let first_element = array.first
         
         if let answer = first_element

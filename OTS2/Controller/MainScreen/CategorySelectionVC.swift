@@ -74,13 +74,13 @@ class CategorySelectionVC: UITableViewController {
             for question in questions {
                 let answer = Answer.create() 
                 
-                answer.id = question.id
+                answer.id = question.id as NSNumber
                 
                 info.addAnswer(answer: answer)
             
                 // This is where the selected age and time limit values are saved
                 info.target_age = Database.instance.target_age
-                info.time_limit = Database.instance.time_limit
+                info.time_limit = Database.instance.time_limit as NSNumber
                 
                 print(info.target_age)
                 print(info.time_limit)

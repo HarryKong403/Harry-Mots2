@@ -194,7 +194,7 @@ class IntelligibilityVC: UIViewController {
     @objc func comprehensionValueChanged(_ slider: RangeSlider) {
         
         if let info = ScreeningDataManager.instance.currentInfo() {
-            info.comprehension = Int(slider.upperValue)
+            info.comprehension = NSNumber(value: Int(slider.upperValue))
         }
         ScreeningDataManager.instance.save()
     }
@@ -202,7 +202,7 @@ class IntelligibilityVC: UIViewController {
     
     @objc func problemSolvingValueChanged(_ slider: RangeSlider) {
         if let info = ScreeningDataManager.instance.currentInfo() {
-            info.problem_solving = Int(slider.upperValue)
+            info.problem_solving = NSNumber(value: Int(slider.upperValue))
         }
         ScreeningDataManager.instance.save()
     }
@@ -210,7 +210,7 @@ class IntelligibilityVC: UIViewController {
     @objc func intelligibilityValueChanged(_ slider: RangeSlider) {
         
         if let info = ScreeningDataManager.instance.currentInfo() {
-            info.intelligibility = Int(slider.upperValue)
+            info.intelligibility = NSNumber(value: Int(slider.upperValue))
         }
         ScreeningDataManager.instance.save()
     }
