@@ -17,8 +17,8 @@ extension ScreeningDataCategoryInfo {
         return NSFetchRequest<ScreeningDataCategoryInfo>(entityName: "ScreeningDataCategoryInfo")
     }
 
-    @NSManaged public var name: String?
-    @NSManaged public var num: Int32
+    @NSManaged public var name: String
+    @NSManaged public var num: NSNumber
 
 }
 

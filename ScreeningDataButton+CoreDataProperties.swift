@@ -17,8 +17,8 @@ extension ScreeningDataButton {
         return NSFetchRequest<ScreeningDataButton>(entityName: "ScreeningDataButton")
     }
 
-    @NSManaged public var button_description: String?
-    @NSManaged public var picture: String?
+    @NSManaged public var button_description: String
+    @NSManaged public var picture: String
     @NSManaged public var data: ScreeningDataQuestion?
 
 }
