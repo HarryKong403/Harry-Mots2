@@ -1,5 +1,30 @@
-# ots2
-Confidential source code for NeuroLeap Corp's iOS-based applications - OTS-Screener 2 (OTS2) which stands for Child Motor Skills Screening tool for Occupational Therapists, which works especially well with NeuroLeap's manipulatives with dynamic feedback.
+# OTS2 Question View 
+
+The view for the question that has a picture and text choices
+
+## About This Version 
+This version displays the type of question that has one picture and several text choices. The data that is used is hardcoded for test purposes only. 
+Working Actions:
+1. Timer Circle
+2. Progress Circle. (Needs to add the different colors feature)
+3. Navigate to the next question by plus or minus buttons. 
+4. Attach a picture or video from the library. 
+5. Info and hint buttons. 
+6. Note button. 
+7. Recording and playing the record. 
 
 
-![Simulator Screen Shot - iPad Air (3rd generation) - 2020-09-13 at 15 02 51](https://user-images.githubusercontent.com/71115905/93029748-6b476600-f5d2-11ea-8613-c7f14a2cbe16.png)  ![Simulator Screen Shot - iPad Air (3rd generation) - 2020-09-13 at 15 02 09](https://user-images.githubusercontent.com/71115905/93029754-7a2e1880-f5d2-11ea-8d98-6cfb191cc603.png) ![Simulator Screen Shot - iPad Air (3rd generation) - 2020-09-13 at 15 02 14](https://user-images.githubusercontent.com/71115905/93029765-82865380-f5d2-11ea-8302-1581c7e03d05.png) ![Simulator Screen Shot - iPad Air (3rd generation) - 2020-09-13 at 15 02 19](https://user-images.githubusercontent.com/71115905/93029773-8a45f800-f5d2-11ea-906e-0fe6e7eb9c4b.png)
+
+
+
+## Needed For Next Version
+1. Data retrieval 
+2. Merge this to the other parts of OTS2 when ready. 
+3. Camera functionality. 
+4. Niritive play sound when repeat pressed. 
+5. Add constraints to make the view works with all different screen sizes. 
+6. Send the answers to the server or save them internally. 
+7. Connect the child profile view to the profile button. 
+
+
+
