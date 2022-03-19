@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VariablesViewState
+   version = "1.0">
+   <ContextStates>
+      <ContextState
+         contextName = "RecentScreenings.createNewScreening(firstName:lastName:dateOfBirth:screeningDate:age:timeLimitImage:ageImage:):NewScreeningViewModel.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "screenings[0] == newScreening">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+   </ContextStates>
+</VariablesViewState>
