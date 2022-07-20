@@ -49,6 +49,11 @@
 		3AF1933C276BE6AB00B2E00B /* ReportHTMLGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AF1932D276BE6AB00B2E00B /* ReportHTMLGenerator.swift */; };
 		3AF1933E276BE6AB00B2E00B /* ChartImageConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AF1932F276BE6AB00B2E00B /* ChartImageConverter.swift */; };
 		3AF3B497271661F9003F8A20 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AF3B496271661F8003F8A20 /* HomeView.swift */; };
+		E57FD5642888935D00207782 /* CircularProgressViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57FD5632888935D00207782 /* CircularProgressViewModel.swift */; };
+		E57FD5672888940300207782 /* CongratulationsPageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57FD5662888940300207782 /* CongratulationsPageView.swift */; };
+		E57FD5692888946500207782 /* CongratulationsPageViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57FD5682888946500207782 /* CongratulationsPageViewModel.swift */; };
+		E57FD56B2888948F00207782 /* CongratulationsAnimationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57FD56A2888948F00207782 /* CongratulationsAnimationViewModel.swift */; };
+		E57FD56D28889ACB00207782 /* CongratulationsAnimationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57FD56C28889ACB00207782 /* CongratulationsAnimationView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -96,6 +101,11 @@
 		3AF1932D276BE6AB00B2E00B /* ReportHTMLGenerator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ReportHTMLGenerator.swift; sourceTree = "<group>"; };
 		3AF1932F276BE6AB00B2E00B /* ChartImageConverter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChartImageConverter.swift; sourceTree = "<group>"; };
 		3AF3B496271661F8003F8A20 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		E57FD5632888935D00207782 /* CircularProgressViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircularProgressViewModel.swift; sourceTree = "<group>"; };
+		E57FD5662888940300207782 /* CongratulationsPageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CongratulationsPageView.swift; sourceTree = "<group>"; };
+		E57FD5682888946500207782 /* CongratulationsPageViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CongratulationsPageViewModel.swift; sourceTree = "<group>"; };
+		E57FD56A2888948F00207782 /* CongratulationsAnimationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CongratulationsAnimationViewModel.swift; sourceTree = "<group>"; };
+		E57FD56C28889ACB00207782 /* CongratulationsAnimationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CongratulationsAnimationView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -112,6 +122,7 @@
 		3A55AE90276AA6E7003AF5C6 /* QuestionView */ = {
 			isa = PBXGroup;
 			children = (
+				E57FD562288892ED00207782 /* CircularProgressView */,
 				3A55AE91276AA6E7003AF5C6 /* ViewModels */,
 				3A55AE94276AA6E7003AF5C6 /* Resources */,
 				3A55AE97276AA6E7003AF5C6 /* Models */,
@@ -168,7 +179,6 @@
 		3A55AE9D276AA6E7003AF5C6 /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				3189FEE627E694F000178E6C /* CircularProgressView.swift */,
 				3189FEE727E694F100178E6C /* TimerView.swift */,
 				3A55AE9E276AA6E7003AF5C6 /* QuestionView.swift */,
 				3A55AE9F276AA6E7003AF5C6 /* RectangleCard.swift */,
@@ -255,6 +265,7 @@
 		3AF1931F276BE6AB00B2E00B /* ReportPage */ = {
 			isa = PBXGroup;
 			children = (
+				E57FD565288893E800207782 /* CongratulationsPage */,
 				3AF19320276BE6AB00B2E00B /* DetailView.swift */,
 				3AF19321276BE6AB00B2E00B /* EmailView.swift */,
 				3AF19322276BE6AB00B2E00B /* RadarChartView.swift */,
@@ -277,6 +288,26 @@
 				3AF19326276BE6AB00B2E00B /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		E57FD562288892ED00207782 /* CircularProgressView */ = {
+			isa = PBXGroup;
+			children = (
+				3189FEE627E694F000178E6C /* CircularProgressView.swift */,
+				E57FD5632888935D00207782 /* CircularProgressViewModel.swift */,
+			);
+			path = CircularProgressView;
+			sourceTree = "<group>";
+		};
+		E57FD565288893E800207782 /* CongratulationsPage */ = {
+			isa = PBXGroup;
+			children = (
+				E57FD5662888940300207782 /* CongratulationsPageView.swift */,
+				E57FD5682888946500207782 /* CongratulationsPageViewModel.swift */,
+				E57FD56A2888948F00207782 /* CongratulationsAnimationViewModel.swift */,
+				E57FD56C28889ACB00207782 /* CongratulationsAnimationView.swift */,
+			);
+			path = CongratulationsPage;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -355,6 +386,7 @@
 				3A55AEA7276AA6E7003AF5C6 /* QuestionView.swift in Sources */,
 				3A8505DF270F6E350007ABE2 /* ProfilePage.swift in Sources */,
 				3A7A88D22703FAAF0001161E /* RecentScreeningView.swift in Sources */,
+				E57FD56B2888948F00207782 /* CongratulationsAnimationViewModel.swift in Sources */,
 				3189FEE827E694F100178E6C /* CircularProgressView.swift in Sources */,
 				3A96DB08270400C1003E4D73 /* AgeRangeView.swift in Sources */,
 				3AEB6CA4272B7C880048C2DB /* ChildTextFields.swift in Sources */,
@@ -363,18 +395,22 @@
 				3AAA3D04270680E2001BB4A5 /* TimeLimitView.swift in Sources */,
 				3AF3B497271661F9003F8A20 /* HomeView.swift in Sources */,
 				3AF19337276BE6AB00B2E00B /* ChangeRatingPopupView.swift in Sources */,
+				E57FD5672888940300207782 /* CongratulationsPageView.swift in Sources */,
 				3189FEE527E694D400178E6C /* AudioRecorder.swift in Sources */,
 				3AF19331276BE6AB00B2E00B /* EmailView.swift in Sources */,
 				3AF1933C276BE6AB00B2E00B /* ReportHTMLGenerator.swift in Sources */,
 				3189FEE327E694D400178E6C /* ImagePickerView.swift in Sources */,
 				3AEB6CA3272B7C880048C2DB /* ChildGenderField.swift in Sources */,
 				3AEB6CA1272B7C880048C2DB /* ChildProfile.swift in Sources */,
+				E57FD5642888935D00207782 /* CircularProgressViewModel.swift in Sources */,
 				3AF1933E276BE6AB00B2E00B /* ChartImageConverter.swift in Sources */,
 				3189FEE927E694F100178E6C /* TimerView.swift in Sources */,
+				E57FD56D28889ACB00207782 /* CongratulationsAnimationView.swift in Sources */,
 				3AEB6CA2272B7C880048C2DB /* FailPassSubview.swift in Sources */,
 				3ABD2D89274DD3E500410EF6 /* HomePage.swift in Sources */,
 				3AF1933A276BE6AB00B2E00B /* BarChartView.swift in Sources */,
 				3AF1933B276BE6AB00B2E00B /* SubmitReportPopupView.swift in Sources */,
+				E57FD5692888946500207782 /* CongratulationsPageViewModel.swift in Sources */,
 				3A2D635A271DF8630041F776 /* RecentScreeningRow.swift in Sources */,
 				3A55AEA6276AA6E7003AF5C6 /* Extension.swift in Sources */,
 				3AD68FE5273B4938003FB4C2 /* ChildProfileViewModel.swift in Sources */,

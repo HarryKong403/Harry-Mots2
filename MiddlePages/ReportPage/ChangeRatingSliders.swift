@@ -32,6 +32,9 @@ class SliderValues: ObservableObject {
         let excellent: Range<Double> = 9 ..< 11
         
         switch rating {
+            case 0:
+                return "was not rated"
+            
             case poor:
                 return "was rated as poor"
 

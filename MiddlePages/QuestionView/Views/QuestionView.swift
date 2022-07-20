@@ -59,12 +59,15 @@ struct QuestionView: View {
     @State var showingInfoPopover = false
     @State var showingHintPopover = false
     
-    
-    
+    //show the report
+    @State var showReport = false
     
     var body: some View {
         
-     
+        NavigationLink(destination: ReportView(), isActive: $showReport) {
+            EmptyView()
+        }.isDetailLink(false)
+        
         ScrollView{
             
             ZStack{
@@ -75,7 +78,8 @@ struct QuestionView: View {
                     VStack() {
                         
                         // screening progress circle
-                        CircularProgressView(progress: Double(self.currentQouestionNumber / self.totalNumberQuestions))
+                        
+                        CircularProgressView(progress: Double(currentQouestionNumber / totalNumberQuestions) )
                         .animation(.linear)
                         }.padding(.top,25)
                        
@@ -335,8 +339,22 @@ struct QuestionView: View {
             self.isActive = true
             
         }
+        //Add link to view report
+        .toolbar{
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button{
+                    self.showReport = true
+                } label: {
+                    Text("Report")
+                }
+            }
+        }// toolbar
         
     }
+    
+   
+    
+    
         
     var buttonText: String {
         // check if answer has been submitted

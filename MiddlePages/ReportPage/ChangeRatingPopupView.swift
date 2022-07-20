@@ -44,7 +44,7 @@ struct ChangeRatingPopupView: View {
                     done
                 }
                 .padding()
-                .frame(width: 730, height: 730)
+                .frame(width: 950, height: 950)
                 .background(Color.white)
                 .cornerRadius(20)
                 .shadow(radius: 20)
@@ -65,7 +65,7 @@ struct ChangeRatingPopupView: View {
     
     private var done : some View {
         Button {
-//            sliderVals.updateSliderValues(comprehensionSliderValue: comprehensionSlider.sliderValue, problemSolvingSliderValue: problemSolvingSlider.sliderValue, intelligibilitySliderValue: intelligibilitySlider.sliderValue)
+           // sliderVals.updateSliderValues(comprehensionSliderValue: comprehensionSlider.sliderValue, problemSolvingSliderValue: problemSolvingSlider.sliderValue, intelligibilitySliderValue: intelligibilitySlider.sliderValue)
             withAnimation {
                 self.showPopUp = false
              }
@@ -86,20 +86,84 @@ struct ChangeRatingSlider : View {
                 Text(ratingCategory).padding()
                 Spacer()
             }
-            Slider(value: $sliderValue, in: 1...10, step: 1,  minimumValueLabel: Text("1"),
-                   maximumValueLabel: Text("10")) {
-                Text("Rating")
+            ZStack{
+                
+                //Slider color
+                HStack(spacing : 0){
+                    Rectangle()
+                        .fill(Color.black)
+                        .frame(width : 70)
+                    Rectangle()
+                        .fill(Color.red)
+                    Rectangle()
+                        .fill(Color.orange)
+                    Rectangle()
+                        .fill(Color.yellow)
+                        .frame(width : 140)
+                    Rectangle()
+                        .fill(Color.green)
+                        .frame(width : 70)
+                    
+                }
+                .frame(height: 3)
+                
+                //the Slider markings
+                HStack{
+                    VStack{
+                        Rectangle()
+                            .fill(.green)
+                            .frame(width: 2, height: 45, alignment: .bottom)
+                    }
+                    
+                    ForEach(0..<10){i in
+                        VStack{
+                            HStack{
+                                Spacer()
+                                Rectangle()
+                                    .fill(.green)
+                                    .frame(width: 2, height: 50, alignment: .bottom)
+                            }
+                        }
+                        
+                    }// ForEach - for the slider marking
+                    
+                }// HStack - for the slider marking
+                
+                //Slider View
+                Slider(value: $sliderValue, in: 0...10, step: 1)
+                    .accentColor(.clear)
+                
             }
-                .accentColor(.orange)
-            Text("Current slider value: \(sliderValue, specifier: "%.0f")")
-        }
+            
+            
+            // slider labels N/A , 0 ... 10
+            HStack{
+
+                Text("N/A")
+                    .padding(.trailing, -10)
+                
+                ForEach(1..<11){i in
+                    Spacer()
+                    Text("\(i)")
+                        .frame(alignment: .trailing)
+                }
+            }
+            .frame(width: 720)
+            .padding()
+            
+            
+            // the selected value
+            sliderValue == 0 ? Text("Current slider value: N/A") : Text("Current slider value: \(sliderValue, specifier: "%.0f")")
+            
+        }//VStack
+        .frame(width: 700)
         
     }
     
 }
 
-//struct ChangeRatingPopupView_Previews: PreviewProvider {
-//    static var previews: some View {
-//        ChangeRatingPopupView()
-//    }
-//}
+struct ChangeRatingPopupView_Previews: PreviewProvider {
+    static var previews: some View {
+        ChangeRatingPopupView(showPopUp: .constant(true), sliderVals: SliderValues.init() )
+    }
+}

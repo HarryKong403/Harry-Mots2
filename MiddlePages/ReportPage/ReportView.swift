@@ -29,7 +29,9 @@ struct ReportView: View {
     
     private let chartLabels = ["Attention to People", "Attention to Environment", "Auditory Reception", "Play", "Semantics"]
     
-    @State private var showPopUp = false;
+    //show the change Rating view before the Report is shown
+    @State private var showPopUp = true;
+    
     @State var showMainView = true;
     @State private var showReportSubView = false;
     
