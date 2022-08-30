@@ -1,0 +1,200 @@
+[
+  {
+    "topic": "Preface",
+    "id": 1001,
+    "pages": [
+      {
+        "id": 2001,
+        "imageName": "tutorial_1",
+        "text":"Thank you for downloading this app.",
+        "subtext":"Please swipe to continue the tutorial slide show.",
+      },
+      {
+        "id": 2002,
+        "imageName": "tutorial(settingIcon)",
+        "text":"There are three buttons on the title page. The left one is the Settings button.",
+        "subtext":"This will display the app settings screen.",
+      },
+      {
+        "id": 2003,
+        "imageName": "tutorial(getinfo)",
+        "text":"To get information about our app, please press the right button.",
+        "subtext":"This will display the info view.",
+      },
+      {
+        "id": 2004,
+        "imageName": "tutorial(startSLPS)",
+        "text":"Press the middle button to start screening in the app.",
+        "subtext":"This is the main function of this application.",
+      },
+    ]
+  },
+  {
+    "topic": "Loading Screen",
+    "id": 1002,
+    "pages": [
+      {
+        "id": 2001,
+        "imageName": "recent_screening_data",
+        "text":"The first view you will see is the Recent Screening Data View.",
+        "subtext":"These are the screening data that you have created.",
+      },
+      {
+        "id": 2002,
+        "imageName": "student_profile_summary",
+        "text":"Here is a summary of a student's profile",
+        "subtext":"The highlighted area shows a summary of the student's profile.",
+      },
+      {
+        "id": 2003,
+        "imageName": "tutorial(timelimit)",
+        "text":"The highlighted area is an icon that shows the time limit.",
+        "subtext":"The time limit will be explained in a later tutorial topic.",
+      },
+      {
+        "id": 2004,
+        "imageName": "tutorial(age)",
+        "text":"The highlighted area is an icon that shows the child's age range",
+        "subtext":"The age range will be explained in a later tutorial topic.",
+      },
+    ]
+  },
+  {
+    "topic": "Getting Started",
+    "id": 1003,
+    "pages": [
+      {
+        "id": 2001,
+        "imageName": "tutorial(new)",
+        "text":"To enter a new screening profile, tap the New button",
+        "subtext":"",
+      },
+      {
+        "id": 2002,
+        "imageName": "tutorial(selectage)",
+        "text":"Select the child's Age Range.",
+        "subtext":"Selecting an age range will filter questions typically outside of that age range. A birthdate can be added later.",
+      },
+      {
+        "id": 2003,
+        "imageName": "tutorial(selecttimelimit)",
+        "text":"You can choose time limits for screening from 10 minutes up to Unlimited.",
+        "subtext":"If you choose Unlimited, all the questions will be shown for that age range. By selecting a time limit, the App will let you choose categories of questions that are appropriate for the selected time frame.",
+      },
+      {
+        "id": 2004,
+        "imageName": "tutorial(selectcategory)",
+        "text":"You can enable and disable categories of questions that you want to use.",
+        "subtext":"7 / 9 means that 7 out of 9 questions will be selected. If you desire criterion based screening then for consistency always select Unlimited. If you have selected Unlimited time frame, the Select Screening Categories page will not appear.",
+      },
+      {
+        "id": 2005,
+        "imageName": "recent_screening_data",
+        "text":"On the Recent Screening Data page the two icons in every row would be the Time Limit and the Age Range that you've selected.",
+        "subtext":"",
+      },
+    ]
+  },
+  {
+    "topic": "Main Screen",
+    "id": 1004,
+    "pages": [
+      {
+        "id": 2001,
+        "imageName": "tutorial(screeningMain)",
+        "text":"This is the Screening Main Screen.",
+        "subtext":"When you begin a new screening you will be shown the Profile Page",
+      },
+      {
+        "id": 2002,
+        "imageName": "tutorial(profile)",
+        "text":"There are five buttons on the lower part of the page.",
+        "subtext":"The first button is the Profile button which shows the Profile Page.",
+      },
+      {
+        "id": 2003,
+        "imageName": "tutorial(overview)",
+        "text":"The second button shows the Overview Page.",
+        "subtext":"The Overview Page enables you to jump to any category.",
+      },
+      {
+        "id": 2004,
+        "imageName": "tutorial(screening)",
+        "text":"If you go to other parts of the Screening App, the third button takes you back to where you left off within the Screening.",
+        "subtext":"",
+      },
+      {
+        "id": 2005,
+        "imageName": "tutorial(audio)",
+        "text":"The fourth button shows the Audio page that lists all recorded audio files.",
+        "subtext":"",
+      },
+      {
+        "id": 2006,
+        "imageName": "tutorial(result)",
+        "text":"The fifth button shows the Result screen.",
+        "subtext":"You can view the Result screen at any time.",
+      },
+    ]
+  },
+  {
+    "topic": "Screening Mode",
+    "id": 1005,
+    "pages": [
+      {
+        "id": 2001,
+        "imageName": "tutorial(scoring)",
+        "text":"In the Screening Mode, there are some buttons in the lower portion of the screen.",
+        "subtext":"For scoring, press +1 on the right to score correct, or press 0 for incorrect.",
+      },
+      {
+        "id": 2002,
+        "imageName": "tutorial(recording)",
+        "text":"The highlighted button is the recording button",
+        "subtext":"that records yours and the child's voices. After recording a play button will appear and the recording would be added to the following three locations: 1. List of Audio files, 2. Result page by each item, and 3. attached to the email.",
+      },
+      {
+        "id": 2003,
+        "imageName": "tutorial(note)",
+        "text":"The Note Taking Button.",
+        "subtext":"To take notes, tap the button and a small text field will appear. These notes will appear in the report.",
+      },
+      {
+        "id": 2004,
+        "imageName": "tutorial(balloon)",
+        "text":"The Picture Only Mode.",
+        "subtext":"Certain questions feature a picture-only mode. When available, you can press the balloon icon to enable it, which will remove all surrounding text and icons.",
+      },
+      {
+        "id": 2005,
+        "imageName": "tutorial(goback)",
+        "text":"The Go Back Button",
+        "subtext":"In picture-only mode, use the \"Go back\" button to return to normal mode.",
+      },
+      {
+        "id": 2006,
+        "imageName": "tutorial(goback)",
+        "text":"The Body Parts Questions",
+        "subtext":"The child or the clinician can touch an appropriate point on the displayed body. For convenience, the app will score the response automatically and move to the next question.",
+      },
+    ]
+  },
+  {
+    "topic": "Result",
+    "id": 1006,
+    "pages": [
+      {
+        "id": 2001,
+        "imageName": "tutorial(result_report)",
+        "text":"In the Result Screen,",
+        "subtext":"It is possible to export the screening report as an email.",
+      },
+      {
+        "id": 2002,
+        "imageName": "tutorial(gmail)",
+        "text":"For security reasons, Google only allows images which originate from trusted sources.",
+        "subtext":"This highlighted button is for Gmail-type email clients only.",
+      },
+    ]
+  },
+]
