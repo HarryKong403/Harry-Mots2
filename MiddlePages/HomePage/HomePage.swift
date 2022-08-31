@@ -66,22 +66,6 @@ struct HomePage: View {
                         isHidden = true
                         showAnim = true
                 }
-                /*
-                   AnimatedImage(imageNames: images).re
-                    Button(action: {
-                        showAnim.toggle()
-                    }, label: {
-                
-                        AnimatedImage(imageNames: images)
-                        Text("")
-                        .scaledToFit()
-                        .frame(width: 500, height: 500)
-                            .layoutPriority(0)
-                    })
-                
-                    .layoutPriority(0)
-                    .offset(x: -270, y: 260)
-                */
                 if(showAnim) {
                     AnimatedImage(imageNames: images)
                     .onTapGesture {
@@ -283,8 +267,8 @@ struct AnimatedImage: View {
   }
 }
 
-//struct ContentView_Previews: PreviewProvider {
-//    static var previews: some View {
-//        HomePage()
-//    }
-//}
+struct HomePage_Previews: PreviewProvider {
+    static var previews: some View {
+        HomePage()
+    }
+}

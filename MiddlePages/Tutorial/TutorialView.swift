@@ -12,7 +12,7 @@ struct TutorialMenuView: View {
 
   var body: some View {
     NavigationView {
-      List(viewModel.tutorials) { tutorial in
+      List(viewModel.tutorials[1...]) { tutorial in
         NavigationLink(tutorial.topic) { TutorialView(topic: tutorial) }
       }
       .navigationTitle("Tutorial Topics")
@@ -22,51 +22,33 @@ struct TutorialMenuView: View {
   }
 }
 
-struct CardView: View {
-  var page: Tutorial.Page
-
-  var body: some View {
-    VStack {
-      page.image
-        .resizable()
-        .scaledToFit()
-      VStack {
-        Text(page.text)
-          .font(.headline)
-          .padding(.bottom, 4)
-          .fixedSize()
-        Text(page.subtext)
-          .font(.subheadline)
-      }
-      .foregroundColor(.white)
-      .frame(width: 600, height: 80)
-      .multilineTextAlignment(.leading)
-      .fixedSize(horizontal: false, vertical: true)
-    }
-  }
-}
-
 struct TutorialView: View {
   var topic: Tutorial
 
   var body: some View {
-    TabView {
-      ForEach(topic.pages) { page in
-        VStack {
-          CardView(page: page)
-          Spacer().frame(height: 100)
+    VStack {
+      TabView {
+        ForEach(topic.pages) { page in
+          VStack {
+            CardView(page: page)
+              .tag(page)
+            Spacer().frame(height: 50)
+          }
         }
       }
+      .tabViewStyle(PageTabViewStyle(indexDisplayMode: .always))
+      .background(Image("bg1")
+        .resizable()
+        .aspectRatio(contentMode: .fill))
+
+      Spacer().frame(height: 20)
     }
-    .background(Image("bg1")
-      .resizable()
-      .aspectRatio(contentMode: .fill))
-    .tabViewStyle(PageTabViewStyle(indexDisplayMode: .always))
   }
 }
 
 struct TutorialView_Previews: PreviewProvider {
   static var previews: some View {
-    TutorialMenuView()
+        TutorialMenuView()
+//    TutorialView(topic: TutorialViewModel().tutorials[2])
   }
 }

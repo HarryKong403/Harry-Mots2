@@ -1,31 +1,37 @@
 [
   {
-    "topic": "Preface",
+    "topic": "Onboarding",
     "id": 1001,
     "pages": [
       {
         "id": 2001,
-        "imageName": "tutorial_1",
-        "text":"Thank you for downloading this app.",
-        "subtext":"Please swipe to continue the tutorial slide show.",
+        "imageName": "onboarding_01",
+        "text":"Thank you for choosing OT - Screener II",
+        "subtext":"We're happy to have you with us!",
       },
       {
         "id": 2002,
-        "imageName": "tutorial(settingIcon)",
-        "text":"There are three buttons on the title page. The left one is the Settings button.",
-        "subtext":"This will display the app settings screen.",
+        "imageName": "onboarding_02",
+        "text":"There are three buttons on the main page.",
+        "subtext":"Use these to navigate to different parts of the app.",
       },
       {
         "id": 2003,
-        "imageName": "tutorial(getinfo)",
-        "text":"To get information about our app, please press the right button.",
-        "subtext":"This will display the info view.",
+        "imageName": "onboarding_03",
+        "text":"The left button is the Settings button.",
+        "subtext":"This will display the app settings screen.",
       },
       {
         "id": 2004,
-        "imageName": "tutorial(startSLPS)",
-        "text":"Press the middle button to start screening in the app.",
-        "subtext":"This is the main function of this application.",
+        "imageName": "onboarding_04",
+        "text":"The right button is the information button.",
+        "subtext":"Use it to access additional information about the app, such as the user tutorial",
+      },
+      {
+        "id": 2005,
+        "imageName": "onboarding_05",
+        "text":"The middle button is the screening button.",
+        "subtext":"Use it to begin a new screening session or access previous sessions.",
       },
     ]
   },
