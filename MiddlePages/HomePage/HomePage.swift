@@ -20,22 +20,17 @@ struct HomePage: View {
     var images : [String] = ["Beppe", "animation1", "animation2","animation3","animation4","animation5","animation6","animation7","animation8","animation9","animation10","animation11","animation12","animation13","animation14","animation15","Beppe-1"]
 
     var body: some View {
-//        NavigationView {
         if showScreenings {
             RecentScreeningView(showScreenings: $showScreenings)
         } else {
             ZStack {
-//                NavigationLink(destination: RecentScreeningView(recentScreenings: recentScreenings), isActive: self.$showScreenings) {
-//                    EmptyView()
-//                }
+                Image("BckgImageSvg-2")
+                .resizable()
+                .padding(.bottom, 130)
+                .background(Color(#colorLiteral(red: 0.721568644, green: 0.8862745166, blue: 0.5921568871, alpha: 1)))
+                .ignoresSafeArea()
+
                 VStack {
-                    Image("BckgImageSvg-2")
-                    .resizable()
-                    .padding(.bottom, 130)
-                    .background(Color(#colorLiteral(red: 0.721568644, green: 0.8862745166, blue: 0.5921568871, alpha: 1)))
-                    .ignoresSafeArea()
-                }
-                VStack{
                     Spacer()
                     HStack {
                         Button(action: {
@@ -44,7 +39,6 @@ struct HomePage: View {
                             .resizable()
                             .scaledToFill()
                             .frame(width: 110, height:110)
-                            .offset(x: 50)
                         })
                         Spacer()
                         Button(action: {
@@ -62,9 +56,10 @@ struct HomePage: View {
                             .resizable()
                             .scaledToFill()
                             .frame(width: 110, height:110)
-                            .offset(x: -50)
                         })
-                    }.offset(y:7)
+                    }
+                    .offset(y:7)
+                    .padding(.horizontal, 50)
                 }
                 AnimatedImage(imageNames: images).opacity(isHidden ? 0 : 1)
                     .onTapGesture {
@@ -96,11 +91,6 @@ struct HomePage: View {
                 }
             }
         }
-            
-//        }
-//        .navigationViewStyle(StackNavigationViewStyle())
-//        .environment(\.rootPresentationMode, self.$showScreenings)
-//        .environmentObject(recentScreenings)
     }
 }
 
