@@ -9,6 +9,11 @@ import SwiftUI
 
 struct TutorialMenuView: View {
   @StateObject private var viewModel = TutorialViewModel()
+  @Binding var showTutorial: Bool
+
+  init(showTutorial: Binding<Bool>) {
+    self._showTutorial = showTutorial
+  }
 
   var body: some View {
     NavigationView {
@@ -16,6 +21,10 @@ struct TutorialMenuView: View {
         NavigationLink(tutorial.topic) { TutorialView(topic: tutorial) }
       }
       .navigationTitle("Tutorial Topics")
+      .toolbar {
+        Button("Dismiss", action: { showTutorial.toggle() })
+      }
+      .accentColor(.blue)
     }
     .navigationViewStyle(.stack)
     .accentColor(.white)
@@ -48,7 +57,7 @@ struct TutorialView: View {
 
 struct TutorialView_Previews: PreviewProvider {
   static var previews: some View {
-        TutorialMenuView()
-//    TutorialView(topic: TutorialViewModel().tutorials[2])
+    TutorialMenuView(showTutorial: .constant(true))
+    //    TutorialView(topic: TutorialViewModel().tutorials[2])
   }
 }

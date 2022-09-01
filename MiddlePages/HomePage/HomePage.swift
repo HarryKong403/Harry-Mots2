@@ -16,12 +16,15 @@ struct HomePage: View {
     @State private var isToggle = false
 
     @State var showScreenings = false
+    @State var showTutorial = false
     
     var images : [String] = ["Beppe", "animation1", "animation2","animation3","animation4","animation5","animation6","animation7","animation8","animation9","animation10","animation11","animation12","animation13","animation14","animation15","Beppe-1"]
 
     var body: some View {
         if showScreenings {
             RecentScreeningView(showScreenings: $showScreenings)
+        } else if showTutorial {
+            TutorialMenuView(showTutorial: $showTutorial)
         } else {
             ZStack {
                 Image("BckgImageSvg-2")
@@ -51,6 +54,7 @@ struct HomePage: View {
                         })
                         Spacer()
                         Button(action: {
+                          self.showTutorial.toggle()
                         }, label: {
                             Image("info")
                             .resizable()
