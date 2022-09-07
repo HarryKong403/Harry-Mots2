@@ -7,6 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		10E6C1CA28C8405D00BD46FB /* tutorialData.json in Resources */ = {isa = PBXBuildFile; fileRef = 10E6C1C228C8405D00BD46FB /* tutorialData.json */; };
+		10E6C1CB28C8405D00BD46FB /* TutorialViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10E6C1C328C8405D00BD46FB /* TutorialViewModel.swift */; };
+		10E6C1CC28C8405D00BD46FB /* Tutorial.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10E6C1C428C8405D00BD46FB /* Tutorial.swift */; };
+		10E6C1CD28C8405D00BD46FB /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10E6C1C528C8405D00BD46FB /* CardView.swift */; };
+		10E6C1CE28C8405D00BD46FB /* TutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10E6C1C628C8405D00BD46FB /* TutorialView.swift */; };
+		10E6C1CF28C8405D00BD46FB /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10E6C1C728C8405D00BD46FB /* OnboardingView.swift */; };
+		10E6C1D028C8405D00BD46FB /* InformationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10E6C1C828C8405D00BD46FB /* InformationView.swift */; };
+		10E6C1D128C8405D00BD46FB /* AboutNeuroLeapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10E6C1C928C8405D00BD46FB /* AboutNeuroLeapView.swift */; };
+		10E6C1D328C840AA00BD46FB /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10E6C1D228C840AA00BD46FB /* AppConstants.swift */; };
 		3189FEDF27E694B500178E6C /* AudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3189FEDE27E694B500178E6C /* AudioPlayer.swift */; };
 		3189FEE327E694D400178E6C /* ImagePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3189FEE027E694D400178E6C /* ImagePickerView.swift */; };
 		3189FEE427E694D400178E6C /* ContentModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3189FEE127E694D400178E6C /* ContentModel.swift */; };
@@ -57,6 +66,15 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		10E6C1C228C8405D00BD46FB /* tutorialData.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = tutorialData.json; sourceTree = "<group>"; };
+		10E6C1C328C8405D00BD46FB /* TutorialViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TutorialViewModel.swift; sourceTree = "<group>"; };
+		10E6C1C428C8405D00BD46FB /* Tutorial.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Tutorial.swift; sourceTree = "<group>"; };
+		10E6C1C528C8405D00BD46FB /* CardView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
+		10E6C1C628C8405D00BD46FB /* TutorialView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TutorialView.swift; sourceTree = "<group>"; };
+		10E6C1C728C8405D00BD46FB /* OnboardingView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		10E6C1C828C8405D00BD46FB /* InformationView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InformationView.swift; sourceTree = "<group>"; };
+		10E6C1C928C8405D00BD46FB /* AboutNeuroLeapView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AboutNeuroLeapView.swift; sourceTree = "<group>"; };
+		10E6C1D228C840AA00BD46FB /* AppConstants.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppConstants.swift; sourceTree = "<group>"; };
 		3189FEDE27E694B500178E6C /* AudioPlayer.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AudioPlayer.swift; sourceTree = "<group>"; };
 		3189FEE027E694D400178E6C /* ImagePickerView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ImagePickerView.swift; sourceTree = "<group>"; };
 		3189FEE127E694D400178E6C /* ContentModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ContentModel.swift; sourceTree = "<group>"; };
@@ -119,6 +137,21 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		10E6C1C128C8405D00BD46FB /* Tutorial */ = {
+			isa = PBXGroup;
+			children = (
+				10E6C1C228C8405D00BD46FB /* tutorialData.json */,
+				10E6C1C328C8405D00BD46FB /* TutorialViewModel.swift */,
+				10E6C1C428C8405D00BD46FB /* Tutorial.swift */,
+				10E6C1C528C8405D00BD46FB /* CardView.swift */,
+				10E6C1C628C8405D00BD46FB /* TutorialView.swift */,
+				10E6C1C728C8405D00BD46FB /* OnboardingView.swift */,
+				10E6C1C828C8405D00BD46FB /* InformationView.swift */,
+				10E6C1C928C8405D00BD46FB /* AboutNeuroLeapView.swift */,
+			);
+			path = Tutorial;
+			sourceTree = "<group>";
+		};
 		3A55AE90276AA6E7003AF5C6 /* QuestionView */ = {
 			isa = PBXGroup;
 			children = (
@@ -205,6 +238,8 @@
 		3A7A88CE2703FAAF0001161E /* MiddlePages */ = {
 			isa = PBXGroup;
 			children = (
+				10E6C1D228C840AA00BD46FB /* AppConstants.swift */,
+				10E6C1C128C8405D00BD46FB /* Tutorial */,
 				3AF1931F276BE6AB00B2E00B /* ReportPage */,
 				3A55AE90276AA6E7003AF5C6 /* QuestionView */,
 				3ABD2D85274DD3C400410EF6 /* HomePage */,
@@ -370,6 +405,7 @@
 				3ABD2D88274DD3E500410EF6 /* beppe.mp3 in Resources */,
 				3A7A88D72703FAB00001161E /* Preview Assets.xcassets in Resources */,
 				3A55AEA2276AA6E7003AF5C6 /* csvjson.json in Resources */,
+				10E6C1CA28C8405D00BD46FB /* tutorialData.json in Resources */,
 				3AF19335276BE6AB00B2E00B /* Preview Assets.xcassets in Resources */,
 				3A7A88D42703FAB00001161E /* Assets.xcassets in Resources */,
 				3A55AEA5276AA6E7003AF5C6 /* Preview Assets.xcassets in Resources */,
@@ -386,6 +422,8 @@
 				3A55AEA7276AA6E7003AF5C6 /* QuestionView.swift in Sources */,
 				3A8505DF270F6E350007ABE2 /* ProfilePage.swift in Sources */,
 				3A7A88D22703FAAF0001161E /* RecentScreeningView.swift in Sources */,
+				10E6C1D028C8405D00BD46FB /* InformationView.swift in Sources */,
+				10E6C1D128C8405D00BD46FB /* AboutNeuroLeapView.swift in Sources */,
 				E57FD56B2888948F00207782 /* CongratulationsAnimationViewModel.swift in Sources */,
 				3189FEE827E694F100178E6C /* CircularProgressView.swift in Sources */,
 				3A96DB08270400C1003E4D73 /* AgeRangeView.swift in Sources */,
@@ -397,12 +435,14 @@
 				3AF19337276BE6AB00B2E00B /* ChangeRatingPopupView.swift in Sources */,
 				E57FD5672888940300207782 /* CongratulationsPageView.swift in Sources */,
 				3189FEE527E694D400178E6C /* AudioRecorder.swift in Sources */,
+				10E6C1CC28C8405D00BD46FB /* Tutorial.swift in Sources */,
 				3AF19331276BE6AB00B2E00B /* EmailView.swift in Sources */,
 				3AF1933C276BE6AB00B2E00B /* ReportHTMLGenerator.swift in Sources */,
 				3189FEE327E694D400178E6C /* ImagePickerView.swift in Sources */,
 				3AEB6CA3272B7C880048C2DB /* ChildGenderField.swift in Sources */,
 				3AEB6CA1272B7C880048C2DB /* ChildProfile.swift in Sources */,
 				E57FD5642888935D00207782 /* CircularProgressViewModel.swift in Sources */,
+				10E6C1CF28C8405D00BD46FB /* OnboardingView.swift in Sources */,
 				3AF1933E276BE6AB00B2E00B /* ChartImageConverter.swift in Sources */,
 				3189FEE927E694F100178E6C /* TimerView.swift in Sources */,
 				E57FD56D28889ACB00207782 /* CongratulationsAnimationView.swift in Sources */,
@@ -411,6 +451,8 @@
 				3AF1933A276BE6AB00B2E00B /* BarChartView.swift in Sources */,
 				3AF1933B276BE6AB00B2E00B /* SubmitReportPopupView.swift in Sources */,
 				E57FD5692888946500207782 /* CongratulationsPageViewModel.swift in Sources */,
+				10E6C1D328C840AA00BD46FB /* AppConstants.swift in Sources */,
+				10E6C1CB28C8405D00BD46FB /* TutorialViewModel.swift in Sources */,
 				3A2D635A271DF8630041F776 /* RecentScreeningRow.swift in Sources */,
 				3A55AEA6276AA6E7003AF5C6 /* Extension.swift in Sources */,
 				3AD68FE5273B4938003FB4C2 /* ChildProfileViewModel.swift in Sources */,
@@ -419,10 +461,12 @@
 				3A55AEA8276AA6E7003AF5C6 /* RectangleCard.swift in Sources */,
 				3AF19336276BE6AB00B2E00B /* ReportView.swift in Sources */,
 				3AF19334276BE6AB00B2E00B /* ResultSummary.swift in Sources */,
+				10E6C1CE28C8405D00BD46FB /* TutorialView.swift in Sources */,
 				3A8505E1270F6F7B0007ABE2 /* NewScreeningViewModel.swift in Sources */,
 				3189FEE427E694D400178E6C /* ContentModel.swift in Sources */,
 				3AF19332276BE6AB00B2E00B /* RadarChartView.swift in Sources */,
 				3AF19339276BE6AB00B2E00B /* ChangeRatingSliders.swift in Sources */,
+				10E6C1CD28C8405D00BD46FB /* CardView.swift in Sources */,
 				3AB5D418270AA99D003C02D3 /* SelectCategoriesView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
