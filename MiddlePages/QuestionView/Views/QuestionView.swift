@@ -146,7 +146,7 @@ struct QuestionView: View {
                             // minus Button so count as incorrect answer and move to the next
                            self.moveNextQuestion()
                         } label: {
-                            Image(systemName: "minus.circle").resizable().scaledToFit().frame(width: 80, height: 80)
+                            Image("questionView_zero").resizable().scaledToFit().frame(width: 80, height: 80)
                         }
                         
                         //Repeat button:  ( need to add play the naritive once we have the sound data)
@@ -255,7 +255,7 @@ struct QuestionView: View {
                             self.moveNextQuestion()
                             
                         } label: {
-                            Image(systemName: "plus.circle").resizable().scaledToFit().frame(width: 80, height: 80)
+                            Image( "questionView_plus_one").resizable().scaledToFit().frame(width: 80, height: 80)
                         }
                         
 
