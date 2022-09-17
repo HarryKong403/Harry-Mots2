@@ -155,7 +155,9 @@ struct QuestionView: View {
                             numberOfRepetation+=1
                             print("Number of repeataion:",numberOfRepetation)
                         } label: {
-                            Image(systemName: "repeat.circle").resizable().scaledToFit().frame(width: 80, height: 80)
+                            Image("questionView_repeat").resizable().scaledToFit().frame(width: 80, height: 80)
+                            //Image("questionView_replay").resizable().scaledToFit().frame(width: 80, height: 80)
+                            
                         }
                         
                         // Attach photo or vedio: (Now only from library, need to add option to take live ones)
@@ -169,7 +171,7 @@ struct QuestionView: View {
                             //self.isImagePickerDisplay.toggle()
                             
                         } label: {
-                            Image(systemName: "video.bubble.left").resizable().scaledToFit().frame(width: 80, height: 80)
+                            Image( "questionView_videoBubble").resizable().scaledToFit().frame(width: 80, height: 80)
                         }.sheet(isPresented: self.$isImagePickerDisplay) {
                             ImagePickerView(selectedImage: self.$selectedImage, sourceType: self.sourceType)
                         }
@@ -180,7 +182,7 @@ struct QuestionView: View {
                             //connect it to the child profile view once done
                             
                         } label: {
-                            Image(systemName: "person.text.rectangle").resizable().scaledToFit().frame(width: 80, height: 80)
+                            Image("questionView_profile").resizable().scaledToFit().frame(width: 80, height: 80)
                         }
                     
                     // Info Button:
@@ -188,7 +190,7 @@ struct QuestionView: View {
                             self.showingInfoPopover=true
                             
                         } label: {
-                            Image(systemName: "info.circle").resizable().scaledToFit().frame(width: 80, height: 80)
+                            Image("questionView_info").resizable().scaledToFit().frame(width: 80, height: 80)
                         }.popover(isPresented: $showingInfoPopover){
                             HStack {
                                 Text("Test Info")
@@ -201,7 +203,7 @@ struct QuestionView: View {
                         Button {
                             self.showingNotesPopover = true
                         } label: {
-                            Image(systemName: "rectangle.and.pencil.and.ellipsis").resizable().scaledToFit().frame(width: 80, height: 80)
+                            Image("questionView_notes").resizable().scaledToFit().frame(width: 80, height: 80).foregroundColor(.black)
                         }
                         .popover(isPresented: $showingNotesPopover){
                               HStack {
@@ -220,7 +222,7 @@ struct QuestionView: View {
                                 let audioName=String(model.currentModel?.id ?? -1)
                                 self.audioRecorder.startRecording(fileName: audioName)
                             } label: {
-                                Image(systemName: "mic").resizable().scaledToFit().frame(width: 80, height: 80).foregroundColor(.blue)
+                                Image("questionView_mic").resizable().scaledToFit().frame(width: 80, height: 80).foregroundColor(.blue)
                             }
                         }
                         else{  // if it's already recording, stop
@@ -230,7 +232,7 @@ struct QuestionView: View {
                                 self.audioAvilable=true
                             
                             } label: {
-                                Image(systemName: "mic.fill").resizable().scaledToFit().frame(width: 80, height: 80).foregroundColor(.red)
+                                Image("questionView_micFilled").resizable().scaledToFit().frame(width: 80, height: 80).foregroundColor(.red)
                            }
                         }
                         
@@ -240,7 +242,7 @@ struct QuestionView: View {
                             self.showingHintPopover=true
                             
                         } label: {
-                            Image(systemName: "lightbulb").resizable().scaledToFit().frame(width: 80, height: 80)
+                            Image("questionView_lightbulb").resizable().scaledToFit().frame(width: 80, height: 80)
                         }.popover(isPresented: $showingHintPopover){
                             HStack {
                                 Text("Test Hint")
@@ -277,7 +279,7 @@ struct QuestionView: View {
                                     
                     }
                     label: {
-                            Image(systemName: "play.rectangle.fill").resizable().scaledToFit().frame(width: 80, height: 80)
+                        Image("questionView_playRectangleFilled").resizable().scaledToFit().frame(width: 80, height: 80)
                         }
                         .popover(isPresented: $showingAttachedMedia){
                             HStack{
@@ -287,7 +289,10 @@ struct QuestionView: View {
                                 .aspectRatio(contentMode: .fit)
                               
                             }
-                            }.disabled(selectedImage==nil)
+                            }
+                    // button is disabled when image is not selected
+                        .disabled(selectedImage==nil)
+                        .opacity((selectedImage != nil) ? 1 : 0.3)
                             
                             
                         
@@ -303,7 +308,7 @@ struct QuestionView: View {
                             //pause function is not yet working
                             
                         } label: {
-                            Image(systemName: "stop.circle.fill").resizable().scaledToFit().frame(width: 80, height: 80)
+                            Image( "questionView_stopCircleFilled").resizable().scaledToFit().frame(width: 80, height: 80)
                             }
                     }
                     else{
@@ -314,8 +319,11 @@ struct QuestionView: View {
                             self.audioPlayer.startPlayback(fileName: audioName)
                                         
                             } label: {
-                                Image(systemName: "play.circle.fill").resizable().scaledToFit().frame(width: 80, height: 80)
-                            }.disabled(audioAvilable==false)
+                                Image("questionView_playCircleFilled").resizable().scaledToFit().frame(width: 80, height: 80)
+                            }
+                            //  button is disabled when no audio available
+                            .disabled(audioAvilable==false)
+                            .opacity(audioAvilable ? 1 : 0.3)
                         }
                     }
                 }
