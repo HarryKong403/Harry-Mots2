@@ -146,7 +146,7 @@ struct QuestionView: View {
                             // minus Button so count as incorrect answer and move to the next
                            self.moveNextQuestion()
                         } label: {
-                            Image("questionView_zero").resizable().scaledToFit().frame(width: 80, height: 80)
+                            qvButtonLabelImageView(imageName: "questionView_zero")
                         }
                         
                         //Repeat button:  ( need to add play the naritive once we have the sound data)
@@ -155,9 +155,7 @@ struct QuestionView: View {
                             numberOfRepetation+=1
                             print("Number of repeataion:",numberOfRepetation)
                         } label: {
-                            Image("questionView_repeat").resizable().scaledToFit().frame(width: 80, height: 80)
-                            //Image("questionView_replay").resizable().scaledToFit().frame(width: 80, height: 80)
-                            
+                            qvButtonLabelImageView(imageName: "questionView_repeat")
                         }
                         
                         // Attach photo or vedio: (Now only from library, need to add option to take live ones)
@@ -171,7 +169,7 @@ struct QuestionView: View {
                             //self.isImagePickerDisplay.toggle()
                             
                         } label: {
-                            Image( "questionView_videoBubble").resizable().scaledToFit().frame(width: 80, height: 80)
+                            qvButtonLabelImageView(imageName: "questionView_videoBubble")
                         }.sheet(isPresented: self.$isImagePickerDisplay) {
                             ImagePickerView(selectedImage: self.$selectedImage, sourceType: self.sourceType)
                         }
@@ -182,7 +180,7 @@ struct QuestionView: View {
                             //connect it to the child profile view once done
                             
                         } label: {
-                            Image("questionView_profile").resizable().scaledToFit().frame(width: 80, height: 80)
+                            qvButtonLabelImageView(imageName: "questionView_profile")
                         }
                     
                     // Info Button:
@@ -190,7 +188,7 @@ struct QuestionView: View {
                             self.showingInfoPopover=true
                             
                         } label: {
-                            Image("questionView_info").resizable().scaledToFit().frame(width: 80, height: 80)
+                            qvButtonLabelImageView(imageName: "questionView_info")
                         }.popover(isPresented: $showingInfoPopover){
                             HStack {
                                 Text("Test Info")
@@ -203,7 +201,7 @@ struct QuestionView: View {
                         Button {
                             self.showingNotesPopover = true
                         } label: {
-                            Image("questionView_notes").resizable().scaledToFit().frame(width: 80, height: 80).foregroundColor(.black)
+                            qvButtonLabelImageView(imageName: "questionView_notes")
                         }
                         .popover(isPresented: $showingNotesPopover){
                               HStack {
@@ -222,7 +220,7 @@ struct QuestionView: View {
                                 let audioName=String(model.currentModel?.id ?? -1)
                                 self.audioRecorder.startRecording(fileName: audioName)
                             } label: {
-                                Image("questionView_mic").resizable().scaledToFit().frame(width: 80, height: 80).foregroundColor(.blue)
+                                qvButtonLabelImageView(imageName: "questionView_mic")
                             }
                         }
                         else{  // if it's already recording, stop
@@ -232,7 +230,7 @@ struct QuestionView: View {
                                 self.audioAvilable=true
                             
                             } label: {
-                                Image("questionView_micFilled").resizable().scaledToFit().frame(width: 80, height: 80).foregroundColor(.red)
+                                qvButtonLabelImageView(imageName: "questionView_micFilled")
                            }
                         }
                         
@@ -242,7 +240,7 @@ struct QuestionView: View {
                             self.showingHintPopover=true
                             
                         } label: {
-                            Image("questionView_lightbulb").resizable().scaledToFit().frame(width: 80, height: 80)
+                            qvButtonLabelImageView(imageName: "questionView_lightbulb")
                         }.popover(isPresented: $showingHintPopover){
                             HStack {
                                 Text("Test Hint")
@@ -257,7 +255,7 @@ struct QuestionView: View {
                             self.moveNextQuestion()
                             
                         } label: {
-                            Image( "questionView_plus_one").resizable().scaledToFit().frame(width: 80, height: 80)
+                            qvButtonLabelImageView(imageName: "questionView_plus_one")
                         }
                         
 
@@ -279,7 +277,7 @@ struct QuestionView: View {
                                     
                     }
                     label: {
-                        Image("questionView_playRectangleFilled").resizable().scaledToFit().frame(width: 80, height: 80)
+                        qvButtonLabelImageView(imageName: "questionView_playRectangleFilled")
                         }
                         .popover(isPresented: $showingAttachedMedia){
                             HStack{
@@ -308,7 +306,7 @@ struct QuestionView: View {
                             //pause function is not yet working
                             
                         } label: {
-                            Image( "questionView_stopCircleFilled").resizable().scaledToFit().frame(width: 80, height: 80)
+                            qvButtonLabelImageView(imageName: "questionView_stopCircleFilled")
                             }
                     }
                     else{
@@ -319,7 +317,7 @@ struct QuestionView: View {
                             self.audioPlayer.startPlayback(fileName: audioName)
                                         
                             } label: {
-                                Image("questionView_playCircleFilled").resizable().scaledToFit().frame(width: 80, height: 80)
+                                qvButtonLabelImageView(imageName: "questionView_playCircleFilled")
                             }
                             //  button is disabled when no audio available
                             .disabled(audioAvilable==false)
@@ -359,12 +357,11 @@ struct QuestionView: View {
         }// toolbar
         
     }
-    
    
     
     
-        
-    var buttonText: String {
+     //unused definition to be checked if its needed
+   /* var buttonText: String {
         // check if answer has been submitted
         if submitted == true {
             // This is the last question
@@ -378,7 +375,7 @@ struct QuestionView: View {
         else {
             return "Submit"
         }
-    }
+    }*/
     
     func moveNextQuestion(){
        
@@ -415,19 +412,8 @@ struct QuestionView_Previews: PreviewProvider {
     }
 }
 
-//@available(iOS 15.0, *)
-struct ImageOrVideoView: View {
-    //@Environment(\.dismiss) var dismiss
-    private var attachedImage: UIImage
-    var body: some View {
-        HStack{
-        Image(uiImage: attachedImage)
-            .resizable()
-            .frame(width: 500, height: 500, alignment: .center)
-            .aspectRatio(contentMode: .fit)
-        }
-    }
-}
+
+
 
 
 

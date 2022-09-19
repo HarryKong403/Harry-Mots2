@@ -39,3 +39,31 @@ extension Date
     }
 
 }
+
+//@available(iOS 15.0, *)
+struct ImageOrVideoView: View {
+    //@Environment(\.dismiss) var dismiss
+    private var attachedImage: UIImage
+    var body: some View {
+        HStack{
+        Image(uiImage: attachedImage)
+            .resizable()
+            .frame(width: 500, height: 500, alignment: .center)
+            .aspectRatio(contentMode: .fit)
+        }
+    }
+}
+
+// custom view for the images used as label for the buttons on questionView
+struct qvButtonLabelImageView :View {
+    var imageName : String
+    
+    var body: some View{
+        Image(imageName)
+            .resizable()
+            .scaledToFit()
+            .frame(width: 80, height: 80)
+    }
+}
+
+
