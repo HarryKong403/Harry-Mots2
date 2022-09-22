@@ -25,7 +25,7 @@ struct ChildProfile: View {
     
     var disabled : Bool {
         if self.profileData.screeningStarted {
-//            print("edit mode: {}", self.editMode?.wrappedValue)
+            //            print("edit mode: {}", self.editMode?.wrappedValue)
             return self.mode == EditMode.inactive
         } else {
             return false
@@ -45,7 +45,7 @@ struct ChildProfile: View {
         self.mode = mode
         self.profileData.ageImage = ageLimitImage
         self.profileData.timeLimitImage = timeLimitImage
-//        _childFirstName = State(initialValue: screening?.firstName ?? "")
+        //        _childFirstName = State(initialValue: screening?.firstName ?? "")
     }
     
     @State private var previewIndex = 0
@@ -54,11 +54,11 @@ struct ChildProfile: View {
     @State private var showVisionTest = false
     @State private var showHearingTest = false
     
-//    @State var selectedAge = 0 {
-//        didSet {
-//            simpleAgeCalculator(ageSelected: oldValue)
-//        }
-//    }
+    //    @State var selectedAge = 0 {
+    //        didSet {
+    //            simpleAgeCalculator(ageSelected: oldValue)
+    //        }
+    //    }
     @State var selectedAge = 0
     @State var selectLanguage = 0
     @State var selectEthniciy = 0
@@ -176,6 +176,13 @@ struct ChildProfile: View {
     @State var specialistLname:String = ""
     @State var primaryFname:String = ""
     @State var primaryLname:String = ""
+    @State var primaryEmailid:String = ""
+    @State var caretaker1Fname:String = ""
+    @State var caretaker1Lname:String = ""
+    @State var caretaker1Emailid:String = ""
+    @State var caretaker2Fname:String = ""
+    @State var caretaker2Lname:String = ""
+    @State var caretaker2Emailid:String = ""
     @State var screenLocations:String = ""
     @State var GroupName:String = ""
     @State var ageInterval = "Your Age"
@@ -200,31 +207,28 @@ struct ChildProfile: View {
             
             Section(header: Text("CHILD'S PROFILE")) {
                 HStack(){
-                        Text("Screening Date")
-                        Spacer()
+                    Text("Screening Date")
+                    Spacer()
                     Text("\(profileData.Screendate,formatter: dateFormatter)").onTapGesture {
-                            withAnimation {
-
-                                self.showScreenDate.toggle()
-                            }
-                        }.foregroundColor(Color.blue)
+                        withAnimation {
+                            
+                            self.showScreenDate.toggle()
+                        }
+                    }.foregroundColor(Color.blue)
                     
                     if showScreenDate == true {
-
+                        
                         // add datepicker here
                         DatePicker("Enter child's birthday", selection: $profileData.Screendate,in:...Date(),displayedComponents: .date)
                             .datePickerStyle(GraphicalDatePickerStyle())
                         
                     }
-                    
-
-                    
-
                 }
+                
                 TextFieldsView(fieldName: $profileData.childFirstName, fieldPlaceHolder: "Child's First Name", fieldLeftHolder: "Child's First Name")
                 TextFieldsView(fieldName: $profileData.childMiddleName, fieldPlaceHolder: "Child's Middle Name", fieldLeftHolder: "Child's Middle Name")
                 TextFieldsView(fieldName: $profileData.childlastName, fieldPlaceHolder: "Child's Last Name", fieldLeftHolder: "Child's Last Name")
-//                ChildGenderField(fieldLeftHolder: "Childs Gender", firstChoose: $profileData.childGender)
+                //                ChildGenderField(fieldLeftHolder: "Childs Gender", firstChoose: $profileData.childGender)
                 Picker(selection: $profileData.childGender, label: Text("Choose the Child's Gender")) {
                     ForEach(0 ..< genders.count) {
                         Text("\(self.genders[$0])")
@@ -239,46 +243,60 @@ struct ChildProfile: View {
                         withAnimation {
                             self.showBirthDate.toggle()
                             ageCalculator(birthDate: profileData.Birthdate)
-
+                            
                         }
                     }.foregroundColor(Color.blue)
                 }
                 if showBirthDate == true {
-                   
+                    
                     // add datepicker here
                     DatePicker("Enter your birthday", selection: $profileData.Birthdate,in:...Date(),displayedComponents: .date)
-                        .datePickerStyle(GraphicalDatePickerStyle())
-                    
-                }
+                    .datePickerStyle(GraphicalDatePickerStyle())}
                 
-                Picker(selection: self.$selectedAge, label: Text("Choose the Child's Age")) {
-                    ForEach(0..<11) {
-                        if $0 == 0 {
-                            Text("")
-                        } else {
-                            Text("\($0)")
+                Group{
+                    Picker(selection: self.$selectedAge, label: Text("Choose the Child's Age")) {
+                        ForEach(0..<11) {
+                            if $0 == 0 {
+                                Text("")
+                            } else {
+                                Text("\($0)")
+                            }
                         }
+                    }.onChange(of: selectedAge) { _ in
+                        simpleAgeCalculator(ageSelected: selectedAge)
                     }
-                }.onChange(of: selectedAge) { _ in
-                    simpleAgeCalculator(ageSelected: selectedAge)
-                }
-                
-                Picker(selection: $profileData.selectedLanguage, label: Text("Choose the Child's Native Language")) {
-                    ForEach(0 ..< languages.count) {
-                        Text("\(self.languages[$0])")
+                    
+                    Picker(selection: $profileData.selectedLanguage, label: Text("Choose the Child's Native Language")) {
+                        ForEach(0 ..< languages.count) {
+                            Text("\(self.languages[$0])")
+                            
+                        }
+                        
                         
                     }
                     
                     
+                    
+                    Picker(selection: $profileData.selectedEthniciy, label: Text("Choose the Child's Ethnicity")) {
+                        ForEach(0 ..< ethnicity.count) {
+                            Text("\(self.ethnicity[$0])")
+                            
+                        }
+                        
+                    }
                 }
                 
                 
-                
-                Picker(selection: $profileData.selectedEthniciy, label: Text("Choose the Child's Ethnicity")) {
-                    ForEach(0 ..< ethnicity.count) {
-                        Text("\(self.ethnicity[$0])")
-                        
-                    }
+                Group{
+                    TextFieldsView(fieldName: $profileData.primaryFname, fieldPlaceHolder: "Primary Care Physician / Teacher First Name", fieldLeftHolder: "Primary Care Physician / Teacher First Name").minimumScaleFactor(0.1)
+                    TextFieldsView(fieldName: $profileData.primaryLname, fieldPlaceHolder: "Primary Care Physician / Teacher Last Name", fieldLeftHolder: "Primary Care Physician / Teacher Last Name").minimumScaleFactor(0.1)
+                    TextFieldsView(fieldName: $profileData.primaryEmailid, fieldPlaceHolder: "Primary Care Physician / Teacher Email ID", fieldLeftHolder: "Primary Care Physician / Teacher Email ID").minimumScaleFactor(0.1)
+                    TextFieldsView(fieldName: $profileData.caretaker1Fname, fieldPlaceHolder: "Parent 1 / Caretaker 1 First Name", fieldLeftHolder: "Parent 1 / Caretaker 1 First Name").minimumScaleFactor(0.1)
+                    TextFieldsView(fieldName: $profileData.caretaker1Lname, fieldPlaceHolder: "Parent 1 / Caretaker 1 Last Name", fieldLeftHolder: "Parent 1 / Caretaker 1 Last Name").minimumScaleFactor(0.1)
+                    TextFieldsView(fieldName: $profileData.caretaker1Emailid, fieldPlaceHolder: "Parent 1 / Caretaker 1 Email ID", fieldLeftHolder: "Parent 1 / Caretaker 1 Email ID").minimumScaleFactor(0.1)
+                    TextFieldsView(fieldName: $profileData.caretaker2Fname, fieldPlaceHolder: "Parent 2 / Caretaker 2 First Name", fieldLeftHolder: "Parent 2 / Caretaker 2 First Name").minimumScaleFactor(0.1)
+                    TextFieldsView(fieldName: $profileData.caretaker2Lname, fieldPlaceHolder: "Parent 2 / Caretaker 2 Last Name", fieldLeftHolder: "Parent 2 / Caretaker 2 Last Name").minimumScaleFactor(0.1)
+                    TextFieldsView(fieldName: $profileData.caretaker2Emailid, fieldPlaceHolder: "Parent 2 / Caretaker 2 Email ID", fieldLeftHolder: "Parent 2 / Caretaker 2 Email ID").minimumScaleFactor(0.1)
                     
                 }
                 
@@ -288,8 +306,6 @@ struct ChildProfile: View {
                 Section(header: Text("TEST ENVIREONMENT")) {
                     TextFieldsView(fieldName: $profileData.specialistFname, fieldPlaceHolder: "Specialist's First Name", fieldLeftHolder: "Specialist's First Name")
                     TextFieldsView(fieldName: $profileData.specialistLname, fieldPlaceHolder: "Specialist's Last Name", fieldLeftHolder: "Specialist's Last Name")
-                    TextFieldsView(fieldName: $profileData.primaryFname, fieldPlaceHolder: "Primary Care Physician / Teacher / Caretaker First Name", fieldLeftHolder: "Primary Care Physician / Teacher / Caretaker First Name").minimumScaleFactor(0.1)
-                    TextFieldsView(fieldName: $profileData.primaryLname, fieldPlaceHolder: "Primary Care Physician / Teacher / Caretaker Last Name", fieldLeftHolder: "Primary Care Physician / Teacher / Caretaker Last Name").minimumScaleFactor(0.1)
                     TextFieldsView(fieldName: $profileData.screenLocations, fieldPlaceHolder: "Screening Location", fieldLeftHolder: "Screeing Location")
                     TextFieldsView(fieldName: $profileData.GroupName, fieldPlaceHolder: "Group Name", fieldLeftHolder: "Group Name")
                     
@@ -339,10 +355,10 @@ struct ChildProfile: View {
             }
             
             NavigationLink(destination:  QuestionView(audioRecorder: AudioRecorder())
-                            .environmentObject(ContentModel()), isActive: self.$showQuestions) {
-                EmptyView()
-            }
-            .isDetailLink(false)
+                .environmentObject(ContentModel()), isActive: self.$showQuestions) {
+                    EmptyView()
+                }
+                .isDetailLink(false)
             
             
         }
@@ -379,7 +395,7 @@ struct ChildProfile: View {
                     
                     profileData.screeningStarted.toggle()
                     self.showQuestions.toggle()
-                   
+                    
                 } label: {
                     Text("Start")
                 }
@@ -406,22 +422,22 @@ struct ChildProfile: View {
     func ageCalculator(birthDate:Date){
         if birthDate != Date(){
             let diffs = Calendar.current.dateComponents([.year, .month, .day], from: profileData.Birthdate, to: Date())
-        guard diffs.year == nil else {
-            profileData.selectedAge = diffs.year!
-            self.selectedAge = diffs.year!
-           
-            var s = "\(diffs.year!)"
-            if diffs.year! != 1 {
-                s += " Yrs and "
-            } else {
-                s += " Yr and "
+            guard diffs.year == nil else {
+                profileData.selectedAge = diffs.year!
+                self.selectedAge = diffs.year!
+                
+                var s = "\(diffs.year!)"
+                if diffs.year! != 1 {
+                    s += " Yrs and "
+                } else {
+                    s += " Yr and "
+                }
+                
+                s += "\(diffs.month!) mon"
+                profileData.ageInterval = s
+                return
             }
             
-            s += "\(diffs.month!) mon"
-            profileData.ageInterval = s
-            return
-        }
-        
         }
     }
 }
