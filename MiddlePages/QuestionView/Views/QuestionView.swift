@@ -98,13 +98,7 @@ struct QuestionView: View {
                                 }.padding(.top,25)
                 }
                 
-                //Question and category text:
-                Text(model.currentModel!.question)
-                    .font(.custom("LEXIA", fixedSize: 30))
-                    .multilineTextAlignment(.center)
-                    
-                Spacer()
-                    
+                //Question and category text:   
                 Text(model.currentModel!.question)
                     .font(.custom("LEXIA", fixedSize: 50))
                     .multilineTextAlignment(.center)

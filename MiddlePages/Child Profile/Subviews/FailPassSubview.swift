@@ -16,13 +16,13 @@ struct FailPassSubview: View {
             Spacer()
             VStack {
                 Picker("", selection: $firstChoose) {
-                    Text("Fail").tag(0)
+                    Text("TBD").tag(0)
                     Text("Pass").tag(1)
+                    Text("Fail").tag(2)
                   
                 }
                 .pickerStyle(SegmentedPickerStyle())
                 
-                //                  Text("Value: \(favoriteColor)")
             }.padding()
             
         }    }
