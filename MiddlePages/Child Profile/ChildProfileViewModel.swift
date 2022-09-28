@@ -36,7 +36,7 @@ class ChildProfileViewModel: ObservableObject {
     
     @Published var selectedAge = 0
     @Published var selectedLanguage = 0
-    @Published var selectedEthniciy = 0
+    @Published var selectedEthnicity = 0
     
     @Published var visionPassFail = 0
     @Published var hearingPassFail = 0
@@ -63,3 +63,4 @@ extension ChildProfileViewModel: Equatable {
             return ObjectIdentifier(lhs) == ObjectIdentifier(rhs)
         }
 }
+

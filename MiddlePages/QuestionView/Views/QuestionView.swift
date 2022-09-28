@@ -62,11 +62,21 @@ struct QuestionView: View {
     //show the report
     @State var showReport = false
     
+    //show the child profile
+    @State var showProfileView = false
+    @StateObject var profileData: ChildProfileViewModel
+    
+    
     var body: some View {
         
         NavigationLink(destination: ReportView(), isActive: $showReport) {
             EmptyView()
         }.isDetailLink(false)
+        
+        NavigationLink(destination: ChildProfile(ageLimitImage: profileData.ageImage, timeLimitImage: profileData.ageImage, show: $showProfileView, screeningAdded: true, profileData: profileData, mode: EditMode.active), isActive: $showProfileView) {
+            EmptyView()
+        }
+        .isDetailLink(false)
         
         ScrollView{
             
@@ -172,6 +182,7 @@ struct QuestionView: View {
                     // Child Profile:
                         Button {
                             //connect it to the child profile view once done
+                            self.showProfileView = true
                             
                         } label: {
                             qvButtonLabelImageView(imageName: "questionView_profile")
@@ -402,7 +413,7 @@ struct QuestionView: View {
 
 struct QuestionView_Previews: PreviewProvider {
     static var previews: some View {
-        QuestionView(audioRecorder: AudioRecorder())
+        QuestionView(audioRecorder: AudioRecorder(), profileData: ChildProfileViewModel())
     }
 }
 
