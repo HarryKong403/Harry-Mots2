@@ -78,6 +78,9 @@ struct QuestionView: View {
     @State private var offset = CGSize.zero
     @State var dragStartLocation = 0.0
     
+    //repeat button tts
+    @StateObject var questionviewViewModel = QuestionViewViewModel()
+    
     
     var body: some View {
         
@@ -208,6 +211,9 @@ struct QuestionView: View {
                         
                         //Repeat button:  ( need to add play the naritive once we have the sound data)
                         Button {
+                            // read the current question
+                            questionviewViewModel.textToSpeech(textToRead: model.currentModel!.question)
+                            //questionviewViewModel.textToSpeech(textToRead: "Hello World")
                             //Update the number of repeatation
                             numberOfRepetation+=1
                             print("Number of repeataion:",numberOfRepetation)

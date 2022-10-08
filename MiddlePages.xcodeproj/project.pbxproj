@@ -63,6 +63,7 @@
 		E57FD5692888946500207782 /* CongratulationsPageViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57FD5682888946500207782 /* CongratulationsPageViewModel.swift */; };
 		E57FD56B2888948F00207782 /* CongratulationsAnimationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57FD56A2888948F00207782 /* CongratulationsAnimationViewModel.swift */; };
 		E57FD56D28889ACB00207782 /* CongratulationsAnimationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57FD56C28889ACB00207782 /* CongratulationsAnimationView.swift */; };
+		E5F60DFA28F1CEF600142A24 /* QuestionViewViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F60DF928F1CEF600142A24 /* QuestionViewViewModel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -124,6 +125,7 @@
 		E57FD5682888946500207782 /* CongratulationsPageViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CongratulationsPageViewModel.swift; sourceTree = "<group>"; };
 		E57FD56A2888948F00207782 /* CongratulationsAnimationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CongratulationsAnimationViewModel.swift; sourceTree = "<group>"; };
 		E57FD56C28889ACB00207782 /* CongratulationsAnimationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CongratulationsAnimationView.swift; sourceTree = "<group>"; };
+		E5F60DF928F1CEF600142A24 /* QuestionViewViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionViewViewModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -173,6 +175,7 @@
 				3189FEE127E694D400178E6C /* ContentModel.swift */,
 				3189FEE027E694D400178E6C /* ImagePickerView.swift */,
 				3189FEDE27E694B500178E6C /* AudioPlayer.swift */,
+				E5F60DF928F1CEF600142A24 /* QuestionViewViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -422,6 +425,7 @@
 				3A55AEA7276AA6E7003AF5C6 /* QuestionView.swift in Sources */,
 				3A8505DF270F6E350007ABE2 /* ProfilePage.swift in Sources */,
 				3A7A88D22703FAAF0001161E /* RecentScreeningView.swift in Sources */,
+				E5F60DFA28F1CEF600142A24 /* QuestionViewViewModel.swift in Sources */,
 				10E6C1D028C8405D00BD46FB /* InformationView.swift in Sources */,
 				10E6C1D128C8405D00BD46FB /* AboutNeuroLeapView.swift in Sources */,
 				E57FD56B2888948F00207782 /* CongratulationsAnimationViewModel.swift in Sources */,
