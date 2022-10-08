@@ -10,7 +10,12 @@ import SwiftUI
 //the main view for question that has a picture and text choices
 
 struct QuestionView: View {
+    // Added for integration with middle pages
+    @Environment(\.rootPresentationMode) private var rootPresentationMode: Binding<RootPresentationMode>
+    @Environment(\.presentationMode) var presentationMode: Binding<PresentationMode>
+    
     @EnvironmentObject var model: ContentModel  // this is the current data, need to be changed once we have the actual data retriving functions
+    @EnvironmentObject var recentScreenings: RecentScreenings // to show recent screening
     
     //from previous version:
     @State var submitted = false
@@ -66,6 +71,9 @@ struct QuestionView: View {
     @State var showProfileView = false
     @StateObject var profileData: ChildProfileViewModel
     
+    //show recent screenings
+    @State private var showScreenings = false
+    
     
     var body: some View {
         
@@ -73,42 +81,49 @@ struct QuestionView: View {
             EmptyView()
         }.isDetailLink(false)
         
-        NavigationLink(destination: ChildProfile(ageLimitImage: profileData.ageImage, timeLimitImage: profileData.ageImage, show: $showProfileView, screeningAdded: true, profileData: profileData, mode: EditMode.active), isActive: $showProfileView) {
+        NavigationLink(destination: ChildProfile(ageLimitImage: profileData.ageImage, timeLimitImage: profileData.ageImage, show: $showProfileView, screeningAdded: true, profileData: profileData, mode: EditMode.inactive), isActive: $showProfileView) {
             EmptyView()
         }
         .isDetailLink(false)
         
+        if showScreenings {
+            RecentScreeningView(showScreenings: $showScreenings)
+        }
+        else {
         ScrollView{
             
             ZStack{
                 Color(#colorLiteral(red: 1, green: 1, blue: 1, alpha: 1))  //from previous version
+                //start of vstack 1
                 VStack {
-                    
+                  //start of hstack 1
                   HStack(spacing: 50){
+                      //start of vstack 2
                     VStack() {
                         
                         // screening progress circle
-                        
                         CircularProgressView(progress: Double(currentQouestionNumber / totalNumberQuestions) )
                         .animation(.linear)
-                        }.padding(.top,25)
+                        }//end of vstack 2
+                    .padding(.top,25)
                        
-                        
+                        // category text
                         VStack(alignment: .leading) {
                             Text(model.currentModel!.category_name)
                                 .font(.custom("LEXIA", fixedSize: 35))
                             Text("Sub-Category")
                                 .font(.custom("LEXIA", fixedSize: 30))
-                        }
+                        }//end of category text
+                      
                       // Timer view:
                         ZStack{
                             TimerProgressTrack()
                             TimerProgressBar(counter:self.timeCounter, countTo: self.timerCountTo)
                             Clock(counter: self.timeCounter, countTo: self.timerCountTo)
                                 }.padding(.top,25)
-                }
+                }// end of hstack 1
                 
-                //Question and category text:   
+                //Question text:
                 Text(model.currentModel!.question)
                     .font(.custom("LEXIA", fixedSize: 50))
                     .multilineTextAlignment(.center)
@@ -139,7 +154,7 @@ struct QuestionView: View {
                         }
                        }.padding()
                      .accentColor(.black)
-                    
+                  //end of the choices button
                 
                     
                   // The action buttons :
@@ -266,7 +281,7 @@ struct QuestionView: View {
 
                     }
                     .padding(.top, 50.0)
-                    
+                    // end of action buttons
                     
                  
                     
@@ -328,13 +343,16 @@ struct QuestionView: View {
                             .disabled(audioAvilable==false)
                             .opacity(audioAvilable ? 1 : 0.3)
                         }
-                    }
-                }
+                    
+                    }// end of playing controls button
+                }// end of vstack 1
                 
             }// end of z stack
             .ignoresSafeArea(.all)
+            .navigationBarBackButtonHidden(true)
             
-        }.onReceive(timer) { time in
+        }// end of scroll view
+        .onReceive(timer) { time in
             guard self.isActive else {return}
             if (self.timeCounter<self.timerCountTo) {
                 self.timeCounter += 1}
@@ -352,6 +370,27 @@ struct QuestionView: View {
         }
         //Add link to view report
         .toolbar{
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button{
+                    //save current quiz progress
+                    
+                    //show recent screening
+                    // Came directly from RecentScreeningView
+                    if self.rootPresentationMode.wrappedValue == false {
+                        // Make RecentScreeningsView update to reflect any changes to the profile page by changing recentScreenings
+                        recentScreenings.validateChildScreenings()
+                        recentScreenings.curProfile = profileData
+                        
+                        self.presentationMode.wrappedValue.dismiss()
+                    } else {
+                        // Came from SelectCategoriesView
+                        self.rootPresentationMode.wrappedValue.dismiss()
+                    }
+                    self.showScreenings = true
+                } label : {
+                    Text("Save & Exit")}
+            }
+            
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button{
                     self.showReport = true
@@ -360,8 +399,8 @@ struct QuestionView: View {
                 }
             }
         }// toolbar
-        
-    }
+        }// end of else
+    }// end of view body
    
     
     
@@ -406,9 +445,9 @@ struct QuestionView: View {
         timeCounter=0
         numberOfRepetation=0
         
-    }
+    } //end of func moveNextQuestion
     
-}
+}// end of QuestionView
 
 
 struct QuestionView_Previews: PreviewProvider {

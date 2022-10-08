@@ -277,6 +277,7 @@ struct ChildProfile: View {
                     
                     
                 }// end of section "Child's Profile"
+                    .disabled(self.disabled)
                 } //end of group 1
                 //start of group 4
                 Group{
@@ -288,6 +289,7 @@ struct ChildProfile: View {
                         
                         
                     }//end of section "Test Environment"
+                    .disabled(self.disabled)
                 }//end of group 4
                 //start of group5
                 Group{
@@ -329,6 +331,7 @@ struct ChildProfile: View {
                         FailPassSubview(fieldLeftHolder: "Hearing Test Passed", firstChoose: $profileData.hearingPassFail)
                         
                     }// end of section "Related Tests"
+                    .disabled(self.disabled)
                     
                 }//end of group 5
                 
@@ -342,7 +345,6 @@ struct ChildProfile: View {
                 
                 
             }// end of form
-            .disabled(self.disabled)
             .navigationTitle("Child Profile").navigationViewStyle(StackNavigationViewStyle())
             .navigationBarBackButtonHidden(true)
             .toolbar {
@@ -373,7 +375,7 @@ struct ChildProfile: View {
                             recentScreenings.createNewScreening(profileData: profileData)
                         }
                         
-                        profileData.screeningStarted.toggle()
+                        profileData.screeningStarted = true
                         self.showQuestions.toggle()
                         
                     } label: {

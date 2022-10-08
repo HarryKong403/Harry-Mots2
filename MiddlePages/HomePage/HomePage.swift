@@ -10,6 +10,7 @@ import AVFoundation
 
 
 struct HomePage: View {
+    
     @State var audioPlayer: AVAudioPlayer!
     @State private var showAnim = false
     @State private var isHidden = false
@@ -62,10 +63,10 @@ struct HomePage: View {
                             .scaledToFill()
                             .frame(width: 110, height:110)
                         })
-                    }
+                    }//end of hstack
                     .offset(y:7)
                     .padding(.horizontal, 50)
-                }
+                }// end of vstack
                 AnimatedImage(imageNames: images).opacity(isHidden ? 0 : 1)
                     .onTapGesture {
                         isHidden = true
@@ -78,13 +79,14 @@ struct HomePage: View {
                         isHidden = false
                     }
                 }
-            }
+            }// end of zstack
+           // .environmentObject(model)
             .sheet(isPresented: $showInfo) {
               InformationView(showInfo: $showInfo)
-            }
-        }
-    }
-}
+            }//end of sheet
+        }//end of else
+    }//end of body
+}//end of view
 
 // Animate Image Helper
 struct AnimatedImage: View {

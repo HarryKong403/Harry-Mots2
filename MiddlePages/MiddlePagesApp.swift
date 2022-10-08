@@ -10,7 +10,6 @@ import SwiftUI
 @main
 struct MiddlePagesApp: App {
     @AppStorage(AppUserDefaultsKeys.onboarding) var shouldPresentOnboarding = true
-    @StateObject var recentScreenings = RecentScreenings()
     
     var body: some Scene {
         WindowGroup {
