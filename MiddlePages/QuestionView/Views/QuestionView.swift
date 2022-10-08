@@ -74,6 +74,10 @@ struct QuestionView: View {
     //show recent screenings
     @State private var showScreenings = false
     
+    //swipe actions
+    @State private var offset = CGSize.zero
+    @State var dragStartLocation = 0.0
+    
     
     var body: some View {
         
@@ -122,19 +126,53 @@ struct QuestionView: View {
                             Clock(counter: self.timeCounter, countTo: self.timerCountTo)
                                 }.padding(.top,25)
                 }// end of hstack 1
-                
-                //Question text:
-                Text(model.currentModel!.question)
-                    .font(.custom("LEXIA", fixedSize: 50))
-                    .multilineTextAlignment(.center)
-                    
-                Spacer()
-                
-                // Question Image
-                Image(model.currentModel!.image)
-                    .resizable()
-                    .frame(width: 500, height: 500, alignment: .center)
-                    .aspectRatio(contentMode: .fit)
+                // Question text & Image
+                    HStack{
+                        Spacer()
+                        VStack{
+                            //Question text:
+                            Text(model.currentModel!.question)
+                                .font(.custom("LEXIA", fixedSize: 50))
+                                .multilineTextAlignment(.center)
+                                
+                            Spacer()
+                            
+                            // Question Image
+                            Image(model.currentModel!.image)
+                                .resizable()
+                                .frame(width: 500, height: 500, alignment: .center)
+                                .aspectRatio(contentMode: .fit)
+                            
+                        }
+                        Spacer()
+                    }
+                    //to provide tappable area for the gesture
+                    .background(Color.white.opacity(0.0001))
+                    .gesture(
+                        DragGesture()
+                            .onChanged { gesture in
+                                //offset width to identify if right or left swipe
+                                offset = gesture.translation
+                                // to know location of swipe action
+                                dragStartLocation = gesture.startLocation.x
+                            }
+                            .onEnded { _ in
+                                if offset.width > 100 && dragStartLocation < 200.0 {
+                                    //swipe right - skip question
+                                    // Same as Zero button: ( need to add incorret to the report)
+                                    self.moveNextQuestion()
+                                }
+                                else if offset.width < 100 && dragStartLocation > 824.0 {
+                                    //swipe left - next question
+                                    //Same as Plus One Button so count as Correct answer and move to the next
+                                    self.moveNextQuestion()
+                                }
+                                else {
+                                    offset = .zero
+                                    
+                                }}
+                                )// end of gesture
+                    // end of Question text & Image
                     
                 // The choices buttons:
                 HStack(spacing: 30){
@@ -160,9 +198,9 @@ struct QuestionView: View {
                   // The action buttons :
                 HStack(spacing:30){
                         
-                        // Minus button: ( need to add incorret to the report)
+                        // Zero button: ( need to add incorret to the report)
                         Button {
-                            // minus Button so count as incorrect answer and move to the next
+                            // Zero Button so count as incorrect answer and move to the next
                            self.moveNextQuestion()
                         } label: {
                             qvButtonLabelImageView(imageName: "questionView_zero")
@@ -271,7 +309,7 @@ struct QuestionView: View {
                        
                         
                         Button {
-                            // Plus Button so count as Correct answer and move to the next
+                            // Plus One Button so count as Correct answer and move to the next
                             self.moveNextQuestion()
                             
                         } label: {
