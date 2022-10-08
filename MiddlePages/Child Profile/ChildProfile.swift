@@ -61,6 +61,9 @@ struct ChildProfile: View {
     //    }
     @State var selectedAge = 0
     
+    //show alert for back button
+    @State private var showBackButtonAlert = false
+    
     let ethnicity = [
         "",
         "European",
@@ -350,7 +353,7 @@ struct ChildProfile: View {
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
                     Button {
-                        if !hasbeenAdded {
+                       /* if !hasbeenAdded {
                             recentScreenings.createNewScreening(profileData: profileData)
                         }
                         
@@ -365,8 +368,43 @@ struct ChildProfile: View {
                             // Came from SelectCategoriesView
                             self.rootPresentationMode.wrappedValue.dismiss()
                         }
+                        */
+                        self.showBackButtonAlert = true
+                        
                     } label : {
                         Text("Back")
+                    }
+                    .alert(isPresented : $showBackButtonAlert){
+                        Alert(title: Text("Do you want to save the Child Profile?")
+                              , primaryButton: .destructive(Text("Save")){
+                            if !hasbeenAdded {
+                                 recentScreenings.createNewScreening(profileData: profileData)
+                             }
+                             
+                             // Came directly from RecentScreeningView
+                             if self.rootPresentationMode.wrappedValue == false {
+                                 // Make RecentScreeningsView update to reflect any changes to the profile page by changing recentScreenings
+                                 recentScreenings.validateChildScreenings()
+                                 recentScreenings.curProfile = profileData
+                                 
+                                 self.presentationMode.wrappedValue.dismiss()
+                             } else {
+                                 // Came from SelectCategoriesView
+                                 self.rootPresentationMode.wrappedValue.dismiss()
+                             }
+                        }
+                              , secondaryButton: .destructive(Text("Discard")){
+                            // Came directly from RecentScreeningView
+                            if self.rootPresentationMode.wrappedValue == false {
+                                
+                                self.presentationMode.wrappedValue.dismiss()
+                            } else {
+                                // Came from SelectCategoriesView
+                                self.rootPresentationMode.wrappedValue.dismiss()
+                            }
+                        }
+                           
+                       )
                     }
                 }// end of toolbar item leading
                 ToolbarItem(placement: .navigationBarTrailing) {
