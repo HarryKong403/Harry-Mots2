@@ -322,6 +322,9 @@ struct QuestionView: View {
                             }
                             else {
                                 // what happens when no answer is selected
+                                model.numberOfWrongAnswers += 1
+                                
+                                
                             }
                             
                             self.moveNextQuestion()

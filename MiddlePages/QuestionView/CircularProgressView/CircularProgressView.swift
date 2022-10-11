@@ -22,17 +22,17 @@ struct CircularProgressView: View {
     var body: some View {
  
         ZStack {
-            if progress == 0.0 {
+           // if progress == 0.0 {
                 CircleView(circleStartPoint: 0.0, circleStopPoint: 1.0, circleStrokeColor: Color(.systemGray4))
-                    .overlay(
-                        Text(viewModel.getProgressText(progress: progress))
-                            .font(.system(size: 25, design:.rounded))
-                            .foregroundColor(Color(.systemBlue))
-                    )
-            }
-            else {
+                   // .overlay(
+                      //  Text(viewModel.getProgressText(progress: progress))
+                          //  .font(.system(size: 25, design:.rounded))
+                         //   .foregroundColor(Color(.systemBlue))
+                  //  )
+           // }
+          //  else {
                 //wrong answer
-                CircleView(circleStartPoint: CGFloat(model.getWrongAnswerRatio()), circleStopPoint: 1.0  , circleStrokeColor: .yellow)
+                CircleView(circleStartPoint: CGFloat(model.getCorrectAnswerRatio()), circleStopPoint: (model.getCorrectAnswerRatio() + model.getWrongAnswerRatio())  , circleStrokeColor: .yellow)
                 //correct answer
                 CircleView(circleStartPoint: 0.0, circleStopPoint: CGFloat(model.getCorrectAnswerRatio()), circleStrokeColor: .green)
                     .overlay(
@@ -40,7 +40,7 @@ struct CircularProgressView: View {
                             .font(.system(size: 25, design:.rounded))
                             .foregroundColor(Color(.systemBlue))
                     )
-            }
+          //  }
 
                NavigationLink(destination: CongratulationsPageView(), isActive: $viewModel.showCongratulationsPage) {
                     EmptyView()
