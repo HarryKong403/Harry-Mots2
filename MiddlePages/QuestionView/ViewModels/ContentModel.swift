@@ -17,6 +17,13 @@ class ContentModel: ObservableObject {
     
     @Published var currentModel: Model?
     var currentRowIndex = 0
+    var numberOfCorrectAnswers = 0
+    var numberOfWrongAnswers = 0
+    //screeing progress circle:
+    @Published  var totalNumberQuestions=40.00//change this to be from the actual data once we have the data reterival
+    @Published  var currentQuestionNumber=0.00
+    
+    //@Published var selectedAnswerIndex: Int?
     
  
     
@@ -94,6 +101,7 @@ class ContentModel: ObservableObject {
     func nextQuestion() {
         
         currentQuestionIndex += 1
+        currentQuestionNumber += 1
         findCurrentRow()
         
         if currentQuestionIndex < currentModel!.content.answers.count {
@@ -105,11 +113,32 @@ class ContentModel: ObservableObject {
             currentQuestion = currentModel?.content
         }
         
-        
-        
-        
+    }// end of func nextQuestion
+    
+    func getProgress() -> Double {
+        return (currentQuestionNumber / totalNumberQuestions)
     }
     
+    
+    func verifyTheSelectedAnswer(selectedAnswerIndex : Int) {
+        findCurrentRow()
+        if selectedAnswerIndex == currentModel!.content.correctIndex {
+            numberOfCorrectAnswers += 1
+            print(numberOfCorrectAnswers)
+        }
+        else{
+            numberOfWrongAnswers += 1
+            print("wrong \(numberOfWrongAnswers)")
+        }
+    }// end of verifyTheSelectedAnswer
+    
+    func getCorrectAnswerRatio() -> Double {
+        return Double(numberOfCorrectAnswers) / totalNumberQuestions
+    }
+    
+    func getWrongAnswerRatio() -> Double {
+        return Double(numberOfWrongAnswers) / totalNumberQuestions
+    }
     
 }
 

@@ -10,9 +10,14 @@ import SwiftUI
 
 // This view used to create the screening progress circle
 struct CircularProgressView: View {
-    var progress: Double
+    
     
     @StateObject var viewModel = CircularProgressViewModel()
+    @EnvironmentObject var model: ContentModel
+    var progress: Double{
+        return model.getProgress()
+    }
+    @State  var showCongratulationsPage = false
 
     var body: some View {
  
@@ -27,26 +32,30 @@ struct CircularProgressView: View {
             }
             else {
                 //wrong answer
-                CircleView(circleStartPoint: CGFloat(self.progress), circleStopPoint: 1.0 , circleStrokeColor: .yellow)
+                CircleView(circleStartPoint: CGFloat(model.getWrongAnswerRatio()), circleStopPoint: 1.0  , circleStrokeColor: .yellow)
                 //correct answer
-                CircleView(circleStartPoint: 0.0, circleStopPoint: CGFloat(self.progress), circleStrokeColor: .green)
+                CircleView(circleStartPoint: 0.0, circleStopPoint: CGFloat(model.getCorrectAnswerRatio()), circleStrokeColor: .green)
                     .overlay(
                         Text(viewModel.getProgressText(progress: progress))
                             .font(.system(size: 25, design:.rounded))
                             .foregroundColor(Color(.systemBlue))
                     )
             }
+
+               NavigationLink(destination: CongratulationsPageView(), isActive: $viewModel.showCongratulationsPage) {
+                    EmptyView()
+                }
+                .isDetailLink(false)
+                
+
             
-            NavigationLink(destination: CongratulationsPageView(), isActive: $viewModel.showCongratulationsPage) {
-                EmptyView()
-            }
-            .isDetailLink(false)
         }
         .frame(width: 80, height: 80)
         .padding()
         .onChange(of: progress) { newValue in
             viewModel.checkTestProgress(progress: progress)
         }
+
         
         
     }

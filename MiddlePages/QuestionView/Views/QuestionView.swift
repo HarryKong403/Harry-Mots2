@@ -45,9 +45,7 @@ struct QuestionView: View {
     @State private var isImagePickerDisplay = false
     @State var showingAttachedMedia=false
     
-    //screeing progress circle:
-    @State private var totalNumberQuestions=40.00//change this to be from the actual data once we have the data reterival
-    @State private var currentQouestionNumber=0.00
+
     
     //Timer:
     @State var timeCounter: Int = 0
@@ -93,6 +91,7 @@ struct QuestionView: View {
         }
         .isDetailLink(false)
         
+        
         if showScreenings {
             RecentScreeningView(showScreenings: $showScreenings)
         }
@@ -109,7 +108,8 @@ struct QuestionView: View {
                     VStack() {
                         
                         // screening progress circle
-                        CircularProgressView(progress: Double(currentQouestionNumber / totalNumberQuestions) )
+                        //CircularProgressView(progress: Double(currentQuestionNumber / totalNumberQuestions) )
+                        CircularProgressView()
                         .animation(.linear)
                         }//end of vstack 2
                     .padding(.top,25)
@@ -205,6 +205,7 @@ struct QuestionView: View {
                         Button {
                             // Zero Button so count as incorrect answer and move to the next
                            self.moveNextQuestion()
+                            model.numberOfWrongAnswers += 1
                         } label: {
                             qvButtonLabelImageView(imageName: "questionView_zero")
                         }
@@ -316,6 +317,13 @@ struct QuestionView: View {
                         
                         Button {
                             // Plus One Button so count as Correct answer and move to the next
+                            if selectedAnswerIndex != nil{
+                                model.verifyTheSelectedAnswer(selectedAnswerIndex: selectedAnswerIndex!)
+                            }
+                            else {
+                                // what happens when no answer is selected
+                            }
+                            
                             self.moveNextQuestion()
                             
                         } label: {
@@ -485,7 +493,6 @@ struct QuestionView: View {
         selectedImage=nil
         isImagePickerDisplay=false
         showingAttachedMedia=false
-        currentQouestionNumber=currentQouestionNumber+1
         timeCounter=0
         numberOfRepetation=0
         
