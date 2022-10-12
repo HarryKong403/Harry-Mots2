@@ -7,6 +7,7 @@
 
 import Foundation
 import SwiftUI
+import AVFoundation
 
 
 class ContentModel: ObservableObject {
@@ -32,6 +33,15 @@ class ContentModel: ObservableObject {
     let timer = Timer
         .publish(every: 1, on: .main, in: .common)
         .autoconnect()
+    
+    //text to speech for repeat button
+    @Published var numberOfRepetation = 0
+        // ** need to add code for the narative repeat once we have the sound data
+    //tts settings can be updated from settings
+    @Published var ttsPitchMultiplier : Float = 1.0
+    @Published var ttsRate : Float = 0.5
+    @Published var ttsVoice = "en-US"
+    @Published var ttsVolume : Float = 40
 
  
     
@@ -129,38 +139,54 @@ class ContentModel: ObservableObject {
         return (currentQuestionNumber / totalNumberQuestions)
     }
     
-    
+    //
     func verifyTheSelectedAnswer(selectedAnswerIndex : Int?) {
         findCurrentRow()
+        // one of the options is selected
         if selectedAnswerIndex != nil{
+            //correct option is selected
             if selectedAnswerIndex == currentModel!.content.correctIndex {
                 numberOfCorrectAnswers += 1
-                print(numberOfCorrectAnswers)
             }
         }
         else{
+            //wrong option selcted, no option selected
             numberOfWrongAnswers += 1
-            print("wrong \(numberOfWrongAnswers)")
         }
         
        
     }// end of verifyTheSelectedAnswer
     
+    // calculate the ratio of correct answers for the progress bar view
     func getCorrectAnswerRatio() -> Double {
         return Double(numberOfCorrectAnswers) / totalNumberQuestions
     }
     
+    // calculate the ratio of wrong answers for the progress bar view
     func getWrongAnswerRatio() -> Double {
         return Double(numberOfWrongAnswers) / totalNumberQuestions
     }
     
-    func endTest() {
+    //
+    func resetAnswerCount() {
         numberOfCorrectAnswers = 0
         numberOfWrongAnswers = 0
         currentQuestionNumber = 0.0
     }
     
-    
+    func textToSpeech(textToRead : String){
+        //set up tts
+        let speechSynthesizer  = AVSpeechSynthesizer()
+        let utterance = AVSpeechUtterance(string: textToRead)
+        utterance.pitchMultiplier = ttsPitchMultiplier
+        utterance.rate = ttsRate
+        utterance.voice = AVSpeechSynthesisVoice(language: ttsVoice)
+        utterance.volume = ttsVolume
+        
+        
+        //speak the text
+        speechSynthesizer.speak(utterance)
+    }
     
 }
 

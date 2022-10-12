@@ -45,10 +45,6 @@ struct QuestionView: View {
     @State private var isImagePickerDisplay = false
     @State var showingAttachedMedia=false
     
-    // Repeatetion:
-    @State private var numberOfRepetation = 0
-        // ** need to add code for the narative repeat once we have the sound data
-    
     //info and hint text view popup:
     @State var showingInfoPopover = false
     @State var showingHintPopover = false
@@ -66,9 +62,6 @@ struct QuestionView: View {
     //swipe actions
     @State private var dragOffset = CGSize.zero
     @State var dragStartLocation = 0.0
-    
-    //repeat button tts
-    @StateObject var questionviewViewModel = QuestionViewViewModel()
     
     //to pause the timer
     @State var timerStateRunning = true
@@ -209,11 +202,11 @@ struct QuestionView: View {
                         //Repeat button:  ( need to add play the naritive once we have the sound data)
                         Button {
                             // read the current question
-                            questionviewViewModel.textToSpeech(textToRead: model.currentModel!.question)
+                            model.textToSpeech(textToRead: model.currentModel!.question)
                             //questionviewViewModel.textToSpeech(textToRead: "Hello World")
                             //Update the number of repeatation
-                            numberOfRepetation+=1
-                            print("Number of repeataion:",numberOfRepetation)
+                            model.numberOfRepetation+=1
+                            print("Number of repeataion:",model.numberOfRepetation)
                         } label: {
                             qvButtonLabelImageView(imageName: "questionView_repeat")
                         }
@@ -431,7 +424,7 @@ struct QuestionView: View {
                         self.rootPresentationMode.wrappedValue.dismiss()
                     }
                     self.showScreenings = true
-                    model.endTest()
+                    model.resetAnswerCount()
                 } label : {
                     Text("Save & Exit")}
             }
@@ -439,7 +432,7 @@ struct QuestionView: View {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button{
                     self.showReport = true
-                    model.endTest()
+                    model.resetAnswerCount()
                 } label: {
                     Text("Report")
                 }
@@ -488,7 +481,7 @@ struct QuestionView: View {
         isImagePickerDisplay=false
         showingAttachedMedia=false
         model.timeCounter=0
-        numberOfRepetation=0
+        model.numberOfRepetation=0
         
     } //end of func moveNextQuestion
     
