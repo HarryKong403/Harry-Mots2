@@ -12,7 +12,7 @@ struct ChildProfile: View {
     // Added for integration with middle pages
     @Environment(\.rootPresentationMode) private var rootPresentationMode: Binding<RootPresentationMode>
     @Environment(\.presentationMode) var presentationMode: Binding<PresentationMode>
-    
+
     @Binding var show: Bool
     @EnvironmentObject var recentScreenings: RecentScreenings
     var ageLimitImage: String
@@ -338,8 +338,7 @@ struct ChildProfile: View {
                     
                 }//end of group 5
                 
-                NavigationLink(destination:  QuestionView(audioRecorder: AudioRecorder(), profileData: profileData)
-                    .environmentObject(ContentModel()), isActive: self.$showQuestions) {
+                NavigationLink(destination:  QuestionView(audioRecorder: AudioRecorder(), profileData: profileData), isActive: self.$showQuestions) {
                         EmptyView()
                     }
                     .isDetailLink(false)
@@ -392,7 +391,7 @@ struct ChildProfile: View {
                                  // Came from SelectCategoriesView
                                  self.rootPresentationMode.wrappedValue.dismiss()
                              }
-                        }
+                        }//end of primary button "Save"
                               , secondaryButton: .destructive(Text("Discard")){
                             // Came directly from RecentScreeningView
                             if self.rootPresentationMode.wrappedValue == false {
@@ -402,10 +401,10 @@ struct ChildProfile: View {
                                 // Came from SelectCategoriesView
                                 self.rootPresentationMode.wrappedValue.dismiss()
                             }
-                        }
+                        }// end of secondary button "discard"
                            
                        )
-                    }
+                    }// end of alert
                 }// end of toolbar item leading
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
@@ -414,7 +413,8 @@ struct ChildProfile: View {
                         }
                         
                         profileData.screeningStarted = true
-                        self.showQuestions.toggle()
+                        self.showQuestions = true
+                        //model.timerStart()
                         
                     } label: {
                         hasbeenAdded ? Text("Continue Screening") : Text("Start")

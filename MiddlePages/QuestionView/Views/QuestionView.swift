@@ -45,15 +45,6 @@ struct QuestionView: View {
     @State private var isImagePickerDisplay = false
     @State var showingAttachedMedia=false
     
-
-    
-    //Timer:
-    @State var timeCounter: Int = 0
-    var timerCountTo: Int = 60 //change this to be from the actual data once we have the data reterival
-    let timer = Timer
-        .publish(every: 1, on: .main, in: .common)
-        .autoconnect()
-    
     // Repeatetion:
     @State private var numberOfRepetation = 0
         // ** need to add code for the narative repeat once we have the sound data
@@ -125,8 +116,8 @@ struct QuestionView: View {
                       // Timer view:
                         ZStack{
                             TimerProgressTrack()
-                            TimerProgressBar(counter:self.timeCounter, countTo: self.timerCountTo)
-                            Clock(counter: self.timeCounter, countTo: self.timerCountTo)
+                            TimerProgressBar(counter:model.timeCounter, countTo: model.timerCountTo)
+                            Clock(counter: model.timeCounter, countTo: model.timerCountTo)
                                 }.padding(.top,25)
                 }// end of hstack 1
                 // Question text & Image
@@ -407,10 +398,13 @@ struct QuestionView: View {
             .navigationBarBackButtonHidden(true)
             
         }// end of scroll view
-        .onReceive(timer) { time in
+
+        .onReceive(model.timer) { time in
             guard self.isActive else {return}
-            if (self.timeCounter<self.timerCountTo) {
-                self.timeCounter += 1}
+            if (model.timeCounter<model.timerCountTo) {
+                model.timeCounter += 1
+                print(model.timeCounter)
+            }
             
         }
         
@@ -442,6 +436,7 @@ struct QuestionView: View {
                         self.rootPresentationMode.wrappedValue.dismiss()
                     }
                     self.showScreenings = true
+                    model.endTest()
                 } label : {
                     Text("Save & Exit")}
             }
@@ -449,6 +444,7 @@ struct QuestionView: View {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button{
                     self.showReport = true
+                    model.endTest()
                 } label: {
                     Text("Report")
                 }
@@ -496,7 +492,7 @@ struct QuestionView: View {
         selectedImage=nil
         isImagePickerDisplay=false
         showingAttachedMedia=false
-        timeCounter=0
+        model.timeCounter=0
         numberOfRepetation=0
         
     } //end of func moveNextQuestion

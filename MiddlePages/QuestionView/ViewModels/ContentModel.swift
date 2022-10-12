@@ -8,6 +8,7 @@
 import Foundation
 import SwiftUI
 
+
 class ContentModel: ObservableObject {
     
     @Published var models = [Model]()
@@ -25,6 +26,13 @@ class ContentModel: ObservableObject {
     
     //@Published var selectedAnswerIndex: Int?
     
+    //Timer:
+    @Published var timeCounter: Int = 0
+    var timerCountTo: Int = 60 //change this to be from the actual data once we have the data reterival
+    let timer = Timer
+        .publish(every: 1, on: .main, in: .common)
+        .autoconnect()
+
  
     
     init(){
@@ -94,6 +102,7 @@ class ContentModel: ObservableObject {
         if currentModel?.content.answers.count ?? 0 > 0 {
             currentQuestion = currentModel?.content
         }
+
         
     }
     
@@ -112,6 +121,7 @@ class ContentModel: ObservableObject {
             currentQuestionIndex = 0
             currentQuestion = currentModel?.content
         }
+        
         
     }// end of func nextQuestion
     
@@ -139,6 +149,14 @@ class ContentModel: ObservableObject {
     func getWrongAnswerRatio() -> Double {
         return Double(numberOfWrongAnswers) / totalNumberQuestions
     }
+    
+    func endTest() {
+        numberOfCorrectAnswers = 0
+        numberOfWrongAnswers = 0
+        currentQuestionNumber = 0.0
+    }
+    
+    
     
 }
 

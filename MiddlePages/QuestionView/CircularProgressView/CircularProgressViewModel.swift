@@ -19,7 +19,7 @@ class CircularProgressViewModel : ObservableObject{
     
     func checkTestProgress(progress : Double){
         print(progress)
-        if progress == 1.0 {
+        if progress >= 1.0 {
             showCongratulationsPage = true
         }
     }

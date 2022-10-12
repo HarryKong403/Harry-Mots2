@@ -11,9 +11,12 @@ import SwiftUI
 struct MiddlePagesApp: App {
     @AppStorage(AppUserDefaultsKeys.onboarding) var shouldPresentOnboarding = true
     
+    @StateObject var contentModel = ContentModel()
+    
     var body: some Scene {
         WindowGroup {
             HomePage()
+                .environmentObject(contentModel)
             .fullScreenCover(isPresented: $shouldPresentOnboarding, onDismiss: nil) {
               OnboardingView()
                 .onSkip {
