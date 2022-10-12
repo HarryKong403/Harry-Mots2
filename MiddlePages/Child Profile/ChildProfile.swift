@@ -344,32 +344,14 @@ struct ChildProfile: View {
                     .isDetailLink(false)
                 
                 
-                
-                
             }// end of form
             .navigationTitle("Child Profile").navigationViewStyle(StackNavigationViewStyle())
             .navigationBarBackButtonHidden(true)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
                     Button {
-                       /* if !hasbeenAdded {
-                            recentScreenings.createNewScreening(profileData: profileData)
-                        }
-                        
-                        // Came directly from RecentScreeningView
-                        if self.rootPresentationMode.wrappedValue == false {
-                            // Make RecentScreeningsView update to reflect any changes to the profile page by changing recentScreenings
-                            recentScreenings.validateChildScreenings()
-                            recentScreenings.curProfile = profileData
-                            
-                            self.presentationMode.wrappedValue.dismiss()
-                        } else {
-                            // Came from SelectCategoriesView
-                            self.rootPresentationMode.wrappedValue.dismiss()
-                        }
-                        */
+                        //show prompt to save the profile
                         self.showBackButtonAlert = true
-                        
                     } label : {
                         Text("Back")
                     }

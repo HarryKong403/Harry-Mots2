@@ -154,16 +154,18 @@ struct QuestionView: View {
                                 if offset.width > 100 && dragStartLocation < 200.0 {
                                     //swipe right - skip question
                                     // Same as Zero button: ( need to add incorret to the report)
+                                    model.numberOfWrongAnswers += 1
                                     self.moveNextQuestion()
                                 }
                                 else if offset.width < 100 && dragStartLocation > 824.0 {
                                     //swipe left - next question
                                     //Same as Plus One Button so count as Correct answer and move to the next
+                                    model.verifyTheSelectedAnswer(selectedAnswerIndex: selectedAnswerIndex!)
                                     self.moveNextQuestion()
                                 }
                                 else {
+                                    //reset
                                     offset = .zero
-                                    
                                 }}
                                 )// end of gesture
                     // end of Question text & Image
@@ -307,19 +309,9 @@ struct QuestionView: View {
                        
                         
                         Button {
-                            // Plus One Button so count as Correct answer and move to the next
-                            if selectedAnswerIndex != nil{
-                                model.verifyTheSelectedAnswer(selectedAnswerIndex: selectedAnswerIndex!)
-                            }
-                            else {
-                                // what happens when no answer is selected
-                                model.numberOfWrongAnswers += 1
-                                
-                                
-                            }
-                            
+                            // Plus One Button : check if Correct answer and move to the next
+                            model.verifyTheSelectedAnswer(selectedAnswerIndex: selectedAnswerIndex!)
                             self.moveNextQuestion()
-                            
                         } label: {
                             qvButtonLabelImageView(imageName: "questionView_plus_one")
                         }

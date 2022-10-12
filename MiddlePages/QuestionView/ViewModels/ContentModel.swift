@@ -130,16 +130,20 @@ class ContentModel: ObservableObject {
     }
     
     
-    func verifyTheSelectedAnswer(selectedAnswerIndex : Int) {
+    func verifyTheSelectedAnswer(selectedAnswerIndex : Int?) {
         findCurrentRow()
-        if selectedAnswerIndex == currentModel!.content.correctIndex {
-            numberOfCorrectAnswers += 1
-            print(numberOfCorrectAnswers)
+        if selectedAnswerIndex != nil{
+            if selectedAnswerIndex == currentModel!.content.correctIndex {
+                numberOfCorrectAnswers += 1
+                print(numberOfCorrectAnswers)
+            }
         }
         else{
             numberOfWrongAnswers += 1
             print("wrong \(numberOfWrongAnswers)")
         }
+        
+       
     }// end of verifyTheSelectedAnswer
     
     func getCorrectAnswerRatio() -> Double {
