@@ -64,11 +64,14 @@ struct QuestionView: View {
     @State private var showScreenings = false
     
     //swipe actions
-    @State private var offset = CGSize.zero
+    @State private var dragOffset = CGSize.zero
     @State var dragStartLocation = 0.0
     
     //repeat button tts
     @StateObject var questionviewViewModel = QuestionViewViewModel()
+    
+    //to pause the timer
+    @State var timerStateRunning = true
     
     
     var body: some View {
@@ -144,20 +147,20 @@ struct QuestionView: View {
                     .background(Color.white.opacity(0.0001))
                     .gesture(
                         DragGesture()
-                            .onChanged { gesture in
+                            .onChanged { dragGesture in
                                 //offset width to identify if right or left swipe
-                                offset = gesture.translation
+                                dragOffset = dragGesture.translation
                                 // to know location of swipe action
-                                dragStartLocation = gesture.startLocation.x
+                                dragStartLocation = dragGesture.startLocation.x
                             }
                             .onEnded { _ in
-                                if offset.width > 100 && dragStartLocation < 200.0 {
+                                if dragOffset.width > 100 && dragStartLocation < 200.0 {
                                     //swipe right - skip question
                                     // Same as Zero button: ( need to add incorret to the report)
                                     model.numberOfWrongAnswers += 1
                                     self.moveNextQuestion()
                                 }
-                                else if offset.width < 100 && dragStartLocation > 824.0 {
+                                else if dragOffset.width < 100 && dragStartLocation > 824.0 {
                                     //swipe left - next question
                                     //Same as Plus One Button so count as Correct answer and move to the next
                                     model.verifyTheSelectedAnswer(selectedAnswerIndex: selectedAnswerIndex!)
@@ -165,7 +168,7 @@ struct QuestionView: View {
                                 }
                                 else {
                                     //reset
-                                    offset = .zero
+                                    dragOffset = .zero
                                 }}
                                 )// end of gesture
                     // end of Question text & Image
@@ -236,7 +239,7 @@ struct QuestionView: View {
                         Button {
                             //connect it to the child profile view once done
                             self.showProfileView = true
-                            
+                            self.timerStateRunning = false
                         } label: {
                             qvButtonLabelImageView(imageName: "questionView_profile")
                         }
@@ -310,7 +313,7 @@ struct QuestionView: View {
                         
                         Button {
                             // Plus One Button : check if Correct answer and move to the next
-                            model.verifyTheSelectedAnswer(selectedAnswerIndex: selectedAnswerIndex!)
+                            model.verifyTheSelectedAnswer(selectedAnswerIndex: selectedAnswerIndex)
                             self.moveNextQuestion()
                         } label: {
                             qvButtonLabelImageView(imageName: "questionView_plus_one")
@@ -393,9 +396,9 @@ struct QuestionView: View {
 
         .onReceive(model.timer) { time in
             guard self.isActive else {return}
-            if (model.timeCounter<model.timerCountTo) {
-                model.timeCounter += 1
-                print(model.timeCounter)
+            if (model.timeCounter<model.timerCountTo) && timerStateRunning {
+                    model.timeCounter += 1
+                
             }
             
         }
