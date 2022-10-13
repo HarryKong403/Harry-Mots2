@@ -155,8 +155,7 @@ struct QuestionView: View {
                                 }
                                 else if dragOffset.width < 100 && dragStartLocation > 824.0 {
                                     //swipe left - next question
-                                    //Same as Plus One Button so count as Correct answer and move to the next
-                                    model.verifyTheSelectedAnswer(selectedAnswerIndex: selectedAnswerIndex!)
+                                    model.numberOfCorrectAnswers += 1
                                     self.moveNextQuestion()
                                 }
                                 else {
@@ -305,8 +304,8 @@ struct QuestionView: View {
                        
                         
                         Button {
-                            // Plus One Button : check if Correct answer and move to the next
-                            model.verifyTheSelectedAnswer(selectedAnswerIndex: selectedAnswerIndex)
+                            // Plus One Button : correct answer
+                            model.numberOfCorrectAnswers += 1
                             self.moveNextQuestion()
                         } label: {
                             qvButtonLabelImageView(imageName: "questionView_plus_one")
@@ -326,7 +325,7 @@ struct QuestionView: View {
                     
                     //show attached media(phott or video)
                     Button {
-                        print("there is video/photot to show")
+                        print("there is video/photo to show")
                         self.showingAttachedMedia=true
                                     
                     }

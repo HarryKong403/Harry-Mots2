@@ -138,24 +138,7 @@ class ContentModel: ObservableObject {
     func getProgress() -> Double {
         return (currentQuestionNumber / totalNumberQuestions)
     }
-    
-    //
-    func verifyTheSelectedAnswer(selectedAnswerIndex : Int?) {
-        findCurrentRow()
-        // one of the options is selected
-        if selectedAnswerIndex != nil{
-            //correct option is selected
-            if selectedAnswerIndex == currentModel!.content.correctIndex {
-                numberOfCorrectAnswers += 1
-            }
-        }
-        else{
-            //wrong option selcted, no option selected
-            numberOfWrongAnswers += 1
-        }
-        
-       
-    }// end of verifyTheSelectedAnswer
+
     
     // calculate the ratio of correct answers for the progress bar view
     func getCorrectAnswerRatio() -> Double {
@@ -174,6 +157,7 @@ class ContentModel: ObservableObject {
         currentQuestionNumber = 0.0
     }
     
+    //to read out the current question
     func textToSpeech(textToRead : String){
         //set up tts
         let speechSynthesizer  = AVSpeechSynthesizer()

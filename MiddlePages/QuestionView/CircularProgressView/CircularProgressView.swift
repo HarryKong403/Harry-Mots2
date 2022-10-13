@@ -17,20 +17,11 @@ struct CircularProgressView: View {
     var progress: Double{
         return model.getProgress()
     }
-    @State  var showCongratulationsPage = false
 
     var body: some View {
  
         ZStack {
-           // if progress == 0.0 {
                 CircleView(circleStartPoint: 0.0, circleStopPoint: 1.0, circleStrokeColor: Color(.systemGray4))
-                   // .overlay(
-                      //  Text(viewModel.getProgressText(progress: progress))
-                          //  .font(.system(size: 25, design:.rounded))
-                         //   .foregroundColor(Color(.systemBlue))
-                  //  )
-           // }
-          //  else {
                 //wrong answer
                 CircleView(circleStartPoint: CGFloat(model.getCorrectAnswerRatio()), circleStopPoint: (model.getCorrectAnswerRatio() + model.getWrongAnswerRatio())  , circleStrokeColor: .yellow)
                 //correct answer
@@ -40,15 +31,11 @@ struct CircularProgressView: View {
                             .font(.system(size: 25, design:.rounded))
                             .foregroundColor(Color(.systemBlue))
                     )
-          //  }
-
-               NavigationLink(destination: CongratulationsPageView(), isActive: $viewModel.showCongratulationsPage) {
-                    EmptyView()
-                }
-                .isDetailLink(false)
-                
-
             
+            //congratulations page 
+            NavigationLink(destination: CongratulationsPageView(), isActive: $viewModel.showCongratulationsPage) {EmptyView()}
+                .isDetailLink(false)
+    
         }
         .frame(width: 80, height: 80)
         .padding()
