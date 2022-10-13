@@ -291,7 +291,8 @@ struct QuestionView: View {
                         // Hint Button
                         Button {
                             self.showingHintPopover=true
-                            
+                            //track if hint was used
+                            model.hintPopoverShown = true
                         } label: {
                             qvButtonLabelImageView(imageName: "questionView_lightbulb")
                         }.popover(isPresented: $showingHintPopover){
@@ -481,6 +482,7 @@ struct QuestionView: View {
         showingAttachedMedia=false
         model.timeCounter=0
         model.numberOfRepetation=0
+        model.hintPopoverShown = false
         
     } //end of func moveNextQuestion
     

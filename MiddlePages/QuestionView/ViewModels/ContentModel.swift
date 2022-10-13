@@ -43,7 +43,8 @@ class ContentModel: ObservableObject {
     @Published var ttsVoice = "en-US"
     @Published var ttsVolume : Float = 40
 
- 
+    // Hint
+    @Published var hintPopoverShown = false
     
     init(){
         
