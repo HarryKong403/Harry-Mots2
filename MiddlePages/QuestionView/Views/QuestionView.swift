@@ -34,8 +34,7 @@ struct QuestionView: View {
     //playing audio record:
     @ObservedObject var audioPlayer = AudioPlayer()
     
-    //playing controls:
-    @State var audioAvilable = false    // if there is an audio, enable the play button
+    //playing controls:  
     @State var vedioAvilable = false    // if there is a vedio, enable the play button
     @State var vedioPlaying=false       //there is a vedio playing in the screen
     
@@ -269,7 +268,7 @@ struct QuestionView: View {
                         if audioRecorder.recording == false {
                             Button {
                                 print("--start reco")
-                                self.audioAvilable=false
+                                model.audioAvilable=false
                                 let audioName=String(model.currentModel?.id ?? -1)
                                 self.audioRecorder.startRecording(fileName: audioName)
                             } label: {
@@ -280,7 +279,7 @@ struct QuestionView: View {
                             Button {
                                 print("---stop reco")
                                 self.audioRecorder.stopRecording()
-                                self.audioAvilable=true
+                                model.audioAvilable=true
                             
                             } label: {
                                 qvButtonLabelImageView(imageName: "questionView_micFilled")
@@ -374,8 +373,8 @@ struct QuestionView: View {
                                 qvButtonLabelImageView(imageName: "questionView_playCircleFilled")
                             }
                             //  button is disabled when no audio available
-                            .disabled(audioAvilable==false)
-                            .opacity(audioAvilable ? 1 : 0.3)
+                            .disabled(model.audioAvilable==false)
+                            .opacity(model.audioAvilable ? 1 : 0.3)
                         }
                     
                     }// end of playing controls button
@@ -473,7 +472,7 @@ struct QuestionView: View {
         noteText = ""
         audioPlayer.isPlaying=false
         vedioPlaying=false
-        audioAvilable=false
+        model.audioAvilable=false
         vedioAvilable=false
         audioRecorder.recording=false
         audioPlayer.isPlaying=false

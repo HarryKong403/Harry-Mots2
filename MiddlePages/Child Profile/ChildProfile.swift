@@ -21,6 +21,8 @@ struct ChildProfile: View {
     var mode: EditMode
     @ObservedObject var profileData: ChildProfileViewModel
     
+    @StateObject var audioRecorder = AudioRecorder()
+    
     @State var showQuestions = false
     
     var disabled : Bool {
@@ -338,7 +340,7 @@ struct ChildProfile: View {
                     
                 }//end of group 5
                 
-                NavigationLink(destination:  QuestionView(audioRecorder: AudioRecorder(), profileData: profileData), isActive: self.$showQuestions) {
+                NavigationLink(destination:  QuestionView(audioRecorder: audioRecorder, profileData: profileData), isActive: self.$showQuestions) {
                         EmptyView()
                     }
                     .isDetailLink(false)

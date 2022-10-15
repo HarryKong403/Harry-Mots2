@@ -46,6 +46,9 @@ class ContentModel: ObservableObject {
     // Hint
     @Published var hintPopoverShown = false
     
+    //Audio Recorder
+    @Published var audioAvilable = false // if there is an audio, enable the play button
+    
     init(){
         
         getLocalData()
