@@ -17,12 +17,12 @@ struct TimerProgressBar: View {
     var body: some View {
         Circle()
             .fill(Color.clear)
-            .frame(width: 90, height: 90)
+            .frame(width: 80, height: 80)
             .overlay(
                 Circle().trim(from:0, to: progress())
                     .stroke(
                         style: StrokeStyle(
-                            lineWidth: 10,
+                            lineWidth: 8,
                             lineCap: .round,
                             lineJoin:.round
                         )
@@ -49,9 +49,9 @@ struct TimerProgressTrack: View {
     var body: some View {
         Circle()
             .fill(Color.clear)
-            .frame(width: 90, height: 90)
+            .frame(width: 80, height: 80)
             .overlay(
-                Circle().stroke(Color(.systemGray4), lineWidth: 10)
+                Circle().stroke(Color(.systemGray4), lineWidth: 8)
         )
     }
 }
@@ -62,7 +62,7 @@ struct Clock: View {
     var body: some View {
         VStack {
             Text(counterToMinutes())
-                .font(.system(size: 30, design:.rounded))
+                .font(.system(size: 25, design:.rounded))
                 .foregroundColor(Color(.systemBlue))
         }
     }

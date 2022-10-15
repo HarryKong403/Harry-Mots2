@@ -7,6 +7,8 @@
 
 import Foundation
 import SwiftUI
+import AVFoundation
+
 
 class ContentModel: ObservableObject {
     
@@ -17,8 +19,35 @@ class ContentModel: ObservableObject {
     
     @Published var currentModel: Model?
     var currentRowIndex = 0
+    var numberOfCorrectAnswers = 0
+    var numberOfWrongAnswers = 0
+    //screeing progress circle:
+    @Published  var totalNumberQuestions=40.00//change this to be from the actual data once we have the data reterival
+    @Published  var currentQuestionNumber=0.00
     
- 
+    //@Published var selectedAnswerIndex: Int?
+    
+    //Timer:
+    @Published var timeCounter: Int = 0
+    var timerCountTo: Int = 60 //change this to be from the actual data once we have the data reterival
+    let timer = Timer
+        .publish(every: 1, on: .main, in: .common)
+        .autoconnect()
+    
+    //text to speech for repeat button
+    @Published var numberOfRepetation = 0
+        // ** need to add code for the narative repeat once we have the sound data
+    //tts settings can be updated from settings
+    @Published var ttsPitchMultiplier : Float = 1.0
+    @Published var ttsRate : Float = 0.5
+    @Published var ttsVoice = "en-US"
+    @Published var ttsVolume : Float = 40
+
+    // Hint
+    @Published var hintPopoverShown = false
+    
+    //Audio Recorder
+    @Published var audioAvilable = false // if there is an audio, enable the play button
     
     init(){
         
@@ -87,6 +116,7 @@ class ContentModel: ObservableObject {
         if currentModel?.content.answers.count ?? 0 > 0 {
             currentQuestion = currentModel?.content
         }
+
         
     }
     
@@ -94,6 +124,7 @@ class ContentModel: ObservableObject {
     func nextQuestion() {
         
         currentQuestionIndex += 1
+        currentQuestionNumber += 1
         findCurrentRow()
         
         if currentQuestionIndex < currentModel!.content.answers.count {
@@ -106,10 +137,44 @@ class ContentModel: ObservableObject {
         }
         
         
-        
-        
+    }// end of func nextQuestion
+    
+    func getProgress() -> Double {
+        return (currentQuestionNumber / totalNumberQuestions)
+    }
+
+    
+    // calculate the ratio of correct answers for the progress bar view
+    func getCorrectAnswerRatio() -> Double {
+        return Double(numberOfCorrectAnswers) / totalNumberQuestions
     }
     
+    // calculate the ratio of wrong answers for the progress bar view
+    func getWrongAnswerRatio() -> Double {
+        return Double(numberOfWrongAnswers) / totalNumberQuestions
+    }
+    
+    //
+    func resetAnswerCount() {
+        numberOfCorrectAnswers = 0
+        numberOfWrongAnswers = 0
+        currentQuestionNumber = 0.0
+    }
+    
+    //to read out the current question
+    func textToSpeech(textToRead : String){
+        //set up tts
+        let speechSynthesizer  = AVSpeechSynthesizer()
+        let utterance = AVSpeechUtterance(string: textToRead)
+        utterance.pitchMultiplier = ttsPitchMultiplier
+        utterance.rate = ttsRate
+        utterance.voice = AVSpeechSynthesisVoice(language: ttsVoice)
+        utterance.volume = ttsVolume
+        
+        
+        //speak the text
+        speechSynthesizer.speak(utterance)
+    }
     
 }
 
