@@ -352,8 +352,14 @@ struct ChildProfile: View {
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
                     Button {
-                        //show prompt to save the profile
-                        self.showBackButtonAlert = true
+                        if !hasbeenAdded{
+                            //show prompt to save the profile
+                            self.showBackButtonAlert = true
+                        }
+                        else {
+                            dismissCurrentView()
+                        }
+                        
                     } label : {
                         Text("Back")
                     }
@@ -377,14 +383,7 @@ struct ChildProfile: View {
                              }
                         }//end of primary button "Save"
                               , secondaryButton: .destructive(Text("Discard")){
-                            // Came directly from RecentScreeningView
-                            if self.rootPresentationMode.wrappedValue == false {
-                                
-                                self.presentationMode.wrappedValue.dismiss()
-                            } else {
-                                // Came from SelectCategoriesView
-                                self.rootPresentationMode.wrappedValue.dismiss()
-                            }
+                            dismissCurrentView()
                         }// end of secondary button "discard"
                            
                        )
@@ -445,6 +444,18 @@ struct ChildProfile: View {
             
         }
     }
+    
+    func dismissCurrentView(){
+        // Came directly from RecentScreeningView
+        if self.rootPresentationMode.wrappedValue == false {
+            
+            self.presentationMode.wrappedValue.dismiss()
+        } else {
+            // Came from SelectCategoriesView
+            self.rootPresentationMode.wrappedValue.dismiss()
+        }
+    }
+    
 } // end of view
 
 //struct ChildProfile_Previews: PreviewProvider {
