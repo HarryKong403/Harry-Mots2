@@ -34,6 +34,7 @@ struct RecentScreeningRow: View {
                     Text("Date of Birth: " + dateFormatter.string(from: screening.info.Birthdate))
                     Text("Screening Date: " + dateFormatter.string(from: screening.info.Screendate))
                     Text("Student Age: \(screening.info.ageInterval)")
+                    // this is a test
                 }
                     .padding()
                 Text("Score: 75%")
