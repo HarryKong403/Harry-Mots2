@@ -62,8 +62,6 @@ struct QuestionView: View {
     @State private var dragOffset = CGSize.zero
     @State var dragStartLocation = 0.0
     
-    //to pause the timer
-    @State var timerStateRunning = true
     
     
     var body: some View {
@@ -230,7 +228,7 @@ struct QuestionView: View {
                         Button {
                             //connect it to the child profile view once done
                             self.showProfileView = true
-                            self.timerStateRunning = false
+                            model.timerStateRunning = false
                         } label: {
                             qvButtonLabelImageView(imageName: "questionView_profile")
                         }
@@ -388,7 +386,7 @@ struct QuestionView: View {
 
         .onReceive(model.timer) { time in
             guard self.isActive else {return}
-            if (model.timeCounter<model.timerCountTo) && timerStateRunning {
+            if (model.timeCounter<model.timerCountTo) && model.timerStateRunning {
                     model.timeCounter += 1
                 
             }

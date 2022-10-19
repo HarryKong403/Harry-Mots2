@@ -34,6 +34,9 @@ class ContentModel: ObservableObject {
         .publish(every: 1, on: .main, in: .common)
         .autoconnect()
     
+    //to pause the timer
+    @Published var timerStateRunning = true
+    
     //text to speech for repeat button
     @Published var numberOfRepetation = 0
         // ** need to add code for the narative repeat once we have the sound data
@@ -48,6 +51,7 @@ class ContentModel: ObservableObject {
     
     //Audio Recorder
     @Published var audioAvilable = false // if there is an audio, enable the play button
+    
     
     init(){
         
@@ -174,6 +178,16 @@ class ContentModel: ObservableObject {
         
         //speak the text
         speechSynthesizer.speak(utterance)
+    }
+    
+    func resetQuizProgress(){
+        numberOfCorrectAnswers = 0
+        numberOfWrongAnswers = 0
+        currentQuestionNumber = 0.0
+        timeCounter = 0
+        timerStateRunning = true
+        hintPopoverShown = false
+        
     }
     
 }

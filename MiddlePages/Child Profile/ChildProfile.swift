@@ -15,6 +15,7 @@ struct ChildProfile: View {
 
     @Binding var show: Bool
     @EnvironmentObject var recentScreenings: RecentScreenings
+    @EnvironmentObject var model: ContentModel
     var ageLimitImage: String
     var timeLimitImage: String
     var hasbeenAdded = false
@@ -355,6 +356,7 @@ struct ChildProfile: View {
                         if !hasbeenAdded{
                             //show prompt to save the profile
                             self.showBackButtonAlert = true
+                            //model.timeCounter = 0
                         }
                         else {
                             dismissCurrentView()
@@ -397,7 +399,9 @@ struct ChildProfile: View {
                         
                         profileData.screeningStarted = true
                         self.showQuestions = true
-                        //model.timerStart()
+                        model.timerStateRunning = true
+                        model.timeCounter=0
+                        model.resetAnswerCount()
                         
                     } label: {
                         hasbeenAdded ? Text("Continue Screening") : Text("Start")
