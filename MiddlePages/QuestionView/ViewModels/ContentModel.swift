@@ -25,7 +25,9 @@ class ContentModel: ObservableObject {
     @Published  var totalNumberQuestions=40.00//change this to be from the actual data once we have the data reterival
     @Published  var currentQuestionNumber=0.00
     
-    //@Published var selectedAnswerIndex: Int?
+    @Published var selectedAnswerIndex: Int?
+    @Published var noteText:String = ""
+    @Published var selectedImage: UIImage?
     
     //Timer:
     @Published var timeCounter: Int = 0
@@ -181,12 +183,13 @@ class ContentModel: ObservableObject {
     }
     
     func resetQuizProgress(){
-        numberOfCorrectAnswers = 0
-        numberOfWrongAnswers = 0
-        currentQuestionNumber = 0.0
         timeCounter = 0
         timerStateRunning = true
         hintPopoverShown = false
+        audioAvilable = false
+        selectedAnswerIndex = nil
+        noteText = ""
+        selectedImage=nil
         
     }
     

@@ -52,19 +52,23 @@ class AudioPlayer: NSObject, ObservableObject, AVAudioPlayerDelegate {
     
     func stopPlayback() {
             audioPlayer.stop()
-            isPlaying = false
+        resetAudioPlayer()
         }
     
     func pausPlayback(){
         audioPlayer.pause()
         //Need more work to be working correctly
-        isPlaying=false
+        resetAudioPlayer()
     }
     
     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
             if flag {
-                isPlaying = false
+                resetAudioPlayer()
             }
         }
+    
+    func resetAudioPlayer() {
+        isPlaying = false
+    }
     
 }

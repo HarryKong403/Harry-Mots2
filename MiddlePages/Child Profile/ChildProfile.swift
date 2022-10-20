@@ -23,6 +23,7 @@ struct ChildProfile: View {
     @ObservedObject var profileData: ChildProfileViewModel
     
     @StateObject var audioRecorder = AudioRecorder()
+    @StateObject var audioPlayer = AudioPlayer()
     
     @State var showQuestions = false
     
@@ -341,7 +342,7 @@ struct ChildProfile: View {
                     
                 }//end of group 5
                 
-                NavigationLink(destination:  QuestionView(audioRecorder: audioRecorder, profileData: profileData), isActive: self.$showQuestions) {
+                NavigationLink(destination:  QuestionView(audioRecorder: audioRecorder, audioPlayer: audioPlayer, profileData: profileData), isActive: self.$showQuestions) {
                         EmptyView()
                     }
                     .isDetailLink(false)
@@ -394,14 +395,17 @@ struct ChildProfile: View {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
                         if !hasbeenAdded {
-                            recentScreenings.createNewScreening(profileData: profileData)
+                            recentScreenings.createNewScreening(profileData: profileData) 
+                            model.resetAnswerCount()
+                            model.resetQuizProgress()
+                            audioRecorder.resetAudioRecorder()
+                            audioPlayer.resetAudioPlayer()
                         }
                         
                         profileData.screeningStarted = true
                         self.showQuestions = true
-                        model.timerStateRunning = true
-                        model.timeCounter=0
-                        model.resetAnswerCount()
+                        
+                        
                         
                     } label: {
                         hasbeenAdded ? Text("Continue Screening") : Text("Start")

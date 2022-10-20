@@ -60,10 +60,14 @@ class AudioRecorder: ObservableObject {
     
     func stopRecording() {
             audioRecorder.stop()
-            recording = false
+            resetAudioRecorder()
             
             
         }
+    
+    func resetAudioRecorder() {
+        recording = false
+    }
     
    
 
