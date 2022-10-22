@@ -18,15 +18,16 @@ struct HomePage: View {
 
     @State var showScreenings = false
     @State var showInfo = false
+    @State var showButtonsView = false
     
     var images : [String] = ["Beppe", "animation1", "animation2","animation3","animation4","animation5","animation6","animation7","animation8","animation9","animation10","animation11","animation12","animation13","animation14","animation15","Beppe-1"]
 
     var body: some View {
+//        NavigationView {
         if showScreenings {
             RecentScreeningView(showScreenings: $showScreenings)
-//        } else if showInfo {
-//          InformationTabView(showInfo: $showInfo)
-//            TutorialMenuView(showTutorial: $showTutorial)
+        } else if showButtonsView {
+            ButtonsView()
         } else {
             ZStack {
                 Image("BckgImageSvg-2")
@@ -39,6 +40,7 @@ struct HomePage: View {
                     Spacer()
                     HStack {
                         Button(action: {
+                            self.showButtonsView.toggle()
                         }, label: {
                             Image("setting")
                             .resizable()
