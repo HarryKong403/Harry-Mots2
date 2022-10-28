@@ -25,14 +25,17 @@ class ContentModel: ObservableObject {
     @Published  var totalNumberQuestions=40.00//change this to be from the actual data once we have the data reterival
     @Published  var currentQuestionNumber=0.00
     
-    //@Published var selectedAnswerIndex: Int?
+    @Published var selectedAnswerIndex: Int?
+    @Published var noteText:String = ""
+    @Published var selectedImage: UIImage?
     
     //Timer:
     @Published var timeCounter: Int = 0
     var timerCountTo: Int = 60 //change this to be from the actual data once we have the data reterival
     let timer = Timer
-        .publish(every: 1, on: .main, in: .common)
+        .publish(every: 1.0, on: .main, in: .common)
         .autoconnect()
+    
     
     //text to speech for repeat button
     @Published var numberOfRepetation = 0
@@ -48,6 +51,7 @@ class ContentModel: ObservableObject {
     
     //Audio Recorder
     @Published var audioAvilable = false // if there is an audio, enable the play button
+    
     
     init(){
         
@@ -174,6 +178,16 @@ class ContentModel: ObservableObject {
         
         //speak the text
         speechSynthesizer.speak(utterance)
+    }
+    
+    func resetQuizProgress(){
+        timeCounter = 0
+        hintPopoverShown = false
+        audioAvilable = false
+        selectedAnswerIndex = nil
+        noteText = ""
+        selectedImage=nil
+        
     }
     
 }

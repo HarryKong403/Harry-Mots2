@@ -358,6 +358,8 @@
 			dependencies = (
 			);
 			name = MiddlePages;
+			packageProductDependencies = (
+			);
 			productName = MiddlePages;
 			productReference = 3A7A88CC2703FAAF0001161E /* MiddlePages.app */;
 			productType = "com.apple.product-type.application";
@@ -385,6 +387,8 @@
 				Base,
 			);
 			mainGroup = 3A7A88C32703FAAF0001161E;
+			packageReferences = (
+			);
 			productRefGroup = 3A7A88CD2703FAAF0001161E /* Products */;
 			projectDirPath = "";
 			projectRoot = "";

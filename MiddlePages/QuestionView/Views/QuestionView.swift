@@ -18,21 +18,21 @@ struct QuestionView: View {
     @EnvironmentObject var recentScreenings: RecentScreenings // to show recent screening
     
     //from previous version:
-    @State var submitted = false
-    @State var selectedAnswerIndex: Int?
-    @State var numCorrect = 0
+    //@State var submitted = false
+    //@State var selectedAnswerIndex: Int?
+   // @State var numCorrect = 0
     @State private var isActive = true
     
     //Note popover:
     @State var showingNotesPopover = false  //change once user press the note button
-    @State private var noteText:String = "" // this should be added to the answers report
+    //@State private var noteText:String = "" // this should be added to the answers report
     
     // recording:
     @ObservedObject var audioRecorder: AudioRecorder
     
     
     //playing audio record:
-    @ObservedObject var audioPlayer = AudioPlayer()
+    @ObservedObject var audioPlayer : AudioPlayer
     
     //playing controls:  
     @State var vedioAvilable = false    // if there is a vedio, enable the play button
@@ -40,7 +40,7 @@ struct QuestionView: View {
     
     // Attach Photo or viedo :
     @State private var sourceType: UIImagePickerController.SourceType = .photoLibrary //  change if want tht option for camera to .camera, now only chose from the library
-    @State private var selectedImage: UIImage?
+    //@State private var selectedImage: UIImage?
     @State private var isImagePickerDisplay = false
     @State var showingAttachedMedia=false
     
@@ -62,8 +62,7 @@ struct QuestionView: View {
     @State private var dragOffset = CGSize.zero
     @State var dragStartLocation = 0.0
     
-    //to pause the timer
-    @State var timerStateRunning = true
+    
     
     
     var body: some View {
@@ -170,10 +169,10 @@ struct QuestionView: View {
                     ForEach(0..<model.currentQuestion!.answers.count){ index in
                             
                         Button {
-                              selectedAnswerIndex = index
+                            model.selectedAnswerIndex = index
                           } label: {
                               ZStack{
-                                  RectangleCard(color: index == selectedAnswerIndex ? .gray : .white)
+                                  RectangleCard(color: index == model.selectedAnswerIndex ? .gray : .white)
                                   Text(model.currentQuestion!.answers[index])
                                    .padding()
                                    .font(.title)
@@ -222,7 +221,7 @@ struct QuestionView: View {
                         } label: {
                             qvButtonLabelImageView(imageName: "questionView_videoBubble")
                         }.sheet(isPresented: self.$isImagePickerDisplay) {
-                            ImagePickerView(selectedImage: self.$selectedImage, sourceType: self.sourceType)
+                            ImagePickerView(selectedImage: self.$model.selectedImage, sourceType: self.sourceType)
                         }
                         
                         
@@ -230,7 +229,8 @@ struct QuestionView: View {
                         Button {
                             //connect it to the child profile view once done
                             self.showProfileView = true
-                            self.timerStateRunning = false
+                            //stop timer when leaving the view
+                            model.timer.upstream.connect().cancel()
                         } label: {
                             qvButtonLabelImageView(imageName: "questionView_profile")
                         }
@@ -257,7 +257,7 @@ struct QuestionView: View {
                         }
                         .popover(isPresented: $showingNotesPopover){
                               HStack {
-                                  TextEditor(text:$noteText)
+                                  TextEditor(text:$model.noteText)
                               }.frame(width: 512, height: 150)
                                 .padding()
                                 .background(Color(UIColor.lightGray))
@@ -334,7 +334,7 @@ struct QuestionView: View {
                         }
                         .popover(isPresented: $showingAttachedMedia){
                             HStack{
-                            Image(uiImage: selectedImage!)
+                                Image(uiImage: model.selectedImage!)
                                 .resizable()
                                 .frame(width: 500, height: 500, alignment: .center)
                                 .aspectRatio(contentMode: .fit)
@@ -342,8 +342,8 @@ struct QuestionView: View {
                             }
                             }
                     // button is disabled when image is not selected
-                        .disabled(selectedImage==nil)
-                        .opacity((selectedImage != nil) ? 1 : 0.3)
+                        .disabled(model.selectedImage==nil)
+                        .opacity((model.selectedImage != nil) ? 1 : 0.3)
                             
                             
                         
@@ -388,8 +388,8 @@ struct QuestionView: View {
 
         .onReceive(model.timer) { time in
             guard self.isActive else {return}
-            if (model.timeCounter<model.timerCountTo) && timerStateRunning {
-                    model.timeCounter += 1
+            if model.timeCounter<model.timerCountTo {
+                model.timeCounter += 1
                 
             }
             
@@ -467,21 +467,15 @@ struct QuestionView: View {
         
         model.nextQuestion()
         // Reset properties
-        submitted = false
-        selectedAnswerIndex = nil
-        noteText = ""
-        audioPlayer.isPlaying=false
+        model.resetQuizProgress()
+        audioPlayer.resetAudioPlayer()
+        audioRecorder.resetAudioRecorder()
+       //UNUSED -  submitted = false
         vedioPlaying=false
-        model.audioAvilable=false
         vedioAvilable=false
-        audioRecorder.recording=false
-        audioPlayer.isPlaying=false
-        selectedImage=nil
         isImagePickerDisplay=false
         showingAttachedMedia=false
-        model.timeCounter=0
-        model.numberOfRepetation=0
-        model.hintPopoverShown = false
+
         
     } //end of func moveNextQuestion
     
@@ -490,7 +484,7 @@ struct QuestionView: View {
 
 struct QuestionView_Previews: PreviewProvider {
     static var previews: some View {
-        QuestionView(audioRecorder: AudioRecorder(), profileData: ChildProfileViewModel())
+        QuestionView(audioRecorder: AudioRecorder(), audioPlayer: AudioPlayer(), profileData: ChildProfileViewModel())
     }
 }
 
