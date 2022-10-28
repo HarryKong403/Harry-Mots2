@@ -33,11 +33,9 @@ class ContentModel: ObservableObject {
     @Published var timeCounter: Int = 0
     var timerCountTo: Int = 60 //change this to be from the actual data once we have the data reterival
     let timer = Timer
-        .publish(every: 1, on: .main, in: .common)
+        .publish(every: 1.0, on: .main, in: .common)
         .autoconnect()
     
-    //to pause the timer
-    @Published var timerStateRunning = true
     
     //text to speech for repeat button
     @Published var numberOfRepetation = 0
@@ -184,7 +182,6 @@ class ContentModel: ObservableObject {
     
     func resetQuizProgress(){
         timeCounter = 0
-        timerStateRunning = true
         hintPopoverShown = false
         audioAvilable = false
         selectedAnswerIndex = nil

@@ -64,6 +64,7 @@ struct QuestionView: View {
     
     
     
+    
     var body: some View {
         
         NavigationLink(destination: ReportView(), isActive: $showReport) {
@@ -228,7 +229,8 @@ struct QuestionView: View {
                         Button {
                             //connect it to the child profile view once done
                             self.showProfileView = true
-                            model.timerStateRunning = false
+                            //stop timer when leaving the view
+                            model.timer.upstream.connect().cancel()
                         } label: {
                             qvButtonLabelImageView(imageName: "questionView_profile")
                         }
@@ -386,8 +388,8 @@ struct QuestionView: View {
 
         .onReceive(model.timer) { time in
             guard self.isActive else {return}
-            if (model.timeCounter<model.timerCountTo) && model.timerStateRunning {
-                    model.timeCounter += 1
+            if model.timeCounter<model.timerCountTo {
+                model.timeCounter += 1
                 
             }
             

@@ -405,8 +405,6 @@ struct ChildProfile: View {
                         profileData.screeningStarted = true
                         self.showQuestions = true
                         
-                        
-                        
                     } label: {
                         hasbeenAdded ? Text("Continue Screening") : Text("Start")
                     }
