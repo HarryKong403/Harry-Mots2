@@ -20,7 +20,7 @@ struct QuestionView: View {
     //from previous version:
     //@State var submitted = false
     //@State var selectedAnswerIndex: Int?
-   // @State var numCorrect = 0
+    // @State var numCorrect = 0
     @State private var isActive = true
     
     //Note popover:
@@ -34,7 +34,7 @@ struct QuestionView: View {
     //playing audio record:
     @ObservedObject var audioPlayer : AudioPlayer
     
-    //playing controls:  
+    //playing controls:
     @State var vedioAvilable = false    // if there is a vedio, enable the play button
     @State var vedioPlaying=false       //there is a vedio playing in the screen
     
@@ -81,24 +81,29 @@ struct QuestionView: View {
             RecentScreeningView(showScreenings: $showScreenings)
         }
         else {
-        ScrollView{
-            
             ZStack{
                 Color(#colorLiteral(red: 1, green: 1, blue: 1, alpha: 1))  //from previous version
                 //start of vstack 1
                 VStack {
-                  //start of hstack 1
-                  HStack(spacing: 50){
-                      //start of vstack 2
-                    VStack() {
-                        
-                        // screening progress circle
-                        //CircularProgressView(progress: Double(currentQuestionNumber / totalNumberQuestions) )
-                        CircularProgressView()
-                        .animation(.linear)
+                    //start of hstack 1
+                    HStack(alignment: .center, spacing: 50){
+                        Button {
+                            //connect it to the child profile view once done
+                            self.showProfileView = true
+                            //stop timer when leaving the view
+                            model.timer.upstream.connect().cancel()
+                        } label: {
+                            qvButtonLabelImageView(imageName: "questionView_profile")
+                        }
+                        //start of vstack 2
+                        VStack() {
+                            
+                            // screening progress circle
+                            //CircularProgressView(progress: Double(currentQuestionNumber / totalNumberQuestions) )
+                            CircularProgressView()
+                                .animation(.linear)
                         }//end of vstack 2
-                    .padding(.top,25)
-                       
+                        
                         // category text
                         VStack(alignment: .leading) {
                             Text(model.currentModel!.category_name)
@@ -106,15 +111,38 @@ struct QuestionView: View {
                             Text("Sub-Category")
                                 .font(.custom("LEXIA", fixedSize: 30))
                         }//end of category text
-                      
-                      // Timer view:
+                        
+                        // Timer view:
                         ZStack{
                             TimerProgressTrack()
                             TimerProgressBar(counter:model.timeCounter, countTo: model.timerCountTo)
                             Clock(counter: model.timeCounter, countTo: model.timerCountTo)
-                                }.padding(.top,25)
-                }// end of hstack 1
-                // Question text & Image
+                        }
+                        
+                        //Mic Recording Button:
+                        //if not alreay recording:
+                        if !audioRecorder.recording {
+                            Button {
+                                print("--start reco")
+                                model.audioAvilable=false
+                                let audioName=String(model.currentModel?.id ?? -1)
+                                self.audioRecorder.startRecording(fileName: audioName)
+                            } label: {
+                                qvButtonLabelImageView(imageName: "questionView_mic")
+                            }
+                        }
+                        else{  // if it's already recording, stop
+                            Button {
+                                print("---stop reco")
+                                self.audioRecorder.stopRecording()
+                                model.audioAvilable=true
+                                
+                            } label: {
+                                qvButtonLabelImageView(imageName: "questionView_micFilled")
+                            }
+                        }
+                    }// end of hstack 1
+                    // Question text & Image
                     HStack{
                         Spacer()
                         VStack{
@@ -122,20 +150,20 @@ struct QuestionView: View {
                             Text(model.currentModel!.question)
                                 .font(.custom("LEXIA", fixedSize: 50))
                                 .multilineTextAlignment(.center)
-                                
+                            
                             Spacer()
                             
                             // Question Image
                             Image(model.currentModel!.image)
                                 .resizable()
-                                .frame(width: 500, height: 500, alignment: .center)
+                                .frame(maxWidth: 500, maxHeight: 500, alignment: .center)
                                 .aspectRatio(contentMode: .fit)
                             
                         }
                         Spacer()
                     }
                     //to provide tappable area for the gesture
-                    .background(Color.white.opacity(0.0001))
+                    .background(Color.clear)
                     .gesture(
                         DragGesture()
                             .onChanged { dragGesture in
@@ -160,37 +188,36 @@ struct QuestionView: View {
                                     //reset
                                     dragOffset = .zero
                                 }}
-                                )// end of gesture
+                    )// end of gesture
                     // end of Question text & Image
                     
-                // The choices buttons:
-                HStack(spacing: 30){
+                    // The choices buttons:
+                    HStack(spacing: 30){
                         
-                    ForEach(0..<model.currentQuestion!.answers.count){ index in
+                        ForEach(Array(0..<model.currentQuestion!.answers.count), id: \.self){ index in
                             
-                        Button {
-                            model.selectedAnswerIndex = index
-                          } label: {
-                              ZStack{
-                                  RectangleCard(color: index == model.selectedAnswerIndex ? .gray : .white)
-                                  Text(model.currentQuestion!.answers[index])
-                                   .padding()
-                                   .font(.title)
-                                   }
+                            Button {
+                                model.selectedAnswerIndex = index
+                            } label: {
+                                ZStack{
+                                    RectangleCard(color: index == model.selectedAnswerIndex ? .gray : .white)
+                                    Text(model.currentQuestion!.answers[index])
+                                        .font(.title)
+                                }.frame(maxHeight: 150)
                             }
                         }
-                       }.padding()
-                     .accentColor(.black)
-                  //end of the choices button
-                
+                    }.padding(.horizontal, 20)
+                        .accentColor(.black)
+                    //end of the choices button
                     
-                  // The action buttons :
-                HStack(spacing:30){
+                    
+                    // The action buttons :
+                    LazyVGrid(columns:[GridItem](repeating: GridItem(.flexible()), count: 7), spacing: 30) {
                         
                         // Zero button: ( need to add incorret to the report)
                         Button {
                             // Zero Button so count as incorrect answer and move to the next
-                           self.moveNextQuestion()
+                            self.moveNextQuestion()
                             model.numberOfWrongAnswers += 1
                         } label: {
                             qvButtonLabelImageView(imageName: "questionView_zero")
@@ -225,17 +252,10 @@ struct QuestionView: View {
                         }
                         
                         
-                    // Child Profile:
-                        Button {
-                            //connect it to the child profile view once done
-                            self.showProfileView = true
-                            //stop timer when leaving the view
-                            model.timer.upstream.connect().cancel()
-                        } label: {
-                            qvButtonLabelImageView(imageName: "questionView_profile")
-                        }
-                    
-                    // Info Button:
+                        // Child Profile:
+                        
+                        
+                        // Info Button:
                         Button {
                             self.showingInfoPopover=true
                             
@@ -245,48 +265,27 @@ struct QuestionView: View {
                             HStack {
                                 Text("Test Info")
                             }.frame(width: 512, height: 150)
-                              .padding()
+                                .padding()
                             
                         }
                         
-                    // Add Notes Button:
+                        // Add Notes Button:
                         Button {
                             self.showingNotesPopover = true
                         } label: {
                             qvButtonLabelImageView(imageName: "questionView_notes")
                         }
                         .popover(isPresented: $showingNotesPopover){
-                              HStack {
-                                  TextEditor(text:$model.noteText)
-                              }.frame(width: 512, height: 150)
+                            HStack {
+                                TextEditor(text:$model.noteText)
+                            }.frame(width: 512, height: 150)
                                 .padding()
                                 .background(Color(UIColor.lightGray))
-                            }
-                        
-                        //Mic Recording Button:
-                        //if not alreay recording:
-                        if audioRecorder.recording == false {
-                            Button {
-                                print("--start reco")
-                                model.audioAvilable=false
-                                let audioName=String(model.currentModel?.id ?? -1)
-                                self.audioRecorder.startRecording(fileName: audioName)
-                            } label: {
-                                qvButtonLabelImageView(imageName: "questionView_mic")
-                            }
-                        }
-                        else{  // if it's already recording, stop
-                            Button {
-                                print("---stop reco")
-                                self.audioRecorder.stopRecording()
-                                model.audioAvilable=true
-                            
-                            } label: {
-                                qvButtonLabelImageView(imageName: "questionView_micFilled")
-                           }
                         }
                         
-                    
+                        
+                        
+                        
                         // Hint Button
                         Button {
                             self.showingHintPopover=true
@@ -298,10 +297,10 @@ struct QuestionView: View {
                             HStack {
                                 Text("Test Hint")
                             }.frame(width: 512, height: 150)
-                              .padding()
+                                .padding()
+                            
+                        }
                         
-                          }
-                       
                         
                         Button {
                             // Plus One Button : correct answer
@@ -311,64 +310,59 @@ struct QuestionView: View {
                             qvButtonLabelImageView(imageName: "questionView_plus_one")
                         }
                         
-
+                        
                     }
-                    .padding(.top, 50.0)
+                    .padding(.vertical, 25.0)
                     // end of action buttons
                     
-                 
+                    
                     
                     //Playing Controls Buttons:
                     
-                HStack(spacing: 350){
+                    HStack(spacing: 350){
                         
-                    
-                    //show attached media(phott or video)
-                    Button {
-                        print("there is video/photo to show")
-                        self.showingAttachedMedia=true
-                                    
-                    }
+                        
+                        //show attached media(phott or video)
+                        Button {
+                            print("there is video/photo to show")
+                            self.showingAttachedMedia = true
+                            
+                        }
                     label: {
                         qvButtonLabelImageView(imageName: "questionView_playRectangleFilled")
-                        }
-                        .popover(isPresented: $showingAttachedMedia){
-                            HStack{
-                                Image(uiImage: model.selectedImage!)
+                    }
+                    .popover(isPresented: $showingAttachedMedia){
+                        HStack{
+                            Image(uiImage: model.selectedImage!)
                                 .resizable()
                                 .frame(width: 500, height: 500, alignment: .center)
                                 .aspectRatio(contentMode: .fit)
-                              
-                            }
-                            }
-                    // button is disabled when image is not selected
-                        .disabled(model.selectedImage==nil)
-                        .opacity((model.selectedImage != nil) ? 1 : 0.3)
                             
-                            
-                        
-                       
-                        
-                    
-                    // Play Audio Button:
-                    if(audioPlayer.isPlaying==true){
-                        Button {
-                            //change this to pause function
-                            audioPlayer.isPlaying=false
-                            self.audioPlayer.stopPlayback()
-                            //pause function is not yet working
-                            
-                        } label: {
-                            qvButtonLabelImageView(imageName: "questionView_stopCircleFilled")
-                            }
+                        }
                     }
-                    else{
-                        Button {
-                            print("there is audio to play")
-                            audioPlayer.isPlaying=true
-                            let audioName=String(model.currentModel?.id ?? -1)
-                            self.audioPlayer.startPlayback(fileName: audioName)
-                                        
+                        // button is disabled when image is not selected
+                    .disabled(model.selectedImage==nil)
+                    .opacity((model.selectedImage != nil) ? 1 : 0.3)
+                        
+                        // Play Audio Button:
+                        if(audioPlayer.isPlaying==true){
+                            Button {
+                                //change this to pause function
+                                audioPlayer.isPlaying=false
+                                self.audioPlayer.stopPlayback()
+                                //pause function is not yet working
+                                
+                            } label: {
+                                qvButtonLabelImageView(imageName: "questionView_stopCircleFilled")
+                            }
+                        }
+                        else{
+                            Button {
+                                print("there is audio to play")
+                                audioPlayer.isPlaying=true
+                                let audioName=String(model.currentModel?.id ?? -1)
+                                self.audioPlayer.startPlayback(fileName: audioName)
+                                
                             } label: {
                                 qvButtonLabelImageView(imageName: "questionView_playCircleFilled")
                             }
@@ -376,91 +370,87 @@ struct QuestionView: View {
                             .disabled(model.audioAvilable==false)
                             .opacity(model.audioAvilable ? 1 : 0.3)
                         }
-                    
+                        
                     }// end of playing controls button
                 }// end of vstack 1
                 
             }// end of z stack
-            .ignoresSafeArea(.all)
             .navigationBarBackButtonHidden(true)
             
-        }// end of scroll view
-
-        .onReceive(model.timer) { time in
-            guard self.isActive else {return}
-            if model.timeCounter<model.timerCountTo {
-                model.timeCounter += 1
+            .onReceive(model.timer) { time in
+                guard self.isActive else {return}
+                
+                if model.timeCounter<model.timerCountTo {
+                    model.timeCounter += 1
+                }
+            }
+            
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in
+                self.isActive = false
                 
             }
             
-        }
-        
-        .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in
-            self.isActive = false
-            
-        }
-        
-        .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
-            self.isActive = true
-            
-        }
-        //Add link to view report
-        .toolbar{
-            ToolbarItem(placement: .navigationBarLeading) {
-                Button{
-                    //save current quiz progress
-                    
-                    //show recent screening
-                    // Came directly from RecentScreeningView
-                    if self.rootPresentationMode.wrappedValue == false {
-                        // Make RecentScreeningsView update to reflect any changes to the profile page by changing recentScreenings
-                        recentScreenings.validateChildScreenings()
-                        recentScreenings.curProfile = profileData
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
+                self.isActive = true
+                
+            }
+            //Add link to view report
+            .toolbar{
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button{
+                        //save current quiz progress
                         
-                        self.presentationMode.wrappedValue.dismiss()
-                    } else {
-                        // Came from SelectCategoriesView
-                        self.rootPresentationMode.wrappedValue.dismiss()
-                    }
-                    self.showScreenings = true
-                    model.resetAnswerCount()
-                } label : {
-                    Text("Save & Exit")}
-            }
-            
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Button{
-                    self.showReport = true
-                    model.resetAnswerCount()
-                } label: {
-                    Text("Report")
+                        //show recent screening
+                        // Came directly from RecentScreeningView
+                        if self.rootPresentationMode.wrappedValue == false {
+                            // Make RecentScreeningsView update to reflect any changes to the profile page by changing recentScreenings
+                            recentScreenings.validateChildScreenings()
+                            recentScreenings.curProfile = profileData
+                            
+                            self.presentationMode.wrappedValue.dismiss()
+                        } else {
+                            // Came from SelectCategoriesView
+                            self.rootPresentationMode.wrappedValue.dismiss()
+                        }
+                        self.showScreenings = true
+                        model.resetAnswerCount()
+                    } label : {
+                        Text("Save & Exit")}
                 }
-            }
-        }// toolbar
+                
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button{
+                        self.showReport = true
+                        model.resetAnswerCount()
+                    } label: {
+                        Text("Report")
+                    }
+                }
+            }// toolbar
         }// end of else
     }// end of view body
-   
     
     
-     //unused definition to be checked if its needed
-   /* var buttonText: String {
-        // check if answer has been submitted
-        if submitted == true {
-            // This is the last question
-            if model.currentQuestionIndex + 1  == model.currentModel?.content.answers.count {
-                return "Finish"
-            }
-            else {
-                return "Next"
-            }
-        }
-        else {
-            return "Submit"
-        }
-    }*/
+    
+    //unused definition to be checked if its needed
+    /* var buttonText: String {
+     // check if answer has been submitted
+     if submitted == true {
+     // This is the last question
+     if model.currentQuestionIndex + 1  == model.currentModel?.content.answers.count {
+     return "Finish"
+     }
+     else {
+     return "Next"
+     }
+     }
+     else {
+     return "Submit"
+     }
+     }*/
     
     func moveNextQuestion(){
-       
+        
         
         // Now this only reset the variables and update the question
         // Need to: 1. add the answers to the report and send to the server, 2.Retrive the next qouestion from the actual data
@@ -470,12 +460,12 @@ struct QuestionView: View {
         model.resetQuizProgress()
         audioPlayer.resetAudioPlayer()
         audioRecorder.resetAudioRecorder()
-       //UNUSED -  submitted = false
+        //UNUSED -  submitted = false
         vedioPlaying=false
         vedioAvilable=false
         isImagePickerDisplay=false
         showingAttachedMedia=false
-
+        
         
     } //end of func moveNextQuestion
     
@@ -483,8 +473,23 @@ struct QuestionView: View {
 
 
 struct QuestionView_Previews: PreviewProvider {
+    static var content: ContentModel = ContentModel()
     static var previews: some View {
-        QuestionView(audioRecorder: AudioRecorder(), audioPlayer: AudioPlayer(), profileData: ChildProfileViewModel())
+        Group {
+            QuestionView(audioRecorder: AudioRecorder(), audioPlayer: AudioPlayer(), profileData: ChildProfileViewModel())
+                .previewDevice(PreviewDevice(rawValue: "iPad mini"))
+                .previewDisplayName("Portrait Quesiton")
+            if #available(iOS 15.0, *) {
+                QuestionView(audioRecorder: AudioRecorder(), audioPlayer: AudioPlayer(), profileData: ChildProfileViewModel())
+                    .previewDevice(PreviewDevice(rawValue: "iPad mini"))
+                    .previewInterfaceOrientation(.landscapeLeft)
+                    .previewDisplayName("Landscape Question")
+                
+            } else {
+                // Fallback on earlier versions
+            }
+        }
+        .environmentObject(content)
     }
 }
 

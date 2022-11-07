@@ -17,7 +17,7 @@ struct RectangleCard: View {
             .cornerRadius(10)
             .shadow(radius: 5)
         // this is a more dynamic way of adding width and height to rectangle
-            .aspectRatio(CGSize(width: 335, height: 175), contentMode: .fit)
+//            .aspectRatio(CGSize(width: 335, height: 275), contentMode: .fit)
     }
 }
 
