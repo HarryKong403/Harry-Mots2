@@ -62,7 +62,7 @@ struct qvButtonLabelImageView :View {
         Image(imageName)
             .resizable()
             .scaledToFit()
-            .frame(width: 80, height: 80)
+            .frame(width: 50, height: 50)
     }
 }
 

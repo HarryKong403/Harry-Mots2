@@ -1,206 +1,92 @@
 [
   {
-    "topic": "Onboarding",
+    "topic": "Home",
     "id": 1001,
     "pages": [
       {
-        "id": 2001,
-        "imageName": "onboarding_01",
-        "text":"Thank you for choosing OT - Screener II",
-        "subtext":"We're happy to have you with us!",
-      },
-      {
         "id": 2002,
-        "imageName": "onboarding_02",
-        "text":"There are three buttons on the main page.",
-        "subtext":"Use these to navigate to different parts of the app.",
-      },
-      {
-        "id": 2003,
-        "imageName": "onboarding_03",
-        "text":"The left button is the Settings button.",
-        "subtext":"This will display the app settings screen.",
-      },
-      {
-        "id": 2004,
-        "imageName": "onboarding_04",
-        "text":"The right button is the information button.",
-        "subtext":"Use it to access additional information about the app, such as the user tutorial",
-      },
-      {
-        "id": 2005,
-        "imageName": "onboarding_05",
-        "text":"The middle button is the screening button.",
-        "subtext":"Use it to begin a new screening session or access previous sessions.",
+        "imageName": "ots2-tutorial-home",
+        "text":"Home Page",
+        "subtext":"Thank you for choosing OT - Screener II (OTS2). We're happy to have you with us! OTS2 initially opens in the home page. From here, use the wrench button to open settings, the play button to start a screening session, and the info icon to access the user manual.",
       },
     ]
   },
   {
-    "topic": "Loading Screen",
-    "id": 1002,
-    "pages": [
-      {
-        "id": 2001,
-        "imageName": "recent_screening_data",
-        "text":"The first view you will see is the Recent Screening Data View.",
-        "subtext":"These are the screening data that you have created.",
-      },
-      {
-        "id": 2002,
-        "imageName": "student_profile_summary",
-        "text":"Here is a summary of a student's profile",
-        "subtext":"The highlighted area shows a summary of the student's profile.",
-      },
-      {
-        "id": 2003,
-        "imageName": "tutorial(timelimit)",
-        "text":"The highlighted area is an icon that shows the time limit.",
-        "subtext":"The time limit will be explained in a later tutorial topic.",
-      },
-      {
-        "id": 2004,
-        "imageName": "tutorial(age)",
-        "text":"The highlighted area is an icon that shows the child's age range",
-        "subtext":"The age range will be explained in a later tutorial topic.",
-      },
-    ]
-  },
-  {
-    "topic": "Getting Started",
-    "id": 1003,
-    "pages": [
-      {
-        "id": 2001,
-        "imageName": "tutorial(new)",
-        "text":"To enter a new screening profile, tap the New button",
-        "subtext":"",
-      },
-      {
-        "id": 2002,
-        "imageName": "tutorial(selectage)",
-        "text":"Select the child's Age Range.",
-        "subtext":"Selecting an age range will filter questions typically outside of that age range. A birthdate can be added later.",
-      },
-      {
-        "id": 2003,
-        "imageName": "tutorial(selecttimelimit)",
-        "text":"You can choose time limits for screening from 10 minutes up to Unlimited.",
-        "subtext":"If you choose Unlimited, all the questions will be shown for that age range. By selecting a time limit, the App will let you choose categories of questions that are appropriate for the selected time frame.",
-      },
-      {
-        "id": 2004,
-        "imageName": "tutorial(selectcategory)",
-        "text":"You can enable and disable categories of questions that you want to use.",
-        "subtext":"7 / 9 means that 7 out of 9 questions will be selected. If you desire criterion based screening then for consistency always select Unlimited. If you have selected Unlimited time frame, the Select Screening Categories page will not appear.",
-      },
-      {
-        "id": 2005,
-        "imageName": "recent_screening_data",
-        "text":"On the Recent Screening Data page the two icons in every row would be the Time Limit and the Age Range that you've selected.",
-        "subtext":"",
-      },
-    ]
-  },
-  {
-    "topic": "Main Screen",
-    "id": 1004,
-    "pages": [
-      {
-        "id": 2001,
-        "imageName": "tutorial(screeningMain)",
-        "text":"This is the Screening Main Screen.",
-        "subtext":"When you begin a new screening you will be shown the Profile Page",
-      },
-      {
-        "id": 2002,
-        "imageName": "tutorial(profile)",
-        "text":"There are five buttons on the lower part of the page.",
-        "subtext":"The first button is the Profile button which shows the Profile Page.",
-      },
-      {
-        "id": 2003,
-        "imageName": "tutorial(overview)",
-        "text":"The second button shows the Overview Page.",
-        "subtext":"The Overview Page enables you to jump to any category.",
-      },
-      {
-        "id": 2004,
-        "imageName": "tutorial(screening)",
-        "text":"If you go to other parts of the Screening App, the third button takes you back to where you left off within the Screening.",
-        "subtext":"",
-      },
-      {
-        "id": 2005,
-        "imageName": "tutorial(audio)",
-        "text":"The fourth button shows the Audio page that lists all recorded audio files.",
-        "subtext":"",
-      },
-      {
-        "id": 2006,
-        "imageName": "tutorial(result)",
-        "text":"The fifth button shows the Result screen.",
-        "subtext":"You can view the Result screen at any time.",
-      },
-    ]
-  },
-  {
-    "topic": "Screening Mode",
+    "topic": "Screening",
     "id": 1005,
     "pages": [
-      {
-        "id": 2001,
-        "imageName": "tutorial(scoring)",
-        "text":"In the Screening Mode, there are some buttons in the lower portion of the screen.",
-        "subtext":"For scoring, press +1 on the right to score correct, or press 0 for incorrect.",
-      },
-      {
-        "id": 2002,
-        "imageName": "tutorial(recording)",
-        "text":"The highlighted button is the recording button",
-        "subtext":"that records yours and the child's voices. After recording a play button will appear and the recording would be added to the following three locations: 1. List of Audio files, 2. Result page by each item, and 3. attached to the email.",
-      },
-      {
-        "id": 2003,
-        "imageName": "tutorial(note)",
-        "text":"The Note Taking Button.",
-        "subtext":"To take notes, tap the button and a small text field will appear. These notes will appear in the report.",
-      },
-      {
-        "id": 2004,
-        "imageName": "tutorial(balloon)",
-        "text":"The Picture Only Mode.",
-        "subtext":"Certain questions feature a picture-only mode. When available, you can press the balloon icon to enable it, which will remove all surrounding text and icons.",
-      },
-      {
-        "id": 2005,
-        "imageName": "tutorial(goback)",
-        "text":"The Go Back Button",
-        "subtext":"In picture-only mode, use the \"Go back\" button to return to normal mode.",
-      },
-      {
-        "id": 2006,
-        "imageName": "tutorial(goback)",
-        "text":"The Body Parts Questions",
-        "subtext":"The child or the clinician can touch an appropriate point on the displayed body. For convenience, the app will score the response automatically and move to the next question.",
-      },
-    ]
-  },
-  {
-    "topic": "Result",
-    "id": 1006,
-    "pages": [
-      {
-        "id": 2001,
-        "imageName": "tutorial(result_report)",
-        "text":"In the Result Screen,",
-        "subtext":"It is possible to export the screening report as an email.",
-      },
-      {
-        "id": 2002,
-        "imageName": "tutorial(gmail)",
-        "text":"For security reasons, Google only allows images which originate from trusted sources.",
-        "subtext":"This highlighted button is for Gmail-type email clients only.",
-      },
+        {
+          "id": 2001,
+          "imageName": "ots2-tutorial-home",
+          "text":"Start Screening",
+          "subtext":"First, click on the play button located in the home screen. You will be taken to the recents page (this will be explained in a different user manual section). ",
+        },
+        {
+          "id": 2002,
+          "imageName": "ots2-tutorial-recents",
+          "text":"Start a Session",
+          "subtext":"Once you reach the history tab, click 'New' at the top right to start a new session.",
+        },
+        {
+          "id": 2003,
+          "imageName": "ots2-tutorial-age",
+          "text":"Select Age Range",
+          "subtext":"OTS2 will use the age range to determine which types of questions to include in the screening.",
+        },
+        {
+          "id": 2004,
+          "imageName": "ots2-tutorial-time",
+          "text":"Select Time",
+          "subtext": "Choose a time to roughly determine the amount of questions to include. If you choose unlimited, all the questions will be shown for that age range.",
+        },
+        {
+          "id": 2005,
+          "imageName": "ots2-tutorial-categories",
+          "text":"Select Categories",
+          "subtext":"The final stage of filtering involves selecting which categories to include. Generally, feel free to include all categories. Click 'Next' on the top right to continue.",
+        },
+        {
+          "id": 2006,
+          "imageName": "ots2-tutorial-profile",
+          "text":"Child Profile",
+          "subtext": "Next, fill out the complete child complete using the fields on screen. Once ready, press 'Start' to start the session.",
+        },
+        {
+          "id": 2007,
+          "imageName": "ots2-tutorial-question",
+          "text":"Question View",
+          "subtext":"From here, the screening looks like a series of questions. Ask the child to perform the specified task. If they succeed, press '+1'. Otherwise, press +'0'. Once finished with all questions, click 'Report'.",
+        },
+        {
+          "id": 2008,
+          "imageName": "ots2-tutorial-notes",
+          "text":"Notes",
+          "subtext":"At any time during the screening, you can tap the pencil icon to add a note regarding the child's performance.",
+        },
+        {
+          "id": 2009,
+          "imageName": "ots2-tutorial-question",
+          "text":"Image",
+          "subtext":"In certain sections, you may need to show the child the image on screen. To enlarge the image, simply tap it. For scenarios where the subject is asked to identify, for example, a body part, you may also hand the tablet to the child to let them tap anywhere on screen.",
+        },
+        {
+          "id": 2010,
+          "imageName": "ots2-tutorial-relative",
+          "text":"Relative Performance",
+          "subtext":"The final step is to self-identify the child's relative performance in various categories",
+        },
+        {
+          "id": 2012,
+          "imageName": "ots2-tutorial-report",
+          "text":"Report",
+          "subtext":"The final report is now present on screen, which gives a synopsis of the results.",
+        },
+        {
+          "id": 2013,
+          "imageName": "ots2-tutorial-email",
+          "text":"Email Report",
+          "subtext":"If you would like to forward the report to an email address, click on the envelope icon. You may need to be signed into a Mail client for this step to work properly.",
+        }
     ]
   },
 ]

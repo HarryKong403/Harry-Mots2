@@ -28,12 +28,10 @@ struct TimeLimitView: View {
             .isDetailLink(false)
             Text("Select Time Limit")
                 .font(.system(size: 72))
-                .padding(50)
             topRow
             bottomRow
             Text("For criterion-based test, choose unlimited")
                 .font(.largeTitle)
-                .padding(50)
         }
         .navigationTitle("Select Time Limit")
     }
@@ -50,7 +48,7 @@ struct TimeLimitView: View {
                         .scaledToFit()
                 }
                 .frame(width: 150, height: 150)
-                .padding(50)
+                .padding(25)
             }
         }
         .padding()

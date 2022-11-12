@@ -28,6 +28,10 @@ struct RecentScreeningView: View {
     var body: some View {
         NavigationView {
             VStack {
+                if (recentScreenings.screenings.isEmpty) {
+                    Text("No recent sessions found")
+                }
+                
                 List(recentScreenings.screenings, children: \.sameChildScreenings) { screening in
                     ZStack {
                         HStack {

@@ -44,10 +44,10 @@ struct ChangeRatingPopupView: View {
                     done
                 }
                 .padding()
-                .frame(width: 950, height: 950)
                 .background(Color.white)
                 .cornerRadius(20)
                 .shadow(radius: 20)
+                .padding()
             }
         }
        
