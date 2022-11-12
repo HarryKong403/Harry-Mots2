@@ -89,4 +89,34 @@
         }
     ]
   },
+  {
+    "topic": "View Recent History",
+    "id": 1002,
+    "pages": [
+      {
+        "id": 2001,
+        "imageName": "ots2-tutorial-home",
+        "text":"View Recent History",
+        "subtext":"First, click on the play button located in the home screen.",
+      },
+      {
+        "id": 2002,
+        "imageName": "ots2-tutorial-recents",
+        "text":"Recent sessions show up here.",
+        "subtext":"Each row indicates a session with a child. You are given quick access to their identifiers, performance on the exam, and type of test performed (as indicated by the time limit and age label images).",
+      },
+      {
+        "id": 2003,
+        "imageName": "ots2-tutorial-recents",
+        "text":"Modifying Recent History",
+        "subtext":"You can delete all sessions from local storage using the 'Delete All' option presented on the top navigation bar. If you are no longer interested in a particular session, tap the 'Edit' option and then select the sessions to delete. Then, press 'Delete Selected'.",
+      },
+      {
+        "id": 2004,
+        "imageName": "ots2-tutorial-recents",
+        "text":"Advanced Options",
+        "subtext":"You can use the 'Sort By' filter to choose in what order the past sessions are presented.",
+      },
+    ]
+  },
 ]
