@@ -10,7 +10,7 @@ import Foundation
 struct Model: Decodable, Identifiable {
    
     var id: Int
-    var category_name: String
+    var short_category_name: String
     var instruction: String
     var question: String
     var image: String

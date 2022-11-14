@@ -104,12 +104,14 @@ struct QuestionView: View {
                         }//end of vstack 2
                         
                         // category text
-                        VStack(alignment: .leading) {
-                            Text(model.currentModel!.category_name)
+                        VStack(alignment: .center) {
+                            Text(model.currentModel!.short_category_name)
                                 .font(.custom("LEXIA", fixedSize: 35))
-                            Text("Sub-Category")
+                            #warning("TODO")
+                            Text("sub category")
                                 .font(.custom("LEXIA", fixedSize: 30))
-                        }//end of category text
+                        }.frame(width: 200)
+                        //end of category text
                         
                         // Timer view:
                         TimerView(counter: model.timeCounter, countTo: model.timerCountTo)
