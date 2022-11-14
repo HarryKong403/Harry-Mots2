@@ -20,18 +20,16 @@ struct CircularProgressView: View {
 
     var body: some View {
  
-        ZStack {
+        ZStack(alignment: .center) {
                 CircleView(circleStartPoint: 0.0, circleStopPoint: 1.0, circleStrokeColor: Color(.systemGray4))
                 //wrong answer
                 CircleView(circleStartPoint: CGFloat(model.getCorrectAnswerRatio()), circleStopPoint: (model.getCorrectAnswerRatio() + model.getWrongAnswerRatio())  , circleStrokeColor: .yellow)
                 //correct answer
                 CircleView(circleStartPoint: 0.0, circleStopPoint: CGFloat(model.getCorrectAnswerRatio()), circleStrokeColor: .green)
-                    .overlay(
-                        Text(viewModel.getProgressText(progress: progress))
-                            .font(.system(size: 25, design:.rounded))
-                            .foregroundColor(Color(.systemBlue))
-                    )
-            
+           
+                Text(viewModel.getProgressText(progress: progress))
+                    .font(.system(size: 25, design:.rounded))
+                    .foregroundColor(Color(.systemBlue))
             //congratulations page 
             NavigationLink(destination: CongratulationsPageView(), isActive: $viewModel.showCongratulationsPage) {EmptyView()}
                 .isDetailLink(false)

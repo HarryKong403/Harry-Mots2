@@ -82,7 +82,7 @@ struct QuestionView: View {
         }
         else {
             ZStack{
-                Color(#colorLiteral(red: 1, green: 1, blue: 1, alpha: 1))  //from previous version
+                Color.white  //from previous version
                 //start of vstack 1
                 VStack {
                     //start of hstack 1
@@ -101,7 +101,6 @@ struct QuestionView: View {
                             // screening progress circle
                             //CircularProgressView(progress: Double(currentQuestionNumber / totalNumberQuestions) )
                             CircularProgressView()
-                                .animation(.linear)
                         }//end of vstack 2
                         
                         // category text
@@ -113,11 +112,7 @@ struct QuestionView: View {
                         }//end of category text
                         
                         // Timer view:
-                        ZStack{
-                            TimerProgressTrack()
-                            TimerProgressBar(counter:model.timeCounter, countTo: model.timerCountTo)
-                            Clock(counter: model.timeCounter, countTo: model.timerCountTo)
-                        }
+                        TimerView(counter: model.timeCounter, countTo: model.timerCountTo)
                         
                         //Mic Recording Button:
                         //if not alreay recording:

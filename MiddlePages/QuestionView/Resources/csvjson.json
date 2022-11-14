@@ -4,7 +4,7 @@
     "tts_id": 1,
     "id": 0,
     "age": 3,
-    "category_name": "Category Associations",
+    "category_name": "Categories",
     "short_category_name": "Associations",
     "instruction": "Clinician does not show child picture and says:",
     "prompt": "",

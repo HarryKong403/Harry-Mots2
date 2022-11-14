@@ -14,7 +14,7 @@ class CircularProgressViewModel : ObservableObject{
     @Published var showCongratulationsPage = false
     
     func getProgressText(progress : Double) -> String {
-        return String(format: "%.0f%%", progress * 100)
+        return String(format: "%2d%%", Int(progress * 100))
     }
     
     func checkTestProgress(progress : Double){

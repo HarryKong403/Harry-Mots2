@@ -19,25 +19,23 @@ struct TimerProgressBar: View {
             .fill(Color.clear)
             .frame(width: 80, height: 80)
             .overlay(
-                Circle().trim(from:0, to: progress())
+                Circle()
+                    .trim(from: progress(), to: 1)
                     .stroke(
                         style: StrokeStyle(
                             lineWidth: 8,
-                            lineCap: .round,
-                            lineJoin:.round
+                            lineCap: .butt
                         )
                 )
-                    .rotationEffect(Angle(degrees: 270.0))//to start from top
+                    .rotationEffect(Angle(degrees: 270))
                     .foregroundColor(
-                        (completed() ? Color(hex: 0xF4A127) : Color.blue)  // or BC7200
-                ).animation(
-                    .easeInOut(duration: 0.2)
+                        (completed() ? .orange : .blue)
                 )
         )
     }
     
     func completed() -> Bool {
-        return progress() == 1
+        return counter == countTo;
     }
     
     func progress() -> CGFloat {
@@ -72,7 +70,26 @@ struct Clock: View {
         let seconds = currentTime % 60
         let minutes = Int(currentTime / 60)
         
-        return "\(minutes):\(seconds < 10 ? "0" : "")\(seconds)"
+        return "\(minutes):\(String(format: "%02d", seconds))"
     }
     
+}
+
+struct TimerView: View {
+    var counter: Int
+    var countTo: Int
+    
+    var body: some View {
+        ZStack{
+            TimerProgressTrack()
+            TimerProgressBar(counter: counter, countTo: countTo)
+            Clock(counter: counter, countTo: countTo)
+        }
+    }
+}
+
+struct TimerView_Previews: PreviewProvider {
+    static var previews: some View {
+        TimerView(counter: 15, countTo: 45)
+    }
 }
