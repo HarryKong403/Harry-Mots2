@@ -18,7 +18,6 @@ struct Model: Decodable, Identifiable {
     
 }
 
-
 struct Content: Decodable, Identifiable {
     var id: Int
     var correctIndex: Int
