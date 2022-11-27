@@ -61,6 +61,7 @@ struct ScreeningQuestionView: View {
             //notes/media
             Group {
                 QuestionControl(systemName: "xmark") {
+                    self.session.activeReport.score = false;
                     self.session.nextQuestion()
                 }
             }
@@ -91,6 +92,7 @@ struct ScreeningQuestionView: View {
             
             Group {
                 QuestionControl(systemName: "checkmark") {
+                    self.session.activeReport.score = true;
                     self.session.nextQuestion()
                 }
             }
