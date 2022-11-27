@@ -62,6 +62,10 @@
 		B4294C132925CEA600706D86 /* ScreeningSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4294C122925CEA600706D86 /* ScreeningSession.swift */; };
 		B4294C172925D3EA00706D86 /* ScreeningCompletionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4294C162925D3EA00706D86 /* ScreeningCompletionView.swift */; };
 		B4294C192925D3FF00706D86 /* ScreeningViewHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4294C182925D3FE00706D86 /* ScreeningViewHelpers.swift */; };
+		B43D1B7D2932DACC0072E40E /* ScreeningSubjectiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B43D1B7C2932DACC0072E40E /* ScreeningSubjectiveView.swift */; };
+		B43EC6EE292B0DF200DFCF64 /* ScreeningMetaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B43EC6ED292B0DF200DFCF64 /* ScreeningMetaView.swift */; };
+		B43EC6F0292B0E1800DFCF64 /* ScreeningReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B43EC6EF292B0E1800DFCF64 /* ScreeningReportView.swift */; };
+		B43EC6F2292BF63F00DFCF64 /* modular.json in Resources */ = {isa = PBXBuildFile; fileRef = B43EC6F1292BF63F00DFCF64 /* modular.json */; };
 		E57FD5642888935D00207782 /* CircularProgressViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57FD5632888935D00207782 /* CircularProgressViewModel.swift */; };
 		E57FD5672888940300207782 /* CongratulationsPageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57FD5662888940300207782 /* CongratulationsPageView.swift */; };
 		E57FD5692888946500207782 /* CongratulationsPageViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57FD5682888946500207782 /* CongratulationsPageViewModel.swift */; };
@@ -127,6 +131,10 @@
 		B4294C122925CEA600706D86 /* ScreeningSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningSession.swift; sourceTree = "<group>"; };
 		B4294C162925D3EA00706D86 /* ScreeningCompletionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningCompletionView.swift; sourceTree = "<group>"; };
 		B4294C182925D3FE00706D86 /* ScreeningViewHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningViewHelpers.swift; sourceTree = "<group>"; };
+		B43D1B7C2932DACC0072E40E /* ScreeningSubjectiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningSubjectiveView.swift; sourceTree = "<group>"; };
+		B43EC6ED292B0DF200DFCF64 /* ScreeningMetaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningMetaView.swift; sourceTree = "<group>"; };
+		B43EC6EF292B0E1800DFCF64 /* ScreeningReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningReportView.swift; sourceTree = "<group>"; };
+		B43EC6F1292BF63F00DFCF64 /* modular.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = modular.json; sourceTree = "<group>"; };
 		E57FD5632888935D00207782 /* CircularProgressViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircularProgressViewModel.swift; sourceTree = "<group>"; };
 		E57FD5662888940300207782 /* CongratulationsPageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CongratulationsPageView.swift; sourceTree = "<group>"; };
 		E57FD5682888946500207782 /* CongratulationsPageViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CongratulationsPageViewModel.swift; sourceTree = "<group>"; };
@@ -190,6 +198,7 @@
 			isa = PBXGroup;
 			children = (
 				3A55AE95276AA6E7003AF5C6 /* csvjson.json */,
+				B43EC6F1292BF63F00DFCF64 /* modular.json */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -337,8 +346,11 @@
 			isa = PBXGroup;
 			children = (
 				B4294C0A2925873600706D86 /* ScreeningView.swift */,
+				B43EC6ED292B0DF200DFCF64 /* ScreeningMetaView.swift */,
 				B4294C0C292587ED00706D86 /* ScreeningQuestionView.swift */,
 				B4294C162925D3EA00706D86 /* ScreeningCompletionView.swift */,
+				B43D1B7C2932DACC0072E40E /* ScreeningSubjectiveView.swift */,
+				B43EC6EF292B0E1800DFCF64 /* ScreeningReportView.swift */,
 				B4294C122925CEA600706D86 /* ScreeningSession.swift */,
 				B4294C182925D3FE00706D86 /* ScreeningViewHelpers.swift */,
 			);
@@ -426,6 +438,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B43EC6F2292BF63F00DFCF64 /* modular.json in Resources */,
 				3ABD2D88274DD3E500410EF6 /* beppe.mp3 in Resources */,
 				3A7A88D72703FAB00001161E /* Preview Assets.xcassets in Resources */,
 				3A55AEA2276AA6E7003AF5C6 /* csvjson.json in Resources */,
@@ -464,13 +477,16 @@
 				10E6C1CC28C8405D00BD46FB /* Tutorial.swift in Sources */,
 				3AF19331276BE6AB00B2E00B /* EmailView.swift in Sources */,
 				3AF1933C276BE6AB00B2E00B /* ReportHTMLGenerator.swift in Sources */,
+				B43D1B7D2932DACC0072E40E /* ScreeningSubjectiveView.swift in Sources */,
 				3189FEE327E694D400178E6C /* ImagePickerView.swift in Sources */,
 				3AEB6CA3272B7C880048C2DB /* ChildGenderField.swift in Sources */,
+				B43EC6F0292B0E1800DFCF64 /* ScreeningReportView.swift in Sources */,
 				3AEB6CA1272B7C880048C2DB /* ChildProfile.swift in Sources */,
 				E57FD5642888935D00207782 /* CircularProgressViewModel.swift in Sources */,
 				10E6C1CF28C8405D00BD46FB /* OnboardingView.swift in Sources */,
 				3AF1933E276BE6AB00B2E00B /* ChartImageConverter.swift in Sources */,
 				3189FEE927E694F100178E6C /* TimerView.swift in Sources */,
+				B43EC6EE292B0DF200DFCF64 /* ScreeningMetaView.swift in Sources */,
 				E57FD56D28889ACB00207782 /* CongratulationsAnimationView.swift in Sources */,
 				3AEB6CA2272B7C880048C2DB /* FailPassSubview.swift in Sources */,
 				3ABD2D89274DD3E500410EF6 /* HomePage.swift in Sources */,

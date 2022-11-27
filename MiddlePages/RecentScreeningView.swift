@@ -25,96 +25,109 @@ struct RecentScreeningView: View {
         self._showScreenings = showScreenings
     }
     
-    var body: some View {
-        NavigationView {
-            VStack {
-                if (recentScreenings.screenings.isEmpty) {
-                    Text("No recent sessions found")
-                }
-                
-                List(recentScreenings.screenings, children: \.sameChildScreenings) { screening in
-                    ZStack {
-                        HStack {
-                            if editMode == .active {
-                                CheckMark(screening: screening, selection: selection)
-                            }
-                            ChildInfo(screening: screening)
-                            Text("Score: 75%")
-                                .padding()
-                            Text("Number of tests: \((screening.sameChildScreenings?.count ?? 0) + 1)")
-                                .padding()
-                            if screening.isParent {
-                                Spacer()
-                                Image(screening.info.timeLimitImage)
-                                    .resizable()
-                                    .scaledToFit()
-                                    .frame(width: 100, height: 100)
-                                Image(screening.info.ageImage)
-                                    .resizable()
-                                    .scaledToFit()
-                                    .frame(width: 100, height: 100)
+    var content: some View {
+        VStack {
+            if (recentScreenings.screenings.isEmpty) {
+                Text("No recent sessions found")
+            }
+            
+            List(recentScreenings.screenings, children: \.sameChildScreenings) { screening in
+                ZStack {
+                    HStack {
+                        if editMode == .active {
+                            CheckMark(screening: screening, selection: selection)
+                        }
+                        ChildInfo(screening: screening)
+                        Text("Score: 75%")
+                            .padding()
+                        Text("Number of tests: \((screening.sameChildScreenings?.count ?? 0) + 1)")
+                            .padding()
+                        if screening.isParent {
+                            Spacer()
+                            Image(screening.info.timeLimitImage)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 100, height: 100)
+                            Image(screening.info.ageImage)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 100, height: 100)
+                        }
+                    }
+                        .onTapGesture {
+                            if !selection.contains(screening) {
+                                selection.insert(screening)
+                            } else {
+                                selection.remove(screening)
                             }
                         }
-                            .onTapGesture {
-                                if !selection.contains(screening) {
-                                    selection.insert(screening)
-                                } else {
-                                    selection.remove(screening)
-                                }
-                            }
 //                        NavigationLink(destination: ProfilePage(ageLimitImage: screening.info.ageImage, timeLimitImage: screening.info.timeLimitImage, show: self.$showProfile, screeningAdded: true)) {
 //                            EmptyView()
 //                        }
-                        NavigationLink(destination: ChildProfile(ageLimitImage: screening.info.ageImage, timeLimitImage: screening.info.timeLimitImage, show: self.$showProfile, screeningAdded: true, profileData: screening.info, mode: editMode)) {
-                            EmptyView()
-                        }
-                        .hidden()
+                    NavigationLink(destination: ChildProfile(ageLimitImage: screening.info.ageImage, timeLimitImage: screening.info.timeLimitImage, show: self.$showProfile, screeningAdded: true, profileData: screening.info, mode: editMode)) {
+                        EmptyView()
                     }
+                    .hidden()
                 }
-                NavigationLink(destination: AgeRangeView(), isActive: self.$isActive) {
-                    EmptyView()
-                }
-                .isDetailLink(false)
             }
-            .navigationTitle("Recent Screening Data")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    HStack {
-                        Button {
-                            showScreenings = false
-                        } label: {
-                            Text("Exit")
-                        }
+            NavigationLink(destination: ScreeningView(bundleName: "modular"), isActive: self.$isActive) {
+                EmptyView()
+            }
+            .isDetailLink(false)
+        }
+        .navigationTitle("Recent Screening Data")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarLeading) {
+                HStack {
+                    Button {
+                        showScreenings = false
+                    } label: {
+                        Text("Exit")
+                    }
 //                        NavigationLink(destination: HomeView()) {
 //                            Text("Exit")
 //                        }
 //                        .isDetailLink(false)
-                        Menu ("Sort By"){
-                            firstName
-                            lastName
-                            dateOfBirth
-                        }
-                        deleteButton
-                            .padding(.horizontal, 20)
+                    Menu ("Sort By"){
+                        firstName
+                        lastName
+                        dateOfBirth
                     }
-
+                    deleteButton
+                        .padding(.horizontal, 20)
                 }
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    HStack {
-                        editButton
-                            .padding(.horizontal, 20)
-                        deleteAll
-                            .padding(.horizontal, 20)
-                        new
-                    }
+
+            }
+            ToolbarItem(placement: .navigationBarTrailing) {
+                HStack {
+                    editButton
+                        .padding(.horizontal, 20)
+                    deleteAll
+                        .padding(.horizontal, 20)
+                    new
                 }
             }
         }
-        .navigationViewStyle(StackNavigationViewStyle())
-        .environment(\.rootPresentationMode, self.$isActive)
-//        .environment(\.editMode, self.$editMode)
-        .environmentObject(recentScreenings)
+    }
+    
+    var body: some View {
+        if #available(iOS 16.0, *) {
+           NavigationStack {
+               self.content
+                   .environment(\.rootPresentationMode, self.$isActive)
+                   .environmentObject(recentScreenings)
+           }
+        } else {
+           // Fallback on earlier versions
+           NavigationView {
+               self.content
+                   .navigationViewStyle(StackNavigationViewStyle())
+                   .environment(\.rootPresentationMode, self.$isActive)
+                   .environmentObject(recentScreenings)
+           }
+        }
+       
     }
     
     private func setCheckmarkName(screening: Screening) -> String {

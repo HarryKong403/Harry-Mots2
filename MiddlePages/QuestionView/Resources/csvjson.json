@@ -1,5 +1,4 @@
-{
- "questions": [
+[
   {
     "category_id": 5,
     "tts_id": 1,
@@ -215,4 +214,3 @@
         
   }
 ]
-}

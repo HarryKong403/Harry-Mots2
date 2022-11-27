@@ -26,4 +26,3 @@ struct RectangleCard_Previews: PreviewProvider {
         RectangleCard()
     }
 }
-

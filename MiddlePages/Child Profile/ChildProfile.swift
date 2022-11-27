@@ -342,7 +342,7 @@ struct ChildProfile: View {
                     
                 }//end of group 5
                 
-                NavigationLink(destination:  QuestionView(audioRecorder: audioRecorder, audioPlayer: audioPlayer, profileData: profileData), isActive: self.$showQuestions) {
+                NavigationLink(destination: ScreeningView(bundleName: "modular"), isActive: self.$showQuestions) {
                         EmptyView()
                     }
                     .isDetailLink(false)

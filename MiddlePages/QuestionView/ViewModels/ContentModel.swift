@@ -79,8 +79,8 @@ class ContentModel: ObservableObject {
                 self.models =  models // once you can po modules in the console after you run the simulator, you successfully parsed the data.
                 
             }
-            catch{
-                print("could'nt parse local data")
+            catch let err {
+                print("could'nt parse local data", err)
             }
             
              

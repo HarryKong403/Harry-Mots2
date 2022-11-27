@@ -10,31 +10,16 @@ import SwiftUI
 //either question
 //or congratulation
 struct ScreeningView: View {
-    /* nil for finished */
-    @StateObject private var session: ScreeningSession
-    
-    //raw json constructor
-    init!(json: String) {
-        self._session = StateObject(wrappedValue: ScreeningSession(json: json))
-    }
-    
-    //file constructor
-    //generally for debugging
-    init!(bundleName: String) {
-        self._session = StateObject(wrappedValue: ScreeningSession(bundleName: bundleName))
-    }
-    
+    let bundleName: String
+    @StateObject private var session: ScreeningSession = ScreeningSession()
+
     var body: some View {
-        if self.session.finished {
-            ScreeningCompletionView()
-        } else {
-            ScreeningQuestionView(question: session.content.questions[0])
-        }
+        ScreeningMetaView(bundleName: bundleName, session: session)
     }
 }
 
 struct ScreeningView_Previews: PreviewProvider {
     static var previews: some View {
-        ScreeningView(bundleName: "csvjson")
+        ScreeningView(bundleName: "modular")
     }
 }

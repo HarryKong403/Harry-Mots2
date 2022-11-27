@@ -1,0 +1,28 @@
+{
+    "questions" : [
+        {
+            "prompt" : "What is your favorite color?",
+            "category" : "Category example",
+            "info": "This is the description of the question",
+            "image": "milk"
+        },
+        {
+            "prompt" : "What is your favorite number?",
+            "category" : "Category example",
+            "info": "This is the description of the question",
+            "image": "milk"
+        },
+        {
+            "prompt" : "What is your favorite song?",
+            "category" : "Category example",
+            "info": "This is the description of the question",
+            "image": "milk"
+        },
+        {
+            "prompt" : "What is your favorite drawing?",
+            "category" : "Category example",
+            "info": "This is the description of the question",
+            "image": "milk"
+        },
+    ]
+}

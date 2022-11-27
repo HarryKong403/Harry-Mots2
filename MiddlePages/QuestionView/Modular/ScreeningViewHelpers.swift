@@ -7,24 +7,78 @@
 
 import SwiftUI
 
-//clock / circular indicator
-struct CyclicProgressView: View {
+struct AnswerChoice: View {
+    let title: String
+    let action: () -> ()
     
     var body: some View {
-        VStack {
-            
-        }
+        Button(title, action: action)
+            .foregroundColor(.white)
+            .padding(5)
+            .padding(.horizontal, 5)
+            .background(Color.blue)
+            .cornerRadius(5)
     }
 }
 
-struct ScreeningViewHelpers: View {
+struct QuestionControl: View {
+    let systemName: String
+    let action: () -> ()
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        Button(action: action) {
+            Image(systemName: systemName)
+        }
+        .buttonStyle(.borderless)
+    }
+}
+
+//clock / circular indicator
+struct CyclicProgressView: View {
+    let progress: Double
+    let label: String
+    
+    init(progress: Double, label: String) {
+        self.progress = progress;
+        self.label = label;
+    }
+    
+    init(secondsStart: TimeInterval, secondsLeft: TimeInterval) {
+        self.progress = secondsLeft / secondsStart
+        
+        let minutes = Int(secondsLeft) / 60;
+        let seconds = Int(secondsLeft) % 60
+        self.label = String(format: "%d:%02d", minutes, seconds);
+    }
+    
+    var body: some View {
+        ZStack {
+            Circle()
+                .stroke(.black)
+            
+            Text(self.label)
+                .foregroundColor(.accentColor)
+            
+            Circle()
+                .trim(from: 1 - self.progress, to: 1)
+                .rotation(.degrees(270))
+                .stroke(Color.accentColor);
+                
+        }
+        .frame(width: 50, height: 50)
     }
 }
 
 struct ScreeningViewHelpers_Previews: PreviewProvider {
     static var previews: some View {
-        ScreeningViewHelpers()
+        VStack(spacing: 40) {
+            AnswerChoice(title: "Hello") {
+                
+            }
+            QuestionControl(systemName: "photo") {
+                
+            }
+            CyclicProgressView(secondsStart: 60, secondsLeft: 20)
+        }
     }
 }
