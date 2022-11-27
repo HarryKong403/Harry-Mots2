@@ -8,13 +8,32 @@
 import SwiftUI
 
 struct ScreeningCompletionView: View {
+    
+    @StateObject var session: ScreeningSession
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack {
+            Text("Test Complete!")
+                .font(.largeTitle)
+           
+            VStack {
+                NavigationLink(destination: ScreeningSubjectiveView(session: session), tag: ScreeningSession.ScreeningSection.subjectiveAssesment, selection: $session.section) {
+                    EmptyView()
+                }
+                
+                Button("Go to clinician assessment") {
+                    session.section = .subjectiveAssesment
+                }
+            }
+        }
+        .navigationTitle("Screening Complete")
     }
 }
 
 struct ScreeningCompletionView_Previews: PreviewProvider {
     static var previews: some View {
-        ScreeningCompletionView()
+        let sesion = ScreeningSession()
+        sesion.loadData(bundleName: "modular")
+        return ScreeningCompletionView(session: sesion)
     }
 }
