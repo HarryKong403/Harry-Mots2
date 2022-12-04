@@ -109,6 +109,9 @@ struct ScreeningMetaView: View {
             }
         }
         .navigationTitle("Screening Profile")
+        .onAppear {
+            self.session.section = .meta;
+        }
     }
     
     var body: some View {

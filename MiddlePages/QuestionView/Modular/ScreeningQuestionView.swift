@@ -13,6 +13,10 @@ struct ScreeningQuestionView: View {
     @State private var choices: [String] = []
     @State private var targets: [CGFloat] = [];
     @State private var imageFocused: UIImage? = nil
+  
+    @State private var startTime: Date = Date()
+    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+    
     
     var header: some View {
         HStack {
@@ -24,12 +28,23 @@ struct ScreeningQuestionView: View {
                     .fontWeight(.bold)
                 Text(self.session.activeQuestion.category)
                     .padding(.leading)
-             
             }
             
             Spacer()
-           
-            CyclicProgressView(secondsStart: 60, secondsLeft: 20)
+    
+            CyclicProgressView(secondsStart: session.activeQuestion.maxTime, secondsLeft: session.activeQuestion.maxTime - session.activeReport.time)
+                .onAppear {
+                    self.startTime = Date();
+                }
+                .onChange(of: self.session.questionIndex) { _ in
+                    self.startTime = Date();
+                }
+                .onReceive(timer) { time in
+                    session.activeReport.time = time.timeIntervalSince(self.startTime);
+                }
+                .onDisappear {
+                    self.timer.upstream.connect().cancel()
+                }
         }
         .padding()
     }
@@ -79,8 +94,11 @@ struct ScreeningQuestionView: View {
                 QuestionControl(systemName: "info") {
                    showingInfo = true
                 }.popover(isPresented: $showingInfo) {
-                    Text(self.session.activeQuestion.info)
+                    Text(self.session.activeQuestion.hint)
                         .padding()
+                        .onAppear {
+                            self.session.activeReport.hints += 1
+                        }
                 }
                 
                 QuestionControl(systemName: "repeat") {
@@ -177,6 +195,9 @@ struct ScreeningQuestionView: View {
             }
         }
         .navigationTitle("Screening")
+        .onAppear {
+            self.session.section = .main;
+        }
     }
 }
 

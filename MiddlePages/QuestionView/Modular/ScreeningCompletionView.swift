@@ -27,6 +27,9 @@ struct ScreeningCompletionView: View {
             }
         }
         .navigationTitle("Screening Complete")
+        .onAppear {
+            self.session.section = .finished;
+        }
     }
 }
 

@@ -35,11 +35,14 @@ struct ScreeningSubjectiveView: View {
                 }
             }
             
-            NavigationLink(destination: ScreeningReportView(report: session.report), tag: ScreeningSession.ScreeningSection.report, selection: $session.section) {
+            NavigationLink(destination: ScreeningReportView(session: session), tag: ScreeningSession.ScreeningSection.report, selection: $session.section) {
                 EmptyView()
             }
         }
         .navigationTitle("Screening Subjective")
+        .onAppear {
+            self.session.section = .subjectiveAssesment;
+        }
     }
 }
 

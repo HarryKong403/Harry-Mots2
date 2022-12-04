@@ -25,6 +25,10 @@ struct RecentScreeningView: View {
         self._showScreenings = showScreenings
     }
     
+    init() {
+        self._showScreenings = .constant(false);
+    }
+    
     var content: some View {
         VStack {
             if (recentScreenings.screenings.isEmpty) {

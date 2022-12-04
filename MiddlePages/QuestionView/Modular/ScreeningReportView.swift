@@ -9,15 +9,50 @@ import SwiftUI
 
 //add functionality to send the report to different places...
 struct ScreeningReportView: View {
-    let report: ScreeningReport
+   
+    @StateObject var session: ScreeningSession
+    
+    
+    private var report: ScreeningReport {
+        self.session.report
+    }
+    
+    
+    var questionHeader: some View {
+        HStack {
+            Text("#")
+            Text("Question")
+                .fontWeight(.bold)
+                .frame(minWidth: 200, maxWidth: .infinity, alignment: .leading)
+            Text("Correct")
+                .multilineTextAlignment(.center)
+                .frame(width: 60)
+            Text("Late")
+                .multilineTextAlignment(.center)
+                .frame(width: 60)
+            Text("Hints")
+                .multilineTextAlignment(.center)
+                .frame(width: 60)
+            Text("Instructor Notes")
+                .multilineTextAlignment(.center)
+                .frame(width: 200)
+        }
+    }
     
     func question(_ question: ScreeningQuestionReport) -> some View {
-        VStack(alignment: .leading) {
+        HStack {
+            Text(question.index.description)
             Text(question.description.prompt)
                 .fontWeight(.bold)
-            Text("Correct: \(question.score ? "true" : "false")")
-            Text("Time (sec): \(String(format: "%.2f", question.time))")
-            Text("Instructor Notes: \(question.notes)")
+                .frame(minWidth: 200, maxWidth: .infinity, alignment: .leading)
+            Text(question.score ? "YES" : "NO")
+                .frame(width: 60)
+            Text(question.time > question.description.maxTime ? "YES" : "")
+                .frame(width: 60)
+            Text(question.hints > 0 ? question.hints.description : "")
+                .frame(width: 60)
+            Text(question.notes)
+                .frame(width: 200)
         }
     }
     
@@ -30,11 +65,16 @@ struct ScreeningReportView: View {
             Section {
                 Text(report.profile.firstName + " " + report.profile.lastName)
                 Text("Score: \(report.score) out of \(report.questionResults.count)")
+                
+                Button("Email Results") {
+                    
+                }
             } header: {
                 Text("Summary")
             }
             
             Section {
+                self.questionHeader
                 ForEach(report.questionResults, id: \.description.prompt) { result in
                     self.question(result)
                 }
@@ -49,12 +89,14 @@ struct ScreeningReportView: View {
             } header: {
                 Text("Subjective")
             }
-            
-            Button("Email Results") {
-                
-            }
         }
         .navigationTitle("Screening Report")
+        .toolbar {
+            NavigationLink("Recent Screenings", destination: RecentScreeningView())
+        }
+        .onAppear {
+            self.session.section = .report;
+        }
     }
 }
 
@@ -62,6 +104,6 @@ struct ScreeningReportView_Previews: PreviewProvider {
     static var previews: some View {
         let session = ScreeningSession();
         session.loadData(bundleName: "modular")
-        return ScreeningReportView(report: session.report)
+        return ScreeningReportView(session: session)
     }
 }

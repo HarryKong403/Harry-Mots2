@@ -9,8 +9,10 @@ import Foundation
 
 struct ScreeningQuestionReport {
     let description: ScreeningQuestionDescriptor
+    let index: Int
    
     var time: TimeInterval
+    var hints: Int
     var score: Bool
     var notes: String //string or audio or image
 }
@@ -18,9 +20,10 @@ struct ScreeningQuestionReport {
 struct ScreeningQuestionDescriptor: Codable {
     let prompt: String
     let category: String
-    let info: String
+    let hint: String
     
     let image: String //image id
+    let maxTime: TimeInterval
 }
 
 struct ScreeningSubjectiveQuestion {
@@ -185,7 +188,7 @@ class ScreeningSession: ObservableObject {
         }
         
         self.model = model
-        self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults:  self.model.questions.map({ScreeningQuestionReport(description: $0, time: 0, score: false, notes: "")}), subjectiveAssesment: ScreeningSubjectiveAssesment());
+        self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults:  self.model.questions.enumerated().map({ScreeningQuestionReport(description: $1, index: $0, time: 0, hints: 0, score: false, notes: "")}), subjectiveAssesment: ScreeningSubjectiveAssesment());
         self.questionIndex = 0;
         
         self.section = .main

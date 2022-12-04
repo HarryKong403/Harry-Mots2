@@ -44,6 +44,10 @@ struct CyclicProgressView: View {
     }
     
     init(secondsStart: TimeInterval, secondsLeft: TimeInterval) {
+        var secondsLeft = secondsLeft;
+        if secondsLeft < 0 {
+            secondsLeft = 0;
+        }
         self.progress = secondsLeft / secondsStart
         
         let minutes = Int(secondsLeft) / 60;
