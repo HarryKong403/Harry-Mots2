@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import AVKit
 
 //add functionality to send the report to different places...
 struct ScreeningReportView: View {
@@ -39,6 +40,8 @@ struct ScreeningReportView: View {
         }
     }
     
+    @State private var showingVideo: URL? = nil;
+    
     func question(_ question: ScreeningQuestionReport) -> some View {
         HStack {
             Text(question.index.description)
@@ -51,7 +54,19 @@ struct ScreeningReportView: View {
                 .frame(width: 60)
             Text(question.hints > 0 ? question.hints.description : "")
                 .frame(width: 60)
-            Text(question.notes)
+            VStack{
+                if question.notes.count > 0 {
+                    Text(question.notes)
+                }
+                if let url = question.videoURL {
+                    Button("Video") {
+                        showingVideo = url as URL;
+                    }
+                    .sheet(item: self.$showingVideo) { url in
+                        VideoPlayer(player: AVPlayer(url: url as URL))
+                    }
+                }
+            }
                 .frame(width: 200)
         }
     }

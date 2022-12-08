@@ -6,10 +6,18 @@
 //
 
 import SwiftUI
+import AVKit
+
+extension URL: Identifiable {
+    public var id: URL {
+        self
+    }
+}
 
 struct ScreeningQuestionView: View {
-    @ObservedObject var session: ScreeningSession
     
+    @ObservedObject var session: ScreeningSession
+        
     @State private var choices: [String] = []
     @State private var targets: [CGFloat] = [];
     @State private var imageFocused: UIImage? = nil
@@ -17,12 +25,9 @@ struct ScreeningQuestionView: View {
     @State private var startTime: Date = Date()
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     
-    
     var header: some View {
         HStack {
             VStack(alignment: .leading, spacing: 0) {
-                //q number and
-                
                 Text("Q\(self.session.questionIndex + 1): " + self.session.activeQuestion.prompt)
                     .font(.title)
                     .fontWeight(.bold)
@@ -60,7 +65,10 @@ struct ScreeningQuestionView: View {
             }
             .padding(20)
     }
-    
+   
+    @State private var showingVideoNotes = false;
+    @State private var showingRecording: URL? = nil
+    @State private var recording = false
     @State private var showingInfo = false;
     @State private var showingNotes = false;
     
@@ -84,6 +92,39 @@ struct ScreeningQuestionView: View {
             Spacer()
             
             Group {
+                QuestionControl(systemName: "camera") {
+                    self.showingVideoNotes = true;
+                }
+                .popover(isPresented: $showingVideoNotes) {
+                    VStack {
+                        Text("Video Notes")
+                        
+                        if let url = self.session.activeReport.videoURL {
+                            Button("View Recording") {
+                                showingRecording = url as URL;
+                                showingVideoNotes = false;
+                            }
+                            
+                            Button("Rerecord") {
+                                self.showingVideoNotes = false;
+                                self.recording = true;
+                            }
+                        } else {
+                            Button("Record") {
+                                self.showingVideoNotes = false
+                                self.recording = true;
+                            }
+                        }
+                    }
+                    .padding()
+                }
+                .sheet(item: $showingRecording) { url in
+                    VideoPlayer(player: AVPlayer(url: url as URL))
+                }
+                .fullScreenCover(isPresented: $recording) {
+                    ScreeningVideoRecorder(recording: $recording, movieDump: self.$session.activeReport.videoURL)
+                }
+                
                 QuestionControl(systemName: "pencil") {
                     showingNotes = true;
                 }.popover(isPresented: $showingNotes) {
@@ -187,6 +228,7 @@ struct ScreeningQuestionView: View {
                     self.controls
                 }
                 
+ 
                 self.imageFocus
             }
             

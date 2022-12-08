@@ -14,7 +14,9 @@ struct ScreeningQuestionReport {
     var time: TimeInterval
     var hints: Int
     var score: Bool
-    var notes: String //string or audio or image
+    var notes: String
+   
+    var videoURL: NSURL?
 }
 
 struct ScreeningQuestionDescriptor: Codable {
@@ -129,6 +131,7 @@ struct ScreeningProfile {
 
 class ScreeningSession: ObservableObject {
     
+    
     enum ScreeningSection: Int, Hashable {
         case meta
         case main
@@ -161,7 +164,7 @@ class ScreeningSession: ObservableObject {
     }
     
     init() {
-        
+
     }
     
     func loadData(bundleName: String) {

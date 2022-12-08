@@ -5,7 +5,7 @@
             "category" : "Category example",
             "hint": "This is the hint of the question",
             "image": "milk",
-            "maxTime": 100
+            "maxTime": 10
         },
         {
             "prompt" : "What is your favorite number?",

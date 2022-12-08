@@ -107,7 +107,6 @@ struct QuestionView: View {
                         VStack(alignment: .center) {
                             Text(model.currentModel!.short_category_name)
                                 .font(.custom("LEXIA", fixedSize: 35))
-                            #warning("TODO")
                             Text("sub category")
                                 .font(.custom("LEXIA", fixedSize: 30))
                         }.frame(width: 200)
