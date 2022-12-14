@@ -18,7 +18,6 @@ struct ScreeningReportView: View {
         self.session.report
     }
     
-    
     var questionHeader: some View {
         HStack {
             Text("#")
