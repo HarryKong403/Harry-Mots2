@@ -8,6 +8,7 @@
 import SwiftUI
 import AVKit
 
+
 //add functionality to send the report to different places...
 struct ScreeningReportView: View {
    
@@ -24,7 +25,10 @@ struct ScreeningReportView: View {
             Text("Question")
                 .fontWeight(.bold)
                 .frame(minWidth: 200, maxWidth: .infinity, alignment: .leading)
-            Text("Correct")
+            Text("Media")
+                .multilineTextAlignment(.center)
+                .frame(width: 60)
+            Text("Score")
                 .multilineTextAlignment(.center)
                 .frame(width: 60)
             Text("Late")
@@ -33,41 +37,53 @@ struct ScreeningReportView: View {
             Text("Hints")
                 .multilineTextAlignment(.center)
                 .frame(width: 60)
-            Text("Instructor Notes")
+            Text("Notes")
                 .multilineTextAlignment(.center)
                 .frame(width: 200)
         }
     }
     
     @State private var showingVideo: URL? = nil;
+    @State private var showingPhoto = false
     
     func question(_ question: ScreeningQuestionReport) -> some View {
         HStack {
-            Text(question.index.description)
+            Text((question.index + 1).description)
             Text(question.description.prompt)
                 .fontWeight(.bold)
                 .frame(minWidth: 200, maxWidth: .infinity, alignment: .leading)
-            Text(question.score ? "YES" : "NO")
-                .frame(width: 60)
-            Text(question.time > question.description.maxTime ? "YES" : "")
-                .frame(width: 60)
-            Text(question.hints > 0 ? question.hints.description : "")
-                .frame(width: 60)
-            VStack{
-                if question.notes.count > 0 {
-                    Text(question.notes)
-                }
+            HStack {
                 if let url = question.videoURL {
-                    Button("Video") {
+                    Button {
                         showingVideo = url as URL;
+                    } label: {
+                        Image(systemName: "video")
                     }
-                    .sheet(item: self.$showingVideo) { url in
-                        VideoPlayer(player: AVPlayer(url: url as URL))
+                   
+                }
+                if let url = question.photo {
+                    Button {
+                        showingPhoto = true
+                    } label: {
+                        Image(systemName: "camera")
+                    }
+                    .sheet(isPresented: $showingPhoto) {
+                        Image(uiImage: url)
                     }
                 }
             }
+            .frame(width: 60)
+            
+            Text(question.score ? "1" : "0")
+                .frame(width: 60)
+            Text(question.time > question.description.maxTime ? "LATE" : "")
+                .frame(width: 60)
+            Text(question.hints > 0 ? question.hints.description : "")
+                .frame(width: 60)
+            Text(question.notes)
                 .frame(width: 200)
         }
+        .listRowBackground(question.score ? Color.green.opacity(0.4) : Color.red.opacity(0.4))
     }
     
     func subjectiveQuestion(_ question: ScreeningSubjectiveQuestion) -> some View {
@@ -95,6 +111,9 @@ struct ScreeningReportView: View {
             } header: {
                 Text("Questions")
             }
+            .sheet(item: self.$showingVideo) { url in
+                VideoPlayer(player: AVPlayer(url: url as URL))
+            }
             
             Section {
                 ForEach(report.subjectiveAssesment.questions, id: \.title) { question in
@@ -106,10 +125,11 @@ struct ScreeningReportView: View {
         }
         .navigationTitle("Screening Report")
         .toolbar {
-            NavigationLink("Recent Screenings", destination: RecentScreeningView())
+            NavigationLink("Recent Screenings", destination: ScreeningRecents())
         }
         .onAppear {
             self.session.section = .report;
+            self.session.masterReports?.wrappedValue.append(self.report)
         }
     }
 }

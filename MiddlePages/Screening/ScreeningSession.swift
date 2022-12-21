@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import SwiftUI
 
 struct ScreeningQuestionReport {
     let description: ScreeningQuestionDescriptor
@@ -17,12 +18,16 @@ struct ScreeningQuestionReport {
     var notes: String
    
     var videoURL: NSURL?
+    var photo: UIImage?
 }
 
 struct ScreeningQuestionDescriptor: Codable {
+    let id: String
     let prompt: String
     let category: String
     let hint: String
+    
+    let helpers: [String]
     
     let image: String //image id
     let maxTime: TimeInterval
@@ -55,12 +60,26 @@ struct ScreeningModel: Codable {
     var questions: [ScreeningQuestionDescriptor];
 }
 
-struct ScreeningReport {
+struct ScreeningReport: Identifiable, Hashable {
+    var id: String {
+        databaseID
+    }
+    
+    let databaseID: String = UUID().uuidString
+    
     let test: ScreeningTestConfiguration;
     let profile: ScreeningProfile
     
     var questionResults: [ScreeningQuestionReport]
     var subjectiveAssesment: ScreeningSubjectiveAssesment
+    
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(databaseID);
+    }
+    
+    public static func == (lhs: ScreeningReport, rhs: ScreeningReport) -> Bool {
+        return lhs.databaseID == rhs.databaseID;
+    }
     
     var score: Int {
         questionResults.reduce(0, {$0 + ($1.score ? 1 : 0)})
@@ -131,7 +150,6 @@ struct ScreeningProfile {
 
 class ScreeningSession: ObservableObject {
     
-    
     enum ScreeningSection: Int, Hashable {
         case meta
         case main
@@ -139,6 +157,8 @@ class ScreeningSession: ObservableObject {
         case subjectiveAssesment
         case report
     }
+    
+    let masterReports: Binding<[ScreeningReport]>!
     
     @Published var section: ScreeningSection! = .meta
 
@@ -150,7 +170,7 @@ class ScreeningSession: ObservableObject {
     
     @Published var questionIndex = 0;
     
-    var activeQuestion: ScreeningQuestionDescriptor! {
+    var activeQuestion: ScreeningQuestionDescriptor {
         return self.model.questions[self.questionIndex]
     }
    
@@ -163,8 +183,8 @@ class ScreeningSession: ObservableObject {
         }
     }
     
-    init() {
-
+    init(masterReports: Binding<[ScreeningReport]>! = nil) {
+        self.masterReports = masterReports;
     }
     
     func loadData(bundleName: String) {

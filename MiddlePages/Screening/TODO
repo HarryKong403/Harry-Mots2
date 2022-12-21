@@ -1,8 +1,6 @@
 1) save screening data to backend using api. In conjunction with gathering the question data from the backend API
-2) Highlight entire row light orange or light green depending on if it's right or wrong
-3) Add quick buttons for text notes
-4) Move video/pictures to its own column
-5) Delete old content + push
+2) Add camera
+3) Better recent screening view
 
 Long Term:
 1) Add button setting to see if the +0 should be on the left side or right side

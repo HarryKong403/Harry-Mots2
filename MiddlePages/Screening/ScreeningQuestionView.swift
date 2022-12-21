@@ -28,10 +28,10 @@ struct ScreeningQuestionView: View {
     var header: some View {
         HStack {
             VStack(alignment: .leading, spacing: 0) {
-                Text("Q\(self.session.questionIndex + 1): " + self.session.activeQuestion.prompt)
+                Text("Q\(self.session.questionIndex + 1) " + self.session.activeQuestion.prompt)
                     .font(.title)
                     .fontWeight(.bold)
-                Text(self.session.activeQuestion.category)
+                Text("Category: \(self.session.activeQuestion.category) ID:\(self.session.activeQuestion.id): ")
                     .padding(.leading)
             }
             
@@ -69,6 +69,8 @@ struct ScreeningQuestionView: View {
     @State private var showingVideoNotes = false;
     @State private var showingRecording: URL? = nil
     @State private var recording = false
+    @State private var showingPhoto = false;
+    @State private var takingPhoto = false
     @State private var showingInfo = false;
     @State private var showingNotes = false;
     
@@ -97,7 +99,7 @@ struct ScreeningQuestionView: View {
                 }
                 .popover(isPresented: $showingVideoNotes) {
                     VStack {
-                        Text("Video Notes")
+                        Text("Media Notes")
                         
                         if let url = self.session.activeReport.videoURL {
                             Button("View Recording") {
@@ -115,6 +117,23 @@ struct ScreeningQuestionView: View {
                                 self.recording = true;
                             }
                         }
+                        
+                        if self.session.activeReport.photo != nil {
+                            Button("View Photo") {
+                                showingPhoto = true;
+                                showingVideoNotes = false;
+                            }
+                            
+                            Button("Retake Photo") {
+                                self.showingVideoNotes = false;
+                                self.takingPhoto = true;
+                            }
+                        } else {
+                            Button("Take Photo") {
+                                self.showingVideoNotes = false
+                                self.takingPhoto = true;
+                            }
+                        }
                     }
                     .padding()
                 }
@@ -123,6 +142,12 @@ struct ScreeningQuestionView: View {
                 }
                 .fullScreenCover(isPresented: $recording) {
                     ScreeningVideoRecorder(recording: $recording, movieDump: self.$session.activeReport.videoURL)
+                }
+                .sheet(isPresented: $showingPhoto) {
+                    Image(uiImage: self.session.activeReport.photo!)
+                }
+                .fullScreenCover(isPresented: $takingPhoto) {
+                    ScreeningPhotoRecorder(takingPhoto: $takingPhoto, dump: self.$session.activeReport.photo)
                 }
                 
                 QuestionControl(systemName: "pencil") {
@@ -212,6 +237,19 @@ struct ScreeningQuestionView: View {
         .opacity(1 - (Double(imageOffset) / 500))
     }
     
+    var helpers: some View {
+        HStack {
+            ForEach(self.session.activeQuestion.helpers, id: \.self) { helper in
+                Button(helper) {
+                    self.session.activeReport.notes = helper
+                }
+                .padding()
+                .background(Color.gray.opacity(0.2))
+                .cornerRadius(4)
+            }
+        }
+    }
+    
     /* For image transition */
     @State private var imageOffset: CGFloat = 0;
     
@@ -225,10 +263,11 @@ struct ScreeningQuestionView: View {
                     self.image
                     Spacer()
                     
+                    self.helpers
+                    
                     self.controls
                 }
                 
- 
                 self.imageFocus
             }
             

@@ -21,8 +21,8 @@
 		3A7A88D72703FAB00001161E /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3A7A88D62703FAB00001161E /* Preview Assets.xcassets */; };
 		3ABD2D88274DD3E500410EF6 /* beppe.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 3ABD2D86274DD3E500410EF6 /* beppe.mp3 */; };
 		3ABD2D89274DD3E500410EF6 /* HomePage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ABD2D87274DD3E500410EF6 /* HomePage.swift */; };
-		B40870E82949881F00A7A17D /* ScreeningReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40870E72949881F00A7A17D /* ScreeningReportView.swift */; };
-		B40870EC2949885700A7A17D /* RecentScreeningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40870EB2949885700A7A17D /* RecentScreeningView.swift */; };
+		B40870EC2949885700A7A17D /* ScreeningRecents.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40870EB2949885700A7A17D /* ScreeningRecents.swift */; };
+		B40870EE29498AA400A7A17D /* modular.json in Resources */ = {isa = PBXBuildFile; fileRef = B40870ED29498AA400A7A17D /* modular.json */; };
 		B4294C0B2925873600706D86 /* ScreeningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4294C0A2925873600706D86 /* ScreeningView.swift */; };
 		B4294C0D292587ED00706D86 /* ScreeningQuestionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4294C0C292587ED00706D86 /* ScreeningQuestionView.swift */; };
 		B4294C132925CEA600706D86 /* ScreeningSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4294C122925CEA600706D86 /* ScreeningSession.swift */; };
@@ -52,8 +52,8 @@
 		3A7A88D82703FAB00001161E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		3ABD2D86274DD3E500410EF6 /* beppe.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = beppe.mp3; sourceTree = "<group>"; };
 		3ABD2D87274DD3E500410EF6 /* HomePage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HomePage.swift; sourceTree = "<group>"; };
-		B40870E72949881F00A7A17D /* ScreeningReportView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ScreeningReportView.swift; sourceTree = "<group>"; };
-		B40870EB2949885700A7A17D /* RecentScreeningView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecentScreeningView.swift; sourceTree = "<group>"; };
+		B40870EB2949885700A7A17D /* ScreeningRecents.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ScreeningRecents.swift; sourceTree = "<group>"; };
+		B40870ED29498AA400A7A17D /* modular.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = modular.json; sourceTree = "<group>"; };
 		B4294C0A2925873600706D86 /* ScreeningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningView.swift; sourceTree = "<group>"; };
 		B4294C0C292587ED00706D86 /* ScreeningQuestionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningQuestionView.swift; sourceTree = "<group>"; };
 		B4294C122925CEA600706D86 /* ScreeningSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningSession.swift; sourceTree = "<group>"; };
@@ -95,8 +95,7 @@
 		3A55AE90276AA6E7003AF5C6 /* Screening */ = {
 			isa = PBXGroup;
 			children = (
-				B40870EB2949885700A7A17D /* RecentScreeningView.swift */,
-				B40870E72949881F00A7A17D /* ScreeningReportView.swift */,
+				B40870EB2949885700A7A17D /* ScreeningRecents.swift */,
 				B4294C0A2925873600706D86 /* ScreeningView.swift */,
 				B43EC6ED292B0DF200DFCF64 /* ScreeningMetaView.swift */,
 				B4294C0C292587ED00706D86 /* ScreeningQuestionView.swift */,
@@ -106,6 +105,7 @@
 				B4294C122925CEA600706D86 /* ScreeningSession.swift */,
 				B45F8C572941AC2600B19BD8 /* ScreeningVideo.swift */,
 				B4294C182925D3FE00706D86 /* ScreeningViewHelpers.swift */,
+				B40870ED29498AA400A7A17D /* modular.json */,
 				B48387982937105900742BFB /* TODO */,
 			);
 			path = Screening;
@@ -224,6 +224,7 @@
 				3A7A88D72703FAB00001161E /* Preview Assets.xcassets in Resources */,
 				B48387992937105900742BFB /* TODO in Resources */,
 				10E6C1CA28C8405D00BD46FB /* tutorialData.json in Resources */,
+				B40870EE29498AA400A7A17D /* modular.json in Resources */,
 				3A7A88D42703FAB00001161E /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -246,10 +247,9 @@
 				B43EC6F0292B0E1800DFCF64 /* ScreeningReportView.swift in Sources */,
 				10E6C1CF28C8405D00BD46FB /* OnboardingView.swift in Sources */,
 				B43EC6EE292B0DF200DFCF64 /* ScreeningMetaView.swift in Sources */,
-				B40870EC2949885700A7A17D /* RecentScreeningView.swift in Sources */,
+				B40870EC2949885700A7A17D /* ScreeningRecents.swift in Sources */,
 				3ABD2D89274DD3E500410EF6 /* HomePage.swift in Sources */,
 				10E6C1D328C840AA00BD46FB /* AppConstants.swift in Sources */,
-				B40870E82949881F00A7A17D /* ScreeningReportView.swift in Sources */,
 				10E6C1CB28C8405D00BD46FB /* TutorialViewModel.swift in Sources */,
 				B4294C132925CEA600706D86 /* ScreeningSession.swift in Sources */,
 				10E6C1CE28C8405D00BD46FB /* TutorialView.swift in Sources */,

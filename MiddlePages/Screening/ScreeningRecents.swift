@@ -7,31 +7,39 @@
 
 import SwiftUI
 
-struct RecentScreeningView: View {
+#warning("TODO")
+struct ScreeningRecents: View {
     @State private var isActive = false
     @State private var showProfile = false
-    @State var temp = ""
     
-    @State var editMode = EditMode.inactive
-//    @Environment(\.editMode) var editMode = EditMode.inactive
+    private var editing: Bool {
+        return select.count > 0;
+    }
     
-    @State private var select: String? = nil
+    @State private var reports: [ScreeningReport] = [];
+    @State private var select: Set<ScreeningReport> = Set();
     
     @Binding var showScreenings: Bool
     
-    init(showScreenings: Binding<Bool>) {
-        self._showScreenings = showScreenings
+    init(showScreenings: Binding<Bool> = .constant(true)) {
+        self._showScreenings = showScreenings;
     }
-    
-    init() {
-        self._showScreenings = .constant(false);
+     
+    private func report(_ x : ScreeningReport) -> some View {
+        Text(x.profile.firstName + " " + x.profile.lastName)
     }
     
     var content: some View {
         VStack {
-            Text("No recent sessions found")
+            if reports.count == 0 {
+                Text("No recent sessions found")
+            } else {
+                List(self.reports, selection: $select ) {
+                    self.report($0)
+                }
+            }
             
-            NavigationLink(destination: ScreeningView(bundleName: "modular"), isActive: self.$isActive) {
+            NavigationLink(destination: ScreeningView(bundleName: "modular", masterReports: $reports), isActive: self.$isActive) {
                 EmptyView()
             }
             .isDetailLink(false)
@@ -46,10 +54,7 @@ struct RecentScreeningView: View {
                     } label: {
                         Text("Exit")
                     }
-//                        NavigationLink(destination: HomeView()) {
-//                            Text("Exit")
-//                        }
-//                        .isDetailLink(false)
+                    
                     Menu ("Sort By"){
                         firstName
                         lastName
@@ -58,12 +63,10 @@ struct RecentScreeningView: View {
                     deleteButton
                         .padding(.horizontal, 20)
                 }
-
             }
+            
             ToolbarItem(placement: .navigationBarTrailing) {
                 HStack {
-                    editButton
-                        .padding(.horizontal, 20)
                     deleteAll
                         .padding(.horizontal, 20)
                     new
@@ -99,7 +102,7 @@ struct RecentScreeningView: View {
     
     var deleteAll: some View {
         Button {
-//            recentScreenings.screenings.removeAll();
+            reports.removeAll();
         } label: {
             Text("Delete All")
         }
@@ -107,7 +110,7 @@ struct RecentScreeningView: View {
     
     var firstName: some View {
         Button {
-//            recentScreenings.screenings.sort { $0.info.childFirstName < $1.info.childFirstName }
+            self.reports.sort { $0.profile.firstName < $1.profile.firstName }
         } label: {
             Text("First Name")
         }
@@ -115,7 +118,7 @@ struct RecentScreeningView: View {
     
     var lastName: some View {
         Button {
-//            recentScreenings.screenings.sort { $0.info.childlastName < $1.info.childlastName }
+            self.reports.sort { $0.profile.lastName < $1.profile.lastName }
         } label: {
             Text("Last Name")
         }
@@ -123,47 +126,24 @@ struct RecentScreeningView: View {
     
     var dateOfBirth: some View {
         Button {
-//            recentScreenings.screenings.sort { $0.info.Birthdate.compare($1.info.Birthdate) == .orderedAscending }
+            self.reports.sort { $0.profile.birthday < $1.profile.birthday }
         } label: {
             Text("Date of Birth")
         }
     }
     
-    var editButton: some View {
-        if editMode == .inactive {
-            return Button(action: {
-                editMode = .active
-            }) {
-                Text("Edit")
-            }
-        }
-        else {
-            return Button(action: {
-                editMode = .inactive
-            }) {
-                Text("Done")
-            }
-        }
-    }
-    
     var deleteButton: some View {
-        if editMode == .inactive {
+        if !editing {
             return Button(action: {}) {
                 Text("")
             }
         } else {
-            return Button(action: deleteScreenings) {
+            return Button {
+                self.reports.removeAll(where: {self.select.contains($0)})
+            } label: {
                 Text("Delete Selected")
             }
         }
-    }
-    
-    private func delete(with indexSet: IndexSet) {
-
-    }
-    
-    private func deleteScreenings() {
-
     }
 }
 
