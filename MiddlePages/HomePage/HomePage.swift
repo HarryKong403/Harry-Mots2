@@ -23,17 +23,24 @@ struct HomePage: View {
 
     var body: some View {
         if showScreenings {
-            RecentScreeningView(showScreenings: $showScreenings)
+            ScreeningRecents(showScreenings: $showScreenings)
 //        } else if showInfo {
 //          InformationTabView(showInfo: $showInfo)
 //            TutorialMenuView(showTutorial: $showTutorial)
         } else {
             ZStack {
-                Image("BckgImageSvg-2")
-                .resizable()
-                .padding(.bottom, 130)
-                .background(Color(#colorLiteral(red: 0.721568644, green: 0.8862745166, blue: 0.5921568871, alpha: 1)))
-                .ignoresSafeArea()
+                Color.white
+                    .ignoresSafeArea(edges: .bottom)
+                
+                VStack {
+                    Image("background_image")
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .padding()
+                    Color(#colorLiteral(red: 0.721568644, green: 0.8862745166, blue: 0.5921568871, alpha: 1))
+                        .frame(height: 130)
+                }
+                .ignoresSafeArea(edges: .bottom)
 
                 VStack {
                     Spacer()

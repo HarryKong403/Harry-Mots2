@@ -25,9 +25,6 @@ struct OnboardingView: View {
         }
       }
       .tabViewStyle(PageTabViewStyle(indexDisplayMode: .always))
-      .background(Image("bg1")
-        .resizable()
-        .aspectRatio(contentMode: .fill))
 
       Button(action: onSkip) {
         Text("Skip")

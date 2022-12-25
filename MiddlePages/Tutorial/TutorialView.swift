@@ -12,13 +12,12 @@ struct TutorialMenuView: View {
 
   var body: some View {
     NavigationView {
-      List(viewModel.tutorials[1...]) { tutorial in
+        List(viewModel.tutorials) { tutorial in
         NavigationLink(tutorial.topic) { TutorialView(topic: tutorial) }
       }
-      .navigationTitle("Tutorial Topics")
+      .navigationTitle("OTS2 User Manual")
     }
     .navigationViewStyle(.stack)
-    .accentColor(.white)
   }
 }
 
@@ -37,9 +36,6 @@ struct TutorialView: View {
         }
       }
       .tabViewStyle(PageTabViewStyle(indexDisplayMode: .always))
-      .background(Image("bg1")
-        .resizable()
-        .aspectRatio(contentMode: .fill))
 
       Spacer().frame(height: 20)
     }
@@ -48,6 +44,9 @@ struct TutorialView: View {
 
 struct TutorialView_Previews: PreviewProvider {
   static var previews: some View {
-    TutorialMenuView()
+      Group {
+          TutorialMenuView()
+          TutorialView(topic: TutorialViewModel().tutorials[0])
+      }
   }
 }
