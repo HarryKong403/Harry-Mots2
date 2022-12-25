@@ -25,7 +25,7 @@ struct HomePage: View {
     var body: some View {
 //        NavigationView {
         if showScreenings {
-            RecentScreeningView(showScreenings: $showScreenings)
+            ScreeningRecents(showScreenings: $showScreenings)
         } else if showButtonsView {
             ButtonsView()
         } else {
