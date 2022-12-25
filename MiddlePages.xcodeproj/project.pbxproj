@@ -250,6 +250,7 @@
 				B40870EC2949885700A7A17D /* ScreeningRecents.swift in Sources */,
 				3ABD2D89274DD3E500410EF6 /* HomePage.swift in Sources */,
 				10E6C1D328C840AA00BD46FB /* AppConstants.swift in Sources */,
+				C8D906342904972600DB1B40 /* SignUpView.swift in Sources */,
 				10E6C1CB28C8405D00BD46FB /* TutorialViewModel.swift in Sources */,
 				B4294C132925CEA600706D86 /* ScreeningSession.swift in Sources */,
 				10E6C1CE28C8405D00BD46FB /* TutorialView.swift in Sources */,
