@@ -1,0 +1,228 @@
+//
+//  ScreeningViewModel.swift
+//  MiddlePages
+//
+//  Created by Manu Bhat on 11/16/22.
+//
+
+import Foundation
+import SwiftUI
+
+struct ScreeningQuestionReport {
+    let description: ScreeningQuestionDescriptor
+    let index: Int
+   
+    var time: TimeInterval
+    var hints: Int
+    var score: Bool
+    var notes: String
+   
+    var videoURL: NSURL?
+    var photo: UIImage?
+}
+
+struct ScreeningQuestionDescriptor: Codable {
+    let id: String
+    let prompt: String
+    let category: String
+    let hint: String
+    
+    let helpers: [String]
+    
+    let image: String //image id
+    let maxTime: TimeInterval
+}
+
+struct ScreeningSubjectiveQuestion {
+    let title: String
+    var answer: Float
+}
+
+struct ScreeningSubjectiveAssesment {
+    var performance1 = ScreeningSubjectiveQuestion(title: "Performance 1", answer: 5)
+    var performance2 = ScreeningSubjectiveQuestion(title: "Performance 2", answer: 5)
+    var performance3 = ScreeningSubjectiveQuestion(title: "Performance 3", answer: 5)
+    
+    var questions: [ScreeningSubjectiveQuestion] {
+        get {
+            [performance1, performance2, performance3]
+        }
+        
+        set {
+            performance1 = newValue[0];
+            performance2 = newValue[1];
+            performance3 = newValue[2];
+        }
+    }
+}
+
+struct ScreeningModel: Codable {
+    var questions: [ScreeningQuestionDescriptor];
+}
+
+struct ScreeningReport: Identifiable, Hashable {
+    var id: String {
+        databaseID
+    }
+    
+    let databaseID: String = UUID().uuidString
+    
+    let test: ScreeningTestConfiguration;
+    let profile: ScreeningProfile
+    
+    var questionResults: [ScreeningQuestionReport]
+    var subjectiveAssesment: ScreeningSubjectiveAssesment
+    
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(databaseID);
+    }
+    
+    public static func == (lhs: ScreeningReport, rhs: ScreeningReport) -> Bool {
+        return lhs.databaseID == rhs.databaseID;
+    }
+    
+    var score: Int {
+        questionResults.reduce(0, {$0 + ($1.score ? 1 : 0)})
+    }
+}
+
+struct ScreeningTestConfiguration {
+    
+    enum AgeRange: String {
+        case twoToThree  = "2 to 3 years"
+        case fourToFive  = "4 to 5 years"
+        case sixToSeven  = "6 to 7 years"
+        case eightToNine = "8 to 9 years"
+        case tenPlus     = "10+ years"
+        
+        static let entries: [AgeRange] = [.twoToThree, .fourToFive, .sixToSeven, .eightToNine, .tenPlus]
+    }
+    
+    enum TimeLimit: String {
+        case five      = "5 min"
+        case ten       = "10 min"
+        case twenty    = "20 min"
+        case thirty    = "30 min"
+        case unlimited = "Unlimited"
+        
+        static let entries: [TimeLimit] = [.five, .ten, .twenty, .thirty, .unlimited]
+    }
+   
+    /* not implemented as an option set, since that's annoying to iterate on */
+    enum Categories: String {
+        case bodyParts     = "Semantics: Body Parts"
+        case categories    = "Semantics: Categories"
+        case comprehension = "Function and Question Comprehension"
+        case prepositions  = "Prepositions"
+        case associations  = "Category Associations"
+        
+        static let entries: [Categories] = [.bodyParts, .categories, .comprehension, .prepositions, .associations]
+    }
+    
+    var ageRange: AgeRange = .twoToThree;
+    var timeLimit: TimeLimit = .unlimited
+    var categories: Set<Categories> = Set(Categories.entries)
+}
+
+struct ScreeningProfile {
+    
+    enum Gender: String {
+        case male = "Male"
+        case female = "Female"
+        case intersex = "Intersex"
+        case transexual = "Transexual"
+        case nonconforming = "Non-confrming"
+        case other = "Other"
+        
+        static let entries: [Gender] = [.male, .female, .intersex, .transexual, .nonconforming, .other]
+    }
+    
+    var date = Date()
+    var firstName = ""
+    var middleName = ""
+    var lastName = ""
+    
+    var gender = Gender.other
+    var birthday = Date()
+    
+    #warning("TODO fill out other fields below")
+}
+
+class ScreeningSession: ObservableObject {
+    
+    enum ScreeningSection: Int, Hashable {
+        case meta
+        case main
+        case finished
+        case subjectiveAssesment
+        case report
+    }
+    
+    let masterReports: Binding<[ScreeningReport]>!
+    
+    @Published var section: ScreeningSection! = .meta
+
+    @Published var testConfig = ScreeningTestConfiguration()
+    @Published var profile = ScreeningProfile();
+    
+    @Published var model: ScreeningModel!
+    @Published var report: ScreeningReport!
+    
+    @Published var questionIndex = 0;
+    
+    var activeQuestion: ScreeningQuestionDescriptor {
+        return self.model.questions[self.questionIndex]
+    }
+   
+    var activeReport: ScreeningQuestionReport {
+        get {
+            self.report.questionResults[self.questionIndex]
+        }
+        set {
+            self.report.questionResults[self.questionIndex] = newValue;
+        }
+    }
+    
+    init(masterReports: Binding<[ScreeningReport]>! = nil) {
+        self.masterReports = masterReports;
+    }
+    
+    func loadData(bundleName: String) {
+        guard let file = Bundle.main.url(forResource: bundleName, withExtension: "json"),
+              let data = try? Data(contentsOf: file) else {
+            return
+        }
+        
+        self.loadData(json: data);
+    }
+    
+    func loadData(json: String) {
+        guard let data = json.data(using: .utf8) else {
+            return;
+        }
+        
+        self.loadData(json: data);
+    }
+    
+    func loadData(json: Data) {
+        let encoder = JSONDecoder()
+        guard let model = try? encoder.decode(ScreeningModel.self, from: json) else {
+            return;
+        }
+        
+        self.model = model
+        self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults:  self.model.questions.enumerated().map({ScreeningQuestionReport(description: $1, index: $0, time: 0, hints: 0, score: false, notes: "")}), subjectiveAssesment: ScreeningSubjectiveAssesment());
+        self.questionIndex = 0;
+        
+        self.section = .main
+    }
+    
+    //goes to next question OR goes to finished if no more exist
+    func nextQuestion() {
+        if (self.questionIndex < self.model.questions.count - 1) {
+            self.questionIndex += 1
+        } else {
+            self.section = .finished;
+        }
+    }
+}

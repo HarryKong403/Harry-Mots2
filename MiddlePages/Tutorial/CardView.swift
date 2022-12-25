@@ -12,9 +12,12 @@ struct CardView: View {
 
   var body: some View {
     VStack {
-      page.image
+      page
+        .image
         .resizable()
         .scaledToFit()
+        .cornerRadius(15)
+        
       VStack {
         Text(page.text)
           .font(.headline)
@@ -22,8 +25,7 @@ struct CardView: View {
         Text(page.subtext)
           .font(.subheadline)
       }
-      .foregroundColor(.white)
-      .frame(width: 600, height: 100)
+      .frame(width: 600, height: 120)
       .multilineTextAlignment(.leading)
       .fixedSize(horizontal: false, vertical: true)
     }
@@ -32,6 +34,6 @@ struct CardView: View {
 
 struct CardView_Previews: PreviewProvider {
     static var previews: some View {
-      CardView(page: TutorialViewModel().tutorials[3].pages[4])
+      CardView(page: TutorialViewModel().tutorials[0].pages[0])
     }
 }
