@@ -1,6 +1,6 @@
 1) save screening data to backend using api. In conjunction with gathering the question data from the backend API
-2) Add camera
-3) Better recent screening view
+2) Email Results on the top bar (or possibly submit results with a popover)
+3) Vertical Home page
 
 Long Term:
 1) Add button setting to see if the +0 should be on the left side or right side
