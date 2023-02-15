@@ -25,6 +25,7 @@ struct ScreeningQuestionDescriptor: Codable {
     let id: String
     let prompt: String
     let category: String
+    let subCategory: String
     let hint: String
     
     let helpers: [String]
@@ -36,6 +37,7 @@ struct ScreeningQuestionDescriptor: Codable {
 struct ScreeningSubjectiveQuestion {
     let title: String
     var answer: Float
+    var notApplicable: Bool = false
 }
 
 struct ScreeningSubjectiveAssesment {
@@ -156,9 +158,11 @@ class ScreeningSession: ObservableObject {
         case finished
         case subjectiveAssesment
         case report
+        case advancedReport
     }
     
     let masterReports: Binding<[ScreeningReport]>!
+    let showingScreening: Binding<Bool>!
     
     @Published var section: ScreeningSection! = .meta
 
@@ -183,7 +187,10 @@ class ScreeningSession: ObservableObject {
         }
     }
     
-    init(masterReports: Binding<[ScreeningReport]>! = nil) {
+    
+    
+    init(showingScreening: Binding<Bool>! = nil, masterReports: Binding<[ScreeningReport]>! = nil) {
+        self.showingScreening = showingScreening;
         self.masterReports = masterReports;
     }
     

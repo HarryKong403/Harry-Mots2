@@ -12,17 +12,37 @@ struct ScreeningCompletionView: View {
     @StateObject var session: ScreeningSession
     
     var body: some View {
-        VStack {
-            Text("Test Complete!")
-                .font(.largeTitle)
-           
+        ZStack {
+            Color.background.ignoresSafeArea()
+            
             VStack {
-                NavigationLink(destination: ScreeningSubjectiveView(session: session), tag: ScreeningSession.ScreeningSection.subjectiveAssesment, selection: $session.section) {
-                    EmptyView()
-                }
+                Text("Congratulations!")
+                    .font(.inriaBold)
                 
-                Button("Go to clinician assessment") {
+                Image(systemName: "checkmark")
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 50)
+                    .foregroundColor(.white)
+                    .padding()
+                    .background(Circle().fill(.green))
+                
+                Text("Screening Completed!")
+                    .font(.inriaBoldSubtitle)
+                
+                VStack {
+                    NavigationLink(destination: ScreeningSubjectiveView(session: session), tag: ScreeningSession.ScreeningSection.subjectiveAssesment, selection: $session.section) {
+                        EmptyView()
+                    }
+                    
+                Spacer()
+                        .frame(height: 200)
+                    
+                Button("Clinician Assesment") {
                     session.section = .subjectiveAssesment
+                }
+                .font(.inriaBold)
+                    
                 }
             }
         }

@@ -28,8 +28,13 @@ struct QuestionControl: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: systemName)
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(width: 40, height: 40)
+                .bold()
         }
-        .buttonStyle(.borderless)
+        .buttonStyle(.plain)
+        .padding(.horizontal)
     }
 }
 
@@ -37,13 +42,15 @@ struct QuestionControl: View {
 struct CyclicProgressView: View {
     let progress: Double
     let label: String
+    let color: Color
     
-    init(progress: Double, label: String) {
+    init(progress: Double, label: String, color: Color? = nil) {
         self.progress = progress;
         self.label = label;
+        self.color = color ?? Color.complement
     }
     
-    init(secondsStart: TimeInterval, secondsLeft: TimeInterval) {
+    init(secondsStart: TimeInterval, secondsLeft: TimeInterval, color: Color? = nil) {
         var secondsLeft = secondsLeft;
         if secondsLeft < 0 {
             secondsLeft = 0;
@@ -53,23 +60,29 @@ struct CyclicProgressView: View {
         let minutes = Int(secondsLeft) / 60;
         let seconds = Int(secondsLeft) % 60
         self.label = String(format: "%d:%02d", minutes, seconds);
+        
+        self.color = color ?? Color.complement;
     }
     
     var body: some View {
         ZStack {
+        
             Circle()
-                .stroke(.black)
+                .trim(from: self.progress, to: 1)
+                .rotation(.degrees(270))
+                .stroke(.black, lineWidth: 3);
             
             Text(self.label)
-                .foregroundColor(.accentColor)
+                .foregroundColor(self.color)
+                .font(.inria)
             
             Circle()
-                .trim(from: 1 - self.progress, to: 1)
+                .trim(from:0, to:  self.progress)
                 .rotation(.degrees(270))
-                .stroke(Color.accentColor);
+                .stroke(self.color, lineWidth: 3);
                 
         }
-        .frame(width: 50, height: 50)
+        .frame(width: 85, height: 85)
     }
 }
 

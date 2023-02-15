@@ -24,6 +24,7 @@ struct ScreeningMetaView: View {
                             .tag(range.rawValue)
                     }
                 }
+
                 
                 Picker("Time Limit", selection: $session.testConfig.timeLimit) {
                     ForEach(ScreeningTestConfiguration.TimeLimit.entries, id: \.self) { limit in
@@ -37,7 +38,7 @@ struct ScreeningMetaView: View {
                 Text("Categories")
             }
         }
-        .navigationTitle("Screening Configuration")
+        .themed("Screening Configuration")
     }
     
     //dynamically loaded based on time limit
@@ -64,7 +65,7 @@ struct ScreeningMetaView: View {
                 Text("Profile")
             }
         }
-        .navigationTitle("Screening Categories")
+        .themed("Screening Categories")
     }
     
     var start: some View {
@@ -103,24 +104,27 @@ struct ScreeningMetaView: View {
                 
                 self.start
             }
+            .themed("Screening Profile")
             
             NavigationLink(destination: ScreeningQuestionView(session: session), tag: ScreeningSession.ScreeningSection.main, selection: $session.section) {
                 EmptyView()
             }
         }
-        .navigationTitle("Screening Profile")
         .onAppear {
             self.session.section = .meta;
         }
     }
     
     var body: some View {
-        self.configuration;
+        self.configuration
     }
 }
 
 struct ScreeningMetaView_Previews: PreviewProvider {
     static var previews: some View {
         ScreeningMetaView(bundleName: "modular", session: ScreeningSession())
+            .onAppear {
+               theme()
+            }
     }
 }
