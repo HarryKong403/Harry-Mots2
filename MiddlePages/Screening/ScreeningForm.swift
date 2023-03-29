@@ -20,6 +20,6 @@ extension Form {
 
 extension Button {
     func theme() -> some View {
-        self.background(Color.control.ignoresSafeArea())
+        self.background(Color.control.ignoresSafeArea().padding())
     }
 }

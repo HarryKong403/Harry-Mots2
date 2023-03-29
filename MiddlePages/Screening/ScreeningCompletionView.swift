@@ -7,15 +7,39 @@
 
 import SwiftUI
 
+fileprivate let fps: Double = 15
+fileprivate let names: [String] = ["CongratulationsPageAnimation1", "CongratulationsPageAnimation2", "CongratulationsPageAnimation3", "CongratulationsPageAnimation4", "CongratulationsPageAnimation5", "CongratulationsPageAnimation6", "CongratulationsPageAnimation7", "CongratulationsPageAnimation8", "CongratulationsPageAnimation9", "CongratulationsPageAnimation10", "CongratulationsPageAnimation11", "CongratulationsPageAnimation12", "CongratulationsPageAnimation13", "CongratulationsPageAnimation14", "CongratulationsPageAnimation15", "CongratulationsPageAnimation16", "CongratulationsPageAnimation17"]
+
 struct ScreeningCompletionView: View {
     
     @StateObject var session: ScreeningSession
+    @State private var startTime: Date = Date().addingTimeInterval(3)
+    @State private var currTime: Date = Date()
+    private let timer = Timer.publish(every: 1 / fps, on: .main, in: .common).autoconnect()
+    
+    var animation: some View {
+        ZStack {
+            Image("congratulationsBackground")
+            Image(names[max(0, min(Int((currTime.timeIntervalSince1970 - startTime.timeIntervalSince1970) * fps), names.count - 1))])
+        }
+            .onAppear {
+                self.startTime = Date();
+            }
+            .onReceive(timer) { time in
+                currTime = time
+            }
+            .onDisappear {
+                self.timer.upstream.connect().cancel()
+            }
+    }
     
     var body: some View {
-        ZStack {
+        ZStack() {
             Color.background.ignoresSafeArea()
             
             VStack {
+                self.animation
+                
                 Text("Congratulations!")
                     .font(.inriaBold)
                 
@@ -35,9 +59,7 @@ struct ScreeningCompletionView: View {
                         EmptyView()
                     }
                     
-                Spacer()
-                        .frame(height: 200)
-                    
+                
                 Button("Clinician Assesment") {
                     session.section = .subjectiveAssesment
                 }

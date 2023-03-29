@@ -25,8 +25,10 @@ struct ScreeningQuestionView: View {
     @State private var startTime: Date = Date()
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     
+    @State private var homeConfirm = false
+    
     var header: some View {
-        VStack(alignment: .leading) {
+        VStack(alignment: .center) {
             HStack {
                 Text("ID #\(self.session.activeQuestion.id)")
                 
@@ -35,8 +37,21 @@ struct ScreeningQuestionView: View {
             .foregroundColor(.gray)
             .toolbar {
                 Button {
-                    session.showingScreening.wrappedValue.toggle()
+                    homeConfirm = true;
                 } label: { Image(systemName: "house")
+                }
+                .popover(isPresented: $homeConfirm) {
+                    VStack {
+                        Text("Confirm Exit Session")
+                        Button("Go Home") {
+                            self.session.showingScreening.wrappedValue.toggle()
+                        }
+                        
+                        Button("Cancel") {
+                            homeConfirm = false
+                        }
+                    }
+                    .padding()
                 }
             }
             .font(.inriaSmall)

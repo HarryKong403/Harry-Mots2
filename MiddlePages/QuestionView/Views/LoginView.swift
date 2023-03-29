@@ -17,35 +17,42 @@ struct LoginView: View {
             Text("Sign-up/ Log-in")
                 .font(.title2)
                 .fontWeight(.semibold)
-        VStack(alignment: .leading) {
+            VStack(alignment: .leading) {
                 Button(action: showButtonsView) {
                     Text("< Back")
-            }
+                }
                 .padding(.horizontal)
-        Form {
-            TextFieldsView(fieldName: $email, fieldPlaceHolder: "Enter your email", fieldLeftHolder: "Email")
-            TextFieldsView(fieldName: $password, fieldPlaceHolder: "Enter your password", fieldLeftHolder: "Password")
-            Button(action: {
-               
-               }) {
-               Text("Sign in")
-               }
-               .frame(maxWidth: .infinity, maxHeight: 45)
-               .background(Color.purple)
-               .foregroundColor(.white)
-               .scaledToFill()
-            Button(action: {
-               showSignupView()
-               }) {
-               Text("Create Account")
-               }
-               .frame(maxWidth: .infinity, maxHeight: 45)
-               .background(Color.purple)
-               .foregroundColor(.white)
-               .scaledToFill()
+                
+                Spacer().frame(maxHeight: 100)
+                
+                Form {
+                    TextFieldsView(fieldName: $email, fieldPlaceHolder: "Enter your email", fieldLeftHolder: "Email")
+                    TextFieldsView(fieldName: $password, fieldPlaceHolder: "Enter your password", fieldLeftHolder: "Password")
+                    
+                }
+                .themed("Log In")
+                .frame(maxHeight: 150)
+            
+                HStack(alignment: .center) {
+                    Button("Sign In") {
+                        
+                    }
+                    .font(.inria)
+                    .padding()
+                    
+                    Button("Create Account") {
+                        showSignupView()
+                    }
+                    .font(.inria)
+                    .foregroundColor(.black)
+                }
+                .frame(maxWidth: .infinity)
+                
+                Spacer()
+                
+            }
         }
-        }
-        }
+        .background(Color.background.ignoresSafeArea())
     }
 }
 func showButtonsView1() {
