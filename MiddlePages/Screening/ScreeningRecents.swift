@@ -39,7 +39,7 @@ struct ScreeningRecents: View {
                 }
             }
             
-            NavigationLink(destination: ScreeningView(bundleName: "modular", masterReports: $reports), isActive: self.$isActive) {
+            NavigationLink(destination: ScreeningView(bundleName: "modular", showingScreening: $showScreenings, masterReports: $reports), isActive: self.$isActive) {
                 EmptyView()
             }
             .isDetailLink(false)
@@ -63,6 +63,7 @@ struct ScreeningRecents: View {
                     deleteButton
                         .padding(.horizontal, 20)
                 }
+                .font(.inriaSmall)
             }
             
             ToolbarItem(placement: .navigationBarTrailing) {
@@ -71,6 +72,7 @@ struct ScreeningRecents: View {
                         .padding(.horizontal, 20)
                     new
                 }
+                .font(.inriaSmall)
             }
         }
     }

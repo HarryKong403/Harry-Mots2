@@ -90,15 +90,15 @@ struct ScreeningReportView: View {
         Text("\(question.title): \(Int(question.answer))")
     }
     
+    @State private var showingSubmission = false
+    
     var body: some View {
         List {
             Section {
                 Text(report.profile.firstName + " " + report.profile.lastName)
                 Text("Score: \(report.score) out of \(report.questionResults.count)")
                 
-                Button("Email Results") {
-                    
-                }
+               
             } header: {
                 Text("Summary")
             }
@@ -114,6 +114,7 @@ struct ScreeningReportView: View {
             .sheet(item: self.$showingVideo) { url in
                 VideoPlayer(player: AVPlayer(url: url as URL))
             }
+
             
             Section {
                 ForEach(report.subjectiveAssesment.questions, id: \.title) { question in
@@ -123,9 +124,37 @@ struct ScreeningReportView: View {
                 Text("Subjective")
             }
         }
+        .background(Color.background.ignoresSafeArea())
+        .font(.inriaSmall)
         .navigationTitle("Screening Report")
         .toolbar {
             NavigationLink("Recent Screenings", destination: ScreeningRecents())
+                .font(.inriaSmall)
+            NavigationLink("Custom Report", destination: ScreeningAdvancedView(session: session))
+                .font(.inriaSmall)
+        }
+        .toolbar {
+            Button("Submit Results") {
+                showingSubmission = true
+            }
+            .font(.inriaSmall)
+            .popover(isPresented: $showingSubmission) {
+                VStack {
+                    Group {
+                        Button("Save Local") {
+                            
+                        }
+                        
+                        Button("Upload to Server") {
+                            
+                        }
+                        
+                        Button("Email") {
+                            //don't upload media (since too large)
+                        }
+                    }.padding(3)
+                }.padding()
+            }
         }
         .onAppear {
             self.session.section = .report;

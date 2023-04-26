@@ -37,7 +37,7 @@ struct ScreeningMetaView: View {
                 Text("Categories")
             }
         }
-        .navigationTitle("Screening Configuration")
+        .themed("Screening Configuration")
     }
     
     //dynamically loaded based on time limit
@@ -64,7 +64,7 @@ struct ScreeningMetaView: View {
                 Text("Profile")
             }
         }
-        .navigationTitle("Screening Categories")
+        .themed("Screening Categories")
     }
     
     var start: some View {
@@ -83,7 +83,6 @@ struct ScreeningMetaView: View {
         VStack {
             Form {
                 Section(header: Text("Profile")) {
-                    DatePicker("Exam Date", selection: $session.profile.date, displayedComponents: .date)
                     
                     TextField("First Name", text: $session.profile.firstName)
                     TextField("Middle Name", text: $session.profile.middleName)
@@ -98,29 +97,43 @@ struct ScreeningMetaView: View {
                     
                     DatePicker("Birthday", selection: $session.profile.birthday, displayedComponents: .date)
                     
-                    Text("TODO rest of fields")
+                    TextField("School", text: $session.profile.school)
+                    TextField("Grade", text: $session.profile.grade)
+                    TextField("Race", text: $session.profile.race)
+                    TextField("Ethnicity", text: $session.profile.ethnicity)
+                    TextField("Native Language(s)", text: $session.profile.nativeLanguages)
+                }
+                
+                Section(header: Text("Test Environment")) {
+                    TextField("Specialist Name", text: $session.profile.specialistName)
+                    TextField("Clinician Name", text: $session.profile.clinicianName)
+                    TextField("Screening Location", text: $session.profile.screeningLocation)
+                    DatePicker("Exam Date", selection: $session.profile.date, displayedComponents: .date)
                 }
                 
                 self.start
             }
+            .themed("Screening Profile")
             
             NavigationLink(destination: ScreeningQuestionView(session: session), tag: ScreeningSession.ScreeningSection.main, selection: $session.section) {
                 EmptyView()
             }
         }
-        .navigationTitle("Screening Profile")
         .onAppear {
             self.session.section = .meta;
         }
     }
     
     var body: some View {
-        self.configuration;
+        self.configuration
     }
 }
 
 struct ScreeningMetaView_Previews: PreviewProvider {
     static var previews: some View {
         ScreeningMetaView(bundleName: "modular", session: ScreeningSession())
+            .onAppear {
+               theme()
+            }
     }
 }

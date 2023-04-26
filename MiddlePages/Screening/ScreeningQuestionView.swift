@@ -17,7 +17,7 @@ extension URL: Identifiable {
 struct ScreeningQuestionView: View {
     
     @ObservedObject var session: ScreeningSession
-        
+    
     @State private var choices: [String] = []
     @State private var targets: [CGFloat] = [];
     @State private var imageFocused: UIImage? = nil
@@ -25,33 +25,76 @@ struct ScreeningQuestionView: View {
     @State private var startTime: Date = Date()
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     
-    var header: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 0) {
-                Text("Q\(self.session.questionIndex + 1) " + self.session.activeQuestion.prompt)
-                    .font(.title)
-                    .fontWeight(.bold)
-                Text("Category: \(self.session.activeQuestion.category) ID:\(self.session.activeQuestion.id): ")
-                    .padding(.leading)
-            }
-            
-            Spacer()
+    @State private var homeConfirm = false
     
-            CyclicProgressView(secondsStart: session.activeQuestion.maxTime, secondsLeft: session.activeQuestion.maxTime - session.activeReport.time)
-                .onAppear {
-                    self.startTime = Date();
+    var header: some View {
+        VStack(alignment: .center) {
+            HStack {
+                Text("ID #\(self.session.activeQuestion.id)")
+                
+                Text("\(session.questionIndex.description) of \(session.model.questions.count)")
+            }
+            .foregroundColor(.gray)
+            .toolbar {
+                Button {
+                    homeConfirm = true;
+                } label: { Image(systemName: "house")
                 }
-                .onChange(of: self.session.questionIndex) { _ in
-                    self.startTime = Date();
+                .popover(isPresented: $homeConfirm) {
+                    VStack {
+                        Text("Confirm Exit Session")
+                        Button("Go Home") {
+                            self.session.showingScreening.wrappedValue.toggle()
+                        }
+                        
+                        Button("Cancel") {
+                            homeConfirm = false
+                        }
+                    }
+                    .padding()
                 }
-                .onReceive(timer) { time in
-                    session.activeReport.time = time.timeIntervalSince(self.startTime);
+            }
+            .font(.inriaSmall)
+            .padding([.leading, .top])
+            .ignoresSafeArea()
+                
+            HStack {
+                CyclicProgressView(progress: Double(session.questionIndex) / Double(session.model.questions.count), label: String(format: "%d%%", Int(Double(session.questionIndex) / Double(session.model.questions.count) * 100)), color: .green)
+                    .padding()
+                
+                Spacer()
+                
+                VStack(spacing: 0) {
+                    Text("Q\(self.session.questionIndex + 1) " + self.session.activeQuestion.prompt)
+                        .font(.inriaBold)
+                        .fontWeight(.bold)
+                    Text("Category: \(self.session.activeQuestion.category)")
+                        .font(.inria)
+                        .padding(.leading)
+                    Text("Sub-category: \(self.session.activeQuestion.subCategory)")
+                        .font(.inria)
+                        .padding(.leading)
                 }
-                .onDisappear {
-                    self.timer.upstream.connect().cancel()
-                }
+                
+                Spacer()
+                
+                CyclicProgressView(secondsStart: session.activeQuestion.maxTime, secondsLeft: session.activeQuestion.maxTime - session.activeReport.time)
+                    .onAppear {
+                        self.startTime = Date();
+                    }
+                    .onChange(of: self.session.questionIndex) { _ in
+                        self.startTime = Date();
+                    }
+                    .onReceive(timer) { time in
+                        session.activeReport.time = time.timeIntervalSince(self.startTime);
+                    }
+                    .onDisappear {
+                        self.timer.upstream.connect().cancel()
+                    }
+                    .padding()
+            }
+            .padding()
         }
-        .padding()
     }
     
     var image: some View {
@@ -78,6 +121,7 @@ struct ScreeningQuestionView: View {
         VStack {
             TextField("Notes", text: self.$session.activeReport.notes)
                 .padding()
+                .font(.inriaSmall)
         }
     }
     
@@ -85,10 +129,12 @@ struct ScreeningQuestionView: View {
         HStack {
             //notes/media
             Group {
-                QuestionControl(systemName: "xmark") {
+                Button("Incorrect") {
                     self.session.activeReport.score = false;
                     self.session.nextQuestion()
                 }
+                .font(.inriaBoldSubtitle)
+                .foregroundColor(.red)
             }
 
             Spacer()
@@ -100,40 +146,50 @@ struct ScreeningQuestionView: View {
                 .popover(isPresented: $showingVideoNotes) {
                     VStack {
                         Text("Media Notes")
+                            .font(.inriaBoldSubtitle)
                         
-                        if let url = self.session.activeReport.videoURL {
-                            Button("View Recording") {
-                                showingRecording = url as URL;
-                                showingVideoNotes = false;
+                        HStack {
+                            if let url = self.session.activeReport.videoURL {
+                                Button("View Recording") {
+                                    showingRecording = url as URL;
+                                    showingVideoNotes = false;
+                                }
+                                .padding()
+                                
+                                Button("Rerecord") {
+                                    self.showingVideoNotes = false;
+                                    self.recording = true;
+                                }
+                                .padding()
+                            } else {
+                                Button("Record") {
+                                    self.showingVideoNotes = false
+                                    self.recording = true;
+                                }
+                                .padding()
                             }
                             
-                            Button("Rerecord") {
-                                self.showingVideoNotes = false;
-                                self.recording = true;
-                            }
-                        } else {
-                            Button("Record") {
-                                self.showingVideoNotes = false
-                                self.recording = true;
-                            }
-                        }
-                        
-                        if self.session.activeReport.photo != nil {
-                            Button("View Photo") {
-                                showingPhoto = true;
-                                showingVideoNotes = false;
-                            }
-                            
-                            Button("Retake Photo") {
-                                self.showingVideoNotes = false;
-                                self.takingPhoto = true;
-                            }
-                        } else {
-                            Button("Take Photo") {
-                                self.showingVideoNotes = false
-                                self.takingPhoto = true;
+                            if self.session.activeReport.photo != nil {
+                                Button("View Photo") {
+                                    showingPhoto = true;
+                                    showingVideoNotes = false;
+                                }
+                                .padding()
+                                
+                                Button("Retake Photo") {
+                                    self.showingVideoNotes = false;
+                                    self.takingPhoto = true;
+                                }
+                                .padding()
+                            } else {
+                                Button("Take Photo") {
+                                    self.showingVideoNotes = false
+                                    self.takingPhoto = true;
+                                }
+                              
                             }
                         }
+                        .font(.inria)
                     }
                     .padding()
                 }
@@ -165,6 +221,7 @@ struct ScreeningQuestionView: View {
                         .onAppear {
                             self.session.activeReport.hints += 1
                         }
+                        .font(.inriaSmall)
                 }
                 
                 QuestionControl(systemName: "repeat") {
@@ -175,24 +232,21 @@ struct ScreeningQuestionView: View {
             Spacer()
             
             Group {
-                QuestionControl(systemName: "checkmark") {
+                Button("Correct") {
                     self.session.activeReport.score = true;
                     self.session.nextQuestion()
                 }
+                .font(.inriaBoldSubtitle)
+                .foregroundColor(.green)
             }
         }
         .padding()
+        .padding(.horizontal)
     }
     
     //poly fill
     var controls: some View {
-        if #available(iOS 16.0, *) {
-            return self.mainControls
-                .background(Color.gray.opacity(0.2))
-        } else {
-            return self.mainControls
-                .background(Color.gray.opacity(0.2))
-        }
+        self.mainControls
     }
     
     var imageFocus: some View {
@@ -243,8 +297,10 @@ struct ScreeningQuestionView: View {
                 Button(helper) {
                     self.session.activeReport.notes = helper
                 }
+                .font(.inria)
                 .padding()
                 .background(Color.gray.opacity(0.2))
+                .foregroundColor(.black)
                 .cornerRadius(4)
             }
         }
@@ -256,6 +312,8 @@ struct ScreeningQuestionView: View {
     var body: some View {
         VStack {
             ZStack {
+                Color.background.ignoresSafeArea()
+                
                 VStack {
                     self.header
                     Spacer()

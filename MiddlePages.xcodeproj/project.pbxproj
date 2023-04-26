@@ -19,7 +19,6 @@
 		3A7A88D02703FAAF0001161E /* MiddlePagesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A7A88CF2703FAAF0001161E /* MiddlePagesApp.swift */; };
 		3A7A88D42703FAB00001161E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3A7A88D32703FAB00001161E /* Assets.xcassets */; };
 		3A7A88D72703FAB00001161E /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3A7A88D62703FAB00001161E /* Preview Assets.xcassets */; };
-		3ABD2D88274DD3E500410EF6 /* beppe.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 3ABD2D86274DD3E500410EF6 /* beppe.mp3 */; };
 		3ABD2D89274DD3E500410EF6 /* HomePage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ABD2D87274DD3E500410EF6 /* HomePage.swift */; };
 		B40870EC2949885700A7A17D /* ScreeningRecents.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40870EB2949885700A7A17D /* ScreeningRecents.swift */; };
 		B40870EE29498AA400A7A17D /* modular.json in Resources */ = {isa = PBXBuildFile; fileRef = B40870ED29498AA400A7A17D /* modular.json */; };
@@ -28,10 +27,14 @@
 		B4294C132925CEA600706D86 /* ScreeningSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4294C122925CEA600706D86 /* ScreeningSession.swift */; };
 		B4294C172925D3EA00706D86 /* ScreeningCompletionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4294C162925D3EA00706D86 /* ScreeningCompletionView.swift */; };
 		B4294C192925D3FF00706D86 /* ScreeningViewHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4294C182925D3FE00706D86 /* ScreeningViewHelpers.swift */; };
+		B43195022977ACC7009587C4 /* ScreeningAdvanced.swift in Sources */ = {isa = PBXBuildFile; fileRef = B43195012977ACC7009587C4 /* ScreeningAdvanced.swift */; };
 		B43D1B7D2932DACC0072E40E /* ScreeningSubjectiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B43D1B7C2932DACC0072E40E /* ScreeningSubjectiveView.swift */; };
 		B43EC6EE292B0DF200DFCF64 /* ScreeningMetaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B43EC6ED292B0DF200DFCF64 /* ScreeningMetaView.swift */; };
 		B43EC6F0292B0E1800DFCF64 /* ScreeningReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B43EC6EF292B0E1800DFCF64 /* ScreeningReportView.swift */; };
 		B45F8C582941AC2600B19BD8 /* ScreeningVideo.swift in Sources */ = {isa = PBXBuildFile; fileRef = B45F8C572941AC2600B19BD8 /* ScreeningVideo.swift */; };
+		B46A2DB929806B9500BBA610 /* InriaSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B46A2DB829806B9500BBA610 /* InriaSans-Regular.ttf */; };
+		B46A2DBE2980756600BBA610 /* InriaSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B46A2DBD2980756600BBA610 /* InriaSans-Bold.ttf */; };
+		B46A2DC02980E7E000BBA610 /* ScreeningForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = B46A2DBF2980E7E000BBA610 /* ScreeningForm.swift */; };
 		B47243EB2957D28E0074379F /* CheckBoxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B47243E32957D28E0074379F /* CheckBoxView.swift */; };
 		B47243F02957D28F0074379F /* ButtonsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B47243E92957D28E0074379F /* ButtonsView.swift */; };
 		B47243F52957D2A20074379F /* VaccinationSubview.swift in Sources */ = {isa = PBXBuildFile; fileRef = B47243F42957D2A20074379F /* VaccinationSubview.swift */; };
@@ -59,7 +62,6 @@
 		3A7A88D32703FAB00001161E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		3A7A88D62703FAB00001161E /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		3A7A88D82703FAB00001161E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		3ABD2D86274DD3E500410EF6 /* beppe.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = beppe.mp3; sourceTree = "<group>"; };
 		3ABD2D87274DD3E500410EF6 /* HomePage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HomePage.swift; sourceTree = "<group>"; };
 		B40870EB2949885700A7A17D /* ScreeningRecents.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ScreeningRecents.swift; sourceTree = "<group>"; };
 		B40870ED29498AA400A7A17D /* modular.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = modular.json; sourceTree = "<group>"; };
@@ -68,10 +70,14 @@
 		B4294C122925CEA600706D86 /* ScreeningSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningSession.swift; sourceTree = "<group>"; };
 		B4294C162925D3EA00706D86 /* ScreeningCompletionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningCompletionView.swift; sourceTree = "<group>"; };
 		B4294C182925D3FE00706D86 /* ScreeningViewHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningViewHelpers.swift; sourceTree = "<group>"; };
+		B43195012977ACC7009587C4 /* ScreeningAdvanced.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningAdvanced.swift; sourceTree = "<group>"; };
 		B43D1B7C2932DACC0072E40E /* ScreeningSubjectiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningSubjectiveView.swift; sourceTree = "<group>"; };
 		B43EC6ED292B0DF200DFCF64 /* ScreeningMetaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningMetaView.swift; sourceTree = "<group>"; };
 		B43EC6EF292B0E1800DFCF64 /* ScreeningReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningReportView.swift; sourceTree = "<group>"; };
 		B45F8C572941AC2600B19BD8 /* ScreeningVideo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningVideo.swift; sourceTree = "<group>"; };
+		B46A2DB829806B9500BBA610 /* InriaSans-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "InriaSans-Regular.ttf"; sourceTree = "<group>"; };
+		B46A2DBD2980756600BBA610 /* InriaSans-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "InriaSans-Bold.ttf"; sourceTree = "<group>"; };
+		B46A2DBF2980E7E000BBA610 /* ScreeningForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningForm.swift; sourceTree = "<group>"; };
 		B47243E32957D28E0074379F /* CheckBoxView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CheckBoxView.swift; sourceTree = "<group>"; };
 		B47243E92957D28E0074379F /* ButtonsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ButtonsView.swift; sourceTree = "<group>"; };
 		B47243F42957D2A20074379F /* VaccinationSubview.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VaccinationSubview.swift; sourceTree = "<group>"; };
@@ -113,6 +119,7 @@
 		3A55AE90276AA6E7003AF5C6 /* Screening */ = {
 			isa = PBXGroup;
 			children = (
+				B46A2DBF2980E7E000BBA610 /* ScreeningForm.swift */,
 				B40870EB2949885700A7A17D /* ScreeningRecents.swift */,
 				B4294C0A2925873600706D86 /* ScreeningView.swift */,
 				B43EC6ED292B0DF200DFCF64 /* ScreeningMetaView.swift */,
@@ -120,6 +127,7 @@
 				B4294C162925D3EA00706D86 /* ScreeningCompletionView.swift */,
 				B43D1B7C2932DACC0072E40E /* ScreeningSubjectiveView.swift */,
 				B43EC6EF292B0E1800DFCF64 /* ScreeningReportView.swift */,
+				B43195012977ACC7009587C4 /* ScreeningAdvanced.swift */,
 				B4294C122925CEA600706D86 /* ScreeningSession.swift */,
 				B45F8C572941AC2600B19BD8 /* ScreeningVideo.swift */,
 				B4294C182925D3FE00706D86 /* ScreeningViewHelpers.swift */,
@@ -155,9 +163,8 @@
 				B47243F22957D2A20074379F /* Child Profile */,
 				3A55AE90276AA6E7003AF5C6 /* Screening */,
 				3A7A88CF2703FAAF0001161E /* MiddlePagesApp.swift */,
-				3A7A88D32703FAB00001161E /* Assets.xcassets */,
 				3A7A88D82703FAB00001161E /* Info.plist */,
-				3A7A88D52703FAB00001161E /* Preview Content */,
+				B46A2DB629806AC500BBA610 /* Resources */,
 			);
 			path = MiddlePages;
 			sourceTree = "<group>";
@@ -173,10 +180,28 @@
 		3ABD2D85274DD3C400410EF6 /* HomePage */ = {
 			isa = PBXGroup;
 			children = (
-				3ABD2D86274DD3E500410EF6 /* beppe.mp3 */,
 				3ABD2D87274DD3E500410EF6 /* HomePage.swift */,
 			);
 			path = HomePage;
+			sourceTree = "<group>";
+		};
+		B46A2DB629806AC500BBA610 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				B46A2DB729806B8C00BBA610 /* Fonts */,
+				3A7A88D32703FAB00001161E /* Assets.xcassets */,
+				3A7A88D52703FAB00001161E /* Preview Content */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		B46A2DB729806B8C00BBA610 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				B46A2DBD2980756600BBA610 /* InriaSans-Bold.ttf */,
+				B46A2DB829806B9500BBA610 /* InriaSans-Regular.ttf */,
+			);
+			path = Fonts;
 			sourceTree = "<group>";
 		};
 		B47243E12957D28E0074379F /* QuestionView */ = {
@@ -287,11 +312,12 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				3ABD2D88274DD3E500410EF6 /* beppe.mp3 in Resources */,
+				B46A2DBE2980756600BBA610 /* InriaSans-Bold.ttf in Resources */,
 				3A7A88D72703FAB00001161E /* Preview Assets.xcassets in Resources */,
 				B48387992937105900742BFB /* TODO in Resources */,
 				10E6C1CA28C8405D00BD46FB /* tutorialData.json in Resources */,
 				B40870EE29498AA400A7A17D /* modular.json in Resources */,
+				B46A2DB929806B9500BBA610 /* InriaSans-Regular.ttf in Resources */,
 				3A7A88D42703FAB00001161E /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -315,6 +341,8 @@
 				B47243EB2957D28E0074379F /* CheckBoxView.swift in Sources */,
 				B47243F72957D4760074379F /* SettingsView.swift in Sources */,
 				B47243F52957D2A20074379F /* VaccinationSubview.swift in Sources */,
+				B46A2DC02980E7E000BBA610 /* ScreeningForm.swift in Sources */,
+				B43195022977ACC7009587C4 /* ScreeningAdvanced.swift in Sources */,
 				B43D1B7D2932DACC0072E40E /* ScreeningSubjectiveView.swift in Sources */,
 				B43EC6F0292B0E1800DFCF64 /* ScreeningReportView.swift in Sources */,
 				10E6C1CF28C8405D00BD46FB /* OnboardingView.swift in Sources */,
@@ -460,11 +488,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_ASSET_PATHS = "\"MiddlePages/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"MiddlePages/Resources/Preview Content\"";
 				DEVELOPMENT_TEAM = T35KD9JHQ6;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = MiddlePages/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -482,11 +510,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_ASSET_PATHS = "\"MiddlePages/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"MiddlePages/Resources/Preview Content\"";
 				DEVELOPMENT_TEAM = T35KD9JHQ6;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = MiddlePages/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

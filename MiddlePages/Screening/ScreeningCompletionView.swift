@@ -7,22 +7,64 @@
 
 import SwiftUI
 
+fileprivate let fps: Double = 15
+fileprivate let names: [String] = ["CongratulationsPageAnimation1", "CongratulationsPageAnimation2", "CongratulationsPageAnimation3", "CongratulationsPageAnimation4", "CongratulationsPageAnimation5", "CongratulationsPageAnimation6", "CongratulationsPageAnimation7", "CongratulationsPageAnimation8", "CongratulationsPageAnimation9", "CongratulationsPageAnimation10", "CongratulationsPageAnimation11", "CongratulationsPageAnimation12", "CongratulationsPageAnimation13", "CongratulationsPageAnimation14", "CongratulationsPageAnimation15", "CongratulationsPageAnimation16", "CongratulationsPageAnimation17"]
+
 struct ScreeningCompletionView: View {
     
     @StateObject var session: ScreeningSession
+    @State private var startTime: Date = Date().addingTimeInterval(3)
+    @State private var currTime: Date = Date()
+    private let timer = Timer.publish(every: 1 / fps, on: .main, in: .common).autoconnect()
+    
+    var animation: some View {
+        ZStack {
+            Image("congratulationsBackground")
+            Image(names[max(0, min(Int((currTime.timeIntervalSince1970 - startTime.timeIntervalSince1970) * fps), names.count - 1))])
+        }
+            .onAppear {
+                self.startTime = Date();
+            }
+            .onReceive(timer) { time in
+                currTime = time
+            }
+            .onDisappear {
+                self.timer.upstream.connect().cancel()
+            }
+    }
     
     var body: some View {
-        VStack {
-            Text("Test Complete!")
-                .font(.largeTitle)
-           
+        ZStack() {
+            Color.background.ignoresSafeArea()
+            
             VStack {
-                NavigationLink(destination: ScreeningSubjectiveView(session: session), tag: ScreeningSession.ScreeningSection.subjectiveAssesment, selection: $session.section) {
-                    EmptyView()
-                }
+                self.animation
                 
-                Button("Go to clinician assessment") {
+                Text("Congratulations!")
+                    .font(.inriaBold)
+                
+                Image(systemName: "checkmark")
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 50)
+                    .foregroundColor(.white)
+                    .padding()
+                    .background(Circle().fill(.green))
+                
+                Text("Screening Completed!")
+                    .font(.inriaBoldSubtitle)
+                
+                VStack {
+                    NavigationLink(destination: ScreeningSubjectiveView(session: session), tag: ScreeningSession.ScreeningSection.subjectiveAssesment, selection: $session.section) {
+                        EmptyView()
+                    }
+                    
+                
+                Button("Clinician Assesment") {
                     session.section = .subjectiveAssesment
+                }
+                .font(.inriaBold)
+                    
                 }
             }
         }

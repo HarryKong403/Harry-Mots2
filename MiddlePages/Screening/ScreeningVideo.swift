@@ -55,7 +55,6 @@ struct ScreeningPhotoRecorder: UIViewControllerRepresentable {
     }
 }
 
-
 class CameraCoordinator: NSObject, UINavigationControllerDelegate, UIImagePickerControllerDelegate {
     var picker: ScreeningVideoRecorder!
     var photoPicker: ScreeningPhotoRecorder!
