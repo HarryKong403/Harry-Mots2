@@ -27,7 +27,7 @@ struct LoginView: View {
                 
                 Form {
                     TextFieldsView(fieldName: $email, fieldPlaceHolder: "Enter your email", fieldLeftHolder: "Email")
-                    TextFieldsView(fieldName: $password, fieldPlaceHolder: "Enter your password", fieldLeftHolder: "Password")
+                    SecureFieldsView(fieldName: $password, fieldPlaceHolder: "Enter your password", fieldLeftHolder: "Password")
                     
                 }
                 .themed("Log In")

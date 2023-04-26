@@ -73,9 +73,9 @@ struct SignUpView: View {
                 .padding(.horizontal)
                 Form {
                     Section(header: Text("Name")) {
-                        TextFieldsView(fieldName: $firstName, fieldPlaceHolder: "Enter First Name", fieldLeftHolder: "First Name")
+                        TextFieldsView(fieldName: $firstName, fieldPlaceHolder: "Enter First Name", fieldLeftHolder: "First Name", isRequired: true)
                         TextFieldsView(fieldName: $middleName, fieldPlaceHolder: "Enter Middle Name", fieldLeftHolder: "Middle Name")
-                        TextFieldsView(fieldName: $lastName, fieldPlaceHolder: "Enter Last Name", fieldLeftHolder: "Last Name")
+                        TextFieldsView(fieldName: $lastName, fieldPlaceHolder: "Enter Last Name", fieldLeftHolder: "Last Name", isRequired: true)
                         Picker(selection: $pronouns1, label: Text("Pronouns")) {
                             ForEach(0 ..< prnouns.count) {
                                 Text("\(self.prnouns[$0])")
@@ -90,7 +90,7 @@ struct SignUpView: View {
                     }
                     
                     Section(header: Text("Work")) {
-                        TextFieldsView(fieldName: $organizationName, fieldPlaceHolder: "Enter Organization Name", fieldLeftHolder: "Organization Name")
+                        TextFieldsView(fieldName: $organizationName, fieldPlaceHolder: "Enter Organization Name", fieldLeftHolder: "Organization Name",isRequired: true)
                         TextFieldsView(fieldName: $department, fieldPlaceHolder: "Enter Department Name", fieldLeftHolder: "Department")
                         TextFieldsView(fieldName: $siteName, fieldPlaceHolder: "Enter Site Name", fieldLeftHolder: "Site Name")
                         TextFieldsView(fieldName: $groupName, fieldPlaceHolder: "Enter Group Name", fieldLeftHolder: "Group Name")
@@ -100,19 +100,32 @@ struct SignUpView: View {
                         TextFieldsView(fieldName: $address1, fieldPlaceHolder: "Enter Address", fieldLeftHolder: "Address")
                         TextFieldsView(fieldName: $address2, fieldPlaceHolder: "Enter Address 2", fieldLeftHolder: "Address 2")
                         TextFieldsView(fieldName: $city, fieldPlaceHolder: "Enter City", fieldLeftHolder: "City")
-                        TextFieldsView(fieldName: $state, fieldPlaceHolder: "Enter State", fieldLeftHolder: "State")
-                        TextFieldsView(fieldName: $country, fieldPlaceHolder: "Enter Country", fieldLeftHolder: "Country")
+                        TextFieldsView(fieldName: $state, fieldPlaceHolder: "Enter State", fieldLeftHolder: "State", isRequired: true)
+                        TextFieldsView(fieldName: $country, fieldPlaceHolder: "Enter Country", fieldLeftHolder: "Country", isRequired: true)
                         TextFieldsView(fieldName: $zipCode, fieldPlaceHolder: "Enter Zip code", fieldLeftHolder: "Zip code/Postal code")
                         TextFieldsView(fieldName: $phoneNumber, fieldPlaceHolder: "Enter Phone Number", fieldLeftHolder: "Phone Number")
                         TextFieldsView(fieldName: $alternativePhone, fieldPlaceHolder: "Enter Alternative Phone", fieldLeftHolder: "Alternative Phone Number")
                     }
                     
                     Section(header: Text("Create Login"), footer: Text("Password must contain at least 8 characters, 1 number, and 1 special character (e.g. '$', '%', '@').")) {
-                        TextFieldsView(fieldName: $emailAddress, fieldPlaceHolder: "Enter Email Address", fieldLeftHolder: "Email Address")
+                        TextFieldsView(fieldName: $emailAddress, fieldPlaceHolder: "Enter Email Address", fieldLeftHolder: "Email Address", isRequired: true)
                             .keyboardType(.emailAddress)
                         TextFieldsView(fieldName: $password, fieldPlaceHolder: "Enter Password", fieldLeftHolder: "Password")
                         TextFieldsView(fieldName: $confirmPassword, fieldPlaceHolder: "Enter Password", fieldLeftHolder: "Confirm Password")
                     }
+                    HStack {
+                        Button {
+                            
+                        } label: {
+                            Text("Download CSV")
+                        }
+                        Button {
+                            
+                        } label: {
+                            Text("Upload CSV")
+                        }
+                    }
+                    
                     Button {
                         
                     } label: {

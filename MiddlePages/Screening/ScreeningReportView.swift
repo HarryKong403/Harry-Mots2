@@ -114,6 +114,7 @@ struct ScreeningReportView: View {
             .sheet(item: self.$showingVideo) { url in
                 VideoPlayer(player: AVPlayer(url: url as URL))
             }
+
             
             Section {
                 ForEach(report.subjectiveAssesment.questions, id: \.title) { question in
@@ -123,6 +124,8 @@ struct ScreeningReportView: View {
                 Text("Subjective")
             }
         }
+        .background(Color.background.ignoresSafeArea())
+        .font(.inriaSmall)
         .navigationTitle("Screening Report")
         .toolbar {
             NavigationLink("Recent Screenings", destination: ScreeningRecents())

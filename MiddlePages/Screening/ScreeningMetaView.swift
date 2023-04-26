@@ -24,7 +24,6 @@ struct ScreeningMetaView: View {
                             .tag(range.rawValue)
                     }
                 }
-
                 
                 Picker("Time Limit", selection: $session.testConfig.timeLimit) {
                     ForEach(ScreeningTestConfiguration.TimeLimit.entries, id: \.self) { limit in
@@ -84,7 +83,6 @@ struct ScreeningMetaView: View {
         VStack {
             Form {
                 Section(header: Text("Profile")) {
-                    DatePicker("Exam Date", selection: $session.profile.date, displayedComponents: .date)
                     
                     TextField("First Name", text: $session.profile.firstName)
                     TextField("Middle Name", text: $session.profile.middleName)
@@ -99,7 +97,18 @@ struct ScreeningMetaView: View {
                     
                     DatePicker("Birthday", selection: $session.profile.birthday, displayedComponents: .date)
                     
-                    Text("TODO rest of fields")
+                    TextField("School", text: $session.profile.school)
+                    TextField("Grade", text: $session.profile.grade)
+                    TextField("Race", text: $session.profile.race)
+                    TextField("Ethnicity", text: $session.profile.ethnicity)
+                    TextField("Native Language(s)", text: $session.profile.nativeLanguages)
+                }
+                
+                Section(header: Text("Test Environment")) {
+                    TextField("Specialist Name", text: $session.profile.specialistName)
+                    TextField("Clinician Name", text: $session.profile.clinicianName)
+                    TextField("Screening Location", text: $session.profile.screeningLocation)
+                    DatePicker("Exam Date", selection: $session.profile.date, displayedComponents: .date)
                 }
                 
                 self.start

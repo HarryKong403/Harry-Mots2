@@ -13,6 +13,27 @@ struct TextFieldsView: View {
     @State var fieldPlaceHolder: String!
     @State var fieldLeftHolder: String!
     
+    var isRequired = false
+    
+    var body: some View {
+        HStack(){
+            Text(fieldLeftHolder + (isRequired ? "*" : ""))
+            Spacer()
+            ZStack(){
+                if fieldName.isEmpty {
+                    Text(fieldPlaceHolder).foregroundColor(Color.gray).frame(width: 200,height: 30, alignment: .trailing)
+                }
+                TextField(fieldName, text: $fieldName).foregroundColor(Color.gray).frame(width: 200,height: 30, alignment: .trailing)
+            }
+        }
+    }
+}
+
+struct SecureFieldsView: View {
+    @Binding var fieldName: String
+    @State var fieldPlaceHolder: String!
+    @State var fieldLeftHolder: String!
+    
     var body: some View {
         HStack(){
             Text(fieldLeftHolder)
@@ -21,7 +42,7 @@ struct TextFieldsView: View {
                 if fieldName.isEmpty {
                     Text(fieldPlaceHolder).foregroundColor(Color.gray).frame(width: 200,height: 30, alignment: .trailing)
                 }
-                TextField(fieldName, text: $fieldName).foregroundColor(Color.gray).frame(width: 200,height: 30, alignment: .trailing)
+                SecureField(fieldName, text: $fieldName).foregroundColor(Color.gray).frame(width: 200,height: 30, alignment: .trailing)
             }
         }
     }

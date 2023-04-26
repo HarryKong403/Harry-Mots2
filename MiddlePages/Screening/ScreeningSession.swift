@@ -139,13 +139,25 @@ struct ScreeningProfile {
         static let entries: [Gender] = [.male, .female, .intersex, .transexual, .nonconforming, .other]
     }
     
-    var date = Date()
     var firstName = ""
     var middleName = ""
     var lastName = ""
     
     var gender = Gender.other
     var birthday = Date()
+    
+    var school = ""
+    var grade  = ""
+    
+    var race = ""
+    var ethnicity = ""
+    
+    var nativeLanguages = ""
+    
+    var specialistName = ""
+    var clinicianName = ""
+    var screeningLocation = ""
+    var date = Date()
     
     #warning("TODO fill out other fields below")
 }
