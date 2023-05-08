@@ -139,23 +139,61 @@ struct ScreeningProfile {
         static let entries: [Gender] = [.male, .female, .intersex, .transexual, .nonconforming, .other]
     }
     
+    enum Grade: String {
+        case prek = "Pre-K"
+        case k = "Kindergarten"
+        case first = "1"
+        case second = "2"
+        case third = "3"
+        case fourth = "4"
+        case fifth = "5"
+        case sixth = "6"
+        case seventh = "7"
+        case eighth = "8"
+        case ninth = "9"
+        case tenth = "10"
+        case eleventh = "11"
+        case twelfth = "12"
+        case thirteenth = "13"
+        case fourteenth = "14"
+        case fifteenth = "15"
+        case sixteenth = "16"
+        case none = "None"
+        
+        static let entries: [Grade] = [.prek, .k, .first, .second, .third, .fourth, .fifth, .sixth, .seventh, .eighth, .ninth, .tenth, .eleventh, .twelfth, .thirteenth, .fourteenth, .fifteenth, .sixteenth, .none]
+    }
+    
+    enum Pronouns: String {
+        case she = "She/Her"
+        case he = "He/Him"
+        case they = "They/Them"
+        case other = "Other"
+        
+        static let entries: [Pronouns] = [.she, .he, .they, .other]
+    }
+    
     var firstName = ""
+    var preferredName = ""
     var middleName = ""
     var lastName = ""
-    
+
+    var pronouns = Pronouns.other
     var gender = Gender.other
+    
     var birthday = Date()
+    var age = Int()
     
     var school = ""
-    var grade  = ""
+    var grade  = Grade.none
     
     var race = ""
     var ethnicity = ""
     
     var nativeLanguages = ""
     
-    var specialistName = ""
-    var clinicianName = ""
+    var specialistFirstName = ""
+    var specialistLastName = ""
+    var teacher_pcpName = ""
     var screeningLocation = ""
     var date = Date()
     
