@@ -187,8 +187,41 @@ struct ScreeningMetaView: View {
                         TextField("Specialist Last Name", text: $session.profile.specialistLastName)
                     }
                     
-                    TextField("Teacher/PCP Name", text: $session.profile.teacher_pcpName)
-                    TextField("Screening Location", text: $session.profile.screeningLocation)
+                    Group {
+                        TextField("Teacher/PCP First Name", text: $session.profile.teacher_pcpFirstName)
+                        TextField("Teacher/PCP Last Name", text: $session.profile.teacher_pcpLastName)
+                    }
+                    
+                    Group {
+                        Picker("Country", selection: $session.profile.screeningLocationCountry) {
+                            Text("Other")
+                                .tag("")
+                            ForEach(NSLocale.isoCountryCodes, id: \.self) { country in
+                                Text(NSLocale.current.localizedString(forRegionCode: country) ?? "")
+                            }
+                        }
+
+                        Picker("State", selection: $session.profile.screeningLocationState) {
+                            if session.profile.screeningLocationCountry != "US" {
+                                Text("Other")
+                                    .tag(ScreeningProfile.USStates.other)
+                            } else {
+                                ForEach(ScreeningProfile.USStates.entries, id: \.self) { state in
+                                    Text(state.rawValue)
+                                        .tag(state.rawValue)
+                                }
+                            }
+                        }
+                        
+                        HStack {
+                            Text("City (Optional)")
+                            Spacer()
+                            TextField("Enter City Name...", text: $session.profile.screeningLocationCity)
+                                .frame(width: 250)
+                                .multilineTextAlignment(.trailing)
+                        }
+                    }
+                    
                     DatePicker("Exam Date", selection: $session.profile.date, displayedComponents: .date)
                 }
                 
