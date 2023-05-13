@@ -13,6 +13,7 @@ struct ButtonsView: View {
     @State private var showStatisticsPage = false
     @State private var showLoginView = false
     @State private var showPresetView = false
+    @State private var showHomePage = false
     var body: some View {
         if showSettingsView {
             SettingsView()
@@ -22,6 +23,8 @@ struct ButtonsView: View {
             LoginView()
         } else if showPresetView {
             PresetsView()
+        } else if showHomePage {
+            HomePage()
         } else {
             VStack {
                 Text("Configurations, Communications, and Statistics")

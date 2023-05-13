@@ -17,15 +17,16 @@ struct TextFieldsView: View {
     
     var body: some View {
         HStack(){
-            Text(fieldLeftHolder + (isRequired ? "*" : ""))
-            Spacer()
-            ZStack(){
-                if fieldName.isEmpty {
-                    Text(fieldPlaceHolder).foregroundColor(Color.gray).frame(width: 200,height: 30, alignment: .trailing)
-                }
-                TextField(fieldName, text: $fieldName).foregroundColor(Color.gray).frame(width: 200,height: 30, alignment: .trailing)
-            }
+            TextField(fieldName, text: $fieldName)
+                .padding()
+                .foregroundColor(Color.black)
+                .background(Color.background)
+                .overlay(RoundedRectangle(cornerRadius: 14)
+                    .stroke(Color.black)
+                )
         }
+        .listRowBackground(Color.background)
+        .padding(.top, -10)
     }
 }
 
@@ -34,16 +35,19 @@ struct SecureFieldsView: View {
     @State var fieldPlaceHolder: String!
     @State var fieldLeftHolder: String!
     
+    var isRequired = false
+    
     var body: some View {
         HStack(){
-            Text(fieldLeftHolder)
-            Spacer()
-            ZStack(){
-                if fieldName.isEmpty {
-                    Text(fieldPlaceHolder).foregroundColor(Color.gray).frame(width: 200,height: 30, alignment: .trailing)
-                }
-                SecureField(fieldName, text: $fieldName).foregroundColor(Color.gray).frame(width: 200,height: 30, alignment: .trailing)
-            }
+            SecureField(fieldName, text: $fieldName)
+                .padding()
+                .foregroundColor(Color.black)
+                .background(Color.background)
+                .overlay(RoundedRectangle(cornerRadius: 14)
+                    .stroke(Color.black)
+                )
         }
+        .listRowBackground(Color.background)
+        .padding(.top, -10)
     }
 }
