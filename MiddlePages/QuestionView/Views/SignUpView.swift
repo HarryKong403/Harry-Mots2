@@ -29,6 +29,7 @@ struct SignUpView: View {
     @State private var passwordCriteria1 = "Must contain at least one number"
     @State private var passwordCriteria2 = "Must contain at least one letter"
     @State private var passwordCriteria3 = "Must contain at least one special character (!, @, #, $, &, *, ?)"
+    @State private var passwordCriteria = ["Must have a minimum of 8 characters", "Must contain at least one number", "Must contain at least one letter", "Must contain at least one special character (!, @, #, $, &, *, ?)"]
     
     
     let roles = [
@@ -90,46 +91,14 @@ struct SignUpView: View {
 
                 Form {
                     Group {
-                        Section(header: HStack {
-                            Text("*")
-                                .foregroundColor(.red)
-                            Text("First Name")
-                                .foregroundColor(.black)
-                        }) {
-                            TextFieldsView(fieldName: $firstName, fieldPlaceHolder: "Enter First Name", fieldLeftHolder: "First Name", isRequired: true)
-                        }
-                        .textCase(nil)
+                        TextFieldsView(fieldName: $firstName, fieldPlaceHolder: "Enter First Name", fieldLeftHolder: "First Name", isRequired: true)
                         
-                        Section(header:
-                            Text("Middle Name Initial")
-                                .foregroundColor(.black)) {
-                            TextFieldsView(fieldName: $middleName, fieldPlaceHolder: "Enter Middle Name", fieldLeftHolder: "Middle Name")
-                        }
-                        .textCase(nil)
+                        TextFieldsView(fieldName: $middleName, fieldPlaceHolder: "Enter Middle Name", fieldLeftHolder: "Middle Name")
 
-                        
-                        Section(header: HStack {
-                            Text("*")
-                                .foregroundColor(.red)
-                            Text("Last Name")
-                                .foregroundColor(.black)
-                        }) {
-                            TextFieldsView(fieldName: $lastName, fieldPlaceHolder: "Enter Last Name", fieldLeftHolder: "Last Name", isRequired: true)
-                        }
-                        .textCase(nil)
+                        TextFieldsView(fieldName: $lastName, fieldPlaceHolder: "Enter Last Name", fieldLeftHolder: "Last Name", isRequired: true)
 
-                        
-                        Section(header: HStack {
-                            Text("*")
-                                .foregroundColor(.red)
-                            Text("Email")
-                                .foregroundColor(.black)
-                        }) {
-                            TextFieldsView(fieldName: $emailAddress, fieldPlaceHolder: "Enter Email Address", fieldLeftHolder: "Email Address", isRequired: true)
+                        TextFieldsView(fieldName: $emailAddress, fieldPlaceHolder: "Enter Email Address", fieldLeftHolder: "Email Address", isRequired: true)
                                 .keyboardType(.emailAddress)
-                        }
-                        .textCase(nil)
-
                     }
                     .padding(.horizontal, 50)
                     
@@ -148,7 +117,6 @@ struct SignUpView: View {
                                 }
                             }
                             .padding(.trailing, 20)
-
                             .frame(minHeight: 80)
                             .listRowBackground(Color.background)
                             .overlay(RoundedRectangle(cornerRadius: 14)
@@ -158,7 +126,6 @@ struct SignUpView: View {
                         }
                         .textCase(nil)
 
-                        
                         Section(header: HStack {
                             Text("*")
                                 .foregroundColor(.red)
@@ -193,13 +160,7 @@ struct SignUpView: View {
                         }
                         .textCase(nil)
 
-                        
-                        Section(header:
-                            Text("City/Town")
-                                .foregroundColor(.black)) {
-                            TextFieldsView(fieldName: $city, fieldPlaceHolder: "Enter City", fieldLeftHolder: "City")
-                        }
-                        .textCase(nil)
+                        TextFieldsView(fieldName: $city, fieldPlaceHolder: "Enter City", fieldLeftHolder: "City/Town")
                     }
                     .padding(.horizontal, 50)
                     
@@ -224,19 +185,10 @@ struct SignUpView: View {
                             .padding(.top, -10)
                         }
                         .textCase(nil)
-
                         
-                        Section(header: Text("Organization Name")
-                            .foregroundColor(.black)) {
-                                TextFieldsView(fieldName: $organizationName, fieldPlaceHolder: "Enter Organization Name", fieldLeftHolder: "Organization Name",isRequired: true)
-                            }
-                        .textCase(nil)
+                        TextFieldsView(fieldName: $organizationName, fieldPlaceHolder: "Enter Organization Name", fieldLeftHolder: "Organization Name",isRequired: true)
                         
-                        Section(header: Text("Phone Number")
-                            .foregroundColor(.black)) {
-                                TextFieldsView(fieldName: $phoneNumber, fieldPlaceHolder: "Enter Phone Number", fieldLeftHolder: "Phone Number")
-                            }
-                        .textCase(nil)
+                        TextFieldsView(fieldName: $phoneNumber, fieldPlaceHolder: "Enter Phone Number", fieldLeftHolder: "Phone Number")
                     }
                     .padding(.horizontal, 50)
                     
@@ -292,7 +244,6 @@ struct SignUpView: View {
                                 .foregroundColor(.red)
                             }
 
-                            
                             if validPassword[1] == true {
                                 HStack {
                                     Image(systemName: "checkmark")
@@ -306,7 +257,7 @@ struct SignUpView: View {
                                 }
                                 .foregroundColor(.red)
                             }
-                            
+
                             if validPassword[2] == true {
                                 HStack {
                                     Image(systemName: "checkmark")
@@ -320,7 +271,7 @@ struct SignUpView: View {
                                 }
                                 .foregroundColor(.red)
                             }
-                            
+
                             if validPassword[3] == true {
                                 HStack {
                                     Image(systemName: "checkmark")
@@ -406,6 +357,12 @@ func showHomePage() {
         window.makeKeyAndVisible()
     }
 }
+
+func verifyPassword() {
+    
+}
+
+
 
 struct SignUpView_Previews: PreviewProvider {
     static var previews: some View {

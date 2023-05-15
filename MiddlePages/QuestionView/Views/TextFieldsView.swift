@@ -16,17 +16,27 @@ struct TextFieldsView: View {
     var isRequired = false
     
     var body: some View {
-        HStack(){
-            TextField(fieldName, text: $fieldName)
-                .padding()
-                .foregroundColor(Color.black)
-                .background(Color.background)
-                .overlay(RoundedRectangle(cornerRadius: 14)
-                    .stroke(Color.black)
-                )
+        Section(header: HStack {
+            if isRequired == true {
+                Text("*")
+                    .foregroundColor(.red)
+            }
+            Text(fieldLeftHolder)
+                .foregroundColor(.black)
+        }) {
+            HStack(){
+                TextField(fieldName, text: $fieldName)
+                    .padding()
+                    .foregroundColor(Color.black)
+                    .background(Color.background)
+                    .overlay(RoundedRectangle(cornerRadius: 14)
+                        .stroke(Color.black)
+                    )
+            }
+            .listRowBackground(Color.background)
+            .padding(.top, -10)
         }
-        .listRowBackground(Color.background)
-        .padding(.top, -10)
+        .textCase(nil)
     }
 }
 

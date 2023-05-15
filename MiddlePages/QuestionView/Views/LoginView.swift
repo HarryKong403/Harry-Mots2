@@ -27,11 +27,16 @@ struct LoginView: View {
                 
                 Form {
                     TextFieldsView(fieldName: $email, fieldPlaceHolder: "Enter your email", fieldLeftHolder: "Email")
-                    SecureFieldsView(fieldName: $password, fieldPlaceHolder: "Enter your password", fieldLeftHolder: "Password")
                     
+                    Section(header: HStack {
+                        Text("Password")
+                            .textCase(nil)
+                            .foregroundColor(.black)
+                    }) {
+                        SecureFieldsView(fieldName: $password, fieldPlaceHolder: "Enter your password", fieldLeftHolder: "Password")
+                    }
                 }
                 .themed("Log In")
-                .frame(maxHeight: 150)
             
                 HStack(alignment: .center) {
                     Button("Sign In") {
@@ -49,7 +54,6 @@ struct LoginView: View {
                 .frame(maxWidth: .infinity)
                 
                 Spacer()
-                
             }
         }
         .background(Color.background.ignoresSafeArea())
