@@ -172,7 +172,6 @@ struct SignUpView: View {
                                     }
                                 }
                                 .padding(.trailing, 20)
-
                                 .frame(minHeight: 80)
                                 .listRowBackground(Color.background)
                                 .overlay(RoundedRectangle(cornerRadius: 14)
@@ -184,7 +183,6 @@ struct SignUpView: View {
                                     Text("Select")
                                 }
                                 .padding(.trailing, 20)
-
                                 .frame(minHeight: 80)
                                 .listRowBackground(Color.background)
                                 .overlay(RoundedRectangle(cornerRadius: 14)
@@ -202,7 +200,6 @@ struct SignUpView: View {
                             TextFieldsView(fieldName: $city, fieldPlaceHolder: "Enter City", fieldLeftHolder: "City")
                         }
                         .textCase(nil)
-
                     }
                     .padding(.horizontal, 50)
                     
@@ -219,7 +216,6 @@ struct SignUpView: View {
                                 }
                             }
                             .padding(.trailing, 20)
-
                             .frame(minHeight: 80)
                             .listRowBackground(Color.background)
                             .overlay(RoundedRectangle(cornerRadius: 14)
@@ -243,7 +239,6 @@ struct SignUpView: View {
                         .textCase(nil)
                     }
                     .padding(.horizontal, 50)
-
                     
                     Section(header: HStack {
                         Text("*")
@@ -390,7 +385,6 @@ struct SignUpView: View {
                     }
                     .listRowBackground(Color.background)
                     .padding(.horizontal, 50)
-
                 }
                 .themed("Sign Up")
             }
