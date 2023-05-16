@@ -15,6 +15,10 @@ struct ScreeningMetaView: View {
     let bundleName: String
     @StateObject var session: ScreeningSession
     
+    @State private var ageFormat = false
+    @State private var birthdayFormat = false
+    @State private var ageNote = true
+        
     var configuration: some View {
         Form {
             Section(header: Text("Configuration"), footer: Text("Use the 'Unlimited' time limit option for a criterion based test")) {
@@ -83,31 +87,141 @@ struct ScreeningMetaView: View {
         VStack {
             Form {
                 Section(header: Text("Profile")) {
+                    Group {
+                        TextField("First Name", text: $session.profile.firstName)
+                        TextField("Preferred Name", text: $session.profile.preferredName)
+                        TextField("Middle Name", text: $session.profile.middleName)
+                        TextField("Last Name", text: $session.profile.lastName)
+                    }
                     
-                    TextField("First Name", text: $session.profile.firstName)
-                    TextField("Middle Name", text: $session.profile.middleName)
-                    TextField("Last Name", text: $session.profile.lastName)
-                    
-                    Picker("Gender", selection: $session.profile.gender) {
-                        ForEach(ScreeningProfile.Gender.entries, id: \.self) { gender in
-                            Text(gender.rawValue)
-                                .tag(gender.rawValue)
+                    Group {
+                        Picker("Pronouns", selection: $session.profile.pronouns) {
+                            ForEach(ScreeningProfile.Pronouns.entries, id: \.self) { pronoun in
+                                Text(pronoun.rawValue)
+                                    .tag(pronoun.rawValue)
+                            }
+                        }
+                        
+                        Picker("Gender", selection: $session.profile.gender) {
+                            ForEach(ScreeningProfile.Gender.entries, id: \.self) { gender in
+                                Text(gender.rawValue)
+                                    .tag(gender.rawValue)
+                            }
                         }
                     }
                     
-                    DatePicker("Birthday", selection: $session.profile.birthday, displayedComponents: .date)
+                    Group {
+                        HStack {
+                            Text("Birthday")
+                            Spacer()
+                            if ageNote == false {
+                                Text("Note: Birthday is auto-generated based on the selected Age below.")
+                                    .font(.body)
+                                    .foregroundColor(.gray)
+                            }
+                            
+                            Spacer()
+                            DatePicker("", selection: $session.profile.birthday, displayedComponents: .date)
+                                .frame(width: 200)
+                                .onChange(of: session.profile.birthday) { newValue in
+                                    birthdayFormat = true
+                                    if ageFormat == false && birthdayFormat == true {
+                                        ageNote = true
+                                        session.profile.age = Calendar.current.dateComponents([.year], from: session.profile.birthday, to: Date()).year ?? 0
+                                    } else {
+                                        ageFormat = false
+                                        birthdayFormat = false
+                                    }
+                                }
+                        }
+
+
+                        HStack {
+                            Text("Age")
+                            Spacer()
+                            if ageNote == true {
+                                Text("Note: Age is auto-calculated based on the birthday selected above.")
+                                    .font(.body)
+                                    .foregroundColor(.gray)
+                            }
+                            
+                            Spacer()
+                            Picker("Age", selection: $session.profile.age) {
+                                ForEach(0 ... 100, id: \.self) { number in
+                                    Text("\(number)")
+                                }
+                            }
+                            .pickerStyle(.wheel)
+                            .frame(width: 200)
+                            .clipped()
+                            .onChange(of: session.profile.age) { newValue in
+                                ageFormat = true
+                                if ageFormat == true && birthdayFormat == false {
+                                    ageNote = false
+                                    session.profile.birthday = Calendar.current.date(byAdding: .year, value: -session.profile.age, to: Date()) ?? Date.now
+                                } else {
+                                    ageFormat = false
+                                    birthdayFormat = false
+                                }
+                            }
+                        }
+                    }
                     
                     TextField("School", text: $session.profile.school)
-                    TextField("Grade", text: $session.profile.grade)
+                    
+                    Picker("Grade", selection: $session.profile.grade) {
+                        ForEach(ScreeningProfile.Grade.entries, id: \.self) { grade in
+                            Text(grade.rawValue)
+                                .tag(grade.rawValue)
+                        }
+                    }
+                    
                     TextField("Race", text: $session.profile.race)
                     TextField("Ethnicity", text: $session.profile.ethnicity)
                     TextField("Native Language(s)", text: $session.profile.nativeLanguages)
                 }
                 
                 Section(header: Text("Test Environment")) {
-                    TextField("Specialist Name", text: $session.profile.specialistName)
-                    TextField("Clinician Name", text: $session.profile.clinicianName)
-                    TextField("Screening Location", text: $session.profile.screeningLocation)
+                    Group {
+                        TextField("Specialist First Name", text: $session.profile.specialistFirstName)
+                        TextField("Specialist Last Name", text: $session.profile.specialistLastName)
+                    }
+                    
+                    Group {
+                        TextField("Teacher/PCP First Name", text: $session.profile.teacher_pcpFirstName)
+                        TextField("Teacher/PCP Last Name", text: $session.profile.teacher_pcpLastName)
+                    }
+                    
+                    Group {
+                        Picker("Country", selection: $session.profile.screeningLocationCountry) {
+                            Text("Other")
+                                .tag("")
+                            ForEach(NSLocale.isoCountryCodes, id: \.self) { country in
+                                Text(NSLocale.current.localizedString(forRegionCode: country) ?? "")
+                            }
+                        }
+
+                        Picker("State", selection: $session.profile.screeningLocationState) {
+                            if session.profile.screeningLocationCountry != "US" {
+                                Text("Other")
+                                    .tag(ScreeningProfile.USStates.other)
+                            } else {
+                                ForEach(ScreeningProfile.USStates.entries, id: \.self) { state in
+                                    Text(state.rawValue)
+                                        .tag(state.rawValue)
+                                }
+                            }
+                        }
+                        
+                        HStack {
+                            Text("City (Optional)")
+                            Spacer()
+                            TextField("Enter City Name...", text: $session.profile.screeningLocationCity)
+                                .frame(width: 250)
+                                .multilineTextAlignment(.trailing)
+                        }
+                    }
+                    
                     DatePicker("Exam Date", selection: $session.profile.date, displayedComponents: .date)
                 }
                 
