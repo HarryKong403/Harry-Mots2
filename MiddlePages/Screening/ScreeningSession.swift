@@ -178,66 +178,6 @@ struct ScreeningProfile {
         static let entries: [Pronouns] = [.fae, .ey, .he, .per, .she, .they, .ve, .xe, .ze, .other]
     }
     
-    enum USStates: String {
-        case AK = "AK"
-        case AL = "AL"
-        case AR = "AR"
-        case AS = "AS"
-        case AZ = "AZ"
-        case CA = "CA"
-        case CO = "CO"
-        case CT = "CT"
-        case DC = "DC"
-        case DE = "DE"
-        case FL = "FL"
-        case GA = "GA"
-        case GU = "GU"
-        case HI = "HI"
-        case IA = "IA"
-        case ID = "ID"
-        case IL = "IL"
-        case IN = "IN"
-        case KS = "KS"
-        case KY = "KY"
-        case LA = "LA"
-        case MA = "MA"
-        case MD = "MD"
-        case ME = "ME"
-        case MI = "MI"
-        case MN = "MN"
-        case MO = "MO"
-        case MS = "MS"
-        case MT = "MT"
-        case NC = "NC"
-        case ND = "ND"
-        case NE = "NE"
-        case NH = "NH"
-        case NJ = "NJ"
-        case NM = "NM"
-        case NV = "NV"
-        case NY = "NY"
-        case OH = "OH"
-        case OK = "OK"
-        case OR = "OR"
-        case PA = "PA"
-        case PR = "PR"
-        case RI = "RI"
-        case SC = "SC"
-        case SD = "SD"
-        case TN = "TN"
-        case TX = "TX"
-        case UT = "UT"
-        case VA = "VA"
-        case VI = "VI"
-        case VT = "VT"
-        case WA = "WA"
-        case WI = "WI"
-        case WV = "WV"
-        case WY = "WY"
-        case other = "Other"
-
-        static let entries: [USStates] = [.AK, .AL, .AR, .AS, .AZ, .CA, .CO, .CT, .DC, .DE, .FL, .GA, .GU, .HI, .IA, .ID, .IL, .IN, .KS, .KY, .LA, .MA, .MD, .ME, .MI, .MN, .MO, .MS, .MT, .NC, .ND, .NE, .NH, .NJ, .NM, .NV, .NY, .OH, .OK, .OR, .PA, .PR, .RI, .SC, .SD, .TN, .TX, .UT, .VA, .VI, .VT, .WA, .WI, .WV, .WY, .other]
-    }
     
     var firstName = ""
     var preferredName = ""
@@ -264,7 +204,7 @@ struct ScreeningProfile {
     var teacher_pcpLastName = ""
     
     var screeningLocationCountry = String()
-    var screeningLocationState = USStates.other
+    var screeningLocationState = String()
     var screeningLocationCity = ""
     
     var date = Date()
@@ -308,7 +248,6 @@ class ScreeningSession: ObservableObject {
             self.report.questionResults[self.questionIndex] = newValue;
         }
     }
-    
     
     
     init(showingScreening: Binding<Bool>! = nil, masterReports: Binding<[ScreeningReport]>! = nil) {

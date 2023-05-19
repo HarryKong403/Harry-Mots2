@@ -15,20 +15,18 @@ struct SignUpView: View {
     @State private var emailAddress = ""
     @State private var country = ""
     @State private var state = ""
-    @State private var selectedState = 0
+    @State private var selectedState = ""
     @State private var city = ""
     @State private var roles1 = 0
-    @State private var role = ""
+    @State private var title = ""
     @State private var organizationName = ""
+    @State private var validOrganizationName = false
     @State private var phoneNumber = ""
+    @State private var validPhoneNumber = false
     @State private var password = ""
     @State private var validPassword = [false, false, false, false]
     @State private var confirmPassword = ""
     @State private var matchingPassword = false
-    @State private var passwordCriteria0 = "Must have a minimum of 8 characters"
-    @State private var passwordCriteria1 = "Must contain at least one number"
-    @State private var passwordCriteria2 = "Must contain at least one letter"
-    @State private var passwordCriteria3 = "Must contain at least one special character (!, @, #, $, &, *, ?)"
     @State private var passwordCriteria = ["Must have a minimum of 8 characters", "Must contain at least one number", "Must contain at least one letter", "Must contain at least one special character (!, @, #, $, &, *, ?)"]
     
     
@@ -50,11 +48,6 @@ struct SignUpView: View {
         "Pontential Supporter",
         "Others"
     ]
-    
-    let USStates = [
-        "Select", "AK", "AL", "AR", "AS", "AZ", "CA", "CO", "CT", "DC", "DE", "FL", "GA", "GU", "HI", "IA", "ID", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "ME", "MI", "MN", "MO", "MS", "MT", "NC", "ND", "NE", "NH", "NJ", "NM", "NV", "NY", "OH", "OK", "OR", "PA", "PR", "RI", "SC", "SD", "TN", "TX", "UT", "VA", "VI", "VT", "WA", "WI", "WV", "WY"
-    ]
-    
     
     var body: some View {
         VStack {
@@ -91,13 +84,13 @@ struct SignUpView: View {
 
                 Form {
                     Group {
-                        TextFieldsView(fieldName: $firstName, fieldPlaceHolder: "Enter First Name", fieldLeftHolder: "First Name", isRequired: true)
+                        TextFieldsView(fieldName: $firstName, fieldPlaceHolder: "", fieldLeftHolder: "First Name", isRequired: true)
                         
-                        TextFieldsView(fieldName: $middleName, fieldPlaceHolder: "Enter Middle Name", fieldLeftHolder: "Middle Name")
+                        TextFieldsView(fieldName: $middleName, fieldPlaceHolder: "", fieldLeftHolder: "Middle Name")
 
-                        TextFieldsView(fieldName: $lastName, fieldPlaceHolder: "Enter Last Name", fieldLeftHolder: "Last Name", isRequired: true)
+                        TextFieldsView(fieldName: $lastName, fieldPlaceHolder: "", fieldLeftHolder: "Last Name", isRequired: true)
 
-                        TextFieldsView(fieldName: $emailAddress, fieldPlaceHolder: "Enter Email Address", fieldLeftHolder: "Email Address", isRequired: true)
+                        TextFieldsView(fieldName: $emailAddress, fieldPlaceHolder: "", fieldLeftHolder: "Email Address", isRequired: true)
                                 .keyboardType(.emailAddress)
                     }
                     .padding(.horizontal, 50)
@@ -112,8 +105,9 @@ struct SignUpView: View {
                             Picker("", selection: $country) {
                                 Text("Select")
                                     .tag("")
-                                ForEach(NSLocale.isoCountryCodes, id: \.self) { country in
-                                    Text(NSLocale.current.localizedString(forRegionCode: country) ?? "")
+                                ForEach(ScreeningLocation.countries.sorted { $0 < $1 }, id: \.self) { country in
+                                    Text(country)
+                                        .tag(country)
                                 }
                             }
                             .padding(.trailing, 20)
@@ -129,38 +123,51 @@ struct SignUpView: View {
                         Section(header: HStack {
                             Text("*")
                                 .foregroundColor(.red)
-                            Text("State/Province/Prefecture")
+                            Text("State/Province/Prefecture/County")
                                 .foregroundColor(.black)
                         }) {
-                            if country == "US" {
-                                Picker("", selection: $selectedState) {
-                                    ForEach(0 ..< USStates.count) {
-                                        Text("\(self.USStates[$0])")
+                            Group {
+                                if country == "Canada" {
+                                    Picker("", selection: $selectedState) {
+                                        ForEach(ScreeningLocation.CANProvinces.entries, id: \.self) { state in
+                                            Text(state.rawValue)
+                                                .tag(state.rawValue)
+                                        }
+                                    }
+                                } else if country == "United Kingdom" {
+                                    Picker("", selection: $selectedState) {
+                                        ForEach(ScreeningLocation.UKProvinces.entries, id: \.self) { state in
+                                            Text(state.rawValue)
+                                                .tag(state.rawValue)
+                                        }
+                                    }
+                                } else if country == "United States" {
+                                    Picker("", selection: $selectedState) {
+                                        ForEach(ScreeningLocation.USStates.entries, id: \.self) { state in
+                                            Text(state.rawValue)
+                                                .tag(state.rawValue)
+                                        }
+                                    }
+                                } else {
+                                    Picker("", selection: $state) {
+                                        Text("Select")
+                                            .tag("")
+                                        Text("Other")
+                                            .tag("Other")
                                     }
                                 }
-                                .padding(.trailing, 20)
-                                .frame(minHeight: 80)
-                                .listRowBackground(Color.background)
-                                .overlay(RoundedRectangle(cornerRadius: 14)
-                                    .stroke(Color.black)
-                                )
-                                .padding(.top, -10)
-                            } else {
-                                Picker("", selection: $state) {
-                                    Text("Select")
-                                }
-                                .padding(.trailing, 20)
-                                .frame(minHeight: 80)
-                                .listRowBackground(Color.background)
-                                .overlay(RoundedRectangle(cornerRadius: 14)
-                                    .stroke(Color.black)
-                                )
-                                .padding(.top, -10)
                             }
+                            .padding(.trailing, 20)
+                            .frame(minHeight: 80)
+                            .listRowBackground(Color.background)
+                            .overlay(RoundedRectangle(cornerRadius: 14)
+                                .stroke(Color.black)
+                            )
+                            .padding(.top, -10)
                         }
                         .textCase(nil)
 
-                        TextFieldsView(fieldName: $city, fieldPlaceHolder: "Enter City", fieldLeftHolder: "City/Town")
+                        TextFieldsView(fieldName: $city, fieldPlaceHolder: "", fieldLeftHolder: "City/Town")
                     }
                     .padding(.horizontal, 50)
                     
@@ -168,7 +175,7 @@ struct SignUpView: View {
                         Section(header: HStack {
                             Text("*")
                                 .foregroundColor(.red)
-                            Text("Role/Title")
+                            Text("Role")
                                 .foregroundColor(.black)
                         }) {
                             Picker("", selection: $roles1) {
@@ -186,9 +193,49 @@ struct SignUpView: View {
                         }
                         .textCase(nil)
                         
-                        TextFieldsView(fieldName: $organizationName, fieldPlaceHolder: "Enter Organization Name", fieldLeftHolder: "Organization Name",isRequired: true)
+                        TextFieldsView(fieldName: $title, fieldPlaceHolder: "", fieldLeftHolder: "Title", isRequired: true)
                         
-                        TextFieldsView(fieldName: $phoneNumber, fieldPlaceHolder: "Enter Phone Number", fieldLeftHolder: "Phone Number")
+                        VStack(alignment: .leading) {
+                            TextFieldsView(fieldName: $organizationName, fieldPlaceHolder: "", fieldLeftHolder: "Organization Name", isRequired: true)
+                                .onChange(of: organizationName) { newValue in
+                                    if organizationName.count > 1 {
+                                        validOrganizationName = true
+                                    } else {
+                                        validOrganizationName = false
+                                    }
+                                }
+                            
+                            if validOrganizationName == false {
+                                HStack {
+                                    Image(systemName: "xmark")
+                                    Text("Organization Name must contain at least 2 characters")
+                                }
+                                .foregroundColor(.red)
+                            }
+                        }
+                        .listRowBackground(Color.background)
+                        
+                        
+                        VStack(alignment: .leading) {
+                            TextFieldsView(fieldName: $phoneNumber, fieldPlaceHolder: "+XXX-XXX-XXX-XXXX", fieldLeftHolder: "Phone Number")
+                                .keyboardType(.decimalPad)
+                                .onChange(of: phoneNumber) { newValue in
+                                    if NSPredicate(format: "SELF MATCHES %@", "^((\\+)[0-9]{1,3}|(00))(-)[0-9]{1,3}(-)[0-9]{3}(-)[0-9]{4}$").evaluate(with: phoneNumber) {
+                                        validPhoneNumber = true
+                                    } else {
+                                        validPhoneNumber = false
+                                    }
+                                }
+                            
+                            if validPhoneNumber == false {
+                                HStack {
+                                    Image(systemName: "xmark")
+                                    Text("Invalid Phone Number")
+                                }
+                                .foregroundColor(.red)
+                            }
+                        }
+                        .listRowBackground(Color.background)
                     }
                     .padding(.horizontal, 50)
                     
@@ -233,13 +280,13 @@ struct SignUpView: View {
                             if validPassword[0] == true {
                                 HStack {
                                     Image(systemName: "checkmark")
-                                    Text(passwordCriteria0)
+                                    Text(passwordCriteria[0])
                                 }
                                 .foregroundColor(.green)
                             } else {
                                 HStack {
                                     Image(systemName: "xmark")
-                                    Text(passwordCriteria0)
+                                    Text(passwordCriteria[0])
                                 }
                                 .foregroundColor(.red)
                             }
@@ -247,13 +294,13 @@ struct SignUpView: View {
                             if validPassword[1] == true {
                                 HStack {
                                     Image(systemName: "checkmark")
-                                    Text(passwordCriteria1)
+                                    Text(passwordCriteria[1])
                                 }
                                 .foregroundColor(.green)
                             } else {
                                 HStack {
                                     Image(systemName: "xmark")
-                                    Text(passwordCriteria1)
+                                    Text(passwordCriteria[1])
                                 }
                                 .foregroundColor(.red)
                             }
@@ -261,13 +308,13 @@ struct SignUpView: View {
                             if validPassword[2] == true {
                                 HStack {
                                     Image(systemName: "checkmark")
-                                    Text(passwordCriteria2)
+                                    Text(passwordCriteria[2])
                                 }
                                 .foregroundColor(.green)
                             } else {
                                 HStack {
                                     Image(systemName: "xmark")
-                                    Text(passwordCriteria2)
+                                    Text(passwordCriteria[2])
                                 }
                                 .foregroundColor(.red)
                             }
@@ -275,13 +322,13 @@ struct SignUpView: View {
                             if validPassword[3] == true {
                                 HStack {
                                     Image(systemName: "checkmark")
-                                    Text(passwordCriteria3)
+                                    Text(passwordCriteria[3])
                                 }
                                 .foregroundColor(.green)
                             } else {
                                 HStack {
                                     Image(systemName: "xmark")
-                                    Text(passwordCriteria3)
+                                    Text(passwordCriteria[3])
                                 }
                                 .foregroundColor(.red)
                             }
@@ -323,7 +370,25 @@ struct SignUpView: View {
 
                     HStack {
                         Button(action: {
-                            if validPassword == [true, true, true, true] && matchingPassword == true {
+                            if !firstName.isEmpty &&
+                                !lastName.isEmpty &&
+                                !emailAddress.isEmpty &&
+                                !country.isEmpty &&
+                                (!state.isEmpty || (!selectedState.isEmpty && selectedState != "Select")) &&
+                                roles1 != 0 &&
+                                !title.isEmpty &&
+                                validOrganizationName == true &&
+                                validPhoneNumber == true &&
+                                validPassword == [true, true, true, true] &&
+                                matchingPassword == true {
+                                
+                                
+                                
+                                // Add code to push information to CoreData and server to store the new account
+                                // Could add code to show notes where fields are invalid after user clicks "Sign Up" button
+                                
+                                
+                                
                                 showLoginView()
                             }
                         }) {

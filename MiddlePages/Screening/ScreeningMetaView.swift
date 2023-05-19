@@ -18,6 +18,8 @@ struct ScreeningMetaView: View {
     @State private var ageFormat = false
     @State private var birthdayFormat = false
     @State private var ageNote = true
+    
+    @State private var selectedCountry = ""
         
     var configuration: some View {
         Form {
@@ -194,27 +196,36 @@ struct ScreeningMetaView: View {
                     
                     Group {
                         Picker("Country", selection: $session.profile.screeningLocationCountry) {
-                            Text("Other")
+                            Text("Select")
                                 .tag("")
-                            ForEach(NSLocale.isoCountryCodes, id: \.self) { country in
-                                Text(NSLocale.current.localizedString(forRegionCode: country) ?? "")
+                            ForEach(ScreeningLocation.countries.sorted { $0 < $1 }, id: \.self) { country in
+                                Text(country)
                             }
                         }
 
-                        Picker("State", selection: $session.profile.screeningLocationState) {
-                            if session.profile.screeningLocationCountry != "US" {
-                                Text("Other")
-                                    .tag(ScreeningProfile.USStates.other)
-                            } else {
-                                ForEach(ScreeningProfile.USStates.entries, id: \.self) { state in
+                        Picker("State/Province/Prefecture/County", selection: $session.profile.screeningLocationState) {
+                            if session.profile.screeningLocationCountry == "Canada" {
+                                ForEach(ScreeningLocation.CANProvinces.entries, id: \.self) { state in
                                     Text(state.rawValue)
                                         .tag(state.rawValue)
                                 }
+                            } else if session.profile.screeningLocationCountry == "United Kingdom" {
+                                ForEach(ScreeningLocation.UKProvinces.entries, id: \.self) { state in
+                                    Text(state.rawValue)
+                                        .tag(state.rawValue)
+                                }
+                            } else if session.profile.screeningLocationCountry == "United States" {
+                                ForEach(ScreeningLocation.USStates.entries, id: \.self) { state in
+                                    Text(state.rawValue)
+                                        .tag(state.rawValue)
+                                }
+                            } else {
+                                Text("Other")
                             }
                         }
                         
                         HStack {
-                            Text("City (Optional)")
+                            Text("City/Town (Optional)")
                             Spacer()
                             TextField("Enter City Name...", text: $session.profile.screeningLocationCity)
                                 .frame(width: 250)

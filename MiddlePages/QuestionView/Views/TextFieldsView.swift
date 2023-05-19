@@ -24,15 +24,19 @@ struct TextFieldsView: View {
             Text(fieldLeftHolder)
                 .foregroundColor(.black)
         }) {
-            HStack(){
+            ZStack(alignment: .leading){
+                if fieldName.isEmpty {
+                    Text(fieldPlaceHolder)
+                        .foregroundColor(Color.gray)
+                }
                 TextField(fieldName, text: $fieldName)
-                    .padding()
-                    .foregroundColor(Color.black)
-                    .background(Color.background)
-                    .overlay(RoundedRectangle(cornerRadius: 14)
-                        .stroke(Color.black)
-                    )
             }
+            .padding()
+            .foregroundColor(Color.black)
+            .background(Color.background)
+            .overlay(RoundedRectangle(cornerRadius: 14)
+                .stroke(Color.black)
+            )
             .listRowBackground(Color.background)
             .padding(.top, -10)
         }
