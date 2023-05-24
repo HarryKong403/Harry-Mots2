@@ -8,11 +8,13 @@
 import SwiftUI
 
 struct SignUpView: View {
+    @Environment(\.managedObjectContext) var moc
     
     @State private var firstName = ""
     @State private var middleName = ""
     @State private var lastName = ""
     @State private var emailAddress = ""
+    @State private var validEmail = false
     @State private var country = ""
     @State private var state = ""
     @State private var selectedState = ""
@@ -22,7 +24,8 @@ struct SignUpView: View {
     @State private var organizationName = ""
     @State private var validOrganizationName = false
     @State private var phoneNumber = ""
-    @State private var validPhoneNumber = false
+    @State private var countryCode = 0
+    @State private var validPhoneNumber = true
     @State private var password = ""
     @State private var validPassword = [false, false, false, false]
     @State private var confirmPassword = ""
@@ -47,6 +50,11 @@ struct SignUpView: View {
         "Potential Volunteer",
         "Pontential Supporter",
         "Others"
+    ]
+    
+    let countryCodes = [
+        "+1",
+        "+44"
     ]
     
     var body: some View {
@@ -90,8 +98,26 @@ struct SignUpView: View {
 
                         TextFieldsView(fieldName: $lastName, fieldPlaceHolder: "", fieldLeftHolder: "Last Name", isRequired: true)
 
-                        TextFieldsView(fieldName: $emailAddress, fieldPlaceHolder: "", fieldLeftHolder: "Email Address", isRequired: true)
-                                .keyboardType(.emailAddress)
+                        VStack(alignment: .leading) {
+                            TextFieldsView(fieldName: $emailAddress, fieldPlaceHolder: "", fieldLeftHolder: "Email Address", isRequired: true)
+                                    .keyboardType(.emailAddress)
+                                    .onChange(of: emailAddress) { newValue in
+                                        if emailAddress.contains("@") {
+                                            validEmail = true
+                                        } else {
+                                            validEmail = false
+                                        }
+                                    }
+                            
+                            if validEmail == false {
+                                HStack {
+                                    Image(systemName: "xmark")
+                                    Text("Invalid email")
+                                }
+                                .foregroundColor(.red)
+                            }
+                        }
+                        .listRowBackground(Color.background)
                     }
                     .padding(.horizontal, 50)
                     
@@ -123,7 +149,7 @@ struct SignUpView: View {
                         Section(header: HStack {
                             Text("*")
                                 .foregroundColor(.red)
-                            Text("State/Province/Prefecture/County")
+                            Text("State/Province/Prefecture")
                                 .foregroundColor(.black)
                         }) {
                             Group {
@@ -197,6 +223,7 @@ struct SignUpView: View {
                         
                         VStack(alignment: .leading) {
                             TextFieldsView(fieldName: $organizationName, fieldPlaceHolder: "", fieldLeftHolder: "Organization Name", isRequired: true)
+                                .autocorrectionDisabled(true)
                                 .onChange(of: organizationName) { newValue in
                                     if organizationName.count > 1 {
                                         validOrganizationName = true
@@ -217,20 +244,47 @@ struct SignUpView: View {
                         
                         
                         VStack(alignment: .leading) {
-                            TextFieldsView(fieldName: $phoneNumber, fieldPlaceHolder: "+XXX-XXX-XXX-XXXX", fieldLeftHolder: "Phone Number")
-                                .keyboardType(.decimalPad)
-                                .onChange(of: phoneNumber) { newValue in
-                                    if NSPredicate(format: "SELF MATCHES %@", "^((\\+)[0-9]{1,3}|(00))(-)[0-9]{1,3}(-)[0-9]{3}(-)[0-9]{4}$").evaluate(with: phoneNumber) {
-                                        validPhoneNumber = true
-                                    } else {
-                                        validPhoneNumber = false
+                            Text("Phone Number")
+                            HStack {
+                                Menu {
+                                    Picker("", selection: $countryCode) {
+                                        ForEach(0 ..< countryCodes.count) {
+                                            Text("\(self.countryCodes[$0])")
+                                        }
                                     }
+                                } label: {
+                                    Text("\(countryCodes[countryCode])")
+                                        .foregroundColor(.black)
                                 }
+                                .frame(width: 80)
+                                .padding()
+                                .overlay(RoundedRectangle(cornerRadius: 14)
+                                    .stroke(Color.black)
+                                )
+                                .padding(.top, -10)
+                                
+                                TextFieldsView(fieldName: $phoneNumber, fieldPlaceHolder: "XXXX...", fieldLeftHolder: "")
+                                    .keyboardType(.decimalPad)
+                                    .onChange(of: phoneNumber) { newValue in
+                                        if phoneNumber.count < 1 {
+                                            validPhoneNumber = true
+                                        } else if phoneNumber.count >= 1 && phoneNumber.count < 6 {
+                                            validPhoneNumber = false
+                                        } else {
+                                            if NSPredicate(format: "SELF MATCHES %@", "(^[0-9-]{6,})").evaluate(with: phoneNumber) {
+                                                
+                                                validPhoneNumber = true
+                                            } else {
+                                                validPhoneNumber = false
+                                            }
+                                        }
+                                    }
+                            }
                             
                             if validPhoneNumber == false {
                                 HStack {
                                     Image(systemName: "xmark")
-                                    Text("Invalid Phone Number")
+                                    Text("Phone number must contain at least 6 numbers")
                                 }
                                 .foregroundColor(.red)
                             }
@@ -373,6 +427,7 @@ struct SignUpView: View {
                             if !firstName.isEmpty &&
                                 !lastName.isEmpty &&
                                 !emailAddress.isEmpty &&
+                                validEmail == true &&
                                 !country.isEmpty &&
                                 (!state.isEmpty || (!selectedState.isEmpty && selectedState != "Select")) &&
                                 roles1 != 0 &&
@@ -382,12 +437,23 @@ struct SignUpView: View {
                                 validPassword == [true, true, true, true] &&
                                 matchingPassword == true {
                                 
+                                let newAccount = Account(context: moc)
+                                newAccount.id = UUID()
+                                newAccount.firstName = firstName
+                                newAccount.lastName = lastName
+                                newAccount.middleName = middleName
+                                newAccount.emailAddress = emailAddress
+                                newAccount.country = country
+                                newAccount.state = "\(selectedState)"
+                                newAccount.city = city
+                                newAccount.phoneNumber = phoneNumber
+                                newAccount.role = "\(roles[roles1])"
+                                newAccount.title = title
+                                newAccount.organizationName = organizationName
+                                newAccount.password = password
                                 
-                                
-                                // Add code to push information to CoreData and server to store the new account
-                                // Could add code to show notes where fields are invalid after user clicks "Sign Up" button
-                                
-                                
+                                try? moc.save()
+//                                print(newAccount.name ?? "None")
                                 
                                 showLoginView()
                             }
@@ -422,12 +488,6 @@ func showHomePage() {
         window.makeKeyAndVisible()
     }
 }
-
-func verifyPassword() {
-    
-}
-
-
 
 struct SignUpView_Previews: PreviewProvider {
     static var previews: some View {

@@ -8,66 +8,70 @@
 import SwiftUI
 
 struct LoginView: View {
+    @FetchRequest(sortDescriptors: []) var accounts: FetchedResults<Account>
     
+    @State private var showSignUpView = false
     @State private var email = ""
     @State private var password = ""
     
     var body: some View {
-        VStack {
-            Text("Sign-up/ Log-in")
-                .font(.title2)
-                .fontWeight(.semibold)
-            VStack(alignment: .leading) {
-                Button(action: showButtonsView) {
-                    Text("< Back")
-                }
-                .padding(.horizontal)
-                
-                Spacer().frame(maxHeight: 100)
-                
-                Form {
-                    TextFieldsView(fieldName: $email, fieldPlaceHolder: "", fieldLeftHolder: "Email")
-                    
-                    Section(header: HStack {
-                        Text("Password")
-                            .textCase(nil)
-                            .foregroundColor(.black)
-                    }) {
-                        SecureFieldsView(fieldName: $password, fieldPlaceHolder: "", fieldLeftHolder: "Password")
+        if showSignUpView {
+            SignUpView()
+        } else {
+            VStack {
+                Text("Sign-up/ Log-in")
+                    .font(.title2)
+                    .fontWeight(.semibold)
+                VStack(alignment: .leading) {
+                    Button(action: showButtonsView) {
+                        Text("< Back")
                     }
-                }
-                .themed("Log In")
-            
-                HStack(alignment: .center) {
-                    Button("Sign In") {
+                    .padding(.horizontal)
+                    
+                    Spacer().frame(maxHeight: 100)
+                    
+                    Form {
+                        TextFieldsView(fieldName: $email, fieldPlaceHolder: "", fieldLeftHolder: "Email")
                         
+                        Section(header: HStack {
+                            Text("Password")
+                                .textCase(nil)
+                                .foregroundColor(.black)
+                        }) {
+                            SecureFieldsView(fieldName: $password, fieldPlaceHolder: "", fieldLeftHolder: "Password")
+                        }
                     }
-                    .font(.inria)
-                    .padding()
+                    .themed("Log In")
                     
-                    Button("Create Account") {
-                        showSignupView()
+                    HStack(alignment: .center) {
+                        Button("Sign In") {
+                            
+                        }
+                        .font(.inria)
+                        .padding()
+                        
+                        Button(action: {
+                            self.showSignUpView.toggle()
+                        }, label: {
+                            Text("Create Account")
+                        })
+                        .font(.inria)
+                        .foregroundColor(.black)
                     }
-                    .font(.inria)
-                    .foregroundColor(.black)
+                    .frame(maxWidth: .infinity)
+                    
+                    Spacer()
                 }
-                .frame(maxWidth: .infinity)
-                
-                Spacer()
             }
+            .background(Color.background.ignoresSafeArea())
         }
-        .background(Color.background.ignoresSafeArea())
     }
 }
+
+
 func showButtonsView1() {
     if let window = UIApplication.shared.windows.first {
         window.rootViewController = UIHostingController(rootView: ButtonsView())
-        window.makeKeyAndVisible()
-    }
-}
-func showSignupView() {
-    if let window = UIApplication.shared.windows.first {
-        window.rootViewController = UIHostingController(rootView: SignUpView())
         window.makeKeyAndVisible()
     }
 }

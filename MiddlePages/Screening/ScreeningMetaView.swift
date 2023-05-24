@@ -203,7 +203,7 @@ struct ScreeningMetaView: View {
                             }
                         }
 
-                        Picker("State/Province/Prefecture/County", selection: $session.profile.screeningLocationState) {
+                        Picker("State/Province/Prefecture", selection: $session.profile.screeningLocationState) {
                             if session.profile.screeningLocationCountry == "Canada" {
                                 ForEach(ScreeningLocation.CANProvinces.entries, id: \.self) { state in
                                     Text(state.rawValue)
