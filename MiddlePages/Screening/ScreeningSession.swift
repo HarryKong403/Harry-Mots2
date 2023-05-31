@@ -41,8 +41,8 @@ struct ScreeningSubjectiveQuestion {
 }
 
 struct ScreeningSubjectiveAssesment {
-    var performance1 = ScreeningSubjectiveQuestion(title: "Comprehension", answer: 3, notApplicable: false)
-    var performance2 = ScreeningSubjectiveQuestion(title: "Problem Solving", answer: 7, notApplicable: false)
+    var performance1 = ScreeningSubjectiveQuestion(title: "Independent Movement", answer: 3, notApplicable: false)
+    var performance2 = ScreeningSubjectiveQuestion(title: "Adaptation Skill Level", answer: 5, notApplicable: false)
     var performance3 = ScreeningSubjectiveQuestion(title: "Intelligibility", answer: 2, notApplicable: false)
     
     var questions: [ScreeningSubjectiveQuestion] {
