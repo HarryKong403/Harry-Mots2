@@ -2,17 +2,6 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>UIAppFonts</key>
-	<array>
-		<string>InriaSans-Regular.ttf</string>
-		<string>InriaSans-Bold.ttf</string>
-	</array>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Allows access to upload user selected photos upon request</string>
-	<key>NSCameraUsageDescription</key>
-	<string>Records photos and videos when necessary</string>
-	<key>NSMicrophoneUsageDescription</key>
-	<string>Records audio snippets when necessary</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleExecutable</key>
@@ -31,6 +20,17 @@
 	<string>1</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Records photos and videos when necessary</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Records audio snippets when necessary</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Allows access to upload user selected photos upon request</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>InriaSans-Regular.ttf</string>
+		<string>InriaSans-Bold.ttf</string>
+	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
@@ -44,6 +44,8 @@
 	<array>
 		<string>armv7</string>
 	</array>
+	<key>UIStatusBarStyle</key>
+	<string>UIStatusBarStyleLightContent</string>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
