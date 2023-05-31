@@ -90,10 +90,29 @@ struct ScreeningMetaView: View {
             Form {
                 Section(header: Text("Profile")) {
                     Group {
-                        TextField("First Name", text: $session.profile.firstName)
-                        TextField("Preferred Name", text: $session.profile.preferredName)
-                        TextField("Middle Name", text: $session.profile.middleName)
-                        TextField("Last Name", text: $session.profile.lastName)
+                        HStack {
+                            Text("First Name")
+                            TextField("First Name", text: $session.profile.firstName)
+                                .multilineTextAlignment(TextAlignment.trailing)
+                        }
+                        
+                        HStack {
+                            Text("Preferred Name")
+                            TextField("Preferred Name", text: $session.profile.preferredName)
+                                .multilineTextAlignment(TextAlignment.trailing)
+                        }
+                        
+                        HStack {
+                            Text("Middle Name")
+                            TextField("Middle Name", text: $session.profile.middleName)
+                                .multilineTextAlignment(TextAlignment.trailing)
+                        }
+                        
+                        HStack {
+                            Text("Last Name")
+                            TextField("Last Name", text: $session.profile.lastName)
+                                .multilineTextAlignment(TextAlignment.trailing)
+                        }
                     }
                     
                     Group {
@@ -169,7 +188,19 @@ struct ScreeningMetaView: View {
                         }
                     }
                     
-                    TextField("School", text: $session.profile.school)
+                    Group {
+                        HStack {
+                            Text("School")
+                            TextField("School", text: $session.profile.school)
+                                .multilineTextAlignment(TextAlignment.trailing)
+                        }
+                        
+                        HStack {
+                            Text("Organization")
+                            TextField("Organization", text: $session.profile.organization)
+                                .multilineTextAlignment(TextAlignment.trailing)
+                        }
+                    }
                     
                     Picker("Grade", selection: $session.profile.grade) {
                         ForEach(ScreeningProfile.Grade.entries, id: \.self) { grade in
@@ -178,20 +209,55 @@ struct ScreeningMetaView: View {
                         }
                     }
                     
-                    TextField("Race", text: $session.profile.race)
-                    TextField("Ethnicity", text: $session.profile.ethnicity)
-                    TextField("Native Language(s)", text: $session.profile.nativeLanguages)
+                    Group {
+                        HStack {
+                            Text("Race")
+                            TextField("Race", text: $session.profile.race)
+                                .multilineTextAlignment(TextAlignment.trailing)
+                        }
+
+                        HStack {
+                            Text("Ethnicity")
+                            TextField("Ethnicity", text: $session.profile.ethnicity)
+                                .multilineTextAlignment(TextAlignment.trailing)
+                        }
+
+                        HStack {
+                            Text("Native Language(s)")
+                            TextField("Native Language(s)", text: $session.profile.nativeLanguages)
+                                .multilineTextAlignment(TextAlignment.trailing)
+                        }
+                    }
                 }
                 
                 Section(header: Text("Test Environment")) {
                     Group {
-                        TextField("Specialist First Name", text: $session.profile.specialistFirstName)
-                        TextField("Specialist Last Name", text: $session.profile.specialistLastName)
+                        HStack {
+                            Text("Specialist First Name")
+                            TextField("Specialist First Name", text: $session.profile.specialistFirstName)
+                                .multilineTextAlignment(TextAlignment.trailing)
+                                .autocorrectionDisabled(true)
+                        }
+                        HStack {
+                            Text("Specialist Last Name")
+                            TextField("Specialist Last Name", text: $session.profile.specialistLastName)
+                                .multilineTextAlignment(TextAlignment.trailing)
+                                .autocorrectionDisabled(true)
+                        }
                     }
                     
                     Group {
-                        TextField("Teacher/PCP First Name", text: $session.profile.teacher_pcpFirstName)
-                        TextField("Teacher/PCP Last Name", text: $session.profile.teacher_pcpLastName)
+                        HStack {
+                            Text("Teacher/PCP First Name")
+                            TextField("Teacher/PCP First Name", text: $session.profile.teacher_pcpFirstName)
+                                .multilineTextAlignment(TextAlignment.trailing)
+                        }
+                        
+                        HStack {
+                            Text("Teacher/PCP Last Name")
+                            TextField("Teacher/PCP Last Name", text: $session.profile.teacher_pcpLastName)
+                                .multilineTextAlignment(SwiftUI.TextAlignment.trailing)
+                        }
                     }
                     
                     Group {
@@ -234,6 +300,16 @@ struct ScreeningMetaView: View {
                     }
                     
                     DatePicker("Exam Date", selection: $session.profile.date, displayedComponents: .date)
+                }
+                
+                Section(header: Text("Related Exams")) {
+                    
+                    
+                    
+                    
+                    
+                    
+                    
                 }
                 
                 self.start

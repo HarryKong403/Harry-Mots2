@@ -164,15 +164,15 @@ struct ScreeningProfile {
     }
     
     enum Pronouns: String {
-        case fae = "(F)Ae/(F)Aer"
-        case ey = "E/Ey/Em"
-        case he = "He/Him"
-        case per = "Per/Per"
-        case she = "She/Her"
-        case they = "They/Them"
-        case ve = "Ve/Ver"
-        case xe = "Xe/Xem"
-        case ze = "Ze/Zie/Hir"
+        case fae = "(F)Ae/(F)Aer/(F)aer/(F)aers/(F)aerself"
+        case ey = "E/Ey/Em/Eir/Eirs/Eirself"
+        case he = "He/Him/His/His/Himself"
+        case per = "Per/Per/Pers/Pers/Perself"
+        case she = "She/Her/Her/Hers/Herself"
+        case they = "They/Them/Their/Theirs/Themself"
+        case ve = "Ve/Ver/Vis/Vis/Verself"
+        case xe = "Xe/Xem/Xyr/Xyrs/Xemself"
+        case ze = "Ze/Zie/Hir/Hir/Hirs/Hirself"
         case other = "Other"
         
         static let entries: [Pronouns] = [.fae, .ey, .he, .per, .she, .they, .ve, .xe, .ze, .other]
@@ -191,6 +191,7 @@ struct ScreeningProfile {
     var age = Int()
     
     var school = ""
+    var organization = ""
     var grade = Grade.none
     
     var race = ""
@@ -208,6 +209,13 @@ struct ScreeningProfile {
     var screeningLocationCity = ""
     
     var date = Date()
+    
+    var visionTestDate = Date()
+    var visionTestStatus = false
+    var visionTestExpiration = false
+    var hearingTestDate = Date()
+    var hearingTestStatus = false
+    var hearingTestExpiration = false
     
     #warning("TODO fill out other fields below")
 }

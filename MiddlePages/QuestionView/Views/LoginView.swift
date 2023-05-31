@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import CoreData
 
 struct LoginView: View {
     @FetchRequest(sortDescriptors: []) var accounts: FetchedResults<Account>
@@ -14,6 +15,8 @@ struct LoginView: View {
     @State private var email = ""
     @State private var password = ""
     
+    var login = false
+        
     var body: some View {
         if showSignUpView {
             SignUpView()
@@ -45,10 +48,11 @@ struct LoginView: View {
                     
                     HStack(alignment: .center) {
                         Button("Sign In") {
-                            
+
                         }
                         .font(.inria)
                         .padding()
+                               
                         
                         Button(action: {
                             self.showSignUpView.toggle()
