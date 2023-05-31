@@ -33,10 +33,13 @@ func theme() {
 struct MiddlePagesApp: App {
     @AppStorage(AppUserDefaultsKeys.onboarding) var shouldPresentOnboarding = true
     
+    @StateObject private var dataController = DataController()
     
     var body: some Scene {
         WindowGroup {
             HomePage()
+                .environment(\.managedObjectContext, dataController.container.viewContext)
+
                 .background(Color.background.ignoresSafeArea())
                 .onAppear {
                     theme()
@@ -47,7 +50,6 @@ struct MiddlePagesApp: App {
                       shouldPresentOnboarding = false
                     }
                 }
-
         }
     }
 }

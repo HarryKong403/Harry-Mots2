@@ -16,16 +16,31 @@ struct TextFieldsView: View {
     var isRequired = false
     
     var body: some View {
-        HStack(){
-            Text(fieldLeftHolder + (isRequired ? "*" : ""))
-            Spacer()
-            ZStack(){
-                if fieldName.isEmpty {
-                    Text(fieldPlaceHolder).foregroundColor(Color.gray).frame(width: 200,height: 30, alignment: .trailing)
-                }
-                TextField(fieldName, text: $fieldName).foregroundColor(Color.gray).frame(width: 200,height: 30, alignment: .trailing)
+        Section(header: HStack {
+            if isRequired == true {
+                Text("*")
+                    .foregroundColor(.red)
             }
+            Text(fieldLeftHolder)
+                .foregroundColor(.black)
+        }) {
+            ZStack(alignment: .leading){
+                if fieldName.isEmpty {
+                    Text(fieldPlaceHolder)
+                        .foregroundColor(Color.gray)
+                }
+                TextField(fieldName, text: $fieldName)
+            }
+            .padding()
+            .foregroundColor(Color.black)
+            .background(Color.background)
+            .overlay(RoundedRectangle(cornerRadius: 14)
+                .stroke(Color.black)
+            )
+            .listRowBackground(Color.background)
+            .padding(.top, -10)
         }
+        .textCase(nil)
     }
 }
 
@@ -34,16 +49,19 @@ struct SecureFieldsView: View {
     @State var fieldPlaceHolder: String!
     @State var fieldLeftHolder: String!
     
+    var isRequired = false
+    
     var body: some View {
         HStack(){
-            Text(fieldLeftHolder)
-            Spacer()
-            ZStack(){
-                if fieldName.isEmpty {
-                    Text(fieldPlaceHolder).foregroundColor(Color.gray).frame(width: 200,height: 30, alignment: .trailing)
-                }
-                SecureField(fieldName, text: $fieldName).foregroundColor(Color.gray).frame(width: 200,height: 30, alignment: .trailing)
-            }
+            SecureField(fieldName, text: $fieldName)
+                .padding()
+                .foregroundColor(Color.black)
+                .background(Color.background)
+                .overlay(RoundedRectangle(cornerRadius: 14)
+                    .stroke(Color.black)
+                )
         }
+        .listRowBackground(Color.background)
+        .padding(.top, -10)
     }
 }

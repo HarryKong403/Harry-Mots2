@@ -10,7 +10,6 @@ import AVFoundation
 
 
 struct HomePage: View {
-    
     @State private var isHidden = false
     @State private var isToggle = false
 
@@ -24,6 +23,7 @@ struct HomePage: View {
             ScreeningRecents(showScreenings: $showScreenings)
         } else if showButtonsView {
             ButtonsView()
+
         } else {
             ZStack {
                 VStack {

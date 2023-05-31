@@ -8,40 +8,33 @@
 import SwiftUI
 
 struct SignUpView: View {
-    
+    @Environment(\.managedObjectContext) var moc
     
     @State private var firstName = ""
     @State private var middleName = ""
     @State private var lastName = ""
-    @State private var pronouns = ""
-    @State private var role = ""
-    @State private var organizationName = ""
-    @State private var department = ""
-    @State private var siteName = ""
-    @State private var groupName = ""
-    @State private var address1 = ""
-    @State private var address2 = ""
-    @State private var city = ""
-    @State private var state = ""
-    @State private var country = ""
-    @State private var zipCode = ""
-    @State private var phoneNumber = ""
-    @State private var alternativePhone = ""
     @State private var emailAddress = ""
-    @State private var password = ""
-    @State private var confirmPassword = ""
-    @State private var pronouns1 = 0
+    @State private var validEmail = false
+    @State private var country = ""
+    @State private var state = ""
+    @State private var selectedState = ""
+    @State private var city = ""
     @State private var roles1 = 0
+    @State private var title = ""
+    @State private var organizationName = ""
+    @State private var validOrganizationName = false
+    @State private var phoneNumber = ""
+    @State private var countryCode = 0
+    @State private var validPhoneNumber = true
+    @State private var password = ""
+    @State private var validPassword = [false, false, false, false]
+    @State private var confirmPassword = ""
+    @State private var matchingPassword = false
+    @State private var passwordCriteria = ["Must have a minimum of 8 characters", "Must contain at least one number", "Must contain at least one letter", "Must contain at least one special character (!, @, #, $, &, *, ?)"]
     
-    let prnouns = [
-        "",
-        "His",
-        "Her",
-        "Other"
-    ]
     
     let roles = [
-        "",
+        "Select",
         "CEO",
         "CTO",
         "CFO",
@@ -59,81 +52,423 @@ struct SignUpView: View {
         "Others"
     ]
     
-    
+    let countryCodes = [
+        "+1",
+        "+44"
+    ]
     
     var body: some View {
         VStack {
-            Text("Sign-up")
-                .font(.title2)
-                .fontWeight(.semibold)
             VStack(alignment: .leading) {
-                Button(action: showLoginView) {
-                    Text("< Back")
+                HStack {
+                    Button(action: showLoginView) {
+                        Text("< Back")
+                    }
+                    .padding(.horizontal)
+                    
+                    Spacer()
+                    
+                    Button(action: showHomePage) {
+                        Image(systemName: "house.fill")
+                            .padding(.horizontal)
+                            .font(.title2)
+                    }
                 }
-                .padding(.horizontal)
-                Form {
-                    Section(header: Text("Name")) {
-                        TextFieldsView(fieldName: $firstName, fieldPlaceHolder: "Enter First Name", fieldLeftHolder: "First Name", isRequired: true)
-                        TextFieldsView(fieldName: $middleName, fieldPlaceHolder: "Enter Middle Name", fieldLeftHolder: "Middle Name")
-                        TextFieldsView(fieldName: $lastName, fieldPlaceHolder: "Enter Last Name", fieldLeftHolder: "Last Name", isRequired: true)
-                        Picker(selection: $pronouns1, label: Text("Pronouns")) {
-                            ForEach(0 ..< prnouns.count) {
-                                Text("\(self.prnouns[$0])")
-                            }
-                        }
-                        Picker(selection: $roles1, label: Text("Role")) {
-                            ForEach(0 ..< roles.count) {
-                                Text("\(self.roles[$0])")
-                            }
-                        }
-                        
-                    }
-                    
-                    Section(header: Text("Work")) {
-                        TextFieldsView(fieldName: $organizationName, fieldPlaceHolder: "Enter Organization Name", fieldLeftHolder: "Organization Name",isRequired: true)
-                        TextFieldsView(fieldName: $department, fieldPlaceHolder: "Enter Department Name", fieldLeftHolder: "Department")
-                        TextFieldsView(fieldName: $siteName, fieldPlaceHolder: "Enter Site Name", fieldLeftHolder: "Site Name")
-                        TextFieldsView(fieldName: $groupName, fieldPlaceHolder: "Enter Group Name", fieldLeftHolder: "Group Name")
-                    }
-                    
-                    Section(header: Text("Location")) {
-                        TextFieldsView(fieldName: $address1, fieldPlaceHolder: "Enter Address", fieldLeftHolder: "Address")
-                        TextFieldsView(fieldName: $address2, fieldPlaceHolder: "Enter Address 2", fieldLeftHolder: "Address 2")
-                        TextFieldsView(fieldName: $city, fieldPlaceHolder: "Enter City", fieldLeftHolder: "City")
-                        TextFieldsView(fieldName: $state, fieldPlaceHolder: "Enter State", fieldLeftHolder: "State", isRequired: true)
-                        TextFieldsView(fieldName: $country, fieldPlaceHolder: "Enter Country", fieldLeftHolder: "Country", isRequired: true)
-                        TextFieldsView(fieldName: $zipCode, fieldPlaceHolder: "Enter Zip code", fieldLeftHolder: "Zip code/Postal code")
-                        TextFieldsView(fieldName: $phoneNumber, fieldPlaceHolder: "Enter Phone Number", fieldLeftHolder: "Phone Number")
-                        TextFieldsView(fieldName: $alternativePhone, fieldPlaceHolder: "Enter Alternative Phone", fieldLeftHolder: "Alternative Phone Number")
-                    }
-                    
-                    Section(header: Text("Create Login"), footer: Text("Password must contain at least 8 characters, 1 number, and 1 special character (e.g. '$', '%', '@').")) {
-                        TextFieldsView(fieldName: $emailAddress, fieldPlaceHolder: "Enter Email Address", fieldLeftHolder: "Email Address", isRequired: true)
-                            .keyboardType(.emailAddress)
-                        TextFieldsView(fieldName: $password, fieldPlaceHolder: "Enter Password", fieldLeftHolder: "Password")
-                        TextFieldsView(fieldName: $confirmPassword, fieldPlaceHolder: "Enter Password", fieldLeftHolder: "Confirm Password")
-                    }
+                .padding(.top)
+                
+                Group {
+                    Text("Create An Account")
+                        .font(.inriaBold)
+                        .padding(.top)
                     HStack {
-                        Button {
-                            
-                        } label: {
-                            Text("Download CSV")
-                        }
-                        Button {
-                            
-                        } label: {
-                            Text("Upload CSV")
-                        }
+                        Text("*")
+                            .foregroundColor(.red)
+                        Text("indicates a required field")
+                            .foregroundColor(.gray)
                     }
-                    
-                    Button {
+                    .font(.custom("InriaSans-Regular", fixedSize: 24))
+                }
+                .padding(.horizontal, 80)
+
+                Form {
+                    Group {
+                        TextFieldsView(fieldName: $firstName, fieldPlaceHolder: "", fieldLeftHolder: "First Name", isRequired: true)
                         
-                    } label: {
-                        Text("Register")
+                        TextFieldsView(fieldName: $middleName, fieldPlaceHolder: "", fieldLeftHolder: "Middle Name")
+
+                        TextFieldsView(fieldName: $lastName, fieldPlaceHolder: "", fieldLeftHolder: "Last Name", isRequired: true)
+
+                        VStack(alignment: .leading) {
+                            TextFieldsView(fieldName: $emailAddress, fieldPlaceHolder: "", fieldLeftHolder: "Email Address", isRequired: true)
+                                    .keyboardType(.emailAddress)
+                                    .onChange(of: emailAddress) { newValue in
+                                        if emailAddress.contains("@") {
+                                            validEmail = true
+                                        } else {
+                                            validEmail = false
+                                        }
+                                    }
+                            
+                            if validEmail == false {
+                                HStack {
+                                    Image(systemName: "xmark")
+                                    Text("Invalid email")
+                                }
+                                .foregroundColor(.red)
+                            }
+                        }
+                        .listRowBackground(Color.background)
                     }
+                    .padding(.horizontal, 50)
+                    
+                    Group {
+                        Section(header: HStack {
+                            Text("*")
+                                .foregroundColor(.red)
+                            Text("Country")
+                                .foregroundColor(.black)
+                        }) {
+                            Picker("", selection: $country) {
+                                Text("Select")
+                                    .tag("")
+                                ForEach(ScreeningLocation.countries.sorted { $0 < $1 }, id: \.self) { country in
+                                    Text(country)
+                                        .tag(country)
+                                }
+                            }
+                            .padding(.trailing, 20)
+                            .frame(minHeight: 80)
+                            .listRowBackground(Color.background)
+                            .overlay(RoundedRectangle(cornerRadius: 14)
+                                .stroke(Color.black)
+                            )
+                            .padding(.top, -10)
+                        }
+                        .textCase(nil)
+
+                        Section(header: HStack {
+                            Text("*")
+                                .foregroundColor(.red)
+                            Text("State/Province/Prefecture")
+                                .foregroundColor(.black)
+                        }) {
+                            Group {
+                                if country == "Canada" {
+                                    Picker("", selection: $selectedState) {
+                                        ForEach(ScreeningLocation.CANProvinces.entries, id: \.self) { state in
+                                            Text(state.rawValue)
+                                                .tag(state.rawValue)
+                                        }
+                                    }
+                                } else if country == "United Kingdom" {
+                                    Picker("", selection: $selectedState) {
+                                        ForEach(ScreeningLocation.UKProvinces.entries, id: \.self) { state in
+                                            Text(state.rawValue)
+                                                .tag(state.rawValue)
+                                        }
+                                    }
+                                } else if country == "United States" {
+                                    Picker("", selection: $selectedState) {
+                                        ForEach(ScreeningLocation.USStates.entries, id: \.self) { state in
+                                            Text(state.rawValue)
+                                                .tag(state.rawValue)
+                                        }
+                                    }
+                                } else {
+                                    Picker("", selection: $state) {
+                                        Text("Select")
+                                            .tag("")
+                                        Text("Other")
+                                            .tag("Other")
+                                    }
+                                }
+                            }
+                            .padding(.trailing, 20)
+                            .frame(minHeight: 80)
+                            .listRowBackground(Color.background)
+                            .overlay(RoundedRectangle(cornerRadius: 14)
+                                .stroke(Color.black)
+                            )
+                            .padding(.top, -10)
+                        }
+                        .textCase(nil)
+
+                        TextFieldsView(fieldName: $city, fieldPlaceHolder: "", fieldLeftHolder: "City/Town")
+                    }
+                    .padding(.horizontal, 50)
+                    
+                    Group {
+                        Section(header: HStack {
+                            Text("*")
+                                .foregroundColor(.red)
+                            Text("Role")
+                                .foregroundColor(.black)
+                        }) {
+                            Picker("", selection: $roles1) {
+                                ForEach(0 ..< roles.count) {
+                                    Text("\(self.roles[$0])")
+                                }
+                            }
+                            .padding(.trailing, 20)
+                            .frame(minHeight: 80)
+                            .listRowBackground(Color.background)
+                            .overlay(RoundedRectangle(cornerRadius: 14)
+                                .stroke(Color.black)
+                            )
+                            .padding(.top, -10)
+                        }
+                        .textCase(nil)
+                        
+                        TextFieldsView(fieldName: $title, fieldPlaceHolder: "", fieldLeftHolder: "Title", isRequired: true)
+                        
+                        VStack(alignment: .leading) {
+                            TextFieldsView(fieldName: $organizationName, fieldPlaceHolder: "", fieldLeftHolder: "Organization Name", isRequired: true)
+                                .autocorrectionDisabled(true)
+                                .onChange(of: organizationName) { newValue in
+                                    if organizationName.count > 1 {
+                                        validOrganizationName = true
+                                    } else {
+                                        validOrganizationName = false
+                                    }
+                                }
+                            
+                            if validOrganizationName == false {
+                                HStack {
+                                    Image(systemName: "xmark")
+                                    Text("Organization Name must contain at least 2 characters")
+                                }
+                                .foregroundColor(.red)
+                            }
+                        }
+                        .listRowBackground(Color.background)
+                        
+                        
+                        VStack(alignment: .leading) {
+                            Text("Phone Number")
+                            HStack {
+                                Menu {
+                                    Picker("", selection: $countryCode) {
+                                        ForEach(0 ..< countryCodes.count) {
+                                            Text("\(self.countryCodes[$0])")
+                                        }
+                                    }
+                                } label: {
+                                    Text("\(countryCodes[countryCode])")
+                                        .foregroundColor(.black)
+                                }
+                                .frame(width: 80)
+                                .padding()
+                                .overlay(RoundedRectangle(cornerRadius: 14)
+                                    .stroke(Color.black)
+                                )
+                                .padding(.top, -10)
+                                
+                                TextFieldsView(fieldName: $phoneNumber, fieldPlaceHolder: "XXXX...", fieldLeftHolder: "")
+                                    .keyboardType(.decimalPad)
+                                    .onChange(of: phoneNumber) { newValue in
+                                        if phoneNumber.count < 1 {
+                                            validPhoneNumber = true
+                                        } else if phoneNumber.count >= 1 && phoneNumber.count < 6 {
+                                            validPhoneNumber = false
+                                        } else {
+                                            if NSPredicate(format: "SELF MATCHES %@", "(^[0-9-]{6,})").evaluate(with: phoneNumber) {
+                                                
+                                                validPhoneNumber = true
+                                            } else {
+                                                validPhoneNumber = false
+                                            }
+                                        }
+                                    }
+                            }
+                            
+                            if validPhoneNumber == false {
+                                HStack {
+                                    Image(systemName: "xmark")
+                                    Text("Phone number must contain at least 6 numbers")
+                                }
+                                .foregroundColor(.red)
+                            }
+                        }
+                        .listRowBackground(Color.background)
+                    }
+                    .padding(.horizontal, 50)
+                    
+                    Section(header: HStack {
+                        Text("*")
+                            .foregroundColor(.red)
+                        Text("Password")
+                            .foregroundColor(.black)
+                    }) {
+                        VStack(alignment: .leading) {
+                            HStack {
+                                SecureFieldsView(fieldName: $password, fieldPlaceHolder: "Enter Password", fieldLeftHolder: "Password", isRequired: true)
+                                    .disableAutocorrection(true)
+                                    .autocapitalization(.none)
+                                    .onChange(of: password) { newValue in
+                                        if password.count > 7 {
+                                            validPassword[0] = true
+                                        } else {
+                                            validPassword[0] = false
+                                        }
+                                        
+                                        if NSPredicate(format:"SELF MATCHES %@", "^(?=.*[0-9]).{1,}$").evaluate(with: password) {
+                                            validPassword[1] = true
+                                        } else {
+                                            validPassword[1] = false
+                                        }
+                                        
+                                        if NSPredicate(format:"SELF MATCHES %@", "^(?=.*[a-zA-z]).{1,}$").evaluate(with: password) {
+                                            validPassword[2] = true
+                                        } else {
+                                            validPassword[2] = false
+                                        }
+                                        
+                                        if NSPredicate(format:"SELF MATCHES %@", "^(?=.*[!@#$&*?]).{1,}$").evaluate(with: password) {
+                                            validPassword[3] = true
+                                        } else {
+                                            validPassword[3] = false
+                                        }
+                                    }
+                            }
+                                
+                            if validPassword[0] == true {
+                                HStack {
+                                    Image(systemName: "checkmark")
+                                    Text(passwordCriteria[0])
+                                }
+                                .foregroundColor(.green)
+                            } else {
+                                HStack {
+                                    Image(systemName: "xmark")
+                                    Text(passwordCriteria[0])
+                                }
+                                .foregroundColor(.red)
+                            }
+
+                            if validPassword[1] == true {
+                                HStack {
+                                    Image(systemName: "checkmark")
+                                    Text(passwordCriteria[1])
+                                }
+                                .foregroundColor(.green)
+                            } else {
+                                HStack {
+                                    Image(systemName: "xmark")
+                                    Text(passwordCriteria[1])
+                                }
+                                .foregroundColor(.red)
+                            }
+
+                            if validPassword[2] == true {
+                                HStack {
+                                    Image(systemName: "checkmark")
+                                    Text(passwordCriteria[2])
+                                }
+                                .foregroundColor(.green)
+                            } else {
+                                HStack {
+                                    Image(systemName: "xmark")
+                                    Text(passwordCriteria[2])
+                                }
+                                .foregroundColor(.red)
+                            }
+
+                            if validPassword[3] == true {
+                                HStack {
+                                    Image(systemName: "checkmark")
+                                    Text(passwordCriteria[3])
+                                }
+                                .foregroundColor(.green)
+                            } else {
+                                HStack {
+                                    Image(systemName: "xmark")
+                                    Text(passwordCriteria[3])
+                                }
+                                .foregroundColor(.red)
+                            }
+                        }
+                    }
+                    .padding(.horizontal, 50)
+                    .listRowBackground(Color.background)
+                    .textCase(nil)
+
+                    
+                    Section(header: HStack {
+                        Text("*")
+                            .foregroundColor(.red)
+                        Text("Confirm Password")
+                            .foregroundColor(.black)
+                    }) {
+                        HStack {
+                            SecureFieldsView(fieldName: $confirmPassword, fieldPlaceHolder: "Enter Password", fieldLeftHolder: "Confirm Password", isRequired: true)
+                                .onChange(of: confirmPassword) { newValue in
+                                    if password == confirmPassword {
+                                        matchingPassword = true
+                                    } else {
+                                        matchingPassword = false
+                                    }
+                                }
+                            if matchingPassword == true {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .foregroundColor(.green)
+                            } else {
+                                Image(systemName: "x.circle.fill")
+                                    .foregroundColor(.red)
+                            }
+                        }
+                    }
+                    .padding(.horizontal, 50)
+                    .listRowBackground(Color.background)
+                    .textCase(nil)
+
+
+                    HStack {
+                        Button(action: {
+                            if !firstName.isEmpty &&
+                                !lastName.isEmpty &&
+                                !emailAddress.isEmpty &&
+                                validEmail == true &&
+                                !country.isEmpty &&
+                                (!state.isEmpty || (!selectedState.isEmpty && selectedState != "Select")) &&
+                                roles1 != 0 &&
+                                !title.isEmpty &&
+                                validOrganizationName == true &&
+                                validPhoneNumber == true &&
+                                validPassword == [true, true, true, true] &&
+                                matchingPassword == true {
+                                
+                                let newAccount = Account(context: moc)
+                                newAccount.id = UUID()
+                                newAccount.firstName = firstName
+                                newAccount.lastName = lastName
+                                newAccount.middleName = middleName
+                                newAccount.emailAddress = emailAddress
+                                newAccount.country = country
+                                newAccount.state = "\(selectedState)"
+                                newAccount.city = city
+                                newAccount.phoneNumber = phoneNumber
+                                newAccount.role = "\(roles[roles1])"
+                                newAccount.title = title
+                                newAccount.organizationName = organizationName
+                                newAccount.password = password
+                                
+                                try? moc.save()
+//                                print(newAccount.name ?? "None")
+                                
+                                showLoginView()
+                            }
+                        }) {
+                            Text("Sign Up")
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 60, alignment: .center)
+                        .foregroundColor(Color.white)
+                        .background(Color.gray)
+                        .cornerRadius(8)
+                    }
+                    .listRowBackground(Color.background)
+                    .padding(.horizontal, 50)
                 }
                 .themed("Sign Up")
-                
             }
         }
         .background(Color.background.ignoresSafeArea())
@@ -143,6 +478,13 @@ struct SignUpView: View {
 func showLoginView() {
     if let window = UIApplication.shared.windows.first {
         window.rootViewController = UIHostingController(rootView: LoginView())
+        window.makeKeyAndVisible()
+    }
+}
+
+func showHomePage() {
+    if let window = UIApplication.shared.windows.first {
+        window.rootViewController = UIHostingController(rootView: HomePage())
         window.makeKeyAndVisible()
     }
 }
