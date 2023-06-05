@@ -47,11 +47,11 @@ struct ScreeningSubjectiveView: View {
                             .frame(width: 700)
                             .padding()
                         
-                        ChildMoodView()
+//                        ChildMoodView()
                 
                         additionalComments
                         
-                        AutoPopulationView()
+//                        AutoPopulationView()
           
                         searchAndNextButton
                         

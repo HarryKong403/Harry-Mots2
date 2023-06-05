@@ -37,49 +37,53 @@ struct PresetsView: View {
             Text("Presets")
                 .font(.title2)
                 .fontWeight(.semibold)
-        VStack(alignment: .leading) {
+            VStack(alignment: .leading) {
                 Button(action: showButtonsView) {
                     Text("< Back")
-            }
+                }
                 .padding(.horizontal)
-        Form {
-            Section(header: Text("Preset Information")) {
-                TextFieldsView(fieldName: $specialistFirstName, fieldPlaceHolder: "Specialist's first name", fieldLeftHolder: "Specialist's First Name")
-                TextFieldsView(fieldName: $specialistMiddleName, fieldPlaceHolder: "Specialist's Middle name", fieldLeftHolder: "Specialist's Middle Name (Optional)")
-                TextFieldsView(fieldName: $specialistLastName, fieldPlaceHolder: "Specialist Last Name", fieldLeftHolder: "Specialist Last Name")
-                TextFieldsView(fieldName: $specialistInfo, fieldPlaceHolder: "Specialist's Email", fieldLeftHolder: "Specialist's Email")
-                    .keyboardType(.emailAddress)
-                TextFieldsView(fieldName: $teacherFirstName, fieldPlaceHolder: "Teacher First Name", fieldLeftHolder: "Teacher/Primary Care Physcian First Name")
-                TextFieldsView(fieldName: $teacherMiddleName, fieldPlaceHolder: "Teacher Middle Name", fieldLeftHolder: "Teacher/Primary Care Physcian Middle Name (Optional)")
-                TextFieldsView(fieldName: $teacherLastName, fieldPlaceHolder: "Teacher Last Name", fieldLeftHolder: "Teacher/Primary Care Physcian Last Name")
-                TextFieldsView(fieldName: $teacherInfo, fieldPlaceHolder: "Teacher's Email", fieldLeftHolder: "Teacher/Primary Care Physcian Email")
-                        .keyboardType(.emailAddress)
-                Group {
-                TextFieldsView(fieldName: $parentFirstName, fieldPlaceHolder: "Parent Name", fieldLeftHolder: "Parent First Name")
-                    TextFieldsView(fieldName: $parentMiddleName, fieldPlaceHolder: "Parent Middle Name", fieldLeftHolder: "Parent Middle Name (Optional)")
-                TextFieldsView(fieldName: $parentLastName, fieldPlaceHolder: "Parent Name", fieldLeftHolder: "Parent Last Name")
-                    TextFieldsView(fieldName: $parentInfo, fieldPlaceHolder: "Parent's Email", fieldLeftHolder: "Parent Email")
-                        .keyboardType(.emailAddress)
-                    Group {
-                TextFieldsView(fieldName: $parent2FirstName, fieldPlaceHolder: "Parent First Name", fieldLeftHolder: "Parent 2 First Name")
-                        TextFieldsView(fieldName: $parent2MiddleName, fieldPlaceHolder: "Parent 2 Middle Name", fieldLeftHolder: "Parent 2 Middle Name (Optional)")
-                    TextFieldsView(fieldName: $parent2LastName, fieldPlaceHolder: "Parent Last Name", fieldLeftHolder: "Parent 2 Last Name")
-                    TextFieldsView(fieldName: $parent2Info, fieldPlaceHolder: "Parent's Email", fieldLeftHolder: "Parent 2 Email")
-                        .keyboardType(.emailAddress)
-                Group {
-                TextFieldsView(fieldName: $organizationName, fieldPlaceHolder: "Organization Name", fieldLeftHolder: "Organization Name")
-                TextFieldsView(fieldName: $organizationInfo, fieldPlaceHolder: "Organization Email", fieldLeftHolder: "Organization Email")
-                    TextFieldsView(fieldName: $departmentName, fieldPlaceHolder: "Department Name", fieldLeftHolder: "Department Name")
-                    TextFieldsView(fieldName: $country, fieldPlaceHolder: "Enter Country", fieldLeftHolder: "Country")
-                TextFieldsView(fieldName: $city, fieldPlaceHolder: "Enter City", fieldLeftHolder: "City")
-                    TextFieldsView(fieldName: $state, fieldPlaceHolder: "State/Prefecture", fieldLeftHolder: "State/Prefecture")
-                    TextFieldsView(fieldName: $zipCode, fieldPlaceHolder: "Enter Zip Code/Postal Code", fieldLeftHolder: "Zip Code/Postal Code")
+                
+                Form {
+                    Section(header: Text("Preset Information"))
+                    {
+                        TextFieldsView(fieldName: $specialistFirstName, fieldPlaceHolder: "", fieldLeftHolder: "Specialist's First Name")
+                        TextFieldsView(fieldName: $specialistMiddleName, fieldPlaceHolder: "", fieldLeftHolder: "Specialist's Middle Name (Optional)")
+                        TextFieldsView(fieldName: $specialistLastName, fieldPlaceHolder: "", fieldLeftHolder: "Specialist Last Name")
+                        TextFieldsView(fieldName: $specialistInfo, fieldPlaceHolder: "", fieldLeftHolder: "Specialist's Email")
+                            .keyboardType(.emailAddress)
+                        TextFieldsView(fieldName: $teacherFirstName, fieldPlaceHolder: "", fieldLeftHolder: "Teacher/Primary Care Physcian First Name")
+                        TextFieldsView(fieldName: $teacherMiddleName, fieldPlaceHolder: "", fieldLeftHolder: "Teacher/Primary Care Physcian Middle Name (Optional)")
+                        TextFieldsView(fieldName: $teacherLastName, fieldPlaceHolder: "", fieldLeftHolder: "Teacher/Primary Care Physcian Last Name")
+                        TextFieldsView(fieldName: $teacherInfo, fieldPlaceHolder: "", fieldLeftHolder: "Teacher/Primary Care Physcian Email")
+                                .keyboardType(.emailAddress)
+                        Group {
+                            TextFieldsView(fieldName: $parentFirstName, fieldPlaceHolder: "", fieldLeftHolder: "Parent First Name")
+                            TextFieldsView(fieldName: $parentMiddleName, fieldPlaceHolder: "", fieldLeftHolder: "Parent Middle Name (Optional)")
+                            TextFieldsView(fieldName: $parentLastName, fieldPlaceHolder: "", fieldLeftHolder: "Parent Last Name")
+                            TextFieldsView(fieldName: $parentInfo, fieldPlaceHolder: "", fieldLeftHolder: "Parent Email")
+                                .keyboardType(.emailAddress)
+                            Group {
+                                TextFieldsView(fieldName: $parent2FirstName, fieldPlaceHolder: "", fieldLeftHolder: "Parent 2 First Name")
+                                TextFieldsView(fieldName: $parent2MiddleName, fieldPlaceHolder: "", fieldLeftHolder: "Parent 2 Middle Name (Optional)")
+                                TextFieldsView(fieldName: $parent2LastName, fieldPlaceHolder: "", fieldLeftHolder: "Parent 2 Last Name")
+                                TextFieldsView(fieldName: $parent2Info, fieldPlaceHolder: "", fieldLeftHolder: "Parent 2 Email")
+                                    .keyboardType(.emailAddress)
+                                Group {
+                                    TextFieldsView(fieldName: $organizationName, fieldPlaceHolder: "", fieldLeftHolder: "Organization Name")
+                                    TextFieldsView(fieldName: $organizationInfo, fieldPlaceHolder: "", fieldLeftHolder: "Organization Email")
+                                    TextFieldsView(fieldName: $departmentName, fieldPlaceHolder: "", fieldLeftHolder: "Department Name")
+                                    TextFieldsView(fieldName: $country, fieldPlaceHolder: "", fieldLeftHolder: "Country")
+                                    TextFieldsView(fieldName: $city, fieldPlaceHolder: "", fieldLeftHolder: "City")
+                                    TextFieldsView(fieldName: $state, fieldPlaceHolder: "", fieldLeftHolder: "State/Province/Prefecture")
+                                    TextFieldsView(fieldName: $zipCode, fieldPlaceHolder: "", fieldLeftHolder: "Zip Code/Postal Code")
+                                }
+                            }
+                        }
+                    }
+                    .listRowBackground(Color.background)
                 }
+                .themed("Sign Up")
             }
-                }
-        }
-        }
-        }
         }
     }
 }
