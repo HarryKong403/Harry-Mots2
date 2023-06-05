@@ -63,7 +63,7 @@ struct ScreeningMetaView: View {
                         Text(category.rawValue)
                             .tag(category.rawValue)
                     }
-                }    
+                }
             }
             
             NavigationLink(destination: { self.profile }) {
@@ -303,13 +303,59 @@ struct ScreeningMetaView: View {
                 }
                 
                 Section(header: Text("Related Exams")) {
+                    VStack {
+                        DatePicker("Vision Test Date", selection: $session.profile.visionTestDate, displayedComponents: .date)
+                            .onChange(of: session.profile.visionTestDate, perform: { value in
+                                session.profile.visionTestExpiration = checkTestExpired(testDate: session.profile.visionTestDate)
+                            })
+
+                        if session.profile.visionTestExpiration == true {
+                            Text("Vision Test Expired: ")
+                                .foregroundColor(.red)
+                            Text("Patient's vision test has exceeded it's 3 year limit. Please schedule/perform a new vision test.")
+                                .font(.body .bold())
+                        }
+                    }
                     
+                    HStack {
+                        Text("Vision Test Passed")
+                        Spacer()
+                        Picker("Vision Test Passed", selection: $session.profile.visionTestResult) {
+                            ForEach(ScreeningProfile.testStatuses.entries, id: \.self) { status in
+                                Text(status.rawValue)
+                                    .tag(status.rawValue)
+                            }
+                        }
+                        .pickerStyle(SegmentedPickerStyle())
+                        .frame(width: 600)
+                    }
+
+                    VStack {
+                        DatePicker("Hearing Test Date", selection: $session.profile.hearingTestDate, displayedComponents: .date)
+                            .onChange(of: session.profile.hearingTestDate, perform: { value in
+                                session.profile.hearingTestExpiration = checkTestExpired(testDate: session.profile.hearingTestDate)
+                            })
+
+                        if session.profile.hearingTestExpiration == true {
+                            Text("Hearing Test Expired: ")
+                                .foregroundColor(.red)
+                            Text("Patient's hearing test has exceeded it's 3 year limit. Please schedule/perform a new hearing test.")
+                                .font(.body .bold())
+                        }
+                    }
                     
-                    
-                    
-                    
-                    
-                    
+                    HStack {
+                        Text("Hearing Test Passed")
+                        Spacer()
+                        Picker("Hearing Test Passed", selection: $session.profile.hearingTestResult) {
+                            ForEach(ScreeningProfile.testStatuses.entries, id: \.self) { status in
+                                Text(status.rawValue)
+                                    .tag(status.rawValue)
+                            }
+                        }
+                        .pickerStyle(SegmentedPickerStyle())
+                        .frame(width: 600)
+                    }
                 }
                 
                 self.start
@@ -338,3 +384,4 @@ struct ScreeningMetaView_Previews: PreviewProvider {
             }
     }
 }
+

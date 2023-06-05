@@ -210,14 +210,31 @@ struct ScreeningProfile {
     
     var date = Date()
     
+    enum testStatuses: String {
+        case failed = "Failed"
+        case passed = "Passed"
+        
+        static let entries: [testStatuses] = [.failed, .passed]
+    }
+    
     var visionTestDate = Date()
-    var visionTestStatus = false
+    var visionTestResult = testStatuses.failed
     var visionTestExpiration = false
+    
     var hearingTestDate = Date()
-    var hearingTestStatus = false
+    var hearingTestResult = testStatuses.failed
     var hearingTestExpiration = false
     
     #warning("TODO fill out other fields below")
+}
+
+func checkTestExpired(testDate: Date) -> Bool {
+    let testTimeElapsed = Calendar.current.dateComponents([.year], from: testDate, to: Date()).year ?? 0
+    if testTimeElapsed > 3 {
+        return true
+    } else {
+        return false
+    }
 }
 
 class ScreeningSession: ObservableObject {
