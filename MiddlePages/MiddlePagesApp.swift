@@ -33,6 +33,7 @@ func theme() {
 struct MiddlePagesApp: App {
     @AppStorage(AppUserDefaultsKeys.onboarding) var shouldPresentOnboarding = true
     
+    // Create the stateobject for CoreData model - stores: account data (SignupView), child profile data (ScreeningSession)
     @StateObject private var dataController = DataController()
     
     var body: some Scene {

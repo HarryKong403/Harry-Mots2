@@ -20,6 +20,13 @@ struct ScreeningMetaView: View {
     @State private var ageNote = true
     
     @State private var selectedCountry = ""
+    @State private var selectedPronoun = 0
+    
+    // Provide variables access to the CoreData model
+    @Environment(\.managedObjectContext) var moc
+    
+    // Initialize a state to check whether the form has been filled out correctly
+    @State private var validScreeningProfile = false
         
     var configuration: some View {
         Form {
@@ -71,18 +78,6 @@ struct ScreeningMetaView: View {
             }
         }
         .themed("Screening Categories")
-    }
-    
-    var start: some View {
-        Button("Start Session") {
-            session.loadData(bundleName: self.bundleName)
-        }
-        .padding()
-        .background(Color.blue)
-        .foregroundColor(Color.white)
-        .cornerRadius(20)
-        .padding()
-        .frame(maxWidth: .infinity)
     }
     
     var profile: some View {
@@ -148,7 +143,7 @@ struct ScreeningMetaView: View {
                                     birthdayFormat = true
                                     if ageFormat == false && birthdayFormat == true {
                                         ageNote = true
-                                        session.profile.age = Calendar.current.dateComponents([.year], from: session.profile.birthday, to: Date()).year ?? 0
+                                        session.profile.age = Calendar.current.dateComponents([.year], from: session.profile.birthday, to: Date()).year ?? Int(Float(0))
                                     } else {
                                         ageFormat = false
                                         birthdayFormat = false
@@ -179,7 +174,7 @@ struct ScreeningMetaView: View {
                                 ageFormat = true
                                 if ageFormat == true && birthdayFormat == false {
                                     ageNote = false
-                                    session.profile.birthday = Calendar.current.date(byAdding: .year, value: -session.profile.age, to: Date()) ?? Date.now
+                                    session.profile.birthday = Calendar.current.date(byAdding: .year, value: -Int(session.profile.age), to: Date()) ?? Date.now
                                 } else {
                                     ageFormat = false
                                     birthdayFormat = false
@@ -357,9 +352,57 @@ struct ScreeningMetaView: View {
                         .frame(width: 600)
                     }
                 }
-                
-                self.start
+                // Push data to CoreData once the button is clicked and form is validated
+                Button(action: {
+                    // For now, don't require inputs and set the validity of the form to true
+                    validScreeningProfile = true
+                                        
+                    if validScreeningProfile == true {
+                        let childProfile = Child_Profile(context: moc)
+                        childProfile.firstName = session.profile.firstName
+                        childProfile.preferredName = session.profile.preferredName
+                        childProfile.middleName = session.profile.middleName
+                        childProfile.lastName = session.profile.lastName
+                        childProfile.pronouns = session.profile.pronouns.rawValue
+                        childProfile.gender = session.profile.gender.rawValue
+                        childProfile.birthday = session.profile.birthday
+                        childProfile.age = Int16(session.profile.age)
+                        childProfile.school = session.profile.school
+                        childProfile.organization = session.profile.organization
+                        childProfile.grade = session.profile.grade.rawValue
+                        childProfile.race = session.profile.race
+                        childProfile.ethnicity = session.profile.ethnicity
+                        childProfile.languages = session.profile.nativeLanguages
+                        childProfile.specialistFirstName = session.profile.specialistFirstName
+                        childProfile.specialistLastName = session.profile.specialistLastName
+                        childProfile.teacherPCPFirstName = session.profile.teacher_pcpFirstName
+                        childProfile.teacherPCPLastName = session.profile.teacher_pcpLastName
+                        childProfile.country = session.profile.screeningLocationCountry
+                        childProfile.state = session.profile.screeningLocationState
+                        childProfile.city = session.profile.screeningLocationCity
+                        childProfile.examDate = session.profile.date
+                        childProfile.visionTestDate = session.profile.visionTestDate
+                        childProfile.visionTestPassed = session.profile.visionTestResult.rawValue
+                        childProfile.hearingTestDate = session.profile.hearingTestDate
+                        childProfile.hearingTestPassed = session.profile.hearingTestResult.rawValue
+                        
+                        try? moc.save()
+                        
+                        session.loadData(bundleName: self.bundleName)
+                    }
+                }) {
+                    Text("Start Session")
+                }
+                .padding()
+                .background(Color.blue)
+                .foregroundColor(Color.white)
+                .cornerRadius(20)
+                .padding()
+                .frame(maxWidth: .infinity)
             }
+                
+                
+                
             .themed("Screening Profile")
             
             NavigationLink(destination: ScreeningQuestionView(session: session), tag: ScreeningSession.ScreeningSection.main, selection: $session.section) {
