@@ -212,8 +212,9 @@ struct ScreeningProfile {
     enum testStatuses: String {
         case failed = "Failed"
         case passed = "Passed"
+        case tbd = "TBD"
         
-        static let entries: [testStatuses] = [.failed, .passed]
+        static let entries: [testStatuses] = [.failed, .passed, .tbd]
     }
     
     var visionTestDate = Date()

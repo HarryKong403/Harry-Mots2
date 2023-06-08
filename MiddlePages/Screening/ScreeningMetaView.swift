@@ -101,6 +101,9 @@ struct ScreeningMetaView: View {
     
     var profile: some View {
         VStack {
+            Text("(Scroll Down For More)")
+                .foregroundColor(.accentColor)
+
             Form {
                 Section(header: Text("Profile")) {
                     Group {
@@ -200,8 +203,8 @@ struct ScreeningMetaView: View {
                                     buttonValidate()
                                 }
                         }
-
-
+                        
+                        
                         HStack {
                             Text("Age")
                             Spacer()
@@ -270,7 +273,7 @@ struct ScreeningMetaView: View {
                                     buttonValidate()
                                 }
                         }
-
+                        
                         HStack {
                             Text("Ethnicity")
                             TextField("Ethnicity", text: $session.profile.ethnicity)
@@ -284,7 +287,7 @@ struct ScreeningMetaView: View {
                                     buttonValidate()
                                 }
                         }
-
+                        
                         HStack {
                             Text("Native Language(s)")
                             TextField("Native Language(s)", text: $session.profile.nativeLanguages)
@@ -355,7 +358,7 @@ struct ScreeningMetaView: View {
                             }
                             buttonValidate()
                         }
-
+                        
                         Picker("State/Province/Prefecture", selection: $session.profile.screeningLocationState) {
                             if session.profile.screeningLocationCountry == "Canada" {
                                 ForEach(ScreeningLocation.CANProvinces.entries, id: \.self) { state in
@@ -395,14 +398,21 @@ struct ScreeningMetaView: View {
                             .onChange(of: session.profile.visionTestDate, perform: { value in
                                 session.profile.visionTestExpiration = checkTestExpired(testDate: session.profile.visionTestDate)
                                 
-                                if session.profile.visionTestDate <= Date.now {
-                                    formChecks["visionTestDate"] = true
-                                } else {
+                                if session.profile.visionTestDate > Date.now || session.profile.visionTestDate < session.profile.birthday {
                                     formChecks["visionTestDate"] = false
+                                } else {
+                                    formChecks["visionTestDate"] = true
                                 }
                                 buttonValidate()
                             })
-
+                        
+                        if session.profile.visionTestDate < session.profile.birthday {
+                            Text("Invalid Vision Test Date: ")
+                                .foregroundColor(.red)
+                            Text("Patient's vision test be performed after their birthday.")
+                                .font(.body .bold())
+                        }
+                        
                         if session.profile.visionTestExpiration == true {
                             Text("Vision Test Expired: ")
                                 .foregroundColor(.red)
@@ -423,20 +433,27 @@ struct ScreeningMetaView: View {
                         .pickerStyle(SegmentedPickerStyle())
                         .frame(width: 600)
                     }
-
+                    
                     VStack {
                         DatePicker("Hearing Test Date", selection: $session.profile.hearingTestDate, displayedComponents: .date)
                             .onChange(of: session.profile.hearingTestDate, perform: { value in
                                 session.profile.hearingTestExpiration = checkTestExpired(testDate: session.profile.hearingTestDate)
                                 
-                                if session.profile.hearingTestDate <= Date.now {
-                                formChecks["hearingTestDate"] = true
-                            } else {
-                                formChecks["hearingTestDate"] = false
-                            }
+                                if session.profile.hearingTestDate > Date.now || session.profile.hearingTestDate < session.profile.birthday {
+                                    formChecks["hearingTestDate"] = false
+                                } else {
+                                    formChecks["hearingTestDate"] = true
+                                }
                                 buttonValidate()
                             })
-
+                        
+                        if session.profile.hearingTestDate < session.profile.birthday {
+                            Text("Invalid Hearing Test Date: ")
+                                .foregroundColor(.red)
+                            Text("Patient's hearing test must be performed after their birthday.")
+                                .font(.body .bold())
+                        }
+                        
                         if session.profile.hearingTestExpiration == true {
                             Text("Hearing Test Expired: ")
                                 .foregroundColor(.red)
@@ -501,6 +518,7 @@ struct ScreeningMetaView: View {
             self.session.section = .meta;
         }
     }
+    
     
     func buttonValidate() {
         var formCheckCounter = 0
