@@ -23,7 +23,23 @@ struct ScreeningMetaView: View {
     @State private var selectedPronoun = 0
     @State private var showingAlert = false
     
-    var alertText = "Note: \nSome questions require a book, a pencil, and a table. \nPlease tell the child they will sometimes be shown the pictures and other times will not. \nWhen done press 'OK' to start screening."
+    @State private var buttonColor = Color(.systemGray6)
+    @State private var buttonFontColor = Color.gray
+    let alertText = "Note: \nSome questions require a book, a pencil, and a table. \nPlease tell the child they will sometimes be shown the pictures and other times will not. \nWhen done press 'OK' to start screening."
+    @State private var formChecks = ["firstName": false,
+                      "lastName": false,
+                      "gender": false,
+                      "birthday": false,
+                      "organization": false,
+                      "race": false,
+                      "ethnicity": false,
+                      "specialistFirstName": false,
+                      "specialistLastName": false,
+                      "country": false,
+                      "visionTestDate": false,
+                      "hearingTestDate": false
+    ]
+    
     
     // Provide variables access to the CoreData model
     @Environment(\.managedObjectContext) var moc
@@ -92,6 +108,14 @@ struct ScreeningMetaView: View {
                             Text("First Name")
                             TextField("First Name", text: $session.profile.firstName)
                                 .multilineTextAlignment(TextAlignment.trailing)
+                                .onChange(of: session.profile.firstName) { newValue in
+                                    if !session.profile.firstName.isEmpty {
+                                        formChecks["firstName"] = true
+                                    } else {
+                                        formChecks["firstName"] = false
+                                    }
+                                    buttonValidate()
+                                }
                         }
                         
                         HStack {
@@ -110,11 +134,19 @@ struct ScreeningMetaView: View {
                             Text("Last Name")
                             TextField("Last Name", text: $session.profile.lastName)
                                 .multilineTextAlignment(TextAlignment.trailing)
+                                .onChange(of: session.profile.lastName) { newValue in
+                                    if !session.profile.lastName.isEmpty {
+                                        formChecks["lastName"] = true
+                                    } else {
+                                        formChecks["lastName"] = false
+                                    }
+                                    buttonValidate()
+                                }
                         }
                     }
                     
                     Group {
-                        Picker("Pronouns", selection: $session.profile.pronouns) {
+                        Picker("Gender Pronouns", selection: $session.profile.pronouns) {
                             ForEach(ScreeningProfile.Pronouns.entries, id: \.self) { pronoun in
                                 Text(pronoun.rawValue)
                                     .tag(pronoun.rawValue)
@@ -126,6 +158,14 @@ struct ScreeningMetaView: View {
                                 Text(gender.rawValue)
                                     .tag(gender.rawValue)
                             }
+                        }
+                        .onChange(of: session.profile.gender) { newValue in
+                            if session.profile.gender.rawValue != "Other" {
+                                formChecks["gender"] = true
+                            } else {
+                                formChecks["gender"] = false
+                            }
+                            buttonValidate()
                         }
                     }
                     
@@ -151,6 +191,13 @@ struct ScreeningMetaView: View {
                                         ageFormat = false
                                         birthdayFormat = false
                                     }
+                                    
+                                    if session.profile.birthday <= Date.now {
+                                        formChecks["birthday"] = true
+                                    } else {
+                                        formChecks["birthday"] = false
+                                    }
+                                    buttonValidate()
                                 }
                         }
 
@@ -188,15 +235,17 @@ struct ScreeningMetaView: View {
                     
                     Group {
                         HStack {
-                            Text("School")
-                            TextField("School", text: $session.profile.school)
+                            Text("School/Organization")
+                            TextField("School/Organization", text: $session.profile.organization)
                                 .multilineTextAlignment(TextAlignment.trailing)
-                        }
-                        
-                        HStack {
-                            Text("Organization")
-                            TextField("Organization", text: $session.profile.organization)
-                                .multilineTextAlignment(TextAlignment.trailing)
+                                .onChange(of: session.profile.organization) { newValue in
+                                    if !session.profile.organization.isEmpty {
+                                        formChecks["organization"] = true
+                                    } else {
+                                        formChecks["organization"] = false
+                                    }
+                                    buttonValidate()
+                                }
                         }
                     }
                     
@@ -212,12 +261,28 @@ struct ScreeningMetaView: View {
                             Text("Race")
                             TextField("Race", text: $session.profile.race)
                                 .multilineTextAlignment(TextAlignment.trailing)
+                                .onChange(of: session.profile.race) { newValue in
+                                    if !session.profile.race.isEmpty {
+                                        formChecks["race"] = true
+                                    } else {
+                                        formChecks["race"] = false
+                                    }
+                                    buttonValidate()
+                                }
                         }
 
                         HStack {
                             Text("Ethnicity")
                             TextField("Ethnicity", text: $session.profile.ethnicity)
                                 .multilineTextAlignment(TextAlignment.trailing)
+                                .onChange(of: session.profile.ethnicity) { newValue in
+                                    if !session.profile.ethnicity.isEmpty {
+                                        formChecks["ethnicity"] = true
+                                    } else {
+                                        formChecks["ethnicity"] = false
+                                    }
+                                    buttonValidate()
+                                }
                         }
 
                         HStack {
@@ -235,12 +300,28 @@ struct ScreeningMetaView: View {
                             TextField("Specialist First Name", text: $session.profile.specialistFirstName)
                                 .multilineTextAlignment(TextAlignment.trailing)
                                 .autocorrectionDisabled(true)
+                                .onChange(of: session.profile.specialistFirstName) { newValue in
+                                    if !session.profile.specialistFirstName.isEmpty {
+                                        formChecks["specialistFirstName"] = true
+                                    } else {
+                                        formChecks["specialistFirstName"] = false
+                                    }
+                                    buttonValidate()
+                                }
                         }
                         HStack {
                             Text("Specialist Last Name")
                             TextField("Specialist Last Name", text: $session.profile.specialistLastName)
                                 .multilineTextAlignment(TextAlignment.trailing)
                                 .autocorrectionDisabled(true)
+                                .onChange(of: session.profile.specialistLastName) { newValue in
+                                    if !session.profile.specialistLastName.isEmpty {
+                                        formChecks["specialistLastName"] = true
+                                    } else {
+                                        formChecks["specialLastName"] = false
+                                    }
+                                    buttonValidate()
+                                }
                         }
                     }
                     
@@ -265,6 +346,14 @@ struct ScreeningMetaView: View {
                             ForEach(ScreeningLocation.countries.sorted { $0 < $1 }, id: \.self) { country in
                                 Text(country)
                             }
+                        }
+                        .onChange(of: session.profile.screeningLocationCountry) { newValue in
+                            if !session.profile.screeningLocationCountry.isEmpty {
+                                formChecks["country"] = true
+                            } else {
+                                formChecks["country"] = false
+                            }
+                            buttonValidate()
                         }
 
                         Picker("State/Province/Prefecture", selection: $session.profile.screeningLocationState) {
@@ -305,6 +394,13 @@ struct ScreeningMetaView: View {
                         DatePicker("Vision Test Date", selection: $session.profile.visionTestDate, displayedComponents: .date)
                             .onChange(of: session.profile.visionTestDate, perform: { value in
                                 session.profile.visionTestExpiration = checkTestExpired(testDate: session.profile.visionTestDate)
+                                
+                                if session.profile.visionTestDate <= Date.now {
+                                    formChecks["visionTestDate"] = true
+                                } else {
+                                    formChecks["visionTestDate"] = false
+                                }
+                                buttonValidate()
                             })
 
                         if session.profile.visionTestExpiration == true {
@@ -332,6 +428,13 @@ struct ScreeningMetaView: View {
                         DatePicker("Hearing Test Date", selection: $session.profile.hearingTestDate, displayedComponents: .date)
                             .onChange(of: session.profile.hearingTestDate, perform: { value in
                                 session.profile.hearingTestExpiration = checkTestExpired(testDate: session.profile.hearingTestDate)
+                                
+                                if session.profile.hearingTestDate <= Date.now {
+                                formChecks["hearingTestDate"] = true
+                            } else {
+                                formChecks["hearingTestDate"] = false
+                            }
+                                buttonValidate()
                             })
 
                         if session.profile.hearingTestExpiration == true {
@@ -360,8 +463,8 @@ struct ScreeningMetaView: View {
                     formValidate()
                 }
                 .padding()
-                .background(Color.blue)
-                .foregroundColor(Color.white)
+                .background(buttonColor)
+                .foregroundColor(buttonFontColor)
                 .cornerRadius(20)
                 .padding()
                 .frame(maxWidth: .infinity)
@@ -377,8 +480,8 @@ struct ScreeningMetaView: View {
                     formValidate()
                 }
                 .padding(5)
-                .background(Color.blue)
-                .foregroundColor(Color.white)
+                .background(buttonColor)
+                .foregroundColor(buttonFontColor)
                 .cornerRadius(8)
                 .padding(5)
                 .frame(maxWidth: .infinity)
@@ -399,14 +502,33 @@ struct ScreeningMetaView: View {
         }
     }
     
+    func buttonValidate() {
+        var formCheckCounter = 0
+        
+        for check in formChecks {
+            if check.value == true {
+                formCheckCounter += 1
+            }
+        }
+                
+        if (formCheckCounter >= formChecks.count) {
+            validScreeningProfile = true
+            buttonColor = Color.blue
+            buttonFontColor = Color.white
+        } else {
+            validScreeningProfile = false
+            buttonColor = Color(.systemGray6)
+            buttonFontColor = Color.gray
+        }
+    }
+    
     // Check that the form was filled out correctly
     func formValidate() {
-        // For now, don't require inputs and set the validity of the form to true
-        validScreeningProfile = true
-        showingAlert = true
-                            
+        let childProfile = Child_Profile(context: moc)
+                                            
         if validScreeningProfile == true {
-            let childProfile = Child_Profile(context: moc)
+            showingAlert = true
+            
             childProfile.firstName = session.profile.firstName
             childProfile.preferredName = session.profile.preferredName
             childProfile.middleName = session.profile.middleName
@@ -415,7 +537,6 @@ struct ScreeningMetaView: View {
             childProfile.gender = session.profile.gender.rawValue
             childProfile.birthday = session.profile.birthday
             childProfile.age = Int16(session.profile.age)
-            childProfile.school = session.profile.school
             childProfile.organization = session.profile.organization
             childProfile.grade = session.profile.grade.rawValue
             childProfile.race = session.profile.race

@@ -29,9 +29,9 @@ struct SignUpView: View {
     @State private var countryCode = 0
     @State private var validPhoneNumber = true
     @State private var password = ""
-    @State private var validPassword = [false, false, false, false]
     @State private var confirmPassword = ""
     @State private var matchingPassword = false
+    @State private var validPassword = [false, false, false, false]
     @State private var passwordCriteria = ["Must have a minimum of 8 characters", "Must contain at least one number", "Must contain at least one letter", "Must contain at least one special character (!, @, #, $, &, *, ?)"]
     
     

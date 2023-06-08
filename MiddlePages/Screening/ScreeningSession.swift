@@ -190,7 +190,6 @@ struct ScreeningProfile {
     var birthday = Date()
     var age = Int()
     
-    var school = ""
     var organization = ""
     var grade = Grade.none
     
