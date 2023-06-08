@@ -21,6 +21,9 @@ struct ScreeningMetaView: View {
     
     @State private var selectedCountry = ""
     @State private var selectedPronoun = 0
+    @State private var showingAlert = false
+    
+    var alertText = "Note: \nSome questions require a book, a pencil, and a table. \nPlease tell the child they will sometimes be shown the pictures and other times will not. \nWhen done press 'OK' to start screening."
     
     // Provide variables access to the CoreData model
     @Environment(\.managedObjectContext) var moc
@@ -353,45 +356,8 @@ struct ScreeningMetaView: View {
                     }
                 }
                 // Push data to CoreData once the button is clicked and form is validated
-                Button(action: {
-                    // For now, don't require inputs and set the validity of the form to true
-                    validScreeningProfile = true
-                                        
-                    if validScreeningProfile == true {
-                        let childProfile = Child_Profile(context: moc)
-                        childProfile.firstName = session.profile.firstName
-                        childProfile.preferredName = session.profile.preferredName
-                        childProfile.middleName = session.profile.middleName
-                        childProfile.lastName = session.profile.lastName
-                        childProfile.pronouns = session.profile.pronouns.rawValue
-                        childProfile.gender = session.profile.gender.rawValue
-                        childProfile.birthday = session.profile.birthday
-                        childProfile.age = Int16(session.profile.age)
-                        childProfile.school = session.profile.school
-                        childProfile.organization = session.profile.organization
-                        childProfile.grade = session.profile.grade.rawValue
-                        childProfile.race = session.profile.race
-                        childProfile.ethnicity = session.profile.ethnicity
-                        childProfile.languages = session.profile.nativeLanguages
-                        childProfile.specialistFirstName = session.profile.specialistFirstName
-                        childProfile.specialistLastName = session.profile.specialistLastName
-                        childProfile.teacherPCPFirstName = session.profile.teacher_pcpFirstName
-                        childProfile.teacherPCPLastName = session.profile.teacher_pcpLastName
-                        childProfile.country = session.profile.screeningLocationCountry
-                        childProfile.state = session.profile.screeningLocationState
-                        childProfile.city = session.profile.screeningLocationCity
-                        childProfile.examDate = session.profile.date
-                        childProfile.visionTestDate = session.profile.visionTestDate
-                        childProfile.visionTestPassed = session.profile.visionTestResult.rawValue
-                        childProfile.hearingTestDate = session.profile.hearingTestDate
-                        childProfile.hearingTestPassed = session.profile.hearingTestResult.rawValue
-                        
-                        try? moc.save()
-                        
-                        session.loadData(bundleName: self.bundleName)
-                    }
-                }) {
-                    Text("Start Session")
+                Button("Start Session") {
+                    formValidate()
                 }
                 .padding()
                 .background(Color.blue)
@@ -399,11 +365,30 @@ struct ScreeningMetaView: View {
                 .cornerRadius(20)
                 .padding()
                 .frame(maxWidth: .infinity)
+                .alert(alertText, isPresented: $showingAlert) {
+                    Button("OK", role: .cancel) {
+                        session.loadData(bundleName: self.bundleName)
+                    }
+                }
             }
-                
-                
-                
             .themed("Screening Profile")
+            .toolbar {
+                Button("Start Session") {
+                    formValidate()
+                }
+                .padding(5)
+                .background(Color.blue)
+                .foregroundColor(Color.white)
+                .cornerRadius(8)
+                .padding(5)
+                .frame(maxWidth: .infinity)
+                .alert(alertText, isPresented: $showingAlert) {
+                    Button("OK", role: .cancel) {
+                        validScreeningProfile = true
+                        session.loadData(bundleName: self.bundleName)
+                    }
+                }
+            }
             
             NavigationLink(destination: ScreeningQuestionView(session: session), tag: ScreeningSession.ScreeningSection.main, selection: $session.section) {
                 EmptyView()
@@ -411,6 +396,45 @@ struct ScreeningMetaView: View {
         }
         .onAppear {
             self.session.section = .meta;
+        }
+    }
+    
+    // Check that the form was filled out correctly
+    func formValidate() {
+        // For now, don't require inputs and set the validity of the form to true
+        validScreeningProfile = true
+        showingAlert = true
+                            
+        if validScreeningProfile == true {
+            let childProfile = Child_Profile(context: moc)
+            childProfile.firstName = session.profile.firstName
+            childProfile.preferredName = session.profile.preferredName
+            childProfile.middleName = session.profile.middleName
+            childProfile.lastName = session.profile.lastName
+            childProfile.pronouns = session.profile.pronouns.rawValue
+            childProfile.gender = session.profile.gender.rawValue
+            childProfile.birthday = session.profile.birthday
+            childProfile.age = Int16(session.profile.age)
+            childProfile.school = session.profile.school
+            childProfile.organization = session.profile.organization
+            childProfile.grade = session.profile.grade.rawValue
+            childProfile.race = session.profile.race
+            childProfile.ethnicity = session.profile.ethnicity
+            childProfile.languages = session.profile.nativeLanguages
+            childProfile.specialistFirstName = session.profile.specialistFirstName
+            childProfile.specialistLastName = session.profile.specialistLastName
+            childProfile.teacherPCPFirstName = session.profile.teacher_pcpFirstName
+            childProfile.teacherPCPLastName = session.profile.teacher_pcpLastName
+            childProfile.country = session.profile.screeningLocationCountry
+            childProfile.state = session.profile.screeningLocationState
+            childProfile.city = session.profile.screeningLocationCity
+            childProfile.examDate = session.profile.date
+            childProfile.visionTestDate = session.profile.visionTestDate
+            childProfile.visionTestPassed = session.profile.visionTestResult.rawValue
+            childProfile.hearingTestDate = session.profile.hearingTestDate
+            childProfile.hearingTestPassed = session.profile.hearingTestResult.rawValue
+            
+            try? moc.save()
         }
     }
     
