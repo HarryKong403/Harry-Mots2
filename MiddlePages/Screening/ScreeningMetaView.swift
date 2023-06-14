@@ -35,9 +35,7 @@ struct ScreeningMetaView: View {
                       "ethnicity": false,
                       "specialistFirstName": false,
                       "specialistLastName": false,
-                      "country": false,
-                      "visionTestDate": false,
-                      "hearingTestDate": false
+                      "country": false
     ]
     
     
@@ -101,13 +99,20 @@ struct ScreeningMetaView: View {
     
     var profile: some View {
         VStack {
-            Text("(Scroll Down For More)")
-                .foregroundColor(.accentColor)
+            HStack {
+                Text("*")
+                    .foregroundColor(.accentColor)
+                    .font(.title)
+                Text("Indicates required field")
+                    .font(.inriaSmall)
+            }
 
             Form {
                 Section(header: Text("Profile")) {
                     Group {
                         HStack {
+                            Text("*")
+                                .foregroundColor(.accentColor)
                             Text("First Name")
                             TextField("First Name", text: $session.profile.firstName)
                                 .multilineTextAlignment(TextAlignment.trailing)
@@ -134,6 +139,8 @@ struct ScreeningMetaView: View {
                         }
                         
                         HStack {
+                            Text("*")
+                                .foregroundColor(.accentColor)
                             Text("Last Name")
                             TextField("Last Name", text: $session.profile.lastName)
                                 .multilineTextAlignment(TextAlignment.trailing)
@@ -156,24 +163,30 @@ struct ScreeningMetaView: View {
                             }
                         }
                         
-                        Picker("Gender", selection: $session.profile.gender) {
-                            ForEach(ScreeningProfile.Gender.entries, id: \.self) { gender in
-                                Text(gender.rawValue)
-                                    .tag(gender.rawValue)
+                        HStack {
+                            Text("*")
+                                .foregroundColor(.accentColor)
+                            Picker("Gender", selection: $session.profile.gender) {
+                                ForEach(ScreeningProfile.Gender.entries, id: \.self) { gender in
+                                    Text(gender.rawValue)
+                                        .tag(gender.rawValue)
+                                }
                             }
-                        }
-                        .onChange(of: session.profile.gender) { newValue in
-                            if session.profile.gender.rawValue != "Other" {
-                                formChecks["gender"] = true
-                            } else {
-                                formChecks["gender"] = false
+                            .onChange(of: session.profile.gender) { newValue in
+                                if session.profile.gender.rawValue != "Other" {
+                                    formChecks["gender"] = true
+                                } else {
+                                    formChecks["gender"] = false
+                                }
+                                buttonValidate()
                             }
-                            buttonValidate()
                         }
                     }
                     
                     Group {
                         HStack {
+                            Text("*")
+                                .foregroundColor(.accentColor)
                             Text("Birthday")
                             Spacer()
                             if ageNote == false {
@@ -206,6 +219,8 @@ struct ScreeningMetaView: View {
                         
                         
                         HStack {
+                            Text("*")
+                                .foregroundColor(.accentColor)
                             Text("Age")
                             Spacer()
                             if ageNote == true {
@@ -238,6 +253,8 @@ struct ScreeningMetaView: View {
                     
                     Group {
                         HStack {
+                            Text("*")
+                                .foregroundColor(.accentColor)
                             Text("School/Organization")
                             TextField("School/Organization", text: $session.profile.organization)
                                 .multilineTextAlignment(TextAlignment.trailing)
@@ -261,31 +278,42 @@ struct ScreeningMetaView: View {
                     
                     Group {
                         HStack {
-                            Text("Race")
-                            TextField("Race", text: $session.profile.race)
-                                .multilineTextAlignment(TextAlignment.trailing)
-                                .onChange(of: session.profile.race) { newValue in
-                                    if !session.profile.race.isEmpty {
-                                        formChecks["race"] = true
-                                    } else {
-                                        formChecks["race"] = false
-                                    }
-                                    buttonValidate()
+                            Text("*")
+                                .foregroundColor(.accentColor)
+                            Picker("Race", selection: $session.profile.race) {
+                                ForEach(ScreeningProfile.Race.entries, id: \.self) { race in
+                                    Text(race.rawValue)
+                                        .tag(race.rawValue)
                                 }
+                            }
+                            .onChange(of: session.profile.race) { newValue in
+                                if !session.profile.race.rawValue.isEmpty {
+                                    formChecks["race"] = true
+                                } else {
+                                    formChecks["race"] = false
+                                }
+                                buttonValidate()
+                            }
                         }
                         
+                        
                         HStack {
-                            Text("Ethnicity")
-                            TextField("Ethnicity", text: $session.profile.ethnicity)
-                                .multilineTextAlignment(TextAlignment.trailing)
-                                .onChange(of: session.profile.ethnicity) { newValue in
-                                    if !session.profile.ethnicity.isEmpty {
-                                        formChecks["ethnicity"] = true
-                                    } else {
-                                        formChecks["ethnicity"] = false
-                                    }
-                                    buttonValidate()
+                            Text("*")
+                                .foregroundColor(.accentColor)
+                            Picker("Ethnicity", selection: $session.profile.ethnicity) {
+                                ForEach(ScreeningProfile.Ethnicity.entries, id: \.self) { ethnicity in
+                                    Text(ethnicity.rawValue)
+                                        .tag(ethnicity.rawValue)
                                 }
+                            }
+                            .onChange(of: session.profile.ethnicity) { newValue in
+                                if !session.profile.ethnicity.rawValue.isEmpty {
+                                    formChecks["ethnicity"] = true
+                                } else {
+                                    formChecks["ethnicity"] = false
+                                }
+                                buttonValidate()
+                            }
                         }
                         
                         HStack {
@@ -296,9 +324,21 @@ struct ScreeningMetaView: View {
                     }
                 }
                 
+                HStack {
+                    Spacer()
+                    Text("(Scroll down for more)")
+                        .foregroundColor(.accentColor)
+                        .font(.inriaSmall)
+                    Spacer()
+                }
+                .listRowBackground(Color.background)
+
+                
                 Section(header: Text("Test Environment")) {
                     Group {
                         HStack {
+                            Text("*")
+                                .foregroundColor(.accentColor)
                             Text("Specialist First Name")
                             TextField("Specialist First Name", text: $session.profile.specialistFirstName)
                                 .multilineTextAlignment(TextAlignment.trailing)
@@ -313,6 +353,8 @@ struct ScreeningMetaView: View {
                                 }
                         }
                         HStack {
+                            Text("*")
+                                .foregroundColor(.accentColor)
                             Text("Specialist Last Name")
                             TextField("Specialist Last Name", text: $session.profile.specialistLastName)
                                 .multilineTextAlignment(TextAlignment.trailing)
@@ -321,7 +363,7 @@ struct ScreeningMetaView: View {
                                     if !session.profile.specialistLastName.isEmpty {
                                         formChecks["specialistLastName"] = true
                                     } else {
-                                        formChecks["specialLastName"] = false
+                                        formChecks["specialistLastName"] = false
                                     }
                                     buttonValidate()
                                 }
@@ -343,20 +385,24 @@ struct ScreeningMetaView: View {
                     }
                     
                     Group {
-                        Picker("Country", selection: $session.profile.screeningLocationCountry) {
-                            Text("Select")
-                                .tag("")
-                            ForEach(ScreeningLocation.countries.sorted { $0 < $1 }, id: \.self) { country in
-                                Text(country)
+                        HStack {
+                            Text("*")
+                                .foregroundColor(.accentColor)
+                            Picker("Country", selection: $session.profile.screeningLocationCountry) {
+                                Text("Select")
+                                    .tag("")
+                                ForEach(ScreeningLocation.countries.sorted { $0 < $1 }, id: \.self) { country in
+                                    Text(country)
+                                }
                             }
-                        }
-                        .onChange(of: session.profile.screeningLocationCountry) { newValue in
-                            if !session.profile.screeningLocationCountry.isEmpty {
-                                formChecks["country"] = true
-                            } else {
-                                formChecks["country"] = false
+                            .onChange(of: session.profile.screeningLocationCountry) { newValue in
+                                if !session.profile.screeningLocationCountry.isEmpty {
+                                    formChecks["country"] = true
+                                } else {
+                                    formChecks["country"] = false
+                                }
+                                buttonValidate()
                             }
-                            buttonValidate()
                         }
                         
                         Picker("State/Province/Prefecture", selection: $session.profile.screeningLocationState) {
@@ -391,20 +437,11 @@ struct ScreeningMetaView: View {
                     
                     DatePicker("Exam Date", selection: $session.profile.date, displayedComponents: .date)
                 }
+
                 
                 Section(header: Text("Related Exams")) {
                     VStack {
                         DatePicker("Vision Test Date", selection: $session.profile.visionTestDate, displayedComponents: .date)
-                            .onChange(of: session.profile.visionTestDate, perform: { value in
-                                session.profile.visionTestExpiration = checkTestExpired(testDate: session.profile.visionTestDate)
-                                
-                                if session.profile.visionTestDate > Date.now || session.profile.visionTestDate < session.profile.birthday {
-                                    formChecks["visionTestDate"] = false
-                                } else {
-                                    formChecks["visionTestDate"] = true
-                                }
-                                buttonValidate()
-                            })
                         
                         if session.profile.visionTestDate < session.profile.birthday {
                             Text("Invalid Vision Test Date: ")
@@ -436,16 +473,6 @@ struct ScreeningMetaView: View {
                     
                     VStack {
                         DatePicker("Hearing Test Date", selection: $session.profile.hearingTestDate, displayedComponents: .date)
-                            .onChange(of: session.profile.hearingTestDate, perform: { value in
-                                session.profile.hearingTestExpiration = checkTestExpired(testDate: session.profile.hearingTestDate)
-                                
-                                if session.profile.hearingTestDate > Date.now || session.profile.hearingTestDate < session.profile.birthday {
-                                    formChecks["hearingTestDate"] = false
-                                } else {
-                                    formChecks["hearingTestDate"] = true
-                                }
-                                buttonValidate()
-                            })
                         
                         if session.profile.hearingTestDate < session.profile.birthday {
                             Text("Invalid Hearing Test Date: ")
@@ -531,7 +558,7 @@ struct ScreeningMetaView: View {
                 
         if (formCheckCounter >= formChecks.count) {
             validScreeningProfile = true
-            buttonColor = Color.blue
+            buttonColor = Color.green
             buttonFontColor = Color.white
         } else {
             validScreeningProfile = false
@@ -557,8 +584,8 @@ struct ScreeningMetaView: View {
             childProfile.age = Int16(session.profile.age)
             childProfile.organization = session.profile.organization
             childProfile.grade = session.profile.grade.rawValue
-            childProfile.race = session.profile.race
-            childProfile.ethnicity = session.profile.ethnicity
+            childProfile.race = session.profile.race.rawValue
+            childProfile.ethnicity = session.profile.ethnicity.rawValue
             childProfile.languages = session.profile.nativeLanguages
             childProfile.specialistFirstName = session.profile.specialistFirstName
             childProfile.specialistLastName = session.profile.specialistLastName

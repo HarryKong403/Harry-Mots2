@@ -178,6 +178,27 @@ struct ScreeningProfile {
         static let entries: [Pronouns] = [.fae, .ey, .he, .per, .she, .they, .ve, .xe, .ze, .other]
     }
     
+    /*
+     NOTE: The race and ethnicity fields are specific for US forms for now. They may not be applicable for other countries but these will be placeholders for now
+     */
+    enum Race: String {
+        case americanIndian = "American Indian or Alaska Native"
+        case asian = "Asian"
+        case blackAfricanAmerican = "Black or African American"
+        case pacificIslander = "Native Hawaiian or Other Pacific Islander"
+        case white = "White"
+        case other = "Other"
+        
+        static let entries: [Race] = [.americanIndian, .asian, .blackAfricanAmerican, .pacificIslander, .white, .other]
+    }
+    
+    enum Ethnicity: String {
+        case hispanicLatino = "Hispanic or Latino"
+        case notHispanicLatino = "Not Hispanic or Latino"
+        case other = "Other"
+        
+        static let entries: [Ethnicity] = [.hispanicLatino, .notHispanicLatino, .other]
+    }
     
     var firstName = ""
     var preferredName = ""
@@ -193,8 +214,8 @@ struct ScreeningProfile {
     var organization = ""
     var grade = Grade.none
     
-    var race = ""
-    var ethnicity = ""
+    var race = Race.other
+    var ethnicity = Ethnicity.other
     
     var nativeLanguages = ""
     
