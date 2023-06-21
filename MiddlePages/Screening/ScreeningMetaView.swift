@@ -100,20 +100,20 @@ struct ScreeningMetaView: View {
     var profile: some View {
         VStack {
             HStack {
+                Text("Indicates required field")
+                    .font(.inriaSmall)
                 Text("*")
                     .foregroundColor(.accentColor)
                     .font(.title)
-                Text("Indicates required field")
-                    .font(.inriaSmall)
             }
 
             Form {
                 Section(header: Text("Profile")) {
                     Group {
                         HStack {
+                            Text("First Name")
                             Text("*")
                                 .foregroundColor(.accentColor)
-                            Text("First Name")
                             TextField("First Name", text: $session.profile.firstName)
                                 .multilineTextAlignment(TextAlignment.trailing)
                                 .onChange(of: session.profile.firstName) { newValue in
@@ -139,9 +139,9 @@ struct ScreeningMetaView: View {
                         }
                         
                         HStack {
+                            Text("Last Name")
                             Text("*")
                                 .foregroundColor(.accentColor)
-                            Text("Last Name")
                             TextField("Last Name", text: $session.profile.lastName)
                                 .multilineTextAlignment(TextAlignment.trailing)
                                 .onChange(of: session.profile.lastName) { newValue in
@@ -164,9 +164,10 @@ struct ScreeningMetaView: View {
                         }
                         
                         HStack {
+                            Text("Gender")
                             Text("*")
                                 .foregroundColor(.accentColor)
-                            Picker("Gender", selection: $session.profile.gender) {
+                            Picker("", selection: $session.profile.gender) {
                                 ForEach(ScreeningProfile.Gender.entries, id: \.self) { gender in
                                     Text(gender.rawValue)
                                         .tag(gender.rawValue)
@@ -185,9 +186,9 @@ struct ScreeningMetaView: View {
                     
                     Group {
                         HStack {
+                            Text("Birthday")
                             Text("*")
                                 .foregroundColor(.accentColor)
-                            Text("Birthday")
                             Spacer()
                             if ageNote == false {
                                 Text("Note: Birthday is auto-generated based on the selected Age below.")
@@ -219,9 +220,9 @@ struct ScreeningMetaView: View {
                         
                         
                         HStack {
+                            Text("Age")
                             Text("*")
                                 .foregroundColor(.accentColor)
-                            Text("Age")
                             Spacer()
                             if ageNote == true {
                                 Text("Note: Age is auto-calculated based on the birthday selected above.")
@@ -253,9 +254,9 @@ struct ScreeningMetaView: View {
                     
                     Group {
                         HStack {
+                            Text("School/Organization")
                             Text("*")
                                 .foregroundColor(.accentColor)
-                            Text("School/Organization")
                             TextField("School/Organization", text: $session.profile.organization)
                                 .multilineTextAlignment(TextAlignment.trailing)
                                 .onChange(of: session.profile.organization) { newValue in
@@ -278,9 +279,10 @@ struct ScreeningMetaView: View {
                     
                     Group {
                         HStack {
+                            Text("Race")
                             Text("*")
                                 .foregroundColor(.accentColor)
-                            Picker("Race", selection: $session.profile.race) {
+                            Picker("", selection: $session.profile.race) {
                                 ForEach(ScreeningProfile.Race.entries, id: \.self) { race in
                                     Text(race.rawValue)
                                         .tag(race.rawValue)
@@ -298,9 +300,10 @@ struct ScreeningMetaView: View {
                         
                         
                         HStack {
+                            Text("Ethnicity")
                             Text("*")
                                 .foregroundColor(.accentColor)
-                            Picker("Ethnicity", selection: $session.profile.ethnicity) {
+                            Picker("", selection: $session.profile.ethnicity) {
                                 ForEach(ScreeningProfile.Ethnicity.entries, id: \.self) { ethnicity in
                                     Text(ethnicity.rawValue)
                                         .tag(ethnicity.rawValue)
@@ -337,9 +340,9 @@ struct ScreeningMetaView: View {
                 Section(header: Text("Test Environment")) {
                     Group {
                         HStack {
+                            Text("Specialist First Name")
                             Text("*")
                                 .foregroundColor(.accentColor)
-                            Text("Specialist First Name")
                             TextField("Specialist First Name", text: $session.profile.specialistFirstName)
                                 .multilineTextAlignment(TextAlignment.trailing)
                                 .autocorrectionDisabled(true)
@@ -353,9 +356,9 @@ struct ScreeningMetaView: View {
                                 }
                         }
                         HStack {
+                            Text("Specialist Last Name")
                             Text("*")
                                 .foregroundColor(.accentColor)
-                            Text("Specialist Last Name")
                             TextField("Specialist Last Name", text: $session.profile.specialistLastName)
                                 .multilineTextAlignment(TextAlignment.trailing)
                                 .autocorrectionDisabled(true)
@@ -386,9 +389,10 @@ struct ScreeningMetaView: View {
                     
                     Group {
                         HStack {
+                            Text("Country")
                             Text("*")
                                 .foregroundColor(.accentColor)
-                            Picker("Country", selection: $session.profile.screeningLocationCountry) {
+                            Picker("", selection: $session.profile.screeningLocationCountry) {
                                 Text("Select")
                                     .tag("")
                                 ForEach(ScreeningLocation.countries.sorted { $0 < $1 }, id: \.self) { country in
