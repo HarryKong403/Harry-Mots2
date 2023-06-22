@@ -17,12 +17,12 @@ struct TextFieldsView: View {
     
     var body: some View {
         Section(header: HStack {
+            Text(fieldLeftHolder)
+                .foregroundColor(.black)
             if isRequired == true {
                 Text("*")
                     .foregroundColor(.red)
             }
-            Text(fieldLeftHolder)
-                .foregroundColor(.black)
         }) {
             ZStack(alignment: .leading){
                 if fieldName.isEmpty {
