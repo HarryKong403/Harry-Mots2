@@ -9,7 +9,7 @@
 
 import SwiftUI
 
-struct ChildMoodView: View {
+struct  ChildMoodAndShirtColorView: View {
     @State private var selectedMood = "Select Mood"
     @State private var selectedShirtColor = "Select Shirt Color"
     
@@ -85,6 +85,6 @@ struct ChildMoodView: View {
 
 struct ChildMoodView_Previews: PreviewProvider  {
     static var previews: some View {
-        ChildMoodView()
+        ChildMoodAndShirtColorView()
     }
 }

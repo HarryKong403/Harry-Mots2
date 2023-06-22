@@ -113,7 +113,7 @@ struct ScreeningAdvancedView: View {
 
             
             Section {
-                ForEach(report.subjectiveAssesment.questions, id: \.title) { question in
+                ForEach(report.subjectiveAssessment.questions, id: \.title) { question in
                     self.subjectiveQuestion(question)
                 }
             } header: {

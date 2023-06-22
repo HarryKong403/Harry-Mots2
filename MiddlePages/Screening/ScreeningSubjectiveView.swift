@@ -2,7 +2,7 @@
 //  ScreeningSubjectiveView.swift
 //  MiddlePages
 //
-//  Created by Manu Bhat on 11/26/22.
+//  Created by Romaric Allahramadji  05/23/23.
 //
 
 import SwiftUI
@@ -36,7 +36,7 @@ struct ScreeningSubjectiveView: View {
                                 .frame(width: 600, alignment: .center)
                         }
                         VStack {
-                            ForEach($session.report.subjectiveAssesment.questions, id: \.title) { question in
+                            ForEach($session.report.subjectiveAssessment.questions, id: \.title) { question in
                                 self.slider(for: question)
                             }
                         }.padding(10)
@@ -47,19 +47,16 @@ struct ScreeningSubjectiveView: View {
                             .frame(width: 700)
                             .padding()
                         
-//                        ChildMoodView()
+                        ChildMoodAndShirtColorView()
                 
                         additionalComments
                         
-//                        AutoPopulationView()
+                        AutoPopulationView()
           
                         searchAndNextButton
                         
                         if showSearchResults {
                             searchResults
-                        }
-                        NavigationLink(destination: ScreeningReportView(session: session), tag: ScreeningSession.ScreeningSection.report, selection: $session.section) {
-                                EmptyView()
                         }
                     }.frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .center)
                  
@@ -70,18 +67,26 @@ struct ScreeningSubjectiveView: View {
     func slider(for question: Binding<ScreeningSubjectiveQuestion>) -> some View {
         VStack {
             HStack {
-                Text("\(question.wrappedValue.title)")
+                if question.notApplicable.wrappedValue {
+                    // Display the question title with gray color if it is marked as not applicable
+                    Text("\(question.wrappedValue.title)")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .font(.custom("InriaSans-Regular", size: 26))
+                        .foregroundColor(.gray)
+                } else {
+                    Text("\(question.wrappedValue.title)")
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .font(.custom("InriaSans-Regular", size: 26))
-                
+                }
                     Spacer()
                 
-                Toggle(isOn: question.notApplicable) {
-                        Text("N/A")
-                            .font(.custom("InriaSans-Regular", size: 20))
-                }.frame(width: 90)
-                 .padding(.trailing, 30)
+                Toggle("", isOn: question.notApplicable)
+                  .frame(width: 90)
                  .tint(Color(.gray))
+                Text("N/A")
+                    .font(.custom("InriaSans-Regular", size: 22))
+                    .padding(.trailing, 30)
+            
             }.frame(width: 720)
             
             HStack {
@@ -120,9 +125,7 @@ struct ScreeningSubjectiveView: View {
                                 Text("\(i)")
                                     .font(.custom("InriaSans-Regular", size: 20))
                                     .padding(.leading, -4)
-                                    
                             }
-                            
                         }
                     }
                 }
@@ -181,21 +184,21 @@ extension ScreeningSubjectiveView {
                 }.id("bottom")
                 
                 Spacer().frame(width: 40)
-                
-                Button(action: {
-                    session.section = .report
-                }) {  HStack(spacing: 5) {
-                    Text("Next")
-                        .font(.custom("InriaSans-Regular", size: 25))
-                        .foregroundColor(.white)
-                        .padding(.bottom, 5)
-                    
-                    Image(systemName: "chevron.right")
-                        .font(.custom("InriaSans-Regular", size: 25))
-                        .foregroundColor(.white)
-                }.frame(width: 115, height: 57, alignment: .center)
-                        .background(Color.init(red: 153/255, green: 153/255, blue: 153/255)).cornerRadius(10)
-                        .padding(.top, 30)
+                NavigationLink(destination: ScreeningConfigureReportView(session: session)) {
+                    HStack(spacing: 5) {
+                        Text("Next")
+                            .font(.custom("InriaSans-Regular", size: 25))
+                            .foregroundColor(.white)
+                            .padding(.bottom, 5)
+                        
+                        Image(systemName: "chevron.right")
+                            .font(.custom("InriaSans-Regular", size: 25))
+                            .foregroundColor(.white)
+                    }
+                    .frame(width: 115, height: 57, alignment: .center)
+                    .background(Color(red: 153/255, green: 153/255, blue: 153/255))
+                    .cornerRadius(10)
+                    .padding(.top, 30)
                 }
              }
         }

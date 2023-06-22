@@ -12,6 +12,9 @@ struct AutoPopulationView: View {
     var labelFont: Font {
         return .custom("InriaSans-Regular", size: 24)
     }
+    
+    @State private var country = ""
+    @State private var selectedState = ""
 
     @State private var selectedAge1 = 1
     @State private var selectedAge2 = 10
@@ -26,11 +29,13 @@ struct AutoPopulationView: View {
 
     let screeningNames = ["All", "SLPS2", "CogPsy2", "RSP2", "OTS2", "Bhealth2"]
     let assessments = ["All", "NLL-A", "NLM-A", "NLC-A", "NLE-A", "NLR-A"]
-    let interventions = ["NLL-I", "NLM-I", "NLC-I", "NLE-I", "NLR-I"]
+    let interventions = ["All", "NLL-I", "NLM-I", "NLC-I", "NLE-I", "NLR-I"]
     
     @State private var selectedScreeningNames: Set<String> = []
     @State private var selectedAssessments: Set<String> = []
     @State private var selectedInterventions: Set<String> = []
+    
+    @State private var selectedCountry = ""
     
     
     @State private var worst3CategoriesIsChecked = false
@@ -106,10 +111,18 @@ struct AutoPopulationView: View {
     }
     
     func interventionSelection(of intervention: String) {
+        if intervention == "All" {
+            if selectedInterventions.contains("All") {
+                selectedInterventions.removeAll()
+            } else {
+                selectedInterventions = Set(interventions)
+            }
+        } else {
             if selectedInterventions.contains(intervention) {
                 selectedInterventions.remove(intervention)
             } else {
                 selectedInterventions.insert(intervention )
+            }
         }
     }
     
@@ -118,7 +131,7 @@ struct AutoPopulationView: View {
 extension AutoPopulationView {
     var worstThreeCategories: some View {
         HStack {
-            AutoPopulationCheckBoxView(isChecked: $worst3CategoriesIsChecked)
+            ScreeningCheckBoxView(isChecked: $worst3CategoriesIsChecked)
                 .padding(.leading, 30)
             Text("Worst 3 categories")
                 .font(labelFont)
@@ -130,7 +143,7 @@ extension AutoPopulationView {
                 }
             Spacer().frame(maxWidth: 70)
             
-            AutoPopulationCheckBoxView(isChecked: $worst3CategoriesOrderIsChecked)
+            ScreeningCheckBoxView(isChecked: $worst3CategoriesOrderIsChecked)
             Text("Worst 3 categories order")
                 .font(labelFont)
                 .onTapGesture {
@@ -143,7 +156,7 @@ extension AutoPopulationView {
 extension AutoPopulationView {
     var worstCategories: some View {
         HStack {
-            AutoPopulationCheckBoxView(isChecked: $worstCategoriesIsChecked)
+            ScreeningCheckBoxView(isChecked: $worstCategoriesIsChecked)
                 .padding(.leading, 30)
             Text("Worst categories")
                 .font(labelFont)
@@ -154,7 +167,7 @@ extension AutoPopulationView {
             
             Spacer().frame(maxWidth: 70, minHeight: 10)
             
-            AutoPopulationCheckBoxView(isChecked: $ageRangeIsChecked)
+            ScreeningCheckBoxView(isChecked: $ageRangeIsChecked)
             Text("Age range:")
                 .font(labelFont)
                 .onTapGesture {
@@ -188,38 +201,98 @@ extension AutoPopulationView {
                 .frame(height: 110)
                 .pickerStyle(WheelPickerStyle()).frame(width: 53)
             }.padding(.leading, 10)
-                .padding(.trailing, -60)
+             .padding(.trailing, -60)
+             .disabled(!ageRangeIsChecked)
             
         }.frame(maxWidth: 685, alignment: .leading)
     }
 }
 extension AutoPopulationView {
     var location: some View {
-        HStack {
-            AutoPopulationCheckBoxView(isChecked: $locationIsChecked)
-                .padding(.leading, 30)
-            Text("Location")
-                .font(labelFont)
-                .frame(minWidth: 200, alignment: .leading)
-                .onTapGesture {
-                    locationIsChecked.toggle()
+        VStack {
+            HStack {
+                HStack {
+                    ScreeningCheckBoxView(isChecked: $locationIsChecked)
+                        .padding(.leading, 30)
+                    Text("Location")
+                        .font(labelFont)
+                        .frame(minWidth: 90, alignment: .leading)
+                        .onTapGesture {
+                            locationIsChecked.toggle()
+                        }
+                    
                 }
-            Spacer().frame(maxWidth: 70, minHeight: 10)
-            
-            AutoPopulationCheckBoxView(isChecked: $previousReportIsChecked)
-            Text("Previous Report")
-                .font(labelFont)
-                .onTapGesture {
-                    previousReportIsChecked.toggle()
-                }
-        }.frame(maxWidth: 685, alignment: .leading)
+                Spacer().frame(maxWidth: 179, minHeight: 10)
+                
+                ScreeningCheckBoxView(isChecked: $previousReportIsChecked)
+                Text("Previous Report")
+                    .font(labelFont)
+                    .onTapGesture {
+                        previousReportIsChecked.toggle()
+                    }
+            }.frame(maxWidth: 685, alignment: .leading)
+            HStack {
+                VStack(alignment: .leading) {
+                    if locationIsChecked {
+                        HStack {
+                            Text("Country:")
+                                .font(.custom("InriaSans-Regular", size: 20))
+                            Picker("", selection: $country) {
+                                Text("Select")
+                                    .tag("")
+                                ForEach(ScreeningLocation.countries.sorted { $0 < $1 }, id: \.self) { country in
+                                    Text(country)
+                                        .tag(country)
+                                }
+                            }.tint(.black)
+                        }.padding(.top, 10)
+                        HStack {
+                            Text("State/Province:")
+                                .font(.custom("InriaSans-Regular", size: 20))
+                            Group {
+                                if country == "Canada" {
+                                    Picker("", selection: $selectedState) {
+                                        ForEach(ScreeningLocation.CANProvinces.entries, id: \.self) { state in
+                                            Text(state.rawValue)
+                                                .tag(state.rawValue)
+                                        }
+                                    }.tint(.black)
+                                } else if country == "United Kingdom" {
+                                    Picker("", selection: $selectedState) {
+                                        ForEach(ScreeningLocation.UKProvinces.entries, id: \.self) { state in
+                                            Text(state.rawValue)
+                                                .tag(state.rawValue)
+                                        }
+                                    }.tint(.black)
+                                } else if country == "United States" {
+                                    Picker("", selection: $selectedState) {
+                                        ForEach(ScreeningLocation.USStates.entries, id: \.self) { state in
+                                            Text(state.rawValue)
+                                                .tag(state.rawValue)
+                                        }
+                                    }.tint(.black)
+                                } else {
+                                    Picker("", selection: $selectedState) {
+                                        Text("Select")
+                                            .tag("")
+                                        Text("Other")
+                                            .tag("Other")
+                                    }.tint(.black)
+                                }
+                            }
+                        }
+                    }
+                }.padding(.leading, 70)
+                  
+            }.frame(maxWidth: 700, alignment: .leading)
+        }//.frame(maxWidth: 685, alignment: .leading)
     }
 }
 
 extension AutoPopulationView {
     var screeningName: some View {
         HStack {
-            AutoPopulationCheckBoxView(isChecked: $screeningNameIsChecked)
+            ScreeningCheckBoxView(isChecked: $screeningNameIsChecked)
                 .padding(.leading, 30)
             VStack {
                 Menu {
@@ -249,7 +322,7 @@ extension AutoPopulationView {
         
             Spacer().frame(maxWidth: 55, minHeight: 10)
             
-            AutoPopulationCheckBoxView(isChecked: $totalScoreIsChecked)
+            ScreeningCheckBoxView(isChecked: $totalScoreIsChecked)
             Text("Total Score:")
                 .font(labelFont)
                 .frame(minWidth: 100)
@@ -284,7 +357,7 @@ extension AutoPopulationView {
                     .frame(height: 110)
                     .pickerStyle(WheelPickerStyle()).frame(width: 53)
                     .labelsHidden()
-                }
+                }.disabled(!totalScoreIsChecked)
             }.frame(maxWidth: 685, alignment: .leading)
     }
 }
@@ -292,7 +365,7 @@ extension AutoPopulationView {
 extension AutoPopulationView {
     var assessment: some View {
         HStack {
-            AutoPopulationCheckBoxView(isChecked: $assessmentNameIsChecked)
+            ScreeningCheckBoxView(isChecked: $assessmentNameIsChecked)
                 .padding(.leading, 30)
             Menu {
                 ForEach(assessments, id: \.self) { assessment in
@@ -318,7 +391,7 @@ extension AutoPopulationView {
             
             Spacer().frame(maxWidth: 55, minHeight: 10)
             
-            AutoPopulationCheckBoxView(isChecked: $interventionIsChecked)
+            ScreeningCheckBoxView(isChecked: $interventionIsChecked)
             Menu {
                 ForEach(interventions, id: \.self) { intervention in
                     Button(action: {

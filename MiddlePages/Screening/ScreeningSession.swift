@@ -40,7 +40,7 @@ struct ScreeningSubjectiveQuestion {
     var notApplicable: Bool = false
 }
 
-struct ScreeningSubjectiveAssesment {
+struct ScreeningSubjectiveAssessment {
     var performance1 = ScreeningSubjectiveQuestion(title: "Independent Movement", answer: 3, notApplicable: false)
     var performance2 = ScreeningSubjectiveQuestion(title: "Adaptation Skill Level", answer: 5, notApplicable: false)
     var performance3 = ScreeningSubjectiveQuestion(title: "Intelligibility", answer: 2, notApplicable: false)
@@ -73,7 +73,7 @@ struct ScreeningReport: Identifiable, Hashable {
     let profile: ScreeningProfile
     
     var questionResults: [ScreeningQuestionReport]
-    var subjectiveAssesment: ScreeningSubjectiveAssesment
+    var subjectiveAssessment: ScreeningSubjectiveAssessment
     
     func hash(into hasher: inout Hasher) {
         hasher.combine(databaseID);
@@ -304,7 +304,7 @@ class ScreeningSession: ObservableObject {
         }
         
         self.model = model
-        self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults:  self.model.questions.enumerated().map({ScreeningQuestionReport(description: $1, index: $0, time: 0, hints: 0, score: false, notes: "")}), subjectiveAssesment: ScreeningSubjectiveAssesment());
+        self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults:  self.model.questions.enumerated().map({ScreeningQuestionReport(description: $1, index: $0, time: 0, hints: 0, score: false, notes: "")}), subjectiveAssessment: ScreeningSubjectiveAssessment());
         self.questionIndex = 0;
         
         self.section = .main
