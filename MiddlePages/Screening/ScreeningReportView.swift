@@ -46,72 +46,6 @@ struct ScreeningReportView: View {
     @State private var showingVideo: URL? = nil;
     @State private var showingPhoto = false
     
-    func question(_ question: ScreeningQuestionReport) -> some View {
-        HStack {
-            Text((question.index + 1).description)
-            HStack {
-             //   if let url = question.videoURL {
-                    Button {
-                       // showingVideo = url as URL;
-                    } label: {
-                        Image(systemName: "video")
-                            .resizable()
-                            .scaledToFit()
-                            .foregroundColor(.black)
-                            .frame(width: 15, height: 15)
-                    }
-                   
-       //         }
-           //     if let url = question.photo {
-                    Button {
-                        //    showingPhoto = true
-                    } label: {
-                        Image(systemName: "headphones")
-                            .resizable()
-                            .scaledToFit()
-                            .foregroundColor(.black)
-                            .frame(width: 12, height: 12)
-                    }
-                    .sheet(isPresented: $showingPhoto) {
-                    //    Image(uiImage: url)
-                    }
-                Button {
-                        //    showingPhoto = true
-                    } label: {
-                        Image(systemName: "camera")
-                            .resizable()
-                            .scaledToFit()
-                            .foregroundColor(.black)
-                            .frame(width: 15, height: 15)
-                    }
-                    .sheet(isPresented: $showingPhoto) {
-                    //    Image(uiImage: url)
-                    }
-          //      }
-            }
-            .frame(width: 60)
-            .padding(.horizontal)
-            
-         
-            Text(question.description.prompt)
-                .fontWeight(.bold)
-                .frame(minWidth: 200, maxWidth: .infinity, alignment: .leading)
-            
-            Text(question.score ? "1" : "0")
-                .frame(width: 60)
-            Text(question.time > question.description.maxTime ? "LATE" : "")
-                .frame(width: 60)
-            Text(question.hints > 0 ? question.hints.description : "")
-                .frame(width: 60)
-            Text(question.notes)
-                .frame(width: 200)
-        }
-    }
-    
-    func subjectiveQuestion(_ question: ScreeningSubjectiveQuestion) -> some View {
-        Text("\(question.title): \(Int(question.answer))")
-    }
-    
     @State private var showingSubmission = false
     
     @State private var searchText = ""
@@ -120,6 +54,9 @@ struct ScreeningReportView: View {
     @State private var observationImpressionChecked = false
     
     @State private var showBasicInfo = false
+    
+    let categories = ["Default", "A category at a time"]
+    @State private var selectedCategory = "Default"
     
     var body: some View {
         ZStack {
@@ -183,16 +120,14 @@ struct ScreeningReportView: View {
                     )
                     Spacer()
                     HStack {
-                        Text("Default")
-                            .frame(width: 100, height: 30)
-                            .background(Color("ui-commentBackground")).cornerRadius(10)
-                        
-                        Text("A category at a time")
-                            .frame(width: 200, height: 30)
-                            .background(Color("ui-commentBackground")).cornerRadius(10)
+                        Picker("Categories", selection: $selectedCategory) {
+                            ForEach(categories, id: \.self) {
+                                Text("\($0)")
+                            }
+                        }.pickerStyle(.segmented).cornerRadius(10)
+                         .colorMultiply(.orange)
+                         .frame(width: 280)
                     }.padding(8)
-                    
-                    
                 }.padding()
                 
                 List {
@@ -219,6 +154,78 @@ struct ScreeningReportView: View {
                 .font(.inriaSmall)
                 .scrollContentBackground(.hidden)
             }
+
+                
+        }
+    }
+    
+    func subjectiveQuestion(_ question: ScreeningSubjectiveQuestion) -> some View {
+        Text("\(question.title): \(Int(question.answer))")
+    }
+    
+    func question(_ question: ScreeningQuestionReport) -> some View {
+        HStack {
+            Text((question.index + 1).description)
+            HStack {
+             //   if let url = question.videoURL {
+                    Button {
+                       // showingVideo = url as URL;
+                    } label: {
+                        Image(systemName: "video")
+                            .resizable()
+                            .scaledToFit()
+                            .foregroundColor(.black)
+                            .frame(width: 15, height: 15)
+                    }
+                   
+       //         }
+           //     if let url = question.photo {
+                    Button {
+                        //    showingPhoto = true
+                    } label: {
+                        Image(systemName: "headphones")
+                            .resizable()
+                            .scaledToFit()
+                            .foregroundColor(.black)
+                            .frame(width: 12, height: 12)
+                    }
+                    .sheet(isPresented: $showingPhoto) {
+                    //    Image(uiImage: url)
+                    }
+                Button {
+                        //    showingPhoto = true
+                    } label: {
+                        Image(systemName: "camera")
+                            .resizable()
+                            .scaledToFit()
+                            .foregroundColor(.black)
+                            .frame(width: 15, height: 15)
+                    }
+                    .sheet(isPresented: $showingPhoto) {
+                    //    Image(uiImage: url)
+                    }
+          //      }
+            }
+            .frame(width: 60)
+            .padding(.horizontal)
+            
+         
+            Text(question.description.prompt)
+                .fontWeight(.bold)
+                .frame(minWidth: 200, maxWidth: .infinity, alignment: .leading)
+            
+            Text(question.score ? "1" : "0")
+                .frame(width: 60)
+            Text(question.time > question.description.maxTime ? "LATE" : "")
+                .frame(width: 60)
+            Text(question.hints > 0 ? question.hints.description : "")
+                .frame(width: 60)
+            Text(question.notes)
+                .frame(width: 200)
+        }
+    }
+}
+
 //Spacer()
 //                VStack{
 //                    HStack {
@@ -251,11 +258,6 @@ struct ScreeningReportView: View {
 //                        .cornerRadius(5)
 //                }
 //
-                
-        }
-    }
-}
-
                 
 //                .toolbar {
 //                    NavigationLink("Recent Screenings", destination: ScreeningRecents())
