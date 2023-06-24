@@ -29,9 +29,9 @@ struct SignUpView: View {
     @State private var countryCode = 0
     @State private var validPhoneNumber = true
     @State private var password = ""
-    @State private var validPassword = [false, false, false, false]
     @State private var confirmPassword = ""
     @State private var matchingPassword = false
+    @State private var validPassword = [false, false, false, false]
     @State private var passwordCriteria = ["Must have a minimum of 8 characters", "Must contain at least one number", "Must contain at least one letter", "Must contain at least one special character (!, @, #, $, &, *, ?)"]
     
     
@@ -84,7 +84,7 @@ struct SignUpView: View {
                         .padding(.top)
                     HStack {
                         Text("*")
-                            .foregroundColor(.red)
+                            .foregroundColor(.accentColor)
                         Text("indicates a required field")
                             .foregroundColor(.gray)
                     }
@@ -116,7 +116,7 @@ struct SignUpView: View {
                                     Image(systemName: "xmark")
                                     Text("Invalid email")
                                 }
-                                .foregroundColor(.red)
+                                .foregroundColor(.accentColor)
                             }
                         }
                         .listRowBackground(Color.background)
@@ -125,10 +125,10 @@ struct SignUpView: View {
                     
                     Group {
                         Section(header: HStack {
-                            Text("*")
-                                .foregroundColor(.red)
                             Text("Country")
                                 .foregroundColor(.black)
+                            Text("*")
+                                .foregroundColor(.accentColor)
                         }) {
                             Picker("", selection: $country) {
                                 Text("Select")
@@ -149,10 +149,10 @@ struct SignUpView: View {
                         .textCase(nil)
 
                         Section(header: HStack {
-                            Text("*")
-                                .foregroundColor(.red)
                             Text("State/Province/Prefecture")
                                 .foregroundColor(.black)
+                            Text("*")
+                                .foregroundColor(.accentColor)
                         }) {
                             Group {
                                 if country == "Canada" {
@@ -201,10 +201,10 @@ struct SignUpView: View {
                     
                     Group {
                         Section(header: HStack {
-                            Text("*")
-                                .foregroundColor(.red)
                             Text("Role")
                                 .foregroundColor(.black)
+                            Text("*")
+                                .foregroundColor(.accentColor)
                         }) {
                             Picker("", selection: $roles1) {
                                 ForEach(0 ..< roles.count) {
@@ -239,7 +239,7 @@ struct SignUpView: View {
                                     Image(systemName: "xmark")
                                     Text("Organization Name must contain at least 2 characters")
                                 }
-                                .foregroundColor(.red)
+                                .foregroundColor(.accentColor)
                             }
                         }
                         .listRowBackground(Color.background)
@@ -288,7 +288,7 @@ struct SignUpView: View {
                                     Image(systemName: "xmark")
                                     Text("Phone number must contain at least 6 numbers")
                                 }
-                                .foregroundColor(.red)
+                                .foregroundColor(.accentColor)
                             }
                         }
                         .listRowBackground(Color.background)
@@ -296,10 +296,10 @@ struct SignUpView: View {
                     .padding(.horizontal, 50)
                     
                     Section(header: HStack {
-                        Text("*")
-                            .foregroundColor(.red)
                         Text("Password")
                             .foregroundColor(.black)
+                        Text("*")
+                            .foregroundColor(.accentColor)
                     }) {
                         VStack(alignment: .leading) {
                             HStack {
@@ -344,7 +344,7 @@ struct SignUpView: View {
                                     Image(systemName: "xmark")
                                     Text(passwordCriteria[0])
                                 }
-                                .foregroundColor(.red)
+                                .foregroundColor(.accentColor)
                             }
 
                             if validPassword[1] == true {
@@ -358,7 +358,7 @@ struct SignUpView: View {
                                     Image(systemName: "xmark")
                                     Text(passwordCriteria[1])
                                 }
-                                .foregroundColor(.red)
+                                .foregroundColor(.accentColor)
                             }
 
                             if validPassword[2] == true {
@@ -372,7 +372,7 @@ struct SignUpView: View {
                                     Image(systemName: "xmark")
                                     Text(passwordCriteria[2])
                                 }
-                                .foregroundColor(.red)
+                                .foregroundColor(.accentColor)
                             }
 
                             if validPassword[3] == true {
@@ -386,7 +386,7 @@ struct SignUpView: View {
                                     Image(systemName: "xmark")
                                     Text(passwordCriteria[3])
                                 }
-                                .foregroundColor(.red)
+                                .foregroundColor(.accentColor)
                             }
                         }
                     }
@@ -396,10 +396,10 @@ struct SignUpView: View {
 
                     
                     Section(header: HStack {
-                        Text("*")
-                            .foregroundColor(.red)
                         Text("Confirm Password")
                             .foregroundColor(.black)
+                        Text("*")
+                            .foregroundColor(.accentColor)
                     }) {
                         HStack {
                             SecureFieldsView(fieldName: $confirmPassword, fieldPlaceHolder: "Enter Password", fieldLeftHolder: "Confirm Password", isRequired: true)
@@ -415,7 +415,7 @@ struct SignUpView: View {
                                     .foregroundColor(.green)
                             } else {
                                 Image(systemName: "x.circle.fill")
-                                    .foregroundColor(.red)
+                                    .foregroundColor(.accentColor)
                             }
                         }
                     }
