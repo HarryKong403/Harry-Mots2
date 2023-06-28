@@ -11,32 +11,32 @@ struct AttentionEmotionView: View {
     @Environment(\.presentationMode) var presentationMode
     
     @State private var attentionSocialEmotionalFunctioningText = ""
+    @State private var attentionSocialEmotionalFunctioningTextIsSaved = false
     @State private var attentionIsOptedOut = false
   
     var body: some View {
         ZStack {
            Color("ui-background").ignoresSafeArea()
-    
             VStack(alignment: .leading) {
                 HStack {
-                    Text("Configure Report")
-                        .font(.custom("InriaSans-Regular", size: 40))
-                        .padding(.vertical, 50)
+//                    Text("Configure Report")
+//                        .font(.custom("InriaSans-Regular", size: 40))
+//                        .padding(.vertical, 50)
+//
+//                    ZStack {
+//                        Circle()
+//                            .fill(Color.orange)
+//                            .frame(maxWidth: 30)
+//                            .padding(.top, 5)
+//                        Text("i")
+//                            .bold()
+//                            .font(.custom("InriaSans-Regular", size: 20))
+//                            .foregroundColor(.white)
+//                            .padding(.top, 5)
+//
+//                    }.padding(.leading, 5)
                     
-                    ZStack {
-                        Circle()
-                            .fill(Color.orange)
-                            .frame(maxWidth: 30)
-                            .padding(.top, 5)
-                        Text("i")
-                            .bold()
-                            .font(.custom("InriaSans-Regular", size: 20))
-                            .foregroundColor(.white)
-                            .padding(.top, 5)
-
-                    }.padding(.leading, 5)
-                    
-                    Spacer().frame(maxWidth: 300)
+                    Spacer().frame(maxWidth: 675)
                     Button(action:  {
                         presentationMode.wrappedValue.dismiss()
                     }, label: {
@@ -45,19 +45,17 @@ struct AttentionEmotionView: View {
                             .scaledToFit()
                             .frame(width: 20)
                             .foregroundColor(.primary)
-                            .padding(EdgeInsets(top: 0, leading: 30, bottom: 125, trailing: 0))
-                        
                     })
                     
-                }
+                }.padding(.bottom, 100)
                 
                 HStack {
                     if attentionIsOptedOut {
-                        Text("Attention, Social & Emotional Functioning")
+                        Text("Attention, Emotional and Social Functioning")
                             .font(.custom("InriaSans-bold", size: 26))
                             .foregroundColor(.gray)
                     } else {
-                        Text("Attention, Social & Emotional Functioning")
+                        Text("Attention, Emotional and Social Functioning")
                             .font(.custom("InriaSans-bold", size: 26))
                     }
                     
@@ -74,7 +72,7 @@ struct AttentionEmotionView: View {
                         
                     }.padding(.leading, 5)
                     
-                    Spacer().frame(maxWidth: 50)
+                    Spacer().frame(maxWidth: 28)
                     ScreeningCheckBoxView(isChecked: $attentionIsOptedOut)
                     Text("Opt-out")
                         .font(.custom("InriaSans-Regular", size: 26))
@@ -88,6 +86,7 @@ struct AttentionEmotionView: View {
                     }
                     TextEditor(text: $attentionSocialEmotionalFunctioningText)
                         .foregroundColor(.primary)
+                        .disabled(attentionSocialEmotionalFunctioningTextIsSaved)
                 }
                 .scrollContentBackground(.hidden)
                 .frame(width: 695, height: 200)
@@ -95,8 +94,25 @@ struct AttentionEmotionView: View {
                 .cornerRadius(5)
                 .foregroundColor(.blue)
                 .disabled(attentionIsOptedOut)
+                .onTapGesture {
+                    attentionSocialEmotionalFunctioningTextIsSaved.toggle()
+                }
+               
+                
+                Button(action: {
+                    attentionSocialEmotionalFunctioningTextIsSaved.toggle()
+                }) {
+                    Text("Save")
+                        .font(.custom("InriaSans-Regular", size: 36))
+                        .foregroundColor(.white)
+                        .frame(width: 695, height: 50)
+                        .background(Color(red: 153/255, green: 153/255, blue: 153/255))
+                        .cornerRadius(10)
+                }
+                .padding(.top, 10)
+                .disabled(attentionIsOptedOut)
+                
                Spacer()
-     
             }
         }
             

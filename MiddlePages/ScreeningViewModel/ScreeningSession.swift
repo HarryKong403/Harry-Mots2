@@ -34,6 +34,8 @@ struct ScreeningQuestionDescriptor: Codable {
     let maxTime: TimeInterval
 }
 
+
+
 struct ScreeningSubjectiveQuestion {
     let title: String
     var answer: Float
@@ -62,7 +64,20 @@ struct ScreeningModel: Codable {
     var questions: [ScreeningQuestionDescriptor];
 }
 
+struct PreviousTests {
+    let name: String = "NLL-A"
+    let score: String = "75"
+    let date: String = "06/28/2023"
+    
+    var previousTests: [PreviousTests]
+}
+
+
+
 struct ScreeningReport: Identifiable, Hashable {
+    
+ 
+    
     var id: String {
         databaseID
     }
@@ -258,13 +273,27 @@ func checkTestExpired(testDate: Date) -> Bool {
     }
 }
 
+
+struct ScreeningPreviousTestsHeader: View {
+    var body: some View {
+        HStack(spacing: 200) {
+            Text("Name")
+                .font(.custom("InriaSans-Regular", size: 20))
+            Text("Score")
+                .font(.custom("InriaSans-Regular", size: 20))
+            Text("Date")
+                .font(.custom("InriaSans-Regular", size: 20))
+        }.listRowBackground(Color("ui-commentBackground"))
+    }
+}
+
+
 class ScreeningSession: ObservableObject {
-    
     enum ScreeningSection: Int, Hashable {
         case meta
         case main
         case finished
-        case subjectiveAssesment
+        case subjectiveAssessment
         case report
         case advancedReport
     }
@@ -281,6 +310,8 @@ class ScreeningSession: ObservableObject {
     @Published var report: ScreeningReport!
     
     @Published var questionIndex = 0;
+    
+    @Published var previousTestsHeader = ScreeningPreviousTestsHeader()
     
     var activeQuestion: ScreeningQuestionDescriptor {
         return self.model.questions[self.questionIndex]

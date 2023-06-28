@@ -38,19 +38,18 @@ struct MiddlePagesApp: App {
     
     var body: some Scene {
         WindowGroup {
-            HomePage()
-                .environment(\.managedObjectContext, dataController.container.viewContext)
-
-                .background(Color.background.ignoresSafeArea())
-                .onAppear {
-                    theme()
-                }
-                .fullScreenCover(isPresented: $shouldPresentOnboarding, onDismiss: nil) {
-                  OnboardingView()
-                    .onSkip {
-                      shouldPresentOnboarding = false
+                HomePage()
+                    .environment(\.managedObjectContext, dataController.container.viewContext)
+                    .background(Color.background.ignoresSafeArea())
+                    .onAppear {
+                        theme()
                     }
-                }
+                    .fullScreenCover(isPresented: $shouldPresentOnboarding, onDismiss: nil) {
+                        OnboardingView()
+                            .onSkip {
+                                shouldPresentOnboarding = false
+                            }
+                    }
         }
     }
 }

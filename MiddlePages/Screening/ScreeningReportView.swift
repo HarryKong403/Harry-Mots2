@@ -12,35 +12,11 @@ import AVKit
 //add functionality to send the report to different places...
 struct ScreeningReportView: View {
    
+    @Environment(\.presentationMode) var presentationMode
     @StateObject var session: ScreeningSession
 
     private var report: ScreeningReport {
         self.session.report
-    }
-    
-    var questionHeader: some View {
-        HStack {
-            Text("ID")
-            Text("Media")
-                .multilineTextAlignment(.center)
-                .frame(width: 70, alignment: .leading)
-                .padding(.leading, 15)
-            Text("Question")
-                .fontWeight(.bold)
-                .frame(minWidth: 190, maxWidth: .infinity, alignment: .leading)
-            Text("Score")
-                .multilineTextAlignment(.center)
-                .frame(width: 60)
-            Text("Late")
-                .multilineTextAlignment(.center)
-                .frame(width: 60)
-            Text("Hints")
-                .multilineTextAlignment(.center)
-                .frame(width: 60)
-            Text("Notes")
-                .multilineTextAlignment(.center)
-                .frame(width: 200)
-        }.listRowBackground(Color("ui-commentBackground"))
     }
     
     @State private var showingVideo: URL? = nil;
@@ -51,7 +27,8 @@ struct ScreeningReportView: View {
     @State private var searchText = ""
     
     @State private var observationImpressionText = ""
-    @State private var observationImpressionChecked = false
+    @State private var observationImpressionTextIsSaved = false
+    @State private var observationImpressionOptedOut = false
     
     @State private var showBasicInfo = false
     
@@ -61,102 +38,33 @@ struct ScreeningReportView: View {
     var body: some View {
         ZStack {
             Color.background.ignoresSafeArea()
-            VStack{
-                HStack {
-                    Text("Test Scores")
-                        .font(.custom("InriaSans-Regular", size: 36))
-                    ZStack {
-                        Circle()
-                            .fill(Color.orange)
-                            .frame(maxWidth: 20)
-                            .padding(.top, 5)
-                        Text("i")
-                            .bold()
-                            .font(.custom("InriaSans-Regular", size: 18))
-                            .foregroundColor(.white)
-                            .padding(.top, 5)
-                        
-                    }.padding(.leading, 5)
-                    Spacer()
+                VStack{
+                    screeningReportViewHeader
                     
-                    Text("Basic Info")
-                        .font(.custom("InriaSans-Regular", size: 24))
-                        .frame(width: 130)
-                        .background(Color("ui-commentBackground")).cornerRadius(5)
-                        .onTapGesture {
-                            showBasicInfo.toggle()
-                        }.sheet(isPresented: $showBasicInfo, content: {
-                            ZStack{
-                                Color.background.ignoresSafeArea()
-                                VStack {
-                                    Text("Basic Info")
-                                }
-                            }
-                            
-                        })
+                    assessmentDetails
                     
+                    observationImpressionComments
                 }.padding()
-                HStack {
-                    HStack() {
-                        Image(systemName: "magnifyingglass")
-                            .foregroundColor(.gray)
-                        
-                        TextField("Search", text: $searchText)
-                            .foregroundColor(.primary)
-                        
-                        if !searchText.isEmpty {
-                            Button(action: {
-                                searchText = ""
-                            }) {
-                                Image(systemName: "xmark.circle.fill")
-                                    .foregroundColor(.gray)
-                            }
-                        }
-                    }
-                    .padding(8)
-                    .frame(maxWidth: 250, maxHeight: 30)
-                    .background(RoundedRectangle(cornerRadius: 10)
-                        .fill(Color("ui-commentBackground").opacity(1))
-                    )
-                    Spacer()
-                    HStack {
-                        Picker("Categories", selection: $selectedCategory) {
-                            ForEach(categories, id: \.self) {
-                                Text("\($0)")
-                            }
-                        }.pickerStyle(.segmented).cornerRadius(10)
-                         .colorMultiply(.orange)
-                         .frame(width: 280)
-                    }.padding(8)
-                }.padding()
-                
-                List {
-                    Section {
-                        self.questionHeader
-                        ForEach(report.questionResults, id: \.description.prompt) { result in
-                            self.question(result)
-                        }
-                    } header: {
-                        Text("Details")
-                    }
-                    .sheet(item: self.$showingVideo) { url in
-                        VideoPlayer(player: AVPlayer(url: url as URL))
-                    }
-                    
-                Section {
-                    ForEach(report.subjectiveAssessment.questions, id: \.title) { question in
-                        self.subjectiveQuestion(question)
-                    }
-                } header: {
-                    Text("Subjective")
-                }
-                }
-                .font(.inriaSmall)
-                .scrollContentBackground(.hidden)
-            }
-
-                
         }
+    }
+    
+    var questionHeader: some View {
+        HStack {
+            Text("ID")
+            Text("Media")
+                .frame(width: 70, alignment: .leading)
+                .padding(.leading, 10)
+            Text("Question")
+                .frame(maxWidth: 220,  alignment: .leading)
+            Text("Score")
+                .frame(width: 60)
+            Text("Late")
+                .frame(width: 60)
+            Text("Hints")
+                .frame(width: 60)
+            Text("Notes")
+                .frame(width: 200)
+        }.font(.custom("InriaSans-regular", size: 18))
     }
     
     func subjectiveQuestion(_ question: ScreeningSubjectiveQuestion) -> some View {
@@ -171,7 +79,7 @@ struct ScreeningReportView: View {
                     Button {
                        // showingVideo = url as URL;
                     } label: {
-                        Image(systemName: "video")
+                        Image(systemName: "video.fill")
                             .resizable()
                             .scaledToFit()
                             .foregroundColor(.black)
@@ -195,7 +103,7 @@ struct ScreeningReportView: View {
                 Button {
                         //    showingPhoto = true
                     } label: {
-                        Image(systemName: "camera")
+                        Image(systemName: "camera.fill")
                             .resizable()
                             .scaledToFit()
                             .foregroundColor(.black)
@@ -226,72 +134,182 @@ struct ScreeningReportView: View {
     }
 }
 
-//Spacer()
-//                VStack{
-//                    HStack {
-//                        Text("Observation + Impression Comments")
-//                            .font(.custom("InriaSans-regular", size: 20))
-//                        ZStack {
-//                            Circle()
-//                                .fill(Color.black)
-//                                .frame(maxWidth: 20)
-//                                .padding(.top, 5)
-//                            Text("i")
-//                                .bold()
-//                                .font(.custom("InriaSans-Regular", size: 18))
-//                                .foregroundColor(.white)
-//                                .padding(.top, 5)
-//
-//                        }.padding(.leading, 5)
-//
-//                        Spacer().frame(maxWidth: 300)
-//                        ScreeningCheckBoxView(isChecked: $observationImpressionChecked)
-//                        Text("Opt-out")
-//                            .font(.custom("InriaSans-Regular", size: 26))
-//                    }
-//                    TextField("Type here...", text: $observationImpressionText)
-//                        .font(.custom("InriaSans-Regular", size: 20))
-//                        .padding(.leading, 20)
-//                        .padding(.bottom, 150)
-//                        .frame(maxWidth: 795, maxHeight: 200)
-//                        .background(Color("ui-commentBackground"))
-//                        .cornerRadius(5)
-//                }
-//
+extension ScreeningReportView {
+    var screeningReportViewHeader: some View {
+        VStack {
+            HStack {
+                Text("Test Scores")
+                    .font(.custom("InriaSans-Regular", size: 36))
+                ZStack {
+                    Circle()
+                        .fill(Color.orange)
+                        .frame(maxWidth: 20)
+                        .padding(.top, 5)
+                    Text("i")
+                        .bold()
+                        .font(.custom("InriaSans-Regular", size: 18))
+                        .foregroundColor(.white)
+                        .padding(.top, 5)
+                    
+                }.padding(.leading, 5)
+                Spacer()
                 
-//                .toolbar {
-//                    NavigationLink("Recent Screenings", destination: ScreeningRecents())
-//                        .font(.inriaSmall)
-//                    NavigationLink("Custom Report", destination: ScreeningAdvancedView(session: session))
-//                        .font(.inriaSmall)
-//                }
-//                .toolbar {
-//                    Button("Submit Results") {
-//                        showingSubmission = true
-//                    }
-//                    .font(.inriaSmall)
-//                    .popover(isPresented: $showingSubmission) {
-//                        VStack {
-//                            Group {
-//                                Button("Save Local") {
-//
-//                                }
-//
-//                                Button("Upload to Server") {
-//
-//                                }
-//
-//                                Button("Email") {
-//                                    //don't upload media (since too large)
-//                                }
-//                            }.padding(3)
-//                        }.padding()
-//                    }
-//                }.scrollContentBackground(.hidden)
-//                 .onAppear {
-//                        self.session.section = .report;
-//                        self.session.masterReports?.wrappedValue.append(self.report)
-//                    }
+                NavigationLink(destination:  ScreeningBasicInfoView(session: session)) {
+                    Text("Basic Info")
+                        .font(.custom("InriaSans-Regular", size: 24))
+                        .frame(width: 125, height: 35)
+                        .background(Color("ui-commentBackground")).cornerRadius(7)
+                        .foregroundColor(.black)
+                        .padding(.trailing, 5)
+                }
+                
+            }.padding(.horizontal)
+            HStack {
+                HStack() {
+                    Image(systemName: "magnifyingglass")
+                        .foregroundColor(.gray)
+                    
+                    TextField("Search", text: $searchText)
+                        .foregroundColor(.primary)
+                    
+                    if !searchText.isEmpty {
+                        Button(action: {
+                            searchText = ""
+                        }) {
+                            Image(systemName: "xmark.circle.fill")
+                                .foregroundColor(.gray)
+                        }
+                    }
+                }
+                .padding(8)
+                .frame(maxWidth: 250, maxHeight: 30)
+                .background(RoundedRectangle(cornerRadius: 10)
+                    .fill(Color("ui-commentBackground").opacity(1))
+                )
+                Spacer()
+                HStack {
+                    Picker("Categories", selection: $selectedCategory) {
+                        ForEach(categories, id: \.self) {
+                            Text("\($0)")
+                        }
+                    }.pickerStyle(.segmented).cornerRadius(10)
+                     .colorMultiply(.orange)
+                     .frame(width: 280)
+                }.padding(8)
+            }.padding(.horizontal)
+        }.padding(.top, -25)
+    }
+}
+
+extension ScreeningReportView {
+    var assessmentDetails: some View {
+        VStack(alignment: .leading) {
+           ZStack {
+               
+                List {
+                    Section {
+                        ForEach(report.questionResults, id: \.description.prompt) { result in
+                            self.question(result)
+                        }
+                    }.listStyle(PlainListStyle())
+                        .sheet(item: self.$showingVideo) { url in
+                            VideoPlayer(player: AVPlayer(url: url as URL))
+                        }
+                    
+                }.frame(maxHeight: 640)
+                    .font(.inriaSmall)
+                    .scrollContentBackground(.hidden)
+                    .padding(.top, 35)
+                VStack(alignment: .leading) {
+                    Text("Assessment Details")
+                        .foregroundColor(.gray)
+                        .font(.custom("InriaSans-regular", size: 18))
+                        .padding(.leading, 10)
+                    self.questionHeader
+                        .padding(.leading, 10)
+                        .frame(maxWidth: 770, maxHeight: 50)
+                        .background(Color("ui-commentBackground"))
+                        .padding(.bottom, 10)
+                        .cornerRadius(10)
+                        .padding(.bottom, 585)
+                        .padding(.top, -10)
+                }
+            }
+        }
+    }
+}
+
+extension ScreeningReportView {
+    var observationImpressionComments: some View {
+        VStack(spacing: 0){
+            HStack {
+                if observationImpressionOptedOut {
+                    Text("Observation + Impression Comments")
+                        .font(.custom("InriaSans-regular", size: 18))
+                        .foregroundColor(.gray)
+                } else {
+                    Text("Observation + Impression Comments")
+                        .font(.custom("InriaSans-regular", size: 18))
+                }
+    
+                ZStack {
+                    Circle()
+                        .fill(Color.black)
+                        .frame(maxWidth: 15)
+                        .padding(.top, 5)
+                    Text("i")
+                        .bold()
+                        .font(.custom("InriaSans-Regular", size: 18))
+                        .foregroundColor(.white)
+                        .padding(.top, 5)
+                    
+                }.padding(.leading, 5)
+                
+                Spacer().frame(maxWidth: 340)
+                ScreeningCheckBoxView(isChecked: $observationImpressionOptedOut)
+                   
+                Text("Opt-out")
+                    .font(.custom("InriaSans-Regular", size: 20))
+            }.padding(.bottom, 5)
+               
+            ZStack(alignment: .topLeading) {
+                if observationImpressionText.isEmpty {
+                    Text("Type here...")
+                        .foregroundColor(.gray)
+                        .padding(EdgeInsets(top: 8, leading: 4, bottom: 0, trailing: 0))
+                }
+                TextEditor(text: $observationImpressionText)
+                    .font(.custom("InriaSans-Regular", size: 18))
+                    .foregroundColor(.primary)
+                    .disabled(observationImpressionTextIsSaved)
+                  
+            }
+            .scrollContentBackground(.hidden)
+            .frame(width: 767, height: 170)
+            .background(Color("ui-commentBackground"))
+            .cornerRadius(5)
+            .foregroundColor(.blue)
+            .disabled(observationImpressionOptedOut)
+            .onTapGesture {
+                observationImpressionTextIsSaved.toggle()
+            }
+            
+            Button(action: {
+                observationImpressionTextIsSaved = true
+                presentationMode.wrappedValue.dismiss()
+            }) {
+                Text("Save")
+                    .font(.custom("InriaSans-Regular", size: 36))
+                    .foregroundColor(.white)
+                    .frame(width: 770, height: 50)
+                    .background(Color(red: 153/255, green: 153/255, blue: 153/255))
+                    .cornerRadius(10)
+            }
+            .padding(.top, 10)
+            .disabled(observationImpressionOptedOut)
+        }.padding(.top, 5)
+    }
+}
 
 struct ScreeningReportView_Previews: PreviewProvider {
     static var previews: some View {
@@ -300,4 +318,3 @@ struct ScreeningReportView_Previews: PreviewProvider {
         return ScreeningReportView(session: session)
     }
 }
-

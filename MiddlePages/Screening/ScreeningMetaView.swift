@@ -26,16 +26,16 @@ struct ScreeningMetaView: View {
     @State private var buttonColor = Color(.systemGray6)
     @State private var buttonFontColor = Color.gray
     let alertText = "Note: \nSome questions require a book, a pencil, and a table. \nPlease tell the child they will sometimes be shown the pictures and other times will not. \nWhen done press 'OK' to start screening."
-    @State private var formChecks = ["firstName": false,
-                      "lastName": false,
-                      "gender": false,
-                      "birthday": false,
-                      "organization": false,
-                      "race": false,
-                      "ethnicity": false,
-                      "specialistFirstName": false,
-                      "specialistLastName": false,
-                      "country": false
+    @State private var formChecks = ["firstName": true,
+                      "lastName": true,
+                      "gender": true,
+                      "birthday": true,
+                      "organization": true,
+                      "race": true,
+                      "ethnicity": true,
+                      "specialistFirstName": true,
+                      "specialistLastName": true,
+                      "country": true
     ]
     
     
@@ -525,7 +525,7 @@ struct ScreeningMetaView: View {
             .themed("Screening Profile")
             .toolbar {
                 Button("Start Session") {
-                    formValidate()
+                   formValidate()
                 }
                 .padding(5)
                 .background(buttonColor)

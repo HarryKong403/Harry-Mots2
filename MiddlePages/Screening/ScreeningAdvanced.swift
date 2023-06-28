@@ -135,6 +135,6 @@ struct ScreeningAdvancedView_Previews: PreviewProvider {
     static var previews: some View {
         let session = ScreeningSession();
         session.loadData(bundleName: "modular")
-        return ScreeningReportView(session: session)
+        return ScreeningAdvancedView(session: session)
     }
 }

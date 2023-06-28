@@ -120,6 +120,7 @@ struct AutoPopulationView: View {
         } else {
             if selectedInterventions.contains(intervention) {
                 selectedInterventions.remove(intervention)
+                selectedInterventions.remove("All")
             } else {
                 selectedInterventions.insert(intervention )
             }

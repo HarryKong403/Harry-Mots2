@@ -168,7 +168,7 @@ struct ScreeningConfigureReportView: View {
                 }
                 HStack {
                     Spacer()
-                    NavigationLink(destination: ScreeningTestScoresView(session: session)) {
+                    NavigationLink(destination: ScreeningReportMenuView(session: session)) {
                         // Next button to navigate to the ScreeningReportView
                         HStack(spacing: 5) {
                             Text("Next")
@@ -180,8 +180,8 @@ struct ScreeningConfigureReportView: View {
                                 .font(.custom("InriaSans-Regular", size: 25))
                                 .foregroundColor(.white)
                         }.frame(width: 115, height: 53, alignment: .center)
-                            .background(Color.init(red: 153/255, green: 153/255, blue: 153/255)).cornerRadius(25)
-                            .padding(.top, 30)
+                         .background(Color.init(red: 153/255, green: 153/255, blue: 153/255)).cornerRadius(10)
+                         .padding(.top, 30)
                     }
                 }.frame(maxWidth: 717)
             }

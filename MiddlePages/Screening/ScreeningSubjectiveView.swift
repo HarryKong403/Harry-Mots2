@@ -119,7 +119,6 @@ struct ScreeningSubjectiveView: View {
                                     }
                                     if i == 10 {
                                         Spacer()
-                                      
                                     }
                                 }
                                 Text("\(i)")

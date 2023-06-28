@@ -7,23 +7,16 @@
 
 import SwiftUI
 
-struct TestScoreView: View {
-    @StateObject var session: ScreeningSession
-    var body: some View {
-        ScreeningReportView(session: session)
-    }
-}
-
-struct SideBar: View {
+struct MenuView: View {
     @StateObject var session: ScreeningSession
     var body: some View {
         VStack(spacing: 30) {
             Image("CompanyLogo")
                 .resizable()
                 .scaledToFit()
-                .frame(width: 150)
-                .padding(.top, -60)
-            List(ConfigureReportSideBarModel.allCases, id: \.rawValue) { option in
+                .frame(width: 200)
+                .padding(.top)
+            List(ConfigureReportMenuModel.allCases, id: \.rawValue) { option in
                 if option == .TestScore {
                     NavigationLink(destination: ScreeningReportView(session: session)) {
                         Text(option.title)
@@ -39,7 +32,7 @@ struct SideBar: View {
                             .padding(.all, 5)
                     }
                 } else if option == .ReviewSummary {
-                    NavigationLink(destination: ScreeningReviewSummaryView()) {
+                    NavigationLink(destination: ScreeningReviewSummaryView(session: session)) {
                         Text(option.title)
                             .font(.custom("InriaSans-Regular", size: 24))
                             .padding(.leading, 30)
@@ -47,7 +40,7 @@ struct SideBar: View {
                     }
                 }
                 
-            }.listStyle(SidebarListStyle())
+            }
              .frame(minWidth: 365)
              .scrollContentBackground(.hidden)
              .background(Color("ui-background"))
@@ -58,7 +51,7 @@ struct SideBar: View {
                 
             }) {
                 Text("Preview")
-                    .font(.custom("InriaSans-Regular", size: 26))
+                    .font(.custom("InriaSans-Regular", size: 36))
                     .foregroundColor(.white)
                     .frame(width: 150, height: 40)
                     .background(Color.gray).cornerRadius(5)
@@ -71,24 +64,28 @@ struct SideBar: View {
     }
 }
 
-struct ScreeningTestScoresView: View {
+struct ScreeningReportMenuView: View {
     @StateObject var session: ScreeningSession
     @State private var searchText = ""
     @State private var isShowingTestScore = false
 
     var body: some View {
-        NavigationView{
-            SideBar(session: session)
-                TestScoreView(session: session)
-        }
-       
+ 
+        NavigationView {
+            
+            MenuView(session: session)
+            
+            ScreeningReportView(session: session)
+                .padding(.top, -60)
+             
+        }.navigationViewStyle(StackNavigationViewStyle())
     }
 }
 
-struct ScreeningTestScoresView_Previews: PreviewProvider {
+struct ScreeningReportMenuView_Previews: PreviewProvider {
     static var previews: some View {
         let session = ScreeningSession();
         session.loadData(bundleName: "modular")
-        return ScreeningTestScoresView(session: session)
+        return ScreeningReportMenuView(session: session)
     }
 }

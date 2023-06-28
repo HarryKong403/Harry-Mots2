@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum ConfigureReportSideBarModel: Int, CaseIterable {
+enum ConfigureReportMenuModel: Int, CaseIterable {
     case TestScore
     case AttentionEmotion
     case ReviewSummary
