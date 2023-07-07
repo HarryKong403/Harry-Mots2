@@ -26,11 +26,16 @@ struct HomePage: View {
 
         } else {
             ZStack {
+                LinearGradient(gradient: Gradient(colors:
+                               [Color("ui-control"), Color("ui-background")]),
+                               startPoint: .topLeading,
+                               endPoint: .bottomTrailing).ignoresSafeArea() 
                 VStack {
                     Text("OT Screener II")
                         .font(.inriaBold)
                     Text("Comprehensive Screening for Gross and Fine Motor Skills by NeuroLeap")
                         .font(.inria)
+                        .multilineTextAlignment(.center)
                     Image("ui-homepage")
                         .resizable()
                         .aspectRatio(contentMode: .fit)

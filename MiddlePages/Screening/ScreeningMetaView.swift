@@ -46,56 +46,81 @@ struct ScreeningMetaView: View {
     @State private var validScreeningProfile = false
         
     var configuration: some View {
-        Form {
-            Section(header: Text("Configuration"), footer: Text("Use the 'Unlimited' time limit option for a criterion based test")) {
-                Picker("Age Range", selection: $session.testConfig.ageRange) {
-                    ForEach(ScreeningTestConfiguration.AgeRange.entries, id: \.self) { range in
-                        Text(range.rawValue)
-                            .tag(range.rawValue)
+            Form {
+                Section(header:Text("Trial Setup")
+                    .font(.system(size: 40))
+                    .foregroundColor(Color("AccentColor"))
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 40)
+                    ){}
+          
+                    Section(header:Text("Instructions:")){
+                        
+                        Text("Select the appropriate age range and time limit using the drop-down menu. To complete the full criterion-based test select 'Unlimited' time. Otherwise, you will only be allowed select the appropriate amount of testing categories based on your chosen age range and time limit.")
+                            .foregroundColor(.gray)
+                            .lineLimit(nil)
+                            .font(.system(size: 24))
+                        
+                        
                     }
-                }
-                
-                Picker("Time Limit", selection: $session.testConfig.timeLimit) {
-                    ForEach(ScreeningTestConfiguration.TimeLimit.entries, id: \.self) { limit in
-                        Text(limit.rawValue)
-                            .tag(limit.rawValue)
-                    }
-                }
-            }
-            
-            NavigationLink(destination: { self.categories }) {
-                Text("Categories")
-            }
-        }
-        .themed("Screening Configuration")
-    }
-    
-    //dynamically loaded based on time limit
-    var categories: some View {
-        Form {
-            Section(header: Text("Categories")) {
-                ForEach(ScreeningTestConfiguration.Categories.entries, id: \.self) { category in
-                    Toggle(isOn: Binding(get: {
-                        return session.testConfig.categories.contains(category)
-                    }, set: { on in
-                        if on {
-                            session.testConfig.categories.insert(category)
-                        } else {
-                            session.testConfig.categories.remove(category)
+                    
+                    Section(header: Text("Configuration")) {
+                        
+                        Picker("Age Range", selection: $session.testConfig.ageRange) {
+                            ForEach(ScreeningTestConfiguration.AgeRange.entries, id: \.self) { range in
+                                Text(range.rawValue)
+                                    .tag(range.rawValue)
+                            }
                         }
-                    })) {
-                        Text(category.rawValue)
-                            .tag(category.rawValue)
+                        
+                        Picker("Time Limit", selection: $session.testConfig.timeLimit) {
+                            ForEach(ScreeningTestConfiguration.TimeLimit.entries, id: \.self) { limit in
+                                Text(limit.rawValue)
+                                    .tag(limit.rawValue)
+                            }
+                        }
+                    }
+                
+                Section(header: Text("Categories")) {
+                    
+                    ForEach(ScreeningTestConfiguration.Categories.entries, id: \.self) { category in
+                        Toggle(isOn: Binding(get: {
+                            return session.testConfig.categories.contains(category)
+                        }, set: { on in
+                            if on {
+                                session.testConfig.categories.insert(category)
+    //                            selectedCategory = category.rawValue
+                            } else {
+                                session.testConfig.categories.remove(category)
+                                //selectedCategory = ""
+                            }
+                        })) {
+                            HStack{
+                                Text(category.rawValue)
+                                    .tag(category.rawValue)
+                                Spacer()
+                                
+                                let availableQuestions = 2 // Replace with the actual logic to determine the number of available questions for this category and age group
+                                
+                                let totalQuestions = 3
+
+                                Text("\(availableQuestions)/\(totalQuestions) questions available for this age group")
+                                    .font(.inriaSmall)
+                                    .foregroundColor(.gray)
+                                        }
+                        }
+                        .disabled(session.testConfig.timeLimit == .unlimited)
                     }
                 }
+                Section(header: Text("Create Profile")) {
+                        NavigationLink(destination: { self.profile }) {
+                            Text("Background Information")
+                        }
+                    }
             }
-            
-            NavigationLink(destination: { self.profile }) {
-                Text("Profile")
-            }
+     
+            .themed("Screening Configuration")
         }
-        .themed("Screening Categories")
-    }
     
     var profile: some View {
         VStack {
@@ -226,8 +251,9 @@ struct ScreeningMetaView: View {
                             Spacer()
                             if ageNote == true {
                                 Text("Note: Age is auto-calculated based on the birthday selected above.")
-                                    .font(.body)
+                                    .font(.inriaSmall)
                                     .foregroundColor(.gray)
+                                    
                             }
                             
                             Spacer()
@@ -506,6 +532,9 @@ struct ScreeningMetaView: View {
                         .frame(width: 600)
                     }
                 }
+                
+                
+                
                 // Push data to CoreData once the button is clicked and form is validated
                 Button("Start Session") {
                     formValidate()

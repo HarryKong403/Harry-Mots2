@@ -25,7 +25,9 @@ struct TutorialView: View {
   var topic: Tutorial
 
   var body: some View {
+      
     VStack {
+        
       TabView {
         ForEach(topic.pages) { page in
           VStack {
