@@ -26,11 +26,17 @@ struct HomePage: View {
 
         } else {
             ZStack {
+                LinearGradient(gradient: Gradient(colors:
+                               [Color("ui-control"), Color("ui-background")]),
+                               startPoint: .topLeading,
+                               endPoint: .bottomTrailing).ignoresSafeArea() 
                 VStack {
                     Text("OT Screener II")
                         .font(.inriaBold)
                     Text("Comprehensive Screening for Gross and Fine Motor Skills by NeuroLeap")
                         .font(.inria)
+                        .multilineTextAlignment(.center)
+
                     Image("ui-homepage")
                         .resizable()
                         .aspectRatio(contentMode: .fit)
@@ -41,32 +47,14 @@ struct HomePage: View {
                 VStack {
                     Spacer()
                     HStack {
-                        Button(action: {
-                            self.showButtonsView.toggle()
-                        }, label: {
-                            Image("setting")
-                            .resizable()
-                            .scaledToFill()
-                            .frame(width: 110, height:110)
-                        })
+                        settingsButton
+                        
                         Spacer()
-                        Button(action: {
-                            self.showScreenings.toggle()
-                        }, label: {
-                            Image("play")
-                            .resizable()
-                            .scaledToFill()
-                            .frame(width: 110, height:110)
-                        })
+                        playButton
+                        
                         Spacer()
-                        Button(action: {
-                          self.showInfo.toggle()
-                        }, label: {
-                            Image("info")
-                            .resizable()
-                            .scaledToFill()
-                            .frame(width: 110, height:110)
-                        })
+                        
+                        infoButton
                     }//end of hstack
                     .offset(y:7)
                     .padding(.horizontal, 50)
@@ -79,6 +67,47 @@ struct HomePage: View {
         }//end of else
     }//end of body
 }//end of view
+
+    //COMPONENTS
+
+extension HomePage{
+    var settingsButton: some View{
+        Button(action: {
+            self.showButtonsView.toggle()
+        }, label: {
+            Image("setting")
+            .resizable()
+            .scaledToFill()
+            .frame(width: 110, height:110)
+        })
+    }
+}
+
+extension HomePage{
+    var playButton: some View{
+        Button(action: {
+            self.showScreenings.toggle()
+        }, label: {
+            Image("play")
+            .resizable()
+            .scaledToFill()
+            .frame(width: 110, height:110)
+        })
+    }
+}
+
+extension HomePage{
+    var infoButton: some View{
+        Button(action: {
+          self.showInfo.toggle()
+        }, label: {
+            Image("info")
+            .resizable()
+            .scaledToFill()
+            .frame(width: 110, height:110)
+        })
+    }
+}
 
 struct HomePage_Previews: PreviewProvider {
     static var previews: some View {

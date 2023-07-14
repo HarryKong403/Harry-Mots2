@@ -56,6 +56,8 @@
 		B47243FD2957D4960074379F /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B47243FC2957D4960074379F /* LoginView.swift */; };
 		B47243FF2957D4AC0074379F /* SignUpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B47243FE2957D4AC0074379F /* SignUpView.swift */; };
 		B47244012957D54D0074379F /* TextFieldsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B47244002957D54D0074379F /* TextFieldsView.swift */; };
+		E06924902A5DD8D000E4C968 /* ScreeningProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E069248F2A5DD8D000E4C968 /* ScreeningProfileView.swift */; };
+		E06924922A5E023E00E4C968 /* FinalScreeningProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E06924912A5E023E00E4C968 /* FinalScreeningProfileView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -95,7 +97,7 @@
 		B4294C182925D3FE00706D86 /* ScreeningViewHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningViewHelpers.swift; sourceTree = "<group>"; };
 		B43195012977ACC7009587C4 /* ScreeningAdvanced.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningAdvanced.swift; sourceTree = "<group>"; };
 		B43D1B7C2932DACC0072E40E /* ScreeningSubjectiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningSubjectiveView.swift; sourceTree = "<group>"; };
-		B43EC6ED292B0DF200DFCF64 /* ScreeningMetaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningMetaView.swift; sourceTree = "<group>"; };
+		B43EC6ED292B0DF200DFCF64 /* ScreeningMetaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningMetaView.swift; sourceTree = "<group>"; usesTabs = 0; };
 		B43EC6EF292B0E1800DFCF64 /* ScreeningReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningReportView.swift; sourceTree = "<group>"; };
 		B45F8C572941AC2600B19BD8 /* ScreeningVideo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningVideo.swift; sourceTree = "<group>"; };
 		B46A2DB829806B9500BBA610 /* InriaSans-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "InriaSans-Regular.ttf"; sourceTree = "<group>"; };
@@ -110,6 +112,8 @@
 		B47243FC2957D4960074379F /* LoginView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
 		B47243FE2957D4AC0074379F /* SignUpView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SignUpView.swift; sourceTree = "<group>"; };
 		B47244002957D54D0074379F /* TextFieldsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldsView.swift; sourceTree = "<group>"; };
+		E069248F2A5DD8D000E4C968 /* ScreeningProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningProfileView.swift; sourceTree = "<group>"; };
+		E06924912A5E023E00E4C968 /* FinalScreeningProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinalScreeningProfileView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -138,11 +142,12 @@
 			path = Tutorial;
 			sourceTree = "<group>";
 		};
-		3A55AE90276AA6E7003AF5C6 /* Screening */ = {
+		3A55AE90276AA6E7003AF5C6 /* ScreeningViews */ = {
 			isa = PBXGroup;
 			children = (
-				B4294C0A2925873600706D86 /* ScreeningView.swift */,
 				B43EC6ED292B0DF200DFCF64 /* ScreeningMetaView.swift */,
+				E069248F2A5DD8D000E4C968 /* ScreeningProfileView.swift */,
+				E06924912A5E023E00E4C968 /* FinalScreeningProfileView.swift */,
 				B4294C0C292587ED00706D86 /* ScreeningQuestionView.swift */,
 				B4294C162925D3EA00706D86 /* ScreeningCompletionView.swift */,
 				B43D1B7C2932DACC0072E40E /* ScreeningSubjectiveView.swift */,
@@ -155,12 +160,8 @@
 				61F0CA032A43F221007DF81F /* AttentionEmotionView.swift */,
 				61F0CA0D2A45E269007DF81F /* ScreeningReviewSummaryView.swift */,
 				B43195012977ACC7009587C4 /* ScreeningAdvanced.swift */,
-				B45F8C572941AC2600B19BD8 /* ScreeningVideo.swift */,
-				61F0CA002A43F174007DF81F /* ScreeningCheckBoxView.swift */,
-				B4294C182925D3FE00706D86 /* ScreeningViewHelpers.swift */,
-				B40870ED29498AA400A7A17D /* modular.json */,
 			);
-			path = Screening;
+			path = ScreeningViews;
 			sourceTree = "<group>";
 		};
 		3A7A88C32703FAAF0001161E = {
@@ -189,9 +190,11 @@
 				3ABD2D85274DD3C400410EF6 /* HomePage */,
 				B47243E12957D28E0074379F /* QuestionView */,
 				B47243F22957D2A20074379F /* Child Profile */,
+				E06924932A60A3DD00E4C968 /* ScreeningModel */,
 				61F0C9FA2A43EE84007DF81F /* ScreeningViewModel */,
-				3A55AE90276AA6E7003AF5C6 /* Screening */,
+				3A55AE90276AA6E7003AF5C6 /* ScreeningViews */,
 				3A7A88D82703FAB00001161E /* Info.plist */,
+				B40870ED29498AA400A7A17D /* modular.json */,
 				B46A2DB629806AC500BBA610 /* Resources */,
 			);
 			path = MiddlePages;
@@ -216,11 +219,11 @@
 		61F0C9FA2A43EE84007DF81F /* ScreeningViewModel */ = {
 			isa = PBXGroup;
 			children = (
-				61F0CA092A43F3F3007DF81F /* ConfigureReportMenuModel.swift */,
-				B4294C122925CEA600706D86 /* ScreeningSession.swift */,
 				B40870EB2949885700A7A17D /* ScreeningRecents.swift */,
-				9BCAD47B2A154A2E00BECBEF /* ScreeningLocation.swift */,
 				B46A2DBF2980E7E000BBA610 /* ScreeningForm.swift */,
+				9BCAD47B2A154A2E00BECBEF /* ScreeningLocation.swift */,
+				61F0CA002A43F174007DF81F /* ScreeningCheckBoxView.swift */,
+				B4294C182925D3FE00706D86 /* ScreeningViewHelpers.swift */,
 			);
 			path = ScreeningViewModel;
 			sourceTree = "<group>";
@@ -298,6 +301,17 @@
 				B47243F42957D2A20074379F /* VaccinationSubview.swift */,
 			);
 			path = Subviews;
+			sourceTree = "<group>";
+		};
+		E06924932A60A3DD00E4C968 /* ScreeningModel */ = {
+			isa = PBXGroup;
+			children = (
+				B4294C122925CEA600706D86 /* ScreeningSession.swift */,
+				B4294C0A2925873600706D86 /* ScreeningView.swift */,
+				61F0CA092A43F3F3007DF81F /* ConfigureReportMenuModel.swift */,
+				B45F8C572941AC2600B19BD8 /* ScreeningVideo.swift */,
+			);
+			path = ScreeningModel;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -380,6 +394,7 @@
 				9BCAD4842A180A0B00BECBEF /* DataModel.xcdatamodeld in Sources */,
 				10E6C1D028C8405D00BD46FB /* InformationView.swift in Sources */,
 				10E6C1D128C8405D00BD46FB /* AboutNeuroLeapView.swift in Sources */,
+				E06924922A5E023E00E4C968 /* FinalScreeningProfileView.swift in Sources */,
 				61F0CA0E2A45E269007DF81F /* ScreeningReviewSummaryView.swift in Sources */,
 				B4294C0D292587ED00706D86 /* ScreeningQuestionView.swift in Sources */,
 				B4294C172925D3EA00706D86 /* ScreeningCompletionView.swift in Sources */,
@@ -416,6 +431,7 @@
 				10E6C1CE28C8405D00BD46FB /* TutorialView.swift in Sources */,
 				61F0CA012A43F174007DF81F /* ChildMoodAndShirtColorView.swift in Sources */,
 				61F0CA0A2A43F3F3007DF81F /* ConfigureReportMenuModel.swift in Sources */,
+				E06924902A5DD8D000E4C968 /* ScreeningProfileView.swift in Sources */,
 				B47243FF2957D4AC0074379F /* SignUpView.swift in Sources */,
 				B4294C0B2925873600706D86 /* ScreeningView.swift in Sources */,
 				B45F8C582941AC2600B19BD8 /* ScreeningVideo.swift in Sources */,

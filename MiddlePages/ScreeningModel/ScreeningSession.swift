@@ -106,14 +106,15 @@ struct ScreeningReport: Identifiable, Hashable {
 struct ScreeningTestConfiguration {
     
     enum AgeRange: String {
-        case twoToThree  = "2 to 3 years"
-        case fourToFive  = "4 to 5 years"
-        case sixToSeven  = "6 to 7 years"
-        case eightToNine = "8 to 9 years"
-        case tenPlus     = "10+ years"
-        
-        static let entries: [AgeRange] = [.twoToThree, .fourToFive, .sixToSeven, .eightToNine, .tenPlus]
-    }
+            case zeroToOne = "0 to 1 years"
+            case twoToThree  = "2 to 3 years"
+            case fourToFive  = "4 to 5 years"
+            case sixToSeven  = "6 to 7 years"
+            case eightToNine = "8 to 9 years"
+            case tenPlus     = "10+ years"
+            
+            static let entries: [AgeRange] = [.zeroToOne, .twoToThree, .fourToFive, .sixToSeven, .eightToNine, .tenPlus]
+        }
     
     enum TimeLimit: String {
         case five      = "5 min"
@@ -127,14 +128,18 @@ struct ScreeningTestConfiguration {
    
     /* not implemented as an option set, since that's annoying to iterate on */
     enum Categories: String {
-        case bodyParts     = "Semantics: Body Parts"
-        case categories    = "Semantics: Categories"
-        case comprehension = "Function and Question Comprehension"
-        case prepositions  = "Prepositions"
-        case associations  = "Category Associations"
-        
-        static let entries: [Categories] = [.bodyParts, .categories, .comprehension, .prepositions, .associations]
-    }
+                case reflex     = "Reflexes"
+                case stationary = "Stationary"
+                case locomotion    = "Locomotion"
+                case movement = "Movement"
+                case grasping = "Grasping"
+                case visualMotorIntegration  = "Visual Motor Integration"
+                case largeObjectManipulation  = "Large Object Manipulation"
+                
+            
+                
+            static let entries: [Categories] = [.reflex, .stationary, .locomotion, .movement, .grasping, .visualMotorIntegration, .largeObjectManipulation]
+        }
     
     var ageRange: AgeRange = .twoToThree;
     var timeLimit: TimeLimit = .unlimited
@@ -238,6 +243,7 @@ struct ScreeningProfile {
     var specialistLastName = ""
     var teacher_pcpFirstName = ""
     var teacher_pcpLastName = ""
+    var room_department = ""
     
     var screeningLocationCountry = String()
     var screeningLocationState = String()
@@ -286,7 +292,6 @@ struct ScreeningPreviousTestsHeader: View {
         }.listRowBackground(Color("ui-commentBackground"))
     }
 }
-
 
 class ScreeningSession: ObservableObject {
     enum ScreeningSection: Int, Hashable {

@@ -5,6 +5,7 @@
 //  Created by Manu Bhat on 11/16/22.
 //
 
+import Foundation
 import SwiftUI
 
 //either question
@@ -21,11 +22,5 @@ struct ScreeningView: View {
     var body: some View {
         ScreeningMetaView(bundleName: bundleName, session: session)
             .background(Color.background.ignoresSafeArea())
-    }
-}
-
-struct ScreeningView_Previews: PreviewProvider {
-    static var previews: some View {
-        ScreeningView(bundleName: "modular", showingScreening: nil, masterReports: nil)
     }
 }
