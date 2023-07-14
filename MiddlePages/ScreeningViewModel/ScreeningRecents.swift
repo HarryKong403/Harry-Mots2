@@ -31,7 +31,6 @@ struct ScreeningRecents: View {
     }
 
     var content: some View {
-        
         GeometryReader { geometry in
            LinearGradient(gradient: Gradient(colors:
                            [Color("ui-control"), Color("ui-background")]),
@@ -41,54 +40,33 @@ struct ScreeningRecents: View {
             VStack {
                 HStack{
                     
-                    Button {
-                        showScreenings = false
-                    } label: {
-                        Text("Exit")
-                    }
-                    .frame(maxWidth: 100)
-                    .font(.inriaSmall)
-                    .fontWeight(.bold)
-                    .padding(.vertical)
-                    .background(Color.gray.opacity(12))
-                    .foregroundColor(.white)
-                    .cornerRadius(30)
-                    .padding(.horizontal)
-                    .padding(.leading)
+                  exitButton
                     
                     Spacer()
 
-                    Menu ("Sort By"){
-                        firstName
-                        lastName
-                        dateOfBirth
-                    }
-//                        Image(systemName: "arrow.up.arrow.down")
-
-                    .frame(maxWidth: 100)
-                    .font(.inriaSmall)
-                    .fontWeight(.bold)
-                    .padding(.vertical)
-                    .background(Color.gray.opacity(12))
-                    .foregroundColor(.white)
-                    .cornerRadius(30)
-                    .padding(.horizontal)
-                    .padding(.leading)
+//                    Menu ("Sort By"){
+//                        firstName
+//                        lastName
+//                        dateOfBirth
+//                    }
+////                        Image(systemName: "arrow.up.arrow.down")
+//
+//                    .frame(maxWidth: 100)
+//                    .font(.inriaSmall)
+//                    .fontWeight(.bold)
+//                    .padding(.vertical)
+//                    .background(Color.gray.opacity(12))
+//                    .foregroundColor(.white)
+//                    .cornerRadius(30)
+//                    .padding(.horizontal)
+//                    .padding(.leading)
                 }
                 .frame(width: geometry.size.width, alignment: .topLeading)
                 
                 Spacer()
                 
                 if reports.count == 0 {
-                    Text("Welcome!")
-                        .font(.inriaBold)
-                    Image("CongratulationsPageAnimation14")
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .frame(width: 350, height: 350)
-                    Text("No recent sessions found")
-                        .font(.inriaBold)
-                    
+                    noSessionsView
                 } else {
                     List(self.reports, selection: $select ) {
                         self.report($0)
@@ -102,25 +80,24 @@ struct ScreeningRecents: View {
                 Spacer()
                 
                 HStack{
-                    Button {
-                        showAlert = true
-                    } label: {
-                        Text("Delete All")
-                            .padding()
-                            .font(.inria)
-                            .fontWeight(.bold)
-                            .frame(maxWidth: 200)
-                            .background(Color("ui-background"))
-                           // .border(Color("ui-complement"), width: 10)
-                            .foregroundColor(Color("ui-complement"))
-                            .padding(.horizontal)
-                    }
-                    .overlay(
-                            RoundedRectangle(cornerRadius: 30)
-                                .stroke(Color("ui-complement"), lineWidth: 5)
-                        )
-                    .padding(.leading, 50)
-                    Spacer()
+//                    Button {
+//                        showAlert = true
+//                    } label: {
+//                        Text("Delete All")
+//                            .padding()
+//                            .font(.inria)
+//                            .fontWeight(.bold)
+//                            .frame(maxWidth: 200)
+//                            .background(Color("ui-background"))
+//                            .foregroundColor(Color("ui-complement"))
+//                            .padding(.horizontal)
+//                    }
+//                    .overlay(
+//                            RoundedRectangle(cornerRadius: 30)
+//                                .stroke(Color("ui-complement"), lineWidth: 5)
+//                        )
+//                    .padding(.leading, 50)
+//                    Spacer()
                     Button {
                         self.isActive.toggle()
                     } label: {
@@ -278,6 +255,46 @@ extension RootPresentationMode {
         self.toggle()
     }
 
+}
+
+
+//COMPONENTS
+
+extension ScreeningRecents{
+    var exitButton: some View{
+        
+        Button {
+            showScreenings = false
+        } label: {
+            Text("Exit")
+        }
+        .frame(maxWidth: 100)
+        .font(.inriaSmall)
+        .fontWeight(.bold)
+        .padding(.vertical)
+        .background(Color.gray.opacity(12))
+        .foregroundColor(.white)
+        .cornerRadius(30)
+        .padding(.horizontal)
+        .padding(.leading)
+    }
+}
+
+extension ScreeningRecents{
+    var noSessionsView: some View{
+        VStack{
+            Text("Welcome!")
+                .font(.inriaBold)
+            Image("CongratulationsPageAnimation14")
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(width: 350, height: 350)
+                .shadow(radius: 4)
+            Text("No recent sessions found")
+                .font(.inriaBold)
+            
+        }
+    }
 }
 
 struct ScreeningRecents_Previews: PreviewProvider {

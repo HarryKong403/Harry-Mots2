@@ -155,9 +155,7 @@ struct ScreeningQuestionView: View {
                 Button {
                     homeConfirm = false
                 } label: {
-                   // Image(systemName: "xmark.circle.fill")
                     Image(systemName: "xmark")
-                   // Image(systemName: "xmark.app.fill")
                     Text("Cancel")
                 }
                 .frame(maxWidth: 100)
@@ -401,6 +399,7 @@ struct ScreeningQuestionView: View {
                     .background(Color.gray.opacity(0.2))
                     .foregroundColor(.black)
                     .cornerRadius(20)
+               
                 }
         }
     }

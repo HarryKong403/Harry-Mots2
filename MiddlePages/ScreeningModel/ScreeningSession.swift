@@ -135,10 +135,10 @@ struct ScreeningTestConfiguration {
                 case grasping = "Grasping"
                 case visualMotorIntegration  = "Visual Motor Integration"
                 case largeObjectManipulation  = "Large Object Manipulation"
-                case selfCare = "Self Care"
+                
             
                 
-            static let entries: [Categories] = [.reflex, .stationary, .locomotion, .movement, .grasping, .visualMotorIntegration, .largeObjectManipulation, .selfCare]
+            static let entries: [Categories] = [.reflex, .stationary, .locomotion, .movement, .grasping, .visualMotorIntegration, .largeObjectManipulation]
         }
     
     var ageRange: AgeRange = .twoToThree;
@@ -243,6 +243,7 @@ struct ScreeningProfile {
     var specialistLastName = ""
     var teacher_pcpFirstName = ""
     var teacher_pcpLastName = ""
+    var room_department = ""
     
     var screeningLocationCountry = String()
     var screeningLocationState = String()
@@ -291,7 +292,6 @@ struct ScreeningPreviousTestsHeader: View {
         }.listRowBackground(Color("ui-commentBackground"))
     }
 }
-
 
 class ScreeningSession: ObservableObject {
     enum ScreeningSection: Int, Hashable {
