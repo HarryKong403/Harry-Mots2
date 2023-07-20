@@ -31,7 +31,7 @@
 		61F0CA0E2A45E269007DF81F /* ReviewSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61F0CA0D2A45E269007DF81F /* ReviewSummaryView.swift */; };
 		9869719F2A6987F800E986D2 /* SwiftUICharts in Frameworks */ = {isa = PBXBuildFile; productRef = 9869719E2A6987F800E986D2 /* SwiftUICharts */; };
 		989AFB7D2A68E81A008378FD /* FinalReportPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 989AFB7C2A68E81A008378FD /* FinalReportPreviewView.swift */; };
-		98E1296E2A6788E400E5BC60 /* FinalReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98E1296D2A6788E400E5BC60 /* FinalReportView.swift */; };
+		98C59F6B2A69963900DB34A5 /* FinalReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98C59F6A2A69963900DB34A5 /* FinalReportView.swift */; };
 		9BCAD47C2A154A2E00BECBEF /* ScreeningLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BCAD47B2A154A2E00BECBEF /* ScreeningLocation.swift */; };
 		9BCAD4842A180A0B00BECBEF /* DataModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 9BCAD4822A180A0B00BECBEF /* DataModel.xcdatamodeld */; };
 		9BCAD4862A1C1CD500BECBEF /* DataController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BCAD4852A1C1CD500BECBEF /* DataController.swift */; };
@@ -89,7 +89,7 @@
 		61F0CA092A43F3F3007DF81F /* ConfigureReportMenuModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ConfigureReportMenuModel.swift; sourceTree = "<group>"; };
 		61F0CA0D2A45E269007DF81F /* ReviewSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewSummaryView.swift; sourceTree = "<group>"; };
 		989AFB7C2A68E81A008378FD /* FinalReportPreviewView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FinalReportPreviewView.swift; sourceTree = "<group>"; };
-		98E1296D2A6788E400E5BC60 /* FinalReportView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = FinalReportView.swift; path = ../../../../Documents/ots2/MiddlePages/ScreeningViews/FinalReportView.swift; sourceTree = "<group>"; };
+		98C59F6A2A69963900DB34A5 /* FinalReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinalReportView.swift; sourceTree = "<group>"; };
 		9BCAD47B2A154A2E00BECBEF /* ScreeningLocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningLocation.swift; sourceTree = "<group>"; };
 		9BCAD4832A180A0B00BECBEF /* DataModel.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = DataModel.xcdatamodel; sourceTree = "<group>"; };
 		9BCAD4852A1C1CD500BECBEF /* DataController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataController.swift; sourceTree = "<group>"; };
@@ -151,16 +151,16 @@
 		3A55AE90276AA6E7003AF5C6 /* ScreeningViews */ = {
 			isa = PBXGroup;
 			children = (
+				B43195012977ACC7009587C4 /* AdvancedView.swift */,
 				61F0CA032A43F221007DF81F /* AttentionEmotionView.swift */,
 				61F0C9FD2A43F161007DF81F /* AutoPopulationView.swift */,
-				61F0C9FF2A43F174007DF81F /* ChildMoodAndShirtColorView.swift */,
-				E06924912A5E023E00E4C968 /* FinalProfileView.swift */,
-				B43195012977ACC7009587C4 /* AdvancedView.swift */,
 				61E995E12A4773E9006F2CBD /* BasicInfoView.swift */,
+				61F0C9FF2A43F174007DF81F /* ChildMoodAndShirtColorView.swift */,
 				B4294C162925D3EA00706D86 /* CompletionView.swift */,
 				61F0CA042A43F221007DF81F /* ConfigureReportView.swift */,
+				E06924912A5E023E00E4C968 /* FinalProfileView.swift */,
 				989AFB7C2A68E81A008378FD /* FinalReportPreviewView.swift */,
-				98E1296D2A6788E400E5BC60 /* FinalReportView.swift */,
+				98C59F6A2A69963900DB34A5 /* FinalReportView.swift */,
 				B43EC6ED292B0DF200DFCF64 /* MetaView.swift */,
 				E069248F2A5DD8D000E4C968 /* ProfileView.swift */,
 				B4294C0C292587ED00706D86 /* QuestionView.swift */,
@@ -407,7 +407,6 @@
 				E06924922A5E023E00E4C968 /* FinalProfileView.swift in Sources */,
 				61F0CA0E2A45E269007DF81F /* ReviewSummaryView.swift in Sources */,
 				B4294C0D292587ED00706D86 /* QuestionView.swift in Sources */,
-				98E1296E2A6788E400E5BC60 /* FinalReportView.swift in Sources */,
 				B4294C172925D3EA00706D86 /* CompletionView.swift in Sources */,
 				3A7A88D02703FAAF0001161E /* MiddlePagesApp.swift in Sources */,
 				B47243F02957D28F0074379F /* ButtonsView.swift in Sources */,
@@ -447,6 +446,7 @@
 				B47243FF2957D4AC0074379F /* SignUpView.swift in Sources */,
 				B4294C0B2925873600706D86 /* ScreeningView.swift in Sources */,
 				B45F8C582941AC2600B19BD8 /* ScreeningVideo.swift in Sources */,
+				98C59F6B2A69963900DB34A5 /* FinalReportView.swift in Sources */,
 				10E6C1CD28C8405D00BD46FB /* CardView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

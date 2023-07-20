@@ -292,18 +292,7 @@ struct ChartAndGraphModel: Identifiable {
     
 }
 
-struct ScreeningPreviousTestsHeader: View {
-    var body: some View {
-        HStack(spacing: 200) {
-            Text("Name")
-                .font(.custom("InriaSans-Regular", size: 20))
-            Text("Score")
-                .font(.custom("InriaSans-Regular", size: 20))
-            Text("Date")
-                .font(.custom("InriaSans-Regular", size: 20))
-        }.listRowBackground(Color("ui-commentBackground"))
-    }
-}
+
 
 class ScreeningSession: ObservableObject {
     enum ScreeningSection: Int, Hashable {

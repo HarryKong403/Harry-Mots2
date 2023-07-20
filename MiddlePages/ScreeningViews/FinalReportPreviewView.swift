@@ -403,7 +403,7 @@ extension FinalReportPreviewView {
 
 extension FinalReportPreviewView {
     var generateButton: some View {
-        NavigationLink(destination: ScreeningFinalReportView()) {
+        NavigationLink(destination: FinalReportView()) {
             Text("Generate")
                 .font(.custom("InriaSans-Regular", size: 36))
                 .foregroundColor(.white)
