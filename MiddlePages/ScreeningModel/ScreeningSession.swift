@@ -75,8 +75,13 @@ struct PreviousTests {
 
 
 struct ScreeningReport: Identifiable, Hashable {
+    var attentionSocialEmotionalFunctioningText = "Independent Movement Adaptation"
+    var attentionSocialEmotionalFunctioningIsOptedOut = false
+    var attentionSocialEmotionalFunctioningTextIsSaved = false
     
- 
+    var riskSummaryIsOptedOut = false
+    var riskSummaryTextIsSaved = false
+    var riskSummaryText = ""
     
     var id: String {
         databaseID
@@ -279,6 +284,13 @@ func checkTestExpired(testDate: Date) -> Bool {
     }
 }
 
+struct ChartAndGraphModel: Identifiable {
+    let id = UUID()
+    let category: String
+    let categoryPercentage: Int
+    let color: Color
+    
+}
 
 struct ScreeningPreviousTestsHeader: View {
     var body: some View {

@@ -20,7 +20,7 @@ struct ScreeningView: View {
     }
     
     var body: some View {
-        ScreeningMetaView(bundleName: bundleName, session: session)
+        MetaView(bundleName: bundleName, session: session)
             .background(Color.background.ignoresSafeArea())
     }
 }
