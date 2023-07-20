@@ -70,10 +70,7 @@ struct ReviewSummaryView: View {
                     }.padding(.leading, 5)
                     
                     Spacer().frame(maxWidth: 355)
-                    ScreeningCheckBoxView(isChecked: $riskSummaryIsOptedOut)
-                    
-                    Text("Opt-out")
-                        .font(.custom("InriaSans-Regular", size: 26))
+                    OptOutButtonViewModel(isChecked: $riskSummaryIsOptedOut)
                     
                 }.padding(.top, 100)
                 
