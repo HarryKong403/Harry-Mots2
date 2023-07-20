@@ -266,10 +266,9 @@ extension ReportView {
                 }.padding(.leading, 5)
                 
                 Spacer().frame(maxWidth: 340)
-                ScreeningCheckBoxView(isChecked: $observationImpressionOptedOut)
-                   
-                Text("Opt-out")
-                    .font(.custom("InriaSans-Regular", size: 20))
+                
+                OptOutButtonViewModel(isChecked: $observationImpressionOptedOut)
+                
             }.padding(.bottom, 5)
                
             ZStack(alignment: .topLeading) {

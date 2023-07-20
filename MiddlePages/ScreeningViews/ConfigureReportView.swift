@@ -39,9 +39,8 @@ struct ConfigureReportView: View {
 struct Worse3CategoriesView: View {
     @State var selectedTimeRange: String = "Past 3 months"
     let timeRange = ["Past 3 months", "Past 6 months", "Past 1 year", "Past 3 years", "All"]
-    let width: CGFloat = 717
-    let height: CGFloat = 440
-
+    @State private var optOutWorse3Categories = false
+    
     let chartData: [ChartAndGraphModel] = [
         .init(category: "Cat 1", categoryPercentage: 26, color: .green),
         .init(category: "Cat 2", categoryPercentage: 66, color: .blue),
@@ -54,10 +53,15 @@ struct Worse3CategoriesView: View {
                 .fill(Color.white)
                 .frame(width: 717, height: 450)
             VStack {
-                Text("Worse 3 categories")
-                    .bold()
-                    .font(.custom("InriaSans-Regular", size: 35))
-                    .padding(.top, 20)
+                HStack {
+                    Text("Worse 3 categories")
+                        .bold()
+                        .font(.custom("InriaSans-Regular", size: 35))
+                        .padding(.trailing, 250)
+                        .foregroundColor(optOutWorse3Categories ? .gray : .black)
+                       
+                    OptOutButtonViewModel(isChecked: $optOutWorse3Categories)
+                }.shadow(radius: 0)
                 Picker("Time range", selection: $selectedTimeRange) {
                     ForEach(timeRange, id: \.self) {
                         Text("\($0)")
@@ -98,82 +102,10 @@ struct Worse3CategoriesView: View {
                     }
        
                 }.frame(width: 700, height: 300)
-                //                             .chartXAxis{
-                //            //                     AxisMarks(values: ["Needs to improve", "Good", "Excellent"] {
-                //            //                         AxisValueLabel(centered: true)
-                //            //
-                //                            }
-                
             }
         }.shadow(radius: 5)
     }
 }
-
-                
-                //                VStack(spacing: 50){
-                //                    HStack {
-                //                        Rectangle()
-                //                            .fill(.green)
-                //                            .frame(width: 500, height: 1)
-                //                        Text("Excellent")
-                //                            .font(.custom("InriaSans-Regular", size: 18))
-                //                            .frame(maxWidth: 71)
-                //                    }
-                //                    HStack {
-                //                        Rectangle()
-                //                            .fill(.blue)
-                //                            .frame(width: 500, height: 1)
-                //                        Text("Good")
-                //                            .font(.custom("InriaSans-Regular", size: 18))
-                //                            .frame(maxWidth: 71)
-                //                    }
-                //                    HStack {
-                //                        Rectangle()
-                //                            .fill(.red)
-                //                            .frame(width: 500, height: 1)
-                //                        Text("Needs to \nimprove")
-                //                            .font(.custom("InriaSans-Regular", size: 18))
-                //                            .frame(maxWidth: 71)
-                //                    }
-                //                }.padding(.top, 30)
-                //                HStack(spacing: 70) {
-                //                    VStack {
-                //                        Text("46%")
-                //                            .font(.custom("InriaSans-Regular", size: 20))
-                //                        Rectangle()
-                //                            .fill(.blue)
-                //                            .frame(width: 75, height: 150, alignment: .bottom)
-                //                            .cornerRadius(10)
-                //                        Text("Cat 1")
-                //                            .font(.custom("InriaSans-Regular", size: 20))
-                //                    }
-                //                    .padding(.bottom, 10)
-                //                    VStack {
-                //                        Text("25%")
-                //                            .font(.custom("InriaSans-Regular", size: 20))
-                //                        Rectangle()
-                //                            .fill(.orange)
-                //                            .frame(width: 75, height: 90)
-                //                            .cornerRadius(10)
-                //                        Text("Cat 2")
-                //                            .font(.custom("InriaSans-Regular", size: 20))
-                //                    }
-                //                    .padding(.bottom, -50)
-                //                    VStack {
-                //                        Text("86%")
-                //                            .font(.custom("InriaSans-Regular", size: 20))
-                //                        Rectangle()
-                //                            .fill(.green)
-                //                            .frame(width: 75, height: 190)
-                //                            .cornerRadius(10)
-                //                        Text("Cat 3")
-                //                            .font(.custom("InriaSans-Regular", size: 20))
-                //                    }.padding(.bottom, 50)
-                //                }
-                //                .padding(.trailing, 70)
-                //                .padding(.top, 130)
-                //            }
-                //            Spacer()
 
 struct QuestionsNotAnswered: View {
     

@@ -56,6 +56,8 @@ struct FinalReportPreviewView: View {
                 VStack {
                     finalReportHeader
                     
+                    specialists
+                    
                     diagrams
                     
                     Worse3CategoriesView()
@@ -67,7 +69,7 @@ struct FinalReportPreviewView: View {
                         TotalScore()
                     }
                     HStack{
-                        specialists
+                    
                         if barChartIsChecked {
                             barChart
                         }
@@ -248,12 +250,13 @@ extension FinalReportPreviewView{
 
 extension FinalReportPreviewView {
     var specialists: some View {
-        ZStack {
-            Color("ui-commentBackground")
-            VStack(alignment: .leading) {
-                Text("Specialists")
-                    .font(.custom("InriaSans-Bold", size: 26))
-                    .padding()
+        VStack(alignment: .leading) {
+          //  Color("ui-commentBackground")
+            Text("Specialists")
+                .font(.custom("InriaSans-Bold", size: 26))
+                .padding()
+            HStack {
+          
                 HStack {
                     Circle()
                         .fill(Color.white)
@@ -309,10 +312,9 @@ extension FinalReportPreviewView {
                 }.padding(.horizontal)
              
             }
-        }.frame(maxWidth: 300)
+        }//.frame(maxWidth: 500)
         .cornerRadius(24)
-         .padding(.leading, 60)
-         .shadow(radius: 5)
+        .shadow(radius: 5)
     }
 }
 
