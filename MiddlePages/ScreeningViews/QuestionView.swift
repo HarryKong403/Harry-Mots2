@@ -15,7 +15,7 @@ extension URL: Identifiable {
 
 struct QuestionView: View {
 
-    @ObservedObject var session: ScreeningSession
+    @ObservedObject var session: SessionModel
 
     @State private var choices: [String] = []
     @State private var targets: [CGFloat] = [];
@@ -64,7 +64,7 @@ struct QuestionView: View {
 //                Spacer()
                 
                 VStack{
-                    Text("Q\(self.session.questionIndex + 1) " + self.session.activeQuestion.prompt)
+                    Text(self.session.activeQuestion.prompt)
                         .font(.inriaBold)
                         .fontWeight(.bold)
                     
@@ -429,7 +429,7 @@ struct QuestionView: View {
                 self.imageFocus
             }
 
-            NavigationLink(destination: CompletionView(session: session), tag: ScreeningSession.ScreeningSection.finished, selection: $session.section) {
+            NavigationLink(destination: CompletionView(session: session), tag: SessionModel.ScreeningSection.finished, selection: $session.section) {
                 EmptyView()
             }
         }
@@ -442,7 +442,7 @@ struct QuestionView: View {
 
 struct QuestionView_Previews: PreviewProvider {
     static var main: some View {
-        let sesion = ScreeningSession()
+        let sesion = SessionModel()
         sesion.loadData(bundleName: "modular")
         return QuestionView(session: sesion)
     }
@@ -455,7 +455,7 @@ struct QuestionView_Previews: PreviewProvider {
                     self.main
                         .preferredColorScheme(.dark)
                 }
-                .previewInterfaceOrientation(.landscapeLeft)
+               // .previewInterfaceOrientation(.landscapeLeft)
             } else {
                 // Fallback on earlier versions
             };
@@ -465,7 +465,7 @@ struct QuestionView_Previews: PreviewProvider {
                     self.main
                         .preferredColorScheme(.dark)
                 }
-                .previewInterfaceOrientation(.portrait)
+                //.previewInterfaceOrientation(.portrait)
             } else {
                 // Fallback on earlier versions
             }
@@ -485,7 +485,7 @@ struct QuestionView_Previews: PreviewProvider {
 //
 //struct QuestionView: View {
 //
-//    @ObservedObject var session: ScreeningSession
+//    @ObservedObject var session: SessionModel
 //
 //    @State private var choices: [String] = []
 //    @State private var targets: [CGFloat] = [];
@@ -798,7 +798,7 @@ struct QuestionView_Previews: PreviewProvider {
 //                self.imageFocus
 //            }
 //
-//            NavigationLink(destination: ScreeningCompletionView(session: session), tag: ScreeningSession.ScreeningSection.finished, selection: $session.section) {
+//            NavigationLink(destination: ScreeningCompletionView(session: session), tag: SessionModel.ScreeningSection.finished, selection: $session.section) {
 //                EmptyView()
 //            }
 //        }
@@ -811,7 +811,7 @@ struct QuestionView_Previews: PreviewProvider {
 //
 //struct QuestionView_Previews: PreviewProvider {
 //    static var main: some View {
-//        let sesion = ScreeningSession()
+//        let sesion = SessionModel()
 //        sesion.loadData(bundleName: "modular")
 //        return QuestionView(session: sesion)
 //    }

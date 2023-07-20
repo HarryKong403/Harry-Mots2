@@ -9,7 +9,7 @@ import SwiftUI
 
 
 struct SubjectiveView: View {
-    @StateObject var session: ScreeningSession
+    @StateObject var session: SessionModel
     
     @State private var matchingResults = 13
     @State private var showSearchResults = false
@@ -253,7 +253,7 @@ extension SubjectiveView {
 
 struct SubjectiveView_Previews: PreviewProvider {
     static var previews: some View {
-        let sesion = ScreeningSession()
+        let sesion = SessionModel()
         sesion.loadData(bundleName: "modular")
         return SubjectiveView(session: sesion)
     }

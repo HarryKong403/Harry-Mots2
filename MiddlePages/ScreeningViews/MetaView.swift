@@ -13,7 +13,7 @@ import SwiftUI
 struct MetaView: View {
     #warning("TODO -> fill this in with URL loading at some point")
     let bundleName: String
-    @StateObject var session: ScreeningSession
+    @StateObject var session: SessionModel
     
     
     // Provide variables access to the CoreData model
@@ -185,7 +185,7 @@ extension MetaView{
 
 struct MetaView_Previews: PreviewProvider {
     static var previews: some View {
-        MetaView(bundleName: "modular", session: ScreeningSession())
+        MetaView(bundleName: "modular", session: SessionModel())
             .onAppear {
                theme()
             }

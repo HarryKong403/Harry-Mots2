@@ -73,7 +73,7 @@ struct ScreeningRecents: View {
                     }
                 }
                 
-                NavigationLink(destination: ScreeningView(bundleName: "modular", showingScreening: $showScreenings, masterReports: $reports), isActive: self.$isActive) {
+                NavigationLink(destination: RecentsModel(bundleName: "modular", showingScreening: $showScreenings, masterReports: $reports), isActive: self.$isActive) {
                     EmptyView()
                 }
                 .isDetailLink(false)

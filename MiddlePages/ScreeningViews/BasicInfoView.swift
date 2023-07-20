@@ -9,7 +9,7 @@ import SwiftUI
 
 struct BasicInfoView: View {
    @State private var referralReasonBackgroundInfoText = ""
-   @StateObject var session: ScreeningSession
+   @StateObject var session: SessionModel
     var body: some View {
         ZStack{
             Color.background.ignoresSafeArea()
@@ -216,7 +216,7 @@ struct ScreeningPreviousTestsHeader: View {
 
 struct BasicInfoView_Previews: PreviewProvider {
     static var previews: some View {
-        let session = ScreeningSession();
+        let session = SessionModel();
         session.loadData(bundleName: "modular")
         return BasicInfoView(session: session)
     }

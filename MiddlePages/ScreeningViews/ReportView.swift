@@ -13,7 +13,7 @@ import AVKit
 struct ReportView: View {
    
     @Environment(\.presentationMode) var presentationMode
-    @StateObject var session: ScreeningSession
+    @StateObject var session: SessionModel
 
     private var report: ScreeningReport {
         self.session.report
@@ -312,7 +312,7 @@ extension ReportView {
 
 struct ReportView_Previews: PreviewProvider {
     static var previews: some View {
-        let session = ScreeningSession();
+        let session = SessionModel();
         session.loadData(bundleName: "modular")
         return ReportView(session: session)
     }

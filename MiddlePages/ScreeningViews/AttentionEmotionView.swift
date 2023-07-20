@@ -9,48 +9,16 @@ import SwiftUI
 
 struct AttentionEmotionView: View {
     @Environment(\.presentationMode) var presentationMode
-    
-    @State private var attentionSocialEmotionalFunctioningText = ""
-    @State private var attentionSocialEmotionalFunctioningTextIsSaved = false
-    @State private var attentionIsOptedOut = false
+  
+    @StateObject var session: SessionModel
+
   
     var body: some View {
         ZStack {
            Color("ui-background").ignoresSafeArea()
             VStack(alignment: .leading) {
                 HStack {
-//                    Text("Configure Report")
-//                        .font(.custom("InriaSans-Regular", size: 40))
-//                        .padding(.vertical, 50)
-//
-//                    ZStack {
-//                        Circle()
-//                            .fill(Color.orange)
-//                            .frame(maxWidth: 30)
-//                            .padding(.top, 5)
-//                        Text("i")
-//                            .bold()
-//                            .font(.custom("InriaSans-Regular", size: 20))
-//                            .foregroundColor(.white)
-//                            .padding(.top, 5)
-//
-//                    }.padding(.leading, 5)
-                    
-                    Spacer().frame(maxWidth: 675)
-                    Button(action:  {
-                        presentationMode.wrappedValue.dismiss()
-                    }, label: {
-                      Image(systemName: "multiply")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 20)
-                            .foregroundColor(.primary)
-                    })
-                    
-                }.padding(.bottom, 100)
-                
-                HStack {
-                    if attentionIsOptedOut {
+                    if session.report.attentionSocialEmotionalFunctioningIsOptedOut {
                         Text("Attention, Emotional and Social Functioning")
                             .font(.custom("InriaSans-bold", size: 26))
                             .foregroundColor(.gray)
@@ -73,34 +41,37 @@ struct AttentionEmotionView: View {
                     }.padding(.leading, 5)
                     
                     Spacer().frame(maxWidth: 28)
-                    ScreeningCheckBoxView(isChecked: $attentionIsOptedOut)
+                    CheckBoxViewModel(isChecked: $session.report.attentionSocialEmotionalFunctioningIsOptedOut)
                     Text("Opt-out")
                         .font(.custom("InriaSans-Regular", size: 26))
+                        .onTapGesture {
+                            session.report.attentionSocialEmotionalFunctioningIsOptedOut.toggle()
+                        }
                 }
                 
                 ZStack(alignment: .topLeading) {
-                    if attentionSocialEmotionalFunctioningText.isEmpty {
+                    if session.report.attentionSocialEmotionalFunctioningText.isEmpty {
                         Text("Type here...")
                             .foregroundColor(.gray)
                             .padding(EdgeInsets(top: 8, leading: 4, bottom: 0, trailing: 0))
                     }
-                    TextEditor(text: $attentionSocialEmotionalFunctioningText)
+                    TextEditor(text: $session.report.attentionSocialEmotionalFunctioningText)
                         .foregroundColor(.primary)
-                        .disabled(attentionSocialEmotionalFunctioningTextIsSaved)
+                        .disabled(session.report.attentionSocialEmotionalFunctioningTextIsSaved)
                 }
                 .scrollContentBackground(.hidden)
                 .frame(width: 695, height: 200)
                 .background(Color("ui-commentBackground"))
                 .cornerRadius(5)
                 .foregroundColor(.blue)
-                .disabled(attentionIsOptedOut)
+                .disabled(session.report.attentionSocialEmotionalFunctioningIsOptedOut)
                 .onTapGesture {
-                    attentionSocialEmotionalFunctioningTextIsSaved.toggle()
+                    session.report.attentionSocialEmotionalFunctioningTextIsSaved.toggle()
                 }
                
                 
                 Button(action: {
-                    attentionSocialEmotionalFunctioningTextIsSaved.toggle()
+                    session.report.attentionSocialEmotionalFunctioningTextIsSaved.toggle()
                 }) {
                     Text("Save")
                         .font(.custom("InriaSans-Regular", size: 36))
@@ -110,7 +81,7 @@ struct AttentionEmotionView: View {
                         .cornerRadius(10)
                 }
                 .padding(.top, 10)
-                .disabled(attentionIsOptedOut)
+                .disabled(session.report.attentionSocialEmotionalFunctioningIsOptedOut)
                 
                Spacer()
             }
@@ -119,8 +90,23 @@ struct AttentionEmotionView: View {
     }
 }
 
+
 struct AttentionEmotionView_Previews: PreviewProvider {
     static var previews: some View {
-        AttentionEmotionView()
+        Group {
+            previewForDevice("iPad mini (6th generation)")
+            previewForDevice("iPad Air (5th generation)")
+            previewForDevice("iPad Pro (11-inch) (4th generation)")
+            // Add more preview functions for additional devices
+        }
+    }
+    
+    static func previewForDevice(_ device: String) -> some View {
+        let session = SessionModel()
+        session.loadData(bundleName: "modular")
+        
+        return  AttentionEmotionView(session: session)
+            .previewDevice(PreviewDevice(rawValue: device))
+            .previewDisplayName(device)
     }
 }

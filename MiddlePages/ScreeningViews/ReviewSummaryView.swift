@@ -9,13 +9,8 @@ import SwiftUI
 
 struct ReviewSummaryView: View {
     @Environment(\.presentationMode) var presentationMode
-    @StateObject var session: ScreeningSession
-    
-    @State private var riskSummaryIsOptedOut = false
-    @State private var riskSummaryTextIsSaved = false
-    @State private var riskSummaryText = ""
-    
-    
+    @StateObject var session: SessionModel
+
     let tests = ["NLL-A", "NLM-A", "NLC-A"]
     
     var previousTestsHeader: some View {
@@ -48,7 +43,7 @@ struct ReviewSummaryView: View {
                     }).padding(.trailing, 75)
                 }
                 HStack {
-                    if riskSummaryIsOptedOut {
+                    if session.report.riskSummaryIsOptedOut {
                         Text("Risk Summary")
                             .font(.custom("InriaSans-bold", size: 26))
                             .foregroundColor(.gray)
@@ -70,18 +65,18 @@ struct ReviewSummaryView: View {
                     }.padding(.leading, 5)
                     
                     Spacer().frame(maxWidth: 355)
-                    OptOutButtonViewModel(isChecked: $riskSummaryIsOptedOut)
+                    OptOutButtonViewModel(isChecked: $session.report.riskSummaryIsOptedOut)
                     
                 }.padding(.top, 100)
                 
                 ZStack(alignment: .topLeading) {
-                        if riskSummaryText.isEmpty {
+                    if session.report.riskSummaryText.isEmpty {
                             Text("Type here...")
                                 .foregroundColor(.gray)
                                 .padding(EdgeInsets(top: 8, leading: 4, bottom: 0, trailing: 0))
                         }
-                        TextEditor(text: $riskSummaryText)
-                            .disabled(riskSummaryTextIsSaved)
+                    TextEditor(text: $session.report.riskSummaryText)
+                        .disabled(session.report.riskSummaryTextIsSaved)
                     }
                     .scrollContentBackground(.hidden)
                     .frame(width: 695, height: 200)
@@ -89,11 +84,11 @@ struct ReviewSummaryView: View {
                     .cornerRadius(5)
                     .foregroundColor(.primary)
                     .onTapGesture {
-                        riskSummaryTextIsSaved.toggle()
+                        session.report.riskSummaryTextIsSaved.toggle()
                     }
                     
                     Button(action: {
-                        riskSummaryTextIsSaved = true
+                        session.report.riskSummaryTextIsSaved = true
                     }) {
                         Text("Save")
                             .font(.custom("InriaSans-Regular", size: 36))
@@ -103,7 +98,7 @@ struct ReviewSummaryView: View {
                             .cornerRadius(10)
                     }
                     .padding(.top, 10)
-                    .disabled(riskSummaryIsOptedOut)
+                    .disabled(session.report.riskSummaryIsOptedOut)
         
                 previousTests
                 
@@ -151,7 +146,7 @@ extension ReviewSummaryView {
 
 struct ReviewSummaryView_Previews: PreviewProvider {
     static var previews: some View {
-        let session = ScreeningSession();
+        let session = SessionModel();
         session.loadData(bundleName: "modular")
       return ReviewSummaryView(session: session)
     }

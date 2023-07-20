@@ -8,7 +8,7 @@ struct CompletionView: View {
     @State private var isActive = false
     @State private var selectedTab: Int?
 
-    @StateObject var session: ScreeningSession
+    @StateObject var session: SessionModel
     @State private var startTime: Date = Date().addingTimeInterval(2)
     @State private var currTime: Date = Date()
     private let timer = Timer.publish(every: 1 / fps, on: .main, in: .common).autoconnect()
@@ -178,7 +178,7 @@ struct CompletionView: View {
 
 struct CompletionView_Previews: PreviewProvider {
    static var previews: some View {
-       let sesion = ScreeningSession()
+       let sesion = SessionModel()
        sesion.loadData(bundleName: "modular")
        return CompletionView(session: sesion)
    }
@@ -199,7 +199,7 @@ struct CompletionView_Previews: PreviewProvider {
 //    @State private var isActive = false
 //    @State private var selectedTab: Int?
 //
-//    @StateObject var session: ScreeningSession
+//    @StateObject var session: SessionModel
 //    @State private var startTime: Date = Date().addingTimeInterval(3)
 //    @State private var currTime: Date = Date()
 //    private let timer = Timer.publish(every: 1 / fps, on: .main, in: .common).autoconnect()
@@ -290,7 +290,7 @@ struct CompletionView_Previews: PreviewProvider {
 //
 //struct CompletionView_Previews: PreviewProvider {
 //    static var previews: some View {
-//        let sesion = ScreeningSession()
+//        let sesion = SessionModel()
 //        sesion.loadData(bundleName: "modular")
 //        return CompletionView(session: sesion)
 //    }
@@ -314,7 +314,7 @@ struct CompletionView_Previews: PreviewProvider {
 //    @State private var isActive = false
 //    @State private var selectedTab: Int?
 //
-//    @StateObject var session: ScreeningSession
+//    @StateObject var session: SessionModel
 //    @State private var startTime: Date = Date().addingTimeInterval(3)
 //    @State private var currTime: Date = Date()
 //    private let timer = Timer.publish(every: 1 / fps, on: .main, in: .common).autoconnect()
@@ -405,7 +405,7 @@ struct CompletionView_Previews: PreviewProvider {
 //
 //struct CompletionView_Previews: PreviewProvider {
 //    static var previews: some View {
-//        let sesion = ScreeningSession()
+//        let sesion = SessionModel()
 //        sesion.loadData(bundleName: "modular")
 //        return CompletionView(session: sesion)
 //    }

@@ -9,7 +9,7 @@ import SwiftUI
 
 struct ScreeningProfileView: View {
     let bundleName: String
-    @StateObject var session: ScreeningSession
+    @StateObject var session: SessionModel
     
     @State private var ageFormat = false
     @State private var birthdayFormat = false
@@ -80,7 +80,7 @@ struct ScreeningProfileView: View {
 //            NavigationLink(destination: FinalScreeningProfileView(bundleName: self.bundleName, session: session)) {
 //                EmptyView()
 //            }
-            NavigationLink(destination: FinalProfileView(bundleName: self.bundleName, session: session), tag: ScreeningSession.ScreeningSection.main, selection: $session.section) {
+            NavigationLink(destination: FinalProfileView(bundleName: self.bundleName, session: session), tag: SessionModel.ScreeningSection.main, selection: $session.section) {
                 EmptyView()
             }
         }
@@ -452,7 +452,7 @@ extension ScreeningProfileView{
 
 struct ScreeningProfileView_Previews: PreviewProvider {
     static var previews: some View {
-        ScreeningProfileView(bundleName: "modular", session: ScreeningSession())
+        ScreeningProfileView(bundleName: "modular", session: SessionModel())
             .onAppear {
                theme()
             }

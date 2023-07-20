@@ -10,7 +10,7 @@ import Charts
 
 
 struct ConfigureReportView: View {
-    @StateObject var session: ScreeningSession
+    @StateObject var session: SessionModel
     
     var body: some View {
         ZStack {
@@ -21,7 +21,7 @@ struct ConfigureReportView: View {
                         .bold()
                         .font(.custom("InriaSans-Regular", size: 48))
                     
-                   Worse3CategoriesView()
+                   WeakestCategoriesView(session: session)
                     
                     HStack(spacing: 40) {
                         
@@ -36,10 +36,13 @@ struct ConfigureReportView: View {
     }
 }
 
-struct Worse3CategoriesView: View {
+struct WeakestCategoriesView: View {
+    @StateObject var session: SessionModel
     @State var selectedTimeRange: String = "Past 3 months"
+    @State var selectedCategory: String = "Weakest Category"
     let timeRange = ["Past 3 months", "Past 6 months", "Past 1 year", "Past 3 years", "All"]
-    @State private var optOutWorse3Categories = false
+    let weakestCategories = ["Weakest Category", "Weakest Two Categories", "Weakest Three Categories"]
+    
     
     let chartData: [ChartAndGraphModel] = [
         .init(category: "Cat 1", categoryPercentage: 26, color: .green),
@@ -54,14 +57,32 @@ struct Worse3CategoriesView: View {
                 .frame(width: 717, height: 450)
             VStack {
                 HStack {
-                    Text("Worse 3 categories")
-                        .bold()
-                        .font(.custom("InriaSans-Regular", size: 35))
-                        .padding(.trailing, 250)
-                        .foregroundColor(optOutWorse3Categories ? .gray : .black)
-                       
-                    OptOutButtonViewModel(isChecked: $optOutWorse3Categories)
-                }.shadow(radius: 0)
+                    Menu {
+                        Picker("Weakest Categories", selection: $selectedCategory) {
+                            ForEach(weakestCategories, id: \.self) {
+                                Text("\($0)")
+                            }
+                        }
+                    } label: {
+                        HStack {
+                            Text(selectedCategory)
+                                .bold()
+                                .font(.custom("InriaSans-Bold", size: 18))
+                                .foregroundColor(.black)
+                                .padding()
+                            Spacer()
+                            Image(systemName: "chevron.down")
+                                .foregroundColor(.black)
+                                .padding(.trailing, 10)
+                        }
+                        .frame(width:280, height: 60)
+                        .background(Color.white).cornerRadius(10)
+                        .padding(.leading, 30)
+                    }.padding(.leading, 150)
+                    Spacer().frame(width: 85)
+                        OptOutButtonViewModel(isChecked: $session.report.weakestCategoriesIsOptedOut)
+                    
+                                 }.shadow(radius: 0)
                 Picker("Time range", selection: $selectedTimeRange) {
                     ForEach(timeRange, id: \.self) {
                         Text("\($0)")
@@ -71,7 +92,6 @@ struct Worse3CategoriesView: View {
                     .frame(width: 700)
                 Chart {
                     ForEach(chartData) { data in
-               
                         BarMark(
                             x: .value("Score", data.category),
                             y: .value("Category", data.categoryPercentage)
@@ -205,7 +225,7 @@ extension ConfigureReportView {
 
 struct ConfigureReportView_Previews: PreviewProvider {
     static var previews: some View {
-        let sesion = ScreeningSession()
+        let sesion = SessionModel()
         sesion.loadData(bundleName: "modular")
         return ConfigureReportView(session: sesion)
     }

@@ -10,7 +10,7 @@ import SwiftUI
 struct OptOutButtonViewModel: View {
     @Binding var isChecked: Bool
     var body: some View {
-        ScreeningCheckBoxView(isChecked: $isChecked)
+        CheckBoxViewModel(isChecked: $isChecked)
         Text("Opt-out")
             .font(.custom("InriaSans-Regular", size: 26))
     }

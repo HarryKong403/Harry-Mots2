@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct MenuView: View {
-    @StateObject var session: ScreeningSession
+    @StateObject var session: SessionModel
     var body: some View {
         VStack(spacing: 30) {
             Image("CompanyLogo")
@@ -25,7 +25,7 @@ struct MenuView: View {
                             .padding(.all, 5)
                     }
                 } else if option == .AttentionEmotion {
-                    NavigationLink(destination: AttentionEmotionView()) {
+                    NavigationLink(destination: AttentionEmotionView(session: session)) {
                         Text(option.title)
                             .font(.custom("InriaSans-Regular", size: 24))
                             .padding(.leading, 30)
@@ -63,7 +63,7 @@ struct MenuView: View {
 }
 
 struct ReportMenuView: View {
-    @StateObject var session: ScreeningSession
+    @StateObject var session: SessionModel
     @State private var searchText = ""
     @State private var isShowingTestScore = false
 
@@ -82,7 +82,7 @@ struct ReportMenuView: View {
 
 struct ReportMenuView_Previews: PreviewProvider {
     static var previews: some View {
-        let session = ScreeningSession();
+        let session = SessionModel();
         session.loadData(bundleName: "modular")
         return ReportMenuView(session: session)
     }

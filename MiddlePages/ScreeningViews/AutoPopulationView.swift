@@ -132,7 +132,7 @@ struct AutoPopulationView: View {
 extension AutoPopulationView {
     var worstThreeCategories: some View {
         HStack {
-            ScreeningCheckBoxView(isChecked: $worst3CategoriesIsChecked)
+          CheckBoxViewModel(isChecked: $worst3CategoriesIsChecked)
                 .padding(.leading, 30)
             Text("Worst 3 categories")
                 .font(labelFont)
@@ -144,7 +144,7 @@ extension AutoPopulationView {
                 }
             Spacer().frame(maxWidth: 70)
             
-            ScreeningCheckBoxView(isChecked: $worst3CategoriesOrderIsChecked)
+          CheckBoxViewModel(isChecked: $worst3CategoriesOrderIsChecked)
             Text("Worst 3 categories order")
                 .font(labelFont)
                 .onTapGesture {
@@ -157,7 +157,7 @@ extension AutoPopulationView {
 extension AutoPopulationView {
     var worstCategories: some View {
         HStack {
-            ScreeningCheckBoxView(isChecked: $worstCategoriesIsChecked)
+          CheckBoxViewModel(isChecked: $worstCategoriesIsChecked)
                 .padding(.leading, 30)
             Text("Worst categories")
                 .font(labelFont)
@@ -168,7 +168,7 @@ extension AutoPopulationView {
             
             Spacer().frame(maxWidth: 70, minHeight: 10)
             
-            ScreeningCheckBoxView(isChecked: $ageRangeIsChecked)
+          CheckBoxViewModel(isChecked: $ageRangeIsChecked)
             Text("Age range:")
                 .font(labelFont)
                 .onTapGesture {
@@ -213,7 +213,7 @@ extension AutoPopulationView {
         VStack {
             HStack {
                 HStack {
-                    ScreeningCheckBoxView(isChecked: $locationIsChecked)
+                  CheckBoxViewModel(isChecked: $locationIsChecked)
                         .padding(.leading, 30)
                     Text("Location")
                         .font(labelFont)
@@ -225,7 +225,7 @@ extension AutoPopulationView {
                 }
                 Spacer().frame(maxWidth: 179, minHeight: 10)
                 
-                ScreeningCheckBoxView(isChecked: $previousReportIsChecked)
+              CheckBoxViewModel(isChecked: $previousReportIsChecked)
                 Text("Previous Report")
                     .font(labelFont)
                     .onTapGesture {
@@ -241,7 +241,7 @@ extension AutoPopulationView {
                             Picker("", selection: $country) {
                                 Text("Select")
                                     .tag("")
-                                ForEach(ScreeningLocation.countries.sorted { $0 < $1 }, id: \.self) { country in
+                                ForEach(LocationViewModel.countries.sorted { $0 < $1 }, id: \.self) { country in
                                     Text(country)
                                         .tag(country)
                                 }
@@ -253,21 +253,21 @@ extension AutoPopulationView {
                             Group {
                                 if country == "Canada" {
                                     Picker("", selection: $selectedState) {
-                                        ForEach(ScreeningLocation.CANProvinces.entries, id: \.self) { state in
+                                        ForEach(LocationViewModel.CANProvinces.entries, id: \.self) { state in
                                             Text(state.rawValue)
                                                 .tag(state.rawValue)
                                         }
                                     }.tint(.black)
                                 } else if country == "United Kingdom" {
                                     Picker("", selection: $selectedState) {
-                                        ForEach(ScreeningLocation.UKProvinces.entries, id: \.self) { state in
+                                        ForEach(LocationViewModel.UKProvinces.entries, id: \.self) { state in
                                             Text(state.rawValue)
                                                 .tag(state.rawValue)
                                         }
                                     }.tint(.black)
                                 } else if country == "United States" {
                                     Picker("", selection: $selectedState) {
-                                        ForEach(ScreeningLocation.USStates.entries, id: \.self) { state in
+                                        ForEach(LocationViewModel.USStates.entries, id: \.self) { state in
                                             Text(state.rawValue)
                                                 .tag(state.rawValue)
                                         }
@@ -293,7 +293,7 @@ extension AutoPopulationView {
 extension AutoPopulationView {
     var screeningName: some View {
         HStack {
-            ScreeningCheckBoxView(isChecked: $screeningNameIsChecked)
+          CheckBoxViewModel(isChecked: $screeningNameIsChecked)
                 .padding(.leading, 30)
             VStack {
                 Menu {
@@ -323,7 +323,7 @@ extension AutoPopulationView {
         
             Spacer().frame(maxWidth: 55, minHeight: 10)
             
-            ScreeningCheckBoxView(isChecked: $totalScoreIsChecked)
+          CheckBoxViewModel(isChecked: $totalScoreIsChecked)
             Text("Total Score:")
                 .font(labelFont)
                 .frame(minWidth: 100)
@@ -366,7 +366,7 @@ extension AutoPopulationView {
 extension AutoPopulationView {
     var assessment: some View {
         HStack {
-            ScreeningCheckBoxView(isChecked: $assessmentNameIsChecked)
+          CheckBoxViewModel(isChecked: $assessmentNameIsChecked)
                 .padding(.leading, 30)
             Menu {
                 ForEach(assessments, id: \.self) { assessment in
@@ -392,7 +392,7 @@ extension AutoPopulationView {
             
             Spacer().frame(maxWidth: 55, minHeight: 10)
             
-            ScreeningCheckBoxView(isChecked: $interventionIsChecked)
+          CheckBoxViewModel(isChecked: $interventionIsChecked)
             Menu {
                 ForEach(interventions, id: \.self) { intervention in
                     Button(action: {

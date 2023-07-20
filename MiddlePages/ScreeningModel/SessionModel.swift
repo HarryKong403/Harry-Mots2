@@ -83,6 +83,8 @@ struct ScreeningReport: Identifiable, Hashable {
     var riskSummaryTextIsSaved = false
     var riskSummaryText = ""
     
+    var weakestCategoriesIsOptedOut = false
+    
     var id: String {
         databaseID
     }
@@ -294,7 +296,7 @@ struct ChartAndGraphModel: Identifiable {
 
 
 
-class ScreeningSession: ObservableObject {
+class SessionModel: ObservableObject {
     enum ScreeningSection: Int, Hashable {
         case meta
         case main
@@ -370,7 +372,7 @@ class ScreeningSession: ObservableObject {
     
     //goes to next question OR goes to finished if no more exist
     func nextQuestion() {
-        if (self.questionIndex < self.model.questions.count - 1) {
+        if (self.questionIndex < self.model.questions.count - 85) {
             self.questionIndex += 1
         } else {
             self.section = .finished;

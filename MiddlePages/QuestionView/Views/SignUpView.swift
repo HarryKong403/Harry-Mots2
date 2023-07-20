@@ -133,7 +133,7 @@ struct SignUpView: View {
                             Picker("", selection: $country) {
                                 Text("Select")
                                     .tag("")
-                                ForEach(ScreeningLocation.countries.sorted { $0 < $1 }, id: \.self) { country in
+                                ForEach(LocationViewModel.countries.sorted { $0 < $1 }, id: \.self) { country in
                                     Text(country)
                                         .tag(country)
                                 }
@@ -157,21 +157,21 @@ struct SignUpView: View {
                             Group {
                                 if country == "Canada" {
                                     Picker("", selection: $selectedState) {
-                                        ForEach(ScreeningLocation.CANProvinces.entries, id: \.self) { state in
+                                        ForEach(LocationViewModel.CANProvinces.entries, id: \.self) { state in
                                             Text(state.rawValue)
                                                 .tag(state.rawValue)
                                         }
                                     }
                                 } else if country == "United Kingdom" {
                                     Picker("", selection: $selectedState) {
-                                        ForEach(ScreeningLocation.UKProvinces.entries, id: \.self) { state in
+                                        ForEach(LocationViewModel.UKProvinces.entries, id: \.self) { state in
                                             Text(state.rawValue)
                                                 .tag(state.rawValue)
                                         }
                                     }
                                 } else if country == "United States" {
                                     Picker("", selection: $selectedState) {
-                                        ForEach(ScreeningLocation.USStates.entries, id: \.self) { state in
+                                        ForEach(LocationViewModel.USStates.entries, id: \.self) { state in
                                             Text(state.rawValue)
                                                 .tag(state.rawValue)
                                         }
