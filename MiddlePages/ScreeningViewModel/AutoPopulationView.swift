@@ -74,7 +74,7 @@ struct AutoPopulationView: View {
             assessment
     
         }.padding(.vertical)
-         .background(Color("ui-background"))
+         .background(Color("ui-control"))
     }
     func screeningNameSelection(of screeningName: String) {
         if screeningName == "All" {

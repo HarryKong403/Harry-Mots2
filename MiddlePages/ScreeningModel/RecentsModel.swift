@@ -20,6 +20,6 @@ struct RecentsModel: View {
 
     var body: some View {
         MetaView(bundleName: bundleName, session: session)
-            .background(Color.background.ignoresSafeArea())
+            .background(Color.gradientBackground.ignoresSafeArea())
     }
 }

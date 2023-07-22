@@ -26,10 +26,8 @@ struct HomePage: View {
 
         } else {
             ZStack {
-                LinearGradient(gradient: Gradient(colors:
-                               [Color("ui-control"), Color("ui-background")]),
-                               startPoint: .topLeading,
-                               endPoint: .bottomTrailing).ignoresSafeArea() 
+                Color.gradientBackground
+                .ignoresSafeArea()
                 VStack {
                     Text("OT Screener II")
                         .font(.inriaBold)

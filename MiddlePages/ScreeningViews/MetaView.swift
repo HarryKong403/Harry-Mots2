@@ -1,5 +1,5 @@
 //
-//  MetaView.swift
+//  ScreeningMetaView.swift
 //  MiddlePages
 //
 //  Created by Manu Bhat on 11/20/22.
@@ -28,7 +28,7 @@ struct MetaView: View {
             
             Text("TRIAL SETUP")
                 .font(.inriaBold)
-                .foregroundColor(Color("AccentColor"))
+                // .foregroundColor(Color("AccentColor"))
                 .frame(maxWidth: .infinity)
                 .padding(.top, 30)
             
@@ -44,7 +44,7 @@ struct MetaView: View {
             
             continueButton
         }
-        .background(Color.background.ignoresSafeArea())
+        .background(Color.gradientBackground.ignoresSafeArea())
     }
     
     var body: some View {
@@ -172,7 +172,7 @@ extension MetaView{
         NavigationLink(destination: ScreeningProfileView(bundleName: self.bundleName, session: session)) {
             Text("Continue")
         }
-            .listRowBackground(Color.background)
+            .listRowBackground(Color.gradientBackground)
             .padding()
             .background(Color("AccentColor"))
             .foregroundColor(.white)

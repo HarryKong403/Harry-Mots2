@@ -40,7 +40,7 @@ struct MiddlePagesApp: App {
         WindowGroup {
                 HomePage()
                     .environment(\.managedObjectContext, dataController.container.viewContext)
-                    .background(Color.background.ignoresSafeArea())
+                    .background(Color.gradientBackground.ignoresSafeArea())
                     .onAppear {
                         theme()
                     }

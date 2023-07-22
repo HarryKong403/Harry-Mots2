@@ -22,24 +22,26 @@ struct SubjectiveView: View {
 
     var body: some View {
         ZStack {
-            Color.background.ignoresSafeArea()
+            Color.gradientBackground.ignoresSafeArea()
             ScrollView {
+                VStack {
+                    Text("Specialist's Evaluation")
+                        .font(.inriaBold)
+                        .padding()
                     VStack {
-                        Text("Specialist's Evaluation")
+//                        Text("Compared to other children this age, how would you rate this child for the bellow categories?")
+                        Text(" Complete the following sections to populate your reports subjective analysis section")
+                            .font(.inria)
                             .bold()
-                            .font(.custom("InriaSans-Regular", size: 36))
-                            .padding()
-                        VStack {
-                            Text("Compared to other children this age, how would you rate this child for the bellow categories?")
-                                .font(.custom("InriaSans-Regular", size: 30))
-                                .multilineTextAlignment(.center)
-                                .frame(width: 600, alignment: .center)
+                            .foregroundColor(Color.gray)
+                            .multilineTextAlignment(.center)
+                            .frame(width: 650)
+                    }
+                    VStack {
+                        ForEach($session.report.subjectiveAssessment.questions, id: \.title) { question in
+                            self.slider(for: question)
                         }
-                        VStack {
-                            ForEach($session.report.subjectiveAssessment.questions, id: \.title) { question in
-                                self.slider(for: question)
-                            }
-                        }.padding(10)
+                    }.padding(10)
                         Text("Please move the slider button right or left on a 10-graded scale to rate the child's overall development based on your own experience and understanding.")
                             .font(.custom("InriaSans-Regular", size: 24))
                             .lineLimit(4)

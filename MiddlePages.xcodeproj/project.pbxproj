@@ -62,6 +62,7 @@
 		B47244012957D54D0074379F /* TextFieldsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B47244002957D54D0074379F /* TextFieldsView.swift */; };
 		E06924902A5DD8D000E4C968 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E069248F2A5DD8D000E4C968 /* ProfileView.swift */; };
 		E06924922A5E023E00E4C968 /* FinalProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E06924912A5E023E00E4C968 /* FinalProfileView.swift */; };
+		E08F55F62A6C752D00F128B4 /* backgroundGradient.swift in Sources */ = {isa = PBXBuildFile; fileRef = E08F55F52A6C752D00F128B4 /* backgroundGradient.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -121,6 +122,7 @@
 		B47244002957D54D0074379F /* TextFieldsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldsView.swift; sourceTree = "<group>"; };
 		E069248F2A5DD8D000E4C968 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		E06924912A5E023E00E4C968 /* FinalProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinalProfileView.swift; sourceTree = "<group>"; };
+		E08F55F52A6C752D00F128B4 /* backgroundGradient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = backgroundGradient.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -155,7 +157,6 @@
 			children = (
 				B43195012977ACC7009587C4 /* AdvancedView.swift */,
 				61F0CA032A43F221007DF81F /* AttentionEmotionView.swift */,
-				61F0C9FD2A43F161007DF81F /* AutoPopulationView.swift */,
 				61E995E12A4773E9006F2CBD /* BasicInfoView.swift */,
 				61F0C9FF2A43F174007DF81F /* ChildMoodAndShirtColorView.swift */,
 				B4294C162925D3EA00706D86 /* CompletionView.swift */,
@@ -235,6 +236,7 @@
 				61F0CA002A43F174007DF81F /* CheckBoxViewModel.swift */,
 				B4294C182925D3FE00706D86 /* ViewHelpers.swift */,
 				98C59F6C2A699C0300DB34A5 /* OptOutButtonViewModel.swift */,
+				61F0C9FD2A43F161007DF81F /* AutoPopulationView.swift */,
 			);
 			path = ScreeningViewModel;
 			sourceTree = "<group>";
@@ -251,6 +253,7 @@
 		B46A2DB629806AC500BBA610 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				E08F55F52A6C752D00F128B4 /* backgroundGradient.swift */,
 				B46A2DB729806B8C00BBA610 /* Fonts */,
 				3A7A88D32703FAB00001161E /* Assets.xcassets */,
 				3A7A88D52703FAB00001161E /* Preview Content */,
@@ -441,6 +444,7 @@
 				61F0C9FE2A43F161007DF81F /* AutoPopulationView.swift in Sources */,
 				B47243FB2957D4910074379F /* PresetsView.swift in Sources */,
 				B4294C132925CEA600706D86 /* SessionModel.swift in Sources */,
+				E08F55F62A6C752D00F128B4 /* backgroundGradient.swift in Sources */,
 				B47243FD2957D4960074379F /* LoginView.swift in Sources */,
 				B47243F92957D4840074379F /* StatisticsReportView.swift in Sources */,
 				10E6C1CE28C8405D00BD46FB /* TutorialView.swift in Sources */,

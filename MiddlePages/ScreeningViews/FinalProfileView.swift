@@ -1,5 +1,5 @@
-//
-//  FinalProfileView.swift
+
+//  FinalScreeningProfileView.swift
 //  MiddlePages
 //
 //  Created by yasmin aref on 7/11/23.
@@ -46,9 +46,12 @@ struct FinalProfileView: View {
               
             Text("SCREENING ENVIROMENT")
                 .font(.inriaBold)
-                .foregroundColor(Color("AccentColor"))
+//                .foregroundColor(Color.black)
+//                .foregroundColor(Color("AccentColor"))
                 .frame(maxWidth: .infinity)
                 .padding(.top, 30)
+            
+            indicatesRequiredField
             
             Form {
                 
@@ -84,7 +87,7 @@ struct FinalProfileView: View {
                 EmptyView()
             }
         }
-        .background(Color.background.ignoresSafeArea())
+        .background(Color.gradientBackground.ignoresSafeArea())
         .onAppear {
             self.session.section = .meta;
         }
@@ -166,7 +169,6 @@ extension FinalProfileView{
                     .foregroundColor(.green)
                     .font(.inriaSmall)
                     .bold()
-
                 LinearGradient(colors: [.green, .green], startPoint: .leading, endPoint: .trailing)
                     .frame(width: 200,height: 10)
                     .cornerRadius(20)
@@ -382,7 +384,7 @@ extension FinalProfileView{
         Button("Start Session") {
             formValidate()
         }
-        .listRowBackground(Color.background)
+        .listRowBackground(Color.clear)
         .padding()
         .background(Color("AccentColor"))
         .foregroundColor(.white)

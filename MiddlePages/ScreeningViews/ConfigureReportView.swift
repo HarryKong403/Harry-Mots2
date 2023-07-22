@@ -14,13 +14,13 @@ struct ConfigureReportView: View {
     
     var body: some View {
         ZStack {
-            Color.background.ignoresSafeArea()
+            Color.gradientBackground.ignoresSafeArea()
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 40) {
                     Text("Configure Report")
                         .bold()
                         .font(.custom("InriaSans-Regular", size: 48))
-                    
+                        .padding(.top, 50)
                    WeakestCategoriesView(session: session)
                     
                     HStack(spacing: 40) {

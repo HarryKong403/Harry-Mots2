@@ -1,4 +1,4 @@
-//
+
 //  ScreeningProfileView.swift
 //  MiddlePages
 //
@@ -45,7 +45,7 @@ struct ScreeningProfileView: View {
            
                 Text("CREATE PROFILE")
                 .font(.inriaBold)
-                .foregroundColor(Color("AccentColor"))
+               // .foregroundColor(Color("AccentColor"))
                 .frame(maxWidth: .infinity)
                 .padding(.top, 30)
             
@@ -77,19 +77,16 @@ struct ScreeningProfileView: View {
                     }
                 }
             }
-//            NavigationLink(destination: FinalScreeningProfileView(bundleName: self.bundleName, session: session)) {
-//                EmptyView()
-//            }
+            
             NavigationLink(destination: FinalProfileView(bundleName: self.bundleName, session: session), tag: SessionModel.ScreeningSection.main, selection: $session.section) {
-                EmptyView()
-            }
-        }
-        .background(Color.background.ignoresSafeArea())
-        .onAppear {
-            self.session.section = .meta;
-        }
-    }
-    
+                            EmptyView()
+                        }
+                    }
+                    .background(Color.gradientBackground.ignoresSafeArea())
+                    .onAppear {
+                        self.session.section = .meta;
+                    }
+                }
     
     func buttonValidate() {
         var formCheckCounter = 0
@@ -433,7 +430,7 @@ extension ScreeningProfileView{
         Button("Continue") {
             formValidate()
         }
-        .listRowBackground(Color.background)
+        .listRowBackground(Color.clear)
         .padding()
         .background(Color("AccentColor"))
         .foregroundColor(.white)
@@ -459,4 +456,3 @@ struct ScreeningProfileView_Previews: PreviewProvider {
     }
 
     }
-
