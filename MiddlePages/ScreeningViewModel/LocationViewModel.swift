@@ -1,5 +1,5 @@
 //
-//  ScreeningLocation.swift
+//  LocationViewModel.swift
 //  MiddlePages
 //
 //  Created by Nathaniel Law on 5/17/23.
@@ -8,7 +8,7 @@
 import Foundation
 import SwiftUI
 
-struct ScreeningLocation {
+struct LocationViewModel {
     
     static let countries: [String] = NSLocale.isoCountryCodes.map { (code:String) -> String in
         let id = NSLocale.localeIdentifier(fromComponents: [NSLocale.Key.countryCode.rawValue: code])

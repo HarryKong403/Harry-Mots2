@@ -32,11 +32,8 @@ struct ScreeningRecents: View {
 
     var content: some View {
         GeometryReader { geometry in
-           LinearGradient(gradient: Gradient(colors:
-                           [Color("ui-control"), Color("ui-background")]),
-                           startPoint: .topLeading,
-                           endPoint: .bottomTrailing).ignoresSafeArea()
-       //     Color.background.ignoresSafeArea()
+            Color.gradientBackground
+            .ignoresSafeArea()
             VStack {
                 HStack{
                     
@@ -73,7 +70,7 @@ struct ScreeningRecents: View {
                     }
                 }
                 
-                NavigationLink(destination: ScreeningView(bundleName: "modular", showingScreening: $showScreenings, masterReports: $reports), isActive: self.$isActive) {
+                NavigationLink(destination: RecentsModel(bundleName: "modular", showingScreening: $showScreenings, masterReports: $reports), isActive: self.$isActive) {
                     EmptyView()
                 }
                 .isDetailLink(false)
@@ -111,7 +108,6 @@ struct ScreeningRecents: View {
                             .cornerRadius(30)
                             .padding(.horizontal)
                     }
-                    .padding(.trailing, 50)
                 }
                 .frame(width: geometry.size.width, alignment: .bottom)
 
@@ -296,6 +292,27 @@ extension ScreeningRecents{
         }
     }
 }
+
+extension ScreeningRecents{
+    var newSession: some View{
+        Button {
+            self.isActive.toggle()
+        } label: {
+            Text("New Session")
+                .padding()
+                .font(.inria)
+                .fontWeight(.bold)
+                .frame(maxWidth: 250)
+                .background(Color("ui-complement"))
+                .foregroundColor(.white)
+                .cornerRadius(30)
+                .padding(.horizontal)
+        }
+        .padding(.trailing, 50)
+    }
+    
+    }
+
 
 struct ScreeningRecents_Previews: PreviewProvider {
     static var previews: some View {

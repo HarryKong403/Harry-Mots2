@@ -11,7 +11,7 @@ import Charts
 
 struct FinalReportPreviewView: View {
     @Environment(\.presentationMode) var presentationMode
-    @StateObject var session: ScreeningSession
+    @StateObject var session: SessionModel
     
     @State private var technologyDetailsText = ""
     
@@ -60,9 +60,11 @@ struct FinalReportPreviewView: View {
                     
                     diagrams
                     
-                    Worse3CategoriesView()
-                        .disabled(true)
-                        .padding()
+                    if !session.report.weakestCategoriesIsOptedOut {
+                        WeakestCategoriesView(session: session)
+                            .disabled(true)
+                            .padding()
+                    }
                     
                     HStack(spacing: 35) {
                         QuestionsNotAnswered()
@@ -108,7 +110,7 @@ extension FinalReportPreviewView {
                     .padding(.trailing)
                 ForEach(diagramTypes, id: \.self) { diagram in
                     if let isChecked = diagramStates[diagram] {
-                        ScreeningCheckBoxView(isChecked: isChecked)
+                      CheckBoxViewModel(isChecked: isChecked)
                         
                         Text(diagram)
                             .font(.custom("InriaSans-Regular", size: 22))
@@ -124,11 +126,11 @@ extension FinalReportPreviewView {
                 Text("Categories: ")
                     .font(.custom("InriaSans-Bold", size: 28))
                     .padding(.trailing)
-                ScreeningCheckBoxView(isChecked: $allCategoriesIsChecked)
+              CheckBoxViewModel(isChecked: $allCategoriesIsChecked)
                 Text("All")
                     .font(.custom("InriaSans-Regular", size: 22))
                     .padding(.trailing)
-                ScreeningCheckBoxView(isChecked: $worseThreeIsChecked)
+              CheckBoxViewModel(isChecked: $worseThreeIsChecked)
                 Text("Worse Three")
                     .font(.custom("InriaSans-Regular", size: 22))
                 
@@ -146,43 +148,55 @@ extension FinalReportPreviewView {
             Text("Final Report ")
                 .font(.custom("InriaSans-bold", size: 46))
                 .padding(.bottom, 40)
-            Spacer()
-            HStack(spacing: 40) {
-                VStack(spacing: 30) {
-                    Circle()
-                        .fill(Color("ui-commentBackground"))
-                        .frame(width: 200)
-                        .overlay(
-                            Image(systemName: "photo")
-                                .resizable()
-                                .scaledToFit()
-                                .frame(width: 70)
-                        )
-                    Text("Myelin")
-                        .font(.custom("InriaSans-bold", size: 36))
-                }
-                
+          
+                Circle()
+                    .fill(Color("ui-commentBackground"))
+                    .frame(width: 100)
+                    .overlay(
+                        Image(systemName: "photo")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 70)
+                    )
+                Text("Myelin")
+                    .font(.custom("InriaSans-bold", size: 36))
+        
+           
+            HStack(spacing: 250) {
                 VStack(alignment: .leading) {
                     Text("Date of Birth")
                         .font(.custom("InriaSans-bold", size: 26))
                     Rectangle()
                         .fill(Color("ui-commentBackground"))
                         .cornerRadius(10)
-                        .frame(maxWidth: 200, maxHeight: 30)
+                        .frame(maxWidth: 200, minHeight: 30)
                     
                     Text("Age")
                         .font(.custom("InriaSans-bold", size: 26))
                     Rectangle()
                         .fill(Color("ui-commentBackground"))
                         .cornerRadius(10)
-                        .frame(maxWidth: 200, maxHeight: 30)
+                        .frame(maxWidth: 200, minHeight: 30)
+                    Text("State/Province")
+                        .font(.custom("InriaSans-bold", size: 26))
+                    Rectangle()
+                        .fill(Color("ui-commentBackground"))
+                        .cornerRadius(10)
+                        .frame(maxWidth: 200, minHeight: 30)
                     
                     Text("Parent/Guardian1")
                         .font(.custom("InriaSans-bold", size: 26))
                     Rectangle()
                         .fill(Color("ui-commentBackground"))
                         .cornerRadius(10)
-                        .frame(maxWidth: 200, maxHeight: 30)
+                        .frame(maxWidth: 200, minHeight: 30)
+                    
+                    Text("Grade")
+                        .font(.custom("InriaSans-bold", size: 26))
+                    Rectangle()
+                        .fill(Color("ui-commentBackground"))
+                        .cornerRadius(10)
+                        .frame(maxWidth: 200, minHeight: 30)
                 }
                 
                 VStack(alignment: .leading) {
@@ -192,23 +206,29 @@ extension FinalReportPreviewView {
                     Rectangle()
                         .fill(Color("ui-commentBackground"))
                         .cornerRadius(10)
-                        .frame(maxWidth: 200, maxHeight: 30)
+                        .frame(maxWidth: 200, minHeight: 30)
                     
-                    Text("Buildings/Room")
+                    Text("Location")
                         .font(.custom("InriaSans-bold", size: 26))
                     Rectangle()
                         .fill(Color("ui-commentBackground"))
                         .cornerRadius(10)
-                        .frame(maxWidth: 200, maxHeight: 30)
+                        .frame(maxWidth: 200, minHeight: 30)
+                    Text("City")
+                        .font(.custom("InriaSans-bold", size: 26))
+                    Rectangle()
+                        .fill(Color("ui-commentBackground"))
+                        .cornerRadius(10)
+                        .frame(maxWidth: 200, minHeight: 30)
                     Text("Parent/Guardian2")
                         .font(.custom("InriaSans-bold", size: 26))
                     Rectangle()
                         .fill(Color("ui-commentBackground"))
                         .cornerRadius(10)
-                        .frame(maxWidth: 200, maxHeight: 30)
+                        .frame(maxWidth: 200, minHeight: 30)
                     
                 }
-            }
+            }.padding(.vertical)
         }
     }
 }
@@ -429,50 +449,13 @@ struct FinalReportPreviewView_Previews: PreviewProvider {
     }
     
     static func previewForDevice(_ device: String) -> some View {
-        let session = ScreeningSession()
+        let session = SessionModel()
         session.loadData(bundleName: "modular")
-   
+        
         
         return FinalReportPreviewView(session: session)
             .previewDevice(PreviewDevice(rawValue: device))
             .previewDisplayName(device)
     }
+    
 }
-
-
-//HStack {
-//    Spacer()
-//    VStack {
-//        Image(systemName: "icloud.and.arrow.up.fill")
-//            .resizable()
-//            .scaledToFit()
-//            .frame(width: 30)
-//        Text("Upload to Server")
-//            .font(.custom("InriaSans-Bold", size: 18))
-//    }.onTapGesture {
-//        //Implement functionality
-//    }
-//    Spacer()
-//    VStack {
-//        Image(systemName: "icloud.and.arrow.down.fill")
-//            .resizable()
-//            .scaledToFit()
-//            .frame(width: 30)
-//        Text("Download")
-//            .font(.custom("InriaSans-Bold", size: 18))
-//    }.onTapGesture {
-//        //Implement functionality
-//    }
-//    Spacer()
-//    VStack {
-//        Image(systemName: "envelope.fill")
-//            .resizable()
-//            .scaledToFit()
-//            .frame(width: 30)
-//        Text("Email")
-//            .font(.custom("InriaSans-Bold", size: 18))
-//    }.onTapGesture {
-//        //Implement functionality
-//    }
-//    Spacer()
-//}.padding()

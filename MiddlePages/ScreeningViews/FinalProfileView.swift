@@ -1,5 +1,5 @@
-//
-//  FinalProfileView.swift
+
+//  FinalScreeningProfileView.swift
 //  MiddlePages
 //
 //  Created by yasmin aref on 7/11/23.
@@ -9,7 +9,7 @@ import SwiftUI
 
 struct FinalProfileView: View {
     let bundleName: String
-    @StateObject var session: ScreeningSession
+    @StateObject var session: SessionModel
     
     @State private var ageFormat = false
     @State private var birthdayFormat = false
@@ -46,9 +46,12 @@ struct FinalProfileView: View {
               
             Text("SCREENING ENVIROMENT")
                 .font(.inriaBold)
-                .foregroundColor(Color("AccentColor"))
+//                .foregroundColor(Color.black)
+//                .foregroundColor(Color("AccentColor"))
                 .frame(maxWidth: .infinity)
                 .padding(.top, 30)
+            
+            indicatesRequiredField
             
             Form {
                 
@@ -80,11 +83,11 @@ struct FinalProfileView: View {
                 }
             }
             
-            NavigationLink(destination: QuestionView(session: session), tag: ScreeningSession.ScreeningSection.main, selection: $session.section) {
+            NavigationLink(destination: QuestionView(session: session), tag: SessionModel.ScreeningSection.main, selection: $session.section) {
                 EmptyView()
             }
         }
-        .background(Color.background.ignoresSafeArea())
+        .background(Color.gradientBackground.ignoresSafeArea())
         .onAppear {
             self.session.section = .meta;
         }
@@ -166,7 +169,6 @@ extension FinalProfileView{
                     .foregroundColor(.green)
                     .font(.inriaSmall)
                     .bold()
-
                 LinearGradient(colors: [.green, .green], startPoint: .leading, endPoint: .trailing)
                     .frame(width: 200,height: 10)
                     .cornerRadius(20)
@@ -321,7 +323,7 @@ extension FinalProfileView{
                     Picker("", selection: $session.profile.screeningLocationCountry) {
                         Text("Select")
                             .tag("")
-                        ForEach(ScreeningLocation.countries.sorted { $0 < $1 }, id: \.self) { country in
+                        ForEach(LocationViewModel.countries.sorted { $0 < $1 }, id: \.self) { country in
                             Text(country)
                         }
                     }
@@ -337,17 +339,17 @@ extension FinalProfileView{
                 
                 Picker("State/Province/Prefecture", selection: $session.profile.screeningLocationState) {
                     if session.profile.screeningLocationCountry == "Canada" {
-                        ForEach(ScreeningLocation.CANProvinces.entries, id: \.self) { state in
+                        ForEach(LocationViewModel.CANProvinces.entries, id: \.self) { state in
                             Text(state.rawValue)
                                 .tag(state.rawValue)
                         }
                     } else if session.profile.screeningLocationCountry == "United Kingdom" {
-                        ForEach(ScreeningLocation.UKProvinces.entries, id: \.self) { state in
+                        ForEach(LocationViewModel.UKProvinces.entries, id: \.self) { state in
                             Text(state.rawValue)
                                 .tag(state.rawValue)
                         }
                     } else if session.profile.screeningLocationCountry == "United States" {
-                        ForEach(ScreeningLocation.USStates.entries, id: \.self) { state in
+                        ForEach(LocationViewModel.USStates.entries, id: \.self) { state in
                             Text(state.rawValue)
                                 .tag(state.rawValue)
                         }
@@ -382,7 +384,7 @@ extension FinalProfileView{
         Button("Start Session") {
             formValidate()
         }
-        .listRowBackground(Color.background)
+        .listRowBackground(Color.clear)
         .padding()
         .background(Color("AccentColor"))
         .foregroundColor(.white)
@@ -400,7 +402,7 @@ extension FinalProfileView{
 }
 struct FinalProfileView_Previews: PreviewProvider {
     static var previews: some View {
-        FinalProfileView(bundleName: "modular", session: ScreeningSession())
+        FinalProfileView(bundleName: "modular", session: SessionModel())
             .onAppear {
                 theme()
             }

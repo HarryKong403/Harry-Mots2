@@ -14,12 +14,13 @@ extension Form {
         }
         .navigationTitle(title)
         .font(.inria)
-        .background(Color.background.ignoresSafeArea())
+        .background(Color.gradientBackground.ignoresSafeArea())
     }
 }
 
 extension Button {
     func theme() -> some View {
-        self.background(Color.control.ignoresSafeArea().padding())
+        self.background(Color.gradientBackground.ignoresSafeArea().padding())
+       // self.background(Color.control.ignoresSafeArea().padding())
     }
 }

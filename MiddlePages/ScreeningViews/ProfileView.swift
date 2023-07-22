@@ -1,4 +1,4 @@
-//
+
 //  ScreeningProfileView.swift
 //  MiddlePages
 //
@@ -9,7 +9,7 @@ import SwiftUI
 
 struct ScreeningProfileView: View {
     let bundleName: String
-    @StateObject var session: ScreeningSession
+    @StateObject var session: SessionModel
     
     @State private var ageFormat = false
     @State private var birthdayFormat = false
@@ -45,7 +45,7 @@ struct ScreeningProfileView: View {
            
                 Text("CREATE PROFILE")
                 .font(.inriaBold)
-                .foregroundColor(Color("AccentColor"))
+               // .foregroundColor(Color("AccentColor"))
                 .frame(maxWidth: .infinity)
                 .padding(.top, 30)
             
@@ -77,19 +77,16 @@ struct ScreeningProfileView: View {
                     }
                 }
             }
-//            NavigationLink(destination: FinalScreeningProfileView(bundleName: self.bundleName, session: session)) {
-//                EmptyView()
-//            }
-            NavigationLink(destination: FinalProfileView(bundleName: self.bundleName, session: session), tag: ScreeningSession.ScreeningSection.main, selection: $session.section) {
-                EmptyView()
-            }
-        }
-        .background(Color.background.ignoresSafeArea())
-        .onAppear {
-            self.session.section = .meta;
-        }
-    }
-    
+            
+            NavigationLink(destination: FinalProfileView(bundleName: self.bundleName, session: session), tag: SessionModel.ScreeningSection.main, selection: $session.section) {
+                            EmptyView()
+                        }
+                    }
+                    .background(Color.gradientBackground.ignoresSafeArea())
+                    .onAppear {
+                        self.session.section = .meta;
+                    }
+                }
     
     func buttonValidate() {
         var formCheckCounter = 0
@@ -433,7 +430,7 @@ extension ScreeningProfileView{
         Button("Continue") {
             formValidate()
         }
-        .listRowBackground(Color.background)
+        .listRowBackground(Color.clear)
         .padding()
         .background(Color("AccentColor"))
         .foregroundColor(.white)
@@ -452,11 +449,10 @@ extension ScreeningProfileView{
 
 struct ScreeningProfileView_Previews: PreviewProvider {
     static var previews: some View {
-        ScreeningProfileView(bundleName: "modular", session: ScreeningSession())
+        ScreeningProfileView(bundleName: "modular", session: SessionModel())
             .onAppear {
                theme()
             }
     }
 
     }
-

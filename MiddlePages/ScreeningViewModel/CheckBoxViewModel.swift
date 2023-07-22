@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct ScreeningCheckBoxView: View {
+struct CheckBoxViewModel: View {
         @Binding var isChecked: Bool
 
         var body: some View {
@@ -24,11 +24,11 @@ struct ScreeningCheckBoxView: View {
     }
 
 
-struct AutoPopulaCheckBoxView_Previews: PreviewProvider {
+struct CheckBoxViewModel_Previews: PreviewProvider {
     struct temp: View {
         @State var checked: Bool = true
         var body: some View {
-            ScreeningCheckBoxView(isChecked: $checked)
+            CheckBoxViewModel(isChecked: $checked)
         }
     }
     static var previews: some View {

@@ -36,7 +36,6 @@ struct  ChildMoodAndShirtColorView: View {
                                 Text("\($0)")
                             }
                         }
-                        
                     } label: {
                         HStack {
                             Text(selectedMood)

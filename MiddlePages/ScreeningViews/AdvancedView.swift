@@ -11,7 +11,7 @@ import SwiftUI
 //add functionality to send the report to different places...
 struct AdvancedViewView: View {
    
-    @StateObject var session: ScreeningSession
+    @StateObject var session: SessionModel
     
     
     private var report: ScreeningReport {
@@ -133,7 +133,7 @@ struct AdvancedViewView: View {
 
 struct AdvancedViewView_Previews: PreviewProvider {
     static var previews: some View {
-        let session = ScreeningSession();
+        let session = SessionModel();
         session.loadData(bundleName: "modular")
         return AdvancedViewView(session: session)
     }
