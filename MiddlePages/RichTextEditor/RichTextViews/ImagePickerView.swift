@@ -1,0 +1,48 @@
+//
+//  ImagePickerView.swift
+//  MiddlePages
+//
+//  Created by Nathaniel Law on 7/20/23.
+//
+
+import PhotosUI
+import SwiftUI
+
+struct ImagePickerView: View {
+    @State private var selectedItems = [PhotosPickerItem]()
+    @State private var selectedImages = [Image]()
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                LazyVStack {
+                    ForEach(0..<selectedImages.count, id: \.self) { i in
+                        HStack{
+                            selectedImages[i]
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 300, height: 300)
+                        }
+                    }
+                }
+            }
+            .toolbar {
+                PhotosPicker("Select Images", selection: $selectedItems, matching: .images)
+            }
+            .onChange(of: selectedItems) { _ in
+                Task {
+                    selectedImages.removeAll()
+
+                    for item in selectedItems {
+                        if let data = try? await item.loadTransferable(type: Data.self) {
+                            if let uiImage = UIImage(data: data) {
+                                let image = Image(uiImage: uiImage)
+                                selectedImages.append(image)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

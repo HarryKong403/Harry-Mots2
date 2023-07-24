@@ -6,6 +6,8 @@
 //
 
 import SwiftUI
+import RichTextKit
+import PhotosUI
 
 struct AttentionEmotionView: View {
     @Environment(\.presentationMode) var presentationMode
@@ -49,25 +51,18 @@ struct AttentionEmotionView: View {
                         }
                 }
                 
-                ZStack(alignment: .topLeading) {
-                    if session.report.attentionSocialEmotionalFunctioningText.isEmpty {
-                        Text("Type here...")
-                            .foregroundColor(.gray)
-                            .padding(EdgeInsets(top: 8, leading: 4, bottom: 0, trailing: 0))
-                    }
-                    TextEditor(text: $session.report.attentionSocialEmotionalFunctioningText)
-                        .foregroundColor(.primary)
-                        .disabled(session.report.attentionSocialEmotionalFunctioningTextIsSaved)
+                // Create a RichTextEditor entity here
+                VStack {
+                    // Rich text window editor
+                    RichTextWindow.editor.view
+
+                    // Image insertion and display
+                    Text("Attached Images:")
+                        .font(.custom("InriaSans-bold", size: 26))
+                        .frame(alignment: .leading)
+                    ImagePickerView()
                 }
-                .scrollContentBackground(.hidden)
-                .frame(width: 695, height: 200)
-                .background(Color("ui-commentBackground"))
-                .cornerRadius(5)
-                .foregroundColor(.blue)
                 .disabled(session.report.attentionSocialEmotionalFunctioningIsOptedOut)
-                .onTapGesture {
-                    session.report.attentionSocialEmotionalFunctioningTextIsSaved.toggle()
-                }
                
                 
                 Button(action: {
