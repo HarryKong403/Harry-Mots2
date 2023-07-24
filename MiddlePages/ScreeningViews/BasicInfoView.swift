@@ -48,10 +48,12 @@ struct BasicInfoView: View {
                         referralReason
 
                         backgroundInfo
+                        
+                        accommodationInstruction
 
                         testsAdministed
-
-                        accommodationInstruction
+                        
+                        externalTests
                     }
 
                     Spacer()
@@ -65,18 +67,22 @@ extension BasicInfoView {
     var referralReason: some View {
         HStack {
             VStack(alignment: .leading) {
-                Text("Reason for Referral:")
-                    .font(.custom("InriaSans-Regular", size: 30))
-                    .bold()
-                    .padding(.top, 20)
+                HStack {
+                    Text("Reason for Referral:")
+                        .font(.custom("InriaSans-Regular", size: 30))
+                        .bold()
+    
+                    Image(systemName: "info.circle.fill")
+                        .foregroundColor(Color.gray)
+                        .font(.system(size: 25, weight: .heavy))
+                }.padding(.top)
                 Rectangle()
                     .fill(Color("ui-commentBackground"))
                     .frame(minWidth: 695, minHeight: 200)
                     .cornerRadius(5)
             }
-            Image(systemName: "info.circle.fill")
-                .font(.system(size: 25, weight: .heavy))
-                .padding(EdgeInsets(top: 40, leading: 5, bottom: 0, trailing: 0))
+          
+              
         }
     }
 }
@@ -85,17 +91,19 @@ extension BasicInfoView {
     var backgroundInfo: some View {
         HStack {
             VStack(alignment: .leading) {
+                HStack {
                 Text("Background Information")
                     .font(.custom("InriaSans-Regular", size: 30))
                     .bold()
+                Image(systemName: "info.circle.fill")
+                    .foregroundColor(Color.gray)
+                    .font(.system(size: 25, weight: .heavy))
+            }
                 Rectangle()
                     .fill(Color("ui-commentBackground"))
                     .frame(minWidth: 695, minHeight: 200)
                     .cornerRadius(5)
             }
-            Image(systemName: "info.circle.fill")
-                .font(.system(size: 25, weight: .heavy))
-                .padding(EdgeInsets(top: 40, leading: 5, bottom: 0, trailing: 0))
         }
     }
 }
@@ -103,36 +111,55 @@ extension BasicInfoView {
 extension BasicInfoView {
     var testsAdministed: some View {
         VStack(alignment: .leading) {
-            Text("Test(s) Administered")
-                .font(.custom("InriaSans-Regular", size: 24))
-
+                HStack {
+                    Text("Test(s) Administered")
+                        .font(.custom("InriaSans-Regular", size: 24))
+                        .padding(.leading, 20)
+                    
+                    Image(systemName: "info.circle.fill")
+                        .resizable()
+                        .scaledToFit()
+                        .foregroundColor(Color.gray)
+                        .frame(width: 25)
+                    
+                }
                 List {
                     Section {
                         session.previousTestsHeader
-                        HStack(spacing: 210) {
-                            Text("NLL-A")
-                            Text("75")
-                               .padding(.leading, 2)
-                            Text( "06/28/2022")
+                            .padding(.trailing, 50)
+                        HStack {
+                            Text("1")
+                                .padding(.trailing, 30)
+                            HStack(spacing: 200) {
+                                Text("NLL-A")
+                                Text("75")
+                                Text( "06/28/2022")
+                            }
+                        }
+                        HStack {
+                            Text("2")
+                                .padding(.trailing, 30)
+                            HStack(spacing: 200) {
+                                Text("NLL-A")
+                                Text("50")
+                                Text( "01/20/2023")
+                            }
+                        }
+                        HStack {
+                            Text("3")
+                                .padding(.trailing, 30)
+                            HStack(spacing: 200) {
+                                Text("NLR-A")
+                                Text("89")
+                                Text( "02/02/2023")
+                            }
+                        }
                     }
-                        HStack(spacing: 210) {
-                            Text("NLL-A")
-                            Text("50")
-                               .padding(.leading, 2)
-                            Text( "01/20/2023")
-                    }
-                        HStack(spacing: 210) {
-                            Text("NLR-A")
-                            Text("89")
-                               .padding(.leading, 2)
-                            Text( "02/02/2023")
-                    }
-                }
                 }
                 .scrollContentBackground(.hidden)
-                 .padding(.top, -40)
-                 .frame(maxWidth: .infinity)
-        }
+                .padding(.top, -40)
+                .frame(maxWidth: 720, minHeight: 200)
+        }.padding(.leading, -18)
     }
 }
 
@@ -140,18 +167,20 @@ extension BasicInfoView {
     var accommodationInstruction: some View {
         HStack {
             VStack(alignment: .leading) {
-                Text("Accommodation and Instruction")
-                    .font(.custom("InriaSans-Regular", size: 30))
-                    .bold()
+                HStack {
+                    Text("Accommodation and Instruction")
+                        .font(.custom("InriaSans-Regular", size: 30))
+                        .bold()
+                    Image(systemName: "info.circle.fill")
+                        .foregroundColor(Color.gray)
+                        .font(.system(size: 25, weight: .heavy))
+                }
 
                 Rectangle()
                     .fill(Color("ui-commentBackground"))
                     .frame(minWidth: 695, minHeight: 200)
                     .cornerRadius(5)
             }
-            Image(systemName: "info.circle.fill")
-                .font(.system(size: 25, weight: .heavy))
-                .padding(EdgeInsets(top: 40, leading: 5, bottom: 0, trailing: 0))
         }
     }
 }
@@ -366,6 +395,61 @@ extension BasicInfoView{
         .padding()
         .background(Color(.gray).opacity(0.2))
         .cornerRadius(30)
+    }
+}
+
+extension BasicInfoView {
+    var externalTests: some View {
+            VStack(alignment: .leading) {
+                HStack {
+                    Text("External Test(s)")
+                        .font(.custom("InriaSans-Regular", size: 24))
+                        .padding(.leading, 20)
+                    
+                    Image(systemName: "info.circle.fill")
+                        .resizable()
+                        .scaledToFit()
+                        .foregroundColor(Color.gray)
+                        .frame(width: 25)
+                }
+                List {
+                    Section {
+                        session.previousTestsHeader
+                            .padding(.trailing, 50)
+                        HStack {
+                            Text("1")
+                                .padding(.trailing, 30)
+                            HStack(spacing: 200) {
+                                Text("NLL-A")
+                                Text("75")
+                                Text( "06/28/2022")
+                            }
+                        }
+                        HStack {
+                            Text("2")
+                                .padding(.trailing, 30)
+                            HStack(spacing: 200) {
+                                Text("NLL-A")
+                                Text("50")
+                                    .padding(.trailing, 5)
+                                Text( "01/20/2023")
+                            }
+                        }
+                        HStack {
+                            Text("3")
+                                .padding(.trailing, 30)
+                            HStack(spacing: 200) {
+                                Text("NLR-A")
+                                Text("89")
+                                Text( "02/02/2023")
+                            }
+                        }
+                    }
+                }
+                .scrollContentBackground(.hidden)
+                .padding(.top, -40)
+                .frame(maxWidth: 720, minHeight: 200)
+            }.padding(.leading, -18)
     }
 }
 

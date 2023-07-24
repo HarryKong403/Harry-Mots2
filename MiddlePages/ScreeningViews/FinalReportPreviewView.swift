@@ -46,10 +46,11 @@ struct FinalReportPreviewView: View {
     
     let remarks: [String] = ["Needs to improve", "Good", "Excellent"]
     
+    func subjectiveQuestion(_ question: ScreeningSubjectiveQuestion) -> some View {
+        Text("\(question.title): \(Int(question.answer))")
+    }
+    
     var body: some View {
-//        let trueCount = session.report.questionResults.filter { $0.score }.count
-//        let falseCount = session.report.questionResults.filter { !$0.score }.count
-
         ZStack {
             Color.background.ignoresSafeArea()
             ScrollView {
@@ -79,7 +80,15 @@ struct FinalReportPreviewView: View {
                     if pieChartIsChecked {
                         pieChart
                     }
-                    VStack {
+                    VStack(alignment: .leading) {
+                        Section {
+                            ForEach(session.report.subjectiveAssessment.questions, id: \.title) { question in
+                                self.subjectiveQuestion(question)
+                            }
+                        } header: {
+                            Text("Subjective")
+                        }
+                        
                         attentionAndEmotion
                         
                         riskSummary
@@ -91,6 +100,7 @@ struct FinalReportPreviewView: View {
                         technologyDetails
                         
                         generateButton
+                        
                     }
                 }.padding()
             }
@@ -261,10 +271,13 @@ extension FinalReportPreviewView{
 extension FinalReportPreviewView{
     var pieChart: some View {
         VStack {
-       
-            PieChartView(data: [49, 67, 40, 70, 35, 19, 92], title: "Pie Chart")
-              
+            Chart(chartData, id: \.chartData.category) { data in
+                SectorMark(
+                    angle: .value("Pie Chart", data.categoryPercentage)
+                )
             }
+         
+        }
     }
 }
 

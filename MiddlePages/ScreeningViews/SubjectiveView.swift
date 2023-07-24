@@ -142,21 +142,12 @@ struct SubjectiveView: View {
                              .offset(x: -12, y: -17)
                              .disabled(question.notApplicable.wrappedValue)
                              .overlay {
-                                 if question.answer.wrappedValue == 10 {
-                                     Rectangle()
-                                         .frame(width: 12, height: 10).cornerRadius(5)
-                                         .foregroundColor(.clear)
-                                         .padding(.leading, 706)
-                                         .offset(x: -12, y: -16)
-                                         .layoutPriority(/*@START_MENU_TOKEN@*/-4/*@END_MENU_TOKEN@*/)
-                                 } else {
-                                     Rectangle()
-                                         .frame(width: 12, height: 10).cornerRadius(5)
-                                         .foregroundColor(Color.background).opacity(1)
-                                         .padding(.leading, 706)
-                                         .offset(x: -12, y: -16)
-                                         .layoutPriority(/*@START_MENU_TOKEN@*/-4/*@END_MENU_TOKEN@*/)
-                                 }
+                                 Rectangle()
+                                    .frame(width: 12, height: 10).cornerRadius(5)
+                                    .foregroundColor( question.answer.wrappedValue == 10 ? .clear : Color(red: 210/250, green: 228/250, blue: 219/250))
+                                    .padding(.leading, 706)
+                                    .offset(x: -12, y: -16)
+                                    .layoutPriority(-4)
                              }
                      }
                  }
