@@ -7,6 +7,8 @@
 
 import SwiftUI
 import AVKit
+import RichTextKit
+import PhotosUI
 
 
 //add functionality to send the report to different places...
@@ -44,7 +46,8 @@ struct ReportView: View {
                     assessmentDetails
                     
                     observationImpressionComments
-                }.padding()
+                }
+                .padding(.top, -180)
         }
     }
     
@@ -156,7 +159,7 @@ extension ReportView {
                  
             }.padding(.horizontal)
             searchBar
-        }.padding(.top, -25)
+        }
     }
 }
 
@@ -164,7 +167,6 @@ extension ReportView {
     var assessmentDetails: some View {
         VStack(alignment: .leading) {
            ZStack {
-               
                 List {
                     Section {
                         ForEach(report.questionResults, id: \.description.prompt) { result in
@@ -175,10 +177,10 @@ extension ReportView {
                             VideoPlayer(player: AVPlayer(url: url as URL))
                         }
                     
-                }.frame(maxHeight: 640)
+                }.frame(maxHeight: 370)
                     .font(.inriaSmall)
                     .scrollContentBackground(.hidden)
-                    .padding(.top, 35)
+                    .padding(.top, -150)
                 VStack(alignment: .leading) {
                     Text("Assessment Details")
                         .foregroundColor(.gray)
@@ -201,7 +203,7 @@ extension ReportView {
 
 extension ReportView {
     var observationImpressionComments: some View {
-        VStack(spacing: 0){
+        ScrollView {
             HStack {
                 if observationImpressionOptedOut {
                     Text("Observation & Impression Comments")
@@ -215,32 +217,24 @@ extension ReportView {
                 }
                 Image(systemName: "info.circle.fill")
                 
-                Spacer().frame(maxWidth: 300)
+                Spacer().frame(maxWidth: 340)
                
                 OptOutButtonViewModel(isChecked: $observationImpressionOptedOut)
                             }.padding(.bottom, 5)
                
-            ZStack(alignment: .topLeading) {
-                if observationImpressionText.isEmpty {
-                    Text("Type here...")
-                        .foregroundColor(.gray)
-                        .padding(EdgeInsets(top: 8, leading: 4, bottom: 0, trailing: 0))
-                }
-                TextEditor(text: $observationImpressionText)
-                    .font(.custom("InriaSans-Regular", size: 18))
-                    .foregroundColor(.primary)
-                    .disabled(observationImpressionTextIsSaved)
-                  
+            VStack {
+                // Rich text window editor
+                RichTextWindow.editor.view
+
+                // Image insertion and display
+                Text("Attached Images:")
+                    .font(.custom("InriaSans-bold", size: 26))
+                    .frame(alignment: .leading)
+                ImagePickerView()
             }
-            .scrollContentBackground(.hidden)
-            .frame(width: 767, height: 170)
-            .background(Color("ui-commentBackground"))
-            .cornerRadius(5)
-            .foregroundColor(.blue)
+            .navigationViewStyle(.stack)
             .disabled(observationImpressionOptedOut)
-            .onTapGesture {
-                observationImpressionTextIsSaved.toggle()
-            }
+            
             HStack{
                 saveButton
                 nextButton
@@ -248,7 +242,8 @@ extension ReportView {
             .padding(.top, 10)
             .disabled(observationImpressionOptedOut)
             
-        }.padding(.top, 5)
+        }
+        .padding(.top, -180)
     }
 }
 
@@ -316,7 +311,6 @@ extension ReportView{
 extension  ReportView{
     var saveButton: some View{
         Button(action: {
-            
             observationImpressionTextIsSaved = true
             presentationMode.wrappedValue.dismiss()
            
@@ -330,9 +324,6 @@ extension  ReportView{
                     Image(systemName: "checkmark")
                         .font(.custom("InriaSans-Regular", size: 30))
                         .foregroundColor(Color("ui-background"))
-                       
-                    
-                        
                 }
                 
             }

@@ -6,6 +6,8 @@
 //
 
 import SwiftUI
+import RichTextKit
+import PhotosUI
 
 struct ReviewSummaryView: View {
     @Environment(\.presentationMode) var presentationMode
@@ -61,7 +63,16 @@ struct ReviewSummaryView: View {
                     riskSummary
 //                     Spacer()
                     AttentionEmotionSummary
+                    
+                    // Image insertion and display
+                    Text("Attached Images:")
+                        .font(.custom("InriaSans-bold", size: 26))
+                        .padding(.top, 50)
+                    
+                    ImagePickerView()
+                    
                     previousTests
+                        .frame(height: 300)
                     nextButton
                     
                 }
@@ -74,7 +85,7 @@ struct ReviewSummaryView: View {
 
 extension ReviewSummaryView{
     var AttentionEmotionSummary: some View{
-        VStack(alignment: .leading) {
+        VStack() {
             
             HStack {
                 if attentionIsOptedOut {
@@ -89,29 +100,18 @@ extension ReviewSummaryView{
                 Image(systemName: "info.circle.fill")
                     .font(.system(size: 23, weight: .heavy))
 
-                Spacer().frame(maxWidth: 28)
+                Spacer().frame(maxWidth: 200)
                 OptOutButtonViewModel(isChecked: $session.report.riskSummaryIsOptedOut)
                                 }.padding(.top, 100)
 
-            ZStack(alignment: .topLeading) {
-                if attentionSocialEmotionalFunctioningText.isEmpty {
-                    Text("Type here...")
-                        .foregroundColor(.gray)
-                        .padding(EdgeInsets(top: 8, leading: 4, bottom: 0, trailing: 0))
+            // Create a RichTextEditor entity here
+                ScrollView {
+                    // Rich text window editor
+                    RichTextWindow.editor.view
                 }
-                TextEditor(text: $attentionSocialEmotionalFunctioningText)
-                    .foregroundColor(.primary)
-                    .disabled(attentionSocialEmotionalFunctioningTextIsSaved)
-            }
-            .scrollContentBackground(.hidden)
-            .frame(width: 695, height: 200)
-            .background(Color("ui-commentBackground"))
-            .cornerRadius(5)
-            .foregroundColor(.blue)
-            .disabled(attentionIsOptedOut)
-            .onTapGesture {
-                attentionSocialEmotionalFunctioningTextIsSaved.toggle()
-            }
+                .frame(height: 500)
+                .navigationViewStyle(.stack)
+                .disabled(riskSummaryIsOptedOut)
 
 
             Button(action: {
@@ -147,27 +147,18 @@ extension ReviewSummaryView{
                 Image(systemName: "info.circle.fill")
                     .font(.system(size: 23, weight: .heavy))
                 
-                Spacer().frame(maxWidth: 355)
+                Spacer().frame(maxWidth: 540)
                 OptOutButtonViewModel(isChecked: $session.report.riskSummaryIsOptedOut)
                                 }.padding(.top, 100)
             
-            ZStack(alignment: .topLeading) {
-                if riskSummaryText.isEmpty {
-                    Text("Type here...")
-                        .foregroundColor(.gray)
-                        .padding(EdgeInsets(top: 8, leading: 4, bottom: 0, trailing: 0))
+            // Create a RichTextEditor entity here
+                ScrollView {
+                    // Rich text window editor
+                    RichTextWindow.editor.view
                 }
-                TextEditor(text: $riskSummaryText)
-                    .disabled(riskSummaryTextIsSaved)
-            }
-            .scrollContentBackground(.hidden)
-            .frame(width: 695, height: 200)
-            .background(Color("ui-commentBackground"))
-            .cornerRadius(5)
-            .foregroundColor(.primary)
-            .onTapGesture {
-                riskSummaryTextIsSaved.toggle()
-            }
+                .frame(height: 500)
+                .navigationViewStyle(.stack)
+                .disabled(session.report.riskSummaryIsOptedOut)
             
             Button(action: {
                 riskSummaryTextIsSaved = true
@@ -179,7 +170,6 @@ extension ReviewSummaryView{
                     .background(Color(red: 153/255, green: 153/255, blue: 153/255))
                     .cornerRadius(10)
             }
-            .padding(.top, 10)
             .disabled(riskSummaryIsOptedOut)
             
         }
@@ -216,7 +206,6 @@ extension ReviewSummaryView {
                     }
                 }
                 }.scrollContentBackground(.hidden)
-                 .padding(.top, -40)
                  .frame(maxWidth: 650)
         }
     }
