@@ -45,11 +45,11 @@ struct WeakestCategoriesView: View {
     
     
     let chartData: [ChartAndGraphModel] = [
-        .init(category: "Cat 1", categoryPercentage: 26, color: .green),
-        .init(category: "Cat 2", categoryPercentage: 66, color: .blue),
-        .init(category: "Cat 3", categoryPercentage: 89, color: .orange)
+        .init(category: "Cat 1", categoryPercentage: 26, color: .orange),
+        .init(category: "Cat 2", categoryPercentage: 40, color: .blue),
+        .init(category: "Cat 3", categoryPercentage: 70, color: .green)
 ]
-
+    
     var body: some View  {
         ZStack {
             RoundedRectangle(cornerRadius: 24)
@@ -80,9 +80,9 @@ struct WeakestCategoriesView: View {
                         .padding(.leading, 30)
                     }.padding(.leading, 150)
                     Spacer().frame(width: 85)
-                        OptOutButtonViewModel(isChecked: $session.report.weakestCategoriesIsOptedOut)
+                    OptOutButtonViewModel(isChecked: $session.report.weakestCategoriesIsOptedOut)
                     
-                                 }.shadow(radius: 0)
+                }.shadow(radius: 0)
                 Picker("Time range", selection: $selectedTimeRange) {
                     ForEach(timeRange, id: \.self) {
                         Text("\($0)")
@@ -90,40 +90,53 @@ struct WeakestCategoriesView: View {
                 }.pickerStyle(.segmented).cornerRadius(10)
                     .colorMultiply(.orange)
                     .frame(width: 700)
+                
+                selectedWeakestCategory
+            }
+        }.shadow(radius: 5)
+    }
+}
+
+extension WeakestCategoriesView {
+    var selectedWeakestCategory: some View {
+        VStack {
+            if selectedCategory == "Weakest Category" {
+                var weakestCategoryName = chartData.min(by: { $0.categoryPercentage < $1.categoryPercentage })
+                Chart {
+                    BarMark(
+                        x: .value("Score", weakestCategoryName!.category),
+                        y: .value("Category", weakestCategoryName!.categoryPercentage)
+                    )
+                    .cornerRadius(10)
+                }
+                .frame(width: 200, height: 300)
+                .chartYAxis {
+                    AxisMarks(position: .leading)
+                }
+                .chartXAxis {}
+                .overlay {
+                    Text("\(weakestCategoryName!.categoryPercentage)%")
+                        .font(.custom("InriaSans-regular", size: 26))
+                        .padding(.leading)
+                }
+            } else if selectedCategory == "Weakest Three Categories" {
                 Chart {
                     ForEach(chartData) { data in
                         BarMark(
                             x: .value("Score", data.category),
                             y: .value("Category", data.categoryPercentage)
-                        ).foregroundStyle(
-                            data.categoryPercentage < 30 ? Color.orange :
-                                data.categoryPercentage < 80  ? Color.blue : Color.green
-                        ).cornerRadius(10)
-                        RuleMark(y: .value("Needs to improve", 25))
-                            .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
-                            .foregroundStyle(Color.red)
-                            .annotation(alignment: .trailing) {
-                                Text("Needs to improve")                                    .font(.custom("InriaSans-Bold", size: 14))
-                            }
-                        RuleMark(y: .value("Needs to improve", 50))
-                            .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
-                            .foregroundStyle(Color.blue)
-                            .annotation(alignment: .trailing) {
-                                Text("Good")                                    .font(.custom("InriaSans-Bold", size: 14))
-                                    
-                            }
-                        RuleMark(y: .value("Needs to improve", 80))
-                            .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
-                            .foregroundStyle(Color.green)
-                            .annotation(alignment: .trailing) {
-                                Text("Excellent")
-                                    .font(.custom("InriaSans-Bold", size: 14))
-                            }
+                        ).foregroundStyle(by: .value("Category", data.category))
+                            .cornerRadius(10)
                     }
-       
                 }.frame(width: 700, height: 300)
+                    .chartYAxis {
+                        AxisMarks(position: .leading)
+                    }
+                    .chartXAxis{
+                        
+                    }
             }
-        }.shadow(radius: 5)
+        }
     }
 }
 

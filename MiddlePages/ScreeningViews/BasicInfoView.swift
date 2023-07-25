@@ -20,7 +20,8 @@ struct BasicInfoView: View {
                     .frame(alignment: .center)
 
                 VStack{
-                    ZStack{Image(systemName: "person.crop.circle.fill")
+                    ZStack{
+                        Image(systemName: "person.crop.circle.fill")
                             .resizable()
                             .frame(width: 200, height: 200, alignment: .center)
                             .foregroundColor(.gray)
