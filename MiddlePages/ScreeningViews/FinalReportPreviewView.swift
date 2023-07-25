@@ -17,7 +17,7 @@ struct FinalReportPreviewView: View {
     
     
     @State private var barChartIsChecked = true
-    @State private var scatterChartIsChecked = false
+    @State private var scatterChartIsChecked = true
     @State private var pieChartIsChecked = true
     @State private var radarChartIsChecked = false
     @State private var allCategoriesIsChecked = false
@@ -35,7 +35,7 @@ struct FinalReportPreviewView: View {
     }
     
     let chartData: [ChartAndGraphModel] = [
-        .init(category: "Reflexes", categoryPercentage: 49, color: .blue ),
+        .init(category: "Reflexes", categoryPercentage: 90, color: .blue ),
         .init(category: "Stationary", categoryPercentage: 67, color: .green ),
         .init(category: "Locomotion", categoryPercentage: 40, color: .orange ),
         .init(category: "Movement", categoryPercentage: 70, color: .purple),
@@ -46,14 +46,16 @@ struct FinalReportPreviewView: View {
     
     let remarks: [String] = ["Needs to improve", "Good", "Excellent"]
     
+    func subjectiveQuestion(_ question: ScreeningSubjectiveQuestion) -> some View {
+        Text("\(question.title): \(Int(question.answer))")
+    }
+    
     var body: some View {
-//        let trueCount = session.report.questionResults.filter { $0.score }.count
-//        let falseCount = session.report.questionResults.filter { !$0.score }.count
-
         ZStack {
             Color.background.ignoresSafeArea()
             ScrollView {
-                VStack {
+                VStack(alignment: .leading, spacing: 30) {
+                    
                     finalReportHeader
                     
                     specialists
@@ -63,23 +65,35 @@ struct FinalReportPreviewView: View {
                     if !session.report.weakestCategoriesIsOptedOut {
                         WeakestCategoriesView(session: session)
                             .disabled(true)
-                            .padding()
                     }
                     
-                    HStack(spacing: 35) {
+                    HStack(spacing: 30) {
                         QuestionsNotAnswered()
                         TotalScore()
                     }
-                    HStack{
                     
-                        if barChartIsChecked {
-                            barChart
-                        }
-                    }.padding(.vertical)
+                    if barChartIsChecked {
+                        barChart
+                    }
+                    
+                    if scatterChartIsChecked {
+                        scatterChart
+                    }
+                    
                     if pieChartIsChecked {
                         pieChart
                     }
-                    VStack {
+                    
+                    
+                    VStack(alignment: .leading) {
+                        Section {
+                            ForEach(session.report.subjectiveAssessment.questions, id: \.title) { question in
+                                self.subjectiveQuestion(question)
+                            }
+                        } header: {
+                            Text("Subjective")
+                        }
+                        
                         attentionAndEmotion
                         
                         riskSummary
@@ -91,6 +105,7 @@ struct FinalReportPreviewView: View {
                         technologyDetails
                         
                         generateButton
+                        
                     }
                 }.padding()
             }
@@ -103,14 +118,14 @@ extension FinalReportPreviewView {
             Text("Diagrams: ")
                 .font(.custom("InriaSans-bold", size: 36))
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-             
+            
             HStack {
                 Text("Types:")
                     .font(.custom("InriaSans-Bold", size: 28))
                     .padding(.trailing)
                 ForEach(diagramTypes, id: \.self) { diagram in
                     if let isChecked = diagramStates[diagram] {
-                      CheckBoxViewModel(isChecked: isChecked)
+                        CheckBoxViewModel(isChecked: isChecked)
                         
                         Text(diagram)
                             .font(.custom("InriaSans-Regular", size: 22))
@@ -120,23 +135,23 @@ extension FinalReportPreviewView {
                             }
                     }
                 }
-            Spacer()
+                Spacer()
             }
             HStack {
                 Text("Categories: ")
                     .font(.custom("InriaSans-Bold", size: 28))
                     .padding(.trailing)
-              CheckBoxViewModel(isChecked: $allCategoriesIsChecked)
+                CheckBoxViewModel(isChecked: $allCategoriesIsChecked)
                 Text("All")
                     .font(.custom("InriaSans-Regular", size: 22))
                     .padding(.trailing)
-              CheckBoxViewModel(isChecked: $worseThreeIsChecked)
+                CheckBoxViewModel(isChecked: $worseThreeIsChecked)
                 Text("Worse Three")
                     .font(.custom("InriaSans-Regular", size: 22))
                 
                 Spacer()
             }
-               
+            
         }
         .padding(.leading, 20)
     }
@@ -148,98 +163,109 @@ extension FinalReportPreviewView {
             Text("Final Report ")
                 .font(.custom("InriaSans-bold", size: 46))
                 .padding(.bottom, 40)
-          
-                Circle()
-                    .fill(Color("ui-commentBackground"))
-                    .frame(width: 100)
-                    .overlay(
-                        Image(systemName: "photo")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 70)
-                    )
-                Text("Myelin")
-                    .font(.custom("InriaSans-bold", size: 36))
-        
-           
-            HStack(spacing: 250) {
-                VStack(alignment: .leading) {
-                    Text("Date of Birth")
-                        .font(.custom("InriaSans-bold", size: 26))
+            
+            Circle()
+                .fill(Color("ui-commentBackground"))
+                .frame(width: 170)
+                .overlay(
+                    Image(systemName: "person.crop.circle.fill")
+                        .resizable()
+                        .frame(width: 200, height: 200, alignment: .center)
+                        .foregroundColor(.gray)
+                        .padding(.bottom, 20)
+                )
+            Text("Myelin")
+                .font(.custom("InriaSans-bold", size: 36))
+            
+            VStack(alignment: .leading) {
+                ZStack(alignment: .leading) {
                     Rectangle()
                         .fill(Color("ui-commentBackground"))
                         .cornerRadius(10)
-                        .frame(maxWidth: 200, minHeight: 30)
-                    
-                    Text("Age")
-                        .font(.custom("InriaSans-bold", size: 26))
-                    Rectangle()
-                        .fill(Color("ui-commentBackground"))
-                        .cornerRadius(10)
-                        .frame(maxWidth: 200, minHeight: 30)
-                    Text("State/Province")
-                        .font(.custom("InriaSans-bold", size: 26))
-                    Rectangle()
-                        .fill(Color("ui-commentBackground"))
-                        .cornerRadius(10)
-                        .frame(maxWidth: 200, minHeight: 30)
-                    
-                    Text("Parent/Guardian1")
-                        .font(.custom("InriaSans-bold", size: 26))
-                    Rectangle()
-                        .fill(Color("ui-commentBackground"))
-                        .cornerRadius(10)
-                        .frame(maxWidth: 200, minHeight: 30)
-                    
-                    Text("Grade")
-                        .font(.custom("InriaSans-bold", size: 26))
-                    Rectangle()
-                        .fill(Color("ui-commentBackground"))
-                        .cornerRadius(10)
-                        .frame(maxWidth: 200, minHeight: 30)
+                    Text("Date of Birth:")
+                        .font(.custom("InriaSans-Regular", size: 24))
+                        .padding(10)
                 }
-                
-                VStack(alignment: .leading) {
-                    Text("Organization Name")
-                        .font(.custom("InriaSans-bold", size: 26))
+                ZStack(alignment: .leading) {
+                    Rectangle()
+                        .fill(Color("ui-commentBackground"))
+                        .cornerRadius(10)
+                    Text("Age:")
+                        .font(.custom("InriaSans-Regular", size: 24))
+                        .padding(10)
+                }
+                ZStack(alignment: .leading) {
+                    Rectangle()
+                        .fill(Color("ui-commentBackground"))
+                        .cornerRadius(10)
+                    Text("Grade:")
+                        .font(.custom("InriaSans-Regular", size: 24))
+                        .padding(10)
+                }
+                VStack {
+                    ZStack(alignment: .leading) {
+                        Rectangle()
+                            .fill(Color("ui-commentBackground"))
+                            .cornerRadius(10)
+                        Text("Organization Name:")
+                            .font(.custom("InriaSans-Regular", size: 24))
+                            .padding(10)
+                    }
+                    ZStack(alignment: .leading) {
+                        Rectangle()
+                            .fill(Color("ui-commentBackground"))
+                            .cornerRadius(10)
                         
-                    Rectangle()
-                        .fill(Color("ui-commentBackground"))
-                        .cornerRadius(10)
-                        .frame(maxWidth: 200, minHeight: 30)
-                    
-                    Text("Location")
-                        .font(.custom("InriaSans-bold", size: 26))
-                    Rectangle()
-                        .fill(Color("ui-commentBackground"))
-                        .cornerRadius(10)
-                        .frame(maxWidth: 200, minHeight: 30)
-                    Text("City")
-                        .font(.custom("InriaSans-bold", size: 26))
-                    Rectangle()
-                        .fill(Color("ui-commentBackground"))
-                        .cornerRadius(10)
-                        .frame(maxWidth: 200, minHeight: 30)
-                    Text("Parent/Guardian2")
-                        .font(.custom("InriaSans-bold", size: 26))
-                    Rectangle()
-                        .fill(Color("ui-commentBackground"))
-                        .cornerRadius(10)
-                        .frame(maxWidth: 200, minHeight: 30)
-                    
+                        Text("Location:")
+                            .font(.custom("InriaSans-Regular", size: 24))
+                            .padding(10)
+                    }
+                    ZStack(alignment: .leading) {
+                        Rectangle()
+                            .fill(Color("ui-commentBackground"))
+                            .cornerRadius(10)
+                        Text("State/Province:")
+                            .font(.custom("InriaSans-Regular", size: 24))
+                            .padding(10)
+                    }
+                    ZStack(alignment: .leading) {
+                        Rectangle()
+                            .fill(Color("ui-commentBackground"))
+                            .cornerRadius(10)
+                        Text("City:")
+                            .font(.custom("InriaSans-Regular", size: 24))
+                            .padding(10)
+                    }
+                    ZStack(alignment: .leading) {
+                        Rectangle()
+                            .fill(Color("ui-commentBackground"))
+                            .cornerRadius(10)
+                        Text("Parent/Guardian1:")
+                            .font(.custom("InriaSans-Regular", size: 24))
+                            .padding(10)
+                    }
+                    ZStack(alignment: .leading) {
+                        Rectangle()
+                            .fill(Color("ui-commentBackground"))
+                            .cornerRadius(10)
+                        Text("Parent/Guardian2:")
+                            .font(.custom("InriaSans-Regular", size: 24))
+                            .padding(10)
+                    }
                 }
-            }.padding(.vertical)
-        }
+            }
+        }.padding(.vertical)
     }
 }
 
 extension FinalReportPreviewView{
     var barChart: some View {
-        HStack {
-            ZStack {
-                RoundedRectangle(cornerRadius: 24)
-                    .fill(Color.white)
-                    .frame(width: 407, height: 350)
+        ZStack {
+            RoundedRectangle(cornerRadius: 24)
+                .fill(Color.white)
+                .frame(maxWidth: 700, minHeight: 400)
+            VStack {
+                Text("Bar Chart")
                 Chart {
                     ForEach(chartData) { data in
                         BarMark(
@@ -247,36 +273,85 @@ extension FinalReportPreviewView{
                             y: .value("Category", data.categoryPercentage)
                         ).foregroundStyle(by: .value("Category", data.category))
                     }
-                }.frame(width: 330, height: 300)
-               
-                 .chartXAxis{}
-        
-            }.padding(.horizontal, 25)
-             .shadow(radius: 5)
-        
+                }.frame(maxWidth: 500, minHeight: 300, maxHeight: 300)
+                    .chartYAxis {
+                        AxisMarks(position: .leading) { mark in
+                            AxisValueLabel()
+                            AxisGridLine()
+                        }
+                    }
+                    .chartXAxis{}
+                
+            }.shadow(radius: 5)
+        }
+    }
+}
+
+extension FinalReportPreviewView {
+    var pieChart: some View {
+        Group {
+            ZStack {
+                if #available(iOS 17.0, *) {
+                    RoundedRectangle(cornerRadius: 24)
+                        .fill(Color.white)
+                        .frame(maxWidth: 700, minHeight: 400)
+                    Text("Pie chart available in xcode 15")
+#warning("Pie chart available in xcode 15")
+                    //                    VStack {
+                    //                        Text("Pie Chart")
+                    //                    Chart(chartData) { data in
+                    //                        SectorMark(
+                    //                            angle: .value("Pie Chart", data.categoryPercentage), angularInset: 1.7
+                    //                        )
+                    //                        .foregroundStyle(by: .value("Category", data.category))
+                    //                        .cornerRadius(3)
+                    //                    //
+                    //                    //                    }.frame(maxWidth: 350, minHeight: 330, maxHeight: 330)
+                    //
+                    //                } else {
+                    //                    // Fallback on earlier versions
+                    //                    Text("Pie chart available in xcode 15")
+                    //                }
+                }
+            }
         }
     }
 }
 
 extension FinalReportPreviewView{
-    var pieChart: some View {
-        VStack {
-       
-            PieChartView(data: [49, 67, 40, 70, 35, 19, 92], title: "Pie Chart")
-              
-            }
+    var scatterChart: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 24)
+                .fill(Color.white)
+                .frame(maxWidth: 700, minHeight: 400)
+            VStack {
+                Text("Scatter Plot")
+                Chart {
+                    ForEach(chartData) { data in
+                        PointMark(
+                            x: .value("Score", data.category),
+                            y: .value("Category", data.categoryPercentage)
+                        ).foregroundStyle(by: .value("Category", data.category))
+                    }
+                }   .frame(maxWidth: 500, minHeight: 300, maxHeight: 300)
+                    .chartYAxis {
+                        AxisMarks(position: .leading)
+                    }
+                    .chartXAxis{}
+                
+            }.shadow(radius: 5)
+        }
     }
 }
+
 
 extension FinalReportPreviewView {
     var specialists: some View {
         VStack(alignment: .leading) {
-          //  Color("ui-commentBackground")
             Text("Specialists")
                 .font(.custom("InriaSans-Bold", size: 26))
-                .padding()
             HStack {
-          
+                
                 HStack {
                     Circle()
                         .fill(Color.white)
@@ -291,10 +366,11 @@ extension FinalReportPreviewView {
                     VStack(alignment: .leading){
                         Text("Name: Romaric")
                             .padding(.vertical, 5)
+                            .font(.custom("InriaSans-Regular", size: 20))
                         Text("Specialist type: \n Unknown")
+                            .font(.custom("InriaSans-Regular", size: 20))
                     }
-
-                }.padding(.horizontal)
+                }.padding(.trailing)
                 HStack {
                     Circle()
                         .fill(Color.white)
@@ -309,7 +385,9 @@ extension FinalReportPreviewView {
                     VStack(alignment: .leading) {
                         Text("Name: Tony Parker")
                             .padding(.vertical, 5)
+                            .font(.custom("InriaSans-Regular", size: 20))
                         Text("Specialist type: \n Unknown")
+                            .font(.custom("InriaSans-Regular", size: 20))
                     }
                 }.padding(.horizontal)
                 
@@ -327,14 +405,13 @@ extension FinalReportPreviewView {
                     VStack(alignment: .leading) {
                         Text("Admin/Case manager")
                             .padding(.vertical, 5)
+                            .font(.custom("InriaSans-Regular", size: 20))
                         Text("Name: Unknown")
+                            .font(.custom("InriaSans-Regular", size: 20))
                     }
                 }.padding(.horizontal)
-             
             }
-        }//.frame(maxWidth: 500)
-        .cornerRadius(24)
-        .shadow(radius: 5)
+        }
     }
 }
 
@@ -355,19 +432,19 @@ extension FinalReportPreviewView {
 
 extension FinalReportPreviewView {
     var  attentionAndEmotion: some View {
-            VStack(alignment: .leading) {
-                if session.report.attentionSocialEmotionalFunctioningIsOptedOut {
-                    EmptyView()
-                } else {
-                    Text("Attention, Emotional and Social Functioning")
-                        .font(.custom("InriaSans-Bold", size: 26))
-                        .padding(.top, 20)
-                    Text(session.report.attentionSocialEmotionalFunctioningText)
-                        .font(.custom("InriaSans-Regular", size: 24))
-                        .padding()
-                        .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
-                        .background(Color("ui-commentBackground")).cornerRadius(10)
-                }
+        VStack(alignment: .leading) {
+            if session.report.attentionSocialEmotionalFunctioningIsOptedOut {
+                EmptyView()
+            } else {
+                Text("Attention, Emotional and Social Functioning")
+                    .font(.custom("InriaSans-Bold", size: 26))
+                    .padding(.top, 20)
+                Text(session.report.attentionSocialEmotionalFunctioningText)
+                    .font(.custom("InriaSans-Regular", size: 24))
+                    .padding()
+                    .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
+                    .background(Color("ui-commentBackground")).cornerRadius(10)
+            }
         }
     }
 }
@@ -387,7 +464,7 @@ extension FinalReportPreviewView {
                     .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
                     .background(Color("ui-commentBackground")).cornerRadius(10)
             }
-          
+            
         }
     }
 }
