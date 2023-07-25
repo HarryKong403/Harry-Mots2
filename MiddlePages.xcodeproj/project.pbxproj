@@ -36,6 +36,13 @@
 		9BCAD47C2A154A2E00BECBEF /* LocationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BCAD47B2A154A2E00BECBEF /* LocationViewModel.swift */; };
 		9BCAD4842A180A0B00BECBEF /* DataModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 9BCAD4822A180A0B00BECBEF /* DataModel.xcdatamodeld */; };
 		9BCAD4862A1C1CD500BECBEF /* DataController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BCAD4852A1C1CD500BECBEF /* DataController.swift */; };
+		9BD87A862A6F33D100F8501A /* RichTextKit in Frameworks */ = {isa = PBXBuildFile; productRef = 9BD87A852A6F33D100F8501A /* RichTextKit */; };
+		9BD87A8C2A6F388D00F8501A /* EditorScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BD87A8B2A6F388D00F8501A /* EditorScreen.swift */; };
+		9BD87A8E2A6F389B00F8501A /* ImagePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BD87A8D2A6F389B00F8501A /* ImagePickerView.swift */; };
+		9BD87A902A6F38BC00F8501A /* Image.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BD87A8F2A6F38BC00F8501A /* Image.swift */; };
+		9BD87A922A6F38C600F8501A /* ViewDebug.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BD87A912A6F38C600F8501A /* ViewDebug.swift */; };
+		9BD87A942A6F38E400F8501A /* RichTextScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BD87A932A6F38E400F8501A /* RichTextScreen.swift */; };
+		9BD87A972A6F390B00F8501A /* RichTextWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BD87A962A6F390B00F8501A /* RichTextWindow.swift */; };
 		B40870EC2949885700A7A17D /* RecentsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40870EB2949885700A7A17D /* RecentsViewModel.swift */; };
 		B40870EE29498AA400A7A17D /* modular.json in Resources */ = {isa = PBXBuildFile; fileRef = B40870ED29498AA400A7A17D /* modular.json */; };
 		B4294C0B2925873600706D86 /* RecentsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4294C0A2925873600706D86 /* RecentsModel.swift */; };
@@ -96,6 +103,12 @@
 		9BCAD47B2A154A2E00BECBEF /* LocationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationViewModel.swift; sourceTree = "<group>"; };
 		9BCAD4832A180A0B00BECBEF /* DataModel.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = DataModel.xcdatamodel; sourceTree = "<group>"; };
 		9BCAD4852A1C1CD500BECBEF /* DataController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataController.swift; sourceTree = "<group>"; };
+		9BD87A8B2A6F388D00F8501A /* EditorScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorScreen.swift; sourceTree = "<group>"; };
+		9BD87A8D2A6F389B00F8501A /* ImagePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePickerView.swift; sourceTree = "<group>"; };
+		9BD87A8F2A6F38BC00F8501A /* Image.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Image.swift; sourceTree = "<group>"; };
+		9BD87A912A6F38C600F8501A /* ViewDebug.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewDebug.swift; sourceTree = "<group>"; };
+		9BD87A932A6F38E400F8501A /* RichTextScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RichTextScreen.swift; sourceTree = "<group>"; };
+		9BD87A962A6F390B00F8501A /* RichTextWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RichTextWindow.swift; sourceTree = "<group>"; };
 		B40870EB2949885700A7A17D /* RecentsViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecentsViewModel.swift; sourceTree = "<group>"; };
 		B40870ED29498AA400A7A17D /* modular.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = modular.json; sourceTree = "<group>"; };
 		B4294C0A2925873600706D86 /* RecentsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentsModel.swift; sourceTree = "<group>"; };
@@ -130,6 +143,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9BD87A862A6F33D100F8501A /* RichTextKit in Frameworks */,
 				9869719F2A6987F800E986D2 /* SwiftUICharts in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -202,6 +216,7 @@
 				B47243E12957D28E0074379F /* QuestionView */,
 				B47243F22957D2A20074379F /* Child Profile */,
 				E06924932A60A3DD00E4C968 /* ScreeningModel */,
+				9BD87A872A6F383400F8501A /* RichTextEditor */,
 				61F0C9FA2A43EE84007DF81F /* ScreeningViewModel */,
 				3A55AE90276AA6E7003AF5C6 /* ScreeningViews */,
 				3A7A88D82703FAB00001161E /* Info.plist */,
@@ -248,6 +263,43 @@
 				9BCAD4852A1C1CD500BECBEF /* DataController.swift */,
 			);
 			path = CoreDataModel;
+			sourceTree = "<group>";
+		};
+		9BD87A872A6F383400F8501A /* RichTextEditor */ = {
+			isa = PBXGroup;
+			children = (
+				9BD87A882A6F385100F8501A /* RichTextViews */,
+				9BD87A892A6F385E00F8501A /* RichTextViewModel */,
+				9BD87A8A2A6F386500F8501A /* RichTextModel */,
+			);
+			path = RichTextEditor;
+			sourceTree = "<group>";
+		};
+		9BD87A882A6F385100F8501A /* RichTextViews */ = {
+			isa = PBXGroup;
+			children = (
+				9BD87A8B2A6F388D00F8501A /* EditorScreen.swift */,
+				9BD87A8D2A6F389B00F8501A /* ImagePickerView.swift */,
+			);
+			path = RichTextViews;
+			sourceTree = "<group>";
+		};
+		9BD87A892A6F385E00F8501A /* RichTextViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				9BD87A8F2A6F38BC00F8501A /* Image.swift */,
+				9BD87A912A6F38C600F8501A /* ViewDebug.swift */,
+			);
+			path = RichTextViewModel;
+			sourceTree = "<group>";
+		};
+		9BD87A8A2A6F386500F8501A /* RichTextModel */ = {
+			isa = PBXGroup;
+			children = (
+				9BD87A932A6F38E400F8501A /* RichTextScreen.swift */,
+				9BD87A962A6F390B00F8501A /* RichTextWindow.swift */,
+			);
+			path = RichTextModel;
 			sourceTree = "<group>";
 		};
 		B46A2DB629806AC500BBA610 /* Resources */ = {
@@ -346,6 +398,7 @@
 			name = MiddlePages;
 			packageProductDependencies = (
 				9869719E2A6987F800E986D2 /* SwiftUICharts */,
+				9BD87A852A6F33D100F8501A /* RichTextKit */,
 			);
 			productName = MiddlePages;
 			productReference = 3A7A88CC2703FAAF0001161E /* MiddlePages.app */;
@@ -376,6 +429,7 @@
 			mainGroup = 3A7A88C32703FAAF0001161E;
 			packageReferences = (
 				9869719D2A6987F800E986D2 /* XCRemoteSwiftPackageReference "ChartView" */,
+				9BD87A842A6F33D100F8501A /* XCRemoteSwiftPackageReference "RichTextKit" */,
 			);
 			productRefGroup = 3A7A88CD2703FAAF0001161E /* Products */;
 			projectDirPath = "";
@@ -423,6 +477,7 @@
 				10E6C1CC28C8405D00BD46FB /* Tutorial.swift in Sources */,
 				B47244012957D54D0074379F /* TextFieldsView.swift in Sources */,
 				9BCAD47C2A154A2E00BECBEF /* LocationViewModel.swift in Sources */,
+				9BD87A8E2A6F389B00F8501A /* ImagePickerView.swift in Sources */,
 				B47243EB2957D28E0074379F /* CheckBoxView.swift in Sources */,
 				B47243F72957D4760074379F /* SettingsView.swift in Sources */,
 				B47243F52957D2A20074379F /* VaccinationSubview.swift in Sources */,
@@ -430,6 +485,7 @@
 				61F0CA082A43F221007DF81F /* ReportMenuView.swift in Sources */,
 				B46A2DC02980E7E000BBA610 /* FormViewModel.swift in Sources */,
 				B43195022977ACC7009587C4 /* AdvancedView.swift in Sources */,
+				9BD87A922A6F38C600F8501A /* ViewDebug.swift in Sources */,
 				B43D1B7D2932DACC0072E40E /* SubjectiveView.swift in Sources */,
 				989AFB7D2A68E81A008378FD /* FinalReportPreviewView.swift in Sources */,
 				61F0CA072A43F221007DF81F /* ConfigureReportView.swift in Sources */,
@@ -437,19 +493,23 @@
 				10E6C1CF28C8405D00BD46FB /* OnboardingView.swift in Sources */,
 				B43EC6EE292B0DF200DFCF64 /* MetaView.swift in Sources */,
 				B40870EC2949885700A7A17D /* RecentsViewModel.swift in Sources */,
+				9BD87A8C2A6F388D00F8501A /* EditorScreen.swift in Sources */,
 				3ABD2D89274DD3E500410EF6 /* HomePage.swift in Sources */,
 				10E6C1D328C840AA00BD46FB /* AppConstants.swift in Sources */,
 				10E6C1CB28C8405D00BD46FB /* TutorialViewModel.swift in Sources */,
 				61F0CA022A43F174007DF81F /* CheckBoxViewModel.swift in Sources */,
 				61F0C9FE2A43F161007DF81F /* AutoPopulationView.swift in Sources */,
+				9BD87A942A6F38E400F8501A /* RichTextScreen.swift in Sources */,
 				B47243FB2957D4910074379F /* PresetsView.swift in Sources */,
 				B4294C132925CEA600706D86 /* SessionModel.swift in Sources */,
 				E08F55F62A6C752D00F128B4 /* backgroundGradient.swift in Sources */,
+				9BD87A972A6F390B00F8501A /* RichTextWindow.swift in Sources */,
 				B47243FD2957D4960074379F /* LoginView.swift in Sources */,
 				B47243F92957D4840074379F /* StatisticsReportView.swift in Sources */,
 				10E6C1CE28C8405D00BD46FB /* TutorialView.swift in Sources */,
 				61F0CA012A43F174007DF81F /* ChildMoodAndShirtColorView.swift in Sources */,
 				61F0CA0A2A43F3F3007DF81F /* ConfigureReportMenuModel.swift in Sources */,
+				9BD87A902A6F38BC00F8501A /* Image.swift in Sources */,
 				E06924902A5DD8D000E4C968 /* ProfileView.swift in Sources */,
 				B47243FF2957D4AC0074379F /* SignUpView.swift in Sources */,
 				B4294C0B2925873600706D86 /* RecentsModel.swift in Sources */,
@@ -654,6 +714,14 @@
 				minimumVersion = 1.0.0;
 			};
 		};
+		9BD87A842A6F33D100F8501A /* XCRemoteSwiftPackageReference "RichTextKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/danielsaidi/RichTextKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.7.2;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -661,6 +729,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 9869719D2A6987F800E986D2 /* XCRemoteSwiftPackageReference "ChartView" */;
 			productName = SwiftUICharts;
+		};
+		9BD87A852A6F33D100F8501A /* RichTextKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9BD87A842A6F33D100F8501A /* XCRemoteSwiftPackageReference "RichTextKit" */;
+			productName = RichTextKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 
