@@ -68,8 +68,8 @@ struct FinalReportPreviewView: View {
                     }
                     
                     HStack(spacing: 30) {
-                        QuestionsNotAnswered()
-                        TotalScore()
+                      //  QuestionsNotAnswered()
+                        //TotalScore()
                     }
                     
                     if barChartIsChecked {
