@@ -58,26 +58,17 @@ struct ReviewSummaryView: View {
                         .foregroundColor(Color.gray)
                         .multilineTextAlignment(.center)
                         .frame(width: 600)
-                        .padding(.bottom, -50)
                    
                     riskSummary
-//                     Spacer()
+                        .padding(.bottom, 50)
+                    
                     AttentionEmotionSummary
-                    
-                    // Image insertion and display
-                    Text("Attached Images:")
-                        .font(.custom("InriaSans-bold", size: 26))
-                        .padding(.top, 50)
-                    
-                    ImagePickerView()
                     
                     previousTests
                         .frame(height: 300)
                     nextButton
                     
                 }
-                
-                
             }
         }
     }
@@ -100,19 +91,24 @@ extension ReviewSummaryView{
                 Image(systemName: "info.circle.fill")
                     .font(.system(size: 23, weight: .heavy))
 
-                Spacer().frame(maxWidth: 200)
-                OptOutButtonViewModel(isChecked: $session.report.riskSummaryIsOptedOut)
-                                }.padding(.top, 100)
+                Spacer()
+                
+                OptOutButtonViewModel(isChecked: $session.report.attentionSocialEmotionalFunctioningIsOptedOut)
+            }
+            .padding(.horizontal)
 
             // Create a RichTextEditor entity here
-                ScrollView {
-                    // Rich text window editor
-                    RichTextWindow.editor.view
-                }
-                .frame(height: 500)
-                .navigationViewStyle(.stack)
-                .disabled(riskSummaryIsOptedOut)
-
+            VStack {
+                ImagePickerView()
+                    .disabled(attentionIsOptedOut)
+                
+                // Rich text window editor
+                RichTextWindow.editor.view
+            }
+//            .frame(height: 500)
+            .navigationViewStyle(.stack)
+            .disabled(riskSummaryIsOptedOut)
+            .padding(.horizontal)
 
             Button(action: {
                 attentionSocialEmotionalFunctioningTextIsSaved.toggle()
@@ -124,8 +120,6 @@ extension ReviewSummaryView{
                     .background(Color(red: 153/255, green: 153/255, blue: 153/255))
                     .cornerRadius(10)
             }
-            .padding(.top, 10)
-            .padding(.bottom)
             .disabled(attentionIsOptedOut)
         }
     }
@@ -147,18 +141,23 @@ extension ReviewSummaryView{
                 Image(systemName: "info.circle.fill")
                     .font(.system(size: 23, weight: .heavy))
                 
-                Spacer().frame(maxWidth: 540)
+                Spacer()
+
                 OptOutButtonViewModel(isChecked: $session.report.riskSummaryIsOptedOut)
-                                }.padding(.top, 100)
+            }.padding(.horizontal)
             
             // Create a RichTextEditor entity here
-                ScrollView {
-                    // Rich text window editor
-                    RichTextWindow.editor.view
-                }
-                .frame(height: 500)
-                .navigationViewStyle(.stack)
-                .disabled(session.report.riskSummaryIsOptedOut)
+            VStack {
+                ImagePickerView()
+                    .disabled(riskSummaryIsOptedOut)
+                
+                // Rich text window editor
+                RichTextWindow.editor.view
+            }
+//            .frame(height: 500)
+            .navigationViewStyle(.stack)
+            .disabled(session.report.riskSummaryIsOptedOut)
+            .padding(.horizontal)
             
             Button(action: {
                 riskSummaryTextIsSaved = true
