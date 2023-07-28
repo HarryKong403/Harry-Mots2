@@ -20,11 +20,11 @@ struct ConfigureReportView: View {
 
 
     @State private var barChartIsChecked = true
-    @State private var scatterChartIsChecked = false
+    @State private var scatterChartIsChecked = true
     @State private var pieChartIsChecked = true
     @State private var radarChartIsChecked = false
     @State private var allCategoriesIsChecked = false
-    @State private var worseThreeIsChecked = false
+    @State private var weakestChartIsChecked = true
 
     @State private var showCheckboxes = false
 
@@ -36,11 +36,12 @@ struct ConfigureReportView: View {
     @State private var isHoldingWeaknessChart = false
     @State private var isHoldingBarChart = false
     @State private var isHoldingStrength = false
+    @State private var isHoldingScatterChart = false
 
 
     @State private var isChecked = false
 
-    let diagramTypes = ["Total Score", "Areas of Strength", "Bar Chart", "Scatter Chart", "Pie Chart", "Radar Chart"]
+    let diagramTypes = ["Total Score", "Areas of Strength", "Bar Chart", "Scatter Plot", "Pie Chart", "Radar Chart"]
 
     var diagramStates: [String: Binding<Bool>] {
         [
@@ -48,7 +49,7 @@ struct ConfigureReportView: View {
             
             "Areas of Strength": $strengthIsChecked,
             "Bar Chart": $barChartIsChecked,
-            "Scatter Chart": $scatterChartIsChecked,
+            "Scatter Plot": $scatterChartIsChecked,
             "Pie Chart": $pieChartIsChecked,
             "Radar Chart": $radarChartIsChecked
 
@@ -78,7 +79,7 @@ struct ConfigureReportView: View {
                             .bold()
                             .font(.custom("InriaSans-Regular", size: 48))
                             .padding(.top, 50)
-                        Text("View your Patients Score and Customize your Final Report. Remove Any Chart by Holding it Down, Click the Plus Button to add it Back. ")
+                        Text("View Scores and Customize the Final Report. Press Down to Charts, Click the Plus Button to add it Back. ")
                             .font(.inriaBoldSubtitle)
                             .foregroundColor(Color.gray)
                             .multilineTextAlignment(.center)
@@ -98,8 +99,10 @@ struct ConfigureReportView: View {
                             }
                             
                         }
-
-                        WeakestCategoriesView(session: session)
+                        
+                        if weakestChartIsChecked {
+                            WeakestCategoriesView(session: session)
+                        }
 
                         HStack{
 
@@ -112,6 +115,12 @@ struct ConfigureReportView: View {
                                 pieChart
                             }
 
+                        }
+                        
+                        HStack{
+                            if scatterChartIsChecked{
+                                scatterChart
+                            }
                         }
                         HStack{
 
@@ -130,6 +139,9 @@ struct ConfigureReportView: View {
     }
 }
 
+
+//TODO: when you click delegte it doesnt go away for this chart only
+
 struct WeakestCategoriesView: View {
     @StateObject var session: SessionModel
 
@@ -146,80 +158,121 @@ struct WeakestCategoriesView: View {
 
 ]
 
+    @State private var isHoldingWeaknessChart = false
+    @State private var weakestChartIsChecked = false
+    
     var body: some View  {
         ZStack {
-
-            VStack {
-                HStack {
-                    Menu {
-                        Picker("Weakest Categories", selection: $selectedCategory) {
-                            ForEach(weakestCategories, id: \.self) {
-                                Text("\($0)")
+            
+            VStack{
+                
+                VStack {
+                    HStack {
+                        Menu {
+                            Picker("Weakest Categories", selection: $selectedCategory) {
+                                ForEach(weakestCategories, id: \.self) {
+                                    Text("\($0)")
+                                }
                             }
+                        } label: {
+                            HStack {
+                                Text(selectedCategory)
+                                    .bold()
+                                    .font(.custom("InriaSans-Bold", size: 18))
+                                    .foregroundColor(.black)
+                                    .padding()
+                                //                            Spacer()
+                                Image(systemName: "chevron.down")
+                                    .foregroundColor(.black)
+                                    .padding(.trailing, 10)
+                            }
+                            .frame(width:280, height: 60)
+                            .background(Color.white).cornerRadius(10)
+                            
                         }
-                    } label: {
-                        HStack {
-                            Text(selectedCategory)
+                        
+                    }
+                    Picker("Time range", selection: $selectedTimeRange) {
+                        ForEach(timeRange, id: \.self) {
+                            Text("\($0)")
+                        }
+                    }.pickerStyle(.segmented).cornerRadius(10)
+                        .colorMultiply(.orange)
+                        .frame(width: 700)
+                    Chart {
+                        ForEach(chartData) { data in
+                            BarMark(
+                                x: .value("Score", data.category),
+                                y: .value("Category", data.categoryPercentage)
+                            ).foregroundStyle(
+                                data.categoryPercentage < 30 ? Color.orange :
+                                    data.categoryPercentage < 80  ? Color.blue : Color.green
+                            ).cornerRadius(10)
+                            RuleMark(y: .value("Needs to improve", 25))
+                                .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
+                                .foregroundStyle(Color.red)
+                                .annotation(alignment: .trailing) {
+                                    Text("Needs to improve")                                    .font(.custom("InriaSans-Bold", size: 14))
+                                }
+                            RuleMark(y: .value("Needs to improve", 50))
+                                .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
+                                .foregroundStyle(Color.blue)
+                                .annotation(alignment: .trailing) {
+                                    Text("Good")                                    .font(.custom("InriaSans-Bold", size: 14))
+                                    
+                                }
+                            RuleMark(y: .value("Needs to improve", 80))
+                                .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
+                                .foregroundStyle(Color.green)
+                                .annotation(alignment: .trailing) {
+                                    Text("Excellent")
+                                        .font(.custom("InriaSans-Bold", size: 14))
+                                }
+                            
+                        }
+                        
+                    }.frame(width: 700, height: 300)
+                    
+                }
+                .padding()
+                .background(Color.white.opacity(0.7))
+                .cornerRadius(20)
+                
+                .gesture(
+                    LongPressGesture(minimumDuration: 0.5)
+                        .onEnded{ _ in
+                            isHoldingWeaknessChart.toggle()
+                        }
+                    
+                )
+                
+                if isHoldingWeaknessChart{
+                    HStack{
+                        Button(action: {
+                            weakestChartIsChecked = false
+                            isHoldingWeaknessChart = false
+                        }){
+                            Image(systemName: "xmark")
+                                .foregroundColor(.red)
                                 .bold()
-                                .font(.custom("InriaSans-Bold", size: 18))
-                                .foregroundColor(.black)
                                 .padding()
-//                            Spacer()
-                            Image(systemName: "chevron.down")
-                                .foregroundColor(.black)
-                                .padding(.trailing, 10)
+                                .background(Color.white.opacity(0.5))
+                                .cornerRadius(30)
                         }
-                        .frame(width:280, height: 60)
-                        .background(Color.white).cornerRadius(10)
-
+                        Button(action: {
+                            weakestChartIsChecked = true
+                            isHoldingWeaknessChart = false
+                        }){
+                            Image(systemName: "checkmark")
+                                .foregroundColor(.green)
+                                .bold()
+                                .padding()
+                                .background(Color.white.opacity(0.5))
+                                .cornerRadius(30)
+                        }
                     }
-
-                                 }
-                Picker("Time range", selection: $selectedTimeRange) {
-                    ForEach(timeRange, id: \.self) {
-                        Text("\($0)")
-                    }
-                }.pickerStyle(.segmented).cornerRadius(10)
-                    .colorMultiply(.orange)
-                    .frame(width: 700)
-                Chart {
-                    ForEach(chartData) { data in
-                        BarMark(
-                            x: .value("Score", data.category),
-                            y: .value("Category", data.categoryPercentage)
-                        ).foregroundStyle(
-                            data.categoryPercentage < 30 ? Color.orange :
-                                data.categoryPercentage < 80  ? Color.blue : Color.green
-                        ).cornerRadius(10)
-                        RuleMark(y: .value("Needs to improve", 25))
-                            .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
-                            .foregroundStyle(Color.red)
-                            .annotation(alignment: .trailing) {
-                                Text("Needs to improve")                                    .font(.custom("InriaSans-Bold", size: 14))
-                            }
-                        RuleMark(y: .value("Needs to improve", 50))
-                            .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
-                            .foregroundStyle(Color.blue)
-                            .annotation(alignment: .trailing) {
-                                Text("Good")                                    .font(.custom("InriaSans-Bold", size: 14))
-
-                            }
-                        RuleMark(y: .value("Needs to improve", 80))
-                            .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
-                            .foregroundStyle(Color.green)
-                            .annotation(alignment: .trailing) {
-                                Text("Excellent")
-                                    .font(.custom("InriaSans-Bold", size: 14))
-                            }
-
-                    }
-
-                }.frame(width: 700, height: 300)
-
+                }
             }
-            .padding()
-            .background(Color.white.opacity(0.7))
-            .cornerRadius(20)
 
         }
     }
@@ -243,7 +296,7 @@ struct finalScore: View{
                 .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
                 .foregroundColor(Color.forestGreen)
                 .rotationEffect(Angle(degrees: 270))
-                .animation(.easeInOut(duration: 2.0))
+                .animation(.easeInOut(duration: 2.0), value: score)
 
                      }
 
@@ -392,20 +445,22 @@ extension ConfigureReportView{
                     .fill(Color("ui-commentBackground"))
                     .frame(width: 190, height: 90).cornerRadius(30)
                     .overlay(
-                        
                         Text("8/12")
                             .font(.custom("InriaSans-Regular", size: 35))
                             .foregroundColor(.gray)
                             .bold()
                             .padding()
+                            
                         
                         
                     )
             }
             .padding()
+            .padding(.bottom)
             .background(Color.black.opacity(0.3))
             .cornerRadius(30)
             
+            // hold down to delete
             .gesture(
                 LongPressGesture(minimumDuration: 0.5)
                     .onEnded{ _ in
@@ -456,28 +511,36 @@ extension ConfigureReportView {
                             CheckBoxViewModel(isChecked: isChecked)
                             Text(diagram)
                                 .font(.custom("InriaSans-Regular", size: 22))
+                                .frame(maxWidth: 170) // Set a fixed width for the VStack
+
                                 .onTapGesture {
                                     isChecked.wrappedValue.toggle()
                                 }
                         }
+
                     }
                 }
             }
+            
+
 
             VStack {
                 Spacer()
                 if showCheckboxes { // Show the checkboxes only when the variable is true
                     VStack{
                         HStack{
-                            CheckBoxViewModel(isChecked: $worseThreeIsChecked)
+                            CheckBoxViewModel(isChecked: $weakestChartIsChecked)
                             Text("Weakest Categories")
                                 .font(.custom("InriaSans-Regular", size: 22))
+                                .frame(maxWidth: 170) // Set a fixed width for the VStack
                         }
                         HStack{
                             CheckBoxViewModel(isChecked: $allCategoriesIsChecked)
                             Text("All Categories")
                                 .font(.custom("InriaSans-Regular", size: 22))
-                                .padding(.trailing)
+                                .frame(maxWidth: 170) // Set a fixed width for the VStack
+                                // .padding(.trailing)
+                            
                         }
                     }
                 }
@@ -628,8 +691,8 @@ extension ConfigureReportView {
                         .foregroundColor(.white)
                 }
                 .padding()
-                .background(Color.lightGray)
-                .cornerRadius(20)
+                .background(Color("AccentColor"))
+                .cornerRadius(25)
                 .padding()
 
             }
@@ -637,6 +700,67 @@ extension ConfigureReportView {
     }
 }
 
+extension ConfigureReportView{
+    var scatterChart: some View {
+        ZStack {
+            HStack{
+                VStack {
+                    Text("Scatter Plot")
+                    Chart {
+                        ForEach(chartData) { data in
+                            PointMark(
+                                x: .value("Score", data.category),
+                                y: .value("Category", data.categoryPercentage)
+                            ).foregroundStyle(by: .value("Category", data.category))
+                        }
+                    }   .frame(maxWidth: 500, minHeight: 300, maxHeight: 300)
+                        .chartYAxis {
+                            AxisMarks(position: .leading)
+                        }
+                        .chartXAxis{}
+                }
+                .padding()
+                .background(Color.white.opacity(0.5))
+                .cornerRadius(30)
+                //hold down to delete
+                .gesture(
+                    LongPressGesture(minimumDuration: 0.5)
+                        .onEnded{ _ in
+                            isHoldingScatterChart.toggle()
+                        }
+                    
+                )
+                
+                if isHoldingScatterChart{
+                    VStack{
+                        Button(action: {
+                            scatterChartIsChecked = false
+                            isHoldingScatterChart = false
+                        }){
+                            Image(systemName: "xmark")
+                                .foregroundColor(.red)
+                                .bold()
+                                .padding()
+                                .background(Color.white.opacity(0.5))
+                                .cornerRadius(30)
+                        }
+                        Button(action: {
+                            scatterChartIsChecked = true
+                            isHoldingScatterChart = false
+                        }){
+                            Image(systemName: "checkmark")
+                                .foregroundColor(.green)
+                                .bold()
+                                .padding()
+                                .background(Color.white.opacity(0.5))
+                                .cornerRadius(30)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
 
 struct ConfigureReportView_Previews: PreviewProvider {
     static var previews: some View {
@@ -646,657 +770,6 @@ struct ConfigureReportView_Previews: PreviewProvider {
     }
 }
     
-    
-//}import SwiftUI
-//import Charts
-//import SwiftUICharts
-//import WebKit
-//
-//
-//struct ConfigureReportView: View {
-//    @StateObject var session: SessionModel
-//
-//    @State var scoreValue: Float = 0.0
-//
-//
-//    @State private var barChartIsChecked = true
-//    @State private var scatterChartIsChecked = false
-//    @State private var pieChartIsChecked = true
-//    @State private var radarChartIsChecked = false
-//    @State private var allCategoriesIsChecked = false
-//    @State private var worseThreeIsChecked = false
-//
-//    @State private var showCheckboxes = false
-//
-//    @State private var totalScoreIsChecked = true
-//
-//    @State private var isHoldingTotalScore = false
-//    @State private var isHoldingPieChart = false
-//    @State private var isHoldingWeaknessChart = false
-//    @State private var isHoldingBarChart = false
-//
-//
-//
-//
-//    let diagramTypes = ["Total Score", "Bar Chart", "Scatter Chart", "Pie Chart", "Radar Chart"]
-//
-//    var diagramStates: [String: Binding<Bool>] {
-//        [
-//            "Total Score": $totalScoreIsChecked,
-//            "Bar Chart": $barChartIsChecked,
-//            "Scatter Chart": $scatterChartIsChecked,
-//            "Pie Chart": $pieChartIsChecked,
-//            "Radar Chart": $radarChartIsChecked
-//
-//        ]
-//    }
-//
-//    let chartData: [ChartAndGraphModel] = [
-//        .init(category: "Reflexes", categoryPercentage: 49, color: .blue ),
-//        .init(category: "Stationary", categoryPercentage: 67, color: .green ),
-//        .init(category: "Locomotion", categoryPercentage: 40, color: .orange ),
-//        .init(category: "Movement", categoryPercentage: 70, color: .purple),
-//        .init(category: "Grasping", categoryPercentage: 35, color: .red),
-//        .init(category: "Visual Motor Integration", categoryPercentage: 19,color: .teal),
-//        .init(category: "Object Manipulation", categoryPercentage: 92, color: .yellow)
-//    ]
-//
-//
-//    var body: some View {
-//
-//        ZStack {
-//            Color.gradientBackground.ignoresSafeArea()
-//
-//            ScrollView(showsIndicators: false) {
-//
-//                    VStack(spacing: 40) {
-//                        Text("Configure Report")
-//                            .bold()
-//                            .font(.custom("InriaSans-Regular", size: 48))
-//                            .padding(.top, 50)
-//                        Text("View your Patients Score and Select which Charts to include in the Final Report")
-//                            .font(.inriaBoldSubtitle)
-//                            .foregroundColor(Color.gray)
-//                            .multilineTextAlignment(.center)
-//                            .frame(width: 600)
-//
-//                            //diagrams
-//
-//                        HStack(spacing: 20) {
-//
-//                            if totalScoreIsChecked {
-//                                score
-//
-//                            }
-//
-//
-//
-//                          //  QuestionsNotAnswered()
-//
-//                        }
-//
-//                        WeakestCategoriesView(session: session)
-//
-//
-//
-//
-//
-//                        HStack{
-//
-//
-//                            if barChartIsChecked {
-//                                barChart
-//
-//                            }
-//                            if pieChartIsChecked {
-//                                pieChart
-//                            }
-//
-//                        }
-//                        HStack{
-//
-//                            plusButton
-//                            if showCheckboxes { // Show the checkboxes only when the variable is true
-//                                diagrams
-//                            }
-//                            Spacer()
-//                            nextButton
-//
-//                        }
-//                    }.frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .center)
-//                }
-//
-//        }
-//    }
-//}
-//
-//struct WeakestCategoriesView: View {
-//    @StateObject var session: SessionModel
-//
-//    @State var selectedTimeRange: String = "Past 3 months"
-//    @State var selectedCategory: String = "Weakest Category"
-//    let timeRange = ["Past 3 months", "Past 6 months", "Past 1 year", "Past 3 years", "All"]
-//    let weakestCategories = ["Weakest Category", "Two Weakest Categories", "Three Weakest Categories"]
-//
-//
-//    let chartData: [ChartAndGraphModel] = [
-//        .init(category: "Cat 1", categoryPercentage: 26, color: .green),
-//        .init(category: "Cat 2", categoryPercentage: 66, color: .blue),
-//        .init(category: "Cat 3", categoryPercentage: 89, color: .orange)
-//
-//]
-//
-//    var body: some View  {
-//        ZStack {
-//
-//            VStack {
-//                HStack {
-//                    Menu {
-//                        Picker("Weakest Categories", selection: $selectedCategory) {
-//                            ForEach(weakestCategories, id: \.self) {
-//                                Text("\($0)")
-//                            }
-//                        }
-//                    } label: {
-//                        HStack {
-//                            Text(selectedCategory)
-//                                .bold()
-//                                .font(.custom("InriaSans-Bold", size: 18))
-//                                .foregroundColor(.black)
-//                                .padding()
-////                            Spacer()
-//                            Image(systemName: "chevron.down")
-//                                .foregroundColor(.black)
-//                                .padding(.trailing, 10)
-//                        }
-//                        .frame(width:280, height: 60)
-//                        .background(Color.white).cornerRadius(10)
-//
-//                    }
-//
-////                    Spacer().frame(width: 85)
-////                        OptOutButtonViewModel(isChecked: $session.report.weakestCategoriesIsOptedOut)
-////
-//                                 }
-//                Picker("Time range", selection: $selectedTimeRange) {
-//                    ForEach(timeRange, id: \.self) {
-//                        Text("\($0)")
-//                    }
-//                }.pickerStyle(.segmented).cornerRadius(10)
-//                    .colorMultiply(.orange)
-//                    .frame(width: 700)
-//                Chart {
-//                    ForEach(chartData) { data in
-//                        BarMark(
-//                            x: .value("Score", data.category),
-//                            y: .value("Category", data.categoryPercentage)
-//                        ).foregroundStyle(
-//                            data.categoryPercentage < 30 ? Color.orange :
-//                                data.categoryPercentage < 80  ? Color.blue : Color.green
-//                        ).cornerRadius(10)
-//                        RuleMark(y: .value("Needs to improve", 25))
-//                            .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
-//                            .foregroundStyle(Color.red)
-//                            .annotation(alignment: .trailing) {
-//                                Text("Needs to improve")                                    .font(.custom("InriaSans-Bold", size: 14))
-//                            }
-//                        RuleMark(y: .value("Needs to improve", 50))
-//                            .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
-//                            .foregroundStyle(Color.blue)
-//                            .annotation(alignment: .trailing) {
-//                                Text("Good")                                    .font(.custom("InriaSans-Bold", size: 14))
-//
-//                            }
-//                        RuleMark(y: .value("Needs to improve", 80))
-//                            .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
-//                            .foregroundStyle(Color.green)
-//                            .annotation(alignment: .trailing) {
-//                                Text("Excellent")
-//                                    .font(.custom("InriaSans-Bold", size: 14))
-//                            }
-//
-//                    }
-//
-//                }.frame(width: 700, height: 300)
-//
-//            }
-//            .padding()
-//            .background(Color.white.opacity(0.7))
-//            .cornerRadius(20)
-//
-//        }
-//    }
-//}
-//
-////
-////struct QuestionsNotAnswered: View {
-////
-////    var body: some View {
-//////        Rectangle()
-//////            .fill(Color("ui-commentBackground"))
-//////            .frame(width: 407, height: 350).cornerRadius(24)
-//////            .overlay(
-////                VStack {
-////                    Text("Skipped Questions")
-////                        .font(.custom("InriaSans-Regular", size: 24))
-////                        .bold()
-////                        .foregroundColor(.white)
-////                        .padding()
-////                    Rectangle()
-////                        .fill(Color("ui-commentBackground"))
-////                        .frame(width: 225, height: 90).cornerRadius(30)
-////                        .overlay(
-////                            Text("14/100")
-////                                .font(.custom("InriaSans-Regular", size: 35))
-////                                .foregroundColor(.gray)
-////                                .bold()
-////                        )
-////                    Text("Unresponsive")
-////                        .font(.custom("InriaSans-Regular", size: 24))
-////                        .foregroundColor(.white)
-////                        .bold()
-////                        .padding()
-////
-////                    Rectangle()
-////                        .fill(Color.accentColor)
-////                        .frame(width: 225, height: 90).cornerRadius(30)
-////                        .overlay(
-////                            Text("10/100")
-////                                .font(.custom("InriaSans-Regular", size: 35))
-////                                .foregroundColor(.white)
-////                                .bold()
-////                        )
-////    }
-////                                .padding()
-////                                .background(Color.black.opacity(0.3))
-////                                .cornerRadius(30)
-////
-////
-////}
-////                            }
-//
-//struct finalScore: View{
-//    @Binding var score: Float
-//    var body: some View{
-//        ZStack{
-//            Circle()
-//                .stroke(lineWidth: 20.0)
-//                .opacity(0.20)
-//                .foregroundColor(Color.white)
-//            VStack{
-//                Text("\(Int(score * 100))%") // convert float to int
-//                    .font(.inria)
-//            }
-//
-//            Circle()
-//                .trim(from: 0.0, to: CGFloat(min(self.score, 1.0)))
-//                .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
-//                .foregroundColor(Color.forestGreen)
-//                .rotationEffect(Angle(degrees: 270))
-//                .animation(.easeInOut(duration: 2.0))
-//
-////            if score >= 0.8 {
-////                            Text("Pass") // Display "Pass" when score is 80% or higher
-////                                .font(.inriaBoldSubtitle)
-////                                .foregroundColor(.green)
-////                        } else {
-////                            Text("Fail") // Display "Fail" when score is less than 80%
-////                                .font(.inriaBoldSubtitle)
-////                                .foregroundColor(.red)
-////                        }
-//
-//            }
-//        }
-//    }
-//
-//
-//extension ConfigureReportView{
-//    var score: some View{
-//        Group{
-//            VStack{
-//                HStack{
-//                    Text("TOTAL SCORE")
-//                        .font(.custom("InriaSans-Regular", size: 25))
-//                        .bold()
-//                        .padding()
-//
-//                    NavigationLink(destination: ReportView(session: session)) {
-//                        // lets them see the individual questions they got right or wrong
-//                        Text("More")
-//                            .font(.inriaSmall)
-//                            .foregroundColor(.gray)
-//                            .padding(7)
-//                            .background(Color.gray.opacity(0.2))
-//                            .cornerRadius(11)
-//                    }
-//                }
-//                VStack{
-//                    finalScore(score: self.$scoreValue)
-//                        .frame(width: 160.0, height: 160.0)
-//                        .padding(20).onAppear(){
-//                            self.scoreValue = 0.79
-//                        }
-//                    HStack{
-//                        Rectangle()
-//                            .cornerRadius(5)
-//                            .opacity(0.50)
-//                            .foregroundColor(Color.forestGreen)
-//                            .frame(width: 20, height: 20)
-//                        Text("Correct:")
-//                            .padding()
-//                            .font(.inriaSmall)
-//                            .padding(.trailing, 10)
-//                        Text("\(Int(scoreValue * 100))/100")
-//                        // convert float to int for display
-//                            .font(.inriaSmall)
-//                    }
-//                    .padding(.bottom, -30)
-//                    HStack{
-//                        Rectangle()
-//                            .cornerRadius(5)
-//                            .opacity(0.20)
-//                            .foregroundColor(Color.white)
-//                            .frame(width: 20, height: 20)
-//                        Text("Incorrect:")
-//                            .padding()
-//                            .font(.inriaSmall)
-//                        Text("\(100 - Int(scoreValue * 100))/100")
-//                        // convert float to int for display
-//                            .font(.inriaSmall)
-//                    }
-//
-//                }
-//
-//                if scoreValue >= 0.8 {
-//                    Text("Pass") // Display "Pass" when score is 80% or higher
-//                        .font(.inriaBoldSubtitle)
-//                } else {
-//                    Text("Fail") // Display "Fail" when score is less than 80%
-//                        .font(.inriaBoldSubtitle)
-//                }
-//
-//                //            Text("FAILED")
-//                //                .font(.inriaBoldSubtitle)
-//
-//            }
-//            .padding()
-//            .background(Color("ui-commentBackground"))
-//            .cornerRadius(30)
-//
-//            .gesture(
-//                LongPressGesture(minimumDuration: 0.5)
-//                    .onEnded{ _ in
-//                        isHoldingTotalScore.toggle()
-//                    }
-//
-//            )
-//
-//            if isHoldingTotalScore{
-//                VStack{
-//                    Button(action: {
-//                        totalScoreIsChecked = false
-//                        isHoldingTotalScore = false
-//                    }){
-//                        Image(systemName: "xmark")
-//                            .foregroundColor(.red)
-//                            .bold()
-//                            .padding()
-//                            .background(Color.white.opacity(0.5))
-//                            .cornerRadius(30)
-//                    }
-//                    Button(action: {
-//                        totalScoreIsChecked = true
-//                        isHoldingTotalScore = false
-//                    }){
-//                        Image(systemName: "checkmark")
-//                            .foregroundColor(.green)
-//                            .bold()
-//                            .padding()
-//                            .background(Color.white.opacity(0.5))
-//                            .cornerRadius(30)
-//                    }
-//                }
-//            }
-//        }
-//    }
-//}
-//
-////
-////extension ConfigureReportView {
-////    var diagrams: some View {
-////        VStack {
-//////
-////            HStack {
-////                ForEach(diagramTypes, id: \.self) { diagram in
-////                    if let isChecked = diagramStates[diagram] {
-////                      CheckBoxViewModel(isChecked: isChecked)
-////
-////                        Text(diagram)
-////                            .font(.custom("InriaSans-Regular", size: 22))
-////                            .padding(.trailing)
-////                            .onTapGesture {
-////                                isChecked.wrappedValue.toggle()
-////                            }
-////                    }
-////                }
-////            }
-////
-////
-////            HStack {
-////                Spacer()
-////              CheckBoxViewModel(isChecked: $allCategoriesIsChecked)
-////                Text("All")
-////                    .font(.custom("InriaSans-Regular", size: 22))
-////                    .padding(.trailing)
-////              CheckBoxViewModel(isChecked: $worseThreeIsChecked)
-////                Text("Weakest Categories")
-////                    .font(.custom("InriaSans-Regular", size: 22))
-////
-////                Spacer()
-////            }
-////
-////        }
-////        .padding(.leading, 20)
-////    }
-////}
-//
-//extension ConfigureReportView {
-//    var diagrams: some View {
-//        VStack {
-//            VStack {
-//                ForEach(diagramTypes, id: \.self) { diagram in
-//                    if let isChecked = diagramStates[diagram] {
-//                        HStack{
-//                            CheckBoxViewModel(isChecked: isChecked)
-//                            Text(diagram)
-//                                .font(.custom("InriaSans-Regular", size: 22))
-//                                .onTapGesture {
-//                                    isChecked.wrappedValue.toggle()
-//                                }
-//                        }
-//                    }
-//                }
-//            }
-//
-//            VStack {
-//                Spacer()
-//                if showCheckboxes { // Show the checkboxes only when the variable is true
-//                    VStack{
-//                        HStack{
-//                            CheckBoxViewModel(isChecked: $worseThreeIsChecked)
-//                            Text("Weakest Categories")
-//                                .font(.custom("InriaSans-Regular", size: 22))
-//                        }
-//                        HStack{
-//                            CheckBoxViewModel(isChecked: $allCategoriesIsChecked)
-//                            Text("All Categories")
-//                                .font(.custom("InriaSans-Regular", size: 22))
-//                                .padding(.trailing)
-//                        }
-//                    }
-//                }
-//                Spacer()
-//            }
-//        }
-//        .padding()
-//        .background(Color.white.opacity(0.8))
-//        .cornerRadius(20)
-//    }
-//}
-//
-//
-//extension ConfigureReportView{
-//    var barChart: some View {
-//        HStack {
-//            ZStack {
-//                RoundedRectangle(cornerRadius: 24)
-//                    .fill(Color.black.opacity(0.08))
-//                    .frame(width: 407, height: 350)
-//                Chart {
-//                    ForEach(chartData) { data in
-//                        BarMark(
-//                            x: .value("Score", data.category),
-//                            y: .value("Category", data.categoryPercentage)
-//                        ).foregroundStyle(by: .value("Category", data.category))
-//                    }
-//                }.frame(width: 330, height: 300)
-//
-//                 .chartXAxis{}
-//
-//            }.padding(.horizontal, 25)
-//                .gesture(
-//                    LongPressGesture(minimumDuration: 0.5)
-//                        .onEnded{ _ in
-//                            isHoldingBarChart.toggle()
-//                        }
-//
-//                )
-//
-//                if isHoldingTotalScore{
-//                    VStack{
-//                        Button(action: {
-//                            barChartIsChecked = false
-//                            isHoldingBarChart = false
-//                        }){
-//                            Image(systemName: "xmark")
-//                                .foregroundColor(.red)
-//                                .bold()
-//                                .padding()
-//                                .background(Color.white.opacity(0.5))
-//                                .cornerRadius(30)
-//                        }
-//                        Button(action: {
-//                            barChartIsChecked = true
-//                            isHoldingBarChart = false
-//                        }){
-//                            Image(systemName: "checkmark")
-//                                .foregroundColor(.green)
-//                                .bold()
-//                                .padding()
-//                                .background(Color.white.opacity(0.5))
-//                                .cornerRadius(30)
-//                        }
-//                    }
-//                    .padding(.trailing)
-//                }
-//
-//        }
-//    }
-//}
-//
-//extension ConfigureReportView{
-//    var pieChart: some View {
-//        HStack {
-//            PieChartView(data: [49, 67, 40, 70, 35, 19, 92], title: "Pie Chart")
-//                .gesture(
-//                    LongPressGesture(minimumDuration: 0.5)
-//                        .onEnded{ _ in
-//                            isHoldingTotalScore.toggle()
-//                        }
-//
-//                )
-//                // trash and keep button
-//
-//                if isHoldingTotalScore{
-//                    VStack{
-//                        Button(action: {
-//                            pieChartIsChecked = false
-//                            isHoldingPieChart = false
-//                        }){
-//                            Image(systemName: "xmark")
-//                                .foregroundColor(.red)
-//                                .bold()
-//                                .padding()
-//                                .background(Color.white.opacity(0.5))
-//                                .cornerRadius(30)
-//                        }
-//                        Button(action: {
-//                            pieChartIsChecked = true
-//                            isHoldingPieChart = false
-//                        }){
-//                            Image(systemName: "checkmark")
-//                                .foregroundColor(.green)
-//                                .bold()
-//                                .padding()
-//                                .background(Color.white.opacity(0.5))
-//                                .cornerRadius(30)
-//                        }
-//                    }
-//                }
-//            }
-//
-//    }
-//}
-//
-//
-//extension ConfigureReportView {
-//    var plusButton: some View {
-//        HStack {
-//            Button(action: {
-//                showCheckboxes.toggle() // Toggle the state variable
-//            }) {
-//                Image(systemName: "plus.circle.fill")
-//                    .font(.inriaBold)
-//                    .foregroundColor(.accentColor)
-//                    .padding()
-//            }
-//        }
-//    }
-//}
-//
-//
-//extension ConfigureReportView {
-//    var nextButton: some View {
-//        HStack {
-//            NavigationLink(destination: ReportMenuView(session: session)) {
-//                // Next button to navigate to the ScreeningReportView
-//                HStack {
-//                    Text("Next")
-//                        .font(.custom("InriaSans-Regular", size: 25))
-//                        .foregroundColor(.white)
-//
-//                    Image(systemName: "chevron.right")
-//                        .font(.custom("InriaSans-Regular", size: 25))
-//                        .foregroundColor(.white)
-//                }
-//                .padding()
-//                .background(Color.lightGray)
-//                .cornerRadius(20)
-//                .padding()
-//
-//            }
-//        }
-//    }
-//}
-//
-//
-//struct ConfigureReportView_Previews: PreviewProvider {
-//    static var previews: some View {
-//        let sesion = SessionModel()
-//        sesion.loadData(bundleName: "modular")
-//        return ConfigureReportView(session: sesion)
-//    }
-//}
 
 //
 //import SwiftUI
