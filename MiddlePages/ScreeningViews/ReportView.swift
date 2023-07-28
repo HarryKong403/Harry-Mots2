@@ -217,23 +217,22 @@ extension ReportView {
                 }
                 Image(systemName: "info.circle.fill")
                 
-                Spacer().frame(maxWidth: 340)
-               
+                Spacer()
+                
                 OptOutButtonViewModel(isChecked: $observationImpressionOptedOut)
-                            }.padding(.bottom, 5)
+            }
+            .padding(.horizontal)
                
             VStack {
+                ImagePickerView()
+                    .disabled(observationImpressionOptedOut)
+                                
                 // Rich text window editor
                 RichTextWindow.editor.view
-
-                // Image insertion and display
-                Text("Attached Images:")
-                    .font(.custom("InriaSans-bold", size: 26))
-                    .frame(alignment: .leading)
-                ImagePickerView()
             }
             .navigationViewStyle(.stack)
             .disabled(observationImpressionOptedOut)
+            .padding(.horizontal)
             
             HStack{
                 saveButton
