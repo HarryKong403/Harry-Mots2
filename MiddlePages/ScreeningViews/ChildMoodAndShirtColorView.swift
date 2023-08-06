@@ -4,14 +4,12 @@
 //
 //  Created by Romaric Allahramadji on 5/27/23.
 //
-
 // ChildMoodView.swift
 
 import SwiftUI
 
-struct  ChildMoodAndShirtColorView: View {
-    @State private var selectedMood = "Select Mood"
-    @State private var selectedShirtColor = "Select Shirt Color"
+struct ChildMoodAndShirtColorView: View {
+    @StateObject var session: SessionModel
     
     let moods = ["Happy", "Neutral", "Nervous", "Confident", "Sad", "Angry", "Excited", "Tired"]
     let shirtColors = ["Red", "Blue", "Green", "Yellow", "Orange", "Pink", "Purple", "White", "Black", "Gray"]
@@ -28,17 +26,18 @@ struct  ChildMoodAndShirtColorView: View {
                     Text("Shirt color")
                         .font(.custom("Montserrat Regular", size: 20))
                         .frame(maxWidth: .infinity, alignment: .leading)
+                  
                 }.padding(.leading, 20)
                 HStack {
                     Menu {
-                        Picker("Child Mood", selection: $selectedMood) {
+                        Picker("Child Mood", selection: $session.selectedMood) {
                             ForEach(moods, id: \.self) {
                                 Text("\($0)")
                             }
                         }
                     } label: {
                         HStack {
-                            Text(selectedMood)
+                            Text(session.selectedMood)
                                 .font(.custom("Montserrat Regular", size: 16))
                                 .foregroundColor(.black)
                                 .padding()
@@ -55,7 +54,7 @@ struct  ChildMoodAndShirtColorView: View {
                     Spacer().frame(maxWidth: 130)
                     
                     Menu {
-                        Picker("Select shirt color", selection: $selectedShirtColor) {
+                        Picker("Select shirt color", selection: $session.selectedShirtColor) {
                             ForEach(shirtColors, id: \.self) {
                                 Text("\($0)")
                             }
@@ -63,7 +62,7 @@ struct  ChildMoodAndShirtColorView: View {
                         
                     } label: {
                         HStack {
-                            Text(selectedShirtColor)
+                            Text(session.selectedShirtColor)
                                 .font(.custom("Montserrat Regular", size: 16))
                                 .foregroundColor(.black)
                                 .padding()
@@ -84,6 +83,8 @@ struct  ChildMoodAndShirtColorView: View {
 
 struct ChildMoodView_Previews: PreviewProvider  {
     static var previews: some View {
-        ChildMoodAndShirtColorView()
+        let session = SessionModel();
+        session.loadData(bundleName: "modular")
+        return ChildMoodAndShirtColorView(session: session)
     }
 }

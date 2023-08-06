@@ -169,6 +169,7 @@
 		3A55AE90276AA6E7003AF5C6 /* ScreeningViews */ = {
 			isa = PBXGroup;
 			children = (
+				61F0C9FD2A43F161007DF81F /* AutoPopulationView.swift */,
 				B43195012977ACC7009587C4 /* AdvancedView.swift */,
 				61F0CA032A43F221007DF81F /* AttentionEmotionView.swift */,
 				61E995E12A4773E9006F2CBD /* BasicInfoView.swift */,
@@ -214,9 +215,9 @@
 				10E6C1C128C8405D00BD46FB /* Tutorial */,
 				3ABD2D85274DD3C400410EF6 /* HomePage */,
 				B47243E12957D28E0074379F /* QuestionView */,
+				9BD87A872A6F383400F8501A /* RichTextEditor */,
 				B47243F22957D2A20074379F /* Child Profile */,
 				E06924932A60A3DD00E4C968 /* ScreeningModel */,
-				9BD87A872A6F383400F8501A /* RichTextEditor */,
 				61F0C9FA2A43EE84007DF81F /* ScreeningViewModel */,
 				3A55AE90276AA6E7003AF5C6 /* ScreeningViews */,
 				3A7A88D82703FAB00001161E /* Info.plist */,
@@ -251,7 +252,6 @@
 				61F0CA002A43F174007DF81F /* CheckBoxViewModel.swift */,
 				B4294C182925D3FE00706D86 /* ViewHelpers.swift */,
 				98C59F6C2A699C0300DB34A5 /* OptOutButtonViewModel.swift */,
-				61F0C9FD2A43F161007DF81F /* AutoPopulationView.swift */,
 			);
 			path = ScreeningViewModel;
 			sourceTree = "<group>";

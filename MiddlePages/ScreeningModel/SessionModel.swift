@@ -47,6 +47,8 @@ struct ScreeningSubjectiveAssessment {
     var performance2 = ScreeningSubjectiveQuestion(title: "Adaptation Skill Level", answer: 5, notApplicable: false)
     var performance3 = ScreeningSubjectiveQuestion(title: "Intelligibility", answer: 2, notApplicable: false)
     
+    
+    
     var questions: [ScreeningSubjectiveQuestion] {
         get {
             [performance1, performance2, performance3]
@@ -57,6 +59,18 @@ struct ScreeningSubjectiveAssessment {
             performance2 = newValue[1];
             performance3 = newValue[2];
         }
+    }
+    
+    func subjectiveLevels(performance: Float) -> String {
+        if performance < 5 {
+            return "poor"
+        } else if performance >= 5 && performance < 8 {
+            return "good"
+        } else if performance >= 8 {
+            return "excellent"
+        }
+        
+        return "Unknown"
     }
 }
 
@@ -308,6 +322,9 @@ class SessionModel: ObservableObject {
     
     let masterReports: Binding<[ScreeningReport]>!
     let showingScreening: Binding<Bool>!
+    
+    @Published var selectedMood = "Select Mood"
+    @Published var selectedShirtColor = "Select Shirt Color"
     
     @Published var section: ScreeningSection! = .meta
 

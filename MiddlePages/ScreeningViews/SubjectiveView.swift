@@ -49,7 +49,7 @@ struct SubjectiveView: View {
                             .frame(width: 700)
                             .padding()
                         
-                        ChildMoodAndShirtColorView()
+                        ChildMoodAndShirtColorView(session: session)
                 
                         additionalComments
                         

@@ -15,7 +15,6 @@ struct FinalReportPreviewView: View {
     
     @State private var technologyDetailsText = ""
     
-    
     @State private var barChartIsChecked = true
     @State private var scatterChartIsChecked = true
     @State private var pieChartIsChecked = true
@@ -23,7 +22,8 @@ struct FinalReportPreviewView: View {
     @State private var allCategoriesIsChecked = false
     @State private var worseThreeIsChecked = false
     
-    let diagramTypes = ["Bar Chart", "Scatter Chart", "Pie Chart", "Radar Chart"]
+    
+   // let diagramTypes = ["Bar Chart", "Scatter Chart", "Pie Chart", "Radar Chart"]
     
     var diagramStates: [String: Binding<Bool>] {
         [
@@ -46,10 +46,11 @@ struct FinalReportPreviewView: View {
     
     let remarks: [String] = ["Needs to improve", "Good", "Excellent"]
     
-    func subjectiveQuestion(_ question: ScreeningSubjectiveQuestion) -> some View {
-        Text("\(question.title): \(Int(question.answer))")
-    }
-    
+// Don't know why this is here....Romaric
+//    func subjectiveQuestion(_ question: ScreeningSubjectiveQuestion) -> some View {
+//        Text("\(question.title): \(Int(question.answer))")
+//    }
+//
     var body: some View {
         ZStack {
             Color.background.ignoresSafeArea()
@@ -60,8 +61,8 @@ struct FinalReportPreviewView: View {
                     
                     specialists
                     
-                    diagrams
-                    
+                    subjectiveAnalysis
+                
                     if !session.report.weakestCategoriesIsOptedOut {
                         WeakestCategoriesView(session: session)
                             .disabled(true)
@@ -84,16 +85,7 @@ struct FinalReportPreviewView: View {
                         pieChart
                     }
                     
-                    
                     VStack(alignment: .leading) {
-                        Section {
-                            ForEach(session.report.subjectiveAssessment.questions, id: \.title) { question in
-                                self.subjectiveQuestion(question)
-                            }
-                        } header: {
-                            Text("Subjective")
-                        }
-                        
                         attentionAndEmotion
                         
                         riskSummary
@@ -112,55 +104,55 @@ struct FinalReportPreviewView: View {
         }
     }
 }
-extension FinalReportPreviewView {
-    var diagrams: some View {
-        VStack {
-            Text("Diagrams: ")
-                .font(.custom("InriaSans-bold", size: 36))
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-            
-            HStack {
-                Text("Types:")
-                    .font(.custom("InriaSans-Bold", size: 28))
-                    .padding(.trailing)
-                ForEach(diagramTypes, id: \.self) { diagram in
-                    if let isChecked = diagramStates[diagram] {
-                        CheckBoxViewModel(isChecked: isChecked)
-                        
-                        Text(diagram)
-                            .font(.custom("InriaSans-Regular", size: 22))
-                            .padding(.trailing)
-                            .onTapGesture {
-                                isChecked.wrappedValue.toggle()
-                            }
-                    }
-                }
-                Spacer()
-            }
-            HStack {
-                Text("Categories: ")
-                    .font(.custom("InriaSans-Bold", size: 28))
-                    .padding(.trailing)
-                CheckBoxViewModel(isChecked: $allCategoriesIsChecked)
-                Text("All")
-                    .font(.custom("InriaSans-Regular", size: 22))
-                    .padding(.trailing)
-                CheckBoxViewModel(isChecked: $worseThreeIsChecked)
-                Text("Worse Three")
-                    .font(.custom("InriaSans-Regular", size: 22))
-                
-                Spacer()
-            }
-            
-        }
-        .padding(.leading, 20)
-    }
-}
+//extension FinalReportPreviewView {
+//    var diagrams: some View {
+//        VStack {
+//            Text("Diagrams: ")
+//                .font(.custom("InriaSans-bold", size: 36))
+//                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+//
+//            HStack {
+//                Text("Types:")
+//                    .font(.custom("InriaSans-Bold", size: 28))
+//                    .padding(.trailing)
+//                ForEach(diagramTypes, id: \.self) { diagram in
+//                    if let isChecked = diagramStates[diagram] {
+//                        CheckBoxViewModel(isChecked: isChecked)
+//
+//                        Text(diagram)
+//                            .font(.custom("InriaSans-Regular", size: 22))
+//                            .padding(.trailing)
+//                            .onTapGesture {
+//                                isChecked.wrappedValue.toggle()
+//                            }
+//                    }
+//                }
+//                Spacer()
+//            }
+//            HStack {
+//                Text("Categories: ")
+//                    .font(.custom("InriaSans-Bold", size: 28))
+//                    .padding(.trailing)
+//                CheckBoxViewModel(isChecked: $allCategoriesIsChecked)
+//                Text("All")
+//                    .font(.custom("InriaSans-Regular", size: 22))
+//                    .padding(.trailing)
+//                CheckBoxViewModel(isChecked: $worseThreeIsChecked)
+//                Text("Worse Three")
+//                    .font(.custom("InriaSans-Regular", size: 22))
+//
+//                Spacer()
+//            }
+//
+//        }
+//        .padding(.leading, 20)
+//    }
+//}
 
 extension FinalReportPreviewView {
     var finalReportHeader: some View {
         VStack {
-            Text("Final Report ")
+            Text("Final Report(Preview) ")
                 .font(.custom("InriaSans-bold", size: 46))
                 .padding(.bottom, 40)
             
@@ -174,7 +166,7 @@ extension FinalReportPreviewView {
                         .foregroundColor(.gray)
                         .padding(.bottom, 20)
                 )
-            Text("Myelin")
+            Text(session.profile.firstName)
                 .font(.custom("InriaSans-bold", size: 36))
             
             VStack(alignment: .leading) {
@@ -182,7 +174,7 @@ extension FinalReportPreviewView {
                     Rectangle()
                         .fill(Color("ui-commentBackground"))
                         .cornerRadius(10)
-                    Text("Date of Birth:")
+                    Text("Date of Birth: \(session.profile.birthday.formatted(date: .long, time: .omitted))")
                         .font(.custom("InriaSans-Regular", size: 24))
                         .padding(10)
                 }
@@ -190,7 +182,7 @@ extension FinalReportPreviewView {
                     Rectangle()
                         .fill(Color("ui-commentBackground"))
                         .cornerRadius(10)
-                    Text("Age:")
+                    Text("Age: \(session.profile.age)")
                         .font(.custom("InriaSans-Regular", size: 24))
                         .padding(10)
                 }
@@ -198,7 +190,7 @@ extension FinalReportPreviewView {
                     Rectangle()
                         .fill(Color("ui-commentBackground"))
                         .cornerRadius(10)
-                    Text("Grade:")
+                    Text("Grade: \(session.profile.grade.rawValue)")
                         .font(.custom("InriaSans-Regular", size: 24))
                         .padding(10)
                 }
@@ -207,7 +199,7 @@ extension FinalReportPreviewView {
                         Rectangle()
                             .fill(Color("ui-commentBackground"))
                             .cornerRadius(10)
-                        Text("Organization Name:")
+                        Text("Organization Name: ")
                             .font(.custom("InriaSans-Regular", size: 24))
                             .padding(10)
                     }
@@ -257,93 +249,6 @@ extension FinalReportPreviewView {
         }.padding(.vertical)
     }
 }
-
-extension FinalReportPreviewView{
-    var barChart: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: 24)
-                .fill(Color.white)
-                .frame(maxWidth: 700, minHeight: 400)
-            VStack {
-                Text("Bar Chart")
-                Chart {
-                    ForEach(chartData) { data in
-                        BarMark(
-                            x: .value("Score", data.category),
-                            y: .value("Category", data.categoryPercentage)
-                        ).foregroundStyle(by: .value("Category", data.category))
-                    }
-                }.frame(maxWidth: 500, minHeight: 300, maxHeight: 300)
-                    .chartYAxis {
-                        AxisMarks(position: .leading) { mark in
-                            AxisValueLabel()
-                            AxisGridLine()
-                        }
-                    }
-                    .chartXAxis{}
-                
-            }.shadow(radius: 5)
-        }
-    }
-}
-
-extension FinalReportPreviewView {
-    var pieChart: some View {
-        Group {
-            ZStack {
-                if #available(iOS 17.0, *) {
-                    RoundedRectangle(cornerRadius: 24)
-                        .fill(Color.white)
-                        .frame(maxWidth: 700, minHeight: 400)
-                    Text("Pie chart available in xcode 15")
-#warning("Pie chart available in xcode 15")
-                    //                    VStack {
-                    //                        Text("Pie Chart")
-                    //                    Chart(chartData) { data in
-                    //                        SectorMark(
-                    //                            angle: .value("Pie Chart", data.categoryPercentage), angularInset: 1.7
-                    //                        )
-                    //                        .foregroundStyle(by: .value("Category", data.category))
-                    //                        .cornerRadius(3)
-                    //                    //
-                    //                    //                    }.frame(maxWidth: 350, minHeight: 330, maxHeight: 330)
-                    //
-                    //                } else {
-                    //                    // Fallback on earlier versions
-                    //                    Text("Pie chart available in xcode 15")
-                    //                }
-                }
-            }
-        }
-    }
-}
-
-extension FinalReportPreviewView{
-    var scatterChart: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: 24)
-                .fill(Color.white)
-                .frame(maxWidth: 700, minHeight: 400)
-            VStack {
-                Text("Scatter Plot")
-                Chart {
-                    ForEach(chartData) { data in
-                        PointMark(
-                            x: .value("Score", data.category),
-                            y: .value("Category", data.categoryPercentage)
-                        ).foregroundStyle(by: .value("Category", data.category))
-                    }
-                }   .frame(maxWidth: 500, minHeight: 300, maxHeight: 300)
-                    .chartYAxis {
-                        AxisMarks(position: .leading)
-                    }
-                    .chartXAxis{}
-                
-            }.shadow(radius: 5)
-        }
-    }
-}
-
 
 extension FinalReportPreviewView {
     var specialists: some View {
@@ -411,6 +316,104 @@ extension FinalReportPreviewView {
                     }
                 }.padding(.horizontal)
             }
+        }
+    }
+}
+
+extension FinalReportPreviewView {
+    var subjectiveAnalysis: some View {
+        let independentMovementScore = session.report.subjectiveAssessment.performance1.answer
+        let adaptationSkillScore = session.report.subjectiveAssessment.performance2.answer
+        let intelligibility = session.report.subjectiveAssessment.performance3.answer
+        
+        
+        return Text("A \(session.selectedMood.lowercased()) Rick in a \(session.selectedShirtColor.lowercased()) shirt was seen for EVALUATION of Application Subtitle. He scored 61/90 indicating that 67% of the questions were answered correctly. His independent movement was as \(session.report.subjectiveAssessment.subjectiveLevels(performance: independentMovementScore)). His adaptation skill level was \(session.report.subjectiveAssessment.subjectiveLevels(performance: adaptationSkillScore)). His intelligibility was rated \(session.report.subjectiveAssessment.subjectiveLevels(performance: intelligibility)). Movement types of questions were included in this screening."
+        )
+        .font(.custom("InriaSans-Regular", size: 28))
+    }
+}
+
+extension FinalReportPreviewView{
+    var barChart: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 24)
+                .fill(Color.white)
+                .frame(maxWidth: 700, minHeight: 400)
+            VStack {
+                Text("Bar Chart")
+                Chart {
+                    ForEach(chartData) { data in
+                        BarMark(
+                            x: .value("Score", data.category),
+                            y: .value("Category", data.categoryPercentage)
+                        ).foregroundStyle(by: .value("Category", data.category))
+                    }
+                }.frame(maxWidth: 500, minHeight: 300, maxHeight: 300)
+                    .chartYAxis {
+                        AxisMarks(position: .leading) { mark in
+                            AxisValueLabel()
+                            AxisGridLine()
+                        }
+                    }
+                    .chartXAxis{}
+                
+            }.shadow(radius: 5)
+        }
+    }
+}
+
+extension FinalReportPreviewView {
+    var pieChart: some View {
+        Group {
+            ZStack {
+                if #available(iOS 17.0, *) {
+                    RoundedRectangle(cornerRadius: 24)
+                        .fill(Color.white)
+                        .frame(maxWidth: 700, minHeight: 400)
+                   Text("Pie chart available in xcode 15")
+#warning("Pie chart available in xcode 15")
+                    VStack {
+                        Text("Pie Chart")
+                        Chart(chartData) { data in
+//                            SectorMark(
+//                                angle: .value("Pie Chart", data.categoryPercentage), angularInset: 1.7
+//                            )
+//                            .foregroundStyle(by: .value("Category", data.category))
+//                            .cornerRadius(3)
+//
+                        }.frame(maxWidth: 350, minHeight: 330, maxHeight: 330)
+                    }
+                    } else {
+                        // Fallback on earlier versions
+                        Text("Pie chart available in xcode 15")
+                    }
+            }
+        }
+    }
+}
+
+extension FinalReportPreviewView{
+    var scatterChart: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 24)
+                .fill(Color.white)
+                .frame(maxWidth: 700, minHeight: 400)
+            VStack {
+                Text("Scatter Plot")
+                Chart {
+                    ForEach(chartData) { data in
+                        PointMark(
+                            x: .value("Score", data.category),
+                            y: .value("Category", data.categoryPercentage)
+                        ).foregroundStyle(by: .value("Category", data.category))
+                    }
+                }   .frame(maxWidth: 500, minHeight: 300, maxHeight: 300)
+                    .chartYAxis {
+                        AxisMarks(position: .leading)
+                    }
+                    .chartXAxis{}
+                
+            }.shadow(radius: 5)
         }
     }
 }
