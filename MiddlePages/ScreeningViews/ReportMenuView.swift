@@ -16,12 +16,8 @@ struct ReportMenuView: View {
  
         NavigationView {
             ZStack{
-                
-                Color.gradientBackground
-                .ignoresSafeArea()
-                
-                VStack{
-                    
+                Color.gradientBackground.ignoresSafeArea()
+                VStack {
                     Text("Construct Your Report")
                         .font(.inriaBold)
                     Text("Go Through Each Module to Customize the Elements in Your Final Report")
@@ -41,14 +37,11 @@ struct ReportMenuView: View {
                     
                 }
             }
-               ReportView(session: session)
+        TestScoresView(session: session)
                     .padding(.top, -60)
                    
-            }.navigationViewStyle(StackNavigationViewStyle())
-        
-        
+        }.navigationViewStyle(StackNavigationViewStyle())
     }
- 
 }
 
 extension ReportMenuView{
@@ -56,7 +49,7 @@ extension ReportMenuView{
         Button(action: {
             
         }) {
-            NavigationLink(destination: ReportView(session: session)) {
+            NavigationLink(destination: TestScoresView(session: session)) {
                 HStack{
                     Image(systemName: "book.circle")
                         .resizable()
@@ -129,7 +122,6 @@ extension ReportMenuView{
                         .font(.custom("InriaSans-Regular", size: 36))
                     
                 }
-                
                 .foregroundColor(.white)
                 .frame(width: 600, height: 150)
                 .background(Color.gray).cornerRadius(30)

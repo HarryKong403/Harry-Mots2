@@ -22,6 +22,8 @@ struct FinalReportPreviewView: View {
     @State private var allCategoriesIsChecked = false
     @State private var worseThreeIsChecked = false
     
+    @State private var showSubjectiveView = false
+    
     
    // let diagramTypes = ["Bar Chart", "Scatter Chart", "Pie Chart", "Radar Chart"]
     
@@ -55,24 +57,22 @@ struct FinalReportPreviewView: View {
         ZStack {
             Color.background.ignoresSafeArea()
             ScrollView {
-                VStack(alignment: .leading, spacing: 30) {
-                    
-                    finalReportHeader
-                    
-                    specialists
-                    
-                    subjectiveAnalysis
+                VStack(spacing: 30) {
+                    VStack {
+                        finalReportHeader
+
+                        specialists
+                        
+                        subjectiveAnalysis
+                        
+                        subjectiveScoring
+                    }
                 
                     if !session.report.weakestCategoriesIsOptedOut {
                         WeakestCategoriesView(session: session)
                             .disabled(true)
                     }
-                    
-                    HStack(spacing: 30) {
-                      //  QuestionsNotAnswered()
-                        //TotalScore()
-                    }
-                    
+             
                     if barChartIsChecked {
                         barChart
                     }
@@ -96,58 +96,13 @@ struct FinalReportPreviewView: View {
                         
                         technologyDetails
                         
-                        generateButton
-                        
                     }
+                    generateButton
                 }.padding()
             }
         }
     }
 }
-//extension FinalReportPreviewView {
-//    var diagrams: some View {
-//        VStack {
-//            Text("Diagrams: ")
-//                .font(.custom("InriaSans-bold", size: 36))
-//                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-//
-//            HStack {
-//                Text("Types:")
-//                    .font(.custom("InriaSans-Bold", size: 28))
-//                    .padding(.trailing)
-//                ForEach(diagramTypes, id: \.self) { diagram in
-//                    if let isChecked = diagramStates[diagram] {
-//                        CheckBoxViewModel(isChecked: isChecked)
-//
-//                        Text(diagram)
-//                            .font(.custom("InriaSans-Regular", size: 22))
-//                            .padding(.trailing)
-//                            .onTapGesture {
-//                                isChecked.wrappedValue.toggle()
-//                            }
-//                    }
-//                }
-//                Spacer()
-//            }
-//            HStack {
-//                Text("Categories: ")
-//                    .font(.custom("InriaSans-Bold", size: 28))
-//                    .padding(.trailing)
-//                CheckBoxViewModel(isChecked: $allCategoriesIsChecked)
-//                Text("All")
-//                    .font(.custom("InriaSans-Regular", size: 22))
-//                    .padding(.trailing)
-//                CheckBoxViewModel(isChecked: $worseThreeIsChecked)
-//                Text("Worse Three")
-//                    .font(.custom("InriaSans-Regular", size: 22))
-//
-//                Spacer()
-//            }
-//
-//        }
-//        .padding(.leading, 20)
-//    }
-//}
 
 extension FinalReportPreviewView {
     var finalReportHeader: some View {
@@ -199,7 +154,7 @@ extension FinalReportPreviewView {
                         Rectangle()
                             .fill(Color("ui-commentBackground"))
                             .cornerRadius(10)
-                        Text("Organization Name: ")
+                        Text("Organization Name: \(session.profile.organization)")
                             .font(.custom("InriaSans-Regular", size: 24))
                             .padding(10)
                     }
@@ -208,7 +163,7 @@ extension FinalReportPreviewView {
                             .fill(Color("ui-commentBackground"))
                             .cornerRadius(10)
                         
-                        Text("Location:")
+                        Text("Location: \(session.profile.room_department)")
                             .font(.custom("InriaSans-Regular", size: 24))
                             .padding(10)
                     }
@@ -216,7 +171,7 @@ extension FinalReportPreviewView {
                         Rectangle()
                             .fill(Color("ui-commentBackground"))
                             .cornerRadius(10)
-                        Text("State/Province:")
+                        Text("State/Province:  \(session.profile.screeningLocationState)")
                             .font(.custom("InriaSans-Regular", size: 24))
                             .padding(10)
                     }
@@ -224,7 +179,7 @@ extension FinalReportPreviewView {
                         Rectangle()
                             .fill(Color("ui-commentBackground"))
                             .cornerRadius(10)
-                        Text("City:")
+                        Text("City:  \(session.profile.screeningLocationCity)")
                             .font(.custom("InriaSans-Regular", size: 24))
                             .padding(10)
                     }
@@ -232,7 +187,7 @@ extension FinalReportPreviewView {
                         Rectangle()
                             .fill(Color("ui-commentBackground"))
                             .cornerRadius(10)
-                        Text("Parent/Guardian1:")
+                        Text("Parent/Guardian1:  \(session.profile.teacher_pcpFirstName)  \(session.profile.teacher_pcpLastName)")
                             .font(.custom("InriaSans-Regular", size: 24))
                             .padding(10)
                     }
@@ -256,7 +211,6 @@ extension FinalReportPreviewView {
             Text("Specialists")
                 .font(.custom("InriaSans-Bold", size: 26))
             HStack {
-                
                 HStack {
                     Circle()
                         .fill(Color.white)
@@ -269,7 +223,7 @@ extension FinalReportPreviewView {
                         )
                         .padding(.bottom, 30)
                     VStack(alignment: .leading){
-                        Text("Name: Romaric")
+                        Text("Name:  \(session.profile.specialistFirstName)  \(session.profile.specialistLastName)")
                             .padding(.vertical, 5)
                             .font(.custom("InriaSans-Regular", size: 20))
                         Text("Specialist type: \n Unknown")
@@ -322,14 +276,93 @@ extension FinalReportPreviewView {
 
 extension FinalReportPreviewView {
     var subjectiveAnalysis: some View {
-        let independentMovementScore = session.report.subjectiveAssessment.performance1.answer
-        let adaptationSkillScore = session.report.subjectiveAssessment.performance2.answer
-        let intelligibility = session.report.subjectiveAssessment.performance3.answer
-        
-        
-        return Text("A \(session.selectedMood.lowercased()) Rick in a \(session.selectedShirtColor.lowercased()) shirt was seen for EVALUATION of Application Subtitle. He scored 61/90 indicating that 67% of the questions were answered correctly. His independent movement was as \(session.report.subjectiveAssessment.subjectiveLevels(performance: independentMovementScore)). His adaptation skill level was \(session.report.subjectiveAssessment.subjectiveLevels(performance: adaptationSkillScore)). His intelligibility was rated \(session.report.subjectiveAssessment.subjectiveLevels(performance: intelligibility)). Movement types of questions were included in this screening."
+        return Text("A \(session.selectedMood.lowercased()) \(session.profile.specialistFirstName) in a \(session.selectedShirtColor.lowercased()) shirt was screened for gross and fine motor skills. He scored 61/90 indicating that 67% of the questions were answered correctly. Fine motor skills tasks were included in this screening."
         )
         .font(.custom("InriaSans-Regular", size: 28))
+    }
+}
+
+extension FinalReportPreviewView {
+    var subjectiveScoring: some View {
+        VStack(alignment: .leading) {
+            HStack {
+                Text("Subjective Scoring")
+                    .font(.custom("InriaSans-Bold", size: 25))
+                Spacer().frame(maxWidth: 400)
+                
+                NavigationLink(destination: SubjectiveView(session: session)) {
+                    Text("Modify Score")
+                        .font(.custom("InriaSans-Bold", size: 22))
+                        .foregroundColor(.black)
+                        .padding(.vertical, 5)
+                        .padding(.horizontal, 15)
+                        .background(Color("ui-commentBackground"))
+                        .cornerRadius(10)
+                }.padding(.trailing)
+                    
+            }.padding(.horizontal)
+            HStack(spacing: 60) {
+                VStack {
+                    HStack {
+                        Text("Independent Movement")
+                            .font(.custom("InriaSans-Bold", size: 18))
+                            .frame(width: 200)
+                        Image(systemName: "info.circle.fill")
+                            .resizable()
+                            .foregroundColor(Color.gray)
+                            .font(.system(size: 25))
+                            .frame(width: 15, height: 15)
+                    }
+                    ZStack {
+                        Circle()
+                            .fill(Color(red: 248/250, green: 214/250, blue: 99/250, opacity: 1.0))
+                            .frame(width: 110)
+                        Text("\(Int(session.report.subjectiveAssessment.performance1.answer))/10")
+                            .font(.custom("InriaSans-Bold", size: 28))
+                    }
+                }.padding(.horizontal, 10)
+                    
+                VStack {
+                    HStack {
+                        Text("Adaptation Skill level")
+                            .font(.custom("InriaSans-Bold", size: 18))
+                            .frame(width: 170)
+                        Image(systemName: "info.circle.fill")
+                            .resizable()
+                            .foregroundColor(Color.gray)
+                            .font(.system(size: 25))
+                            .frame(width: 15, height: 15)
+                    }
+                    ZStack {
+                        Circle()
+                            .fill(Color(red: 232/250, green: 130/250, blue: 127/250, opacity: 1.0))
+                            .frame(width: 110)
+                        Text("\(Int(session.report.subjectiveAssessment.performance2.answer))/10")
+                            .font(.custom("InriaSans-Bold", size: 28))
+                    }
+                }.padding(.trailing)
+                VStack {
+                    HStack {
+                        Text("Intelligibility")
+                            .font(.custom("InriaSans-Bold", size: 18))
+                            .frame(width: 105)
+                        Image(systemName: "info.circle.fill")
+                            .resizable()
+                            .foregroundColor(Color.gray)
+                            .font(.system(size: 25))
+                            .frame(width: 15, height: 15)
+                    }
+                    ZStack {
+                        Circle()
+                            .fill(Color(red: 191/250, green: 225/250, blue: 167/250, opacity: 1.0))
+                            .frame(width: 110)
+                        Text("\(Int(session.report.subjectiveAssessment.performance3.answer))/10")
+                            .font(.custom("InriaSans-Bold", size: 28))
+                    }
+                }.padding(30)
+            }.background(Color.white)
+                .cornerRadius(30)
+        }.padding(.vertical)
     }
 }
 

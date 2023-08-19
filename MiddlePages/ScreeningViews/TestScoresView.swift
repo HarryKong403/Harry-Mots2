@@ -12,7 +12,7 @@ import PhotosUI
 
 
 //add functionality to send the report to different places...
-struct ReportView: View {
+struct TestScoresView: View {
    
     @Environment(\.presentationMode) var presentationMode
     @StateObject var session: SessionModel
@@ -34,20 +34,23 @@ struct ReportView: View {
     
     @State private var showBasicInfo = false
     
-    let categories = ["Default", "By Category"]
-    @State private var selectedCategory = "Default"
+    let scoreDisplayMode = ["Default", "By Category"]
+    @State var selectedDisplayMode = "Default"
     
     var body: some View {
         ZStack {
             Color.gradientBackground.ignoresSafeArea()
-                VStack{
-                    screeningReportViewHeader
+            ScrollView {
+                VStack {
+                    screeningTestScoresViewHeader
+                    
+                    ByCategory(session: session, displayMode: $selectedDisplayMode)
                     
                     assessmentDetails
                     
                     observationImpressionComments
                 }
-                .padding(.top, -180)
+            }.scrollContentBackground(.hidden)
         }
     }
     
@@ -55,35 +58,30 @@ struct ReportView: View {
         HStack {
             Text("ID")
             Text("Media")
-                .frame(width: 70, alignment: .leading)
-                .padding(.leading, 10)
+                .frame(minWidth: 70, alignment: .leading)
             Text("Question")
-                .frame(maxWidth: 220,  alignment: .leading)
+                .frame(minWidth: 270,  alignment: .leading)
+                .padding(.leading, 10)
             Text("Score")
                 .frame(width: 60)
-            Text("Late")
-                .frame(width: 60)
-            Text("Hints")
-                .frame(width: 60)
+                .padding(.leading, 5)
+            Text("Category")
+                .padding(.leading, 5)
             Text("Notes")
-                .frame(width: 200)
-        }.font(.custom("InriaSans-regular", size: 18))
-            .foregroundColor(Color("ui-background"))
-            .bold()
-            
+                .frame(minWidth: 60)
+                .padding(.leading, 50)
+        }.font(.custom("InriaSans-regular", size: 20))
+         .bold()
     }
-    
-    func subjectiveQuestion(_ question: ScreeningSubjectiveQuestion) -> some View {
-        Text("\(question.title): \(Int(question.answer))")
-    }
-    
     func question(_ question: ScreeningQuestionReport) -> some View {
         HStack {
             Text((question.index + 1).description)
+                .font(.custom("InriaSans-regular", size: 20))
+                .padding(.leading, 15)
             HStack {
              //   if let url = question.videoURL {
                     Button {
-                       // showingVideo = url as URL;
+                     //  showingVideo = url as URL;
                     } label: {
                         Image(systemName: "video.fill")
                             .resizable()
@@ -92,10 +90,10 @@ struct ReportView: View {
                             .frame(width: 15, height: 15)
                     }
                    
-       //         }
+                // }
            //     if let url = question.photo {
                     Button {
-                        //    showingPhoto = true
+                         showingPhoto = true
                     } label: {
                         Image(systemName: "headphones")
                             .resizable()
@@ -104,10 +102,10 @@ struct ReportView: View {
                             .frame(width: 12, height: 12)
                     }
                     .sheet(isPresented: $showingPhoto) {
-                    //    Image(uiImage: url)
+                      //  Image(uiImage: url)
                     }
                 Button {
-                        //    showingPhoto = true
+                        showingPhoto = true
                     } label: {
                         Image(systemName: "camera.fill")
                             .resizable()
@@ -125,83 +123,145 @@ struct ReportView: View {
             
          
             Text(question.description.prompt)
-                .fontWeight(.bold)
-                .frame(minWidth: 200, maxWidth: .infinity, alignment: .leading)
-            
+                .font(.custom("InriaSans-regular", size: 20))
+                .frame(minWidth: 270, maxWidth: .infinity, alignment: .leading)
             Text(question.score ? "1" : "0")
                 .frame(width: 60)
-            Text(question.time > question.description.maxTime ? "LATE" : "")
-                .frame(width: 60)
-            Text(question.hints > 0 ? question.hints.description : "")
-                .frame(width: 60)
+//            Text(question.time > question.description.maxTime ? "LATE" : "")
+//                .frame(width: 60)
+//            Text(question.hints > 0 ? question.hints.description : "")
+//                .frame(width: 60)
+            Text(question.description.category)
+                .font(.custom("InriaSans-regular", size: 17))
+                .frame(maxWidth: 100)
+             
+               
             Text(question.notes)
                 .frame(width: 200)
         }
     }
 }
 
-extension ReportView {
-    var screeningReportViewHeader: some View {
+extension TestScoresView {
+    var screeningTestScoresViewHeader: some View {
         VStack {
-            Spacer()
-            HStack{
+            HStack {
                 Spacer()
                 basicInfoButton
-                    .padding(.top, 20)
-            }
+            }.padding(.horizontal)
             HStack {
                 Text("Test Scores")
                     .font(.inriaBold)
-                    
-//                    .font(.custom("InriaSans-Regular", size: 36))
                 Image(systemName: "info.circle.fill")
                     .font(.system(size: 20, weight: .heavy))
-                 
-            }.padding(.horizontal)
+            }
             searchBar
         }
     }
 }
 
-extension ReportView {
-    var assessmentDetails: some View {
-        VStack(alignment: .leading) {
-           ZStack {
-                List {
-                    Section {
-                        ForEach(report.questionResults, id: \.description.prompt) { result in
-                            self.question(result)
-                        }
-                    }.listStyle(PlainListStyle())
-                        .sheet(item: self.$showingVideo) { url in
-                            VideoPlayer(player: AVPlayer(url: url as URL))
-                        }
-                    
-                }.frame(maxHeight: 370)
-                    .font(.inriaSmall)
-                    .scrollContentBackground(.hidden)
-                    .padding(.top, -150)
-                VStack(alignment: .leading) {
-                    Text("Assessment Details")
-                        .foregroundColor(.gray)
-                        .font(.custom("InriaSans-regular", size: 18))
-                        .bold()
-                        .padding(.leading, 10)
-                    self.questionHeader
-                        .padding(.leading, 10)
-                        .frame(maxWidth: 770, maxHeight: 40)
-                        .background(Color.gray)
-                        .padding(.bottom, 10)
-                        .cornerRadius(10)
-                        .padding(.bottom, 585)
-                        .padding(.top, -10)
-                }
+struct ByCategory: View {
+    @StateObject var session: SessionModel
+
+    @State private var selectedIndex = 0
+    @Binding var displayMode: String
+    let categories = ["Large Object Manipulation", "Stationary", "Locomotion", "Movement", "Grasping", "Visual Motor Integration", "Reflex"]
+    var body: some View {
+        if displayMode == "By Category" {
+            VStack {
+                HStack {
+                    ArrowButton(direction: .left, action: decrementIndex)
+                    Text(categories[selectedIndex])
+                        .font(.custom("InriaSans-regular", size: 28))
+                    ArrowButton(direction: .right, action: incrementIndex)
+                }.padding()
+                    .onChange(of: selectedIndex) { index in
+                        session.selectedCategory = categories[index]
+                    }
+                Text("Age range: \(session.testConfig.ageRange.rawValue)")
+                    .font(.custom("InriaSans-regular", size: 20))
             }
+        }
+    }
+        func incrementIndex() {
+            selectedIndex = (selectedIndex + 1) % categories.count
+        }
+        
+        func decrementIndex() {
+            selectedIndex = (selectedIndex - 1 + categories .count) % categories .count
+        }
+    }
+
+enum ArrowDirection {
+    case left
+    case right
+}
+
+struct ArrowButton: View {
+    let direction: ArrowDirection
+    let action: () -> Void
+    
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: direction == .left ? "chevron.left" : "chevron.right")
+                .font(.title)
+                .foregroundColor(.black)
+                .padding()
         }
     }
 }
 
-extension ReportView {
+extension TestScoresView {
+    var assessmentDetails: some View {
+        List {
+            Section {
+                self.questionHeader
+                if selectedDisplayMode == "By Category" {
+                    ForEach(report.questionResults, id: \.description.id) { result in
+                        let promptAgeRangeComponents = result.description.ageRange.split(separator: " to ")
+                        if let minAge = Int(promptAgeRangeComponents[0]) {
+                            let maxAgeString = promptAgeRangeComponents[1]
+                            let maxAgeComponents = maxAgeString.split(separator: " ")
+                            if let maxAge = Int(maxAgeComponents[0]) {
+                                if result.description.category == session.selectedCategory && minAge <= session.profile.age && session.profile.age <= maxAge {
+                                    self.question(result)
+                                }
+                            }
+                        }
+                    }
+
+
+                } else {
+                    ForEach(report.questionResults, id: \.description.id) { result in
+                        let promptAgeRangeComponents = result.description.ageRange.split(separator: " to ")
+                        if let minAge = Int(promptAgeRangeComponents[0]) {
+                            let maxAgeString = promptAgeRangeComponents[1]
+                            let maxAgeComponents = maxAgeString.split(separator: " ")
+                            if let maxAge = Int(maxAgeComponents[0]) {
+                                if minAge <= session.profile.age && session.profile.age <= maxAge {
+                                    self.question(result)
+                                }
+                            }
+                        }
+                    }
+                }
+            } header: {
+                Text("Assessment Details")
+                    .foregroundColor(.gray)
+                    .font(.custom("InriaSans-regular", size: 18))
+                    .bold()
+                    .padding(.leading, 10)
+            }.listStyle(PlainListStyle())
+                .sheet(item: self.$showingVideo) { url in
+                    VideoPlayer(player: AVPlayer(url: url as URL))
+                }
+        }.frame(minHeight: 670)
+         .font(.inriaSmall)
+         .scrollContentBackground(.hidden)
+    }
+}
+
+extension TestScoresView {
     var observationImpressionComments: some View {
         ScrollView {
             HStack {
@@ -237,16 +297,13 @@ extension ReportView {
             HStack{
                 saveButton
                 nextButton
-            }
-            .padding(.top, 10)
-            .disabled(observationImpressionOptedOut)
-            
+            }.padding(.top, 10)
+             .disabled(observationImpressionOptedOut)
         }
-        .padding(.top, -180)
     }
 }
 
-extension ReportView{
+extension TestScoresView {
     var searchBar: some View{
         HStack {
             HStack() {
@@ -273,8 +330,8 @@ extension ReportView{
             )
             Spacer()
             HStack {
-                Picker("Categories", selection: $selectedCategory) {
-                    ForEach(categories, id: \.self) {
+                Picker("Categories", selection: $selectedDisplayMode) {
+                    ForEach(scoreDisplayMode, id: \.self) {
                         Text("\($0)")
                     }
                 }.pickerStyle(.segmented).cornerRadius(10)
@@ -284,7 +341,7 @@ extension ReportView{
         }.padding(.horizontal)
     }
 }
-extension ReportView{
+extension TestScoresView {
     var basicInfoButton: some View{
         NavigationLink(destination:  BasicInfoView(session: session)) {
             HStack{
@@ -307,7 +364,7 @@ extension ReportView{
     }
 }
 
-extension  ReportView{
+extension  TestScoresView {
     var saveButton: some View{
         Button(action: {
             observationImpressionTextIsSaved = true
@@ -333,7 +390,7 @@ extension  ReportView{
     }
 }
 
-extension  ReportView{
+extension  TestScoresView {
     var nextButton: some View{
         NavigationLink(destination: ReportMenuView(session: session)) {
             HStack{
@@ -356,11 +413,11 @@ extension  ReportView{
         }
     }
 }
-struct ReportView_Previews: PreviewProvider {
+struct TestScoresView_Previews: PreviewProvider {
     static var previews: some View {
         let session = SessionModel();
         session.loadData(bundleName: "modular")
-        return ReportView(session: session)
+        return TestScoresView(session: session)
     }
 }
 

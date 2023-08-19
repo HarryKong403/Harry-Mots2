@@ -53,7 +53,7 @@
 		B43195022977ACC7009587C4 /* AdvancedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B43195012977ACC7009587C4 /* AdvancedView.swift */; };
 		B43D1B7D2932DACC0072E40E /* SubjectiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B43D1B7C2932DACC0072E40E /* SubjectiveView.swift */; };
 		B43EC6EE292B0DF200DFCF64 /* MetaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B43EC6ED292B0DF200DFCF64 /* MetaView.swift */; };
-		B43EC6F0292B0E1800DFCF64 /* ReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B43EC6EF292B0E1800DFCF64 /* ReportView.swift */; };
+		B43EC6F0292B0E1800DFCF64 /* TestScoresView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B43EC6EF292B0E1800DFCF64 /* TestScoresView.swift */; };
 		B45F8C582941AC2600B19BD8 /* ScreeningVideo.swift in Sources */ = {isa = PBXBuildFile; fileRef = B45F8C572941AC2600B19BD8 /* ScreeningVideo.swift */; };
 		B46A2DB929806B9500BBA610 /* InriaSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B46A2DB829806B9500BBA610 /* InriaSans-Regular.ttf */; };
 		B46A2DBE2980756600BBA610 /* InriaSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B46A2DBD2980756600BBA610 /* InriaSans-Bold.ttf */; };
@@ -119,7 +119,7 @@
 		B43195012977ACC7009587C4 /* AdvancedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedView.swift; sourceTree = "<group>"; };
 		B43D1B7C2932DACC0072E40E /* SubjectiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubjectiveView.swift; sourceTree = "<group>"; };
 		B43EC6ED292B0DF200DFCF64 /* MetaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetaView.swift; sourceTree = "<group>"; usesTabs = 0; };
-		B43EC6EF292B0E1800DFCF64 /* ReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportView.swift; sourceTree = "<group>"; };
+		B43EC6EF292B0E1800DFCF64 /* TestScoresView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestScoresView.swift; sourceTree = "<group>"; };
 		B45F8C572941AC2600B19BD8 /* ScreeningVideo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreeningVideo.swift; sourceTree = "<group>"; };
 		B46A2DB829806B9500BBA610 /* InriaSans-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "InriaSans-Regular.ttf"; sourceTree = "<group>"; };
 		B46A2DBD2980756600BBA610 /* InriaSans-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "InriaSans-Bold.ttf"; sourceTree = "<group>"; };
@@ -183,7 +183,7 @@
 				E069248F2A5DD8D000E4C968 /* ProfileView.swift */,
 				B4294C0C292587ED00706D86 /* QuestionView.swift */,
 				61F0CA052A43F221007DF81F /* ReportMenuView.swift */,
-				B43EC6EF292B0E1800DFCF64 /* ReportView.swift */,
+				B43EC6EF292B0E1800DFCF64 /* TestScoresView.swift */,
 				61F0CA0D2A45E269007DF81F /* ReviewSummaryView.swift */,
 				B43D1B7C2932DACC0072E40E /* SubjectiveView.swift */,
 			);
@@ -215,7 +215,6 @@
 				10E6C1C128C8405D00BD46FB /* Tutorial */,
 				3ABD2D85274DD3C400410EF6 /* HomePage */,
 				B47243E12957D28E0074379F /* QuestionView */,
-				9BD87A872A6F383400F8501A /* RichTextEditor */,
 				B47243F22957D2A20074379F /* Child Profile */,
 				E06924932A60A3DD00E4C968 /* ScreeningModel */,
 				61F0C9FA2A43EE84007DF81F /* ScreeningViewModel */,
@@ -490,7 +489,7 @@
 				B43D1B7D2932DACC0072E40E /* SubjectiveView.swift in Sources */,
 				989AFB7D2A68E81A008378FD /* FinalReportPreviewView.swift in Sources */,
 				61F0CA072A43F221007DF81F /* ConfigureReportView.swift in Sources */,
-				B43EC6F0292B0E1800DFCF64 /* ReportView.swift in Sources */,
+				B43EC6F0292B0E1800DFCF64 /* TestScoresView.swift in Sources */,
 				10E6C1CF28C8405D00BD46FB /* OnboardingView.swift in Sources */,
 				B43EC6EE292B0DF200DFCF64 /* MetaView.swift in Sources */,
 				B40870EC2949885700A7A17D /* RecentsViewModel.swift in Sources */,

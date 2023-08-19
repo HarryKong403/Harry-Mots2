@@ -75,6 +75,7 @@ struct AutoPopulationView: View {
     
         }.padding(.vertical)
          .background(Color("ui-control"))
+         .cornerRadius(10)
     }
     func screeningNameSelection(of screeningName: String) {
         if screeningName == "All" {

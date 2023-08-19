@@ -257,7 +257,7 @@
         {
             "id" : "23",
             "prompt" : "Have the child lying on their back on the mat with the tablet monitor facing them by their side. Have the child imitate the exercise of the pictured person doing sit-ups on the screen when the tablet says 'now let's do some sit-ups'. Observe how the child reacts to the tablet's screen displaying the picture's position and how many sit-ups they can do in the 35 second time limit. Child should be able to do 3 sit-ups in 35 seconds.",
-            "category" : "Movements",
+            "category" : "Movement",
             "subCategory" : "Basic Exercises",
             "hint": "If child doesn't react to image of person's actions on the tablet, imitate the picture's actions yourself and ask the child to imitate you.",
             "helpers": ["Completed 3+ without difficulty", "Couldn't complete or initate one situp"],
@@ -269,7 +269,7 @@
         {
             "id" : "24",
             "prompt" : "Have the child lying on their front on the mat with the tablet monitor facing them by their side. Have the child imitate the exercise of the pictured person doing push-ups on the screen when the tablet says 'now let's do some push-ups'. Observe how the child reacts to the tablet's screen displaying the picture's position and how many push-ups they can do in the 35 second time limit. Child should be able to do 8 push-ups in 35 seconds.",
-            "category" : "Movements",
+            "category" : "Movement",
             "subCategory" : "Basic Exercises",
             "hint": "If child doesn't react to image of person's actions on the tablet, imitate the picture's actions yourself and ask the child to imitate you.",
             "helpers": ["Completed 8+ without difficulty", "Couldn't complete or initate one situp"],
@@ -568,7 +568,7 @@
         },
         
         {
-            "id" : "50",
+            "id" : "49",
             "prompt" : "The child should be in a lying position on their back with their feet facing you, while the tablet is facing both of you. Shake a block while it's making the rattle sound about a foot above the child face's midline. Slowly draw a 90 degree arc towards the surface the child is lying on. Repeat this action towards the child's opposite side. The child should make an effort to track the block's movement while keeping their body at midline.",
             "category" : "Grasping",
             "subCategory" : "Touching",
@@ -615,18 +615,6 @@
         },
         
         {
-            "id" : "52",
-            "prompt" : "The child should be in a lying position on their back, with the tablet facing both of you. Gently hold the child's forearms between their wrists and elbows before bringing the child's fingers together and releasing their arms. After the performing the movements with the child, they should be able to mutually touch their fingers for around 4 seconds without assitance.",
-            "category" : "Visual Motor Integration",
-            "subCategory" : "Touching",
-            "hint": "If child doesn't react to your bringing their arms together and lets go, then repeat your actions again until their fingers touch.",
-            "helpers": ["Tapped finger for full duration", "Unresponsive"],
-            "image": "ots2_pull",
-            "maxTime": 60,
-            "ageRange": "1 to 2 years"
-        },
-        
-        {
             "id" : "53",
             "prompt" : "The child should be in a lying position on their back, with the tablet facing both of you. Gently hold the child's forearms between their wrists and elbows before bringing the child's fingers together and releasing their arms. After the performing the movements with the child, they should be able to mutually touch their fingers for around 4 seconds without assitance.",
             "category" : "Visual Motor Integration",
@@ -640,6 +628,18 @@
         
         {
             "id" : "54",
+            "prompt" : "The child should be in a lying position on their back, with the tablet facing both of you. Gently hold the child's forearms between their wrists and elbows before bringing the child's fingers together and releasing their arms. After the performing the movements with the child, they should be able to mutually touch their fingers for around 4 seconds without assitance.",
+            "category" : "Visual Motor Integration",
+            "subCategory" : "Touching",
+            "hint": "If child doesn't react to your bringing their arms together and lets go, then repeat your actions again until their fingers touch.",
+            "helpers": ["Tapped finger for full duration", "Unresponsive"],
+            "image": "ots2_pull",
+            "maxTime": 60,
+            "ageRange": "1 to 2 years"
+        },
+        
+        {
+            "id" : "55",
             "prompt" : "The child should be in safe sitting position on your lap or in a chair facing a table, with the tablet facing both of you. Attract the child's attention by holding a large cube attached to a string, but only the string should be the the child's line of sight. Instrunct the child to pull the toy block toward them.",
             "category" : "Visual Motor Integration",
             "subCategory" : "String Manipulation",
@@ -651,7 +651,7 @@
         },
         
         {
-            "id" : "55",
+            "id" : "56",
             "prompt" : "The child should be in safe sitting position on your lap or in a chair facing a table, with the tablet facing both of you. Place a toy block in the child's hand before moving your hand about half a foot below and their hand. Intruct them to drop the toy block into your hand.",
             "category" : "Visual Motor Integration",
             "subCategory" : "Cube Manipulation",
@@ -663,7 +663,7 @@
         },
         
         {
-            "id" : "56",
+            "id" : "57",
             "prompt" : "The child should be in safe sitting position on the floor, with the tablet facing both of you. Remove the child's shoes and instruct them to take off their socks. Child should use there fingers to pull there socks off starting from the heel and moving forward to the front of the foot.",
             "category" : "Visual Motor Integration",
             "subCategory" : "Removing",
@@ -675,7 +675,7 @@
         },
         
         {
-            "id" : "57",
+            "id" : "58",
             "prompt" : "The child should be in safe sitting position on your lap or in a chair facing a table, with the tablet facing both of you. Place 7 toy blocks and a paper/plastic cup on the table in front of the child. Instruct the child to place all 7 toy blocks in the cup.",
             "category" : "Visual Motor Integration",
             "subCategory" : "Cube Manipulation",
@@ -687,7 +687,7 @@
         },
         
         {
-            "id" : "58",
+            "id" : "59",
             "prompt" : "The child should be in safe sitting position on your lap or in a chair facing a table, with the tablet facing both of you. Place a book that has a thick cover in front of the child and tell them to open the book. Have the book in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
             "category" : "Visual Motor Integration",
             "subCategory" : "Cube Manipulation",
@@ -699,7 +699,7 @@
         },
         
         {
-            "id" : "59",
+            "id" : "60",
             "prompt" : "The child should be in safe sitting position on your lap or in a chair facing a table, with the tablet facing both of you. Place a spoon in a paper/plastic cup and demonstrate stirring the spoon in the cup. Then, place the spoon next to the cup in front the child and instruct them to stir with the spoon in the same manner.",
             "category" : "Visual Motor Integration",
             "subCategory" : "Utensil Manipulation",
@@ -710,7 +710,7 @@
             "ageRange": "2 to 3 years"
         },
         {
-            "id" : "60",
+            "id" : "61",
             "prompt" : "The child should be in safe sitting position on your lap or in a chair facing a table, with the tablet facing both of you. Give the child an uncapped kettle that contains a small cube inside it. Instruct the child to remove the small cube from the opened kettle.",
             "category" : "Visual Motor Integration",
             "subCategory" : "Cube Manipulation",
@@ -722,7 +722,7 @@
         },
         
         {
-            "id" : "61",
+            "id" : "62",
             "prompt" : "The child should be in safe sitting position on your lap or in a chair facing a table, with the tablet facing both of you. Demonstrate horizontally tapping the side of a cup with a spoon before placing the spoon in front of the child. Instruct the child to tap the cup using the spoon in the previous demonstrated manner.",
             "category" : "Visual Motor Integration",
             "subCategory" : "Utensil Manipulation",
@@ -734,7 +734,7 @@
         },
         
         {
-            "id" : "62",
+            "id" : "63",
             "prompt" : "The child should be in safe sitting position on your lap or in a chair facing a table, with the tablet facing both of you. Draw 2 horizontal lines approximantly 4 inches long on a piece of paper with a marker. Give the child their own marker and piece of paper and Instruct them to draw similiar lines. Have the paper in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
             "category" : "Visual Motor Integration",
             "subCategory" : "Drawing",
@@ -746,7 +746,7 @@
         },
         
         {
-            "id" : "63",
+            "id" : "64",
             "prompt" : "The child should be in safe sitting position on your lap or in a chair, facing a table and the tablet. Place a board with differently shaped holes and its corresponding missing shapes on the table in front of the child. Instruct the child to place the shapes into appropriate holes on the board.",
             "category" : "Visual Motor Integration",
             "subCategory" : "Inserting",
@@ -758,7 +758,7 @@
         },
         
         {
-            "id" : "64",
+            "id" : "65",
             "prompt" : "The child should be in safe sitting position on your lap or in a chair facing a table, with the tablet facing both of you. Place a thick covered book in front of the child and instruct them to explore the book. Have the book in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
             "category" : "Visual Motor Integration",
             "subCategory" : "Page Manipulation",
@@ -770,7 +770,7 @@
         },
         
         {
-            "id" : "65",
+            "id" : "66",
             "prompt" : "The child should be in a sitting position facing a table, with the tablet facing both of you. Draw 2 vertical lines about 4 inches long within 30 degrees on a piece of paper with a marker. Give the child their own marker and piece of paper and tell the child to repear what they observed. Have the paper in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
             "category" : "Visual Motor Integration",
             "subCategory" : "Drawing",
@@ -782,7 +782,7 @@
         },
         
         {
-            "id" : "66",
+            "id" : "67",
             "prompt" : "The child should be in a sitting position facing a table, with the tablet facing both of you. Place a small cube into the box and put the cap on before giving it to the child. Tell the child to take the small block out of the box. Make sure the child removes the lid before turning the box over.",
             "category" : "Visual Motor Integration",
             "subCategory" : "Pellet Manipulation",
@@ -794,7 +794,7 @@
         },
         
         {
-            "id" : "67",
+            "id" : "68",
             "prompt" : "TThe child should be in a sitting position facing a table, with the tablet facing both of you. Demonstrate cutting a piece of paper with scissors and cut it into 2 pieces. Give a piece of paper and the pair of scissors to the child and instruct them to cut the paper as demonstrated. Have the adult hold 2 the larger piece of paper in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
             "category" : "Visual Motor Integration",
             "subCategory" : "Paper Manipulation",
@@ -806,7 +806,7 @@
         },
         
         {
-            "id" : "68",
+            "id" : "69",
             "prompt" : "The child should be in a sitting position facing a table, with the tablet facing both of you. Draw 2 diagonal lines approx. 1 inches long within 30 degress on a piece of paper with a marker/pen without lifting the pen from the paper. The lines should form an arrow head and should be done 2 times.Give the child their own marker/pen and piece of paper. Instruct the child to draw the same lines on their own. Have the paper in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
             "category" : "Visual Motor Integration",
             "subCategory" : "Paper Manipulation",
@@ -818,7 +818,7 @@
         },
         
         {
-            "id" : "69",
+            "id" : "70",
             "prompt" : "The child should be in a sitting position facing a table, with the tablet facing both of you. Place a piece of paper, a marker, and a picture of a circle in front of the child and tell them to draw a circle like the one in the picture. The circle's ends must connect within 1 in. Have the paper with the drawn cirlce in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
             "category" : "Visual Motor Integration",
             "subCategory" : "Drawing",
@@ -830,7 +830,7 @@
         },
         
         {
-            "id" : "70",
+            "id" : "71",
             "prompt" : "The child should be in a sitting position facing a table, with the tablet facing both of you. Demonstrate stitching by threading a string down the first hole, up the second hole, and down the third hole of a lacing strip. Show the stitched lacing strip to the child before removing the string from the lacing strip. Give both to the child and tell them to repeat you demonstration.",
             "category" : "Visual Motor Integration",
             "subCategory" : "String Manipulation",
@@ -842,7 +842,7 @@
         },
         
         {
-            "id" : "71",
+            "id" : "72",
             "prompt" : "The child should be in a sitting position facing a table, with the tablet facing both of you. Give the child a piece of paper with a line about 6 inches long and a pair of scissors. Tell the child to use the scissors to cut on the line.",
             "category" : "Visual Motor Integration",
             "subCategory" : "Cutting",
@@ -853,7 +853,7 @@
             "ageRange": "5 to 6 years"
         },
         {
-            "id" : "72",
+            "id" : "73",
             "prompt" : "The child should be in a sitting position facing a table, with the tablet facing both of you. Place a piece of paper and a marker in front of the child. Have the tablet display an image of a triangle in front of the child and tell them to draw a copy of the illustration. Drawing must be equal lengths within a quarter of in for each lines' ends. Have the drawing in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
             "category" : "Visual Motor Integration",
             "subCategory" : "Drawing",
@@ -865,7 +865,7 @@
         },
         
         {
-            "id" : "73",
+            "id" : "74",
             "prompt" : "The child should be in a sitting position facing a table, with the tablet facing both of you. Put a plastic kettle and 8 small blocks on the table in front of the child. Instrcut the child to one by one place the small blocks into the kettle within 35 seconds of intial start.",
             "category" : "Visual Motor Integration",
             "subCategory" : "Pellet Manipulation",
@@ -877,7 +877,7 @@
         },
         
         {
-            "id" : "74",
+            "id" : "75",
             "prompt" : "The child should be in a sitting position facing a table, with the tablet facing both of you. Put a piece of paper with a circle on it and a pair of scissors in front of the child. Trace your finger along the circle on the paper and tell the child to cut out the cirlce along the lines. Child should not deviate greater then 1-inch from the lines. Have cutt shape in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
             "category" : "Visual Motor Integration",
             "subCategory" : "Cutting",
@@ -889,7 +889,7 @@
         },
         
         {
-            "id" : "75",
+            "id" : "76",
             "prompt" : "The child should be in a sitting position facing a table, with the tablet facing both of you. Put a piece of paper with 2 dots on it and a marker/pen in front of the child. Tell the child to use the marker/pen to connect the 2 dots in a straight line. Have drawing in full view of the tablet's main camera and use the camera button on the touch screen to record the image. Take a picture of the child's product.",
             "category" : "Visual Motor Integration",
             "subCategory" : "Drawing",
@@ -901,7 +901,7 @@
         },
         
         {
-            "id" : "76",
+            "id" : "77",
             "prompt" : "The child should be in a sitting position facing a table, with the tablet facing both of you. Demonstate verticlally folding a piece of paper in half and place it in front of the child. Give the child their own piece of paper and tell them repeat the demonstration. Have the folded paper in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
             "category" : "Visual Motor Integration",
             "subCategory" : "Paper Manipulation",
@@ -913,7 +913,7 @@
         },
         
         {
-            "id" : "77",
+            "id" : "78",
             "prompt" : "The child should be in a sitting position facing a table, with the tablet facing both of you. Place a piece of paper with multiple parallel lines and a marker/pen in front of the child. Trace your finger between the lines and tell the child to only color between the parallel lines. Have drawing in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
             "category" : "Visual Motor Integration",
             "subCategory" : "Drawing",
@@ -925,9 +925,9 @@
         },
         
         {
-            "id" : "78",
+            "id" : "79",
             "prompt" : "Child should be standing upright facing the tablet in an area with no obstructions. Ask the child to pay attention to the tablet, and imitate the movements he sees. Two stretches will be shown for about 20 seconds each, the first being a person doing arm circles (drawing small circles in the air with arms and hands). The second will be a person doing backstroke arm motions (pulling arm backwards in a continuous circle on each arm). Child should be able to seamlessly perform both movements.",
-            "category" : "Movements",
+            "category" : "Movement",
             "subCategory" : "Range of Motion",
             "hint": "If child doesn't react, perform the actions with them and tell the child to join you and the tablet.",
             "helpers": ["Able to do both seemlessly", "Unable to do either"],
@@ -937,9 +937,9 @@
         },
         
         {
-            "id" : "79",
+            "id" : "80",
             "prompt" : "Child should be standing upright facing the tablet in an area with no obstructions. Child is to stand upright, feet together. Child will be asked to imitate four motions that wil appear on the tablet. Ask the child to pay attention to the tablet. The tablet will direct the child to perform four activities (in no particular order), for around five seconds each: rotating hips, squat jumps, high knees, and butt kicks. Child should be able to seamlessly perform each movement.",
-            "category" : "Movements",
+            "category" : "Movement",
             "subCategory" : "Range of Motion",
             "hint": "If child doesn't react, perform the actions with them and tell the child to join you and the tablet.",
             "helpers": ["Has full range of motion in all lower body areas", "Unresponsive"],
@@ -949,9 +949,9 @@
         },
         
         {
-            "id" : "80",
+            "id" : "81",
             "prompt" : "Child should be standing upright facing the tablet in an area with no obstructions. Ask the child to pay attention to the tablet, and imitate the movements he sees. The tablet will instruct the child to stand with feet shoulder width apart, and put their hands on their hips or at their sides. Three movements will be shown on the tablet: neck up and down, neck side to side, and neck rotation. Child should be able to seamlessly perform each movement with no signs of pain.",
-            "category" : "Movements",
+            "category" : "Movement",
             "subCategory" : "Range of Motion",
             "hint": "If child doesn't react, perform the actions with them and tell the child to join you and the tablet.",
             "helpers": ["Able to preform 3 activities seemlessly", "Unresponsive"],
@@ -961,7 +961,7 @@
         },
         
         {
-            "id" : "81",
+            "id" : "82",
             "prompt" : "Have the child sit right in front of the camera tablet with a blank piece of paper on the table. Give them a demonstration of folding a paper airplane in the basic dart shape: First fold the paper in half hot dog style and press the paper down to make the crease( lengthwise). Then show them how to fold the top right and left corners towards the line to make a triangle without overlapping. Afterwards show the child how to fold another triangle on top of the first triangles reminding them to press the paper each time they fold. The second to last step is fold the second triangle in half. Finally, show the child how to fold the wings by making an M shape with the plane. After the given demonstation and instructions, the child should be able to fold the paper into a plane like structure.",
             "category" : "Object manipulation",
             "subCategory" : "Paper manipulation",
@@ -973,7 +973,7 @@
         },
         
         {
-            "id" : "82",
+            "id" : "83",
             "prompt" : "The child should be standing 6 feet away from the camera tablet with their whole body in view of the screen. Have the child take the paper airplane from the previous excercise and have them hold it using the thumb, index and middle fingers along with the space between the thumb and index. Then once they have secured a proper grip have them flick their wrist forward and let go of the plane. After demonstration and instructions, the child should be able to throw the paper airplane forward 3 feet in front of them and within 45 degrees left or right of their body.",
             "category" : "Object manipulation",
             "subCategory" : "Paper manipulation",
@@ -985,7 +985,7 @@
         },
         
         {
-            "id" : "83",
+            "id" : "84",
             "prompt" : "Have the child on your lap, seated at a table with the tablet facing you and the child. Attract the child's attention with the bottle and demonstrate screwing off the cap with the thumb and one/two of your fingers. Screw the cap back on but do not completely close. Hand the bottle to the child and observe their reaction and how they unscrew the cap off the bottle.",
             "category" : "Visual Motor Integration",
             "subCategory" : "Simple rotation",
@@ -997,7 +997,7 @@
         },
         
         {
-            "id" : "84",
+            "id" : "85",
             "prompt" : "Have the child facing the door with the tablet recording their action on one side. Then show the first two steps of grabbing the handle and pushing it down before pulling the door back to open without leaning back. After stepping back from the door and sanitiizing it, have the child repeat the same task while you record. After given instruction and demonstration, the child should be able to pull on on the handle without leaning back to rely on their body weight",
             "category" : "Stationary",
             "subCategory" : "upper body movements",
@@ -1009,7 +1009,7 @@
         },
         
         {
-            "id" : "85",
+            "id" : "86",
             "prompt" : "Explain the procedure to the child. Have them sit down, and then have them allow adult to tap lightly on the child's patellar tendon. Their knee should 'jerk' upwards in a kicking motion.",
             "category" : "Reflex",
             "subCategory" : "Reflex",
@@ -1021,7 +1021,7 @@
         },
         
         {
-            "id" : "86",
+            "id" : "87",
             "prompt" : "Explain the procedure to the child. Have them sit down, and then have them allow adult to tap lightly on the child's patellar tendon. Their knee should 'jerk' upwards in a kicking motion.",
             "category" : "Reflex",
             "subCategory" : "Reflex",
@@ -1033,7 +1033,7 @@
         },
         
         {
-            "id" : "87",
+            "id" : "88",
             "prompt" : "Explain the directions to the child, using a demonstration if necessary, then have the child at the opposite end of a large room from you. Encourage them to walk towards you, then slowly transition into running towards you. Observe how the child walks and runs.",
             "category" : "Locomotion",
             "subCategory" : "Walking movement",
@@ -1045,7 +1045,7 @@
         },
         
         {
-            "id" : "88",
+            "id" : "89",
             "prompt" : "Explain the procedure to the child. Have them sit down, and then have them allow adult to tap lightly on the child's patellar tendon. Their knee should 'jerk' upwards in a kicking motion.",
             "category" : "Reflex",
             "subCategory" : "Reflex",
@@ -1057,9 +1057,9 @@
         },
         
         {
-            "id" : "88",
+            "id" : "90",
             "prompt" : "Direct the child to come towards you and prepare to catch a ball that you throw at them. Regardless of whether they catch, have them throw the ball back at you by standing at an appropriate distance away from the child, and motion for them to throw the ball back at you the same way you did. Then, regardless of whether they do, kick the ball towards them and then have them mimic you",
-            "category" : "Movements",
+            "category" : "Movement",
             "subCategory" : "Object manipulation",
             "hint": "If child doesn't react, stimulate the child's movements by gently positioning their arms in a throwing motion or their foot in a kicking motion",
             "helpers": ["Able to throw and kick the ball at adult", "Unresponsive"],

@@ -32,6 +32,7 @@ struct ScreeningQuestionDescriptor: Codable {
     
     let image: String //image id
     let maxTime: TimeInterval
+    let ageRange: String
 }
 
 
@@ -59,18 +60,6 @@ struct ScreeningSubjectiveAssessment {
             performance2 = newValue[1];
             performance3 = newValue[2];
         }
-    }
-    
-    func subjectiveLevels(performance: Float) -> String {
-        if performance < 5 {
-            return "poor"
-        } else if performance >= 5 && performance < 8 {
-            return "good"
-        } else if performance >= 8 {
-            return "excellent"
-        }
-        
-        return "Unknown"
     }
 }
 
@@ -127,9 +116,18 @@ struct ScreeningReport: Identifiable, Hashable {
 struct ScreeningTestConfiguration {
     
     enum AgeRange: String {
-            case zeroToOne = "0 to 1 years"
+            case zeroToOne   = "0 to 1 years"
+            case zeroToTwo   = "0 to 2 years"
+            case zeroToThree = "0 to 3 years"
+            case oneToTwo    = "1 to 2 years"
             case twoToThree  = "2 to 3 years"
+            case twoToFour   = "2 to 4 years"
+            case twoToSix    = "2 to 6 years"
+            case treeToFour  = "3 to 4 years"
+            case treeToFive  = "3 to 5 years"
             case fourToFive  = "4 to 5 years"
+            case fourToSix   = "4 to 6 years"
+            case fourToSeven = "4 to 7 years"
             case sixToSeven  = "6 to 7 years"
             case eightToNine = "8 to 9 years"
             case tenPlus     = "10+ years"
@@ -148,18 +146,18 @@ struct ScreeningTestConfiguration {
     }
    
     /* not implemented as an option set, since that's annoying to iterate on */
-    enum Categories: String {
-                case reflex     = "Reflexes"
+    enum Categories: String , CaseIterable {
+                case reflex     = "Large Object Manipulation"
                 case stationary = "Stationary"
                 case locomotion    = "Locomotion"
                 case movement = "Movement"
                 case grasping = "Grasping"
                 case visualMotorIntegration  = "Visual Motor Integration"
-                case largeObjectManipulation  = "Large Object Manipulation"
+                case largeObjectManipulation  = "Reflex"
                 
             
                 
-            static let entries: [Categories] = [.reflex, .stationary, .locomotion, .movement, .grasping, .visualMotorIntegration, .largeObjectManipulation]
+            static let entries: [Categories] = [.largeObjectManipulation, .stationary, .locomotion, .movement, .grasping, .visualMotorIntegration, .reflex]
         }
     
     var ageRange: AgeRange = .twoToThree;
@@ -326,6 +324,8 @@ class SessionModel: ObservableObject {
     @Published var selectedMood = "Select Mood"
     @Published var selectedShirtColor = "Select Shirt Color"
     
+    @Published var selectedCategory = "Reflex"
+    
     @Published var section: ScreeningSection! = .meta
 
     @Published var testConfig = ScreeningTestConfiguration()
@@ -379,7 +379,6 @@ class SessionModel: ObservableObject {
         guard let model = try? encoder.decode(ScreeningModel.self, from: json) else {
             return;
         }
-        
         self.model = model
         self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults:  self.model.questions.enumerated().map({ScreeningQuestionReport(description: $1, index: $0, time: 0, hints: 0, score: false, notes: "")}), subjectiveAssessment: ScreeningSubjectiveAssessment());
         self.questionIndex = 0;
