@@ -276,7 +276,7 @@ extension FinalReportPreviewView {
 
 extension FinalReportPreviewView {
     var subjectiveAnalysis: some View {
-        return Text("A \(session.selectedMood.lowercased()) \(session.profile.specialistFirstName) in a \(session.selectedShirtColor.lowercased()) shirt was screened for gross and fine motor skills. He scored 61/90 indicating that 67% of the questions were answered correctly. Fine motor skills tasks were included in this screening."
+        return Text("A \(session.selectedMood.lowercased()) \(session.profile.firstName) in a \(session.selectedShirtColor.lowercased()) shirt was screened for gross and fine motor skills. He scored 61/90 indicating that 67% of the questions were answered correctly. Fine motor skills tasks were included in this screening."
         )
         .font(.custom("InriaSans-Regular", size: 28))
     }

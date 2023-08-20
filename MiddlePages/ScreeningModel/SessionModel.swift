@@ -115,25 +115,50 @@ struct ScreeningReport: Identifiable, Hashable {
 
 struct ScreeningTestConfiguration {
     
-    enum AgeRange: String {
-            case zeroToOne   = "0 to 1 years"
-            case zeroToTwo   = "0 to 2 years"
-            case zeroToThree = "0 to 3 years"
-            case oneToTwo    = "1 to 2 years"
-            case twoToThree  = "2 to 3 years"
-            case twoToFour   = "2 to 4 years"
-            case twoToSix    = "2 to 6 years"
-            case treeToFour  = "3 to 4 years"
-            case treeToFive  = "3 to 5 years"
-            case fourToFive  = "4 to 5 years"
-            case fourToSix   = "4 to 6 years"
-            case fourToSeven = "4 to 7 years"
-            case sixToSeven  = "6 to 7 years"
-            case eightToNine = "8 to 9 years"
-            case tenPlus     = "10+ years"
+    enum AgeRange: String, CaseIterable {
+        case zeroToOne
+        case zeroToTwo
+        case zeroToThree
+        case oneToTwo
+        case twoToThree
+        case twoToFour
+        case twoToSix
+        case treeToFour
+        case treeToFive
+        case fourToFive
+        case fourToSix
+        case fourToSeven
+        case fiveToSix
+        case fiveToSeven
+        case fiveToEight
+        case sixToEight
+        case tenPlus
+        
+        
+        var title: String {
+            switch self {
+            case .zeroToOne: return "0 to 1 years"
+            case .zeroToTwo: return  "0 to 2 years"
+            case .zeroToThree: return "0 to 3 years"
+            case .oneToTwo: return "1 to 2 years"
+            case .twoToThree: return "2 to 3 years"
+            case .twoToFour: return "2 to 4 years"
+            case .twoToSix: return "2 to 6 years"
+            case .treeToFour: return "3 to 4 years"
+            case .treeToFive: return "3 to 5 years"
+            case .fourToFive: return "4 to 5 years"
+            case .fourToSix: return "4 to 6 years"
+            case .fourToSeven: return "4 to 7 years"
+            case .fiveToSix: return "5 to 6 years"
+            case .fiveToSeven: return "5 to 7 years"
+            case .fiveToEight: return "5 to 8 years"
+            case .sixToEight: return "6 to 8 years"
+            case .tenPlus: return  "10+ years"
+            }
             
-            static let entries: [AgeRange] = [.zeroToOne, .twoToThree, .fourToFive, .sixToSeven, .eightToNine, .tenPlus]
         }
+        static let entries: [AgeRange] = [.zeroToOne, .zeroToTwo, .zeroToThree, .oneToTwo, .twoToThree, .twoToFour, .twoToSix, .treeToFour, .treeToFive, .fourToFive, .fourToSix, .fourToSeven, .fiveToSix, .fiveToSeven, .fiveToEight, .sixToEight, .tenPlus]
+    }
     
     enum TimeLimit: String {
         case five      = "5 min"
@@ -160,7 +185,7 @@ struct ScreeningTestConfiguration {
             static let entries: [Categories] = [.largeObjectManipulation, .stationary, .locomotion, .movement, .grasping, .visualMotorIntegration, .reflex]
         }
     
-    var ageRange: AgeRange = .twoToThree;
+    var ageRange: AgeRange = .zeroToTwo;
     var timeLimit: TimeLimit = .unlimited
     var categories: Set<Categories> = Set(Categories.entries)
 }
@@ -356,6 +381,7 @@ class SessionModel: ObservableObject {
         self.showingScreening = showingScreening;
         self.masterReports = masterReports;
     }
+    
     
     func loadData(bundleName: String) {
         guard let file = Bundle.main.url(forResource: bundleName, withExtension: "json"),

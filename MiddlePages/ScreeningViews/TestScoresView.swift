@@ -89,7 +89,6 @@ struct TestScoresView: View {
                             .foregroundColor(.black)
                             .frame(width: 15, height: 15)
                     }
-                   
                 // }
            //     if let url = question.photo {
                     Button {
@@ -178,8 +177,6 @@ struct ByCategory: View {
                     .onChange(of: selectedIndex) { index in
                         session.selectedCategory = categories[index]
                     }
-                Text("Age range: \(session.testConfig.ageRange.rawValue)")
-                    .font(.custom("InriaSans-regular", size: 20))
             }
         }
     }
@@ -229,8 +226,6 @@ extension TestScoresView {
                             }
                         }
                     }
-
-
                 } else {
                     ForEach(report.questionResults, id: \.description.id) { result in
                         let promptAgeRangeComponents = result.description.ageRange.split(separator: " to ")
@@ -256,8 +251,8 @@ extension TestScoresView {
                     VideoPlayer(player: AVPlayer(url: url as URL))
                 }
         }.frame(minHeight: 670)
-         .font(.inriaSmall)
-         .scrollContentBackground(.hidden)
+            .font(.inriaSmall)
+            .scrollContentBackground(.hidden)
     }
 }
 
@@ -286,7 +281,7 @@ extension TestScoresView {
             VStack {
                 ImagePickerView()
                     .disabled(observationImpressionOptedOut)
-                                
+                
                 // Rich text window editor
                 RichTextWindow.editor.view
             }
