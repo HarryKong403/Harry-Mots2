@@ -10,6 +10,7 @@ import SwiftUI
 struct ScreeningProfileView: View {
     let bundleName: String
     @StateObject var session: SessionModel
+//    @StateObject var photoPicker = PhotoPickerViewModel()
     
     @State private var ageFormat = false
     @State private var birthdayFormat = false
@@ -140,6 +141,7 @@ struct ScreeningProfileView: View {
             childProfile.visionTestPassed = session.profile.visionTestResult.rawValue
             childProfile.hearingTestDate = session.profile.hearingTestDate
             childProfile.hearingTestPassed = session.profile.hearingTestResult.rawValue
+            childProfile.profilePicture = session.profile.profilePicture.jpegData(compressionQuality: 0.8)
             try? moc.save()
         }
     }
@@ -420,13 +422,18 @@ extension ScreeningProfileView{
                     TextField("Native Language(s)", text: $session.profile.nativeLanguages)
                         .multilineTextAlignment(TextAlignment.trailing)
                 }
+                HStack {
+                    Text("Upload/Take a picture of child ")
+                    Spacer()
+                    PhotoPickerView(session: session)
+                }
             }
         }
     }
 }
 
-extension ScreeningProfileView{
-    var continueButton: some View{
+extension ScreeningProfileView {
+    var continueButton: some View {
         Button("Continue") {
             formValidate()
         }

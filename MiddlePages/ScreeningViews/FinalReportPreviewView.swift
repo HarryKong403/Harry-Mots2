@@ -8,6 +8,7 @@
 import SwiftUI
 import SwiftUICharts
 import Charts
+//import PhotosUI
 
 struct FinalReportPreviewView: View {
     @Environment(\.presentationMode) var presentationMode
@@ -110,17 +111,17 @@ extension FinalReportPreviewView {
             Text("Final Report(Preview) ")
                 .font(.custom("InriaSans-bold", size: 46))
                 .padding(.bottom, 40)
-            
-            Circle()
-                .fill(Color("ui-commentBackground"))
-                .frame(width: 170)
-                .overlay(
-                    Image(systemName: "person.crop.circle.fill")
-                        .resizable()
-                        .frame(width: 200, height: 200, alignment: .center)
-                        .foregroundColor(.gray)
-                        .padding(.bottom, 20)
-                )
+            ZStack {
+                Circle()
+                    .fill(Color("ui-commentBackground"))
+                    .frame(width: 200)
+                Image(uiImage: session.profile.profilePicture)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 200, height: 200)
+                    .clipShape(Circle())
+                    .overlay(Circle().stroke(Color.white, lineWidth: 4))
+            }
             Text(session.profile.firstName)
                 .font(.custom("InriaSans-bold", size: 36))
             
@@ -538,7 +539,7 @@ extension FinalReportPreviewView {
 
 extension FinalReportPreviewView {
     var generateButton: some View {
-        NavigationLink(destination: FinalReportView()) {
+        NavigationLink(destination: FinalReportView(session: session)) {
             Text("Generate")
                 .font(.custom("InriaSans-Regular", size: 36))
                 .foregroundColor(.white)

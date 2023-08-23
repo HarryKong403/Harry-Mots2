@@ -11,6 +11,7 @@ struct ReportMenuView: View {
     @StateObject var session: SessionModel
     @State private var searchText = ""
     @State private var isShowingTestScore = false
+    
 
     var body: some View {
  

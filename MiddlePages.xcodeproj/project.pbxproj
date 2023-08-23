@@ -29,6 +29,8 @@
 		61F0CA082A43F221007DF81F /* ReportMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61F0CA052A43F221007DF81F /* ReportMenuView.swift */; };
 		61F0CA0A2A43F3F3007DF81F /* ConfigureReportMenuModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61F0CA092A43F3F3007DF81F /* ConfigureReportMenuModel.swift */; };
 		61F0CA0E2A45E269007DF81F /* ReviewSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61F0CA0D2A45E269007DF81F /* ReviewSummaryView.swift */; };
+		981CAF612A9296A8009474B5 /* PhotoPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 981CAF602A9296A8009474B5 /* PhotoPickerView.swift */; };
+		981CAF652A92E13A009474B5 /* PhotoPickerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 981CAF642A92E13A009474B5 /* PhotoPickerViewModel.swift */; };
 		9869719F2A6987F800E986D2 /* SwiftUICharts in Frameworks */ = {isa = PBXBuildFile; productRef = 9869719E2A6987F800E986D2 /* SwiftUICharts */; };
 		989AFB7D2A68E81A008378FD /* FinalReportPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 989AFB7C2A68E81A008378FD /* FinalReportPreviewView.swift */; };
 		98C59F6B2A69963900DB34A5 /* FinalReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98C59F6A2A69963900DB34A5 /* FinalReportView.swift */; };
@@ -97,6 +99,8 @@
 		61F0CA052A43F221007DF81F /* ReportMenuView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ReportMenuView.swift; sourceTree = "<group>"; };
 		61F0CA092A43F3F3007DF81F /* ConfigureReportMenuModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ConfigureReportMenuModel.swift; sourceTree = "<group>"; };
 		61F0CA0D2A45E269007DF81F /* ReviewSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewSummaryView.swift; sourceTree = "<group>"; };
+		981CAF602A9296A8009474B5 /* PhotoPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoPickerView.swift; sourceTree = "<group>"; };
+		981CAF642A92E13A009474B5 /* PhotoPickerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoPickerViewModel.swift; sourceTree = "<group>"; };
 		989AFB7C2A68E81A008378FD /* FinalReportPreviewView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FinalReportPreviewView.swift; sourceTree = "<group>"; };
 		98C59F6A2A69963900DB34A5 /* FinalReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinalReportView.swift; sourceTree = "<group>"; };
 		98C59F6C2A699C0300DB34A5 /* OptOutButtonViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptOutButtonViewModel.swift; sourceTree = "<group>"; };
@@ -186,6 +190,7 @@
 				B43EC6EF292B0E1800DFCF64 /* TestScoresView.swift */,
 				61F0CA0D2A45E269007DF81F /* ReviewSummaryView.swift */,
 				B43D1B7C2932DACC0072E40E /* SubjectiveView.swift */,
+				981CAF602A9296A8009474B5 /* PhotoPickerView.swift */,
 			);
 			path = ScreeningViews;
 			sourceTree = "<group>";
@@ -252,6 +257,7 @@
 				61F0CA002A43F174007DF81F /* CheckBoxViewModel.swift */,
 				B4294C182925D3FE00706D86 /* ViewHelpers.swift */,
 				98C59F6C2A699C0300DB34A5 /* OptOutButtonViewModel.swift */,
+				981CAF642A92E13A009474B5 /* PhotoPickerViewModel.swift */,
 			);
 			path = ScreeningViewModel;
 			sourceTree = "<group>";
@@ -490,6 +496,7 @@
 				989AFB7D2A68E81A008378FD /* FinalReportPreviewView.swift in Sources */,
 				61F0CA072A43F221007DF81F /* ConfigureReportView.swift in Sources */,
 				B43EC6F0292B0E1800DFCF64 /* TestScoresView.swift in Sources */,
+				981CAF652A92E13A009474B5 /* PhotoPickerViewModel.swift in Sources */,
 				10E6C1CF28C8405D00BD46FB /* OnboardingView.swift in Sources */,
 				B43EC6EE292B0DF200DFCF64 /* MetaView.swift in Sources */,
 				B40870EC2949885700A7A17D /* RecentsViewModel.swift in Sources */,
@@ -501,6 +508,7 @@
 				61F0C9FE2A43F161007DF81F /* AutoPopulationView.swift in Sources */,
 				9BD87A942A6F38E400F8501A /* RichTextScreen.swift in Sources */,
 				B47243FB2957D4910074379F /* PresetsView.swift in Sources */,
+				981CAF612A9296A8009474B5 /* PhotoPickerView.swift in Sources */,
 				B4294C132925CEA600706D86 /* SessionModel.swift in Sources */,
 				E08F55F62A6C752D00F128B4 /* backgroundGradient.swift in Sources */,
 				9BD87A972A6F390B00F8501A /* RichTextWindow.swift in Sources */,

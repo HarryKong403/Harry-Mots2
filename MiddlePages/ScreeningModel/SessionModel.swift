@@ -295,6 +295,8 @@ struct ScreeningProfile {
     
     var date = Date()
     
+    var profilePicture = UIImage()
+    
     enum testStatuses: String {
         case failed = "Failed"
         case passed = "Passed"
@@ -349,7 +351,9 @@ class SessionModel: ObservableObject {
     @Published var selectedMood = "Select Mood"
     @Published var selectedShirtColor = "Select Shirt Color"
     
-    @Published var selectedCategory = "Reflex"
+    @Published var selectedCategory = "Large Object Manipulation"
+    
+
     
     @Published var section: ScreeningSection! = .meta
 

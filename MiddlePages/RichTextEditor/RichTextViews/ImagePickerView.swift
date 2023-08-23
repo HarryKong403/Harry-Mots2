@@ -24,36 +24,40 @@ struct ImagePickerView: View {
                 .foregroundColor(.black)
                 .background(.orange)
                 .cornerRadius(10)
-
-            Text("\(selectedItems.count) images selected")
-            
-//            // Display images that are selected
-//            ScrollView {
-//                LazyVStack {
-//                    ForEach(0..<selectedImages.count, id: \.self) { i in
-//                        HStack{
-//                            selectedImages[i]
-//                                .resizable()
-//                                .scaledToFit()
-//                                .frame(width: 300, height: 300)
-//                        }
-//                    }
-//                }
-//            }
-//            .onChange(of: selectedItems) { _ in
-//                Task {
-//                    selectedImages.removeAll()
-//
-//                    for item in selectedItems {
-//                        if let data = try? await item.loadTransferable(type: Data.self) {
-//                            if let uiImage = UIImage(data: data) {
-//                                let image = Image(uiImage: uiImage)
-//                                selectedImages.append(image)
-//                            }
-//                        }
-//                    }
-//                }
-//            }
         }
+
+           // Display images that are selected
+//           ScrollView {
+//              // LazyVStack {
+//                   ForEach(0..<selectedImages.count, id: \.self) { i in
+//                       VStack{
+//                           selectedImages[i]
+//                               .resizable()
+//                               .scaledToFit()
+//                               .frame(width: 300, height: 300)
+//                       }
+//                   }
+//               //}
+//           }
+//           .onChange(of: selectedItems) { _ in
+//               Task {
+//                   selectedImages.removeAll()
+//                   for item in selectedItems {
+//                       if let data = try? await item.loadTransferable(type: Data.self) {
+//                           if let uiImage = UIImage(data: data) {
+//                               let image = Image(uiImage: uiImage)
+//                               selectedImages.append(image)
+//                           }
+//                       }
+//                   }
+//               }
+//           }
+        
+    }
+}
+
+struct ImagePickerView_Previews: PreviewProvider {
+    static var previews: some View {
+        ImagePickerView()
     }
 }

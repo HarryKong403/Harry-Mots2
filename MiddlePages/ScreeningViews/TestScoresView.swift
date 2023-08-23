@@ -20,6 +20,7 @@ struct TestScoresView: View {
     private var report: ScreeningReport {
         self.session.report
     }
+
     
     @State private var showingVideo: URL? = nil;
     @State private var showingPhoto = false
