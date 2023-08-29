@@ -39,8 +39,6 @@
 		989AFB7D2A68E81A008378FD /* FinalReportPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 989AFB7C2A68E81A008378FD /* FinalReportPreviewView.swift */; };
 		98C59F6B2A69963900DB34A5 /* FinalReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98C59F6A2A69963900DB34A5 /* FinalReportView.swift */; };
 		98C59F6D2A699C0300DB34A5 /* OptOutButtonViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98C59F6C2A699C0300DB34A5 /* OptOutButtonViewModel.swift */; };
-		9BBC56FB2A9976790085A7AD /* LanguageListModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BBC56FA2A9976790085A7AD /* LanguageListModel.swift */; };
-		9BBC56FD2A99831E0085A7AD /* EthnicityListModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BBC56FC2A99831E0085A7AD /* EthnicityListModel.swift */; };
 		9BCAD47C2A154A2E00BECBEF /* LocationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BCAD47B2A154A2E00BECBEF /* LocationViewModel.swift */; };
 		9BCAD4842A180A0B00BECBEF /* DataModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 9BCAD4822A180A0B00BECBEF /* DataModel.xcdatamodeld */; };
 		9BCAD4862A1C1CD500BECBEF /* DataController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BCAD4852A1C1CD500BECBEF /* DataController.swift */; };
@@ -114,8 +112,6 @@
 		989AFB7C2A68E81A008378FD /* FinalReportPreviewView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FinalReportPreviewView.swift; sourceTree = "<group>"; };
 		98C59F6A2A69963900DB34A5 /* FinalReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinalReportView.swift; sourceTree = "<group>"; };
 		98C59F6C2A699C0300DB34A5 /* OptOutButtonViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptOutButtonViewModel.swift; sourceTree = "<group>"; };
-		9BBC56FA2A9976790085A7AD /* LanguageListModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageListModel.swift; sourceTree = "<group>"; };
-		9BBC56FC2A99831E0085A7AD /* EthnicityListModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EthnicityListModel.swift; sourceTree = "<group>"; };
 		9BCAD47B2A154A2E00BECBEF /* LocationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationViewModel.swift; sourceTree = "<group>"; };
 		9BCAD4832A180A0B00BECBEF /* DataModel.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = DataModel.xcdatamodel; sourceTree = "<group>"; };
 		9BCAD4852A1C1CD500BECBEF /* DataController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataController.swift; sourceTree = "<group>"; };
@@ -397,6 +393,7 @@
 				B4294C0A2925873600706D86 /* RecentsModel.swift */,
 				61F0CA092A43F3F3007DF81F /* ConfigureReportMenuModel.swift */,
 				B45F8C572941AC2600B19BD8 /* ScreeningVideo.swift */,
+				984E18C12A99404300EB1159 /* ConfigureOrderModel.swift */,
 			);
 			path = ScreeningModel;
 			sourceTree = "<group>";
@@ -487,7 +484,6 @@
 				10E6C1D028C8405D00BD46FB /* InformationView.swift in Sources */,
 				984E18BE2A9861E300EB1159 /* ConfigureOrderView.swift in Sources */,
 				10E6C1D128C8405D00BD46FB /* AboutNeuroLeapView.swift in Sources */,
-				9BBC56FB2A9976790085A7AD /* LanguageListModel.swift in Sources */,
 				E06924922A5E023E00E4C968 /* FinalProfileView.swift in Sources */,
 				61F0CA0E2A45E269007DF81F /* ReviewSummaryView.swift in Sources */,
 				B4294C0D292587ED00706D86 /* QuestionView.swift in Sources */,
@@ -524,7 +520,6 @@
 				3ABD2D89274DD3E500410EF6 /* HomePage.swift in Sources */,
 				10E6C1D328C840AA00BD46FB /* AppConstants.swift in Sources */,
 				10E6C1CB28C8405D00BD46FB /* TutorialViewModel.swift in Sources */,
-				9BBC56FD2A99831E0085A7AD /* EthnicityListModel.swift in Sources */,
 				61F0CA022A43F174007DF81F /* CheckBoxViewModel.swift in Sources */,
 				61F0C9FE2A43F161007DF81F /* AutoPopulationView.swift in Sources */,
 				9BD87A942A6F38E400F8501A /* RichTextScreen.swift in Sources */,
