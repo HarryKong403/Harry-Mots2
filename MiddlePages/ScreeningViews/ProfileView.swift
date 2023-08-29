@@ -127,7 +127,7 @@ struct ScreeningProfileView: View {
             childProfile.grade = session.profile.grade.rawValue
             childProfile.race = session.profile.race.rawValue
             childProfile.ethnicity = session.profile.ethnicity.rawValue
-            childProfile.languages = session.profile.nativeLanguages
+            childProfile.languages = session.profile.nativeLanguage.rawValue
             childProfile.specialistFirstName = session.profile.specialistFirstName
             childProfile.specialistLastName = session.profile.specialistLastName
             childProfile.teacherPCPFirstName = session.profile.teacher_pcpFirstName
@@ -394,7 +394,6 @@ extension ScreeningProfileView{
                     }
                 }
                 
-                
                 HStack {
                     Text("Ethnicity")
                     Text("*")
@@ -415,10 +414,11 @@ extension ScreeningProfileView{
                     }
                 }
                 
-                HStack {
-                    Text("Native Language(s)")
-                    TextField("Native Language(s)", text: $session.profile.nativeLanguages)
-                        .multilineTextAlignment(TextAlignment.trailing)
+                Picker("Native Language", selection: $session.profile.nativeLanguage) {
+                    ForEach(ScreeningProfile.Language.entries, id: \.self) { language in
+                        Text(language.rawValue)
+                            .tag(language.rawValue)
+                    }
                 }
             }
         }

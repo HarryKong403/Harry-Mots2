@@ -233,14 +233,6 @@ struct ScreeningProfile {
         static let entries: [Race] = [.americanIndian, .asian, .blackAfricanAmerican, .pacificIslander, .white, .other]
     }
     
-    enum Ethnicity: String {
-        case hispanicLatino = "Hispanic or Latino"
-        case notHispanicLatino = "Not Hispanic or Latino"
-        case other = "Other"
-        
-        static let entries: [Ethnicity] = [.hispanicLatino, .notHispanicLatino, .other]
-    }
-    
     var firstName = ""
     var preferredName = ""
     var middleName = ""
@@ -258,7 +250,7 @@ struct ScreeningProfile {
     var race = Race.other
     var ethnicity = Ethnicity.other
     
-    var nativeLanguages = ""
+    var nativeLanguage = Language.other
     
     var specialistFirstName = ""
     var specialistLastName = ""
