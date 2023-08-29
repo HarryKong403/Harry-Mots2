@@ -81,9 +81,7 @@ struct ConfigureReportView: View {
                             .foregroundColor(Color.gray)
                             .multilineTextAlignment(.center)
                             .frame(width: 600)
-
-                          
-
+                        
                         HStack(spacing: 20) {
 
                             if totalScoreIsChecked {

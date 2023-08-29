@@ -21,6 +21,9 @@ struct TestScoresView: View {
         self.session.report
     }
 
+    @State var ConfigureOrderHasAppeared = false
+    
+    @State private var questionCount = 0
     
     @State private var showingVideo: URL? = nil;
     @State private var showingPhoto = false
@@ -178,6 +181,8 @@ struct ByCategory: View {
                     .onChange(of: selectedIndex) { index in
                         session.selectedCategory = categories[index]
                     }
+                    Text("Category Score: ")
+                        .font(.custom("InriaSans-regular", size: 24))
             }
         }
     }
@@ -236,27 +241,36 @@ extension TestScoresView {
                             if let maxAge = Int(maxAgeComponents[0]) {
                                 if minAge <= session.profile.age && session.profile.age <= maxAge {
                                     self.question(result)
+                                        .onAppear{
+                                            questionCount += 1
+                                        }
                                 }
                             }
                         }
                     }
                 }
             } header: {
-                Text("Assessment Details")
-                    .foregroundColor(.gray)
-                    .font(.custom("InriaSans-regular", size: 18))
-                    .bold()
-                    .padding(.leading, 10)
-            }.listStyle(PlainListStyle())
+                    HStack {
+                        Text("Assessment Details")
+                            .foregroundColor(.gray)
+                            .font(.custom("InriaSans-regular", size: 18))
+                            .bold()
+                            .padding(.leading, 10)
+                        Spacer()
+                        Text("Total Score: \(report.score)/\(questionCount)")
+                                .bold()
+                                .foregroundColor(.gray)
+                                .font(.custom("InriaSans-regular", size: 18))
+                        }
+                }.listStyle(PlainListStyle())
                 .sheet(item: self.$showingVideo) { url in
                     VideoPlayer(player: AVPlayer(url: url as URL))
                 }
         }.frame(minHeight: 670)
-            .font(.inriaSmall)
-            .scrollContentBackground(.hidden)
+         .font(.inriaSmall)
+         .scrollContentBackground(.hidden)
     }
 }
-
 extension TestScoresView {
     var observationImpressionComments: some View {
         ScrollView {

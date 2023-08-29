@@ -18,6 +18,8 @@ struct ReviewSummaryView: View {
     @State private var riskSummaryText = ""
     
     
+    @State var ConfigureOrderHasAppeared = false
+    
     // this is for attention emotion box
     
     @Environment(\.presentationMode) var presentMode

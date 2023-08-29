@@ -353,8 +353,6 @@ class SessionModel: ObservableObject {
     
     @Published var selectedCategory = "Large Object Manipulation"
     
-
-    
     @Published var section: ScreeningSection! = .meta
 
     @Published var testConfig = ScreeningTestConfiguration()
@@ -380,12 +378,10 @@ class SessionModel: ObservableObject {
         }
     }
     
-    
     init(showingScreening: Binding<Bool>! = nil, masterReports: Binding<[ScreeningReport]>! = nil) {
         self.showingScreening = showingScreening;
         self.masterReports = masterReports;
     }
-    
     
     func loadData(bundleName: String) {
         guard let file = Bundle.main.url(forResource: bundleName, withExtension: "json"),

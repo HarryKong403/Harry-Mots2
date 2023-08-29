@@ -11,6 +11,7 @@ struct ReportMenuView: View {
     @StateObject var session: SessionModel
     @State private var searchText = ""
     @State private var isShowingTestScore = false
+    @StateObject var orderModel: ConfigureOrderViewModel = ConfigureOrderViewModel()
     
 
     var body: some View {
@@ -18,7 +19,7 @@ struct ReportMenuView: View {
         NavigationView {
             ZStack{
                 Color.gradientBackground.ignoresSafeArea()
-                VStack {
+                VStack(spacing: 20) {
                     Text("Construct Your Report")
                         .font(.inriaBold)
                     Text("Go Through Each Module to Customize the Elements in Your Final Report")
@@ -34,128 +35,112 @@ struct ReportMenuView: View {
                     
                     summaryButton
                     
+                    configureOrder
+                    
                     previewButton
+    
                     
                 }
             }
         TestScoresView(session: session)
                     .padding(.top, -60)
-                   
         }.navigationViewStyle(StackNavigationViewStyle())
     }
 }
 
 extension ReportMenuView{
     var testScoreButton: some View{
-        Button(action: {
-            
-        }) {
             NavigationLink(destination: TestScoresView(session: session)) {
-                HStack{
-                    Image(systemName: "book.circle")
-                        .resizable()
-                        .frame(width: 50, height: 50, alignment: .center)
-                        .padding(.trailing, 30.0)
-                    
-                    
-                    Text("View Test Scores")
-                        .font(.custom("InriaSans-Regular", size: 36))
-                    
+                ZStack {
+                    HStack(spacing: 20){
+                        Image(systemName: "book.circle")
+                            .resizable()
+                            .frame(width: 50, height: 50, alignment: .center)
+                        
+                        Text("View Test Scores")
+                            .font(.custom("InriaSans-Regular", size: 36))
+                    }.frame(width: 390, alignment: .leading)
                 }
-                
                 .foregroundColor(.white)
-                .frame(width: 600, height: 150)
+                .frame(width: 650, height: 120)
                 .background(Color.gray).cornerRadius(30)
-                .padding(.bottom, 20)
-            }
-                
             }
         }
     }
 
 extension ReportMenuView{
     var configureGraph: some View{
-        
-        Button(action: {
-            
-        }) {
-            NavigationLink(destination: ConfigureReportView(session:session)) {
-                HStack{
+        NavigationLink(destination: ConfigureReportView(session:session)) {
+            ZStack {
+                HStack(spacing: 20){
                     Image(systemName: "chart.line.uptrend.xyaxis.circle")
                         .resizable()
                         .frame(width: 50, height: 50, alignment: .center)
-                        .padding(.trailing, 30.0)
-                       
-                    
-                    
                     Text("Configure Graphs")
                         .font(.custom("InriaSans-Regular", size: 36))
-                    
-                }
-                
-                .foregroundColor(.white)
-                .frame(width: 600, height: 150)
-                .background(Color.gray).cornerRadius(30)
-                .padding(.bottom, 20)
-                
+                }.frame(width: 390, alignment: .leading)
             }
+            .foregroundColor(.white)
+            .frame(width: 650, height: 120)
+            .background(Color.gray).cornerRadius(30)
         }
-        
     }
 }
 
 extension ReportMenuView{
     var summaryButton: some View{
-        Button(action: {
-            
-        }) {
             NavigationLink(destination: ReviewSummaryView(session: session)) {
-                HStack{
-                    
-                    Image(systemName: "square.and.pencil.circle")
-                        .resizable()
-                        .frame(width: 50, height: 50)
-                        .padding(.trailing, 30.0)
-                        .padding(.leading, 30)
-                    
-                    
-                    Text("Fill-Out Summaries")
-                        .font(.custom("InriaSans-Regular", size: 36))
-                    
+                ZStack {
+                    HStack(spacing: 20){
+                        Image(systemName: "square.and.pencil.circle")
+                            .resizable()
+                            .frame(width: 50, height: 50)
+                        Text("Fill-Out Summaries")
+                            .font(.custom("InriaSans-Regular", size: 36))
+                    }.frame(width: 390, alignment: .leading)
                 }
                 .foregroundColor(.white)
-                .frame(width: 600, height: 150)
+                .frame(width: 650, height: 120)
                 .background(Color.gray).cornerRadius(30)
-                .padding(.bottom, 20)
-                
             }
+    }
+}
+
+extension ReportMenuView {
+    var configureOrder: some View {
+        NavigationLink(destination: ConfigureOrderView(orderModel: orderModel)) {
+            ZStack {
+                HStack(spacing: 20){
+                    Image(systemName: "list.bullet.circle")
+                        .resizable()
+                        .frame(width: 50, height: 50)
+                    Text("Configure Order")
+                        .font(.custom("InriaSans-Regular", size: 36))
+                }.frame(width: 390, alignment: .leading)
+            }
+             .foregroundColor(.white)
+             .frame(width: 650, height: 120)
+             .background(Color.gray).cornerRadius(30)
         }
     }
 }
 extension ReportMenuView{
     var previewButton: some View{
-        Button(action: {
-            
-            
-        }) {
             NavigationLink(destination: FinalReportPreviewView(session: session)) {
-                HStack{
-                    Image(systemName: "newspaper.circle")
-                        .resizable()
-                        .frame(width: 50, height: 50)
-                        .padding(.trailing, 30.0)
-                        .padding(.leading, 50)
-                    
-                    Text("Preview Final Report")
-                        .font(.custom("InriaSans-Regular", size: 36))
-                    
+                ZStack {
+                    HStack(spacing: 20){
+                        Image(systemName: "newspaper.circle")
+                            .resizable()
+                            .frame(width: 50, height: 50)
+                        Text("Preview Final Report")
+                            .font(.custom("InriaSans-Regular", size: 36))
+                          
+                    }.frame(width: 390, alignment: .leading)
                 }
                 .foregroundColor(.white)
-                .frame(width: 600, height: 150)
+                .frame(width: 650, height: 120)
                 .background(Color.gray).cornerRadius(30)
             }
-
-        }
 
     }
 }
