@@ -20,7 +20,7 @@ class ConfigureOrderViewModel: ObservableObject {
     @Published var furtherTestingIsChecked = true
     @Published var accommodationIsChecked = true
     @Published var technologyDetailsIsChecked = true
-    @Published var TestScoresIsChecked = true
+  //  @Published var TestScoresIsChecked = true
     
     @Published var OrderItems: [ConfigureOrderModel] = []
     
