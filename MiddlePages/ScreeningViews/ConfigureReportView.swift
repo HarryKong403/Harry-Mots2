@@ -15,9 +15,8 @@ import WebKit
 
 struct ConfigureReportView: View {
     @StateObject var session: SessionModel
-
+    
     @State var scoreValue: Float = 0.0
-
 
     @State private var barChartIsChecked = true
     @State private var scatterChartIsChecked = true
@@ -46,7 +45,6 @@ struct ConfigureReportView: View {
     var diagramStates: [String: Binding<Bool>] {
         [
             "Total Score": $totalScoreIsChecked,
-            
             "Areas of Strength": $strengthIsChecked,
             "Bar Chart": $barChartIsChecked,
             "Scatter Plot": $scatterChartIsChecked,
@@ -73,7 +71,6 @@ struct ConfigureReportView: View {
             Color.gradientBackground.ignoresSafeArea()
 
             ScrollView(showsIndicators: false) {
-
                     VStack(spacing: 40) {
                         Text("Configure Report")
                             .bold()
@@ -84,9 +81,7 @@ struct ConfigureReportView: View {
                             .foregroundColor(Color.gray)
                             .multilineTextAlignment(.center)
                             .frame(width: 600)
-
-                          
-
+                        
                         HStack(spacing: 20) {
 
                             if totalScoreIsChecked {
@@ -163,9 +158,7 @@ struct WeakestCategoriesView: View {
     
     var body: some View  {
         ZStack {
-            
             VStack{
-                
                 VStack {
                     HStack {
                         Menu {
@@ -181,10 +174,10 @@ struct WeakestCategoriesView: View {
                                     .font(.custom("InriaSans-Bold", size: 18))
                                     .foregroundColor(.black)
                                     .padding()
-                                //                            Spacer()
+                                Spacer()
                                 Image(systemName: "chevron.down")
                                     .foregroundColor(.black)
-                                    .padding(.trailing, 10)
+                                    .padding(.trailing, 20)
                             }
                             .frame(width:280, height: 60)
                             .background(Color.white).cornerRadius(10)
@@ -208,36 +201,12 @@ struct WeakestCategoriesView: View {
                                 data.categoryPercentage < 30 ? Color.orange :
                                     data.categoryPercentage < 80  ? Color.blue : Color.green
                             ).cornerRadius(10)
-                            RuleMark(y: .value("Needs to improve", 25))
-                                .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
-                                .foregroundStyle(Color.red)
-                                .annotation(alignment: .trailing) {
-                                    Text("Needs to improve")                                    .font(.custom("InriaSans-Bold", size: 14))
-                                }
-                            RuleMark(y: .value("Needs to improve", 50))
-                                .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
-                                .foregroundStyle(Color.blue)
-                                .annotation(alignment: .trailing) {
-                                    Text("Good")                                    .font(.custom("InriaSans-Bold", size: 14))
-                                    
-                                }
-                            RuleMark(y: .value("Needs to improve", 80))
-                                .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
-                                .foregroundStyle(Color.green)
-                                .annotation(alignment: .trailing) {
-                                    Text("Excellent")
-                                        .font(.custom("InriaSans-Bold", size: 14))
-                                }
-                            
                         }
-                        
                     }.frame(width: 700, height: 300)
-                    
                 }
                 .padding()
                 .background(Color.white.opacity(0.7))
                 .cornerRadius(20)
-                
                 .gesture(
                     LongPressGesture(minimumDuration: 0.5)
                         .onEnded{ _ in
@@ -296,15 +265,10 @@ struct finalScore: View{
                 .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
                 .foregroundColor(Color.forestGreen)
                 .rotationEffect(Angle(degrees: 270))
-                .animation(.easeInOut(duration: 2.0), value: score)
-
-                     }
-
+                .animation(.easeInOut(duration: 1.0), value: score)
+                }
             }
         }
-    
-
-
 extension ConfigureReportView{
     var score: some View{
         Group{
@@ -315,7 +279,7 @@ extension ConfigureReportView{
                         .bold()
                         .padding()
 
-                    NavigationLink(destination: ReportView(session: session)) {
+                    NavigationLink(destination: TestScoresView(session: session)) {
                         // lets them see the individual questions they got right or wrong
                         Text("More")
                             .font(.inriaSmall)
@@ -328,7 +292,8 @@ extension ConfigureReportView{
                 VStack{
                     finalScore(score: self.$scoreValue)
                         .frame(width: 160.0, height: 160.0)
-                        .padding(20).onAppear(){
+                        .padding(20)
+                        .onAppear(){
                             self.scoreValue = 0.79
                         }
                     HStack{
@@ -552,7 +517,6 @@ extension ConfigureReportView {
         .cornerRadius(20)
     }
 }
-
 
 extension ConfigureReportView{
     var barChart: some View {

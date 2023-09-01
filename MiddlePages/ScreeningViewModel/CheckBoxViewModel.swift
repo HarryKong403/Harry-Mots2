@@ -15,8 +15,8 @@ struct CheckBoxViewModel: View {
                 .resizable()
                 .scaledToFit()
                 .foregroundColor(.gray)
-                .background(.white)
                 .frame(width: 22, height: 22, alignment: .leading)
+                .background(.white)
                 .onTapGesture {
                     self.isChecked.toggle()
                 }

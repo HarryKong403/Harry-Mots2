@@ -13,8 +13,7 @@ struct AttentionEmotionView: View {
     @Environment(\.presentationMode) var presentationMode
   
     @StateObject var session: SessionModel
-
-  
+    
     var body: some View {
         ZStack {
            Color("ui-background").ignoresSafeArea()

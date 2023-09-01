@@ -32,6 +32,7 @@ struct ScreeningQuestionDescriptor: Codable {
     
     let image: String //image id
     let maxTime: TimeInterval
+    let ageRange: String
 }
 
 
@@ -59,18 +60,6 @@ struct ScreeningSubjectiveAssessment {
             performance2 = newValue[1];
             performance3 = newValue[2];
         }
-    }
-    
-    func subjectiveLevels(performance: Float) -> String {
-        if performance < 5 {
-            return "poor"
-        } else if performance >= 5 && performance < 8 {
-            return "good"
-        } else if performance >= 8 {
-            return "excellent"
-        }
-        
-        return "Unknown"
     }
 }
 
@@ -126,16 +115,50 @@ struct ScreeningReport: Identifiable, Hashable {
 
 struct ScreeningTestConfiguration {
     
-    enum AgeRange: String {
-            case zeroToOne = "0 to 1 years"
-            case twoToThree  = "2 to 3 years"
-            case fourToFive  = "4 to 5 years"
-            case sixToSeven  = "6 to 7 years"
-            case eightToNine = "8 to 9 years"
-            case tenPlus     = "10+ years"
+    enum AgeRange: String, CaseIterable {
+        case zeroToOne
+        case zeroToTwo
+        case zeroToThree
+        case oneToTwo
+        case twoToThree
+        case twoToFour
+        case twoToSix
+        case treeToFour
+        case treeToFive
+        case fourToFive
+        case fourToSix
+        case fourToSeven
+        case fiveToSix
+        case fiveToSeven
+        case fiveToEight
+        case sixToEight
+        case tenPlus
+        
+        
+        var title: String {
+            switch self {
+            case .zeroToOne: return "0 to 1 years"
+            case .zeroToTwo: return  "0 to 2 years"
+            case .zeroToThree: return "0 to 3 years"
+            case .oneToTwo: return "1 to 2 years"
+            case .twoToThree: return "2 to 3 years"
+            case .twoToFour: return "2 to 4 years"
+            case .twoToSix: return "2 to 6 years"
+            case .treeToFour: return "3 to 4 years"
+            case .treeToFive: return "3 to 5 years"
+            case .fourToFive: return "4 to 5 years"
+            case .fourToSix: return "4 to 6 years"
+            case .fourToSeven: return "4 to 7 years"
+            case .fiveToSix: return "5 to 6 years"
+            case .fiveToSeven: return "5 to 7 years"
+            case .fiveToEight: return "5 to 8 years"
+            case .sixToEight: return "6 to 8 years"
+            case .tenPlus: return  "10+ years"
+            }
             
-            static let entries: [AgeRange] = [.zeroToOne, .twoToThree, .fourToFive, .sixToSeven, .eightToNine, .tenPlus]
         }
+        static let entries: [AgeRange] = [.zeroToOne, .zeroToTwo, .zeroToThree, .oneToTwo, .twoToThree, .twoToFour, .twoToSix, .treeToFour, .treeToFive, .fourToFive, .fourToSix, .fourToSeven, .fiveToSix, .fiveToSeven, .fiveToEight, .sixToEight, .tenPlus]
+    }
     
     enum TimeLimit: String {
         case five      = "5 min"
@@ -148,21 +171,21 @@ struct ScreeningTestConfiguration {
     }
    
     /* not implemented as an option set, since that's annoying to iterate on */
-    enum Categories: String {
-                case reflex     = "Reflexes"
+    enum Categories: String , CaseIterable {
+                case reflex     = "Large Object Manipulation"
                 case stationary = "Stationary"
                 case locomotion    = "Locomotion"
                 case movement = "Movement"
                 case grasping = "Grasping"
                 case visualMotorIntegration  = "Visual Motor Integration"
-                case largeObjectManipulation  = "Large Object Manipulation"
+                case largeObjectManipulation  = "Reflex"
                 
             
                 
-            static let entries: [Categories] = [.reflex, .stationary, .locomotion, .movement, .grasping, .visualMotorIntegration, .largeObjectManipulation]
+            static let entries: [Categories] = [.largeObjectManipulation, .stationary, .locomotion, .movement, .grasping, .visualMotorIntegration, .reflex]
         }
     
-    var ageRange: AgeRange = .twoToThree;
+    var ageRange: AgeRange = .zeroToTwo;
     var timeLimit: TimeLimit = .unlimited
     var categories: Set<Categories> = Set(Categories.entries)
 }
@@ -233,6 +256,14 @@ struct ScreeningProfile {
         static let entries: [Race] = [.americanIndian, .asian, .blackAfricanAmerican, .pacificIslander, .white, .other]
     }
     
+    enum Ethnicity: String {
+        case hispanicLatino = "Hispanic or Latino"
+        case notHispanicLatino = "Not Hispanic or Latino"
+        case other = "Other"
+        
+        static let entries: [Ethnicity] = [.hispanicLatino, .notHispanicLatino, .other]
+    }
+    
     var firstName = ""
     var preferredName = ""
     var middleName = ""
@@ -250,7 +281,7 @@ struct ScreeningProfile {
     var race = Race.other
     var ethnicity = Ethnicity.other
     
-    var nativeLanguage = Language.other
+    var nativeLanguages = ""
     
     var specialistFirstName = ""
     var specialistLastName = ""
@@ -263,6 +294,8 @@ struct ScreeningProfile {
     var screeningLocationCity = ""
     
     var date = Date()
+    
+    var profilePicture = UIImage()
     
     enum testStatuses: String {
         case failed = "Failed"
@@ -318,6 +351,8 @@ class SessionModel: ObservableObject {
     @Published var selectedMood = "Select Mood"
     @Published var selectedShirtColor = "Select Shirt Color"
     
+    @Published var selectedCategory = "Large Object Manipulation"
+    
     @Published var section: ScreeningSection! = .meta
 
     @Published var testConfig = ScreeningTestConfiguration()
@@ -342,7 +377,6 @@ class SessionModel: ObservableObject {
             self.report.questionResults[self.questionIndex] = newValue;
         }
     }
-    
     
     init(showingScreening: Binding<Bool>! = nil, masterReports: Binding<[ScreeningReport]>! = nil) {
         self.showingScreening = showingScreening;
@@ -371,7 +405,6 @@ class SessionModel: ObservableObject {
         guard let model = try? encoder.decode(ScreeningModel.self, from: json) else {
             return;
         }
-        
         self.model = model
         self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults:  self.model.questions.enumerated().map({ScreeningQuestionReport(description: $1, index: $0, time: 0, hints: 0, score: false, notes: "")}), subjectiveAssessment: ScreeningSubjectiveAssessment());
         self.questionIndex = 0;
