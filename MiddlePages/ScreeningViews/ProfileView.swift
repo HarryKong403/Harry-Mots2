@@ -127,7 +127,7 @@ struct ScreeningProfileView: View {
             childProfile.organization = session.profile.organization
             childProfile.grade = session.profile.grade.rawValue
             childProfile.race = session.profile.race.rawValue
-            childProfile.ethnicity = session.profile.ethnicity.rawValue
+            childProfile.ethnicity = session.profile.ethnicity1.rawValue
             childProfile.languages = session.profile.nativeLanguages
             childProfile.specialistFirstName = session.profile.specialistFirstName
             childProfile.specialistLastName = session.profile.specialistLastName
@@ -398,23 +398,47 @@ extension ScreeningProfileView{
                 
                 
                 HStack {
-                    Text("Ethnicity")
+                    Text("Ethnic(ity/ities)")
                     Text("*")
                         .foregroundColor(.accentColor)
-                    Picker("", selection: $session.profile.ethnicity) {
-                        ForEach(ScreeningProfile.Ethnicity.entries, id: \.self) { ethnicity in
-                            Text(ethnicity.rawValue)
-                                .tag(ethnicity.rawValue)
+                    
+                    Spacer()
+                    
+                    Text("Note: Select all that apply")
+                        .font(.inriaSmall)
+                        .foregroundColor(.gray)
+                    
+                    HStack {
+                        Picker("", selection: $session.profile.ethnicity1) {
+                            ForEach(ScreeningProfile.Ethnicity.entries, id: \.self) { ethnicity in
+                                Text(ethnicity.rawValue)
+                                    .tag(ethnicity.rawValue)
+                            }
+                        }
+                        .onChange(of: session.profile.ethnicity1) { newValue in
+                            if !session.profile.ethnicity1.rawValue.isEmpty {
+                                formChecks["ethnicity"] = true
+                            } else {
+                                formChecks["ethnicity"] = false
+                            }
+                            buttonValidate()
+                        }
+                        
+                        Picker("", selection: $session.profile.ethnicity2) {
+                            ForEach(ScreeningProfile.Ethnicity.entries, id: \.self) { ethnicity in
+                                Text(ethnicity.rawValue)
+                                    .tag(ethnicity.rawValue)
+                            }
+                        }
+                        
+                        Picker("", selection: $session.profile.ethnicity3) {
+                            ForEach(ScreeningProfile.Ethnicity.entries, id: \.self) { ethnicity in
+                                Text(ethnicity.rawValue)
+                                    .tag(ethnicity.rawValue)
+                            }
                         }
                     }
-                    .onChange(of: session.profile.ethnicity) { newValue in
-                        if !session.profile.ethnicity.rawValue.isEmpty {
-                            formChecks["ethnicity"] = true
-                        } else {
-                            formChecks["ethnicity"] = false
-                        }
-                        buttonValidate()
-                    }
+                    .frame(maxWidth: 500)
                 }
                 
                 HStack {
