@@ -276,7 +276,7 @@ struct ScreeningProfile {
     var ethnicity2 = Ethnicity.other
     var ethnicity3 = Ethnicity.other
     
-    var nativeLanguages = ""
+    var nativeLanguages = Language.other
     
     var specialistFirstName = ""
     var specialistLastName = ""
