@@ -126,7 +126,7 @@ struct ScreeningProfileView: View {
             childProfile.age = Int16(session.profile.age)
             childProfile.organization = session.profile.organization
             childProfile.grade = session.profile.grade.rawValue
-            childProfile.race = session.profile.race.rawValue
+            childProfile.race = session.profile.race1.rawValue
             childProfile.ethnicity = session.profile.ethnicity1.rawValue
             childProfile.languages = session.profile.nativeLanguages.rawValue
             childProfile.specialistFirstName = session.profile.specialistFirstName
@@ -377,23 +377,48 @@ extension ScreeningProfileView{
             
             Group {
                 HStack {
-                    Text("Race")
+                    Text("Race(s)")
                     Text("*")
                         .foregroundColor(.accentColor)
-                    Picker("", selection: $session.profile.race) {
-                        ForEach(ScreeningProfile.Race.entries, id: \.self) { race in
-                            Text(race.rawValue)
-                                .tag(race.rawValue)
+                    
+                    Spacer()
+                    
+                    Text("Note: Select all that apply")
+                        .font(.inriaSmall)
+                        .foregroundColor(.gray)
+                    
+                    HStack {
+                        Picker("", selection: $session.profile.race1) {
+                            ForEach(ScreeningProfile.Race.entries, id: \.self) { race in
+                                Text(race.rawValue)
+                                    .tag(race.rawValue)
+                            }
+                        }
+                        .onChange(of: session.profile.race1) { newValue in
+                            if !session.profile.race1.rawValue.isEmpty {
+                                formChecks["race"] = true
+                            } else {
+                                formChecks["race"] = false
+                            }
+                            buttonValidate()
+                        }
+                        
+                        Picker("", selection: $session.profile.race2) {
+                            ForEach(ScreeningProfile.Race.entries, id: \.self) { race in
+                                Text(race.rawValue)
+                                    .tag(race.rawValue)
+                            }
+                        }
+                        
+                        Picker("", selection: $session.profile.race3) {
+                            ForEach(ScreeningProfile.Race.entries, id: \.self) { race in
+                                Text(race.rawValue)
+                                    .tag(race.rawValue)
+                            }
                         }
                     }
-                    .onChange(of: session.profile.race) { newValue in
-                        if !session.profile.race.rawValue.isEmpty {
-                            formChecks["race"] = true
-                        } else {
-                            formChecks["race"] = false
-                        }
-                        buttonValidate()
-                    }
+                    .frame(maxWidth: 500)
+                    
                 }
                 
                 

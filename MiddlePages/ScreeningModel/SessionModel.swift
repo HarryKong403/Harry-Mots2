@@ -270,7 +270,9 @@ struct ScreeningProfile {
     var organization = ""
     var grade = Grade.none
     
-    var race = Race.other
+    var race1 = Race.other
+    var race2 = Race.other
+    var race3 = Race.other
     
     var ethnicity1 = Ethnicity.other
     var ethnicity2 = Ethnicity.other
