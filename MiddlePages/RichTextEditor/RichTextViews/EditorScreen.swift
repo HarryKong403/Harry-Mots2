@@ -24,6 +24,8 @@ struct EditorScreen: View {
             editor
                 .padding()
                 .frame(minHeight: 400)
+            
+            saveButton
         }
         .background(Color.primary.opacity(0.15))
         .viewDebug()
@@ -48,6 +50,14 @@ private extension EditorScreen {
             trailingButtons: {}
         )
     }
+    
+    var saveButton: some View {
+        Button(action: {
+            print(text.string)
+        }) {
+            Text("Save")
+        }
+    }
 }
 
 struct EditorScreen_Previews: PreviewProvider {
@@ -56,3 +66,4 @@ struct EditorScreen_Previews: PreviewProvider {
         EditorScreen()
     }
 }
+
