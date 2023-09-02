@@ -52,6 +52,7 @@ extension ScreeningProfile {
         case turkish = "Turkish"
         case ukrainian = "Ukrainian"
         case vietnamese = "Vietnamese"
+        
         case other = "Other"
         
         static let entries: [Language] = [.arabic, .bulgarian, .catalan, .chinese, .chineseHon, .taiwan, .croatian, .czech, .danish, .dutch, .englishAus, .englishUK, .englishUS, .finnish, .frenchCan, .frenchFra, .german, .greek, .hebrew, .hindi, .hungarian, .indonesian, .italian, .japanese, .kazakh, .korean, .malay, .norwegian, .polish, .portugueseBra, .portuguesePor, .romanian, .russian, .slovak, .spanishLat, .spanishSpa, .swedish, .thai, .turkish, .ukrainian, .vietnamese, .other]
