@@ -362,6 +362,24 @@ class SessionModel: ObservableObject {
     
     @Published var previousTestsHeader = ScreeningPreviousTestsHeader()
     
+    
+    
+    
+    // load and identify charts across configure report view and final report view.
+    // all the charts are automatically selected but administrators can customize and choose to deselect
+    
+    @Published var totalScoreIsChecked = true
+    @Published var strengthIsChecked = true
+    @Published var unansweredQuestionsIsChecked = true
+        @Published var barChartIsChecked = true
+        @Published var scatterChartIsChecked = true
+        @Published var pieChartIsChecked = true
+        @Published var radarChartIsChecked = false
+        @Published var allCategoriesIsChecked = true
+        @Published var weakestChartIsChecked = true
+       
+    
+    
     var activeQuestion: ScreeningQuestionDescriptor {
         return self.model.questions[self.questionIndex]
     }
