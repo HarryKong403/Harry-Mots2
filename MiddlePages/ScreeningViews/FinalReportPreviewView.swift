@@ -74,7 +74,7 @@ struct FinalReportPreviewView: View {
                             .disabled(true)
                     }
              
-                    if barChartIsChecked {
+                    if session.barChartIsChecked {
                         barChart
                     }
                     

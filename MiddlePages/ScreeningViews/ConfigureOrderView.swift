@@ -9,9 +9,7 @@ import SwiftUI
 
 struct ConfigureOrderView: View {
     @ObservedObject var orderModel: ConfigureOrderViewModel
-
-   @State var isChecked  = false
-   
+    @StateObject var session: SessionModel
     var body: some View {
             ZStack {
                 Color.background.ignoresSafeArea()
@@ -28,7 +26,8 @@ struct ConfigureOrderView: View {
                         .font(.custom("InriaSans-bold", size: 30))
                         .frame(maxWidth: .infinity, alignment: .trailing)
                     List {
-                        ForEach(orderModel.OrderItems) { item in
+                        ForEach(orderModel.OrderItems.indices, id: \.self) { index in
+                            let item = orderModel.OrderItems[index]
                             HStack {
                                 Image(systemName: "line.3.horizontal")
                                     .resizable()
@@ -41,9 +40,15 @@ struct ConfigureOrderView: View {
                                     .font(.custom("InriaSans-regular", size: 30))
                                     .padding(.bottom, 10)
                                 Spacer()
-                               CheckBoxViewModel(isChecked: $isChecked)
+                                CheckBoxViewModel(isChecked: $orderModel.OrderItems[index].isOptedOut)
                                     .padding(.trailing, 20)
-
+                                    .onTapGesture {
+                                        if orderModel.OrderItems[index].isOptedOut {
+                                            if item.name == "Bar Chart" {
+                                                session.barChartIsChecked.toggle()
+                                            }
+                                        }
+                                    }
                             }
                         }.onMove(perform: orderModel.moveItem)
                          .listRowSeparator(.hidden)
@@ -56,8 +61,12 @@ struct ConfigureOrderView: View {
 }
 
 struct ConfigureOrderView_previews: PreviewProvider {
+    static let orderItem: [ConfigureOrderModel] = [ConfigureOrderModel(name: "Run")]
+    
     static var previews: some View {
-            ConfigureOrderView(orderModel: ConfigureOrderViewModel())
+        let session = SessionModel()
+//        session.loadData(bundleName: "modular")
+        ConfigureOrderView(orderModel: ConfigureOrderViewModel(OrderItems: orderItem ), session: session)
     }
 }
 

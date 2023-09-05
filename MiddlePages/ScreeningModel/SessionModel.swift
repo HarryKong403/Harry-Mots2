@@ -180,8 +180,6 @@ struct ScreeningTestConfiguration {
                 case visualMotorIntegration  = "Visual Motor Integration"
                 case largeObjectManipulation  = "Reflex"
                 
-            
-                
             static let entries: [Categories] = [.largeObjectManipulation, .stationary, .locomotion, .movement, .grasping, .visualMotorIntegration, .reflex]
         }
     
@@ -361,6 +359,8 @@ class SessionModel: ObservableObject {
     @Published var questionIndex = 0;
     
     @Published var previousTestsHeader = ScreeningPreviousTestsHeader()
+    
+    @Published var barChartIsChecked = true
     
     var activeQuestion: ScreeningQuestionDescriptor {
         return self.model.questions[self.questionIndex]

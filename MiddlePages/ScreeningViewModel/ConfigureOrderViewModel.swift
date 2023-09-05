@@ -8,78 +8,73 @@
 import SwiftUI
 
 class ConfigureOrderViewModel: ObservableObject {
-    @Published var subjectiveScoringIsChecked = true
-    @Published var additionalComments = false
-    @Published var barChartIsChecked = false
-    @Published var scatterPlotIsChecked    = true
-    @Published var pieChartIsChecked = true
-    @Published var radarChartIsChecked = true
-    @Published var ObservationsIsChecked = true
-    @Published var attentionIsChecked = true
-    @Published var riskSummaryIsChecked = true
-    @Published var furtherTestingIsChecked = true
-    @Published var accommodationIsChecked = true
-    @Published var technologyDetailsIsChecked = true
-    @Published var TestScoresIsChecked = true
+    //    @Published var subjectiveScoringIsChecked = true
+    //    @Published var additionalComments = false
+    //    @Published var barChartIsChecked = false
+    //    @Published var scatterPlotIsChecked    = true
+    //    @Published var pieChartIsChecked = true
+    //    @Published var radarChartIsChecked = true
+    //    @Published var ObservationsIsChecked = true
+    //    @Published var attentionIsChecked = true
+    //    @Published var riskSummaryIsChecked = true
+    //    @Published var furtherTestingIsChecked = true
+    //    @Published var accommodationIsChecked = true
+    //    @Published var technologyDetailsIsChecked = true
+    //    @Published var TestScoresIsChecked = true
     
-    @Published var OrderItems: [ConfigureOrderModel] = []
+    @Published var OrderItems: [ConfigureOrderModel]
+    @Published var checkedStates: [Bool]
     
-    var publishedVars: [Published<Bool>.Publisher] {
-        return [$subjectiveScoringIsChecked, $additionalComments, $barChartIsChecked, $scatterPlotIsChecked, $pieChartIsChecked, $radarChartIsChecked, $ObservationsIsChecked, $attentionIsChecked, $riskSummaryIsChecked, $furtherTestingIsChecked, $accommodationIsChecked, $technologyDetailsIsChecked, $TestScoresIsChecked]
-
-    }
+//    @State var configureOrder: ConfigureOrderModel
     
-    var initialOrderItems: [ConfigureOrderModel] {
-        let names = [
-            "Subjective Scoring", "Additional Comments", "Bar Chart",
-            "Scatter Plot", "Pie Chart", "Radar Chart",
-            "Observations & Impressions", "Attention, Emotion & Social Functioning",
-            "Risk Summary", "Further testing and Recommendation",
-            "Accommodation and Instruction", "Technology details(AAC device i.e)",
-            "Test Scores"
+    //    var publishedVars: [Published<Bool>.Publisher] {
+    //        return [$subjectiveScoringIsChecked, $additionalComments, $barChartIsChecked, $scatterPlotIsChecked, $pieChartIsChecked, $radarChartIsChecked, $ObservationsIsChecked, $attentionIsChecked, $riskSummaryIsChecked, $furtherTestingIsChecked, $accommodationIsChecked, $technologyDetailsIsChecked, $TestScoresIsChecked]
+    //
+    //    }
+    //
+    //    var initialOrderItems: [ConfigureOrderModel] {
+    //        let names = [
+    //            "Subjective Scoring", "Additional Comments", "Bar Chart",
+    //            "Scatter Plot", "Pie Chart", "Radar Chart",
+    //            "Observations & Impressions", "Attention, Emotion & Social Functioning",
+    //            "Risk Summary", "Further testing and Recommendation",
+    //            "Accommodation and Instruction", "Technology details(AAC device i.e)",
+    //            "Test Scores"
+    //        ]
+    //
+    //        return names.map { name in
+    //            ConfigureOrderModel(name: name)
+    //        }
+    //    }
+    
+    init(OrderItems: [ConfigureOrderModel]) {
+        self.OrderItems = [
+            ConfigureOrderModel(name: "Subjective Scoring"),
+            ConfigureOrderModel(name: "Additional Comments"),
+            ConfigureOrderModel(name: "Bar Chart"),
+            ConfigureOrderModel(name: "Scatter Plot"),
+            ConfigureOrderModel(name: "Pie Chart"),
+            ConfigureOrderModel(name: "Radar Chart"),
+            ConfigureOrderModel(name: "Observations & Impressions"),
+            ConfigureOrderModel(name: "Attention, Emotion & Social Functioning"),
+            ConfigureOrderModel(name: "Risk Summary"),
+            ConfigureOrderModel(name: "Further testing and Recommendation"),
+            ConfigureOrderModel(name: "Accommodation and Instruction"),
+            ConfigureOrderModel(name: "Technology details(AAC device i.e)"),
+            ConfigureOrderModel(name: "Test Scores")
         ]
-        
-        return names.map { name in
-            ConfigureOrderModel(name: name)
-        }
+        self.checkedStates = Array(repeating: false, count: OrderItems.count)
     }
     
-    init() {
-        OrderItems = initialOrderItems
-    }
+    
     
     func moveItem(from: IndexSet, to: Int) {
         OrderItems.move(fromOffsets: from, toOffset: to)
     }
+    
+    
+    func updateIsOptedOut(OptedOut: Bool) {
+//        configureOrder.isOptedOut = OptedOut
+    }
 }
-
-
-
-//class ConfigureOderViewModel: ObservableObject {
-//    @Published var barChartIsChecked = true
-//    @Published var OrderItems: [ConfigureOrderModel] = []
-//
-//    init() {
-//        OrderItems = [
-//            ConfigureOrderModel(name: "Subjective Scoring", isChecked: false),
-//            ConfigureOrderModel(name: "Additional Comments", isChecked: false),
-//            ConfigureOrderModel(name: "Bar Chart", isChecked: barChartIsChecked),
-//            ConfigureOrderModel(name: "Scatter Plot", isChecked: false),
-//            ConfigureOrderModel(name: "Pie Chart", isChecked: false),
-//            ConfigureOrderModel(name: "Radar Chart", isChecked: false),
-//            ConfigureOrderModel(name: "Observations & Impressions", isChecked: false),
-//            ConfigureOrderModel(name: "Attention, Emotion & Social Functioning", isChecked: false),
-//            ConfigureOrderModel(name: "Risk Summary", isChecked: false),
-//            ConfigureOrderModel(name: "Further testing and Recommendation", isChecked: false),
-//            ConfigureOrderModel(name: "Accommodation and Instruction", isChecked: false),
-//            ConfigureOrderModel(name: "Technology details(AAC device i.e)", isChecked: false),
-//            ConfigureOrderModel(name: "Test Scores", isChecked: false)
-//        ]
-//    }
-//
-//    func moveItem(from: IndexSet, to: Int) {
-//        OrderItems.move(fromOffsets: from, toOffset: to)
-//    }
-//}
-
 
