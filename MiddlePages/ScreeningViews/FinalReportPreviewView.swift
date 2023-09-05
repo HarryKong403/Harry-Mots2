@@ -15,27 +15,11 @@ struct FinalReportPreviewView: View {
     @StateObject var session: SessionModel
     
     @State private var technologyDetailsText = ""
-    
-    @State private var barChartIsChecked = true
-    @State private var scatterChartIsChecked = true
-    @State private var pieChartIsChecked = true
-    @State private var radarChartIsChecked = false
-    @State private var allCategoriesIsChecked = false
-    @State private var worseThreeIsChecked = false
-    
     @State private var showSubjectiveView = false
     
     
-   // let diagramTypes = ["Bar Chart", "Scatter Chart", "Pie Chart", "Radar Chart"]
     
-    var diagramStates: [String: Binding<Bool>] {
-        [
-            "Bar Chart": $barChartIsChecked,
-            "Scatter Chart": $scatterChartIsChecked,
-            "Pie Chart": $pieChartIsChecked,
-            "Radar Chart": $radarChartIsChecked
-        ]
-    }
+   
     
     let chartData: [ChartAndGraphModel] = [
         .init(category: "Reflexes", categoryPercentage: 90, color: .blue ),
@@ -55,6 +39,10 @@ struct FinalReportPreviewView: View {
 //    }
 //
     var body: some View {
+        
+        let configureGraph = ConfigureReportView(session: session)
+        let resultDetailsView = ResultDetailsView(session:session)
+        
         ZStack {
             Color.background.ignoresSafeArea()
             ScrollView {
@@ -69,8 +57,45 @@ struct FinalReportPreviewView: View {
                         subjectiveScoring
                     }
                 
-                    if !session.report.weakestCategoriesIsOptedOut {
+                    if session.weakestChartIsChecked{
                         WeakestCategoriesView(session: session)
+                    }
+                    
+                    
+                      //  QuestionsNotAnswered()
+                        //TotalScore()
+                    
+                        
+                        if session.totalScoreIsChecked{
+                            resultDetailsView.score
+                        }
+                    
+                    HStack{
+                        
+                        if session.unansweredQuestionsIsChecked{
+                            resultDetailsView.unansweredQuestions
+                                .padding(.leading, 30)
+                                .padding(.trailing, 30)
+                        }
+                            
+                        if session.strengthIsChecked{
+                                resultDetailsView.strength
+                        }
+                        
+                    }
+                    
+                   
+                        if session.barChartIsChecked {
+                            configureGraph.barChart
+                        }
+                        
+                                            if session.scatterChartIsChecked {
+                                                configureGraph.scatterChart
+                                            }
+                        
+                        if session.pieChartIsChecked {
+                            configureGraph.pieChart
+                        }
                             .disabled(true)
                     }
              
