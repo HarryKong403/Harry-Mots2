@@ -41,7 +41,7 @@ struct FinalReportPreviewView: View {
     var body: some View {
         
         let configureGraph = ConfigureReportView(session: session)
-        let resultDetailsView = ResultDetailsView(session:session)
+        let testScore = TestScoresView(session:session)
         
         ZStack {
             Color.background.ignoresSafeArea()
@@ -67,19 +67,19 @@ struct FinalReportPreviewView: View {
                     
                         
                         if session.totalScoreIsChecked{
-                            resultDetailsView.score
+                            testScore.score
                         }
                     
                     HStack{
                         
                         if session.unansweredQuestionsIsChecked{
-                            resultDetailsView.unansweredQuestions
+                            configureGraph.unansweredQuestions
                                 .padding(.leading, 30)
                                 .padding(.trailing, 30)
                         }
                             
                         if session.strengthIsChecked{
-                                resultDetailsView.strength
+                                configureGraph.strength
                         }
                         
                     }

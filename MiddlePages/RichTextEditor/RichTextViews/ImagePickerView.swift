@@ -20,9 +20,11 @@ struct ImagePickerView: View {
 
         }) {
             PhotosPicker("Select Images", selection: $selectedItems, matching: .images)
-                .frame(width: 120, height: 40)
-                .foregroundColor(.black)
-                .background(.orange)
+                .padding()
+                .font(.inriaSmall)
+                .foregroundColor(.white)
+                .bold()
+                .background(Color.accentColor)
                 .cornerRadius(10)
         }
 

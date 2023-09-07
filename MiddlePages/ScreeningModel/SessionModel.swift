@@ -379,7 +379,6 @@ class SessionModel: ObservableObject {
         @Published var weakestChartIsChecked = true
        
     
-    
     var activeQuestion: ScreeningQuestionDescriptor {
         return self.model.questions[self.questionIndex]
     }

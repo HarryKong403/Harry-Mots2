@@ -245,7 +245,8 @@ extension SubjectiveView {
                 }.id("bottom")
                 
                 Spacer().frame(width: 40)
-                NavigationLink(destination: ReportMenuView(session: session)) {
+                NavigationLink(destination:
+                                ReportMenuView(session: session)) {
                     HStack(spacing: 5) {
                         Text("Next")
                             .font(.custom("InriaSans-Regular", size: 25))

@@ -26,7 +26,7 @@ struct MetaView: View {
         VStack{
             progressBar
             
-            Text("TRIAL SETUP")
+            Text("SETUP SCREENING")
                 .font(.inriaBold)
                 // .foregroundColor(Color("AccentColor"))
                 .frame(maxWidth: .infinity)
