@@ -8,14 +8,17 @@
 import SwiftUI
 
 struct ConfigureOrderView: View {
-    @ObservedObject var orderModel: ConfigureOrderViewModel
-    @StateObject var session: SessionModel
+    @EnvironmentObject var configureOrderViewModel: ConfigureOrderViewModel
+    @ObservedObject var session: SessionModel
+
+    @State var previewOrder: Bool = false
     var body: some View {
             ZStack {
-                Color.background.ignoresSafeArea()
+                Color.gradientBackground.ignoresSafeArea()
                 VStack(alignment: .leading, spacing: 20) {
                     Text("Configure Order")
                         .font(.inriaBold)
+                        .frame(maxWidth: .infinity, alignment: .center)
                     Text("""
                         The following items will appear in the report.
                         You can tap and hold to drag items to customize the order of items to display:
@@ -26,8 +29,8 @@ struct ConfigureOrderView: View {
                         .font(.custom("InriaSans-bold", size: 30))
                         .frame(maxWidth: .infinity, alignment: .trailing)
                     List {
-                        ForEach(orderModel.OrderItems.indices, id: \.self) { index in
-                            let item = orderModel.OrderItems[index]
+                        ForEach(configureOrderViewModel.OrderItems.indices, id: \.self) { index in
+                            let item = configureOrderViewModel.OrderItems[index]
                             HStack {
                                 Image(systemName: "line.3.horizontal")
                                     .resizable()
@@ -40,33 +43,47 @@ struct ConfigureOrderView: View {
                                     .font(.custom("InriaSans-regular", size: 30))
                                     .padding(.bottom, 10)
                                 Spacer()
-                                CheckBoxViewModel(isChecked: $orderModel.OrderItems[index].isOptedOut)
-                                    .padding(.trailing, 20)
-                                    .onTapGesture {
-                                        if orderModel.OrderItems[index].isOptedOut {
-                                            if item.name == "Bar Chart" {
-                                                session.barChartIsChecked.toggle()
-                                            }
-                                        }
+
+                                Button(action: {
+                                    configureOrderViewModel.checkboxStates[index].toggle()
+                                    if item.name == "Bar Chart" {
+                                        configureOrderViewModel.barChartIsChecked.toggle()
+                                    } else if item.name == "Scatter Plot" {
+                                          configureOrderViewModel.scatterPlotIsChecked.toggle()
+                                    } else if item.name == "Subjective Scoring" {
+                                        configureOrderViewModel.subjectiveScoringIsChecked.toggle()
                                     }
+                                    
+                                }, label: {
+                                    Image(systemName: configureOrderViewModel.checkboxStates[index] ? "checkmark.square.fill" : "square")
+                                        .resizable()
+                                        .scaledToFit()
+                                        .foregroundColor(.gray)
+                                        .frame(width: 22, height: 22, alignment: .leading)
+                                        .background(.white)
+                                        .padding(.trailing, 20)
+                                })
                             }
-                        }.onMove(perform: orderModel.moveItem)
+                        }.onMove(perform: configureOrderViewModel.moveItem)
                          .listRowSeparator(.hidden)
-                         .listRowBackground(Color.background)
+                         .listRowBackground(Color.gradientBackground)
+                        
                     }.listStyle(PlainListStyle())
+                        .cornerRadius(10)
                 }.padding()
             }
         }
-    
 }
 
 struct ConfigureOrderView_previews: PreviewProvider {
-    static let orderItem: [ConfigureOrderModel] = [ConfigureOrderModel(name: "Run")]
-    
+    static let configureOrderViewModel: ConfigureOrderViewModel = ConfigureOrderViewModel(OrderItems: [ConfigureOrderModel(name: "Subjective Scoring")])
+  
     static var previews: some View {
         let session = SessionModel()
 //        session.loadData(bundleName: "modular")
-        ConfigureOrderView(orderModel: ConfigureOrderViewModel(OrderItems: orderItem ), session: session)
+        ConfigureOrderView(session: session)
+            .environmentObject(configureOrderViewModel)
     }
 }
+
 

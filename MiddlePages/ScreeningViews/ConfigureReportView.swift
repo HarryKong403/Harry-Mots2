@@ -61,16 +61,9 @@ struct ConfigureReportView: View {
                         .frame(width: 600)
                     
                     diagrams
-                    
-                    
-                    
-                    
-                    
-                    
+   
                     if session.weakestChartIsChecked{
-                        
                         WeakestCategoriesView(session: session)
-                        
                     }
                     
                     if session.scatterChartIsChecked{
@@ -82,11 +75,6 @@ struct ConfigureReportView: View {
                         barChart
                         
                     }
-                    if session.pieChartIsChecked {
-                        pieChart
-                    }
-                   
-                    
                     nextButton
                     
                 }.frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .center)
@@ -170,7 +158,8 @@ struct WeakestCategoriesView: View {
                             .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
                             .foregroundStyle(Color.blue)
                             .annotation(alignment: .trailing) {
-                                Text("Good")                                    .font(.custom("InriaSans-Bold", size: 14))
+                                Text("Good")
+                                    .font(.custom("InriaSans-Bold", size: 14))
 
                             }
                         RuleMark(y: .value("Needs to improve", 80))
@@ -280,15 +269,6 @@ extension ConfigureReportView{
     }
 }
 
-extension ConfigureReportView{
-    var pieChart: some View {
-        VStack {
-
-            PieChartView(data: [49, 67, 40, 70, 35, 19, 92], title: "Pie Chart")
-
-            }
-    }
-}
 
 extension ConfigureReportView{
     var scatterChart: some View {

@@ -108,7 +108,7 @@ extension ReportMenuView{
 
 extension ReportMenuView {
     var configureOrder: some View {
-        NavigationLink(destination: ConfigureOrderView(orderModel: orderModel, session: session)) {
+        NavigationLink(destination: ConfigureOrderView( session: session)) {
             ZStack {
                 HStack(spacing: 20){
                     Image(systemName: "list.bullet.circle")
