@@ -45,14 +45,8 @@ struct ConfigureOrderView: View {
                                 Spacer()
 
                                 Button(action: {
-                                    configureOrderViewModel.checkboxStates[index].toggle()
-                                    if item.name == "Bar Chart" {
-                                        configureOrderViewModel.barChartIsChecked.toggle()
-                                    } else if item.name == "Scatter Plot" {
-                                          configureOrderViewModel.scatterPlotIsChecked.toggle()
-                                    } else if item.name == "Subjective Scoring" {
-                                        configureOrderViewModel.subjectiveScoringIsChecked.toggle()
-                                    }
+                                   configureOrderViewModel.checkboxStates[index].toggle()
+                                    toggleEachItem(item: item)
                                     
                                 }, label: {
                                     Image(systemName: configureOrderViewModel.checkboxStates[index] ? "checkmark.square.fill" : "square")
@@ -73,6 +67,39 @@ struct ConfigureOrderView: View {
                 }.padding()
             }
         }
+    func toggleEachItem(item: ConfigureOrderModel) {
+        if item.name == "Bar Chart" {
+            configureOrderViewModel.barChartIsChecked.toggle()
+        } else if item.name == "Scatter Plot" {
+              configureOrderViewModel.scatterPlotIsChecked.toggle()
+        } else if item.name == "Subjective Scoring" {
+            configureOrderViewModel.subjectiveScoringIsChecked.toggle()
+        } else if item.name == "Pie Chart" {
+            configureOrderViewModel.pieChartIsChecked.toggle()
+        } else if item.name == "Additional Comments" {
+            configureOrderViewModel.additionalComments.toggle()
+        } else if item.name == "Line Chart" {
+         
+        } else if item.name == "Radar Chart" {
+            
+        } else if item.name == "Observations and Impressions" {
+            configureOrderViewModel.ObservationsIsChecked.toggle()
+        } else if item.name == "Attention, Emotion and Social Functioning" {
+            configureOrderViewModel.attentionIsChecked.toggle()
+        } else if item.name == "Risk Summary" {
+            configureOrderViewModel.riskSummaryIsChecked.toggle()
+        } else if item.name == "Further Testing and Recommendation" {
+            configureOrderViewModel.furtherTestingIsChecked.toggle()
+        } else if item.name == "Accommodation and Instruction" {
+            configureOrderViewModel.accommodationIsChecked.toggle()
+        } else if item.name == "Technology Details(AAC device i.e" {
+            configureOrderViewModel.technologyDetailsIsChecked.toggle()
+        } else if item.name == "Test Scores" {
+            configureOrderViewModel.TestScoresIsChecked.toggle()
+        } else if item.name == "Summary of Conclusions" {
+            configureOrderViewModel.SummaryOfConclusionIsChecked.toggle()
+        }
+    }
 }
 
 struct ConfigureOrderView_previews: PreviewProvider {
