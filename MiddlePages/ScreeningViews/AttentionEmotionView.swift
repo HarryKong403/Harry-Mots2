@@ -53,8 +53,8 @@ struct AttentionEmotionView: View {
                 // Create a RichTextEditor entity here
                 VStack {
                     // Rich text window editor
-                    RichTextWindow.editor.view
-
+//                    EditorScreen(session: session, element: "attentionEmotionView")
+                    
                     // Image insertion and display
                     Text("Attached Images:")
                         .font(.custom("InriaSans-bold", size: 26))

@@ -364,7 +364,7 @@ extension TestScoresView {
             
             VStack {
                 // Rich text window editor
-                RichTextWindow.editor.view
+                EditorScreen(session: session, element: "observationImpressionComments", text: session.observationImpressionText)
                 
                 ImagePickerView()
                     .disabled(observationImpressionOptedOut)
