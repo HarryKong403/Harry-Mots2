@@ -10,13 +10,12 @@ import SwiftUI
 
 struct EditorScreen: View {
 
-    init() {
-         RichTextEditor.standardRichTextFontSize = 20
-    }
-
-    @State private var text = NSAttributedString.empty
-    
+    @StateObject var session: SessionModel
     @StateObject var context = RichTextContext()
+    
+    var element: String
+
+    @State var text: NSAttributedString
 
     var body: some View {
         VStack {
@@ -53,7 +52,13 @@ private extension EditorScreen {
     
     var saveButton: some View {
         Button(action: {
-            print(text.string)
+            if element == "attentionEmotionSocial" {
+                session.attentionSocialEmotionalFunctioningText = text
+            } else if element == "riskSummary" {
+                session.riskSummaryText = text
+            } else if element == "observationImpressionComments" {
+                session.observationImpressionText = text
+            }
         }) {
             Text("Save")
         }
@@ -63,7 +68,8 @@ private extension EditorScreen {
 struct EditorScreen_Previews: PreviewProvider {
     
     static var previews: some View {
-        EditorScreen()
+        let session = SessionModel();
+        EditorScreen(session: session, element: "", text: NSAttributedString.empty)
     }
 }
 

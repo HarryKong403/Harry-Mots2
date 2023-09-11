@@ -84,7 +84,6 @@ struct ScreeningReport: Identifiable, Hashable {
     
     var riskSummaryIsOptedOut = false
     var riskSummaryTextIsSaved = false
-    var riskSummaryText = ""
     
     var weakestCategoriesIsOptedOut = false
     
@@ -362,7 +361,9 @@ class SessionModel: ObservableObject {
     
     @Published var previousTestsHeader = ScreeningPreviousTestsHeader()
     
-    
+    @Published var riskSummaryText = NSAttributedString.empty
+    @Published var attentionSocialEmotionalFunctioningText = NSAttributedString.empty
+    @Published var observationImpressionText = NSAttributedString.empty
     
     
     // load and identify charts across configure report view and final report view.

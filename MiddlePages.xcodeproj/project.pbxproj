@@ -48,8 +48,6 @@
 		9BD87A8E2A6F389B00F8501A /* ImagePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BD87A8D2A6F389B00F8501A /* ImagePickerView.swift */; };
 		9BD87A902A6F38BC00F8501A /* Image.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BD87A8F2A6F38BC00F8501A /* Image.swift */; };
 		9BD87A922A6F38C600F8501A /* ViewDebug.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BD87A912A6F38C600F8501A /* ViewDebug.swift */; };
-		9BD87A942A6F38E400F8501A /* RichTextScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BD87A932A6F38E400F8501A /* RichTextScreen.swift */; };
-		9BD87A972A6F390B00F8501A /* RichTextWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BD87A962A6F390B00F8501A /* RichTextWindow.swift */; };
 		B40870EC2949885700A7A17D /* RecentsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40870EB2949885700A7A17D /* RecentsViewModel.swift */; };
 		B40870EE29498AA400A7A17D /* modular.json in Resources */ = {isa = PBXBuildFile; fileRef = B40870ED29498AA400A7A17D /* modular.json */; };
 		B4294C0B2925873600706D86 /* RecentsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4294C0A2925873600706D86 /* RecentsModel.swift */; };
@@ -121,8 +119,6 @@
 		9BD87A8D2A6F389B00F8501A /* ImagePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePickerView.swift; sourceTree = "<group>"; };
 		9BD87A8F2A6F38BC00F8501A /* Image.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Image.swift; sourceTree = "<group>"; };
 		9BD87A912A6F38C600F8501A /* ViewDebug.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewDebug.swift; sourceTree = "<group>"; };
-		9BD87A932A6F38E400F8501A /* RichTextScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RichTextScreen.swift; sourceTree = "<group>"; };
-		9BD87A962A6F390B00F8501A /* RichTextWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RichTextWindow.swift; sourceTree = "<group>"; };
 		B40870EB2949885700A7A17D /* RecentsViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecentsViewModel.swift; sourceTree = "<group>"; };
 		B40870ED29498AA400A7A17D /* modular.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = modular.json; sourceTree = "<group>"; };
 		B4294C0A2925873600706D86 /* RecentsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentsModel.swift; sourceTree = "<group>"; };
@@ -288,7 +284,6 @@
 			children = (
 				9BD87A882A6F385100F8501A /* RichTextViews */,
 				9BD87A892A6F385E00F8501A /* RichTextViewModel */,
-				9BD87A8A2A6F386500F8501A /* RichTextModel */,
 			);
 			path = RichTextEditor;
 			sourceTree = "<group>";
@@ -309,15 +304,6 @@
 				9BD87A912A6F38C600F8501A /* ViewDebug.swift */,
 			);
 			path = RichTextViewModel;
-			sourceTree = "<group>";
-		};
-		9BD87A8A2A6F386500F8501A /* RichTextModel */ = {
-			isa = PBXGroup;
-			children = (
-				9BD87A932A6F38E400F8501A /* RichTextScreen.swift */,
-				9BD87A962A6F390B00F8501A /* RichTextWindow.swift */,
-			);
-			path = RichTextModel;
 			sourceTree = "<group>";
 		};
 		B46A2DB629806AC500BBA610 /* Resources */ = {
@@ -525,12 +511,10 @@
 				10E6C1CB28C8405D00BD46FB /* TutorialViewModel.swift in Sources */,
 				61F0CA022A43F174007DF81F /* CheckBoxViewModel.swift in Sources */,
 				61F0C9FE2A43F161007DF81F /* AutoPopulationView.swift in Sources */,
-				9BD87A942A6F38E400F8501A /* RichTextScreen.swift in Sources */,
 				B47243FB2957D4910074379F /* PresetsView.swift in Sources */,
 				981CAF612A9296A8009474B5 /* PhotoPickerView.swift in Sources */,
 				B4294C132925CEA600706D86 /* SessionModel.swift in Sources */,
 				E08F55F62A6C752D00F128B4 /* backgroundGradient.swift in Sources */,
-				9BD87A972A6F390B00F8501A /* RichTextWindow.swift in Sources */,
 				9B27DEA62AA2B13B004E1E80 /* LanguageListModel.swift in Sources */,
 				B47243FD2957D4960074379F /* LoginView.swift in Sources */,
 				B47243F92957D4840074379F /* StatisticsReportView.swift in Sources */,

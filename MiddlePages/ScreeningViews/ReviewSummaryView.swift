@@ -15,8 +15,6 @@ struct ReviewSummaryView: View {
     
     @State private var riskSummaryIsOptedOut = false
     @State private var riskSummaryTextIsSaved = false
-    @State private var riskSummaryText = ""
-    
     
     @State var ConfigureOrderHasAppeared = false
     
@@ -105,7 +103,7 @@ extension ReviewSummaryView{
                     .disabled(attentionIsOptedOut)
                 
                 // Rich text window editor
-                RichTextWindow.editor.view
+                EditorScreen(session: session, element: "attentionEmotionSocial", text: session.attentionSocialEmotionalFunctioningText)
             }
 //            .frame(height: 500)
             .navigationViewStyle(.stack)
@@ -154,7 +152,7 @@ extension ReviewSummaryView{
                     .disabled(riskSummaryIsOptedOut)
                 
                 // Rich text window editor
-                RichTextWindow.editor.view
+                EditorScreen(session: session, element: "riskSummary", text: session.riskSummaryText)
             }
 //            .frame(height: 500)
             .navigationViewStyle(.stack)
