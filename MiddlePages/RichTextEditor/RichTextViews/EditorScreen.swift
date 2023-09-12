@@ -9,14 +9,13 @@ import RichTextKit
 import SwiftUI
 
 struct EditorScreen: View {
-
     @StateObject var session: SessionModel
     @StateObject var context = RichTextContext()
     
     var element: String
 
     @State var text: NSAttributedString
-
+    
     var body: some View {
         VStack {
             toolbar
@@ -29,17 +28,18 @@ struct EditorScreen: View {
         .background(Color.primary.opacity(0.15))
         .viewDebug()
     }
+    
 }
 
-private extension EditorScreen {
+extension EditorScreen {
     
     var editor: some View {
+        
         RichTextEditor(text: $text, context: context) {
             $0.textContentInset = CGSize(width: 10, height: 20)
         }
         .background(Material.regular)
         .cornerRadius(5)
-        .focusedValue(\.richTextContext, context)
     }
 
     var toolbar: some View {
