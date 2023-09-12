@@ -85,7 +85,7 @@ struct TestScoresView: View {
             Text("Score")
                 .frame(width: 60)
                 .padding(.leading, 5)
-            Text("Category")
+            Text("P/R/OT")
                 .padding(.leading, 5)
             Text("Notes")
                 .frame(minWidth: 60)

@@ -22,12 +22,9 @@ struct ReviewSummaryView: View {
     
     @Environment(\.presentationMode) var presentMode
     
-    @State private var attentionSocialEmotionalFunctioningText = ""
     @State private var attentionSocialEmotionalFunctioningTextIsSaved = false
     @State private var attentionIsOptedOut = false
-    
-    
-    
+        
     let tests = ["NLL-A", "NLM-A", "NLC-A"]
     
     var previousTestsHeader: some View {
@@ -104,6 +101,8 @@ extension ReviewSummaryView{
                 
                 // Rich text window editor
                 EditorScreen(session: session, element: "attentionEmotionSocial", text: session.attentionSocialEmotionalFunctioningText)
+                
+                
             }
 //            .frame(height: 500)
             .navigationViewStyle(.stack)
@@ -111,7 +110,11 @@ extension ReviewSummaryView{
             .padding(.horizontal)
 
             Button(action: {
+                
                 attentionSocialEmotionalFunctioningTextIsSaved.toggle()
+                
+                print(session.attentionSocialEmotionalFunctioningText.string)
+                
             }) {
                 Text("Save")
                     .font(.custom("InriaSans-Regular", size: 36))
