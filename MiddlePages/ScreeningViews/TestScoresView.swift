@@ -77,19 +77,22 @@ struct TestScoresView: View {
     var questionHeader: some View {
         HStack {
             Text("ID")
+                .frame(width: 30, alignment: .center)
             Text("Media")
-                .frame(minWidth: 70, alignment: .leading)
+                .frame(width: 70, alignment: .center)
+                .padding(.horizontal)
             Text("Question")
-                .frame(minWidth: 270,  alignment: .leading)
-                .padding(.leading, 10)
+                .frame(width: 340, alignment: .center)
+                .padding(.horizontal)
             Text("Score")
-                .frame(width: 60)
-                .padding(.leading, 5)
+                .frame(width: 50, alignment: .center)
+                .padding(.horizontal)
             Text("P/R/OT")
-                .padding(.leading, 5)
+                .frame(width: 100, alignment: .center)
+                .padding(.horizontal)
             Text("Notes")
-                .frame(minWidth: 60)
-                .padding(.leading, 50)
+                .frame(alignment: .center)
+                .padding(.horizontal)
         }.font(.custom("InriaSans-regular", size: 20))
          .bold()
     }
@@ -97,7 +100,8 @@ struct TestScoresView: View {
         HStack {
             Text((question.index + 1).description)
                 .font(.custom("InriaSans-regular", size: 20))
-                .padding(.leading, 15)
+                .frame(width: 30)
+            
             HStack {
              //   if let url = question.videoURL {
                     Button {
@@ -137,26 +141,31 @@ struct TestScoresView: View {
                     }
           //      }
             }
-            .frame(width: 60)
+            .frame(width: 70, alignment: .center)
             .padding(.horizontal)
             
          
             Text(question.description.prompt)
                 .font(.custom("InriaSans-regular", size: 20))
-                .frame(minWidth: 270, maxWidth: .infinity, alignment: .leading)
+                .frame(width: 340, alignment: .leading)
+                .padding(.horizontal)
+            
             Text(question.score ? "1" : "0")
-                .frame(width: 60)
+                .frame(width: 50, alignment: .center)
+                .padding(.horizontal)
 //            Text(question.time > question.description.maxTime ? "LATE" : "")
 //                .frame(width: 60)
 //            Text(question.hints > 0 ? question.hints.description : "")
 //                .frame(width: 60)
+            
             Text(question.description.category)
                 .font(.custom("InriaSans-regular", size: 17))
-                .frame(maxWidth: 100)
-             
+                .frame(width: 100, alignment: .center)
+                .padding(.horizontal)
                
             Text(question.notes)
-                .frame(width: 200)
+                .frame(alignment: .leading)
+                .padding(.horizontal)
         }
     }
 }
@@ -211,6 +220,7 @@ struct ByCategory: View {
                     ArrowButton(direction: .left, action: decrementIndex)
                     Text(categories[selectedIndex])
                         .font(.custom("InriaSans-regular", size: 28))
+                        .frame(width: 400)
                     ArrowButton(direction: .right, action: incrementIndex)
                 }.padding()
                     .onChange(of: selectedIndex) { index in
