@@ -56,12 +56,25 @@ extension EditorScreen {
                 session.attentionSocialEmotionalFunctioningText = text
             } else if element == "riskSummary" {
                 session.riskSummaryText = text
+            } else if element == "summaryOfConclusions" {
+                session.summaryOfConclusionsText = text
+            } else if element == "furtherTasksAndRecommendations" {
+                session.furtherTasksAndRecommendationsText = text
+            } else if element == "technologyDetails" {
+                session.technologyDetailsText = text
             } else if element == "observationImpressionComments" {
                 session.observationImpressionText = text
             }
+            
         }) {
             Text("Save")
+                .font(.custom("InriaSans-Regular", size: 36))
+                .foregroundColor(.white)
+                .frame(width: 695, height: 50)
+                .background(Color(red: 153/255, green: 153/255, blue: 153/255))
+                .cornerRadius(10)
         }
+        .padding(.bottom, 20)
     }
 }
 

@@ -373,12 +373,11 @@ extension TestScoresView {
             .padding(.horizontal)
             
             VStack {
-                // Rich text window editor
-                EditorScreen(session: session, element: "observationImpressionComments", text: session.observationImpressionText)
-                
                 ImagePickerView()
                     .disabled(observationImpressionOptedOut)
                 
+                // Rich text window editor
+                EditorScreen(session: session, element: "observationImpressionComments", text: session.observationImpressionText)
             }
             .navigationViewStyle(.stack)
             .disabled(observationImpressionOptedOut)

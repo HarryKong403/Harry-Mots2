@@ -13,17 +13,26 @@ struct ReviewSummaryView: View {
     @Environment(\.presentationMode) var presentationMode
     @StateObject var session: SessionModel
     
+    @State private var attentionIsOptedOut = false
+    @State private var attentionSocialEmotionalFunctioningTextIsSaved = false
+    
     @State private var riskSummaryIsOptedOut = false
     @State private var riskSummaryTextIsSaved = false
+    
+    @State private var summaryOfConclusionsIsOptedOut = false
+    @State private var summaryOfConclusionsTextIsSaved = false
+    
+    @State private var furtherTasksAndRecommendationsIsOptedOut = false
+    @State private var furtherTasksAndRecommendationsTextIsSaved = false
+    
+    @State private var technologyDetailsIsOptedOut = false
+    @State private var technologyDetailsTextIsSaved = false
     
     @State var ConfigureOrderHasAppeared = false
     
     // this is for attention emotion box
     
     @Environment(\.presentationMode) var presentMode
-    
-    @State private var attentionSocialEmotionalFunctioningTextIsSaved = false
-    @State private var attentionIsOptedOut = false
         
     let tests = ["NLL-A", "NLM-A", "NLC-A"]
     
@@ -56,10 +65,20 @@ struct ReviewSummaryView: View {
                         .multilineTextAlignment(.center)
                         .frame(width: 600)
                    
+                    attentionEmotionSummary
+                        .padding(.bottom, 50)
+                    
                     riskSummary
                         .padding(.bottom, 50)
                     
-                    AttentionEmotionSummary
+                    summaryOfConclusions
+                        .padding(.bottom, 50)
+
+                    futherTasksAndRecommendations
+                        .padding(.bottom, 50)
+
+                    technologyDetails
+                        .padding(.bottom, 50)
                     
                     previousTests
                         .frame(height: 300)
@@ -72,7 +91,7 @@ struct ReviewSummaryView: View {
 }
 
 extension ReviewSummaryView{
-    var AttentionEmotionSummary: some View{
+    var attentionEmotionSummary: some View{
         VStack() {
             
             HStack {
@@ -104,26 +123,9 @@ extension ReviewSummaryView{
                 
                 
             }
-//            .frame(height: 500)
             .navigationViewStyle(.stack)
             .disabled(riskSummaryIsOptedOut)
             .padding(.horizontal)
-
-            Button(action: {
-                
-                attentionSocialEmotionalFunctioningTextIsSaved.toggle()
-                
-                print(session.attentionSocialEmotionalFunctioningText.string)
-                
-            }) {
-                Text("Save")
-                    .font(.custom("InriaSans-Regular", size: 36))
-                    .foregroundColor(.white)
-                    .frame(width: 695, height: 50)
-                    .background(Color(red: 153/255, green: 153/255, blue: 153/255))
-                    .cornerRadius(10)
-            }
-            .disabled(attentionIsOptedOut)
         }
     }
 }
@@ -157,26 +159,122 @@ extension ReviewSummaryView{
                 // Rich text window editor
                 EditorScreen(session: session, element: "riskSummary", text: session.riskSummaryText)
             }
-//            .frame(height: 500)
             .navigationViewStyle(.stack)
             .disabled(session.report.riskSummaryIsOptedOut)
             .padding(.horizontal)
-            
-            Button(action: {
-                riskSummaryTextIsSaved = true
-            }) {
-                Text("Save")
-                    .font(.custom("InriaSans-Regular", size: 36))
-                    .foregroundColor(.white)
-                    .frame(width: 695, height: 50)
-                    .background(Color(red: 153/255, green: 153/255, blue: 153/255))
-                    .cornerRadius(10)
-            }
-            .disabled(riskSummaryIsOptedOut)
-            
         }
     }
 }
+
+
+extension ReviewSummaryView{
+    var summaryOfConclusions: some View{
+        VStack {
+            HStack {
+                if summaryOfConclusionsIsOptedOut {
+                    Text("Summary of Conclusions")
+                        .font(.custom("InriaSans-bold", size: 26))
+                        .foregroundColor(.gray)
+                } else {
+                    Text("Summary of Conclusions")
+                        .font(.custom("InriaSans-bold", size: 26))
+                }
+                Image(systemName: "info.circle.fill")
+                    .font(.system(size: 23, weight: .heavy))
+                
+                Spacer()
+
+                OptOutButtonViewModel(isChecked: $session.report.summaryOfConclusionsIsOptedOut)
+            }.padding(.horizontal)
+            
+            // Create a RichTextEditor entity here
+            VStack {
+                ImagePickerView()
+                    .disabled(summaryOfConclusionsIsOptedOut)
+                
+                // Rich text window editor
+                EditorScreen(session: session, element: "summaryOfConclusions", text: session.summaryOfConclusionsText)
+            }
+            .navigationViewStyle(.stack)
+            .disabled(session.report.summaryOfConclusionsIsOptedOut)
+            .padding(.horizontal)
+        }
+    }
+}
+
+
+extension ReviewSummaryView{
+    var futherTasksAndRecommendations: some View{
+        VStack {
+            HStack {
+                if furtherTasksAndRecommendationsIsOptedOut {
+                    Text("Further Tasks and Recommendations")
+                        .font(.custom("InriaSans-bold", size: 26))
+                        .foregroundColor(.gray)
+                } else {
+                    Text("Further Tasks and Recommendations")
+                        .font(.custom("InriaSans-bold", size: 26))
+                }
+                Image(systemName: "info.circle.fill")
+                    .font(.system(size: 23, weight: .heavy))
+                
+                Spacer()
+
+                OptOutButtonViewModel(isChecked: $session.report.furtherTasksAndRecommendationsIsOptedOut)
+            }.padding(.horizontal)
+            
+            // Create a RichTextEditor entity here
+            VStack {
+                ImagePickerView()
+                    .disabled(furtherTasksAndRecommendationsIsOptedOut)
+                
+                // Rich text window editor
+                EditorScreen(session: session, element: "furtherTasksAndRecommendations", text: session.furtherTasksAndRecommendationsText)
+            }
+            .navigationViewStyle(.stack)
+            .disabled(session.report.furtherTasksAndRecommendationsIsOptedOut)
+            .padding(.horizontal)
+        }
+    }
+}
+
+
+extension ReviewSummaryView{
+    var technologyDetails: some View{
+        VStack {
+            HStack {
+                if technologyDetailsIsOptedOut {
+                    Text("Technology Details")
+                        .font(.custom("InriaSans-bold", size: 26))
+                        .foregroundColor(.gray)
+                } else {
+                    Text("Technology Details")
+                        .font(.custom("InriaSans-bold", size: 26))
+                }
+                Image(systemName: "info.circle.fill")
+                    .font(.system(size: 23, weight: .heavy))
+                
+                Spacer()
+
+                OptOutButtonViewModel(isChecked: $session.report.technologyDetailsIsOptedOut)
+            }.padding(.horizontal)
+            
+            // Create a RichTextEditor entity here
+            VStack {
+                ImagePickerView()
+                    .disabled(technologyDetailsIsOptedOut)
+                
+                // Rich text window editor
+                EditorScreen(session: session, element: "technologyDetails", text: session.technologyDetailsText)
+            }
+            .navigationViewStyle(.stack)
+            .disabled(session.report.technologyDetailsIsOptedOut)
+            .padding(.horizontal)
+        }
+    }
+}
+
+
 extension ReviewSummaryView {
     var previousTests: some View {
         VStack {
