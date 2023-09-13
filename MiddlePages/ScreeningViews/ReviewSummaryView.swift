@@ -90,6 +90,7 @@ struct ReviewSummaryView: View {
     }
 }
 
+
 extension ReviewSummaryView{
     var attentionEmotionSummary: some View{
         VStack() {

@@ -32,9 +32,8 @@ struct TestScoresView: View {
     
     @State private var searchText = ""
     
-    @State private var observationImpressionText = ""
-    @State private var observationImpressionTextIsSaved = false
-    @State private var observationImpressionOptedOut = false
+    @State private var observationImpressionCommentsIsOptedOut = false
+    @State private var observationImpressionCommentsTextIsSaved = false
     
     // patient profile button at the top
     @State private var showBasicInfo = false
@@ -319,72 +318,126 @@ extension TestScoresView {
     }
 }
 extension TestScoresView {
-    var observationImpressionComments: some View {
-        Group{
-            ScrollView {
-                
-                Spacer()
-                
-                HStack {
-                    
-                    if observationImpressionOptedOut {
-                        Text("Observation & Impression Comments")
-                            .font(.inria)
-                        //.font(.custom("InriaSans-regular", size: 20))
-                            .foregroundColor(.gray)
-                            .bold()
-                    } else {
-                        
-                        Text("Observation & Impression Comments")
-                            .font(.inria)
-                        //.font(.custom("InriaSans-regular", size: 20))
-                            .bold()
+    var observationImpressionComments: some View{
+        VStack {
+            HStack {
+                if observationImpressionCommentsIsOptedOut {
+                    Text("Observation & Impression Comments")
+                        .font(.custom("InriaSans-bold", size: 26))
+                        .foregroundColor(.gray)
+                } else {
+                    Text("Observation & Impression Comments")
+                        .font(.custom("InriaSans-bold", size: 26))
+                }
+                HStack{
+                    Button(action: {
+                        isPopoverPresented.toggle()
+                    }) {
+                        Image(systemName: "info.circle.fill")
+                            .font(.system(size: 18))
+                            .foregroundColor(.black)
                             .padding(.top, 40)
                     }
-                    HStack{
-                        Button(action: {
-                            isPopoverPresented.toggle()
-                        }) {
-                            Image(systemName: "info.circle.fill")
-                                .font(.system(size: 18))
-                                .foregroundColor(.black)
-                                .padding(.top, 40)
-                        }
-                        .popover(isPresented: $isPopoverPresented, content: {
-                            VStack{
-                                Text("In the Following Text Box, Please Type Any Additional Notes You Would Like to Include in Your Final Report. Please Note, This is Not the Only Comment Box. The Remaining Sections Include Additional Boxes You may Choose to Complete.")
-                                    .font(.inriaSmall)
-                                    .bold()
-                                    .foregroundColor(.white)
-                                    .multilineTextAlignment(.leading)
-                                    .padding()
-                            }.frame(width:600, height: 100)
-                                .background(Color.black)
-//                            InfoPopover()
-                        })
-                        
-                    }
-                    Spacer()
-                    OptOutButtonViewModel(isChecked: $observationImpressionOptedOut)
-                        .padding(.top, 40)
+                    .popover(isPresented: $isPopoverPresented, content: {
+                        VStack{
+                            Text("In the Following Text Box, Please Type Any Additional Notes You Would Like to Include in Your Final Report. Please Note, This is Not the Only Comment Box. The Remaining Sections Include Additional Boxes You may Choose to Complete.")
+                                .font(.inriaSmall)
+                                .bold()
+                                .foregroundColor(.white)
+                                .multilineTextAlignment(.leading)
+                                .padding()
+                        }.frame(width:600, height: 100)
+                            .background(Color.black)
+                    })
                 }
                 
-            }
-            .padding(.horizontal)
+                Spacer()
+
+                OptOutButtonViewModel(isChecked: $session.report.observationImpressionCommentsIsOptedOut)
+            }.padding(.horizontal)
             
+            // Create a RichTextEditor entity here
             VStack {
                 ImagePickerView()
-                    .disabled(observationImpressionOptedOut)
+                    .disabled(observationImpressionCommentsIsOptedOut)
                 
                 // Rich text window editor
                 EditorScreen(session: session, element: "observationImpressionComments", text: session.observationImpressionText)
             }
             .navigationViewStyle(.stack)
-            .disabled(observationImpressionOptedOut)
+            .disabled(session.report.observationImpressionCommentsIsOptedOut)
             .padding(.horizontal)
-            
         }
     }
+    
+    
+//    var observationImpressionComments: some View {
+//        Group{
+//            ScrollView {
+//
+//                Spacer()
+//
+//                HStack {
+//
+//                    if observationImpressionOptedOut {
+//                        Text("Observation & Impression Comments")
+//                            .font(.inria)
+//                        //.font(.custom("InriaSans-regular", size: 20))
+//                            .foregroundColor(.gray)
+//                            .bold()
+//                    } else {
+//
+//                        Text("Observation & Impression Comments")
+//                            .font(.inria)
+//                        //.font(.custom("InriaSans-regular", size: 20))
+//                            .bold()
+//                            .padding(.top, 40)
+//                    }
+//                    HStack{
+//                        Button(action: {
+//                            isPopoverPresented.toggle()
+//                        }) {
+//                            Image(systemName: "info.circle.fill")
+//                                .font(.system(size: 18))
+//                                .foregroundColor(.black)
+//                                .padding(.top, 40)
+//                        }
+//                        .popover(isPresented: $isPopoverPresented, content: {
+//                            VStack{
+//                                Text("In the Following Text Box, Please Type Any Additional Notes You Would Like to Include in Your Final Report. Please Note, This is Not the Only Comment Box. The Remaining Sections Include Additional Boxes You may Choose to Complete.")
+//                                    .font(.inriaSmall)
+//                                    .bold()
+//                                    .foregroundColor(.white)
+//                                    .multilineTextAlignment(.leading)
+//                                    .padding()
+//                            }.frame(width:600, height: 100)
+//                                .background(Color.black)
+////                            InfoPopover()
+//                        })
+//
+//                    }
+//                    Spacer()
+//                    OptOutButtonViewModel(isChecked: $observationImpressionOptedOut)
+//                        .padding(.top, 40)
+//                }
+//
+//            }
+//            .padding(.horizontal)
+//
+//            VStack {
+//                ImagePickerView()
+//                    .disabled(observationImpressionOptedOut)
+//
+//                // Rich text window editor
+//                EditorScreen(session: session, element: "observationImpressionComments", text: session.observationImpressionText)
+//            }
+//            .navigationViewStyle(.stack)
+//            .disabled(observationImpressionOptedOut)
+//            .padding(.horizontal)
+//
+//
+//        }
+//    }
 }
 
 struct InfoPopover: View{
@@ -463,7 +516,7 @@ extension TestScoresView {
 extension  TestScoresView {
     var saveButton: some View{
         Button(action: {
-            observationImpressionTextIsSaved = true
+            observationImpressionCommentsTextIsSaved = true
             presentationMode.wrappedValue.dismiss()
            
         }) {
@@ -472,7 +525,7 @@ extension  TestScoresView {
                     .font(.custom("InriaSans-Regular", size: 36))
                     .foregroundColor(.white)
                     .padding()
-                if observationImpressionTextIsSaved {
+                if observationImpressionCommentsTextIsSaved {
                     Image(systemName: "checkmark")
                         .font(.custom("InriaSans-Regular", size: 30))
                         .foregroundColor(Color("ui-background"))
