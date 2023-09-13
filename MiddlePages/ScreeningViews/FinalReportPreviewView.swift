@@ -93,6 +93,8 @@ struct FinalReportPreviewView: View {
                         }
                     
                     VStack(alignment: .leading) {
+                        observationImpressionComments
+                        
                         attentionAndEmotion
                         
                         riskSummary
@@ -454,6 +456,26 @@ extension FinalReportPreviewView{
                     .chartXAxis{}
                 
             }.shadow(radius: 5)
+        }
+    }
+}
+
+
+extension FinalReportPreviewView {
+    var observationImpressionComments: some View {
+        VStack(alignment: .leading) {
+            if session.report.observationImpressionCommentsIsOptedOut {
+                EmptyView()
+            } else {
+                Text("Observation & Impression Comments")
+                    .font(.custom("InriaSans-Bold", size: 26))
+                    .padding(.top, 20)
+                Text(AttributedString(session.observationImpressionText))
+                    .font(.custom("InriaSans-Regular", size: 24))
+                    .padding()
+                    .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
+                    .background(Color("ui-commentBackground")).cornerRadius(10)
+            }
         }
     }
 }

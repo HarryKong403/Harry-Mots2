@@ -78,6 +78,9 @@ struct PreviousTests {
 
 
 struct ScreeningReport: Identifiable, Hashable {
+    var observationImpressionCommentsIsOptedOut = false
+    var observationImpressionCommentsTextIsSaved = false
+    
     var attentionSocialEmotionalFunctioningIsOptedOut = false
     var attentionSocialEmotionalFunctioningTextIsSaved = false
     
@@ -369,13 +372,13 @@ class SessionModel: ObservableObject {
     
     @Published var previousTestsHeader = ScreeningPreviousTestsHeader()
     
+    @Published var observationImpressionText = NSAttributedString.empty
+    
     @Published var riskSummaryText = NSAttributedString.empty
     @Published var attentionSocialEmotionalFunctioningText = NSAttributedString.empty
     @Published var summaryOfConclusionsText = NSAttributedString.empty
     @Published var furtherTasksAndRecommendationsText = NSAttributedString.empty
     @Published var technologyDetailsText = NSAttributedString.empty
-    
-    @Published var observationImpressionText = NSAttributedString.empty
     
     
     // load and identify charts across configure report view and final report view.
