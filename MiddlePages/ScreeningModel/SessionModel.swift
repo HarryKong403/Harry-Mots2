@@ -78,12 +78,20 @@ struct PreviousTests {
 
 
 struct ScreeningReport: Identifiable, Hashable {
-    var attentionSocialEmotionalFunctioningText = "Independent Movement Adaptation"
     var attentionSocialEmotionalFunctioningIsOptedOut = false
     var attentionSocialEmotionalFunctioningTextIsSaved = false
     
     var riskSummaryIsOptedOut = false
     var riskSummaryTextIsSaved = false
+    
+    var summaryOfConclusionsIsOptedOut = false
+    var summaryOfConclusionsTextIsSaved = false
+    
+    var furtherTasksAndRecommendationsIsOptedOut = false
+    var furtherTasksAndRecommendationsTextIsSaved = false
+    
+    var technologyDetailsIsOptedOut = false
+    var technologyDetailsTextIsSaved = false
     
     var weakestCategoriesIsOptedOut = false
     
@@ -363,6 +371,10 @@ class SessionModel: ObservableObject {
     
     @Published var riskSummaryText = NSAttributedString.empty
     @Published var attentionSocialEmotionalFunctioningText = NSAttributedString.empty
+    @Published var summaryOfConclusionsText = NSAttributedString.empty
+    @Published var furtherTasksAndRecommendationsText = NSAttributedString.empty
+    @Published var technologyDetailsText = NSAttributedString.empty
+    
     @Published var observationImpressionText = NSAttributedString.empty
     
     

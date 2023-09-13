@@ -14,12 +14,7 @@ struct FinalReportPreviewView: View {
     @Environment(\.presentationMode) var presentationMode
     @StateObject var session: SessionModel
     
-    @State private var technologyDetailsText = ""
     @State private var showSubjectiveView = false
-    
-    
-    
-   
     
     let chartData: [ChartAndGraphModel] = [
         .init(category: "Reflexes", categoryPercentage: 90, color: .blue ),
@@ -463,20 +458,6 @@ extension FinalReportPreviewView{
     }
 }
 
-extension FinalReportPreviewView {
-    var technologyDetails: some View {
-        VStack(alignment: .leading) {
-            Text("Technology Details")
-                .font(.custom("InriaSans-Bold", size: 26))
-                .padding(.top, 20)
-            Rectangle()
-                .fill(Color("ui-commentBackground"))
-                .frame(width: 695, height: 200)
-                .cornerRadius(10)
-                .foregroundColor(.blue)
-        }
-    }
-}
 
 extension FinalReportPreviewView {
     var  attentionAndEmotion: some View {
@@ -512,7 +493,6 @@ extension FinalReportPreviewView {
                     .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
                     .background(Color("ui-commentBackground")).cornerRadius(10)
             }
-            
         }
     }
 }
@@ -520,14 +500,18 @@ extension FinalReportPreviewView {
 extension FinalReportPreviewView{
     var summaryOfConclusions: some View {
         VStack(alignment: .leading) {
-            Text("Summary of conclusions")
-                .font(.custom("InriaSans-Bold", size: 26))
-                .padding(.top, 20)
-            Rectangle()
-                .fill(Color("ui-commentBackground"))
-                .frame(width: 695, height: 200)
-                .cornerRadius(10)
-                .foregroundColor(.blue)
+            if session.report.summaryOfConclusionsIsOptedOut {
+                EmptyView()
+            } else {
+                Text("Summary of Conclusions")
+                    .font(.custom("InriaSans-Bold", size: 26))
+                    .padding(.top, 20)
+                Text(AttributedString(session.summaryOfConclusionsText))
+                    .font(.custom("InriaSans-Regular", size: 24))
+                    .padding()
+                    .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
+                    .background(Color("ui-commentBackground")).cornerRadius(10)
+            }
         }
     }
 }
@@ -536,17 +520,42 @@ extension FinalReportPreviewView{
 extension FinalReportPreviewView {
     var furtherTasksAndRecommendations: some View {
         VStack(alignment: .leading) {
-            Text("Further tasks and recommendations")
-                .font(.custom("InriaSans-Bold", size: 26))
-                .padding(.top, 20)
-            Rectangle()
-                .fill(Color("ui-commentBackground"))
-                .frame(width: 695, height: 200)
-                .cornerRadius(10)
-                .foregroundColor(.blue)
+            if session.report.furtherTasksAndRecommendationsIsOptedOut {
+                EmptyView()
+            } else {
+                Text("Further Tasks and Recommendations")
+                    .font(.custom("InriaSans-Bold", size: 26))
+                    .padding(.top, 20)
+                Text(AttributedString(session.furtherTasksAndRecommendationsText))
+                    .font(.custom("InriaSans-Regular", size: 24))
+                    .padding()
+                    .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
+                    .background(Color("ui-commentBackground")).cornerRadius(10)
+            }
         }
     }
 }
+
+
+extension FinalReportPreviewView {
+    var technologyDetails: some View {
+        VStack(alignment: .leading) {
+            if session.report.technologyDetailsIsOptedOut {
+                EmptyView()
+            } else {
+                Text("Technology Details")
+                    .font(.custom("InriaSans-Bold", size: 26))
+                    .padding(.top, 20)
+                Text(AttributedString(session.technologyDetailsText))
+                    .font(.custom("InriaSans-Regular", size: 24))
+                    .padding()
+                    .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
+                    .background(Color("ui-commentBackground")).cornerRadius(10)
+            }
+        }
+    }
+}
+
 
 extension FinalReportPreviewView {
     var generateButton: some View {
