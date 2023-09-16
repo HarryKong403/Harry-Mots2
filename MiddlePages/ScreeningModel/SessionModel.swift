@@ -78,13 +78,23 @@ struct PreviousTests {
 
 
 struct ScreeningReport: Identifiable, Hashable {
-    var attentionSocialEmotionalFunctioningText = "Independent Movement Adaptation"
+    var observationImpressionCommentsIsOptedOut = false
+    var observationImpressionCommentsTextIsSaved = false
+    
     var attentionSocialEmotionalFunctioningIsOptedOut = false
     var attentionSocialEmotionalFunctioningTextIsSaved = false
     
     var riskSummaryIsOptedOut = false
     var riskSummaryTextIsSaved = false
-    var riskSummaryText = ""
+    
+    var summaryOfConclusionsIsOptedOut = false
+    var summaryOfConclusionsTextIsSaved = false
+    
+    var furtherTasksAndRecommendationsIsOptedOut = false
+    var furtherTasksAndRecommendationsTextIsSaved = false
+    
+    var technologyDetailsIsOptedOut = false
+    var technologyDetailsTextIsSaved = false
     
     var weakestCategoriesIsOptedOut = false
     
@@ -360,7 +370,13 @@ class SessionModel: ObservableObject {
     
     @Published var previousTestsHeader = ScreeningPreviousTestsHeader()
     
+    @Published var observationImpressionText = NSAttributedString.empty
     
+    @Published var riskSummaryText = NSAttributedString.empty
+    @Published var attentionSocialEmotionalFunctioningText = NSAttributedString.empty
+    @Published var summaryOfConclusionsText = NSAttributedString.empty
+    @Published var furtherTasksAndRecommendationsText = NSAttributedString.empty
+    @Published var technologyDetailsText = NSAttributedString.empty
     
     
     // load and identify charts across configure report view and final report view.
@@ -376,7 +392,6 @@ class SessionModel: ObservableObject {
         @Published var allCategoriesIsChecked = true
         @Published var weakestChartIsChecked = true
        
-    
     
     var activeQuestion: ScreeningQuestionDescriptor {
         return self.model.questions[self.questionIndex]

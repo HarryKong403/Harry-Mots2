@@ -32,14 +32,24 @@ struct TestScoresView: View {
     
     @State private var searchText = ""
     
-    @State private var observationImpressionText = ""
-    @State private var observationImpressionTextIsSaved = false
-    @State private var observationImpressionOptedOut = false
+    @State private var observationImpressionCommentsIsOptedOut = false
+    @State private var observationImpressionCommentsTextIsSaved = false
     
+    // patient profile button at the top
     @State private var showBasicInfo = false
     
     let scoreDisplayMode = ["Default", "By Category"]
     @State var selectedDisplayMode = "Default"
+    
+    // temporary values and variables for test score diagram
+    @State var scoreValue: Float = 0.0
+    @State var skippedValue: Float = 0.0
+    @State var incorrectValue: Float = 0.0
+    
+    // for info button
+    @State private var isPopoverPresented = false
+
+    
     
     var body: some View {
         ZStack {
@@ -53,6 +63,11 @@ struct TestScoresView: View {
                     assessmentDetails
                     
                     observationImpressionComments
+                    
+                    HStack{
+                           saveButton
+                           nextButton
+                       }.padding(.top, 10)
                 }
             }.scrollContentBackground(.hidden)
         }
@@ -61,19 +76,22 @@ struct TestScoresView: View {
     var questionHeader: some View {
         HStack {
             Text("ID")
+                .frame(width: 30, alignment: .center)
             Text("Media")
-                .frame(minWidth: 70, alignment: .leading)
+                .frame(width: 70, alignment: .center)
+                .padding(.horizontal)
             Text("Question")
-                .frame(minWidth: 270,  alignment: .leading)
-                .padding(.leading, 10)
+                .frame(width: 340, alignment: .center)
+                .padding(.horizontal)
             Text("Score")
-                .frame(width: 60)
-                .padding(.leading, 5)
-            Text("Category")
-                .padding(.leading, 5)
+                .frame(width: 50, alignment: .center)
+                .padding(.horizontal)
+            Text("P/R/OT")
+                .frame(width: 100, alignment: .center)
+                .padding(.horizontal)
             Text("Notes")
-                .frame(minWidth: 60)
-                .padding(.leading, 50)
+                .frame(alignment: .center)
+                .padding(.horizontal)
         }.font(.custom("InriaSans-regular", size: 20))
          .bold()
     }
@@ -81,7 +99,8 @@ struct TestScoresView: View {
         HStack {
             Text((question.index + 1).description)
                 .font(.custom("InriaSans-regular", size: 20))
-                .padding(.leading, 15)
+                .frame(width: 30)
+            
             HStack {
              //   if let url = question.videoURL {
                     Button {
@@ -121,26 +140,31 @@ struct TestScoresView: View {
                     }
           //      }
             }
-            .frame(width: 60)
+            .frame(width: 70, alignment: .center)
             .padding(.horizontal)
             
          
             Text(question.description.prompt)
                 .font(.custom("InriaSans-regular", size: 20))
-                .frame(minWidth: 270, maxWidth: .infinity, alignment: .leading)
+                .frame(width: 340, alignment: .leading)
+                .padding(.horizontal)
+            
             Text(question.score ? "1" : "0")
-                .frame(width: 60)
+                .frame(width: 50, alignment: .center)
+                .padding(.horizontal)
 //            Text(question.time > question.description.maxTime ? "LATE" : "")
 //                .frame(width: 60)
 //            Text(question.hints > 0 ? question.hints.description : "")
 //                .frame(width: 60)
+            
             Text(question.description.category)
                 .font(.custom("InriaSans-regular", size: 17))
-                .frame(maxWidth: 100)
-             
+                .frame(width: 100, alignment: .center)
+                .padding(.horizontal)
                
             Text(question.notes)
-                .frame(width: 200)
+                .frame(alignment: .leading)
+                .padding(.horizontal)
         }
     }
 }
@@ -148,16 +172,35 @@ struct TestScoresView: View {
 extension TestScoresView {
     var screeningTestScoresViewHeader: some View {
         VStack {
+            Spacer()
+                .frame(height: 30.0)
             HStack {
                 Spacer()
                 basicInfoButton
             }.padding(.horizontal)
-            HStack {
+            VStack {
                 Text("Test Scores")
                     .font(.inriaBold)
-                Image(systemName: "info.circle.fill")
-                    .font(.system(size: 20, weight: .heavy))
+                Text("Up-to-Date Overview of Results. This Chart will Appear in the Final Report.")
+                    .font(.inriaBoldSubtitle)
+                    .foregroundColor(.gray)
+                    .multilineTextAlignment(.center)
+                    .frame(width: 650)
+                
             }
+            score
+                .padding(.bottom, 50)
+            VStack{
+                Text("Detailed Results")
+                    .font(.inriaBoldSubtitle)
+                    .foregroundColor(.gray)
+//                Text("You May Optionally Include this Section in Your Report As well.")
+//                    .font(.inria)
+//                    .foregroundColor(.gray)
+//                    .frame(width: 650)
+//                    .multilineTextAlignment(.center)
+            }
+           
             searchBar
         }
     }
@@ -176,6 +219,7 @@ struct ByCategory: View {
                     ArrowButton(direction: .left, action: decrementIndex)
                     Text(categories[selectedIndex])
                         .font(.custom("InriaSans-regular", size: 28))
+                        .frame(width: 400)
                     ArrowButton(direction: .right, action: incrementIndex)
                 }.padding()
                  .onChange(of: selectedIndex) { index in
@@ -250,6 +294,7 @@ extension TestScoresView {
                     }
                 }
             } header: {
+                VStack{
                     HStack {
                         Text("Assessment Details")
                             .foregroundColor(.gray)
@@ -258,10 +303,11 @@ extension TestScoresView {
                             .padding(.leading, 10)
                         Spacer()
                         Text("Total Score: \(report.score)/\(questionCount)")
-                                .bold()
-                                .foregroundColor(.gray)
-                                .font(.custom("InriaSans-regular", size: 18))
-                        }
+                            .bold()
+                            .foregroundColor(.gray)
+                            .font(.custom("InriaSans-regular", size: 18))
+                    }
+                }
                 }.listStyle(PlainListStyle())
                  .sheet(item: self.$showingVideo) { url in
                     VideoPlayer(player: AVPlayer(url: url as URL))
@@ -272,85 +318,178 @@ extension TestScoresView {
     }
 }
 extension TestScoresView {
-    var observationImpressionComments: some View {
-        ScrollView {
+    var observationImpressionComments: some View{
+        VStack {
             HStack {
-                if observationImpressionOptedOut {
+                if observationImpressionCommentsIsOptedOut {
                     Text("Observation & Impression Comments")
-                        .font(.custom("InriaSans-regular", size: 20))
+                        .font(.custom("InriaSans-bold", size: 26))
                         .foregroundColor(.gray)
-                        .bold()
                 } else {
                     Text("Observation & Impression Comments")
-                        .font(.custom("InriaSans-regular", size: 20))
-                        .bold()
+                        .font(.custom("InriaSans-bold", size: 26))
                 }
-                Image(systemName: "info.circle.fill")
+                HStack{
+                    Button(action: {
+                        isPopoverPresented.toggle()
+                    }) {
+                        Image(systemName: "info.circle.fill")
+                            .font(.system(size: 18))
+                            .foregroundColor(.black)
+                            .padding(.top, 40)
+                    }
+                    .popover(isPresented: $isPopoverPresented, content: {
+                        VStack{
+                            Text("In the Following Text Box, Please Type Any Additional Notes You Would Like to Include in Your Final Report. Please Note, This is Not the Only Comment Box. The Remaining Sections Include Additional Boxes You may Choose to Complete.")
+                                .font(.inriaSmall)
+                                .bold()
+                                .foregroundColor(.white)
+                                .multilineTextAlignment(.leading)
+                                .padding()
+                        }.frame(width:600, height: 100)
+                            .background(Color.black)
+                    })
+                }
                 
                 Spacer()
-                
-                OptOutButtonViewModel(isChecked: $observationImpressionOptedOut)
-            }
-            .padding(.horizontal)
-               
+
+                OptOutButtonViewModel(isChecked: $session.report.observationImpressionCommentsIsOptedOut)
+            }.padding(.horizontal)
+            
+            // Create a RichTextEditor entity here
             VStack {
                 ImagePickerView()
-                    .disabled(observationImpressionOptedOut)
+                    .disabled(observationImpressionCommentsIsOptedOut)
                 
                 // Rich text window editor
-                RichTextWindow.editor.view
+                EditorScreen(session: session, element: "observationImpressionComments", text: session.observationImpressionText)
             }
             .navigationViewStyle(.stack)
-            .disabled(observationImpressionOptedOut)
+            .disabled(session.report.observationImpressionCommentsIsOptedOut)
             .padding(.horizontal)
-            
-            HStack{
-                saveButton
-                nextButton
-            }.padding(.top, 10)
-             .disabled(observationImpressionOptedOut)
         }
+    }
+    
+    
+//    var observationImpressionComments: some View {
+//        Group{
+//            ScrollView {
+//
+//                Spacer()
+//
+//                HStack {
+//
+//                    if observationImpressionOptedOut {
+//                        Text("Observation & Impression Comments")
+//                            .font(.inria)
+//                        //.font(.custom("InriaSans-regular", size: 20))
+//                            .foregroundColor(.gray)
+//                            .bold()
+//                    } else {
+//
+//                        Text("Observation & Impression Comments")
+//                            .font(.inria)
+//                        //.font(.custom("InriaSans-regular", size: 20))
+//                            .bold()
+//                            .padding(.top, 40)
+//                    }
+//                    HStack{
+//                        Button(action: {
+//                            isPopoverPresented.toggle()
+//                        }) {
+//                            Image(systemName: "info.circle.fill")
+//                                .font(.system(size: 18))
+//                                .foregroundColor(.black)
+//                                .padding(.top, 40)
+//                        }
+//                        .popover(isPresented: $isPopoverPresented, content: {
+//                            VStack{
+//                                Text("In the Following Text Box, Please Type Any Additional Notes You Would Like to Include in Your Final Report. Please Note, This is Not the Only Comment Box. The Remaining Sections Include Additional Boxes You may Choose to Complete.")
+//                                    .font(.inriaSmall)
+//                                    .bold()
+//                                    .foregroundColor(.white)
+//                                    .multilineTextAlignment(.leading)
+//                                    .padding()
+//                            }.frame(width:600, height: 100)
+//                                .background(Color.black)
+////                            InfoPopover()
+//                        })
+//
+//                    }
+//                    Spacer()
+//                    OptOutButtonViewModel(isChecked: $observationImpressionOptedOut)
+//                        .padding(.top, 40)
+//                }
+//
+//            }
+//            .padding(.horizontal)
+//
+//            VStack {
+//                ImagePickerView()
+//                    .disabled(observationImpressionOptedOut)
+//
+//                // Rich text window editor
+//                EditorScreen(session: session, element: "observationImpressionComments", text: session.observationImpressionText)
+//            }
+//            .navigationViewStyle(.stack)
+//            .disabled(observationImpressionOptedOut)
+//            .padding(.horizontal)
+//
+//
+//        }
+//    }
+}
+
+struct InfoPopover: View{
+    var body: some View{
+        Text("In the Following Text Box, Please Type Any Additional Notes You Would Like to Include in Your Final Report. Please Note, This is Not the Only Comment Box. The Remaining Sections Include Additional Boxes You may Choose to Complete.")
+                .font(.inriaSmall)
+                .bold()
+                .foregroundColor(.gray)
+                .multilineTextAlignment(.leading)
+                .padding()
     }
 }
 
 extension TestScoresView {
     var searchBar: some View{
-        HStack {
-            HStack() {
-                Image(systemName: "magnifyingglass")
-                    .foregroundColor(.gray)
-                
-                TextField("Search", text: $searchText)
-                    .foregroundColor(.primary)
-                
-                if !searchText.isEmpty {
-                    Button(action: {
-                        searchText = ""
-                    }) {
-                        Image(systemName: "xmark.circle.fill")
-                            .foregroundColor(.gray)
+            HStack {
+                HStack() {
+                    Image(systemName: "magnifyingglass")
+                        .foregroundColor(.gray)
+                    
+                    TextField("Search", text: $searchText)
+                        .foregroundColor(.primary)
+                    
+                    if !searchText.isEmpty {
+                        Button(action: {
+                            searchText = ""
+                        }) {
+                            Image(systemName: "xmark.circle.fill")
+                                .foregroundColor(.gray)
+                        }
                     }
                 }
-            }
-            .padding(8)
-            .frame(maxWidth: 250, maxHeight: 30)
-            .background(RoundedRectangle(cornerRadius: 10)
-                .fill(Color.black.opacity(0.2))
-               // .fill(Color("ui-commentBackground").opacity(1))
-            )
-            Spacer()
-            HStack {
-                Picker("Categories", selection: $selectedDisplayMode) {
-                    ForEach(scoreDisplayMode, id: \.self) {
-                        Text("\($0)")
-                    }
-                }.pickerStyle(.segmented).cornerRadius(10)
-                 .colorMultiply(.orange)
-                 .frame(width: 280)
-            }.padding(8)
-        }.padding(.horizontal)
+                .padding(8)
+                .frame(maxWidth: 250, maxHeight: 30)
+                .background(RoundedRectangle(cornerRadius: 10)
+                    .fill(Color.black.opacity(0.2))
+                )
+                Spacer()
+                HStack {
+                    Picker("Categories", selection: $selectedDisplayMode) {
+                        ForEach(scoreDisplayMode, id: \.self) {
+                            Text("\($0)")
+                        }
+                    }.pickerStyle(.segmented).cornerRadius(10)
+                        .colorMultiply(.orange)
+                        .frame(width: 280)
+                }.padding(8)
+            }.padding(.horizontal)
+            
+        }
     }
-}
+
 extension TestScoresView {
     var basicInfoButton: some View{
         NavigationLink(destination:  BasicInfoView(session: session)) {
@@ -377,7 +516,7 @@ extension TestScoresView {
 extension  TestScoresView {
     var saveButton: some View{
         Button(action: {
-            observationImpressionTextIsSaved = true
+            observationImpressionCommentsTextIsSaved = true
             presentationMode.wrappedValue.dismiss()
            
         }) {
@@ -386,7 +525,7 @@ extension  TestScoresView {
                     .font(.custom("InriaSans-Regular", size: 36))
                     .foregroundColor(.white)
                     .padding()
-                if observationImpressionTextIsSaved {
+                if observationImpressionCommentsTextIsSaved {
                     Image(systemName: "checkmark")
                         .font(.custom("InriaSans-Regular", size: 30))
                         .foregroundColor(Color("ui-background"))
@@ -423,6 +562,148 @@ extension  TestScoresView {
         }
     }
 }
+
+
+// test scores chart
+struct animationScore: View{
+    @Binding var score: Float
+    @Binding var skipped: Float
+    @Binding var incorrect: Float
+    var body: some View{
+        ZStack{
+            Circle()
+                .stroke(lineWidth: 20.0)
+                .opacity(0.20)
+                .foregroundColor(Color.white)
+            VStack{
+                Text("\(Int(score * 100))%") // convert float to int
+                    .font(.custom("InriaSans-Regular", size: 45))
+            }
+            
+            // correct
+
+            Circle()
+                .trim(from: 0.02, to: CGFloat(min(self.score, 1.0)))
+                .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
+                .foregroundColor(Color.forestGreen)
+                .rotationEffect(Angle(degrees: 270))
+                .animation(.easeInOut(duration: 2.0), value: score)
+            
+            Circle()
+                            .trim(from: CGFloat(score + 0.01), to: CGFloat(score + 0.02))
+                            .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
+                            .foregroundColor(Color.clear)
+            // skipped
+            Circle()
+                .trim(from: CGFloat(score+0.03),  to: CGFloat(score + skipped))
+                .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
+                .foregroundColor(Color.accentColor)
+                .rotationEffect(Angle(degrees: 270))
+                                        .animation(.easeInOut(duration: 2.0), value: skipped)
+            
+            Circle()
+                            .trim(from: CGFloat(score + skipped + 0.02), to: CGFloat(score + skipped + 0.02))
+                            .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
+                            .foregroundColor(Color.clear)
+                        
+            
+            // incorrect
+            
+            Circle()
+                .trim(from: CGFloat(score+skipped+0.03), to: 0.99)
+                .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
+                .foregroundColor(Color.black.opacity(0.6))
+                .rotationEffect(Angle(degrees: 270))
+                                        .animation(.easeInOut(duration: 2.0), value: skipped)
+
+                  }
+
+            }
+        }
+ 
+extension TestScoresView{
+    var score: some View{
+        VStack{
+            HStack{
+                Text("TOTAL SCORE")
+                    .font(.custom("InriaSans-Regular", size: 35))
+                    .bold()
+                    .padding()
+            }
+           HStack{
+               animationScore(score: self.$scoreValue, skipped: self.$skippedValue, incorrect: self.$incorrectValue)
+                    .frame(width: 160.0, height: 160.0)
+                    .padding(20).onAppear(){
+                        self.scoreValue = 0.71
+                        self.skippedValue = 0.07
+                        self.incorrectValue = 0.22
+                    }
+               
+               VStack{
+                   HStack{
+                       Rectangle()
+                           .cornerRadius(5)
+                           .opacity(0.60)
+                           .foregroundColor(Color.forestGreen)
+                           .frame(width: 25, height: 25)
+                       Text("Correct:")
+                           .padding()
+                           .font(.inria)
+                       Text("\(Int(scoreValue * 100))/100")
+                       // convert float to int for display
+                           .font(.inria)
+                   }
+                   .padding(.bottom, -30)
+                   HStack{
+                       Rectangle()
+                           .cornerRadius(5)
+                           .opacity(0.40)
+                           .foregroundColor(Color.black)
+                           .frame(width: 25, height: 25)
+                       Text("Incorrect:")
+                           .padding()
+                           .font(.inria)
+                       Text("\(Int(incorrectValue * 100))/100")
+                       // convert float to int for display
+                           .font(.inria)
+                   }
+                   .padding(.bottom, -30)
+                   .padding(.leading, 27) // lines up with correct
+                   
+                   HStack{
+                       Rectangle()
+                           .cornerRadius(5)
+                           .opacity(0.50)
+                           .foregroundColor(Color.accentColor)
+                           .frame(width: 25, height: 25)
+                       Text("Skipped:")
+                           .padding()
+                           .font(.inria)
+                       Text("\(Int(skippedValue * 100))/100")
+                           .font(.inria)
+                   }
+                   .padding(.horizontal)
+                   .padding(.leading, -5) //lines up correct
+               }
+
+            }
+
+            if scoreValue >= 0.8 {
+                            Text("Pass") // Display "Pass" when score is 80% or higher
+                                .font(.inriaBoldSubtitle)
+                        } else {
+                            Text("Fail") // Display "Fail" when score is less than 80%
+                                .font(.inriaBold)
+                        }
+
+        }
+        .padding()
+        .background(Color("ui-commentBackground"))
+        .cornerRadius(30)
+    }
+}
+
+
 struct TestScoresView_Previews: PreviewProvider {
     static var previews: some View {
         let session = SessionModel();
@@ -430,324 +711,3 @@ struct TestScoresView_Previews: PreviewProvider {
         return TestScoresView(session: session)
     }
 }
-
-
-////
-////  ReportView.swift
-////  MiddlePages
-////
-////  Created by Manu Bhat on 11/20/22.
-////
-//
-//import SwiftUI
-//import AVKit
-//
-//
-////add functionality to send the report to different places...
-//struct ReportView: View {
-//
-//    @Environment(\.presentationMode) var presentationMode
-//    @StateObject var session: SessionModel
-//
-//    private var report: ScreeningReport {
-//        self.session.report
-//    }
-//
-//    @State private var showingVideo: URL? = nil;
-//    @State private var showingPhoto = false
-//
-//    @State private var showingSubmission = false
-//
-//    @State private var searchText = ""
-//
-//    @State private var observationImpressionText = ""
-//    @State private var observationImpressionTextIsSaved = false
-//    @State private var observationImpressionOptedOut = false
-//
-//    @State private var showBasicInfo = false
-//
-//    let categories = ["Default", "A category at a time"]
-//    @State private var selectedCategory = "Default"
-//
-//    var body: some View {
-//        ZStack {
-//            Color.background.ignoresSafeArea()
-//                VStack{
-//                    ReportViewHeader
-//
-//                    assessmentDetails
-//
-//                    observationImpressionComments
-//                }.padding()
-//        }
-//    }
-//
-//    var questionHeader: some View {
-//        HStack {
-//            Text("ID")
-//            Text("Media")
-//                .frame(width: 70, alignment: .leading)
-//                .padding(.leading, 10)
-//            Text("Question")
-//                .frame(maxWidth: 220,  alignment: .leading)
-//            Text("Score")
-//                .frame(width: 60)
-//            Text("Late")
-//                .frame(width: 60)
-//            Text("Hints")
-//                .frame(width: 60)
-//            Text("Notes")
-//                .frame(width: 200)
-//        }.font(.custom("InriaSans-regular", size: 18))
-//    }
-//
-//    func subjectiveQuestion(_ question: ScreeningSubjectiveQuestion) -> some View {
-//        Text("\(question.title): \(Int(question.answer))")
-//    }
-//
-//    func question(_ question: ScreeningQuestionReport) -> some View {
-//        HStack {
-//            Text((question.index + 1).description)
-//            HStack {
-//             //   if let url = question.videoURL {
-//                    Button {
-//                       // showingVideo = url as URL;
-//                    } label: {
-//                        Image(systemName: "video.fill")
-//                            .resizable()
-//                            .scaledToFit()
-//                            .foregroundColor(.black)
-//                            .frame(width: 15, height: 15)
-//                    }
-//
-//       //         }
-//           //     if let url = question.photo {
-//                    Button {
-//                        //    showingPhoto = true
-//                    } label: {
-//                        Image(systemName: "headphones")
-//                            .resizable()
-//                            .scaledToFit()
-//                            .foregroundColor(.black)
-//                            .frame(width: 12, height: 12)
-//                    }
-//                    .sheet(isPresented: $showingPhoto) {
-//                    //    Image(uiImage: url)
-//                    }
-//                Button {
-//                        //    showingPhoto = true
-//                    } label: {
-//                        Image(systemName: "camera.fill")
-//                            .resizable()
-//                            .scaledToFit()
-//                            .foregroundColor(.black)
-//                            .frame(width: 15, height: 15)
-//                    }
-//                    .sheet(isPresented: $showingPhoto) {
-//                    //    Image(uiImage: url)
-//                    }
-//          //      }
-//            }
-//            .frame(width: 60)
-//            .padding(.horizontal)
-//
-//
-//            Text(question.description.prompt)
-//                .fontWeight(.bold)
-//                .frame(minWidth: 200, maxWidth: .infinity, alignment: .leading)
-//
-//            Text(question.score ? "1" : "0")
-//                .frame(width: 60)
-//            Text(question.time > question.description.maxTime ? "LATE" : "")
-//                .frame(width: 60)
-//            Text(question.hints > 0 ? question.hints.description : "")
-//                .frame(width: 60)
-//            Text(question.notes)
-//                .frame(width: 200)
-//        }
-//    }
-//}
-//
-//extension ReportView {
-//    var ReportViewHeader: some View {
-//        VStack {
-//            HStack {
-//                Text("Test Scores")
-//                    .font(.custom("InriaSans-Regular", size: 36))
-//                ZStack {
-//                    Circle()
-//                        .fill(Color.orange)
-//                        .frame(maxWidth: 20)
-//                        .padding(.top, 5)
-//                    Text("i")
-//                        .bold()
-//                        .font(.custom("InriaSans-Regular", size: 18))
-//                        .foregroundColor(.white)
-//                        .padding(.top, 5)
-//
-//                }.padding(.leading, 5)
-//                Spacer()
-//
-//                NavigationLink(destination:  BasicInfoView(session: session)) {
-//                    Text("Basic Info")
-//                        .font(.custom("InriaSans-Regular", size: 24))
-//                        .frame(width: 125, height: 35)
-//                        .background(Color("ui-commentBackground")).cornerRadius(7)
-//                        .foregroundColor(.black)
-//                        .padding(.trailing, 5)
-//                }
-//
-//            }.padding(.horizontal)
-//            HStack {
-//                HStack() {
-//                    Image(systemName: "magnifyingglass")
-//                        .foregroundColor(.gray)
-//
-//                    TextField("Search", text: $searchText)
-//                        .foregroundColor(.primary)
-//
-//                    if !searchText.isEmpty {
-//                        Button(action: {
-//                            searchText = ""
-//                        }) {
-//                            Image(systemName: "xmark.circle.fill")
-//                                .foregroundColor(.gray)
-//                        }
-//                    }
-//                }
-//                .padding(8)
-//                .frame(maxWidth: 250, maxHeight: 30)
-//                .background(RoundedRectangle(cornerRadius: 10)
-//                    .fill(Color("ui-commentBackground").opacity(1))
-//                )
-//                Spacer()
-//                HStack {
-//                    Picker("Categories", selection: $selectedCategory) {
-//                        ForEach(categories, id: \.self) {
-//                            Text("\($0)")
-//                        }
-//                    }.pickerStyle(.segmented).cornerRadius(10)
-//                     .colorMultiply(.orange)
-//                     .frame(width: 280)
-//                }.padding(8)
-//            }.padding(.horizontal)
-//        }.padding(.top, -25)
-//    }
-//}
-//
-//extension ReportView {
-//    var assessmentDetails: some View {
-//        VStack(alignment: .leading) {
-//           ZStack {
-//
-//                List {
-//                    Section {
-//                        ForEach(report.questionResults, id: \.description.prompt) { result in
-//                            self.question(result)
-//                        }
-//                    }.listStyle(PlainListStyle())
-//                        .sheet(item: self.$showingVideo) { url in
-//                            VideoPlayer(player: AVPlayer(url: url as URL))
-//                        }
-//
-//                }.frame(maxHeight: 640)
-//                    .font(.inriaSmall)
-//                    .scrollContentBackground(.hidden)
-//                    .padding(.top, 35)
-//                VStack(alignment: .leading) {
-//                    Text("Assessment Details")
-//                        .foregroundColor(.gray)
-//                        .font(.custom("InriaSans-regular", size: 18))
-//                        .padding(.leading, 10)
-//                    self.questionHeader
-//                        .padding(.leading, 10)
-//                        .frame(maxWidth: 770, maxHeight: 50)
-//                        .background(Color("ui-commentBackground"))
-//                        .padding(.bottom, 10)
-//                        .cornerRadius(10)
-//                        .padding(.bottom, 585)
-//                        .padding(.top, -10)
-//                }
-//            }
-//        }
-//    }
-//}
-//
-//extension ReportView {
-//    var observationImpressionComments: some View {
-//        VStack(spacing: 0){
-//            HStack {
-//                if observationImpressionOptedOut {
-//                    Text("Observation + Impression Comments")
-//                        .font(.custom("InriaSans-regular", size: 18))
-//                        .foregroundColor(.gray)
-//                } else {
-//                    Text("Observation + Impression Comments")
-//                        .font(.custom("InriaSans-regular", size: 18))
-//                }
-//
-//                ZStack {
-//                    Circle()
-//                        .fill(Color.black)
-//                        .frame(maxWidth: 15)
-//                        .padding(.top, 5)
-//                    Text("i")
-//                        .bold()
-//                        .font(.custom("InriaSans-Regular", size: 18))
-//                        .foregroundColor(.white)
-//                        .padding(.top, 5)
-//
-//                }.padding(.leading, 5)
-//
-//                Spacer().frame(maxWidth: 340)
-//
-//                OptOutButtonViewModel(isChecked: $observationImpressionOptedOut)
-//
-//            }.padding(.bottom, 5)
-//
-//            ZStack(alignment: .topLeading) {
-//                if observationImpressionText.isEmpty {
-//                    Text("Type here...")
-//                        .foregroundColor(.gray)
-//                        .padding(EdgeInsets(top: 8, leading: 4, bottom: 0, trailing: 0))
-//                }
-//                TextEditor(text: $observationImpressionText)
-//                    .font(.custom("InriaSans-Regular", size: 18))
-//                    .foregroundColor(.primary)
-//                    .disabled(observationImpressionTextIsSaved)
-//
-//            }
-//            .scrollContentBackground(.hidden)
-//            .frame(width: 767, height: 170)
-//            .background(Color("ui-commentBackground"))
-//            .cornerRadius(5)
-//            .foregroundColor(.blue)
-//            .disabled(observationImpressionOptedOut)
-//            .onTapGesture {
-//                observationImpressionTextIsSaved.toggle()
-//            }
-//
-//            Button(action: {
-//                observationImpressionTextIsSaved = true
-//                presentationMode.wrappedValue.dismiss()
-//            }) {
-//                Text("Save")
-//                    .font(.custom("InriaSans-Regular", size: 36))
-//                    .foregroundColor(.white)
-//                    .frame(width: 770, height: 50)
-//                    .background(Color(red: 153/255, green: 153/255, blue: 153/255))
-//                    .cornerRadius(10)
-//            }
-//            .padding(.top, 10)
-//            .disabled(observationImpressionOptedOut)
-//        }.padding(.top, 5)
-//    }
-//}
-//
-//struct ReportView_Previews: PreviewProvider {
-//    static var previews: some View {
-//        let session = SessionModel();
-//        session.loadData(bundleName: "modular")
-//        return ReportView(session: session)
-//    }
-//}

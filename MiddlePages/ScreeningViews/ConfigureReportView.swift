@@ -16,7 +16,7 @@ struct ConfigureReportView: View {
 
     @State var scoreValue: Float = 0.0
 
-    let diagramTypes = ["Total Score", "Areas of Strength", "Bar Chart", "Scatter Plot", "Pie Chart", "Radar Chart", "Weakest Categories"]
+    let diagramTypes = ["Total Score", "Top Category Skipped", "Areas of Strength", "Bar Chart", "Scatter Plot", "Pie Chart", "Radar Chart", "Weakest Categories"]
     
         var diagramStates: [String: Binding<Bool>] {
             [
@@ -62,7 +62,6 @@ struct ConfigureReportView: View {
                     
                     diagrams
    
-                    if session.weakestChartIsChecked{
                         WeakestCategoriesView(session: session)
                     }
                     
@@ -73,9 +72,15 @@ struct ConfigureReportView: View {
                     
                     if session.barChartIsChecked {
                         barChart
-                        
                     }
-                    nextButton
+                        
+                    if session.pieChartIsChecked {
+                    if session.pieChartIsChecked {
+                        pieChart
+                    }
+                   
+                
+                    
                     
                 }.frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .center)
             
@@ -97,7 +102,6 @@ struct WeakestCategoriesView: View {
         .init(category: "Cat 1", categoryPercentage: 26, color: .green),
         .init(category: "Cat 2", categoryPercentage: 66, color: .blue),
         .init(category: "Cat 3", categoryPercentage: 89, color: .orange)
-
 
 ]
 
@@ -159,8 +163,8 @@ struct WeakestCategoriesView: View {
                             .foregroundStyle(Color.blue)
                             .annotation(alignment: .trailing) {
                                 Text("Good")
+                                Text("Good")
                                     .font(.custom("InriaSans-Bold", size: 14))
-
                             }
                         RuleMark(y: .value("Needs to improve", 80))
                             .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
@@ -224,11 +228,19 @@ extension ConfigureReportView {
 
             HStack {
                 Spacer()
-                CheckBoxViewModel(isChecked: $session.allCategoriesIsChecked)
-                Text("All")
+                CheckBoxViewModel(isChecked: $session.strengthIsChecked)
+                CheckBoxViewModel(isChecked: $session.strengthIsChecked)
+                Text("Areas of Strength")
                     .font(.custom("InriaSans-Regular", size: 22))
                     .padding(.trailing)
-                CheckBoxViewModel(isChecked: $session.weakestChartIsChecked)
+                CheckBoxViewModel(isChecked: $session.unansweredQuestionsIsChecked)
+                Text("Top Category Skipped")
+                    .font(.custom("InriaSans-Regular", size: 22))
+                    .padding(.trailing)
+//                CheckBoxViewModel(isChecked: $session.allCategoriesIsChecked)
+//                Text("All")
+//                    .font(.custom("InriaSans-Regular", size: 22))
+//                    .padding(.trailing)
                 Text("Weakest Categories")
                     .font(.custom("InriaSans-Regular", size: 22))
 
@@ -297,6 +309,94 @@ extension ConfigureReportView{
         }
     }
 }
+
+extension ConfigureReportView{
+    var unansweredQuestions: some View {
+        HStack{
+            VStack {
+
+                Text("Top Category Skipped")
+                    .font(.custom("InriaSans-Regular", size: 24))
+                    .bold()
+                    .foregroundColor(.white)
+                    .padding()
+
+
+                Text("Locomotion")
+                    .font(.custom("InriaSans-Regular", size: 35))
+                    .foregroundColor(.gray)
+                    .bold()
+                    .padding(25)
+                    .background(Color("ui-commentBackground"))
+                    .cornerRadius(30)
+                
+                Text("Category Amount Skipped")
+                    .font(.custom("InriaSans-Regular", size: 24))
+                    .bold()
+                    .foregroundColor(.white)
+                    .padding()
+
+                Text("6/15")
+                    .font(.custom("InriaSans-Regular", size: 35))
+                    .foregroundColor(.white)
+                    .bold()
+                    .padding(25)
+                    .padding(.horizontal, 30)
+                    .background(Color.accentColor)
+                    .cornerRadius(30)
+            }
+
+        }
+        .padding()
+        .background(Color.black.opacity(0.3))
+        .cornerRadius(30)
+    }
+}
+extension ConfigureReportView{
+    var strength: some View{
+        Group{
+                    VStack {
+                        VStack{
+                            Text("Strongest Category:")
+                                .font(.custom("InriaSans-Regular", size: 24))
+                                .bold()
+                                .foregroundColor(.black)
+                                .padding()
+        
+                            Text("Grasping")
+                                .font(.custom("InriaSans-Regular", size: 35))
+                                .foregroundColor(.white)
+                                .bold()
+                                .padding(25)
+                                .background(Color.forestGreen.opacity(0.75))
+                                .cornerRadius(30)
+                        }
+        
+                        Text("Answered Correctly:")
+                            .font(.custom("InriaSans-Regular", size: 24))
+                            .foregroundColor(.black)
+                            .bold()
+                            .padding()
+        
+                        Rectangle()
+                            .fill(Color.black.opacity(0.1))
+                            .frame(width: 190, height: 90).cornerRadius(30)
+                            .overlay(
+                                Text("8/12")
+                                    .font(.custom("InriaSans-Regular", size: 35))
+                                    .foregroundColor(.gray)
+                                    .bold()
+                                    .padding()
+                            )
+                    }
+                    .padding()
+                    .padding(.bottom)
+                    .background(Color.white.opacity(0.3))
+                    .cornerRadius(30)
+        
+                }
+            }
+    }
 extension ConfigureReportView{
     var patientProfile: some View{
             NavigationLink(destination:  BasicInfoView(session: session)) {

@@ -14,7 +14,6 @@ struct FinalReportPreviewView: View {
     @EnvironmentObject var configureOrderViewModel: ConfigureOrderViewModel
     @StateObject var session: SessionModel
     
-    @State private var technologyDetailsText = ""
     @State private var showSubjectiveView = false
     
     let chartData: [ChartAndGraphModel] = [
@@ -37,7 +36,7 @@ struct FinalReportPreviewView: View {
     var body: some View {
         
         let configureGraph = ConfigureReportView(session: session)
-        let resultDetailsView = ResultDetailsView(session:session)
+        let testScore = TestScoresView(session:session)
         
         ZStack {
             Color.background.ignoresSafeArea()
@@ -49,6 +48,36 @@ struct FinalReportPreviewView: View {
                         specialists
                         
                         subjectiveAnalysis
+                        
+                        subjectiveScoring
+                    }
+                
+                    if session.weakestChartIsChecked{
+                        WeakestCategoriesView(session: session)
+                    }
+                    
+                    
+                      //  QuestionsNotAnswered()
+                        //TotalScore()
+                    
+                        
+                        if session.totalScoreIsChecked{
+                            testScore.score
+                        }
+                    
+                    HStack{
+                        
+                        if session.unansweredQuestionsIsChecked{
+                            configureGraph.unansweredQuestions
+                                .padding(.leading, 30)
+                                .padding(.trailing, 30)
+                        }
+                            
+                        if session.strengthIsChecked{
+                                configureGraph.strength
+                        }
+                        
+                    }
                     
                         ForEach(configureOrderViewModel.OrderItems.indices, id: \.self) { index in
                             let item = configureOrderViewModel.OrderItems[index]
@@ -79,6 +108,20 @@ struct FinalReportPreviewView: View {
                                     EmptyView()
                             }
                         }
+                    
+                    VStack(alignment: .leading) {
+                        observationImpressionComments
+                        
+                        attentionAndEmotion
+                        
+                        riskSummary
+                        
+                        summaryOfConclusions
+                        
+                        furtherTasksAndRecommendations
+                        
+                        technologyDetails
+                        
                     }
 //
 //                    if session.weakestChartIsChecked{
@@ -451,20 +494,26 @@ extension FinalReportPreviewView{
     }
 }
 
+
 extension FinalReportPreviewView {
-    var technologyDetails: some View {
+    var observationImpressionComments: some View {
         VStack(alignment: .leading) {
-            Text("Technology Details")
-                .font(.custom("InriaSans-Bold", size: 26))
-                .padding(.top, 20)
-            Rectangle()
-                .fill(Color("ui-commentBackground"))
-                .frame(width: 695, height: 200)
-                .cornerRadius(10)
-                .foregroundColor(.blue)
+            if session.report.observationImpressionCommentsIsOptedOut {
+                EmptyView()
+            } else {
+                Text("Observation & Impression Comments")
+                    .font(.custom("InriaSans-Bold", size: 26))
+                    .padding(.top, 20)
+                Text(AttributedString(session.observationImpressionText))
+                    .font(.custom("InriaSans-Regular", size: 24))
+                    .padding()
+                    .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
+                    .background(Color("ui-commentBackground")).cornerRadius(10)
+            }
         }
     }
 }
+
 
 extension FinalReportPreviewView {
     var  attentionAndEmotion: some View {
@@ -475,7 +524,7 @@ extension FinalReportPreviewView {
                 Text("Attention, Emotional and Social Functioning")
                     .font(.custom("InriaSans-Bold", size: 26))
                     .padding(.top, 20)
-                Text(session.report.attentionSocialEmotionalFunctioningText)
+                Text(AttributedString(session.attentionSocialEmotionalFunctioningText))
                     .font(.custom("InriaSans-Regular", size: 24))
                     .padding()
                     .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
@@ -494,13 +543,12 @@ extension FinalReportPreviewView {
                 Text("Risk Summary")
                     .font(.custom("InriaSans-Bold", size: 26))
                     .padding(.top, 20)
-                Text(session.report.riskSummaryText)
+                Text(AttributedString(session.riskSummaryText))
                     .font(.custom("InriaSans-Regular", size: 24))
                     .padding()
                     .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
                     .background(Color("ui-commentBackground")).cornerRadius(10)
             }
-            
         }
     }
 }
@@ -508,14 +556,18 @@ extension FinalReportPreviewView {
 extension FinalReportPreviewView{
     var summaryOfConclusions: some View {
         VStack(alignment: .leading) {
-            Text("Summary of conclusions")
-                .font(.custom("InriaSans-Bold", size: 26))
-                .padding(.top, 20)
-            Rectangle()
-                .fill(Color("ui-commentBackground"))
-                .frame(width: 695, height: 200)
-                .cornerRadius(10)
-                .foregroundColor(.blue)
+            if session.report.summaryOfConclusionsIsOptedOut {
+                EmptyView()
+            } else {
+                Text("Summary of Conclusions")
+                    .font(.custom("InriaSans-Bold", size: 26))
+                    .padding(.top, 20)
+                Text(AttributedString(session.summaryOfConclusionsText))
+                    .font(.custom("InriaSans-Regular", size: 24))
+                    .padding()
+                    .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
+                    .background(Color("ui-commentBackground")).cornerRadius(10)
+            }
         }
     }
 }
@@ -524,17 +576,42 @@ extension FinalReportPreviewView{
 extension FinalReportPreviewView {
     var furtherTasksAndRecommendations: some View {
         VStack(alignment: .leading) {
-            Text("Further tasks and recommendations")
-                .font(.custom("InriaSans-Bold", size: 26))
-                .padding(.top, 20)
-            Rectangle()
-                .fill(Color("ui-commentBackground"))
-                .frame(width: 695, height: 200)
-                .cornerRadius(10)
-                .foregroundColor(.blue)
+            if session.report.furtherTasksAndRecommendationsIsOptedOut {
+                EmptyView()
+            } else {
+                Text("Further Tasks and Recommendations")
+                    .font(.custom("InriaSans-Bold", size: 26))
+                    .padding(.top, 20)
+                Text(AttributedString(session.furtherTasksAndRecommendationsText))
+                    .font(.custom("InriaSans-Regular", size: 24))
+                    .padding()
+                    .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
+                    .background(Color("ui-commentBackground")).cornerRadius(10)
+            }
         }
     }
 }
+
+
+extension FinalReportPreviewView {
+    var technologyDetails: some View {
+        VStack(alignment: .leading) {
+            if session.report.technologyDetailsIsOptedOut {
+                EmptyView()
+            } else {
+                Text("Technology Details")
+                    .font(.custom("InriaSans-Bold", size: 26))
+                    .padding(.top, 20)
+                Text(AttributedString(session.technologyDetailsText))
+                    .font(.custom("InriaSans-Regular", size: 24))
+                    .padding()
+                    .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
+                    .background(Color("ui-commentBackground")).cornerRadius(10)
+            }
+        }
+    }
+}
+
 
 extension FinalReportPreviewView {
     var generateButton: some View {
