@@ -32,7 +32,7 @@ class ConfigureOrderViewModel: ObservableObject {
     
     @Published var checkboxStates: [Bool] = [
         false, false, false, false, false, false, false, false,
-        false, false, false, false, false, false, false, false, false
+        false, false, false, false, false, true, false, false, false
      ]
     
     init(OrderItems: [ConfigureOrderModel]) {
