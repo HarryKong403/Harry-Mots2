@@ -73,16 +73,10 @@ struct ConfigureReportView: View {
                     if session.barChartIsChecked {
                         barChart
                     }
-                        
-                    if session.pieChartIsChecked {
-                    if session.pieChartIsChecked {
-                        pieChart
-                    }
-                   
-                
-                    
-                    
-                }.frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .center)
+//                        
+//                if session.pieChartIsChecked {
+//                    pieChart
+//                }
             
             }
         }

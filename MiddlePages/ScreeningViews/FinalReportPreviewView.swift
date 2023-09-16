@@ -102,8 +102,8 @@ struct FinalReportPreviewView: View {
                                     technologyDetails
                                 case "Weakest Categories" where session.weakestChartIsChecked:
                                     WeakestCategoriesView(session: session)
-                                case "Test Scores" where configureOrderViewModel.totalScoreIsChecked:
-                                    resultDetailsView.score
+//                                case "Test Scores" where configureOrderViewModel.totalScoreIsChecked:
+//                                    resultDetailsView.score
                                 default:
                                     EmptyView()
                             }
