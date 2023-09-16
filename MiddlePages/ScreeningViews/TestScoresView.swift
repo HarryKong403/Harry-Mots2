@@ -57,7 +57,7 @@ struct TestScoresView: View {
             ScrollView {
                 VStack {
                     screeningTestScoresViewHeader
-                    
+                    Text("Score: \(report.score) out of \(report.questionResults.count)")
                     ByCategory(session: session, displayMode: $selectedDisplayMode)
                     
                     assessmentDetails
@@ -222,11 +222,11 @@ struct ByCategory: View {
                         .frame(width: 400)
                     ArrowButton(direction: .right, action: incrementIndex)
                 }.padding()
-                    .onChange(of: selectedIndex) { index in
+                 .onChange(of: selectedIndex) { index in
                         session.selectedCategory = categories[index]
                     }
-                    Text("Category Score: ")
-                        .font(.custom("InriaSans-regular", size: 24))
+                Text("Category Score: ")
+                    .font(.custom("InriaSans-regular", size: 24))
             }
         }
     }
@@ -309,7 +309,7 @@ extension TestScoresView {
                     }
                 }
                 }.listStyle(PlainListStyle())
-                .sheet(item: self.$showingVideo) { url in
+                 .sheet(item: self.$showingVideo) { url in
                     VideoPlayer(player: AVPlayer(url: url as URL))
                 }
         }.frame(minHeight: 670)

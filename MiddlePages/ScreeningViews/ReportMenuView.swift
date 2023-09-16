@@ -11,7 +11,7 @@ struct ReportMenuView: View {
     @StateObject var session: SessionModel
     @State private var searchText = ""
     @State private var isShowingTestScore = false
-    @StateObject var orderModel: ConfigureOrderViewModel = ConfigureOrderViewModel()
+    @StateObject var orderModel: ConfigureOrderViewModel = ConfigureOrderViewModel(OrderItems: [ConfigureOrderModel(name: "Run")])
     
 
     var body: some View {
@@ -108,7 +108,7 @@ extension ReportMenuView{
 
 extension ReportMenuView {
     var configureOrder: some View {
-        NavigationLink(destination: ConfigureOrderView(orderModel: orderModel)) {
+        NavigationLink(destination: ConfigureOrderView( session: session)) {
             ZStack {
                 HStack(spacing: 20){
                     Image(systemName: "list.bullet.circle")

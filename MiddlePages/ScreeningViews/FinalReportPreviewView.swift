@@ -8,10 +8,10 @@
 import SwiftUI
 import SwiftUICharts
 import Charts
-//import PhotosUI
 
 struct FinalReportPreviewView: View {
     @Environment(\.presentationMode) var presentationMode
+    @EnvironmentObject var configureOrderViewModel: ConfigureOrderViewModel
     @StateObject var session: SessionModel
     
     @State private var showSubjectiveView = false
@@ -42,9 +42,9 @@ struct FinalReportPreviewView: View {
             Color.background.ignoresSafeArea()
             ScrollView {
                 VStack(spacing: 30) {
-                    VStack {
+                    VStack(spacing: 30) {
                         finalReportHeader
-
+                        
                         specialists
                         
                         subjectiveAnalysis
@@ -79,17 +79,34 @@ struct FinalReportPreviewView: View {
                         
                     }
                     
-                   
-                        if session.barChartIsChecked {
-                            configureGraph.barChart
-                        }
-                        
-                                            if session.scatterChartIsChecked {
-                                                configureGraph.scatterChart
-                                            }
-                        
-                        if session.pieChartIsChecked {
-                            configureGraph.pieChart
+                        ForEach(configureOrderViewModel.OrderItems.indices, id: \.self) { index in
+                            let item = configureOrderViewModel.OrderItems[index]
+                            switch item.name {
+                                case "Subjective Scoring" where configureOrderViewModel.subjectiveScoringIsChecked:
+                                    subjectiveScoring
+                                case "Bar Chart" where configureOrderViewModel.barChartIsChecked:
+                                    configureGraph.barChart
+                                case "Scatter Plot" where configureOrderViewModel.scatterPlotIsChecked:
+                                    configureGraph.scatterChart
+                                case "Pie Chart" where configureOrderViewModel.pieChartIsChecked:
+                                    pieChart
+                                case "Attention, Emotion & Social Functioning" where configureOrderViewModel.attentionIsChecked:
+                                    attentionAndEmotion
+                                case "Risk Summary" where configureOrderViewModel.riskSummaryIsChecked:
+                                    riskSummary
+                                case "Summary of Conclusion" where configureOrderViewModel.SummaryOfConclusionIsChecked:
+                                    summaryOfConclusions
+                                case "Further Testing and Recommendation" where configureOrderViewModel.furtherTestingIsChecked:
+                                    furtherTasksAndRecommendations
+                                case "Technology details(AAC device i.e)" where configureOrderViewModel.technologyDetailsIsChecked:
+                                    technologyDetails
+                                case "Weakest Categories" where session.weakestChartIsChecked:
+                                    WeakestCategoriesView(session: session)
+//                                case "Test Scores" where configureOrderViewModel.totalScoreIsChecked:
+//                                    resultDetailsView.score
+                                default:
+                                    EmptyView()
+                            }
                         }
                     
                     VStack(alignment: .leading) {
@@ -106,12 +123,29 @@ struct FinalReportPreviewView: View {
                         technologyDetails
                         
                     }
-                    generateButton
+//
+//                    if session.weakestChartIsChecked{
+//                        WeakestCategoriesView(session: session)
+//                    }
+//
+//                    HStack{
+//
+//                        if session.unansweredQuestionsIsChecked{
+//                            resultDetailsView.unansweredQuestions
+//                                .padding(.leading, 30)
+//                                .padding(.trailing, 30)
+//                        }
+//
+//                        if session.strengthIsChecked {
+//                            resultDetailsView.strength
+//
+
+                }
+                generateButton
                 }.padding()
             }
         }
     }
-}
 
 extension FinalReportPreviewView {
     var finalReportHeader: some View {
@@ -603,13 +637,14 @@ struct FinalReportPreviewView_Previews: PreviewProvider {
             // Add more preview functions for additional devices
         }
     }
-    
+    static let configureOrderViewModel: ConfigureOrderViewModel = ConfigureOrderViewModel(OrderItems: [ConfigureOrderModel(name: "Subjective Scoring")])
     static func previewForDevice(_ device: String) -> some View {
         let session = SessionModel()
         session.loadData(bundleName: "modular")
         
         
         return FinalReportPreviewView(session: session)
+            .environmentObject(configureOrderViewModel)
             .previewDevice(PreviewDevice(rawValue: device))
             .previewDisplayName(device)
     }

@@ -36,11 +36,14 @@ struct MiddlePagesApp: App {
     // Create the stateobject for CoreData model - stores: account data (SignupView), child profile data (ScreeningSession)
     @StateObject private var dataController = DataController()
     
+    @StateObject var configureOrderModel: ConfigureOrderViewModel = ConfigureOrderViewModel(OrderItems: [ConfigureOrderModel(name: "Subjective Scoring")])
+    
     var body: some Scene {
         WindowGroup {
                 HomePage()
                     .environment(\.managedObjectContext, dataController.container.viewContext)
                     .background(Color.gradientBackground.ignoresSafeArea())
+                    .environmentObject(configureOrderModel)
                     .onAppear {
                         theme()
                     }
@@ -50,6 +53,7 @@ struct MiddlePagesApp: App {
                                 shouldPresentOnboarding = false
                             }
                     }
+                    
         }
     }
 }

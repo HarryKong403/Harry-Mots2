@@ -23,7 +23,8 @@ struct ConfigureReportView: View {
                 "Bar Chart": $session.barChartIsChecked,
                 "Scatter Plot": $session.scatterChartIsChecked,
                 "Pie Chart": $session.pieChartIsChecked,
-                "Radar Chart": $session.radarChartIsChecked,
+                "Radar Chart": $session.radarChartIsChecked
+    
             ]
         }
 
@@ -60,11 +61,8 @@ struct ConfigureReportView: View {
                         .frame(width: 600)
                     
                     diagrams
-                    
-                    if session.weakestChartIsChecked{
-                        
+   
                         WeakestCategoriesView(session: session)
-                        
                     }
                     
                     if session.scatterChartIsChecked{
@@ -75,25 +73,10 @@ struct ConfigureReportView: View {
                     if session.barChartIsChecked {
                         barChart
                     }
-                    HStack{
-                        if session.unansweredQuestionsIsChecked{
-                            unansweredQuestions
-                                .padding(.trailing, 40)
-                        }
-                           
-                        if session.strengthIsChecked{
-                            strength
-                        }
-                    }
-                    if session.pieChartIsChecked {
-                        pieChart
-                    }
-                   
-                
-                    
-                    nextButton
-                    
-                }.frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .center)
+//                        
+//                if session.pieChartIsChecked {
+//                    pieChart
+//                }
             
             }
         }
@@ -173,8 +156,9 @@ struct WeakestCategoriesView: View {
                             .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
                             .foregroundStyle(Color.blue)
                             .annotation(alignment: .trailing) {
-                                Text("Good")                                    .font(.custom("InriaSans-Bold", size: 14))
-
+                                Text("Good")
+                                Text("Good")
+                                    .font(.custom("InriaSans-Bold", size: 14))
                             }
                         RuleMark(y: .value("Needs to improve", 80))
                             .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
@@ -239,6 +223,7 @@ extension ConfigureReportView {
             HStack {
                 Spacer()
                 CheckBoxViewModel(isChecked: $session.strengthIsChecked)
+                CheckBoxViewModel(isChecked: $session.strengthIsChecked)
                 Text("Areas of Strength")
                     .font(.custom("InriaSans-Regular", size: 22))
                     .padding(.trailing)
@@ -250,7 +235,6 @@ extension ConfigureReportView {
 //                Text("All")
 //                    .font(.custom("InriaSans-Regular", size: 22))
 //                    .padding(.trailing)
-                CheckBoxViewModel(isChecked: $session.weakestChartIsChecked)
                 Text("Weakest Categories")
                     .font(.custom("InriaSans-Regular", size: 22))
 
@@ -291,15 +275,6 @@ extension ConfigureReportView{
     }
 }
 
-extension ConfigureReportView{
-    var pieChart: some View {
-        VStack {
-
-            PieChartView(data: [49, 67, 40, 70, 35, 19, 92], title: "Pie Chart")
-
-            }
-    }
-}
 
 extension ConfigureReportView{
     var scatterChart: some View {
