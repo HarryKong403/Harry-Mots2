@@ -298,20 +298,19 @@ struct QuestionView: View {
                 .fullScreenCover(isPresented: $takingPhoto) {
                     ScreeningPhotoRecorder(takingPhoto: $takingPhoto, dump: self.$session.activeReport.photo)
                 }
-
+                
                 QuestionControl(systemName: "pencil") {
                     showingNotes = true;
                 }.popover(isPresented: $showingNotes) {
                     self.reportNotes
                 }
 
-                //test info  hints / repeat
-                QuestionControl(systemName: "info.circle.fill") {
+                QuestionControl(systemName: "lightbulb.fill") {
                    showingInfo = true
                 }.popover(isPresented: $showingInfo) {
                     Text(self.session.activeQuestion.hint)
                         .onAppear {
-                            self.session.activeReport.hints += 1
+                            self.session.activeReport.hints = 1
                         }
                         .font(.inriaSmall)
                         .multilineTextAlignment(.center)
