@@ -51,16 +51,21 @@ struct CyclicProgressView: View {
     }
     
     init(secondsStart: TimeInterval, secondsLeft: TimeInterval, color: Color? = nil) {
-        var secondsLeft = secondsLeft;
+        let secondsLeft = secondsLeft;
         
-        if secondsLeft < 0 {
-            secondsLeft = 0;
+        if secondsLeft > 0 {
+//            secondsLeft = 0;
+            let minutes = Int(secondsLeft) / 60;
+            let seconds = Int(secondsLeft) % 60
+            self.label = String(format: "%d:%02d", minutes, seconds);
+
+        } else {
+            let minutes = Int(-secondsLeft) / 60;
+            let seconds = Int(-secondsLeft) % 60
+            self.label = String(format: "%d:%02d", minutes, seconds);
+
         }
         self.progress = secondsLeft / secondsStart
-        
-        let minutes = Int(secondsLeft) / 60;
-        let seconds = Int(secondsLeft) % 60
-        self.label = String(format: "%d:%02d", minutes, seconds);
         
         self.color = color ?? Color.complement;
     }

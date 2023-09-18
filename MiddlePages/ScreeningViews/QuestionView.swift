@@ -132,9 +132,8 @@ struct QuestionView: View {
                                 }
                                 .padding()
         }
-            .padding(20)
+        .padding(20)
     }
-    
 
     @State private var showingVideoNotes = false;
     @State private var showingRecording: URL? = nil
