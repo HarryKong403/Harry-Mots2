@@ -52,6 +52,7 @@ struct CyclicProgressView: View {
     
     init(secondsStart: TimeInterval, secondsLeft: TimeInterval, color: Color? = nil) {
         var secondsLeft = secondsLeft;
+        
         if secondsLeft < 0 {
             secondsLeft = 0;
         }

@@ -207,6 +207,12 @@ struct QuestionView: View {
            
         }
     }
+    
+    var repeatCounter: some View {
+        Text(": \(self.session.activeReport.repeats)")
+            .font(.inria)
+            .frame(alignment: .leading)
+    }
 
     var mainControls: some View {
         HStack {
@@ -313,8 +319,11 @@ struct QuestionView: View {
                         .padding(10)
                 }
                 
-                QuestionControl(systemName: "repeat") {
-
+                HStack {
+                    QuestionControl(systemName: "repeat") {
+                        self.session.activeReport.repeats += 1
+                    }
+                    self.repeatCounter
                 }
             }
 

@@ -157,14 +157,19 @@ struct TestScoresView: View {
 //            Text(question.hints > 0 ? question.hints.description : "")
 //                .frame(width: 60)
             
-            Text(question.description.category)
-                .font(.custom("InriaSans-regular", size: 17))
+            Text("0 / \(String(question.repeats)) / 0:00")
+                .font(.custom("Inria-regular", size: 17))
                 .frame(width: 100, alignment: .center)
                 .padding(.horizontal)
                
             Text(question.notes)
                 .frame(alignment: .leading)
                 .padding(.horizontal)
+            
+//            Text(question.description.category)
+//                .font(.custom("InriaSans-regular", size: 17))
+//                .frame(width: 100, alignment: .center)
+//                .padding(.horizontal)
         }
     }
 }
