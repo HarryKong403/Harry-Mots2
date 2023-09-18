@@ -81,7 +81,7 @@ struct TestScoresView: View {
                 .frame(width: 70, alignment: .center)
                 .padding(.horizontal)
             Text("Question")
-                .frame(width: 340, alignment: .center)
+                .frame(width: 320, alignment: .center)
                 .padding(.horizontal)
             Text("Score")
                 .frame(width: 50, alignment: .center)
@@ -89,11 +89,20 @@ struct TestScoresView: View {
             Text("P/R/OT")
                 .frame(width: 100, alignment: .center)
                 .padding(.horizontal)
+            
+            if selectedDisplayMode == "Default" {
+                Text("Category")
+                    .frame(width: 80, alignment: .center)
+                    .padding(.horizontal)
+            }
+            
             Text("Notes")
                 .frame(alignment: .center)
                 .padding(.horizontal)
-        }.font(.custom("InriaSans-regular", size: 20))
-         .bold()
+            
+        }
+        .font(.custom("InriaSans-regular", size: 20))
+        .bold()
     }
     func question(_ question: ScreeningQuestionReport) -> some View {
         HStack {
@@ -146,30 +155,39 @@ struct TestScoresView: View {
          
             Text(question.description.prompt)
                 .font(.custom("InriaSans-regular", size: 20))
-                .frame(width: 340, alignment: .leading)
+                .frame(width: 320, alignment: .leading)
                 .padding(.horizontal)
             
             Text(question.score ? "1" : "0")
+                .font(.custom("InriaSans-regular", size: 20))
                 .frame(width: 50, alignment: .center)
                 .padding(.horizontal)
-//            Text(question.time > question.description.maxTime ? "LATE" : "")
-//                .frame(width: 60)
-//            Text(question.hints > 0 ? question.hints.description : "")
-//                .frame(width: 60)
             
-            Text("0 / \(String(question.repeats)) / 0:00")
-                .font(.custom("Inria-regular", size: 17))
-                .frame(width: 100, alignment: .center)
-                .padding(.horizontal)
+            if question.time > 60 {
+                let minsOT = Int(question.time - 60) / 60
+                let secsOT = Int(question.time - 60) % 60
+                
+                Text("0 / \(String(question.repeats)) / \(String(format: "%d:%02d", minsOT, secsOT))")
+                    .font(.custom("Inria-regular", size: 17))
+                    .frame(width: 100, alignment: .center)
+                    .padding(.horizontal)
+            } else {
+                Text("0 / \(String(question.repeats)) / 0:00")
+                    .font(.custom("Inria-regular", size: 17))
+                    .frame(width: 100, alignment: .center)
+                    .padding(.horizontal)
+            }
                
-            Text(question.notes)
-                .frame(alignment: .leading)
-                .padding(.horizontal)
+            if selectedDisplayMode == "Default" {
+                Text(question.description.category)
+                    .font(.custom("InriaSans-regular", size: 17))
+                    .frame(width: 80, alignment: .center)
+                    .padding(.horizontal)
+            }
             
-//            Text(question.description.category)
-//                .font(.custom("InriaSans-regular", size: 17))
-//                .frame(width: 100, alignment: .center)
-//                .padding(.horizontal)
+            Text(question.notes)
+                .frame(alignment: .center)
+                .padding(.horizontal)
         }
     }
 }
