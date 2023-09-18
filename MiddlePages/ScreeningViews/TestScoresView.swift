@@ -105,6 +105,7 @@ struct TestScoresView: View {
         .bold()
     }
     func question(_ question: ScreeningQuestionReport) -> some View {
+        
         HStack {
             Text((question.index + 1).description)
                 .font(.custom("InriaSans-regular", size: 20))
@@ -167,13 +168,13 @@ struct TestScoresView: View {
                 let minsOT = Int(question.time - 60) / 60
                 let secsOT = Int(question.time - 60) % 60
                 
-                Text("0 / \(String(question.repeats)) / \(String(format: "%d:%02d", minsOT, secsOT))")
-                    .font(.custom("Inria-regular", size: 17))
+                Text("\(String(question.hints)) / \(String(question.repeats)) / \(String(format: "%d:%02d", minsOT, secsOT))")
+                    .font(.custom("InriaSans-regular", size: 17))
                     .frame(width: 100, alignment: .center)
                     .padding(.horizontal)
             } else {
-                Text("0 / \(String(question.repeats)) / 0:00")
-                    .font(.custom("Inria-regular", size: 17))
+                Text("\(String(question.hints)) / \(String(question.repeats)) / 0:00")
+                    .font(.custom("InriaSans-regular", size: 17))
                     .frame(width: 100, alignment: .center)
                     .padding(.horizontal)
             }
@@ -186,6 +187,7 @@ struct TestScoresView: View {
             }
             
             Text(question.notes)
+                .font(.custom("InriaSans-regular", size: 17))
                 .frame(alignment: .center)
                 .padding(.horizontal)
         }

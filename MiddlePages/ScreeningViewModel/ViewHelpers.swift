@@ -54,7 +54,6 @@ struct CyclicProgressView: View {
         let secondsLeft = secondsLeft;
         
         if secondsLeft > 0 {
-//            secondsLeft = 0;
             let minutes = Int(secondsLeft) / 60;
             let seconds = Int(secondsLeft) % 60
             self.label = String(format: "%d:%02d", minutes, seconds);
