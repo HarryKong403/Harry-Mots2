@@ -217,7 +217,7 @@ struct QuestionView: View {
         HStack {
             //notes/media
             Group {
-                Button("Incorrect") {
+                Button("0") {
                     self.session.activeReport.score = false;
                     self.session.nextQuestion()
                 }
@@ -328,7 +328,7 @@ struct QuestionView: View {
             Spacer()
 
             Group {
-                Button("Correct") {
+                Button("+1") {
                     self.session.activeReport.score = true;
                     self.session.nextQuestion()
                 }
