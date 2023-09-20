@@ -80,11 +80,8 @@ struct TestScoresView: View {
             Text("Media")
                 .frame(width: 70, alignment: .center)
                 .padding(.horizontal)
-            Text("Question")
+            Text("Question/Task")
                 .frame(width: 320, alignment: .center)
-                .padding(.horizontal)
-            Text("Score")
-                .frame(width: 50, alignment: .center)
                 .padding(.horizontal)
             Text("P/R/OT")
                 .frame(width: 100, alignment: .center)
@@ -96,6 +93,9 @@ struct TestScoresView: View {
                     .padding(.horizontal)
             }
             
+            Text("Score")
+                .frame(width: 50, alignment: .center)
+                .padding(.horizontal)
             Text("Notes")
                 .frame(alignment: .center)
                 .padding(.horizontal)
@@ -159,11 +159,6 @@ struct TestScoresView: View {
                 .frame(width: 320, alignment: .leading)
                 .padding(.horizontal)
             
-            Text(question.score ? "1" : "0")
-                .font(.custom("InriaSans-regular", size: 20))
-                .frame(width: 50, alignment: .center)
-                .padding(.horizontal)
-            
             if question.time > 60 {
                 let minsOT = Int(question.time - 60) / 60
                 let secsOT = Int(question.time - 60) % 60
@@ -173,7 +168,7 @@ struct TestScoresView: View {
                     .frame(width: 100, alignment: .center)
                     .padding(.horizontal)
             } else {
-                Text("\(String(question.hints)) / \(String(question.repeats)) / 0:00")
+                Text("\(String(question.hints)) / \(String(question.repeats)) / ")
                     .font(.custom("InriaSans-regular", size: 17))
                     .frame(width: 100, alignment: .center)
                     .padding(.horizontal)
@@ -185,6 +180,11 @@ struct TestScoresView: View {
                     .frame(width: 80, alignment: .center)
                     .padding(.horizontal)
             }
+            
+            Text(question.score ? "1" : "0")
+                .font(.custom("InriaSans-regular", size: 20))
+                .frame(width: 50, alignment: .center)
+                .padding(.horizontal)
             
             Text(question.notes)
                 .font(.custom("InriaSans-regular", size: 17))
