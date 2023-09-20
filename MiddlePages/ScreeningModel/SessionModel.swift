@@ -375,6 +375,7 @@ class SessionModel: ObservableObject {
     
     @Published var observationImpressionText = NSAttributedString.empty
     
+    @Published var additionalCommentsText = NSAttributedString.empty
     @Published var riskSummaryText = NSAttributedString.empty
     @Published var attentionSocialEmotionalFunctioningText = NSAttributedString.empty
     @Published var summaryOfConclusionsText = NSAttributedString.empty

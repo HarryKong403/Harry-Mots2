@@ -93,6 +93,8 @@ struct FinalReportPreviewView: View {
                         }
                     
                     VStack(alignment: .leading) {
+                        additionalComments
+                        
                         observationImpressionComments
                         
                         attentionAndEmotion
@@ -456,6 +458,22 @@ extension FinalReportPreviewView{
                     .chartXAxis{}
                 
             }.shadow(radius: 5)
+        }
+    }
+}
+
+
+extension FinalReportPreviewView {
+    var additionalComments: some View {
+        VStack(alignment: .leading) {
+            Text("Additional Comments")
+                .font(.custom("InriaSans-Bold", size: 26))
+                .padding(.top, 20)
+            Text(AttributedString(session.additionalCommentsText))
+                .font(.custom("InriaSans-Regular", size: 24))
+                .padding()
+                .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
+                .background(Color("ui-commentBackground")).cornerRadius(10)
         }
     }
 }
