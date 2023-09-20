@@ -281,15 +281,17 @@ extension Color {
 
 extension SubjectiveView {
     var additionalComments: some View {
-        ZStack {
-            TextField("Additional Comments:", text: $comments)
-                .font(.custom("InriaSans-Regular", size: 24))
-                .padding(.leading, 20)
-                .padding(.bottom, 150)
-                .frame(width: 695, height: 200)
-                .background(Color("ui-commentBackground"))
-                .cornerRadius(10)
-        }.padding()
+            
+        VStack {
+            Text("Additional Comments")
+                .font(.custom("InriaSans-bold", size: 26))
+            
+            // Rich text window editor
+            EditorScreen(session: session, element: "additionalComments", text: session.additionalCommentsText)
+            
+        }
+        .navigationViewStyle(.stack)
+        .padding()
     }
 }
 
