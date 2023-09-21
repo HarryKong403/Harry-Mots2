@@ -179,25 +179,26 @@
 		3A55AE90276AA6E7003AF5C6 /* ScreeningViews */ = {
 			isa = PBXGroup;
 			children = (
-				61F0C9FD2A43F161007DF81F /* AutoPopulationView.swift */,
 				B43195012977ACC7009587C4 /* AdvancedView.swift */,
 				61F0CA032A43F221007DF81F /* AttentionEmotionView.swift */,
+				61F0C9FD2A43F161007DF81F /* AutoPopulationView.swift */,
 				61E995E12A4773E9006F2CBD /* BasicInfoView.swift */,
 				61F0C9FF2A43F174007DF81F /* ChildMoodAndShirtColorView.swift */,
 				B4294C162925D3EA00706D86 /* CompletionView.swift */,
+				984E18BD2A9861E300EB1159 /* ConfigureOrderView.swift */,
 				61F0CA042A43F221007DF81F /* ConfigureReportView.swift */,
 				E06924912A5E023E00E4C968 /* FinalProfileView.swift */,
 				989AFB7C2A68E81A008378FD /* FinalReportPreviewView.swift */,
 				98C59F6A2A69963900DB34A5 /* FinalReportView.swift */,
 				B43EC6ED292B0DF200DFCF64 /* MetaView.swift */,
+				981CAF602A9296A8009474B5 /* PhotoPickerView.swift */,
 				E069248F2A5DD8D000E4C968 /* ProfileView.swift */,
 				B4294C0C292587ED00706D86 /* QuestionView.swift */,
 				61F0CA052A43F221007DF81F /* ReportMenuView.swift */,
-				B43EC6EF292B0E1800DFCF64 /* TestScoresView.swift */,
+				E04980332AA632B100919E96 /* ResultDetailsView.swift */,
 				61F0CA0D2A45E269007DF81F /* ReviewSummaryView.swift */,
 				B43D1B7C2932DACC0072E40E /* SubjectiveView.swift */,
-				981CAF602A9296A8009474B5 /* PhotoPickerView.swift */,
-				984E18BD2A9861E300EB1159 /* ConfigureOrderView.swift */,
+				B43EC6EF292B0E1800DFCF64 /* TestScoresView.swift */,
 			);
 			path = ScreeningViews;
 			sourceTree = "<group>";
@@ -258,14 +259,14 @@
 		61F0C9FA2A43EE84007DF81F /* ScreeningViewModel */ = {
 			isa = PBXGroup;
 			children = (
-				B40870EB2949885700A7A17D /* RecentsViewModel.swift */,
+				61F0CA002A43F174007DF81F /* CheckBoxViewModel.swift */,
+				984E18C32A9A964800EB1159 /* ConfigureOrderViewModel.swift */,
 				B46A2DBF2980E7E000BBA610 /* FormViewModel.swift */,
 				9BCAD47B2A154A2E00BECBEF /* LocationViewModel.swift */,
-				61F0CA002A43F174007DF81F /* CheckBoxViewModel.swift */,
-				B4294C182925D3FE00706D86 /* ViewHelpers.swift */,
 				98C59F6C2A699C0300DB34A5 /* OptOutButtonViewModel.swift */,
 				981CAF642A92E13A009474B5 /* PhotoPickerViewModel.swift */,
-				984E18C32A9A964800EB1159 /* ConfigureOrderViewModel.swift */,
+				B40870EB2949885700A7A17D /* RecentsViewModel.swift */,
+				B4294C182925D3FE00706D86 /* ViewHelpers.swift */,
 			);
 			path = ScreeningViewModel;
 			sourceTree = "<group>";
@@ -376,13 +377,13 @@
 		E06924932A60A3DD00E4C968 /* ScreeningModel */ = {
 			isa = PBXGroup;
 			children = (
-				B4294C122925CEA600706D86 /* SessionModel.swift */,
-				B4294C0A2925873600706D86 /* RecentsModel.swift */,
-				61F0CA092A43F3F3007DF81F /* ConfigureReportMenuModel.swift */,
-				B45F8C572941AC2600B19BD8 /* ScreeningVideo.swift */,
 				984E18C12A99404300EB1159 /* ConfigureOrderModel.swift */,
+				61F0CA092A43F3F3007DF81F /* ConfigureReportMenuModel.swift */,
 				9B27DEA32AA2AF52004E1E80 /* EthnicityListModel.swift */,
 				9B27DEA52AA2B13B004E1E80 /* LanguageListModel.swift */,
+				B4294C0A2925873600706D86 /* RecentsModel.swift */,
+				B45F8C572941AC2600B19BD8 /* ScreeningVideo.swift */,
+				B4294C122925CEA600706D86 /* SessionModel.swift */,
 			);
 			path = ScreeningModel;
 			sourceTree = "<group>";

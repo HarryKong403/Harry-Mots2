@@ -191,8 +191,6 @@ struct ScreeningTestConfiguration {
                 case visualMotorIntegration  = "Visual Motor Integration"
                 case largeObjectManipulation  = "Reflex"
                 
-            
-                
             static let entries: [Categories] = [.largeObjectManipulation, .stationary, .locomotion, .movement, .grasping, .visualMotorIntegration, .reflex]
         }
     
