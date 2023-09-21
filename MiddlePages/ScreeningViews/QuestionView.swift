@@ -139,8 +139,9 @@ struct QuestionView: View {
     @State private var showingRecording: URL? = nil
     @State private var recording = false
     @State private var showingPhoto = false;
-    @State private var takingPhoto = false
-    @State private var showingInfo = false;
+    @State private var takingPhoto = false;
+    @State private var showingPrompt = false;
+    @State private var showingHint = false;
     @State private var showingNotes = false;
 
     var reportNotes: some View {
@@ -304,10 +305,14 @@ struct QuestionView: View {
                 }.popover(isPresented: $showingNotes) {
                     self.reportNotes
                 }
-
+                
                 QuestionControl(systemName: "lightbulb.fill") {
-                   showingInfo = true
-                }.popover(isPresented: $showingInfo) {
+                    showingPrompt = true
+                }
+
+                QuestionControl(systemName: "info.circle.fill") {
+                   showingHint = true
+                }.popover(isPresented: $showingHint) {
                     Text(self.session.activeQuestion.hint)
                         .onAppear {
                             self.session.activeReport.hints = 1

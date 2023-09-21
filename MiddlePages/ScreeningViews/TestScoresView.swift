@@ -49,7 +49,9 @@ struct TestScoresView: View {
     // for info button
     @State private var isPopoverPresented = false
 
-    
+    @State private var videoHighlight = false
+    @State private var photoHighlight = false
+    @State private var audioHighlight = false
     
     var body: some View {
         ZStack {
@@ -112,43 +114,38 @@ struct TestScoresView: View {
                 .frame(width: 30)
             
             HStack {
-             //   if let url = question.videoURL {
-                    Button {
-                     //  showingVideo = url as URL;
-                    } label: {
-                        Image(systemName: "video.fill")
-                            .resizable()
-                            .scaledToFit()
-                            .foregroundColor(.black)
-                            .frame(width: 15, height: 15)
-                    }
-                // }
-           //     if let url = question.photo {
-                    Button {
-                         showingPhoto = true
-                    } label: {
-                        Image(systemName: "headphones")
-                            .resizable()
-                            .scaledToFit()
-                            .foregroundColor(.black)
-                            .frame(width: 12, height: 12)
-                    }
-                    .sheet(isPresented: $showingPhoto) {
-                      //  Image(uiImage: url)
-                    }
                 Button {
-                        showingPhoto = true
-                    } label: {
-                        Image(systemName: "camera.fill")
-                            .resizable()
-                            .scaledToFit()
-                            .foregroundColor(.black)
-                            .frame(width: 15, height: 15)
+                    if session.activeReport.videoURL != nil {
+                        videoHighlight = true
                     }
-                    .sheet(isPresented: $showingPhoto) {
-                    //    Image(uiImage: url)
+                } label: {
+                    Image(systemName: "video.fill")
+                        .resizable()
+                        .scaledToFit()
+                        .foregroundColor(.black)
+                        .frame(width: 15, height: 15)
+                        .padding(5)
+                        .background(videoHighlight ? Color.accentColor : .clear)
+                        .cornerRadius(5)
+                }
+
+                Button {
+                    if session.activeReport.photo != nil {
+                        photoHighlight = true
                     }
-          //      }
+                } label: {
+                    Image(systemName: "camera.fill")
+                        .resizable()
+                        .scaledToFit()
+                        .foregroundColor(.black)
+                        .frame(width: 15, height: 15)
+                        .padding(5)
+                        .background(photoHighlight ? Color.accentColor : .clear)
+                        .cornerRadius(5)
+                }
+                .sheet(isPresented: $showingPhoto) {
+                //    Image(uiImage: url)
+                }
             }
             .frame(width: 70, alignment: .center)
             .padding(.horizontal)
