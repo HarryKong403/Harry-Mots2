@@ -106,6 +106,7 @@ struct TestScoresView: View {
         .font(.custom("InriaSans-regular", size: 20))
         .bold()
     }
+    
     func question(_ question: ScreeningQuestionReport) -> some View {
         
         HStack {
@@ -188,6 +189,7 @@ struct TestScoresView: View {
                 .frame(alignment: .center)
                 .padding(.horizontal)
         }
+        .listRowBackground(question.score ? .green : Color.accentColor)
     }
 }
 
@@ -330,10 +332,11 @@ extension TestScoresView {
                             .font(.custom("InriaSans-regular", size: 18))
                     }
                 }
-                }.listStyle(PlainListStyle())
-                .sheet(item: self.$showingVideo) { url in
+            }
+            .listStyle(PlainListStyle())
+            .sheet(item: self.$showingVideo) { url in
                     VideoPlayer(player: AVPlayer(url: url as URL))
-                }
+            }
         }.frame(minHeight: 670)
          .font(.inriaSmall)
          .scrollContentBackground(.hidden)
