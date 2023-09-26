@@ -2,10 +2,11 @@
     "questions" : [
         {
             "id" : "1",
-            "prompt" : "With the child facing away from the specialist, they gently pull the child towards them.",
+            "question" : "Righting Reaction-Backward (Sitting position on specialist's lap, extend arms and head forward when pulled backward to maintain balance).",
             "category" : "Motor Skills",
             "subCategory" : "Balance",
-            "hint": "Tilt the child backwards slowly and gently. Be ready to stop the child from falling if he or she doesn't react.",
+            "prompt": "Tilt the child backwards slowly and gently. Be ready to stop the child from falling if he or she doesn't react.",
+            "procedure": "Have the child sit, back facing toward you, front facing the tablet. Place your hands on child's shoulders and pull the child backwards 20 degrees. - Be ready to stop the child from falling if he or she doesn't react. Child should extend their arms and head forward when pulled backward to maintain balance.",
             "helpers": ["Anticipates activity", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -13,10 +14,11 @@
         },
         {
             "id" : "2",
-            "prompt" : "Child is laying down facing away from tablet screen. Specialist activates the rattling sound by pressing on the tablet's screen, while directly behind the child. Repeat this procedure with the child's opposite side.",
+            "question" : "Rotating Head (Lying on back, tablet, turn head towards sound made by tablet).",
             "category" : "Motor Skills",
             "subCategory" : "Hearing",
-            "hint": "If child doesn't react to sound, make the sound louder, repeat the sound multiple times, or switch to another sound.",
+            "prompt": "If child doesn't react to sound, make the sound louder, repeat the sound multiple times, or switch to another sound.",
+            "procedure": "Have the child lying on their back, head turned to side with cheek resting on surface, specialist out of child's sight. Child should be lying with their back facing the tablet. Activate the rattling sound by pressing on the tablet's screen, while directly behind the child. When performing procedure, make sure child is facing away from the sound. Child should turn their head towards the sound made by the tablet.",
             "helpers": ["Anticipates activity", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -24,10 +26,11 @@
         },
         {
             "id" : "3",
-            "prompt" : "Specialist supports the child by holding their waist and arms in a sitting position while the tablet is facing the child's side. Specialist observes child's back as they support them.",
+            "question" : "Aligning Trunk (Sitting position facing specialist, with support, round their back when being held by their arms).",
             "category" : "Motor Skills",
             "subCategory" : "Sitting",
-            "hint": "If child doesn't round back, then gently lean the child forward until they round back.",
+            "prompt": "If child doesn't round back, then gently lean the child forward until they round back.",
+            "procedure": "Having the child in a sitting position facing you while the tablet is facing the child's side, support the child by holding their arms and wrists while they're sitting. Observe the position of the child's back as you support them. Child should round their back as they're being held.",
             "helpers": ["Anticipates activity", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -36,10 +39,11 @@
         
         {
             "id" : "4",
-            "prompt" : "Specialist supports the child by holding their waist and arms in a sitting position while the tablet is facing the child's side. Specialist observes child's head-trunk alignment as they support them.",
+            "question" : "Aligning Head-Front (Sitting position facing specialist, with support, raise head at an angle): Observe how their head alligns to their trunk as they are supported.",
             "category" : "Motor Skills",
             "subCategory" : "Trunk",
-            "hint": "If child doesn't raise their head as they are supported, then gently raise the child up slightly.",
+            "prompt": "If child doesn't raise their head as they are supported, then gently raise the child up slightly.",
+            "procedure": "Having the child in a sitting position facing you while the tablet is facing directly behind the child's back, support the child by holding their arms and wrists while they're sitting. Observe the the alignment of the child's head to their trunk as you support them. Child should raise their head at an angle.",
             "helpers": ["Anticipates activity", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -47,10 +51,11 @@
         },
         {
             "id" : "5",
-            "prompt" : "With the tablet facing the child's side, specialist gently raises the child into a sitting position. Specialist watches how the child raises their head and go slower if need be. Child should keep their head at midline.",
+            "question" : "Aligning Head (Lying on back, hold head at midline as they're pulled up into sitting).",
             "category" : "Motor Skills",
             "subCategory" : "Head Movement",
-            "hint": "If child doesn't hold their head at a midline, then pull the child up  at a slower speed.",
+            "prompt": "If child doesn't hold their head at a midline, then pull the child up  at a slower speed.",
+            "procedure": "Having the child lie down on their back while the tablet is directly facing the child's side, gently pull the child into a sitting position while carefully observing how the child's head is held as they're pulled up. Child should hold their head at midline as they sit up.",
             "helpers": ["Head held in midline", "Head lag/Head out of line with body"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -58,10 +63,11 @@
         },
         {
             "id" : "6",
-            "prompt" : "Child faces away from tabletscreen and instead faces specialist while sitting on a pillow. Specialist uses a toy to hold the child's attention and slowly wave the toy from side to side, and watches how the child aligns their head with the toy's movements.",
+            "question" : "Sitting (Sitting position with hands on surface aside from knees, with block, maintain balance for at least 5 seconds when released).",
             "category" : "Motor Skills",
             "subCategory" : "Head Movement",
-            "hint": "If child fails to remain balanced for at least 5 seconds, try supporting them less and less at a time while they're sitting.",
+            "prompt": "If child fails to remain balanced for at least 5 seconds, try supporting them less and less at a time while they're sitting.",
+            "procedure": "Have the child in a sitting position with their hands placed on any surface aside from their knees while the tablet is directly facing them from the side. When you release the child from your support, observe how long the child maintains their balance after release. Child should maintain balance for at least 5 seconds when released.",
             "helpers": ["Looked at the toy", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -69,10 +75,11 @@
         },
         {
             "id" : "7",
-            "prompt" : "Specialist has the child in a sitting position, with the tablet facing their side and see how well they hold for five seconds. Be ready to catch the child in case they start to fall backward or forward. ",
+            "question" : "Sitting/Reaching (Sitting position, with pillows as support, with toy, maintain balance for at least 8 seconds).",
             "category" : "Motor Skills",
             "subCategory" : "Sitting",
-            "hint": "If the child doesn't reach out for toy, try a different toy to attract their attention.",
+            "prompt": "If the child doesn't reach out for toy, try a different toy to attract their attention.",
+            "procedure": "Have the child facing you in a sitting position with pillows supporting them while the tablet is facing directly behind the child. Suspend a toy in front of the child and observe how long the child maintains their balance while they are reaching for the toy. Child should maintain balance for at least 8 seconds while reaching out for the toy.",
             "helpers": ["Child retains balance", "Child unbalanced"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -81,10 +88,11 @@
         
         {
             "id" : "8",
-            "prompt" : "With the child's back facing the tablet and a pillow underneath the child for support, specialist suspends a toy in front of the child to see how the child reaches.",
+            "question" : "Pulling to Sit (Lying on back feet facing towards specialist, pulled up into a sitting position).",
             "category" : "Stationary",
             "subCategory" : "Sitting",
-            "hint": "If child fails to get into a sitting position when grasping fingers, try grasping their wrists and pull them up into a sitting position.",
+            "prompt": "If child fails to get into a sitting position when grasping fingers, try grasping their wrists and pull them up into a sitting position.",
+            "procedure": "Have the child in a lying position with their feet facing you while the tablet is directly facing the child's side. Reach your fingers out towards the child for them to grasp. Once the child grasps your fingers, gently pull the child up into a sitting position and observe if the child successfully gets into a sitting position. Once child grasps specialist's fingers and is pulled up,  they should be pulled up into a sitting position. ",
             "helpers": ["Reaches and retains balance", "Child unbalanced"],
             "image": "ots2_pull",
             "maxTime": 90,
@@ -93,10 +101,11 @@
         
         {
             "id" : "9",
-            "prompt" : "Having the child in a sitting position while being supported and the tablet is facing the child. Release the child from the support and observe how long the child can maintain their sitting position.",
+            "question" : "Sitting (Sitting position, with support, maintain balance for 20 seconds after release).",
             "category" : "Stationary",
             "subCategory" : "Sitting",
-            "hint": "If child fails to remain balanced for about 20 seconds, then try using a minimal amount of support when the child is about to lose posture.",
+            "prompt": "If child fails to remain balanced for about 20 seconds, then try using a minimal amount of support when the child is about to lose posture.",
+            "procedure": "Having the child in a sitting position while being supported and the tablet is facing the child. Release the child from the support and observe how long the child can maintain their sitting position.",
             "helpers": ["Sits unassisted for 20 seconds", "Cannot sit unassisted"],
             "image": "ots2_pull",
             "maxTime": 90,
@@ -105,10 +114,11 @@
         
         {
             "id" : "10",
-            "prompt" : "Have the child in a sitting position while being supported. The tablet should be facing the child. Give the child a toy before releasing them from support. Observe how long the child maintains their balance while playing with the toy. Child should play with the toy while maintaining their balance for about 20 seconds.",
+            "question" : "Sitting (Sitting position, with support, with toy, maintain balance for 20 seconds after release).",
             "category" : "Stationary",
             "subCategory" : "Sitting",
-            "hint": "If child fails to remain balanced for about 20 seconds, then try using a minimal amount of support when the child is about to lose posture.",
+            "prompt": "If child fails to remain balanced for about 20 seconds, then try using a minimal amount of support when the child is about to lose posture.",
+            "procedure": "Have the child in a sitting position while being supported. The tablet should be facing the child. Give the child a toy before releasing them from support. Observe how long the child maintains their balance while playing with the toy. Child should play with the toy while maintaining their balance for about 20 seconds.",
             "helpers": ["Sits unassisted for 20 seconds", "Sits for less than 5 seconds"],
             "image": "ots2_pull",
             "maxTime": 90,
@@ -116,10 +126,11 @@
         },
         {
             "id" : "11",
-            "prompt" : "Having the child lying on their back with the tablet directly facing the side of the child. Attract the child's attention with a toy that can be seen just above their feet. Observe how the child reacts to the toy and whether or not they pull themselves up. Child should pull themselves up into a sitting position.",
+            "question" : "Raising to Sit (Lying on back, with toy, pull themself into sitting position).",
             "category" : "Stationary",
             "subCategory" : "Sitting",
-            "hint": "If child is unable to pull themselves into a sitting position, gently use your hand to pull the child upwards into a sitting position. Then return the baby to their original position and repeat the exercise.",
+            "prompt": "If child is unable to pull themselves into a sitting position, gently use your hand to pull the child upwards into a sitting position. Then return the baby to their original position and repeat the exercise.",
+            "procedure": "Having the child lying on their back with the tablet directly facing the side of the child. Attract the child's attention with a toy that can be seen just above their feet. Observe how the child reacts to the toy and whether or not they pull themselves up. Child should pull themselves up into a sitting position",
             "helpers": ["Reacts and sits up unassisted", "Does not react"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -127,10 +138,11 @@
         },
         {
             "id" : "12",
-            "prompt" : "Having the child lying on their stomach with the tablet directly facing the side of the child. Attract the child's attention with a toy that is out of their reach. Observe how the child reacts and whether or not the child pushes themselves into a sitting position. Child should attempt to push themselves into a sitting position.",
+            "question" : "Sitting Up (Lying on stomach, with toy, push themself into sitting position).",
             "category" : "Stationary",
             "subCategory" : "Sitting",
-            "hint": "If child is unable to push themselves up into a sitting position, gently use your hands to push the baby into a sitting position bit by bit. Then return the baby to their original position and repeat the exercise.",
+            "prompt": "If child is unable to push themselves up into a sitting position, gently use your hands to push the baby into a sitting position bit by bit. Then return the baby to their original position and repeat the exercise.",
+            "procedure": "Having the child lying on their stomach with the tablet directly facing the side of the child. Attract the child's attention with a toy that is out of their reach. Observe how the child reacts and whether or not the child pushes themselves into a sitting position. Child should attempt to push themselves into a sitting position.",
             "helpers": ["Sat up to grab toy", "Did not initiate sitting up"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -139,10 +151,11 @@
         
         {
             "id" : "13",
-            "prompt" : "Have the child placed in a kneeling position on the floor where their bottom doesn't touch their heels, but the floor instead. Have the tablet face the child. Attract the child's attention with a toy moving from side to side. Observe how the child turns their head and how long they maintain their balance in a kneeling position. Child should maintain balance while rotating their head from side to side.",
+            "question" : "Kneeling (Kneeling position, with toy, maintain balance when rotating head).",
             "category" : "Stationary",
             "subCategory" : "Sitting",
-            "hint": "If child is unable to balance themselves on their knees during the exercise, then gently use a hand to support the child while the exercise is done. Then return the baby to their original position without the support and repeat the exercise.",
+            "prompt": "If child is unable to balance themselves on their knees during the exercise, then gently use a hand to support the child while the exercise is done. Then return the baby to their original position without the support and repeat the exercise.",
+            "procedure": "Have the child placed in a kneeling position on the floor where their bottom doesn't touch their heels, but the floor instead. Have the tablet face the child. Attract the child's attention with a toy moving from side to side. Observe how the child turns their head and how long they maintain their balance in a kneeling position. Child should maintain balance while rotating their head from side to side.",
             "helpers": ["Sits on knees and turns head", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -151,10 +164,11 @@
         
         {
             "id" : "14",
-            "prompt" : "Have the child standing on the floor with the tablet monitor facing them. Have the child imitate the posture of the pictured person standing on one foot on the screen. Observe how the child reacts to the tablet's screen displaying the picture's position. When asked to imitate the picture's posture, child should do so for around 2 seconds.",
+            "question" : "Standing on One Foot (Standing position, tablet, one foot for 2 seconds): Child is to imitate the posture of the pictured person standing on one foot on the screen.",
             "category" : "Stationary",
             "subCategory" : "Standing",
-            "hint": "If child doesn't react to image of person's posture on the tablet's screen, imitate the picture's posture yourself and ask the child to imitate your posture.",
+            "prompt": "If child doesn't react to image of person's posture on the tablet's screen, imitate the picture's posture yourself and ask the child to imitate your posture.",
+            "procedure": "Have the child standing on the floor with the tablet monitor facing them. Have the child imitate the posture of the pictured person standing on one foot on the screen. Observe how the child reacts to the tablet's screen displaying the picture's position. When asked to imitate the picture's posture, child should do so for around 2 seconds.",
             "helpers": ["Maintained balance for 6+ seconds", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -163,10 +177,11 @@
         
         {
             "id" : "15",
-            "prompt" : "Explain the procedure to the child. Have them sit down, and then have them allow adult to tap lightly on the child's patellar tendon. Their knee should 'jerk' upwards in a kicking motion.",
+            "question" : "Kneejerk reaction: Tap child's knee to test for functioning motor pathways. Child's knee should 'jerk' upwards after tapping the child's knee.",
             "category" : "Stationary",
             "subCategory" : "Standing",
-            "hint": "If child doesn't react, repeat the task. Make sure adult is hitting the patellar tendon. If child doesn't react after multiple attempts, this could be evidence of damage to the CNS or spinal cord pathways.",
+            "prompt": "If child doesn't react, repeat the task. Make sure adult is hitting the patellar tendon. If child doesn't react after multiple attempts, this could be evidence of damage to the CNS or spinal cord pathways.",
+            "procedure": "Explain the procedure to the child. Have them sit down, and then have them allow adult to tap lightly on the child's patellar tendon. Their knee should 'jerk' upwards in a kicking motion.",
             "helpers": ["Maintained balance for 4+ seconds", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -175,10 +190,11 @@
         
         {
             "id" : "16",
-            "prompt" : "Have the child standing on the floor with the tablet monitor facing them. Have the child imitate the posture of the pictured person standing on one foot on the screen. Observe how the child reacts to the tablet's screen displaying the pictured position. Child should be able to imitate the person's posture for around 4 seconds.",
+            "question" : "Standing",
             "category" : "Stationary",
             "subCategory" : "Standing",
-            "hint": "If child doesn't react to image of person's posture on the tablet's screen, imitate the picture's posture yourself and ask the child to imitate your posture.",
+            "prompt": "If child doesn't react to image of person's posture on the tablet's screen, imitate the picture's posture yourself and ask the child to imitate your posture.",
+            "procedure": "If child doesn't react to image of person's posture on the tablet's screen, imitate the picture's posture yourself and ask the child to imitate your posture.",
             "helpers": ["Stand on one foot, imitate posture of pictured person for 4 seconds", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -187,10 +203,11 @@
         
         {
             "id" : "17",
-            "prompt" : "Have the child standing on the floor with the tablet monitor facing them. Have the child imitate the posture of the pictured person standing on their toes on the screen. Observe how the child reacts to the tablet's screen displaying the pictured position. When asked to imitate the picture's posture, child should do so for around 2 seconds.",
+            "question" : "Standing on Toes (Standing position, tablet, imitate the picture's posture for 2 seconds).",
             "category" : "Stationary",
             "subCategory" : "Standing",
-            "hint": "If child doesn't react to image of person's posture on the tablet's screen, imitate the picture's posture yourself and ask the child to imitate your posture.",
+            "prompt": "If child doesn't react to image of person's posture on the tablet's screen, imitate the picture's posture yourself and ask the child to imitate your posture.",
+            "procedure": "Have the child standing on the floor with the tablet monitor facing them. Have the child imitate the posture of the pictured person standing on their toes on the screen. Observe how the child reacts to the tablet's screen displaying the pictured position. When asked to imitate the picture's posture, child should do so for around 2 seconds.",
             "helpers": ["Did not sway for 4 seconds", "Cannot stand on one foot independently"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -198,10 +215,11 @@
         },
         {
             "id" : "18",
-            "prompt" : "Have the child standing on the floor with the tablet monitor facing them. Have the child imitate the posture of the pictured person standing on their toes on the screen. Observe how the child reacts to the tablet's screen displaying the pictured position.When asked to imitate the picture's posture, child should do so for around 7 seconds.",
+            "question" : "Standing on Toes (Standing position, tablet, imitate the picture's posture for 7 seconds).",
             "category" : "Stationary",
             "subCategory" : "Standing",
-            "hint": "If child doesn't react to image of person's posture on the tablet's screen, imitate the picture's posture yourself and ask the child to imitate your posture.",
+            "prompt": "If child doesn't react to image of person's posture on the tablet's screen, imitate the picture's posture yourself and ask the child to imitate your posture.",
+            "procedure": "Have the child standing on the floor with the tablet monitor facing them. Have the child imitate the posture of the pictured person standing on their toes on the screen. Observe how the child reacts to the tablet's screen displaying the pictured position.When asked to imitate the picture's posture, child should do so for around 7 seconds.",
             "helpers": ["Maintains full pose for 7+ seconds", "Cannot do either"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -210,10 +228,11 @@
         
         {
             "id" : "19",
-            "prompt" : "Have the child standing on the floor with the tablet monitor facing them. Have the child imitate the posture of the pictured person standing on one foot on the screen. Observe how the child reacts to the tablet's screen displaying the pictured position. When asked to imitate the pictured posture, child should do so for around 8 seconds on each foot without swaying more than 30 degrees in any direction.",
+            "question" : "Standing on One Foot (Standing position, tablet, imitate the picture's posture on each foot without swaying more than 30 degrees for 8 seconds).",
             "category" : "Stationary",
             "subCategory" : "Standing",
-            "hint": "If child doesn't react to image of person's posture on the tablet's screen, imitate the picture's posture yourself and ask the child to imitate your posture.",
+            "prompt": "If child doesn't react to image of person's posture on the tablet's screen, imitate the picture's posture yourself and ask the child to imitate your posture.",
+            "procedure": "Have the child standing on the floor with the tablet monitor facing them. Have the child imitate the posture of the pictured person standing on one foot on the screen. Observe how the child reacts to the tablet's screen displaying the pictured position. When asked to imitate the pictured posture, child should do so for around 8 seconds on each foot without swaying more than 30 degrees in any direction.",
             "helpers": ["Did not sway for 5+ seconds on both feet", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -222,10 +241,11 @@
         
         {
             "id" : "20",
-            "prompt" : "Have the child standing on the floor with the tablet monitor facing them. Have the child imitate the posture of the pictured person making several hand positions on the screen in 2 second intervals. Observe how the child reacts to the tablet's screen displaying the picture's positions. Child should be able to imitate at least 3 of the 6 positions.",
+            "question" : "Imitating Movements for hands (Standing position, tablet, imitate 3 of 6 of the picture's hand postures).",
             "category" : "Stationary",
             "subCategory" : "Standing",
-            "hint": "If child doesn't react to image of person's movements on the tablet's screen, imitate the pictures yourself and ask the child to imitate your postures. Video: Does not show exact movement child should be performing, however, it shows how the child should be copying the movements on screen",
+            "prompt": "If child doesn't react to image of person's movements on the tablet's screen, imitate the pictures yourself and ask the child to imitate your postures. Video: Does not show exact movement child should be performing, however, it shows how the child should be copying the movements on screen",
+            "procedure": "Have the child standing on the floor with the tablet monitor facing them. Have the child imitate the posture of the pictured person making several hand positions on the screen in 2 second intervals. Observe how the child reacts to the tablet's screen displaying the picture's positions. Child should be able to imitate at least 3 of the 6 positions.",
             "helpers": ["Imitates 3+ hand poses", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 240,
@@ -233,10 +253,11 @@
         },
         {
             "id" : "21",
-            "prompt" : "Have the child standing on the floor with the tablet monitor facing them. Have the child imitate the posture of the pictured person making several leg positions on the screen in 2 second intervals. Observe how the child reacts to the tablet's screen displaying the picture's positions. Child should be able to imitate at least 3 of the 6 positions.",
+            "question" : "Imitating Movements for legs (Standing position, tablet, imitate 3 of 6 of the picture's leg postures).",
             "category" : "Stationary",
             "subCategory" : "Standing",
-            "hint": "If child doesn't react to image of person's movements on the tablet's screen, imitate the picture's movements yourself and ask the child to imitate your postures.",
+            "prompt": "If child doesn't react to image of person's movements on the tablet's screen, imitate the picture's movements yourself and ask the child to imitate your postures.",
+            "procedure": "Have the child standing on the floor with the tablet monitor facing them. Have the child imitate the posture of the pictured person making several leg positions on the screen in 2 second intervals. Observe how the child reacts to the tablet's screen displaying the picture's positions. Child should be able to imitate at least 3 of the 6 positions.",
             "helpers": ["Imitates 3+ leg poses", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 240,
@@ -244,10 +265,11 @@
         },
         {
             "id" : "22",
-            "prompt" : "Have the child standing on the floor with the tablet monitor facing them. Have the child imitate the posture of the pictured person standing on one foot on the screen. Observe how the child reacts to the tablet's screen displaying the picture's position. When asked to imitate the picture's posture, child should do so for around 9 seconds on each foot without swaying more than 30 degrees in any direction.",
+            "question" : "Standing On One Foot (Standing position, tablet, one foot for 9 seconds without leaning more than 30 degrees).",
             "category" : "Stationary",
             "subCategory" : "Standing",
-            "hint": "If child doesn't react to image of person's posture on the tablet, imitate the picture's posture yourself and ask the child to imitate your posture.",
+            "prompt": "If child doesn't react to image of person's posture on the tablet, imitate the picture's posture yourself and ask the child to imitate your posture.",
+            "procedure": "Have the child standing on the floor with the tablet monitor facing them. Have the child imitate the posture of the pictured person standing on one foot on the screen. Observe how the child reacts to the tablet's screen displaying the picture's position. When asked to imitate the picture's posture, child should do so for around 9 seconds on each foot without swaying more than 30 degrees in any direction.",
             "helpers": ["Did not sway for 9+ seconds for both feet", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -256,10 +278,11 @@
         
         {
             "id" : "23",
-            "prompt" : "Have the child lying on their back on the mat with the tablet monitor facing them by their side. Have the child imitate the exercise of the pictured person doing sit-ups on the screen when the tablet says 'now let's do some sit-ups'. Observe how the child reacts to the tablet's screen displaying the picture's position and how many sit-ups they can do in the 35 second time limit. Child should be able to do 3 sit-ups in 35 seconds.",
+            "question" : "3 sit-ups from lying on mat (Lying position, mat, 3 sit-ups in 35 seconds).",
             "category" : "Movement",
             "subCategory" : "Basic Exercises",
-            "hint": "If child doesn't react to image of person's actions on the tablet, imitate the picture's actions yourself and ask the child to imitate you.",
+            "prompt": "If child doesn't react to image of person's actions on the tablet, imitate the picture's actions yourself and ask the child to imitate you.",
+            "procedure": "Have the child lying on their back on the mat with the tablet monitor facing them by their side. Have the child imitate the exercise of the pictured person doing sit-ups on the screen when the tablet says 'now let's do some sit-ups'. Observe how the child reacts to the tablet's screen displaying the picture's position and how many sit-ups they can do in the 35 second time limit. Child should be able to do 3 sit-ups in 35 seconds.",
             "helpers": ["Completed 3+ without difficulty", "Couldn't complete or initate one situp"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -268,10 +291,11 @@
         
         {
             "id" : "24",
-            "prompt" : "Have the child lying on their front on the mat with the tablet monitor facing them by their side. Have the child imitate the exercise of the pictured person doing push-ups on the screen when the tablet says 'now let's do some push-ups'. Observe how the child reacts to the tablet's screen displaying the picture's position and how many push-ups they can do in the 35 second time limit. Child should be able to do 8 push-ups in 35 seconds.",
+            "question" : "8 Push-ups from lying on mat (Lying position, mat, tablet, 8 push-ups in 35 seconds).",
             "category" : "Movement",
             "subCategory" : "Basic Exercises",
-            "hint": "If child doesn't react to image of person's actions on the tablet, imitate the picture's actions yourself and ask the child to imitate you.",
+            "prompt": "If child doesn't react to image of person's actions on the tablet, imitate the picture's actions yourself and ask the child to imitate you.",
+            "procedure": "Have the child lying on their front on the mat with the tablet monitor facing them by their side. Have the child imitate the exercise of the pictured person doing push-ups on the screen when the tablet says 'now let's do some push-ups'. Observe how the child reacts to the tablet's screen displaying the picture's position and how many push-ups they can do in the 35 second time limit. Child should be able to do 8 push-ups in 35 seconds.",
             "helpers": ["Completed 8+ without difficulty", "Couldn't complete or initate one situp"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -280,10 +304,11 @@
         
         {
             "id" : "25",
-            "prompt" : "Have the child in a standing position on the stairs with their feet on the 3rd step above you and close to the wall or stair railing and the tablet facing both the child, you, and the staircase at a distance. Stand 3 steps below the child and tell them to walk down to you. Walk down the stairs as the child walks down to you. Child should be able to walk down 4 steps of stairs with one foot on each step without any support from the stair rail or wall.",
+            "question" : "Walking Down Stairs (Standing position close to wall or railing, no support, walk down 4 steps).",
             "category" : "Locomotion",
             "subCategory" : "Walking Movement",
-            "hint": "If child doesn't react to your instructions, then repeat instructions slowly (up to 3 times) until they react. If still no reaction, repeat the task but have the specialist stand two steps below the child and then move one step back each time they walk down to you.",
+            "prompt": "If child doesn't react to your instructions, then repeat instructions slowly (up to 3 times) until they react. If still no reaction, repeat the task but have the specialist stand two steps below the child and then move one step back each time they walk down to you.",
+            "procedure": "Have the child in a standing position on the stairs with their feet on the 3rd step above you and close to the wall or stair railing and the tablet facing both the child, you, and the staircase at a distance. Stand 3 steps below the child and tell them to walk down to you. Walk down the stairs as the child walks down to you. Child should be able to walk down 4 steps of stairs with one foot on each step without any support from the stair rail or wall.",
             "helpers": ["Walks down stairs without support from wall", "Cannot walk down stairs without support"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -292,10 +317,11 @@
         
         {
             "id" : "26",
-            "prompt" : "Have the child in a standing position next to the wall and the tablet facing both the child and you at a distance. Place a mark on the wall at standing reach and another mark at 2 inches higher. Demonstrate jumping up and touching the wall as high as possible. Point to the line on the wall and tell the child to jump as high as they can and touch the wall. Child should be able to jump up and touch the mark or touch above it.",
+            "question" : "Jumping Up (Standing position by wall, marked wall, jump and touch mark or above).",
             "category" : "Locomotion",
             "subCategory" : "Jumping Movement",
-            "hint": "If child doesn't react to your instructions and actions, then repeat demonstration and instructions slowly (up to 3 times) until they react. If still no reaction, then gently hold their hand and point up to the target you want them to reach, or put your hand on the mark you want them to reach and encourage the child to tap your hand.",
+            "prompt": "If child doesn't react to your instructions and actions, then repeat demonstration and instructions slowly (up to 3 times) until they react. If still no reaction, then gently hold their hand and point up to the target you want them to reach, or put your hand on the mark you want them to reach and encourage the child to tap your hand.",
+            "procedure": "Have the child in a standing position next to the wall and the tablet facing both the child and you at a distance. Place a mark on the wall at standing reach and another mark at 2 inches higher. Demonstrate jumping up and touching the wall as high as possible. Point to the line on the wall and tell the child to jump as high as they can and touch the wall. Child should be able to jump up and touch the mark or touch above it.",
             "helpers": ["Jumps up and touches tape on wall", "Doesn't/Cannot jump"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -304,10 +330,11 @@
         
         {
             "id" : "27",
-            "prompt" : "Have the child in a standing position and the tablet facing both the child and you at a distance. Demonstrate running and stopping. Tell the child to run on your mark, quickly stop when you say stop, and run again on your mark. Have the child stop after 2 times. Child should be able to run and stop within 3 steps without falling over.",
+            "question" : "Running Balance and Coordination (Standing position, run and stop twice within 3 steps without falling).",
             "category" : "Locomotion",
             "subCategory" : "Running Movement",
-            "hint": "If child doesn't react to instructions, then repeat demonstrations and instructions slowly (up to 3 times) until the child understands. If still no reaction, then accomplish the task alongside the child while making sure child is still visible to tablet.",
+            "prompt": "If child doesn't react to instructions, then repeat demonstrations and instructions slowly (up to 3 times) until the child understands. If still no reaction, then accomplish the task alongside the child while making sure child is still visible to tablet.",
+            "procedure": "Have the child in a standing position and the tablet facing both the child and you at a distance. Demonstrate running and stopping. Tell the child to run on your mark, quickly stop when you say stop, and run again on your mark. Have the child stop after 2 times. Child should be able to run and stop within 3 steps without falling over.",
             "helpers": ["Runs for 3 steps without tripping", "Doesn't/Cannot Run"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -316,10 +343,11 @@
         
         {
             "id" : "28",
-            "prompt" : "Have the child in a standing position with their feet behind the taped line and the tablet facing both the child and you at a distance. Demonstrate a 2 footed takeoff and landing by jumping 2 feet forward from the taped line. Tell the child to jump like you did. Measure the distance jumped. Child should be able to jump forward 3 feet from the taped line while doing a 2 footed takeoff.",
+            "question" : "Jumping Forward between two Taped lines (Standing position, taped lines 3 feet apart, jump forward 3 feet with feet together).",
             "category" : "Locomotion",
             "subCategory" : "Jumping Movement",
-            "hint": "If child doesn't react to your instructions and actions, then repeat your demonstration and instructions slowly (up to 3 times) until they react. If still no reaction, then accomplish the task alongside the child. Make sure child is still visible to tablet.",
+            "prompt": "If child doesn't react to your instructions and actions, then repeat your demonstration and instructions slowly (up to 3 times) until they react. If still no reaction, then accomplish the task alongside the child. Make sure child is still visible to tablet.",
+            "procedure": "Have the child in a standing position with their feet behind the taped line and the tablet facing both the child and you at a distance. Demonstrate a 2 footed takeoff and landing by jumping 2 feet forward from the taped line. Tell the child to jump like you did. Measure the distance jumped. Child should be able to jump forward 3 feet from the taped line while doing a 2 footed takeoff.",
             "helpers": ["Jumps forward 3+ feet with 2 footed takeoff", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -328,10 +356,11 @@
         
         {
             "id" : "29",
-            "prompt" : "Have the child in a standing position and the tablet facing both the child and you at a distance. Demonstrate hopping forwards on one leg 4 times and switch to the other foot and hop 4 more times. Tell the child to hop like so. Child should be able to hop forward on one leg 4 times before switching to the other foot and hopping at least 2 times.",
+            "question" : "Hopping 4 times and 2 times (Standing position, hop forward on one foot 4 times and twice on the other foot).",
             "category" : "Locomotion",
             "subCategory" : "Jumping Movement",
-            "hint": "If child doesn't react to your instructions and actions, then repeat your actions again until they react (up to 3 times); encouraging up and down hopping with gestures and demonstrations.",
+            "prompt": "If child doesn't react to your instructions and actions, then repeat your actions again until they react (up to 3 times); encouraging up and down hopping with gestures and demonstrations.",
+            "procedure": "Have the child in a standing position and the tablet facing both the child and you at a distance. Demonstrate hopping forwards on one leg 4 times and switch to the other foot and hop 4 more times. Tell the child to hop like so. Child should be able to hop forward on one leg 4 times before switching to the other foot and hopping at least 2 times.",
             "helpers": ["Can hop on both feet and follows directions", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 180,
@@ -341,10 +370,11 @@
         
         {
             "id" : "30",
-            "prompt" : "Have the child in a squatting position on the edge of the mat and the tablet facing both the child and you at a distance. Demonstrate a forward roll somersault. Tell the child to perform a forward roll like so. Observe how the child performs a forward roll. Child should be able to completely perform a forward roll without leaning more than 20 degrees to either side.",
+            "question" : "Rolling Forwards from Squatting (Standing position on edge of mat, mat, perform forward roll without leaning more than 20 degrees).",
             "category" : "Locomotion",
             "subCategory" : "Rolling Movement",
-            "hint": "If child doesn't react to your instructions and actions, then repeat your actions again until they react. If still no reaction, encourage the child to mimic your movements as you break down the forward roll into smaller steps (squat down, hands on head, bend down and then roll).",
+            "prompt": "If child doesn't react to your instructions and actions, then repeat your actions again until they react. If still no reaction, encourage the child to mimic your movements as you break down the forward roll into smaller steps (squat down, hands on head, bend down and then roll).",
+            "procedure": "Have the child in a squatting position on the edge of the mat and the tablet facing both the child and you at a distance. Demonstrate a forward roll somersault. Tell the child to perform a forward roll like so. Observe how the child performs a forward roll. Child should be able to completely perform a forward roll without leaning more than 20 degrees to either side.",
             "helpers": ["Preforms forward roll somersault without swaying", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -353,10 +383,11 @@
         
         {
             "id" : "31",
-            "prompt" : "Have the child in a standing position and the tablet facing both the child and you at a distance. Demonstrate galloping by running with the same foot leading, and tell the child to focus on your feet. Tell the child to gallop like so. Child should be able to smoothly gallop 9 feet.",
+            "question" : "Galloping (Standing position, gallop 9 feet with same leading foot).",
             "category" : "Locomotion",
             "subCategory" : "Running Movement",
-            "hint": "If child doesn't react to your instructions and actions, then repeat your actions again slowly until they react (up to 3 times). If still no reaction, encourage the child to mimic you as you break down the task into smaller parts (foot in front, then bring back foot up, hop forward, etc).",
+            "prompt": "If child doesn't react to your instructions and actions, then repeat your actions again slowly until they react (up to 3 times). If still no reaction, encourage the child to mimic you as you break down the task into smaller parts (foot in front, then bring back foot up, hop forward, etc).",
+            "procedure": "Have the child in a standing position and the tablet facing both the child and you at a distance. Demonstrate galloping by running with the same foot leading, and tell the child to focus on your feet. Tell the child to gallop like so. Child should be able to smoothly gallop 9 feet.",
             "helpers": ["Does proper gallop with front foot and hands leading", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -365,10 +396,11 @@
         
         {
             "id" : "32",
-            "prompt" : "Have the child in a standing position and the tablet facing both the child and you at a distance. Demonstrate a turning jump by jumping and turning 180 degrees. Make sure that your body doesn't sway more than 25 degrees to either side, your hands are staying on your hips, and your feet land opposite of their original position. Tell the child to jump and turn like you did. Child should jump and turn so that their feet are opposite of their original position, their hands are on their hips, and their body doesn't lean more than 25 degrees to either direction.",
+            "question" : "Turning Jump (Standing position with tape between feet, taped line, jump and turn to opposite of original position with hands on hips and without leanings more than 25 degrees).",
             "category" : "Locomotion",
             "subCategory" : "Jumping Movement",
-            "hint": "If child doesn't react to your instructions and actions, then repeat your actions again slowly until they react (up to 3 times). If still no reaction, encourage the child to mimic you as you accomplish the task.",
+            "prompt": "If child doesn't react to your instructions and actions, then repeat your actions again slowly until they react (up to 3 times). If still no reaction, encourage the child to mimic you as you accomplish the task.",
+            "procedure": "Have the child in a standing position and the tablet facing both the child and you at a distance. Demonstrate a turning jump by jumping and turning 180 degrees. Make sure that your body doesn't sway more than 25 degrees to either side, your hands are staying on your hips, and your feet land opposite of their original position. Tell the child to jump and turn like you did. Child should jump and turn so that their feet are opposite of their original position, their hands are on their hips, and their body doesn't lean more than 25 degrees to either direction.",
             "helpers": ["Jumps and turns full 180 no swaying", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -377,10 +409,11 @@
         
         {
             "id" : "33",
-            "prompt" : "Have the child in a standing position and the tablet facing both the child and you at a distance. Demonstrate hopping forward on one leg from the starting line to the finish line and switch to the other foot and hop back to the starting line. Tell the child to hop like so. Child should be able to hop forward on one leg from one line to the other before switching to the other foot and hopping back to the first line. NOTE: child should be able to balance on one foot for this task. Refer to task #33 to determine if child can balance on one foot.",
+            "question" : "Hopping Forward (Standing position, 2 taped lines 2 feet apart, hop forward on 1 leg to alternate line and hop back to original line on opposite foot).",
             "category" : "Locomotion",
             "subCategory" : "Hopping Movement",
-            "hint": "If child doesn't react to your instructions and actions, then repeat your actions again slowly until they react (up to 3 times). If still no reaction, then encourage the child to mimic you as you break down the task into smaller parts.",
+            "prompt": "If child doesn't react to your instructions and actions, then repeat your actions again slowly until they react (up to 3 times). If still no reaction, then encourage the child to mimic you as you break down the task into smaller parts.",
+            "procedure": "Have the child in a standing position and the tablet facing both the child and you at a distance. Demonstrate hopping forward on one leg from the starting line to the finish line and switch to the other foot and hop back to the starting line. Tell the child to hop like so. Child should be able to hop forward on one leg from one line to the other before switching to the other foot and hopping back to the first line. NOTE: child should be able to balance on one foot for this task. Refer to task #33 to determine if child can balance on one foot.",
             "helpers": ["Jumps to tape and back successfully", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -390,10 +423,11 @@
         
         {
             "id" : "34",
-            "prompt" : "Have the child in a standing position and the tablet facing the child at a distance. Place a toy block on the taped finish line and tell them to run as fast as they can, grab the toy block and bring it back to the starting line. Child should be able to run forward, grab the block, and run back over the starting line within 6 seconds without dropping the toy block.",
+            "question" : "Running Speed and Agility (Standing position, taped lines 9 feet apart with a toy block on one end, run forward, grab block, and return within 6 seconds without dropping block).",
             "category" : "Locomotion",
             "subCategory" : "Running Movement",
-            "hint": "If child doesn't react to instructions, then come closer and repeat instructions again slowly (up to 3 times) until they react. If still no reaction, then break up the task into smaller parts (first give instructions to get the block, then give instructions to bring it back once child has block)",
+            "prompt": "If child doesn't react to instructions, then come closer and repeat instructions again slowly (up to 3 times) until they react. If still no reaction, then break up the task into smaller parts (first give instructions to get the block, then give instructions to bring it back once child has block)",
+            "procedure": "Have the child in a standing position and the tablet facing the child at a distance. Place a toy block on the taped finish line and tell them to run as fast as they can, grab the toy block and bring it back to the starting line. Child should be able to run forward, grab the block, and run back over the starting line within 6 seconds without dropping the toy block.",
             "helpers": ["Completes task in >6 seconds", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -402,10 +436,11 @@
         
         {
             "id" : "35",
-            "prompt" : "Have the child in a standing position and the tablet facing both the child and you at a distance. Demonstrate skipping for 12 steps and tell the child to skip like so. Child should be able to skip 7 steps while keeping their balance, using alternating feet, and using opposite arm and foot movements.",
+            "question" : "Skipping (Standing position, skip 7 steps using alternating feet and opposite arm and leg movements while keeping balance).",
             "category" : "Locomotion",
             "subCategory" : "Running Movement",
-            "hint": "If child doesn't react to your instructions and actions, then repeat demonstration and instructions slowly (up to 3 times) until they react. If still no reaction then encourage child to mimic you as you break down the task into smaller parts.",
+            "prompt": "If child doesn't react to your instructions and actions, then repeat demonstration and instructions slowly (up to 3 times) until they react. If still no reaction then encourage child to mimic you as you break down the task into smaller parts.",
+            "procedure": "Have the child in a standing position and the tablet facing both the child and you at a distance. Demonstrate skipping for 12 steps and tell the child to skip like so. Child should be able to skip 7 steps while keeping their balance, using alternating feet, and using opposite arm and foot movements.",
             "helpers": ["Skips with correct movements", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -414,10 +449,11 @@
         
         {
             "id" : "36",
-            "prompt" : "The child should be lying face up on the table with the tablet facing close to the child. Gently place your finger in the child's palm to stimulate the grabbing motion. After the setup, the child should be able to close the fingers around your finger and firmly grasp it.",
+            "question" : "Grasping Finger (Lying position on back, facing the tablet, child should grasp specialist's finger).",
             "category" : "Grasping",
             "subCategory" : "Grabbing",
-            "hint": "If the child does not respond then slowly move your finger closer. If stil not responding then gently press their finger to your finger.",
+            "prompt": "If the child does not respond then slowly move your finger closer. If stil not responding then gently press their finger to your finger.",
+            "procedure": " The child should be lying face up on the table with the tablet facing close to the child. Gently place your finger in the child's palm to stimulate the grabbing motion. After the setup, the child should be able to close the fingers around your finger and firmly grasp it.",
             "helpers": ["Child has grabbed finger", "partially wrapped hand around finger"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -426,10 +462,11 @@
         
         {
             "id" : "37",
-            "prompt" : "The child should be in a lying position on their back on the table, with the tablet facing the child closely. Place a rattling block in the child's hand and observe how long it takes for the child to release the rattle after 6 seconds. The child should release the block within 6 -10 seconds.",
+            "question" : "Releasing Rattling Block- 6 sec (Lying position on back, rattling block, holds then releases block after 6 seconds).",
             "category" : "Grasping",
             "subCategory" : "Releasing",
-            "hint": "The child doesn't release the block then gently loosen the fingers to help them drop it on their own.",
+            "prompt": "The child doesn't release the block then gently loosen the fingers to help them drop it on their own.",
+            "procedure": "The child should be in a lying position on their back on the table, with the tablet facing the child closely. Place a rattling block in the child's hand and observe how long it takes for the child to release the rattle after 6 seconds. The child should release the block within 6 -10 seconds.",
             "helpers": ["Completed Task", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -438,10 +475,11 @@
         
         {
             "id" : "38",
-            "prompt" : "The child should be in a lying position on their back on the table, with the tablet facing the child closely. Place a rattling block in the child's hand and observe how longer it takes for the child to release the rattle after 6 seconds. After the setup, the child should be able to grab the rattling block and hold on to it for 30 seconds.",
+            "question" : "Holding Rattling Block- 30 sec (Lying position on back, rattling block, holds the block for at least 30 seconds).",
             "category" : "Grasping",
             "subCategory" : "Grabbing",
-            "hint": "To get the child interested, dangle the block over and then gently press the block into their hands.",
+            "prompt": "To get the child interested, dangle the block over and then gently press the block into their hands.",
+            "procedure": "The child should be in a lying position on their back on the table, with the tablet facing the child closely. Place a rattling block in the child's hand and observe how longer it takes for the child to release the rattle after 6 seconds. After the setup, the child should be able to grab the rattling block and hold on to it for 30 seconds.",
             "helpers": ["Grabbed the rattle", "Did not grab the rattle"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -450,10 +488,11 @@
         
         {
             "id" : "39",
-            "prompt" : "The child should lie on their back on a table with the tablet facing the child closely. Shake a rattling block over them and place it in their hand. Instruct the child to shake the rattle shake the block and press the button on the block to make a rattle sound) The child should be able to twist their wrist and move the rattling block at least 10 degrees.",
+            "question" : "Shake Rattling Block- 10 deg (Lying position on back, rattling block, attempts to shake block by turning wrist 10 degrees).",
             "category" : "Grasping",
             "subCategory" : "Shaking",
-            "hint": "If the child does not respond, then gently move th child's wrist to encourage them to shake",
+            "prompt": "If the child does not respond, then gently move th child's wrist to encourage them to shake",
+            "procedure": " The child should lie on their back on a table with the tablet facing the child closely. Shake a rattling block over them and place it in their hand. Instruct the child to shake the rattle shake the block and press the button on the block to make a rattle sound) The child should be able to twist their wrist and move the rattling block at least 10 degrees.",
             "helpers": ["Shook rattle", "Did not shake rattle"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -461,10 +500,11 @@
         },
         {
             "id" : "40",
-            "prompt" : "The child should by lying face down with outstretched arms, while the tablet is facing both of you. Have the child focus on the block by placing the string attached within reach of the child. Then instruct the child to grab the toy block. After the intial setup, the child should be able to take hold of the string attached to the block and pull it, acquiring the toy.",
+            "question" : "Pulling String (Lying position on stomach, string atteched to a block, grasps string and pulls the block)..",
             "category" : "Grasping",
             "subCategory" : "Pulling",
-            "hint": "If the child does not reach for the string, then swing the toy directly towards the child's hands to entice them.",
+            "prompt": "If the child does not reach for the string, then swing the toy directly towards the child's hands to entice them.",
+            "procedure": "The child should by lying face down with outstretched arms, while the tablet is facing both of you. Have the child focus on the block by placing the string attached within reach of the child. Then instruct the child to grab the toy block. After the intial setup, the child should be able to take hold of the string attached to the block and pull it, acquiring the toy.",
             "helpers": ["Grabbed toy", "Did not grab toy"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -473,10 +513,11 @@
         
         {
             "id" : "41",
-            "prompt" : "Have the child sit on your lap while facing the tablet on the table. Get the child's attention by shaking the block in front of them. Instruct the child to shake the block. Child should shake the block back & forth",
+            "question" : "Shaking Block (sitting on specialist's lap facing tablet, rattling block, grabbing toy block and shaking it back & forth).",
             "category" : "Grasping",
             "subCategory" : "Shaking",
-            "hint": "If the child does not respond to verbal instructions , gently shake the child's wrist to imitate shaking it.",
+            "prompt": "If the child does not respond to verbal instructions , gently shake the child's wrist to imitate shaking it.",
+            "procedure": "Have the child sit on your lap while facing the tablet on the table. Get the child's attention by shaking the block in front of them. Instruct the child to shake the block. Child should shake the block back & forth",
             "helpers": ["Shakes Block", "Does not shake the block"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -485,10 +526,11 @@
         
         {
             "id" : "42",
-            "prompt" : "The child should be in a sitting position on your lap while facing the table, with the tablet facing both of you. Take a blank piece of paper and cut it in half. Demonstrate crumpling a half-piece of paper with one hand. Place the other half of printer paper within 2 inches of the child's hand. Instruct the child to grab the other piece and crumple it the same way. Have the crumpled paper in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
+            "question" : "Manipulating Paper (sitting on specialist's lap facing tablet, half piece of paper, crumpling paper with one hand).",
             "category" : "Grasping",
             "subCategory" : "Grabbing",
-            "hint": "If the child does not crumple the paper, gesture to them the paper, if still not responding gently wrap your hands around their fingers to crumble the paper.",
+            "prompt": "If the child does not crumple the paper, gesture to them the paper, if still not responding gently wrap your hands around their fingers to crumble the paper.",
+            "procedure": "The child should be in a sitting position on your lap while facing the table, with the tablet facing both of you. Take a blank piece of  paper and cut it in half. Demonstrate crumpling a half-piece of paper with one hand. Place the other half of printer paper within 2 inches of the child's hand. Instruct the child to grab the other piece and crumple it the same way. Have the crumpled paper  in full view of the tablet's main camera and use the camera button on the touch screen to record the image.  ",
             "helpers": ["Fully crumpled paper", "Did not crumple"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -497,10 +539,11 @@
         
         {
             "id" : "43",
-            "prompt" : "Place 3 small blocks in front of the child sitting in your lap. Have them grab all 3 blocks while facing the tablet with a sweeping motion. the child should be able to use the pads of their thumbs and index fingers to grip the blocks while simultaneously using a clapping motion in order to grasp all of the blocks at once. Make sure that their arms or hands do not touch the table.",
+            "question" : "Grasping Small Blocks- clapping manner (sitting on specialist's lap facing tablet, small blocks, grabbing 3 blocks with a clapping movement).",
             "category" : "Grasping",
             "subCategory" : "Grabbing",
-            "hint": "If no intial attempt to reach for the small blocks, then gently pull the child's hands towards the blocks to initiate, still no responds then gently grab both hands to demonstrate the clapping motion, guide the child to use their thumbs and index finger to grip the the blocks.",
+            "prompt": "If no intial attempt to reach for the small blocks, then gently pull the child's hands towards the blocks to initiate, still no responds then gently grab both hands to demonstrate the clapping motion, guide the child to use their thumbs and index finger to grip the the blocks.",
+            "procedure": "Place 3 small blocks in front of the child sitting in your lap. Have them grab all 3 blocks while facing the tablet with a sweeping motion. the child should be able to use the pads of their thumbs and index fingers to grip the blocks while simultaneously using a clapping motion in order to grasp all of the blocks at once. Make sure that their arms or hands do not touch the table.",
             "helpers": ["Grabbed Blocks", "Did not grab any"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -509,10 +552,11 @@
         
         {
             "id" : "44",
-            "prompt" : "The child should be in a sitting position on your lap while facing the table, with the tablet facing both of you. Place a toy block on the table 2 inches away from the child's hand. Instruct the child to grab the toy block. Specifically, take notice on how the child grabs the block. The child should be able to pick up the toy block using a pincer like grip, without their palm touching the block.",
+            "question" : "Grasping Cube with fingers- 2 In away (sitting on specialist's lap facing tablet, cube, picking up cube using pincer grip).",
             "category" : "Grasping",
             "subCategory" : "Grabbing",
-            "hint": "If no intial attempt to pick up the toy block, then gently pull the child's hands towards the block to further guide them into reaching for the toy block. If child doesn't pick up the block, try gently wrapping the child's fingers around the toy block.",
+            "prompt": "If no intial attempt to pick up the toy block, then gently pull the child's hands towards the block to further guide them into reaching for the toy block. If child doesn't pick up the block, try gently wrapping the child's fingers around the toy block.",
+            "procedure": "The child should be in a sitting position on your lap while facing the table, with  the tablet facing both of you. Place a toy block on the table 2 inches away from the child's hand. Instruct the child to grab the toy block. Specifically, take notice on how the child grabs the block. The child should be able to pick up the toy block using a pincer like grip, without their palm touching the block.",
             "helpers": ["Grabbed with pincer grip", "Did not grab cube at all"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -521,10 +565,11 @@
         
         {
             "id" : "45",
-            "prompt" : "The child should be in a sitting position on your lap facing the table, with the tablet facing both of you. Place a blank piece of paper and a marker pen on the table within 2 inches of the child's hand. Instruct the child to use the marker to make a small circle or oval on the piece of paper without lifting the marker from the paper. Specifically, take notice on how the child grasps the marker. The child should hold the marker between their thumb and index finger with the rest of their fingers curled against the palm. Have the paper and marker in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
+            "question" : "Grasping Marker- Draw a oval/circle (sitting on specialist's lap facing tablet, marker and paper, draws a circle or oval).",
             "category" : "Grasping",
             "subCategory" : "Grabbing",
-            "hint": "If no intial attempt to grab the marker, then gently pull the child's hand and push their fingers around the marker to guide them into grasping the marker.",
+            "prompt": "If no intial attempt to grab the marker, then gently pull the child's hand and push their fingers around the marker to guide them into grasping the marker.",
+            "procedure": "The child should be in a sitting position on your lap facing the table, with the tablet facing both of you. Place a blank piece of paper and a marker pen on the table within 2 inches of the child's hand. Instruct the child to use the marker to make a small circle or oval on the piece of paper without lifting the marker from the paper. Specifically, take notice on how the child grasps the marker. The child should hold the marker between their thumb and index finger with the rest of their fingers curled against the palm. Have the paper and marker in full view of the tablet's main camera and use the camera button on the touch screen to record the image. ",
             "helpers": ["Picked up marker and drew shape", "Did not respond"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -533,10 +578,11 @@
         
         {
             "id" : "46",
-            "prompt" : "Have the child sit with you at a table with the tablet. Place a fastened button the table and demonstrate unbuttoning. Point to the unfastented button and tell the child to button and unbutton as quickly as possible.",
+            "question" : "Unbuttoning/Buttoning- 30 sec (sitting with specialist facing the tablet, buttons, unbutton and fasten the buttons within 30 seconds).",
             "category" : "Grasping",
             "subCategory" : "Buttoning",
-            "hint": "If child doesn't attempt to unbutton the button strip then move the buttons closer to the child. Demonstrate unbuttoning and buttoning again if needed. Still no responds then gently take hold of the child's fingers and move them to fasten a button, guide them to rebutton the rest of the buttons.",
+            "prompt": "If child doesn't attempt to unbutton the button strip then move the buttons closer to the child. Demonstrate unbuttoning and buttoning again if needed. Still no responds then gently take hold of the child's fingers and move them to fasten a button, guide them to rebutton the rest of the buttons.",
+            "procedure": "Have the child sit with you at a table with the tablet. Place a fastened button the table and demonstrate unbuttoning. Point to the unfastented button and tell the child to button and unbutton as quickly as possible.",
             "helpers": ["Completed Task", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -545,10 +591,11 @@
         
         {
             "id" : "47",
-            "prompt" : "Have the child sit on your lap while facing the tablet on the table. Place a piece of paper and a marker within 2 inches of the child's hand. Instruct the child to use the marker to make marks on the paper. Take note of how the child grab's the marker, should be with the pads of their thumb and index finger. Have the paper and marker in full view of the main camera on the tablet and record the image using the camera button on the touch screen.",
+            "question" : "Using marker (sitting on specialist's lap facing tablet, grabs the marker and draws marks on paper).",
             "category" : "Grasping",
             "subCategory" : "Grasping",
-            "hint": "If no intial attempt then gesture towards the marker. If still no responds then gently pull the child's hand and push their fingers around the marker to guide them into grasping the marker.",
+            "prompt": "If no intial attempt then gesture towards the marker. If still no responds then gently pull the child's hand and push their fingers around the marker to guide them into grasping the marker.",
+            "procedure": "Have the child sit on your lap while facing the tablet on the table. Place a piece of paper and a marker within 2 inches of the child's hand. Instruct the child to use the marker to make marks on the paper. Take note of how the child grab's the marker, should be with the pads of their thumb and index finger. Have the paper and marker in full view of the main camera on the tablet and record the image using the camera button on the touch screen.",
             "helpers": ["Grabbed marker and made mark on paper", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -557,10 +604,11 @@
         
         {
             "id" : "48",
-            "prompt" : "The child should be in a sitting position on your lap while facing the table, with the tablet facing both of you. Demonstrate touching each of your fingers to your thumb. Start every demonstration with your index finger and end the pinky finger. Instruct the child to as fast as possible repeat your demonstration. Child should be able to complete the task in under 10 seconds.",
+            "question" : "Touching fingers to thumb (sitting on lap and facing the tablet, touching each finger to their thumb within 10 seconds).",
             "category" : "Grasping",
             "subCategory" : "Touching",
-            "hint": "If no reaction occurs after demonstration, gently guide the child's fingers through the demonstration and complete the task with them in a 'monkey see, monkey do' manner",
+            "prompt": "If no reaction occurs after demonstration, gently guide the child's fingers through the demonstration and complete the task with them in a 'monkey see, monkey do' manner",
+            "procedure": "The child should be in a sitting position on your lap  while facing the table, with the tablet facing both of you. Demonstrate touching each of your fingers to your thumb.  Start every demonstration with your index finger and end the pinky finger. Instruct the child to as fast as possible repeat your demonstration. Child should be able to complete the task in under 10 seconds",
             "helpers": ["Clapped by themself", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -569,10 +617,11 @@
         
         {
             "id" : "49",
-            "prompt" : "The child should be in a lying position on their back with their feet facing you, while the tablet is facing both of you. Shake a block while it's making the rattle sound about a foot above the child face's midline. Slowly draw a 90 degree arc towards the surface the child is lying on. Repeat this action towards the child's opposite side. The child should make an effort to track the block's movement while keeping their body at midline.",
+            "question" : "Tracking Rattle Block (lying on back in view of tablet, feet facing specialist, rattle block, tracks block up to 90 degrees on either side).",
             "category" : "Grasping",
             "subCategory" : "Touching",
-            "hint": "If no intial reaction, gently move the block closer to the child face to grab their attention. Shake the block gently if the child continues to show no reaction.",
+            "prompt": "If no intial reaction, gently move the block closer to the child face to grab their attention. Shake the block gently if the child continues to show no reaction.",
+            "procedure": "The child should be in a lying position on their back with their feet facing you, while the tablet  is facing both of you. Shake a block while  it's making the rattle sound about a foot above the child face's midline.  Slowly draw a 90 degree arc towards the surface the child is lying on. Repeat this action towards the child's opposite side. The child should make an effort to track the block's movement while keeping their body at midline.",
             "helpers": ["Tracked full 90 degrees", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -581,10 +630,11 @@
         
         {
             "id" : "50",
-            "prompt" : "The child should be in a sitting position on your lap while facing away from table, with the tablet facing both of you. Get the child's attention as you place your hand flat on the table. Then use an upward motion to gently move the child's hand and brush it against the edge of the table.",
+            "question" : "Placing Hand (sitting on specialist's lap perpendicular to tablet view, places their hand flat on the table next to them).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Tracking",
-            "hint": "If child doesn't open their hand when brushing the table's edge, then gently open their hand and place it on the table, before repeating the procedure to allow the child to do it themselves.",
+            "prompt": "If child doesn't open their hand when brushing the table's edge, then gently open their hand and place it on the table, before repeating the procedure to allow the child to do it themselves.",
+            "procedure": "The child should be in a sitting position on your lap while facing away from table, with the tablet facing both of you. Get the child's attention as you place your hand flat on the table. Then use an upward motion to gently move the child's hand and brush it against the edge of the table. ",
             "helpers": ["Placed hand on Table", "Did not place hand on table"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -592,10 +642,11 @@
         },
         {
             "id" : "51",
-            "prompt" : "The child should be in a sitting position on your lap while facing the table, while your side is aligned to the table with the tablet facing both you of you. Instruct the child to watch the rubber ball, then take a rubber ball and roll it of the child, from the left side of the table to the right side.",
+            "question" : "Tracking Ball-right to left (sitting on specialist's lap facing tablet, rubber ball, look at ball rolling across table).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Tracking",
-            "hint": "If not intitial reaction, move the ball close to the child while making fun sounds to draw their attention toward the ball.",
+            "prompt": "If not intitial reaction, move the ball close to the child while making fun sounds to draw their attention toward the ball.",
+            "procedure": "The child should be in a sitting position on your lap while facing the table, while your side is aligned to the table with the tablet facing both you of you. Instruct the child to watch the rubber ball, then take a rubber ball and roll it of the child, from the left side of the table to the right side.",
             "helpers": ["Followed ball with eyes", "Lost track"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -604,10 +655,11 @@
         
         {
             "id" : "52",
-            "prompt" : "The child should be in a lying position on their back, with the tablet facing both of you. Have a block about a foot above the child's chest and press the button to make a rattling noise. Instruct child to grab the rattle.",
+            "question" : "Extending Arms (lying on back in view of tablet, feet facing specialist, rattling block, extending arms upward to grab rattling block).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Tracking",
-            "hint": "If child doesn't react to your actions and instructions, press the button again to grab the child attention. Move the block close to the child inch by inch if there continues to be no reaction.",
+            "prompt": "If child doesn't react to your actions and instructions, press the button again to grab the child attention. Move the block close to the child inch by inch if there continues to be no reaction.",
+            "procedure": "The child should be in a lying position on their back, with  the tablet facing both  of you. Have a block about a foot above the child's chest and press the button to make a rattling noise. Instruct child to grab the rattle.",
             "helpers": ["Grabbed Rattle", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -616,10 +668,11 @@
         
         {
             "id" : "53",
-            "prompt" : "The child should be in a lying position on their back, with the tablet facing both of you. Gently hold the child's forearms between their wrists and elbows before bringing the child's fingers together and releasing their arms. After the performing the movements with the child, they should be able to mutually touch their fingers for around 4 seconds without assitance.",
+            "question" : "Fingering Hands ( Lying on their back while facing the tablet, rises their arms upward to evetually touch hands).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Touching",
-            "hint": "If child doesn't react to your bringing their arms together and lets go, then repeat your actions again until their fingers touch.",
+            "prompt": "If child doesn't react to your bringing their arms together and lets go, then repeat your actions again until their fingers touch.",
+            "procedure": "The child should be in a lying position on their back, with  the tablet facing both  of you. Gently hold the child's forearms between their wrists and elbows before bringing the child's fingers together and releasing their arms. After the performing the movements with the child, they should be able to mutually touch their fingers for around 4 seconds without assitance.",
             "helpers": ["Tapped finger for full duration", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -628,10 +681,11 @@
         
         {
             "id" : "54",
-            "prompt" : "The child should be in a lying position on their back, with the tablet facing both of you. Gently hold the child's forearms between their wrists and elbows before bringing the child's fingers together and releasing their arms. After the performing the movements with the child, they should be able to mutually touch their fingers for around 4 seconds without assitance.",
+            "question" : "Rattling Block (Sitting on the specialist's lap, facing tablet, grabs onto the string and pull the block toward them).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Touching",
-            "hint": "If child doesn't react to your bringing their arms together and lets go, then repeat your actions again until their fingers touch.",
+            "prompt": "If child doesn't react to your bringing their arms together and lets go, then repeat your actions again until their fingers touch.",
+            "procedure": "The child should be in safe sitting position on your lap or in a chair  facing a table, with the tablet facing both of you. Attract the child's attention by holding a large cube attached to a string, but only the string should be the the child's line of sight. Instrunct the child to pull the toy block toward them. ",
             "helpers": ["Tapped finger for full duration", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -640,10 +694,11 @@
         
         {
             "id" : "55",
-            "prompt" : "The child should be in safe sitting position on your lap or in a chair facing a table, with the tablet facing both of you. Attract the child's attention by holding a large cube attached to a string, but only the string should be the the child's line of sight. Instrunct the child to pull the toy block toward them.",
+            "question" : "Releasing Cube (Sitting on the specialist's lap, facing tablet, releases the toy block into your hand below).",
             "category" : "Visual Motor Integration",
             "subCategory" : "String Manipulation",
-            "hint": "If child doesn't react to the toy on the string, then move the string closer to the child until it's easily within their grasp and repeat your instructions. To grab the child play a sound by pressing a button on the cube.",
+            "prompt": "If child doesn't react to the toy on the string, then move the string closer to the child until it's easily within their grasp and repeat your instructions. To grab the child play a sound by pressing a button on the cube.",
+            "procedure": "The child should be in safe sitting position on your lap or in a chair  facing a table, with the tablet facing both of you. Place a toy block in the child's hand before moving your hand about half a foot below and  their hand. Intruct them to drop the toy block into your hand.",
             "helpers": ["Grabbed block properly", "Did not grab block at all"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -652,10 +707,11 @@
         
         {
             "id" : "56",
-            "prompt" : "The child should be in safe sitting position on your lap or in a chair facing a table, with the tablet facing both of you. Place a toy block in the child's hand before moving your hand about half a foot below and their hand. Intruct them to drop the toy block into your hand.",
+            "question" : "Removing Socks (siting position on the floor in the view of tablet, removes both of their socks.",
             "category" : "Visual Motor Integration",
             "subCategory" : "Cube Manipulation",
-            "hint": "If there is no intial response then gently take the child's hand and directly move your hand underneath it to prompt them. Repeat until there is a response.",
+            "prompt": "If there is no intial response then gently take the child's hand and directly move your hand underneath it to question them. Repeat until there is a response.",
+            "procedure": "The child should be in safe sitting position on the floor, with the tablet facing both of you. Remove the child's shoes and instruct  them to take off their socks. Child should use there fingers to pull there socks off starting from the heel and moving forward to the front of the foot.",
             "helpers": ["Dropped block immediately", "Reluctant to drop block"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -664,10 +720,11 @@
         
         {
             "id" : "57",
-            "prompt" : "The child should be in safe sitting position on the floor, with the tablet facing both of you. Remove the child's shoes and instruct them to take off their socks. Child should use there fingers to pull there socks off starting from the heel and moving forward to the front of the foot.",
+            "question" : "Placing Cubes (Sitting on a chair in view of the tablet, places all 7 toy blocks into the cup).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Removing",
-            "hint": "Gently pull at their socks and repeat your instructions to the child. If still no reaction then gently guide the child's hand towards the heal end of sock.",
+            "prompt": "Gently pull at their socks and repeat your instructions to the child. If still no reaction then gently guide the child's hand towards the heal end of sock.",
+            "procedure": "The child should be in safe sitting position on your lap or in a chair facing a table, with the tablet facing both of you. Place 7 toy blocks and a paper/plastic cup on the table in front of the child. Instruct the child to place all 7 toy blocks in the cup.",
             "helpers": ["Took off both socks", "Could not take socks off"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -676,10 +733,11 @@
         
         {
             "id" : "58",
-            "prompt" : "The child should be in safe sitting position on your lap or in a chair facing a table, with the tablet facing both of you. Place 7 toy blocks and a paper/plastic cup on the table in front of the child. Instruct the child to place all 7 toy blocks in the cup.",
+            "question" : "Turning Pages (Sitting on a chair in view of the tablet, grasps the front cover and opens the book).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Cube Manipulation",
-            "hint": "If the child doesn't react, slight move the blocks toward the child's hand to guide them. If still no reaction, place a cube in the cup a demonstration. Still no reaction then gently wrap your hands around the child's hand to grab all 7 toy blocks and placing them into the cup.",
+            "prompt": "If the child doesn't react, slight move the blocks toward the child's hand to guide them. If still no reaction, place a cube in the cup a demonstration. Still no reaction then gently wrap your hands around the child's hand to grab all 7 toy blocks and placing them into the cup.",
+            "procedure": "The child should be in safe sitting position on your lap or in a chair facing a table, with the tablet facing both of you. Place a book that has a thick cover  in front of the child and tell them to open the book. Have the  book in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
             "helpers": ["Took off both socks", "Could not take socks off"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -688,10 +746,11 @@
         
         {
             "id" : "59",
-            "prompt" : "The child should be in safe sitting position on your lap or in a chair facing a table, with the tablet facing both of you. Place a book that has a thick cover in front of the child and tell them to open the book. Have the book in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
+            "question" : "Stirring Spoon (Sitting on a chair in view of the tablet, picks up the spoon and stirs around the inside of the cup).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Cube Manipulation",
-            "hint": "If the child doesn't react, slight move the book toward the child's hand to guide them. Open and close the book a demonstration to the child.",
+            "prompt": "If the child doesn't react, slight move the book toward the child's hand to guide them. Open and close the book a demonstration to the child.",
+            "procedure": "The child should be in safe sitting position on your lap or in a chair  facing a table, with the tablet facing both of you. Place a spoon in a paper/plastic cup and demonstrate stirring the spoon in the cup. Then, place the spoon next to the cup in front the child and instruct them to stir with the spoon in the same manner.",
             "helpers": ["Opened cover fully", "Did not peek under the cover"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -700,10 +759,11 @@
         
         {
             "id" : "60",
-            "prompt" : "The child should be in safe sitting position on your lap or in a chair facing a table, with the tablet facing both of you. Place a spoon in a paper/plastic cup and demonstrate stirring the spoon in the cup. Then, place the spoon next to the cup in front the child and instruct them to stir with the spoon in the same manner.",
+            "question" : "Removing small cube (Sitting on a chair in view of the tablet, flips the kettle over and dumps the small cube onto the table).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Utensil Manipulation",
-            "hint": "If no initial reaction then move the cup and spoon closer to the childs hand to guide them. Still no response then gently wrap their fingers around the spoon and guide them in the stirring motion.",
+            "prompt": "If no initial reaction then move the cup and spoon closer to the childs hand to guide them. Still no response then gently wrap their fingers around the spoon and guide them in the stirring motion.",
+            "procedure": "The child should be in safe sitting position on your lap or in a chair  facing a table, with the tablet facing both of you. Give the child an uncapped kettle  that contains a small cube  inside it. Instruct the child to remove the small cube from the opened kettle.",
             "helpers": ["Stirred the cup", "Did not stir"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -711,10 +771,11 @@
         },
         {
             "id" : "61",
-            "prompt" : "The child should be in safe sitting position on your lap or in a chair facing a table, with the tablet facing both of you. Give the child an uncapped kettle that contains a small cube inside it. Instruct the child to remove the small cube from the opened kettle.",
+            "question" : "Tapping Spoon (Sitting on a chair in view of the tablet, spoon and cup, holds and taps a spoon on the side of a cup).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Cube Manipulation",
-            "hint": "If no initial reaction then move the kettle containg the small cube closer to the childs. Still no reaction, then guide the child's hand to grap the kettle and flip it over.",
+            "prompt": "If no initial reaction then move the kettle containg the small cube closer to the childs. Still no reaction, then guide the child's hand to grap the kettle and flip it over.",
+            "procedure": "The child should be in safe sitting position on your lap or in a chair  facing a table, with the tablet facing both of you. Demonstrate horizontally tapping the side of a cup with a spoon before placing the spoon in front of the child. Instruct the child to tap the cup using the spoon in the previous demonstrated manner.",
             "helpers": ["Took out the cube", "Did not take cube out"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -723,10 +784,11 @@
         
         {
             "id" : "62",
-            "prompt" : "The child should be in safe sitting position on your lap or in a chair facing a table, with the tablet facing both of you. Demonstrate horizontally tapping the side of a cup with a spoon before placing the spoon in front of the child. Instruct the child to tap the cup using the spoon in the previous demonstrated manner.",
+            "question" : "Scribbling  (Sitting on a chair in view of the tablet, paper and marker, scribbles at least one 1 inch long line).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Utensil Manipulation",
-            "hint": "If no inital reaction then move the spoon closer to the childs hand. Repeat the demonstration again if still no reaction then guide the child's hand towards the spoon.",
+            "prompt": "If no inital reaction then move the spoon closer to the childs hand. Repeat the demonstration again if still no reaction then guide the child's hand towards the spoon.",
+            "procedure": "The child should be in safe sitting position on your lap or in a chair facing a table, with the tablet facing both of you. Draw 2 horizontal lines approximantly  4 inches long on a piece of paper with a marker. Give the child their own marker and piece of paper and Instruct them to draw similiar lines. Have the  paper in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
             "helpers": ["Tapped spoon multiple times", "Did not tap spoon"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -735,10 +797,11 @@
         
         {
             "id" : "63",
-            "prompt" : "The child should be in safe sitting position on your lap or in a chair facing a table, with the tablet facing both of you. Draw 2 horizontal lines approximantly 4 inches long on a piece of paper with a marker. Give the child their own marker and piece of paper and Instruct them to draw similiar lines. Have the paper in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
+            "question" : "Inserting Shapes (Sitting on the specialist's lap or chair, facing tablet, shapes, places at least 2 shapes into their appropriate holes).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Drawing",
-            "hint": "If no inital reaction then move the marker closer to the childs hand. Draw another example if needed. Still no reaction then gently guide the child's hand in grabing the marker and directing them to the paper.",
+            "prompt": "If no inital reaction then move the marker closer to the childs hand. Draw another example if needed. Still no reaction then gently guide the child's hand in grabing the marker and directing them to the paper.",
+            "procedure": "The child should be in safe sitting position on your lap or in a chair, facing a table and the tablet. Place a board with differently shaped holes and its corresponding missing shapes on the table in front of the child. Instruct the child to place the shapes into appropriate holes on the board.",
             "helpers": ["Drew successfully", "Did not draw"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -747,10 +810,11 @@
         
         {
             "id" : "64",
-            "prompt" : "The child should be in safe sitting position on your lap or in a chair, facing a table and the tablet. Place a board with differently shaped holes and its corresponding missing shapes on the table in front of the child. Instruct the child to place the shapes into appropriate holes on the board.",
+            "question" : "Turning Pages (Sitting on a chair in view of the tablet, book, opens the cover of the book and turns at least two pages).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Inserting",
-            "hint": "If no inital reaction then move the shapes closer to the childs hand. Place a shape in the board as an example. Still no reaction then gently grab the child's hand to wrap it around a shape and direct it to the appropriate hole.",
+            "prompt": "If no inital reaction then move the shapes closer to the childs hand. Place a shape in the board as an example. Still no reaction then gently grab the child's hand to wrap it around a shape and direct it to the appropriate hole.",
+            "procedure": "The child should be in safe sitting position on your lap or in a chair facing a table, with the tablet facing both of you. Place a thick covered  book in front of the child and instruct them to explore the book. Have the book in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
             "helpers": ["Put both shapes in the correct holes", "Did not put any shapes in"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -759,10 +823,11 @@
         
         {
             "id" : "65",
-            "prompt" : "The child should be in safe sitting position on your lap or in a chair facing a table, with the tablet facing both of you. Place a thick covered book in front of the child and instruct them to explore the book. Have the book in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
+            "question" : "Imitating Vertical Strokes (Sitting on a chair in view of the tablet, paper and marker, draw at least one  1 inch long line).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Page Manipulation",
-            "hint": "If the child doesn't react, slightly move the book toward the child's hand to guide them. Open and close the book as an example for the child. Still no reaction then gently guide the child's hand to the cover of the book to open it.",
+            "prompt": "If the child doesn't react, slightly move the book toward the child's hand to guide them. Open and close the book as an example for the child. Still no reaction then gently guide the child's hand to the cover of the book to open it.",
+            "procedure": "The child should be in a sitting position facing a table, with the tablet facing both of you. Draw 2 vertical lines about 4 inches long within 30 degrees on a piece of paper with a marker. Give the child their own marker and piece of paper and tell the child to repear what they observed. Have the  paper in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
             "helpers": ["Turned more than two pages", "Did not open book"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -771,10 +836,11 @@
         
         {
             "id" : "66",
-            "prompt" : "The child should be in a sitting position facing a table, with the tablet facing both of you. Draw 2 vertical lines about 4 inches long within 30 degrees on a piece of paper with a marker. Give the child their own marker and piece of paper and tell the child to repear what they observed. Have the paper in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
+            "question" : "Removing Top (Sitting on a chair in view of the tablet, cube and box, remove the lid and drops the small cube onto the table).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Drawing",
-            "hint": "If no inital reaction then move the marker closer to the childs hand. Draw another example for the child. If no reaction continues then gently wrap the child's hand around the mark and direct them to the paper.",
+            "prompt": "If no inital reaction then move the marker closer to the childs hand. Draw another example for the child. If no reaction continues then gently wrap the child's hand around the mark and direct them to the paper.",
+            "procedure": "The child should be in a sitting position facing a table, with the tablet facing both of you. Place a small cube into the box and put the cap on before giving it to the child. Tell the child to take the small block out of  the box. Make sure the child removes the lid before turning the box over.",
             "helpers": ["Drew two 4 inch lines", "Did not draw"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -783,10 +849,11 @@
         
         {
             "id" : "67",
-            "prompt" : "The child should be in a sitting position facing a table, with the tablet facing both of you. Place a small cube into the box and put the cap on before giving it to the child. Tell the child to take the small block out of the box. Make sure the child removes the lid before turning the box over.",
+            "question" : "Snipping with Scissors (Sitting on a chair in view of the tablet, paper and Scissors, cuts a piece of paper into two pieces).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Pellet Manipulation",
-            "hint": "If no intial reaction then move the box containg the small cube closer to the childs hand. Turn over the box to dump the small cubes on the table as a demonstration. Still no reaction then gently guide the child's hand towards the lid of the box.",
+            "prompt": "If no intial reaction then move the box containg the small cube closer to the childs hand. Turn over the box to dump the small cubes on the table as a demonstration. Still no reaction then gently guide the child's hand towards the lid of the box.",
+            "procedure": "The child should be in a sitting position facing a table, with the tablet facing both of you. Demonstrate cutting a piece of paper with scissors and cut it into 2 pieces. Give a piece of paper and the pair of scissors to the child and instruct them to cut the paper as demonstrated. Have the adult hold 2 the larger piece of paper in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
             "helpers": ["took the cup out of the box by taking off the cap", "Did not take cup out"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -795,10 +862,11 @@
         
         {
             "id" : "68",
-            "prompt" : "TThe child should be in a sitting position facing a table, with the tablet facing both of you. Demonstrate cutting a piece of paper with scissors and cut it into 2 pieces. Give a piece of paper and the pair of scissors to the child and instruct them to cut the paper as demonstrated. Have the adult hold 2 the larger piece of paper in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
+            "question" : "Imitating Consecutive Diagonal Strokes (Sitting on a chair in view of the tablet, marker and paper, replicate drawing 2 1-inch long diagional lines forming an arrowhead).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Paper Manipulation",
-            "hint": "If no inital reaction then move the scissors closer to the childs hand. Cut another example for the child to see. If there is still no reaction then gently guide the child's hand to grab the scissors and direct them to the paper.",
+            "prompt": "If no inital reaction then move the scissors closer to the childs hand. Cut another example for the child to see. If there is still no reaction then gently guide the child's hand to grab the scissors and direct them to the paper.",
+            "procedure": "The child should be in a sitting position facing a table, with the tablet facing both of you. Draw 2 diagonal lines approx. 1 inches long  within 30 degress on a piece of paper with a marker/pen without lifting the pen from the paper. The lines should form an arrow head and should be done 2 times.Give the child their own marker/pen and piece of paper. Instruct the child to draw the same lines on their own. Have the  paper in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
             "helpers": ["Responded to instructions", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -807,10 +875,11 @@
         
         {
             "id" : "69",
-            "prompt" : "The child should be in a sitting position facing a table, with the tablet facing both of you. Draw 2 diagonal lines approx. 1 inches long within 30 degress on a piece of paper with a marker/pen without lifting the pen from the paper. The lines should form an arrow head and should be done 2 times.Give the child their own marker/pen and piece of paper. Instruct the child to draw the same lines on their own. Have the paper in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
+            "question" : "Copying Circle - visual prompt  (Sitting on a chair in view of the tablet, picture and marker, replicates drawing a circle).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Paper Manipulation",
-            "hint": "If no inital reaction then move the marker closer to the childs hand. Draw another example if the child continues to not react. Lastly still no reaction then gently wrap the childs hand around the marker/pencil and direct them to draw the lines.",
+            "prompt": "If no inital reaction then move the marker closer to the childs hand. Draw another example if the child continues to not react. Lastly still no reaction then gently wrap the childs hand around the marker/pencil and direct them to draw the lines.",
+            "procedure": "The child should be in a sitting position facing a table, with the tablet facing both of you. Place a piece of paper, a marker, and a picture of a circle in front of the child and tell them to draw a circle like the one in the picture. The circle's ends must connect within 1 in. Have the  paper with the drawn cirlce  in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
             "helpers": ["Cut paper correctly", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -819,10 +888,11 @@
         
         {
             "id" : "70",
-            "prompt" : "The child should be in a sitting position facing a table, with the tablet facing both of you. Place a piece of paper, a marker, and a picture of a circle in front of the child and tell them to draw a circle like the one in the picture. The circle's ends must connect within 1 in. Have the paper with the drawn cirlce in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
+            "question" : "Lacing String (Sitting on a chair in view of the tablet, string and lacing strip, laces a string through a least 3 holes using the given pattern).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Drawing",
-            "hint": "If no initial reaction then move the marker closer to the childs hand to prompt them. Draw another example if the child continues to not react. Still no reaction the gently guide the child's hand to the paper.",
+            "prompt": "If no initial reaction then move the marker closer to the childs hand to question them. Draw another example if the child continues to not react. Still no reaction the gently guide the child's hand to the paper.",
+            "procedure": "The child should be in a sitting position facing a table, with the tablet facing both of you. Demonstrate stitching by threading a string down the first hole, up the second hole, and down the third hole of a lacing strip. Show the stitched lacing strip to the child before removing the string from the lacing strip. Give both to the child and tell them to repeat you demonstration.",
             "helpers": ["Drew correctly", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -831,10 +901,11 @@
         
         {
             "id" : "71",
-            "prompt" : "The child should be in a sitting position facing a table, with the tablet facing both of you. Demonstrate stitching by threading a string down the first hole, up the second hole, and down the third hole of a lacing strip. Show the stitched lacing strip to the child before removing the string from the lacing strip. Give both to the child and tell them to repeat you demonstration.",
+            "question" : "Cutting Line (Sitting on a chair in view of the tablet, paper and scissors, cuts a given line on a piece of paper).",
             "category" : "Visual Motor Integration",
             "subCategory" : "String Manipulation",
-            "hint": "Move the lace close the child hand, and guide them with another lace demonstration. If still no response then gently guide their hands towards the string.",
+            "prompt": "Move the lace close the child hand, and guide them with another lace demonstration. If still no response then gently guide their hands towards the string.",
+            "procedure": "The child should be in a sitting position facing a table, with the tablet facing both of you. Give the child a piece of paper with a line about 6 inches long and a pair of scissors. Tell the child to use the scissors to cut on the line.",
             "helpers": ["Reacted to instructions", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -843,10 +914,11 @@
         
         {
             "id" : "72",
-            "prompt" : "The child should be in a sitting position facing a table, with the tablet facing both of you. Give the child a piece of paper with a line about 6 inches long and a pair of scissors. Tell the child to use the scissors to cut on the line.",
+            "question" : "Copying an Equilateral Triangle - monitor prompt (Sitting on a chair in view of the tablet, paper and marker, replicate drawing 3 side lines with similar lengths).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Cutting",
-            "hint": "Move the scissors closer to the childs hand to prompt them if no initial reaction. Cutt another example if the child continues to not react. Guide the child's hand towards the scissors if needed.",
+            "prompt": "Move the scissors closer to the childs hand to question them if no initial reaction. Cutt another example if the child continues to not react. Guide the child's hand towards the scissors if needed.",
+            "procedure": "The child should be in a sitting position facing a table, with the tablet facing both of you. Place a piece of paper and a marker in front of the child. Have the tablet display an image of a triangle in front of the child and tell them to draw a copy of the illustration. Drawing must be equal lengths within a quarter of in for each lines' ends. Have the drawing in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
             "helpers": ["Cut along the line cleanly", "Cannot cut the line"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -854,10 +926,11 @@
         },
         {
             "id" : "73",
-            "prompt" : "The child should be in a sitting position facing a table, with the tablet facing both of you. Place a piece of paper and a marker in front of the child. Have the tablet display an image of a triangle in front of the child and tell them to draw a copy of the illustration. Drawing must be equal lengths within a quarter of in for each lines' ends. Have the drawing in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
+            "question" : "Dropping Small Blocks - monitor prompts (Sitting on a chair in view of the tablet, blocks and kettle, places 8 small blocks into the kettle).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Drawing",
-            "hint": "Move the marker closer to the childs hand to prompt them if no initial reaction. trace with your finger another example if the child continues to not react. If still not reacting then guide the child's hand towards the paper.",
+            "prompt": "Move the marker closer to the childs hand to question them if no initial reaction. trace with your finger another example if the child continues to not react. If still not reacting then guide the child's hand towards the paper.",
+            "procedure": "The child should be in a sitting position facing a table, with the tablet facing both of you. Put a plastic kettle  and 8 small blocks on the table in front of the child. Instrcut the child  to one by one place the small blocks  into the kettle within 35 seconds of intial start.",
             "helpers": ["Drew with no issues", "Did not draw"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -866,10 +939,11 @@
         
         {
             "id" : "74",
-            "prompt" : "The child should be in a sitting position facing a table, with the tablet facing both of you. Put a plastic kettle and 8 small blocks on the table in front of the child. Instrcut the child to one by one place the small blocks into the kettle within 35 seconds of intial start.",
+            "question" : "Cutting Circle (Sitting on a chair in view of the tablet, paper and scissors, cuts a circle out of paper).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Pellet Manipulation",
-            "hint": "Move the blocks closer to the childs hand to prompt them if no initial reaction. Place a small block into the kettle to further the demonstation and rest the blocks. If still no reaction then guide the child's hand towards the small blocks.",
+            "prompt": "Move the blocks closer to the childs hand to question them if no initial reaction. Place a small block into the kettle to further the demonstation and rest the blocks. If still no reaction then guide the child's hand towards the small blocks.",
+            "procedure": "The child should be in a sitting position facing a table, with the tablet facing both of you. Put a piece of paper with a circle on it and a pair of scissors in front of the child. Trace your finger along the circle on the paper and tell the child to cut out the cirlce along the lines. Child should not deviate greater then 1-inch from the lines. Have cutt shape in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
             "helpers": ["Followed Instructions", "Did not attempt instructions"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -878,10 +952,11 @@
         
         {
             "id" : "75",
-            "prompt" : "The child should be in a sitting position facing a table, with the tablet facing both of you. Put a piece of paper with a circle on it and a pair of scissors in front of the child. Trace your finger along the circle on the paper and tell the child to cut out the cirlce along the lines. Child should not deviate greater then 1-inch from the lines. Have cutt shape in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
+            "question" : "Connecting Dots (sitting at table with specialist, tablet, paper and marker, draws a straight line).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Cutting",
-            "hint": "Move the scissors closer to the childs hand to prompt them if no initial reaction. Cutt another example if the child continues to not react. If still no reaction then guide the child's hand towards the scissors.",
+            "prompt": "Move the scissors closer to the childs hand to question them if no initial reaction. Cutt another example if the child continues to not react. If still no reaction then guide the child's hand towards the scissors.",
+            "procedure": "The child should be in a sitting position facing a table, with the tablet facing both of you. Put a piece of paper with 2 dots on it and a marker/pen in front of the child. Tell the child to use the marker/pen to connect the 2 dots in a straight line. Have drawing  in full view of the tablet's main camera and use the camera button on the touch screen to record the image. Take a picture of the child's product.",
             "helpers": ["Cut a perfect circle", "Did not attempt instructions"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -890,10 +965,11 @@
         
         {
             "id" : "76",
-            "prompt" : "The child should be in a sitting position facing a table, with the tablet facing both of you. Put a piece of paper with 2 dots on it and a marker/pen in front of the child. Tell the child to use the marker/pen to connect the 2 dots in a straight line. Have drawing in full view of the tablet's main camera and use the camera button on the touch screen to record the image. Take a picture of the child's product.",
+            "question" : "Folding Paper-demo(sitting at table with specialist, tablet, paper, folds paper vertically, take picture of child's product).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Drawing",
-            "hint": "Move the marker closer to the childs hand to prompt them if no initial reaction. trace with your finger another example if the child continues to not react. If still not reacting then guide the child's hand towards the marker",
+            "prompt": "Move the marker closer to the childs hand to question them if no initial reaction. trace with your finger another example if the child continues to not react. If still not reacting then guide the child's hand towards the marker",
+            "procedure": "The child should be in a sitting position facing a table, with the tablet facing both of you. Demonstate verticlally folding a piece of paper in half and place it in front of the child. Give the child their own piece of paper and tell them repeat the demonstration. Have the folded paper in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
             "helpers": ["Connected the dots in a straight line", "Did not connect in a straight line"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -902,10 +978,11 @@
         
         {
             "id" : "77",
-            "prompt" : "The child should be in a sitting position facing a table, with the tablet facing both of you. Demonstate verticlally folding a piece of paper in half and place it in front of the child. Give the child their own piece of paper and tell them repeat the demonstration. Have the folded paper in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
+            "question" : "Coloring Between Lines (sitting at table with specialist, tablet, paper and marker, colors between lines, take picture of child's product).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Paper Manipulation",
-            "hint": "Move the paper closer to the childs hand to prompt them if no initial reaction. Fold another piece as another demonstration if the child continues to not react. If still no response then guide the child's hand towards the paper.",
+            "prompt": "Move the paper closer to the childs hand to question them if no initial reaction. Fold another piece as another demonstration if the child continues to not react. If still no response then guide the child's hand towards the paper.",
+            "procedure": "The child should be in a sitting position facing a table, with the tablet facing both of you. Place a piece of paper with multiple parallel lines and a marker/pen in front of the child. Trace your finger between the lines and tell the child to only color between the parallel lines. Have drawing  in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
             "helpers": ["Folded paper without deviaton", "Excessive deviation more than .5 inches"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -914,10 +991,11 @@
         
         {
             "id" : "78",
-            "prompt" : "The child should be in a sitting position facing a table, with the tablet facing both of you. Place a piece of paper with multiple parallel lines and a marker/pen in front of the child. Trace your finger between the lines and tell the child to only color between the parallel lines. Have drawing in full view of the tablet's main camera and use the camera button on the touch screen to record the image.",
+            "question" : "Imitation of Rotating Arms (Standing position in front of tablet, tablet, imitate forward and backward arm circles displayed on screen).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Drawing",
-            "hint": "Move the marker closer to the childs hand to prompt them if no initial reaction. trace with your finger another example if the child continues to not react. If still not reacting then gently guide the child's hand towards the marker.",
+            "prompt": "Move the marker closer to the childs hand to question them if no initial reaction. trace with your finger another example if the child continues to not react. If still not reacting then gently guide the child's hand towards the marker.",
+            "procedure": "Child should be standing upright facing the tablet in an area with no obstructions. Ask the child to pay attention to the tablet, and imitate the movements he sees. Two stretches will be shown for about 20 seconds each, the first being a person doing arm circles (drawing small circles in the air with arms and hands). The second will be a person doing backstroke arm motions (pulling arm backwards in a continuous circle on each arm). Child should be able to seamlessly perform both movements.",
             "helpers": ["Colored between the lines", "Did not color between the lines"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -926,10 +1004,11 @@
         
         {
             "id" : "79",
-            "prompt" : "Child should be standing upright facing the tablet in an area with no obstructions. Ask the child to pay attention to the tablet, and imitate the movements he sees. Two stretches will be shown for about 20 seconds each, the first being a person doing arm circles (drawing small circles in the air with arms and hands). The second will be a person doing backstroke arm motions (pulling arm backwards in a continuous circle on each arm). Child should be able to seamlessly perform both movements.",
+            "question" : "Imitation Lower Body (Standing position in front of tablet, tablet, imitate 4 motions displayed on screen).",
             "category" : "Movement",
             "subCategory" : "Range of Motion",
-            "hint": "If child doesn't react, perform the actions with them and tell the child to join you and the tablet.",
+            "prompt": "If child doesn't react, perform the actions with them and tell the child to join you and the tablet.",
+            "procedure": "Child should be standing upright facing the tablet in an area with no obstructions. Child is to stand upright, feet together. Child will be asked to imitate four motions that wil appear on the tablet. Ask the child to pay attention to the tablet. The tablet will direct the child to perform four activities (in no particular order), for around five seconds each: rotating hips, squat jumps, high knees, and butt kicks. Child should be able to seamlessly perform each movement.",
             "helpers": ["Able to do both seemlessly", "Unable to do either"],
             "image": "ots2_pull",
             "maxTime": 180,
@@ -938,10 +1017,11 @@
         
         {
             "id" : "80",
-            "prompt" : "Child should be standing upright facing the tablet in an area with no obstructions. Child is to stand upright, feet together. Child will be asked to imitate four motions that wil appear on the tablet. Ask the child to pay attention to the tablet. The tablet will direct the child to perform four activities (in no particular order), for around five seconds each: rotating hips, squat jumps, high knees, and butt kicks. Child should be able to seamlessly perform each movement.",
+            "question" : "Imitation Rotating Neck (Standing position in front of tablet, tablet, imitate neck rotation and movement displayed on screen).",
             "category" : "Movement",
             "subCategory" : "Range of Motion",
-            "hint": "If child doesn't react, perform the actions with them and tell the child to join you and the tablet.",
+            "prompt": "If child doesn't react, perform the actions with them and tell the child to join you and the tablet.",
+            "procedure": "Child should be standing upright facing the tablet in an area with no obstructions. Ask the child to pay attention to the tablet, and imitate the movements he sees. The tablet will instruct the child to stand with feet shoulder width apart, and put their hands on their hips or at their sides. Three movements will be shown on the tablet: neck up and down, neck side to side, and neck rotation. Child should be able to seamlessly perform each movement with no signs of pain.",
             "helpers": ["Has full range of motion in all lower body areas", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -950,10 +1030,11 @@
         
         {
             "id" : "81",
-            "prompt" : "Child should be standing upright facing the tablet in an area with no obstructions. Ask the child to pay attention to the tablet, and imitate the movements he sees. The tablet will instruct the child to stand with feet shoulder width apart, and put their hands on their hips or at their sides. Three movements will be shown on the tablet: neck up and down, neck side to side, and neck rotation. Child should be able to seamlessly perform each movement with no signs of pain.",
+            "question" : "Folding Paper Airplane (Sitting position in front of  the tablet, paper, folds paper into a plane).",
             "category" : "Movement",
             "subCategory" : "Range of Motion",
-            "hint": "If child doesn't react, perform the actions with them and tell the child to join you and the tablet.",
+            "prompt": "If child doesn't react, perform the actions with them and tell the child to join you and the tablet.",
+            "procedure": "Have the child sit right in front of the camera tablet with a blank piece of paper on the table. Give them a demonstration of folding a paper airplane in the basic dart shape: First fold the paper in half hot dog style and press the paper down to make the crease( lengthwise). Then show them how to fold the top right and left corners towards the line to make a triangle without overlapping. Afterwards show the child how to fold another triangle on top of the first triangles reminding them to press the paper each time they fold. The second to last step is fold the second triangle in half. Finally, show the child how to fold the wings by making an M shape with the plane. After the given demonstation and instructions, the child should be able to fold the paper into a plane like structure.",
             "helpers": ["Able to preform 3 activities seemlessly", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -962,10 +1043,11 @@
         
         {
             "id" : "82",
-            "prompt" : "Have the child sit right in front of the camera tablet with a blank piece of paper on the table. Give them a demonstration of folding a paper airplane in the basic dart shape: First fold the paper in half hot dog style and press the paper down to make the crease( lengthwise). Then show them how to fold the top right and left corners towards the line to make a triangle without overlapping. Afterwards show the child how to fold another triangle on top of the first triangles reminding them to press the paper each time they fold. The second to last step is fold the second triangle in half. Finally, show the child how to fold the wings by making an M shape with the plane. After the given demonstation and instructions, the child should be able to fold the paper into a plane like structure.",
+            "question" : "Throwing Paper Airplane 3 feet (Standing position, throws paper airplane within 45 degrees to the side of body).",
             "category" : "Object manipulation",
             "subCategory" : "Paper manipulation",
-            "hint": "if there is no initial reaction then bring the paper closer the child. Provide step by step example of folding paper. If there is stil no reaction then gently guide the child's hands with each fold.",
+            "prompt": "if there is no initial reaction then bring the paper closer the child. Provide step by step example of folding paper. If there is stil no reaction then gently guide the child's hands with each fold.",
+            "procedure": "The child should be standing 6 feet away from the camera tablet with their whole body in view of the screen. Have the child take the paper airplane from the previous excercise and have them hold it using the thumb, index and middle fingers along with the space between the thumb and index. Then once they have secured a proper grip have them flick their wrist forward and let go of the plane. After demonstration and instructions, the child should be able to throw the paper airplane forward 3 feet in front of them and within 45 degrees left or right of their body.",
             "helpers": ["Folded paper without overfolding", "Did not fold plane properly"],
             "image": "ots2_pull",
             "maxTime": 180,
@@ -974,10 +1056,11 @@
         
         {
             "id" : "83",
-            "prompt" : "The child should be standing 6 feet away from the camera tablet with their whole body in view of the screen. Have the child take the paper airplane from the previous excercise and have them hold it using the thumb, index and middle fingers along with the space between the thumb and index. Then once they have secured a proper grip have them flick their wrist forward and let go of the plane. After demonstration and instructions, the child should be able to throw the paper airplane forward 3 feet in front of them and within 45 degrees left or right of their body.",
+            "question" : "Simple rotation - small cap (sitting on specialit's lap, facing tablet, screws off small cap,  observe how child does task).",
             "category" : "Object manipulation",
             "subCategory" : "Paper manipulation",
-            "hint": "If no inital reaction then bring the paper airplane closer to the child's hand. Model throwing the airplane again if needed. If there is still no reaction then gently guide the child's hands onto the throwing motion.",
+            "prompt": "If no inital reaction then bring the paper airplane closer to the child's hand. Model throwing the airplane again if needed. If there is still no reaction then gently guide the child's hands onto the throwing motion.",
+            "procedure": "Have the child on your lap, seated at a table with the tablet facing you and the child.  Attract the child's attention with the bottle and demonstrate screwing off the cap with the thumb and one/two of your fingers. Screw the cap back on but do not completely close. Hand the bottle to the child and observe their reaction and how they unscrew the cap off the bottle.",
             "helpers": ["Threw plane", "No attempt to throw the plane"],
             "image": "ots2_pull",
             "maxTime": 180,
@@ -986,10 +1069,11 @@
         
         {
             "id" : "84",
-            "prompt" : "Have the child on your lap, seated at a table with the tablet facing you and the child. Attract the child's attention with the bottle and demonstrate screwing off the cap with the thumb and one/two of your fingers. Screw the cap back on but do not completely close. Hand the bottle to the child and observe their reaction and how they unscrew the cap off the bottle.",
+            "question" : "Simple rotation - large cap (sitting on specialized lap, facing tablet, screws off large cap, observe how child does task).",
             "category" : "Visual Motor Integration",
             "subCategory" : "Simple rotation",
-            "hint": "If child doesn't react then gesture towards the cap. If still no reaction then repeat the demonstration while moving the child's hand along with the specialist's",
+            "prompt": "If child doesn't react then gesture towards the cap. If still no reaction then repeat the demonstration while moving the child's hand along with the specialist's",
+            "procedure": "Have the child on your lap, seated at a table with the tablet facing you and the child.  Attract the child's attention with the jar and demonstrate screwing off the cap with your hand and screwing it off with all or most of your fingers. Screw the lid back on but do not completely close. Hand the jar to the child and observe their reaction and how they unscrew the lid off the jar.",
             "helpers": ["Able to screw off small cap", "Unable to grasp lid"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -998,10 +1082,11 @@
         
         {
             "id" : "85",
-            "prompt" : "Have the child facing the door with the tablet recording their action on one side. Then show the first two steps of grabbing the handle and pushing it down before pulling the door back to open without leaning back. After stepping back from the door and sanitiizing it, have the child repeat the same task while you record. After given instruction and demonstration, the child should be able to pull on on the handle without leaning back to rely on their body weight",
+            "question" : "Pulling Handle Without Moving Upper Torso (Standing position, door handle, pull door handle without moving upper body).",
             "category" : "Stationary",
             "subCategory" : "upper body movements",
-            "hint": "IF there is reliance on leaning back to open the door show them how to use their upper body to twist back the handle to open the door",
+            "prompt": "IF there is reliance on leaning back to open the door show them how to use their upper body to twist back the handle to open the door",
+            "procedure": "Have the child facing the door with the tablet recording their action on one side. Then show the first two steps of grabbing the handle and pushing it down before pulling the door back to open without leaning back. After stepping back from the door and sanitiizing it, have the child repeat the same task while you record. After given instruction and demonstration, the child should be able to pull on on the handle without leaning back to rely on their body weight.",
             "helpers": ["Pulled door open without leaning back", "Did not pull the door open or had difficulty with repeating the first two steps"],
             "image": "ots2_pull",
             "maxTime": 120,
@@ -1010,10 +1095,11 @@
         
         {
             "id" : "86",
-            "prompt" : "Explain the procedure to the child. Have them sit down, and then have them allow adult to tap lightly on the child's patellar tendon. Their knee should 'jerk' upwards in a kicking motion.",
+            "question" : "Kneejerk reaction: Tap child's knee to test for functioning motor pathways. Child's knee should 'jerk' upwards after tapping the child's knee.",
             "category" : "Reflex",
             "subCategory" : "Reflex",
-            "hint": "If child doesn't react, repeat the task. Make sure adult is hitting the patellar tendon. If child doesn't react after multiple attempts, this could be evidence of damage to the CNS or spinal cord pathways.",
+            "prompt": "If child doesn't react, repeat the task. Make sure adult is hitting the patellar tendon. If child doesn't react after multiple attempts, this could be evidence of damage to the CNS or spinal cord pathways.",
+            "procedure": "Explain the procedure to the child. Have them sit down, and then have them allow adult to tap lightly on the child's patellar tendon. Their knee should 'jerk' upwards in a kicking motion.",
             "helpers": ["Response", "No response"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -1022,10 +1108,11 @@
         
         {
             "id" : "87",
-            "prompt" : "Explain the procedure to the child. Have them sit down, and then have them allow adult to tap lightly on the child's patellar tendon. Their knee should 'jerk' upwards in a kicking motion.",
+            "question" : "Kneejerk reaction: Tap child's knee to test for functioning motor pathways. Child's knee should 'jerk' upwards after tapping the child's knee.",
             "category" : "Reflex",
             "subCategory" : "Reflex",
-            "hint": "If child doesn't react, repeat the task. Make sure adult is hitting the patellar tendon. If child doesn't react after multiple attempts, this could be evidence of damage to the CNS or spinal cord pathways.",
+            "prompt": "If child doesn't react, repeat the task. Make sure adult is hitting the patellar tendon. If child doesn't react after multiple attempts, this could be evidence of damage to the CNS or spinal cord pathways.",
+            "procedure": "Explain the procedure to the child. Have them sit down, and then have them allow adult to tap lightly on the child's patellar tendon. Their knee should 'jerk' upwards in a kicking motion.",
             "helpers": ["Response", "No response"],
             "image": "ots2_pull",
             "maxTime": 60,
@@ -1034,10 +1121,11 @@
         
         {
             "id" : "88",
-            "prompt" : "Explain the directions to the child, using a demonstration if necessary, then have the child at the opposite end of a large room from you. Encourage them to walk towards you, then slowly transition into running towards you. Observe how the child walks and runs.",
+            "question" : "Walking to running (In large room, standing facing specialist, specialist gets child to walk then run to them).",
             "category" : "Locomotion",
             "subCategory" : "Walking movement",
-            "hint": "If child doesn't react, repeat the task. Make sure adult is hitting the patellar tendon. If child doesn't react after multiple attempts, this could be evidence of damage to the CNS or spinal cord pathways.",
+            "prompt": "If child doesn't react, repeat the task. Make sure adult is hitting the patellar tendon. If child doesn't react after multiple attempts, this could be evidence of damage to the CNS or spinal cord pathways.",
+            "procedure": "Explain the directions to the child, using a demonstration if necessary, then have the child at the opposite end of a large room from you. Encourage them to walk towards you, then slowly transition into running towards you. Observe how the child walks and runs.",
             "helpers": ["Response", "No response"],
             "image": "ots2_pull",
             "maxTime": 2,
@@ -1046,10 +1134,11 @@
         
         {
             "id" : "89",
-            "prompt" : "Explain the procedure to the child. Have them sit down, and then have them allow adult to tap lightly on the child's patellar tendon. Their knee should 'jerk' upwards in a kicking motion.",
+            "question" : "Kneejerk reaction (Sitting position on chair near tablet, knee jerks upward when tapped).",
             "category" : "is Reflex but for the purpose of filtering by age, id: 87 and 88 are enough",
             "subCategory" : "Reflex",
-            "hint": "If child doesn't react, repeat the task. Make sure adult is hitting the patellar tendon. If child doesn't react after multiple attempts, this could be evidence of damage to the CNS or spinal cord pathways.",
+            "prompt": "If child doesn't react, repeat the task. Make sure adult is hitting the patellar tendon. If child doesn't react after multiple attempts, this could be evidence of damage to the CNS or spinal cord pathways.",
+            "procedure": "Explain the procedure to the child. Have them sit down, and then have them allow adult to tap lightly on the child's patellar tendon. Their knee should 'jerk' upwards in a kicking motion.",
             "helpers": ["Response", "No response"],
             "image": "ots2_pull",
             "maxTime": 2,
@@ -1058,10 +1147,11 @@
         
         {
             "id" : "90",
-            "prompt" : "Direct the child to come towards you and prepare to catch a ball that you throw at them. Regardless of whether they catch, have them throw the ball back at you by standing at an appropriate distance away from the child, and motion for them to throw the ball back at you the same way you did. Then, regardless of whether they do, kick the ball towards them and then have them mimic you",
+            "question" : "Kicking and throwing ball (child standing facing specialist, throw ball to child, child throws ball back, kick ball to child, child kicks ball back).",
             "category" : "Movement",
             "subCategory" : "Object manipulation",
-            "hint": "If child doesn't react, stimulate the child's movements by gently positioning their arms in a throwing motion or their foot in a kicking motion",
+            "prompt": "If child doesn't react, stimulate the child's movements by gently positioning their arms in a throwing motion or their foot in a kicking motion",
+            "procedure": "Direct the child to come towards you and prepare to catch a ball that you throw at them. Regardless of whether they catch, have them throw the ball back at you by standing at an appropriate distance away from the child, and motion for them to throw the ball back at you the same way you did. Then, regardless of whether they do, kick the ball towards them and then have them mimic you.",
             "helpers": ["Able to throw and kick the ball at adult", "Unresponsive"],
             "image": "ots2_pull",
             "maxTime": 2,
