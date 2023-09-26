@@ -64,7 +64,7 @@ struct QuestionView: View {
 //                Spacer()
                 
                 VStack{
-                    Text(self.session.activeQuestion.prompt)
+                    Text(self.session.activeQuestion.question)
                         .font(.inriaBold)
                         .fontWeight(.bold)
                     
@@ -141,7 +141,7 @@ struct QuestionView: View {
     @State private var showingPhoto = false;
     @State private var takingPhoto = false;
     @State private var showingPrompt = false;
-    @State private var showingHint = false;
+    @State private var showingProcedure = false;
     @State private var showingNotes = false;
 
     var reportNotes: some View {
@@ -302,15 +302,20 @@ struct QuestionView: View {
                 
                 QuestionControl(systemName: "lightbulb.fill") {
                     showingPrompt = true
+                }.popover(isPresented: $showingPrompt) {
+                    Text(self.session.activeQuestion.prompt)
+                        .onAppear {
+                            self.session.activeReport.prompts = 1
+                        }
+                        .font(.inriaSmall)
+                        .multilineTextAlignment(.center)
+                        .padding(10)
                 }
 
                 QuestionControl(systemName: "info.circle.fill") {
-                   showingHint = true
-                }.popover(isPresented: $showingHint) {
-                    Text(self.session.activeQuestion.hint)
-                        .onAppear {
-                            self.session.activeReport.hints = 1
-                        }
+                    showingProcedure = true
+                }.popover(isPresented: $showingProcedure) {
+                    Text(self.session.activeQuestion.procedure)
                         .font(.inriaSmall)
                         .multilineTextAlignment(.center)
                         .padding(10)

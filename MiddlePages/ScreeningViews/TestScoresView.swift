@@ -152,7 +152,7 @@ struct TestScoresView: View {
             .padding(.horizontal)
             
          
-            Text(question.description.prompt)
+            Text(question.description.question)
                 .font(.custom("InriaSans-regular", size: 20))
                 .frame(width: 320, alignment: .leading)
                 .padding(.horizontal)
@@ -161,12 +161,12 @@ struct TestScoresView: View {
                 let minsOT = Int(question.time - 60) / 60
                 let secsOT = Int(question.time - 60) % 60
                 
-                Text("\(String(question.hints)) / \(String(question.repeats)) / \(String(format: "%d:%02d", minsOT, secsOT))")
+                Text("\(String(question.prompts)) / \(String(question.repeats)) / \(String(format: "%d:%02d", minsOT, secsOT))")
                     .font(.custom("InriaSans-regular", size: 17))
                     .frame(width: 100, alignment: .center)
                     .padding(.horizontal)
             } else {
-                Text("\(String(question.hints)) / \(String(question.repeats)) / ")
+                Text("\(String(question.prompts)) / \(String(question.repeats)) / ")
                     .font(.custom("InriaSans-regular", size: 17))
                     .frame(width: 100, alignment: .center)
                     .padding(.horizontal)

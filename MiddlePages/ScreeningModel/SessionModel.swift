@@ -13,7 +13,8 @@ struct ScreeningQuestionReport {
     let index: Int
    
     var time: TimeInterval
-    var hints: Int
+    var prompts: Int
+    var procedures: Int
     var score: Bool
     var notes: String
     var repeats: Int
@@ -24,10 +25,11 @@ struct ScreeningQuestionReport {
 
 struct ScreeningQuestionDescriptor: Codable {
     let id: String
-    let prompt: String
+    let question: String
     let category: String
     let subCategory: String
-    let hint: String
+    let prompt: String
+    let procedure: String
     
     let helpers: [String]
     
@@ -436,7 +438,7 @@ class SessionModel: ObservableObject {
             return;
         }
         self.model = model
-        self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults:  self.model.questions.enumerated().map({ScreeningQuestionReport(description: $1, index: $0, time: 0, hints: 0, score: false, notes: "", repeats: 0)}), subjectiveAssessment: ScreeningSubjectiveAssessment());
+        self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults:  self.model.questions.enumerated().map({ScreeningQuestionReport(description: $1, index: $0, time: 0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0)}), subjectiveAssessment: ScreeningSubjectiveAssessment());
         self.questionIndex = 0;
         
         self.section = .main
