@@ -16,6 +16,7 @@ struct ScreeningQuestionReport {
     var prompts: Int
     var procedures: Int
     var score: Bool
+    var skips: Int
     var notes: String
     var repeats: Int
    
@@ -438,7 +439,7 @@ class SessionModel: ObservableObject {
             return;
         }
         self.model = model
-        self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults:  self.model.questions.enumerated().map({ScreeningQuestionReport(description: $1, index: $0, time: 0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0)}), subjectiveAssessment: ScreeningSubjectiveAssessment());
+        self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults:  self.model.questions.enumerated().map({ScreeningQuestionReport(description: $1, index: $0, time: 0, prompts: 0, procedures: 0, score: false, skips: 0, notes: "", repeats: 0)}), subjectiveAssessment: ScreeningSubjectiveAssessment());
         self.questionIndex = 0;
         
         self.section = .main

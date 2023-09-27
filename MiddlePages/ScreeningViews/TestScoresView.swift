@@ -622,7 +622,7 @@ struct animationScore: View{
             Circle()
                 .trim(from: CGFloat(score+0.03),  to: CGFloat(score + skipped))
                 .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
-                .foregroundColor(Color.accentColor)
+                .foregroundColor(Color.gray)
                 .rotationEffect(Angle(degrees: 270))
                                         .animation(.easeInOut(duration: 2.0), value: skipped)
             
@@ -637,7 +637,7 @@ struct animationScore: View{
             Circle()
                 .trim(from: CGFloat(score+skipped+0.03), to: 0.99)
                 .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
-                .foregroundColor(Color.black.opacity(0.6))
+                .foregroundColor(Color.red)
                 .rotationEffect(Angle(degrees: 270))
                                         .animation(.easeInOut(duration: 2.0), value: skipped)
 
@@ -668,7 +668,6 @@ extension TestScoresView{
                    HStack{
                        Rectangle()
                            .cornerRadius(5)
-                           .opacity(0.60)
                            .foregroundColor(Color.forestGreen)
                            .frame(width: 25, height: 25)
                        Text("Correct:")
@@ -682,8 +681,7 @@ extension TestScoresView{
                    HStack{
                        Rectangle()
                            .cornerRadius(5)
-                           .opacity(0.40)
-                           .foregroundColor(Color.black)
+                           .foregroundColor(Color.red)
                            .frame(width: 25, height: 25)
                        Text("Incorrect:")
                            .padding()
@@ -698,8 +696,7 @@ extension TestScoresView{
                    HStack{
                        Rectangle()
                            .cornerRadius(5)
-                           .opacity(0.50)
-                           .foregroundColor(Color.accentColor)
+                           .foregroundColor(Color.gray)
                            .frame(width: 25, height: 25)
                        Text("Skipped:")
                            .padding()

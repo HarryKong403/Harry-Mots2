@@ -68,7 +68,38 @@ struct QuestionView: View {
                         .font(.inriaBold)
                         .fontWeight(.bold)
                     
+                    HStack {
+                        Button {
+                            self.session.activeReport.repeats += 1
+                        } label: {
+                            Text("Repeat Question")
+                                .foregroundColor(.black)
+                                .padding(.horizontal, 40)
+                                .padding(.vertical, 15)
+                                .background(Color.gray.opacity(0.2))
+                                .cornerRadius(20)
+                        }
+                        .font(.inria)
+                        .fontWeight(.bold)
+                        
+                        // By skipping a question, it is counted as incorrect
+                        Button {
+                            self.session.activeReport.score = false
+                            self.session.activeReport.skips += 1
+                            self.session.nextQuestion()
+                        } label: {
+                            Text("Skip Question")
+                                .foregroundColor(.black)
+                                .padding(.horizontal, 40)
+                                .padding(.vertical, 15)
+                                .background(Color.gray.opacity(0.2))
+                                .cornerRadius(20)
+                        }
+                        .font(.inria)
+                        .fontWeight(.bold)
+                    }
                 }
+                
 //
 //                Spacer()
 
@@ -212,16 +243,19 @@ struct QuestionView: View {
         HStack {
             //notes/media
             Group {
-                Button("0") {
+                Button {
                     self.session.activeReport.score = false;
                     self.session.nextQuestion()
+                } label: {
+                    Text("0")
+                        .font(.inriaBoldSubtitle)
+                        .foregroundColor(.red)
+                        .padding(.horizontal, 40)
+                        .padding(.vertical, 10)
                 }
-                .font(.inriaBoldSubtitle)
-                .foregroundColor(.red)
-                .padding(10.5)
             }
             .overlay(
-                    RoundedRectangle(cornerRadius: 30)
+                    RoundedRectangle(cornerRadius: 20)
                         .stroke(Color.red, lineWidth: 3)
                 )
         
@@ -320,27 +354,24 @@ struct QuestionView: View {
                         .multilineTextAlignment(.center)
                         .padding(10)
                 }
-                
-                HStack {
-                    QuestionControl(systemName: "repeat") {
-                        self.session.activeReport.repeats += 1
-                    }
-                }
             }
 
             Spacer()
 
             Group {
-                Button("+1") {
+                Button {
                     self.session.activeReport.score = true;
                     self.session.nextQuestion()
+                } label: {
+                    Text("+1")
+                        .font(.inriaBoldSubtitle)
+                        .foregroundColor(.green)
+                        .padding(.horizontal, 40)
+                        .padding(.vertical, 10)
                 }
-                .font(.inriaBoldSubtitle)
-                .foregroundColor(.green)
-                .padding(10.5)
             }
             .overlay(
-                    RoundedRectangle(cornerRadius: 30)
+                    RoundedRectangle(cornerRadius: 20)
                         .stroke(Color.green, lineWidth: 3)
                 )
             
