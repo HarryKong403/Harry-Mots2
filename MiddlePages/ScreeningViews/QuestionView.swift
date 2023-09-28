@@ -85,7 +85,7 @@ struct QuestionView: View {
                         // By skipping a question, it is counted as incorrect
                         Button {
                             self.session.activeReport.score = false
-                            self.session.activeReport.skips += 1
+                            self.session.skips += 1
                             self.session.nextQuestion()
                         } label: {
                             Text("Skip Question")
@@ -244,7 +244,8 @@ struct QuestionView: View {
             //notes/media
             Group {
                 Button {
-                    self.session.activeReport.score = false;
+                    self.session.activeReport.score = false
+                    self.session.incorrect += 1
                     self.session.nextQuestion()
                 } label: {
                     Text("0")
@@ -361,6 +362,7 @@ struct QuestionView: View {
             Group {
                 Button {
                     self.session.activeReport.score = true;
+                    self.session.correct += 1
                     self.session.nextQuestion()
                 } label: {
                     Text("+1")
