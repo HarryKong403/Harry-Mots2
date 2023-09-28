@@ -658,10 +658,11 @@ extension TestScoresView{
            HStack{
                animationScore(score: self.$scoreValue, skipped: self.$skippedValue, incorrect: self.$incorrectValue)
                     .frame(width: 160.0, height: 160.0)
-                    .padding(20).onAppear(){
-                        self.scoreValue = 0.71
-                        self.skippedValue = 0.07
-                        self.incorrectValue = 0.22
+                    .padding(20)
+                    .onAppear(){
+                        self.scoreValue = Float(self.session.correct) / Float(self.session.activeReport.index + 1)
+                        self.skippedValue = Float(self.session.skips) / Float(self.session.activeReport.index + 1)
+                        self.incorrectValue = Float(self.session.incorrect) / Float(self.session.activeReport.index + 1)
                     }
                
                VStack{
@@ -673,7 +674,7 @@ extension TestScoresView{
                        Text("Correct:")
                            .padding()
                            .font(.inria)
-                       Text("\(Int(scoreValue * 100))/100")
+                       Text("\(Int((scoreValue) * Float(self.session.activeReport.index + 1)))/\(self.session.activeReport.index + 1)")
                        // convert float to int for display
                            .font(.inria)
                    }
@@ -686,7 +687,7 @@ extension TestScoresView{
                        Text("Incorrect:")
                            .padding()
                            .font(.inria)
-                       Text("\(Int(incorrectValue * 100))/100")
+                       Text("\(Int((incorrectValue) * Float(self.session.activeReport.index + 1)))/\(self.session.activeReport.index + 1)")
                        // convert float to int for display
                            .font(.inria)
                    }
@@ -701,7 +702,7 @@ extension TestScoresView{
                        Text("Skipped:")
                            .padding()
                            .font(.inria)
-                       Text("\(Int(skippedValue * 100))/100")
+                       Text("\(Int((skippedValue) * Float(self.session.activeReport.index + 1)))/\(self.session.activeReport.index + 1)")
                            .font(.inria)
                    }
                    .padding(.horizontal)
