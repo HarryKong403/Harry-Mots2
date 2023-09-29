@@ -447,6 +447,9 @@ class SessionModel: ObservableObject {
         self.model = model
         self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults:  self.model.questions.enumerated().map({ScreeningQuestionReport(description: $1, index: $0, time: 0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0, correct: false, incorrect: false, skip: false)}), subjectiveAssessment: ScreeningSubjectiveAssessment());
         self.questionIndex = 0;
+        self.correct = 0
+        self.incorrect = 0
+        self.skips = 0
         
         self.section = .main
     }
