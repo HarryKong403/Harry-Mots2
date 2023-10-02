@@ -64,15 +64,19 @@ struct QuestionView: View {
 //                Spacer()
                 
                 VStack{
-                    Text(self.session.activeQuestion.question)
-                        .font(.inriaBold)
-                        .fontWeight(.bold)
-                    
                     HStack {
                         Button {
-                            self.session.activeReport.repeats += 1
+                            if session.activeReport.correct == true {
+                                session.correct -= 1
+                            } else if session.activeReport.incorrect == true {
+                                session.incorrect -= 1
+                            } else if session.activeReport.skip == true {
+                                session.skips -= 1
+                            }
+                            
+                            self.session.previousQuestion()
                         } label: {
-                            Text("Repeat Question")
+                            Text("Previous Question")
                                 .foregroundColor(.black)
                                 .padding(.horizontal, 40)
                                 .padding(.vertical, 15)
@@ -81,6 +85,8 @@ struct QuestionView: View {
                         }
                         .font(.inria)
                         .fontWeight(.bold)
+                        
+                        Spacer()
                         
                         // By skipping a question, it is counted as incorrect
                         Button {
@@ -110,6 +116,26 @@ struct QuestionView: View {
                         }
                         .font(.inria)
                         .fontWeight(.bold)
+                    }
+                    
+                    Text(self.session.activeQuestion.question)
+                        .font(.inriaBold)
+                        .fontWeight(.bold)
+                    
+                    HStack {
+                        Button {
+                            self.session.activeReport.repeats += 1
+                        } label: {
+                            Text("Repeat Question")
+                                .foregroundColor(.black)
+                                .padding(.horizontal, 40)
+                                .padding(.vertical, 15)
+                                .background(Color.gray.opacity(0.2))
+                                .cornerRadius(20)
+                        }
+                        .font(.inria)
+                        .fontWeight(.bold)
+                        
                     }
                 }
                 
