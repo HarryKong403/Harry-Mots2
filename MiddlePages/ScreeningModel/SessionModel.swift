@@ -462,4 +462,10 @@ class SessionModel: ObservableObject {
             self.section = .finished;
         }
     }
+    
+    func previousQuestion() {
+        if (self.questionIndex > 0) {
+            self.questionIndex -= 1
+        }
+    }
 }
