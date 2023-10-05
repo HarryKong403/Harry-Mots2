@@ -58,49 +58,63 @@ struct QuestionView: View {
             .ignoresSafeArea()
 
             HStack {
+                Spacer()
+                
+                Button {
+                    self.session.previousQuestion()
+                } label: {
+                    Image(systemName: "arrow.backward.square.fill")
+                        .font(.system(size: 60))
+                        .fontWeight(.bold)
+                }
+                
+                Spacer()
+                
+                // By skipping a question, it is counted as incorrect
+                Button {
+                    self.session.activeReport.score = false
+                    
+                    session.correct[session.questionIndex] = 0
+                    session.incorrect[session.questionIndex] = 0
+                    session.skip[session.questionIndex] = 1
+                    
+                    self.session.nextQuestion()
+                } label: {
+                    Text("Skip Question")
+                        .foregroundColor(.black)
+                        .padding(.horizontal, 40)
+                        .padding(.vertical, 15)
+                        .background(Color.gray.opacity(0.2))
+                        .cornerRadius(20)
+                        .font(.inria)
+                        .fontWeight(.bold)
+                }
+                
+                Spacer()
+                
+                Button {
+                    self.session.nextQuestion()
+                    
+                    // If no response was given then count it as a skipped question
+                    if session.correct[session.questionIndex] == 0 && session.incorrect[session.questionIndex] == 0 && session.skip[session.questionIndex] == 0 {
+                        session.skip[session.questionIndex] = 1
+                    }
+                } label: {
+                    Image(systemName: "arrow.forward.square.fill")
+                        .font(.system(size: 60))
+                        .fontWeight(.bold)
+                }
+                
+                Spacer()
+            }
+            
+            HStack {
 //                CyclicProgressView(progress: Double(session.questionIndex) / Double(session.model.questions.count), label: String(format: "%d%%", Int(Double(session.questionIndex) / Double(session.model.questions.count) * 100)), color: .green)
 //                    .padding()
 
 //                Spacer()
                 
                 VStack{
-                    HStack {
-                        Button {
-                            self.session.previousQuestion()
-                        } label: {
-                            Text("Previous Question")
-                                .foregroundColor(.black)
-                                .padding(.horizontal, 40)
-                                .padding(.vertical, 15)
-                                .background(Color.gray.opacity(0.2))
-                                .cornerRadius(20)
-                        }
-                        .font(.inria)
-                        .fontWeight(.bold)
-                        
-                        Spacer()
-                        
-                        // By skipping a question, it is counted as incorrect
-                        Button {
-                            self.session.activeReport.score = false
-                            
-                            session.correct[session.questionIndex] = 0
-                            session.incorrect[session.questionIndex] = 0
-                            session.skip[session.questionIndex] = 1
-                            
-                            self.session.nextQuestion()
-                        } label: {
-                            Text("Skip Question")
-                                .foregroundColor(.black)
-                                .padding(.horizontal, 40)
-                                .padding(.vertical, 15)
-                                .background(Color.gray.opacity(0.2))
-                                .cornerRadius(20)
-                        }
-                        .font(.inria)
-                        .fontWeight(.bold)
-                    }
-                    
                     Text(self.session.activeQuestion.question)
                         .font(.inriaBold)
                         .fontWeight(.bold)
@@ -153,13 +167,15 @@ struct QuestionView: View {
                 .font(.inria)
                 .padding(.leading)
         }
-        
     }
 
     var image: some View {
         HStack{
-            CyclicProgressView(progress: Double(session.questionIndex) / Double(session.model.questions.count), label: String(format: "%d%%", Int(Double(session.questionIndex) / Double(session.model.questions.count) * 100)), color: .green)
-                                .padding()
+            VStack {
+                CyclicProgressView(progress: Double(session.questionIndex) / Double(session.model.questions.count), label: String(format: "%d%%", Int(Double(session.questionIndex) / Double(session.model.questions.count) * 100)), color: .green)
+                                    .padding()
+            }
+            
             Spacer()
             Image(self.session.activeQuestion.image)
                 .resizable()
@@ -170,6 +186,8 @@ struct QuestionView: View {
                     }
                 }
             Spacer()
+            
+            
             CyclicProgressView(secondsStart: session.activeQuestion.maxTime, secondsLeft: session.activeQuestion.maxTime - session.activeReport.time)
                                 .onAppear {
                                     self.startTime = Date();
@@ -264,27 +282,31 @@ struct QuestionView: View {
     var mainControls: some View {
         HStack {
             //notes/media
-            Group {
-                Button {
-                    self.session.activeReport.score = false
+            VStack {
+                
+                
+                Group {
+                    Button {
+                        self.session.activeReport.score = false
 
-                    session.correct[session.questionIndex] = 0
-                    session.incorrect[session.questionIndex] = 1
-                    session.skip[session.questionIndex] = 0
-                    
-                    self.session.nextQuestion()
-                } label: {
-                    Text("0")
-                        .font(.inriaBoldSubtitle)
-                        .foregroundColor(.red)
-                        .padding(.horizontal, 40)
-                        .padding(.vertical, 10)
+                        session.correct[session.questionIndex] = 0
+                        session.incorrect[session.questionIndex] = 1
+                        session.skip[session.questionIndex] = 0
+                        
+                        self.session.nextQuestion()
+                    } label: {
+                        Text("0")
+                            .font(.inriaBoldSubtitle)
+                            .foregroundColor(.red)
+                            .padding(.horizontal, 40)
+                            .padding(.vertical, 10)
+                    }
                 }
-            }
-            .overlay(
+                .overlay(
                     RoundedRectangle(cornerRadius: 20)
                         .stroke(Color.red, lineWidth: 3)
                 )
+            }
         
             Spacer()
 
@@ -460,20 +482,18 @@ struct QuestionView: View {
     }
 
     var helpers: some View {
-        
-            HStack {
-                
-                ForEach(self.session.activeQuestion.helpers, id: \.self) { helper in
-                    Button(helper) {
-                        self.session.activeReport.notes = helper
-                    }
-                    .font(.inria)
-                    .padding()
-                    .background(Color.gray.opacity(0.2))
-                    .foregroundColor(.black)
-                    .cornerRadius(20)
-               
+        HStack {
+            ForEach(self.session.activeQuestion.helpers, id: \.self) { helper in
+                Button(helper) {
+                    self.session.activeReport.notes = helper
                 }
+                .font(.inria)
+                .padding()
+                .background(Color.gray.opacity(0.2))
+                .foregroundColor(.black)
+                .cornerRadius(20)
+           
+            }
         }
     }
 
