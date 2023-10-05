@@ -46,6 +46,10 @@ struct TestScoresView: View {
     @State var skippedValue: Float = 0.0
     @State var incorrectValue: Float = 0.0
     
+    @State var correct = 0
+    @State var incorrect = 0
+    @State var skip = 0
+    
     // for info button
     @State private var isPopoverPresented = false
 
@@ -126,7 +130,7 @@ struct TestScoresView: View {
                         .foregroundColor(.black)
                         .frame(width: 15, height: 15)
                         .padding(5)
-                        .background(videoHighlight ? Color.accentColor : .clear)
+                        .background(videoHighlight ? Color.white : .clear)
                         .cornerRadius(5)
                 }
 
@@ -141,7 +145,7 @@ struct TestScoresView: View {
                         .foregroundColor(.black)
                         .frame(width: 15, height: 15)
                         .padding(5)
-                        .background(photoHighlight ? Color.accentColor : .clear)
+                        .background(photoHighlight ? Color.white : .clear)
                         .cornerRadius(5)
                 }
                 .sheet(isPresented: $showingPhoto) {
@@ -594,6 +598,7 @@ struct animationScore: View{
     @Binding var score: Float
     @Binding var skipped: Float
     @Binding var incorrect: Float
+
     var body: some View{
         ZStack{
             Circle()
@@ -606,7 +611,6 @@ struct animationScore: View{
             }
             
             // correct
-
             Circle()
                 .trim(from: 0.02, to: CGFloat(min(self.score, 1.0)))
                 .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
@@ -633,7 +637,6 @@ struct animationScore: View{
                         
             
             // incorrect
-            
             Circle()
                 .trim(from: CGFloat(score+skipped+0.03), to: 0.99)
                 .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
@@ -649,7 +652,7 @@ struct animationScore: View{
 extension TestScoresView{
     var score: some View{
         VStack{
-            HStack{
+            HStack {
                 Text("TOTAL SCORE")
                     .font(.custom("InriaSans-Regular", size: 35))
                     .bold()
@@ -660,9 +663,28 @@ extension TestScoresView{
                     .frame(width: 160.0, height: 160.0)
                     .padding(20)
                     .onAppear(){
-                        self.scoreValue = Float(self.session.correct) / Float(self.session.activeReport.index + 1)
-                        self.skippedValue = Float(self.session.skips) / Float(self.session.activeReport.index + 1)
-                        self.incorrectValue = Float(self.session.incorrect) / Float(self.session.activeReport.index + 1)
+                        
+                        for (_, value) in self.session.correct {
+                            if value == 1 {
+                                correct += 1
+                            }
+                        }
+                        
+                        for (_, value) in self.session.incorrect {
+                            if value == 1 {
+                                incorrect += 1
+                            }
+                        }
+                        
+                        for (_, value) in self.session.skip {
+                            if value == 1 {
+                                skip += 1
+                            }
+                        }
+                        
+                        self.scoreValue = Float(correct) / Float(self.session.activeReport.index + 1)
+                        self.skippedValue = Float(skip) / Float(self.session.activeReport.index + 1)
+                        self.incorrectValue = Float(incorrect) / Float(self.session.activeReport.index + 1)
                     }
                
                VStack{
@@ -715,7 +737,7 @@ extension TestScoresView{
                             Text("Pass") // Display "Pass" when score is 80% or higher
                                 .font(.inriaBoldSubtitle)
                         } else {
-                            Text("Fail") // Display "Fail" when score is less than 80%
+                            Text("Needs Improvement") // Display "Needs Improvement" when score is less than 80%
                                 .font(.inriaBold)
                         }
 

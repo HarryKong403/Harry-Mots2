@@ -9,7 +9,7 @@ import Foundation
 import SwiftUI
 
 struct ScreeningQuestionReport {
-    let description: ScreeningQuestionDescriptor
+    var description: ScreeningQuestionDescriptor
     let index: Int
    
     var time: TimeInterval
@@ -18,9 +18,6 @@ struct ScreeningQuestionReport {
     var score: Bool
     var notes: String
     var repeats: Int
-    var correct: Bool
-    var incorrect: Bool
-    var skip: Bool
    
     var videoURL: NSURL?
     var photo: UIImage?
@@ -374,9 +371,9 @@ class SessionModel: ObservableObject {
     
     @Published var questionIndex = 0;
     
-    @Published var correct = 0
-    @Published var incorrect = 0
-    @Published var skips = 0
+    @Published var correct: [Int: Int] = [:]
+    @Published var incorrect: [Int: Int] = [:]
+    @Published var skip: [Int: Int] = [:]
     
     @Published var previousTestsHeader = ScreeningPreviousTestsHeader()
     
@@ -445,11 +442,8 @@ class SessionModel: ObservableObject {
             return;
         }
         self.model = model
-        self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults:  self.model.questions.enumerated().map({ScreeningQuestionReport(description: $1, index: $0, time: 0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0, correct: false, incorrect: false, skip: false)}), subjectiveAssessment: ScreeningSubjectiveAssessment());
-        self.questionIndex = 0;
-        self.correct = 0
-        self.incorrect = 0
-        self.skips = 0
+        self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults:  self.model.questions.enumerated().map({ScreeningQuestionReport(description: $1, index: $0, time: 0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0)}), subjectiveAssessment: ScreeningSubjectiveAssessment());
+        self.questionIndex = 0
         
         self.section = .main
     }
