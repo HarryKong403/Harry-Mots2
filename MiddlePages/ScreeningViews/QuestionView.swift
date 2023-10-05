@@ -66,14 +66,6 @@ struct QuestionView: View {
                 VStack{
                     HStack {
                         Button {
-                            if session.activeReport.correct == true {
-                                session.correct -= 1
-                            } else if session.activeReport.incorrect == true {
-                                session.incorrect -= 1
-                            } else if session.activeReport.skip == true {
-                                session.skips -= 1
-                            }
-                            
                             self.session.previousQuestion()
                         } label: {
                             Text("Previous Question")
@@ -92,18 +84,9 @@ struct QuestionView: View {
                         Button {
                             self.session.activeReport.score = false
                             
-                            if session.activeReport.skip == false {
-                                self.session.activeReport.skip = true
-                                session.skips += 1
-
-                                if session.activeReport.correct == true {
-                                    self.session.activeReport.correct = false
-                                    session.correct -= 1
-                                } else if session.activeReport.incorrect == true {
-                                    self.session.activeReport.incorrect = false
-                                    session.incorrect -= 1
-                                }
-                            }
+                            session.correct[session.questionIndex] = 0
+                            session.incorrect[session.questionIndex] = 0
+                            session.skip[session.questionIndex] = 1
                             
                             self.session.nextQuestion()
                         } label: {
@@ -285,18 +268,9 @@ struct QuestionView: View {
                 Button {
                     self.session.activeReport.score = false
 
-                    if session.activeReport.incorrect == false {
-                        self.session.activeReport.incorrect = true
-                        session.incorrect += 1
-
-                        if session.activeReport.correct == true {
-                            self.session.activeReport.correct = false
-                            session.correct -= 1
-                        } else if session.activeReport.skip == true {
-                            self.session.activeReport.skip = false
-                            session.skips -= 1
-                        }
-                    }
+                    session.correct[session.questionIndex] = 0
+                    session.incorrect[session.questionIndex] = 1
+                    session.skip[session.questionIndex] = 0
                     
                     self.session.nextQuestion()
                 } label: {
@@ -415,18 +389,9 @@ struct QuestionView: View {
                 Button {
                     self.session.activeReport.score = true
                     
-                    if session.activeReport.correct == false {
-                        self.session.activeReport.correct = true
-                        session.correct += 1
-
-                        if session.activeReport.incorrect == true {
-                            self.session.activeReport.incorrect = false
-                            session.incorrect -= 1
-                        } else if session.activeReport.skip == true {
-                            self.session.activeReport.skip = false
-                            session.skips -= 1
-                        }
-                    }
+                    session.correct[session.questionIndex] = 1
+                    session.incorrect[session.questionIndex] = 0
+                    session.skip[session.questionIndex] = 0
                     
                     self.session.nextQuestion()
                 } label: {
