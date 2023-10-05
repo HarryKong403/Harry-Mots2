@@ -93,12 +93,14 @@ struct QuestionView: View {
                 Spacer()
                 
                 Button {
-                    self.session.nextQuestion()
-                    
                     // If no response was given then count it as a skipped question
-                    if session.correct[session.questionIndex] == 0 && session.incorrect[session.questionIndex] == 0 && session.skip[session.questionIndex] == 0 {
+                    if session.correct[session.questionIndex] == nil && session.incorrect[session.questionIndex] == nil && session.skip[session.questionIndex] == nil {
+                        session.correct[session.questionIndex] = 0
+                        session.incorrect[session.questionIndex] = 0
                         session.skip[session.questionIndex] = 1
                     }
+                    
+                    self.session.nextQuestion()
                 } label: {
                     Image(systemName: "arrow.forward.square.fill")
                         .font(.system(size: 60))
