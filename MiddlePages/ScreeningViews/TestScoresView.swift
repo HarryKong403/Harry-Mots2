@@ -15,10 +15,10 @@ import PhotosUI
 struct TestScoresView: View {
    
     @Environment(\.presentationMode) var presentationMode
-    @StateObject var session: SessionModel
-
-    private var report: ScreeningReport {
-        self.session.report
+    @EnvironmentObject var sessionViewModel: SessionViewModel
+    
+    private var report: ScreeningReport? {
+       return self.sessionViewModel.report
     }
 
     @State var ConfigureOrderHasAppeared = false
@@ -57,8 +57,8 @@ struct TestScoresView: View {
             ScrollView {
                 VStack {
                     screeningTestScoresViewHeader
-                    Text("Score: \(report.score) out of \(report.questionResults.count)")
-                    ByCategory(session: session, displayMode: $selectedDisplayMode)
+                   
+                    ByCategory(displayMode: $selectedDisplayMode)
                     
                     assessmentDetails
                     
@@ -207,7 +207,7 @@ extension TestScoresView {
 }
 
 struct ByCategory: View {
-    @StateObject var session: SessionModel
+    @EnvironmentObject var sessionViewModel: SessionViewModel
 
     @State private var selectedIndex = 0
     @Binding var displayMode: String
@@ -223,7 +223,7 @@ struct ByCategory: View {
                     ArrowButton(direction: .right, action: incrementIndex)
                 }.padding()
                  .onChange(of: selectedIndex) { index in
-                        session.selectedCategory = categories[index]
+                        sessionViewModel.selectedCategory = categories[index]
                     }
                 Text("Category Score: ")
                     .font(.custom("InriaSans-regular", size: 24))
@@ -264,30 +264,31 @@ extension TestScoresView {
             Section {
                 self.questionHeader
                 if selectedDisplayMode == "By Category" {
-                    ForEach(report.questionResults, id: \.description.id) { result in
-                        let promptAgeRangeComponents = result.description.ageRange.split(separator: " to ")
-                        if let minAge = Int(promptAgeRangeComponents[0]) {
-                            let maxAgeString = promptAgeRangeComponents[1]
-                            let maxAgeComponents = maxAgeString.split(separator: " ")
-                            if let maxAge = Int(maxAgeComponents[0]) {
-                                if result.description.category == session.selectedCategory && minAge <= session.profile.age && session.profile.age <= maxAge {
-                                    self.question(result)
+                    if let report = report {
+                        ForEach(report.questionResults, id: \.description.id) { result in
+                            let promptAgeRangeComponents = result.description.ageRange.split(separator: " to ")
+                            if let minAge = Int(promptAgeRangeComponents[0]) {
+                                let maxAgeString = promptAgeRangeComponents[1]
+                                let maxAgeComponents = maxAgeString.split(separator: " ")
+                                if let maxAge = Int(maxAgeComponents[0]) {
+                                    if result.description.category == sessionViewModel.selectedCategory && minAge <= sessionViewModel.profile.age && sessionViewModel.profile.age <= maxAge {
+                                        self.question(result)
+                                    }
                                 }
                             }
                         }
                     }
                 } else {
-                    ForEach(report.questionResults, id: \.description.id) { result in
-                        let promptAgeRangeComponents = result.description.ageRange.split(separator: " to ")
-                        if let minAge = Int(promptAgeRangeComponents[0]) {
-                            let maxAgeString = promptAgeRangeComponents[1]
-                            let maxAgeComponents = maxAgeString.split(separator: " ")
-                            if let maxAge = Int(maxAgeComponents[0]) {
-                                if minAge <= session.profile.age && session.profile.age <= maxAge {
-                                    self.question(result)
-                                        .onAppear{
-                                            questionCount += 1
-                                        }
+                    if let report = report {
+                        ForEach(report.questionResults, id: \.description.id) { result in
+                            let promptAgeRangeComponents = result.description.ageRange.split(separator: " to ")
+                            if let minAge = Int(promptAgeRangeComponents[0]) {
+                                let maxAgeString = promptAgeRangeComponents[1]
+                                let maxAgeComponents = maxAgeString.split(separator: " ")
+                                if let maxAge = Int(maxAgeComponents[0]) {
+                                    if minAge <= sessionViewModel.profile.age && sessionViewModel.profile.age <= maxAge {
+                                        self.question(result)
+                                    }
                                 }
                             }
                         }
@@ -302,10 +303,12 @@ extension TestScoresView {
                             .bold()
                             .padding(.leading, 10)
                         Spacer()
-                        Text("Total Score: \(report.score)/\(questionCount)")
-                            .bold()
-                            .foregroundColor(.gray)
-                            .font(.custom("InriaSans-regular", size: 18))
+                        if let report = report {
+                            Text("Total Score: \(report.score)/\(questionCount)")
+                                .bold()
+                                .foregroundColor(.gray)
+                                .font(.custom("InriaSans-regular", size: 18))
+                        }
                     }
                 }
                 }.listStyle(PlainListStyle())
@@ -352,8 +355,11 @@ extension TestScoresView {
                 }
                 
                 Spacer()
-
-                OptOutButtonViewModel(isChecked: $session.report.observationImpressionCommentsIsOptedOut)
+                
+                
+                if report != nil {
+                    OptOutButtonViewModel(isChecked: $sessionViewModel.observationImpressionCommentsIsOptedOut)
+                }
             }.padding(.horizontal)
             
             // Create a RichTextEditor entity here
@@ -362,10 +368,10 @@ extension TestScoresView {
                     .disabled(observationImpressionCommentsIsOptedOut)
                 
                 // Rich text window editor
-                EditorScreen(session: session, element: "observationImpressionComments", text: session.observationImpressionText)
+                EditorScreen(element: "observationImpressionComments", text: sessionViewModel.observationImpressionText)
             }
             .navigationViewStyle(.stack)
-            .disabled(session.report.observationImpressionCommentsIsOptedOut)
+            .disabled(sessionViewModel.observationImpressionCommentsIsOptedOut)
             .padding(.horizontal)
         }
     }
@@ -492,7 +498,7 @@ extension TestScoresView {
 
 extension TestScoresView {
     var basicInfoButton: some View{
-        NavigationLink(destination:  BasicInfoView(session: session)) {
+        NavigationLink(destination:  BasicInfoView()) {
             HStack{
                 Image(systemName: "person.crop.circle.fill")
                     .resizable()
@@ -541,7 +547,7 @@ extension  TestScoresView {
 
 extension  TestScoresView {
     var nextButton: some View{
-        NavigationLink(destination: ReportMenuView(session: session)) {
+        NavigationLink(destination: ReportMenuView()) {
             HStack{
                 Spacer()
                 Spacer()
@@ -705,9 +711,9 @@ extension TestScoresView{
 
 
 struct TestScoresView_Previews: PreviewProvider {
+    static let sessionViewModel: SessionViewModel = SessionViewModel()
     static var previews: some View {
-        let session = SessionModel();
-        session.loadData(bundleName: "modular")
-        return TestScoresView(session: session)
+        TestScoresView()
+            .environmentObject(sessionViewModel)
     }
 }

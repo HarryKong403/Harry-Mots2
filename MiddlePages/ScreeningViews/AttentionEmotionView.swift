@@ -11,15 +11,14 @@ import PhotosUI
 
 struct AttentionEmotionView: View {
     @Environment(\.presentationMode) var presentationMode
-  
-    @StateObject var session: SessionModel
+    @EnvironmentObject var sessionViewModel: SessionViewModel
     
     var body: some View {
         ZStack {
            Color("ui-background").ignoresSafeArea()
             VStack(alignment: .leading) {
                 HStack {
-                    if session.report.attentionSocialEmotionalFunctioningIsOptedOut {
+                    if sessionViewModel.attentionSocialEmotionalFunctioningIsOptedOut {
                         Text("Attention, Emotional and Social Functioning")
                             .font(.custom("InriaSans-bold", size: 26))
                             .foregroundColor(.gray)
@@ -42,18 +41,18 @@ struct AttentionEmotionView: View {
                     }.padding(.leading, 5)
                     
                     Spacer().frame(maxWidth: 28)
-                    CheckBoxViewModel(isChecked: $session.report.attentionSocialEmotionalFunctioningIsOptedOut)
+                    CheckBoxViewModel(isChecked: $sessionViewModel.attentionSocialEmotionalFunctioningIsOptedOut)
                     Text("Opt-out")
                         .font(.custom("InriaSans-Regular", size: 26))
                         .onTapGesture {
-                            session.report.attentionSocialEmotionalFunctioningIsOptedOut.toggle()
+                            sessionViewModel.attentionSocialEmotionalFunctioningIsOptedOut.toggle()
                         }
                 }
                 
                 // Create a RichTextEditor entity here
                 VStack {
                     // Rich text window editor
-//                    EditorScreen(session: session, element: "attentionEmotionView")
+//                    EditorScreen(element: "attentionEmotionView")
                     
                     // Image insertion and display
                     Text("Attached Images:")
@@ -61,11 +60,11 @@ struct AttentionEmotionView: View {
                         .frame(alignment: .leading)
                     ImagePickerView()
                 }
-                .disabled(session.report.attentionSocialEmotionalFunctioningIsOptedOut)
+                .disabled(sessionViewModel.attentionSocialEmotionalFunctioningIsOptedOut)
                
                 
                 Button(action: {
-                    session.report.attentionSocialEmotionalFunctioningTextIsSaved.toggle()
+                    sessionViewModel.attentionSocialEmotionalFunctioningTextIsSaved.toggle()
                 }) {
                     Text("Save")
                         .font(.custom("InriaSans-Regular", size: 36))
@@ -75,7 +74,7 @@ struct AttentionEmotionView: View {
                         .cornerRadius(10)
                 }
                 .padding(.top, 10)
-                .disabled(session.report.attentionSocialEmotionalFunctioningIsOptedOut)
+                .disabled(sessionViewModel.attentionSocialEmotionalFunctioningIsOptedOut)
                 
                Spacer()
             }
@@ -96,10 +95,8 @@ struct AttentionEmotionView_Previews: PreviewProvider {
     }
     
     static func previewForDevice(_ device: String) -> some View {
-        let session = SessionModel()
-        session.loadData(bundleName: "modular")
-        
-        return  AttentionEmotionView(session: session)
+        AttentionEmotionView()
+            .environmentObject(SessionViewModel())
             .previewDevice(PreviewDevice(rawValue: device))
             .previewDisplayName(device)
     }

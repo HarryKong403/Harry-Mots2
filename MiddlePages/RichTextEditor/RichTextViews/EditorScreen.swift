@@ -9,7 +9,7 @@ import RichTextKit
 import SwiftUI
 
 struct EditorScreen: View {
-    @StateObject var session: SessionModel
+    @EnvironmentObject var sessionViewModel: SessionViewModel
     @StateObject var context = RichTextContext()
     
     var element: String
@@ -53,17 +53,17 @@ extension EditorScreen {
     var saveButton: some View {
         Button(action: {
             if element == "attentionEmotionSocial" {
-                session.attentionSocialEmotionalFunctioningText = text
+                sessionViewModel.attentionSocialEmotionalFunctioningText = text
             } else if element == "riskSummary" {
-                session.riskSummaryText = text
+                sessionViewModel.riskSummaryText = text
             } else if element == "summaryOfConclusions" {
-                session.summaryOfConclusionsText = text
+                sessionViewModel.summaryOfConclusionsText = text
             } else if element == "furtherTasksAndRecommendations" {
-                session.furtherTasksAndRecommendationsText = text
+                sessionViewModel.furtherTasksAndRecommendationsText = text
             } else if element == "technologyDetails" {
-                session.technologyDetailsText = text
+                sessionViewModel.technologyDetailsText = text
             } else if element == "observationImpressionComments" {
-                session.observationImpressionText = text
+                sessionViewModel.observationImpressionText = text
             }
             
         }) {
@@ -79,10 +79,10 @@ extension EditorScreen {
 }
 
 struct EditorScreen_Previews: PreviewProvider {
-    
+    static let sessionViewModel: SessionViewModel = sessionViewModel
     static var previews: some View {
-        let session = SessionModel();
-        EditorScreen(session: session, element: "", text: NSAttributedString.empty)
+        EditorScreen(element: "", text: NSAttributedString.empty)
+            .environmentObject(sessionViewModel)
     }
 }
 

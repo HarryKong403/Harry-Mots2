@@ -9,7 +9,7 @@ import SwiftUI
 
 struct FinalProfileView: View {
     let bundleName: String
-    @StateObject var session: SessionModel
+    @EnvironmentObject var sessionViewModel: SessionViewModel
     
     @State private var ageFormat = false
     @State private var birthdayFormat = false
@@ -46,8 +46,6 @@ struct FinalProfileView: View {
               
             Text("SCREENING ENVIROMENT")
                 .font(.inriaBold)
-//                .foregroundColor(Color.black)
-//                .foregroundColor(Color("AccentColor"))
                 .frame(maxWidth: .infinity)
                 .padding(.top, 30)
             
@@ -78,18 +76,18 @@ struct FinalProfileView: View {
                 .alert(alertText, isPresented: $showingAlert) {
                     Button("OK", role: .cancel) {
                         validScreeningProfile = true
-                        session.loadData(bundleName: self.bundleName)
+                        sessionViewModel.loadData(bundleName: self.bundleName)
                     }
                 }
             }
             
-            NavigationLink(destination: QuestionView(session: session), tag: SessionModel.ScreeningSection.main, selection: $session.section) {
+            NavigationLink(destination: QuestionView(), tag: SessionViewModel.ScreeningSection.main, selection: $sessionViewModel.section) {
                 EmptyView()
             }
         }
         .background(Color.gradientBackground.ignoresSafeArea())
         .onAppear {
-            self.session.section = .meta;
+            self.sessionViewModel.section = .meta;
         }
     }
     
@@ -121,18 +119,18 @@ struct FinalProfileView: View {
         if validScreeningProfile == true {
             showingAlert = true
             
-            childProfile.specialistFirstName = session.profile.specialistFirstName
-            childProfile.specialistLastName = session.profile.specialistLastName
-            childProfile.teacherPCPFirstName = session.profile.teacher_pcpFirstName
-            childProfile.teacherPCPLastName = session.profile.teacher_pcpLastName
-            childProfile.country = session.profile.screeningLocationCountry
-            childProfile.state = session.profile.screeningLocationState
-            childProfile.city = session.profile.screeningLocationCity
-            childProfile.examDate = session.profile.date
-            childProfile.visionTestDate = session.profile.visionTestDate
-            childProfile.visionTestPassed = session.profile.visionTestResult.rawValue
-            childProfile.hearingTestDate = session.profile.hearingTestDate
-            childProfile.hearingTestPassed = session.profile.hearingTestResult.rawValue
+            childProfile.specialistFirstName = sessionViewModel.profile.specialistFirstName
+            childProfile.specialistLastName = sessionViewModel.profile.specialistLastName
+            childProfile.teacherPCPFirstName = sessionViewModel.profile.teacher_pcpFirstName
+            childProfile.teacherPCPLastName = sessionViewModel.profile.teacher_pcpLastName
+            childProfile.country = sessionViewModel.profile.screeningLocationCountry
+            childProfile.state = sessionViewModel.profile.screeningLocationState
+            childProfile.city = sessionViewModel.profile.screeningLocationCity
+            childProfile.examDate = sessionViewModel.profile.date
+            childProfile.visionTestDate = sessionViewModel.profile.visionTestDate
+            childProfile.visionTestPassed = sessionViewModel.profile.visionTestResult.rawValue
+            childProfile.hearingTestDate = sessionViewModel.profile.hearingTestDate
+            childProfile.hearingTestPassed = sessionViewModel.profile.hearingTestResult.rawValue
             
             try? moc.save()
         }
@@ -199,16 +197,16 @@ extension FinalProfileView{
     var relatedExamsSection: some View{
         Section(header: Text("Related Exams")) {
             VStack {
-                DatePicker("Vision Test Date", selection: $session.profile.visionTestDate, displayedComponents: .date)
+                DatePicker("Vision Test Date", selection: $sessionViewModel.profile.visionTestDate, displayedComponents: .date)
                 
-                if session.profile.visionTestDate < session.profile.birthday {
+                if sessionViewModel.profile.visionTestDate < sessionViewModel.profile.birthday {
                     Text("Invalid Vision Test Date: ")
                         .foregroundColor(.red)
                     Text("Patient's vision test be performed after their birthday.")
                         .font(.body .bold())
                 }
                 
-                if session.profile.visionTestExpiration == true {
+                if sessionViewModel.profile.visionTestExpiration == true {
                     Text("Vision Test Expired: ")
                         .foregroundColor(.red)
                     Text("Patient's vision test has exceeded it's 3 year limit. Please schedule/perform a new vision test.")
@@ -219,7 +217,7 @@ extension FinalProfileView{
             HStack {
                 Text("Vision Test Passed")
                 Spacer()
-                Picker("Vision Test Passed", selection: $session.profile.visionTestResult) {
+                Picker("Vision Test Passed", selection: $sessionViewModel.profile.visionTestResult) {
                     ForEach(ScreeningProfile.testStatuses.entries, id: \.self) { status in
                         Text(status.rawValue)
                             .tag(status.rawValue)
@@ -230,16 +228,16 @@ extension FinalProfileView{
             }
             
             VStack {
-                DatePicker("Hearing Test Date", selection: $session.profile.hearingTestDate, displayedComponents: .date)
+                DatePicker("Hearing Test Date", selection: $sessionViewModel.profile.hearingTestDate, displayedComponents: .date)
                 
-                if session.profile.hearingTestDate < session.profile.birthday {
+                if sessionViewModel.profile.hearingTestDate < sessionViewModel.profile.birthday {
                     Text("Invalid Hearing Test Date: ")
                         .foregroundColor(.red)
                     Text("Patient's hearing test must be performed after their birthday.")
                         .font(.body .bold())
                 }
                 
-                if session.profile.hearingTestExpiration == true {
+                if sessionViewModel.profile.hearingTestExpiration == true {
                     Text("Hearing Test Expired: ")
                         .foregroundColor(.red)
                     Text("Patient's hearing test has exceeded it's 3 year limit. Please schedule/perform a new hearing test.")
@@ -250,7 +248,7 @@ extension FinalProfileView{
             HStack {
                 Text("Hearing Test Passed")
                 Spacer()
-                Picker("Hearing Test Passed", selection: $session.profile.hearingTestResult) {
+                Picker("Hearing Test Passed", selection: $sessionViewModel.profile.hearingTestResult) {
                     ForEach(ScreeningProfile.testStatuses.entries, id: \.self) { status in
                         Text(status.rawValue)
                             .tag(status.rawValue)
@@ -271,11 +269,11 @@ extension FinalProfileView{
                     Text("Specialist First Name")
                     Text("*")
                         .foregroundColor(.accentColor)
-                    TextField("Specialist First Name", text: $session.profile.specialistFirstName)
+                    TextField("Specialist First Name", text: $sessionViewModel.profile.specialistFirstName)
                         .multilineTextAlignment(TextAlignment.trailing)
                         .autocorrectionDisabled(true)
-                        .onChange(of: session.profile.specialistFirstName) { newValue in
-                            if !session.profile.specialistFirstName.isEmpty {
+                        .onChange(of: sessionViewModel.profile.specialistFirstName) { newValue in
+                            if !sessionViewModel.profile.specialistFirstName.isEmpty {
                                 formChecks["specialistFirstName"] = true
                             } else {
                                 formChecks["specialistFirstName"] = false
@@ -287,11 +285,11 @@ extension FinalProfileView{
                     Text("Specialist Last Name")
                     Text("*")
                         .foregroundColor(.accentColor)
-                    TextField("Specialist Last Name", text: $session.profile.specialistLastName)
+                    TextField("Specialist Last Name", text: $sessionViewModel.profile.specialistLastName)
                         .multilineTextAlignment(TextAlignment.trailing)
                         .autocorrectionDisabled(true)
-                        .onChange(of: session.profile.specialistLastName) { newValue in
-                            if !session.profile.specialistLastName.isEmpty {
+                        .onChange(of: sessionViewModel.profile.specialistLastName) { newValue in
+                            if !sessionViewModel.profile.specialistLastName.isEmpty {
                                 formChecks["specialistLastName"] = true
                             } else {
                                 formChecks["specialistLastName"] = false
@@ -304,13 +302,13 @@ extension FinalProfileView{
             Group {
                 HStack {
                     Text("Teacher/PCP First Name")
-                    TextField("Teacher/PCP First Name", text: $session.profile.teacher_pcpFirstName)
+                    TextField("Teacher/PCP First Name", text: $sessionViewModel.profile.teacher_pcpFirstName)
                         .multilineTextAlignment(TextAlignment.trailing)
                 }
                 
                 HStack {
                     Text("Teacher/PCP Last Name")
-                    TextField("Teacher/PCP Last Name", text: $session.profile.teacher_pcpLastName)
+                    TextField("Teacher/PCP Last Name", text: $sessionViewModel.profile.teacher_pcpLastName)
                         .multilineTextAlignment(SwiftUI.TextAlignment.trailing)
                 }
             }
@@ -320,15 +318,15 @@ extension FinalProfileView{
                     Text("Country")
                     Text("*")
                         .foregroundColor(.accentColor)
-                    Picker("", selection: $session.profile.screeningLocationCountry) {
+                    Picker("", selection: $sessionViewModel.profile.screeningLocationCountry) {
                         Text("Select")
                             .tag("")
                         ForEach(LocationViewModel.countries.sorted { $0 < $1 }, id: \.self) { country in
                             Text(country)
                         }
                     }
-                    .onChange(of: session.profile.screeningLocationCountry) { newValue in
-                        if !session.profile.screeningLocationCountry.isEmpty {
+                    .onChange(of: sessionViewModel.profile.screeningLocationCountry) { newValue in
+                        if !sessionViewModel.profile.screeningLocationCountry.isEmpty {
                             formChecks["country"] = true
                         } else {
                             formChecks["country"] = false
@@ -337,18 +335,18 @@ extension FinalProfileView{
                     }
                 }
                 
-                Picker("State/Province/Prefecture", selection: $session.profile.screeningLocationState) {
-                    if session.profile.screeningLocationCountry == "Canada" {
+                Picker("State/Province/Prefecture", selection: $sessionViewModel.profile.screeningLocationState) {
+                    if sessionViewModel.profile.screeningLocationCountry == "Canada" {
                         ForEach(LocationViewModel.CANProvinces.entries, id: \.self) { state in
                             Text(state.rawValue)
                                 .tag(state.rawValue)
                         }
-                    } else if session.profile.screeningLocationCountry == "United Kingdom" {
+                    } else if sessionViewModel.profile.screeningLocationCountry == "United Kingdom" {
                         ForEach(LocationViewModel.UKProvinces.entries, id: \.self) { state in
                             Text(state.rawValue)
                                 .tag(state.rawValue)
                         }
-                    } else if session.profile.screeningLocationCountry == "United States" {
+                    } else if sessionViewModel.profile.screeningLocationCountry == "United States" {
                         ForEach(LocationViewModel.USStates.entries, id: \.self) { state in
                             Text(state.rawValue)
                                 .tag(state.rawValue)
@@ -361,17 +359,17 @@ extension FinalProfileView{
                 HStack {
                     Text("City/Town (Optional)")
                     Spacer()
-                    TextField("Enter City Name...", text: $session.profile.screeningLocationCity)
+                    TextField("Enter City Name...", text: $sessionViewModel.profile.screeningLocationCity)
                         .frame(width: 250)
                         .multilineTextAlignment(.trailing)
                 }
             }
             
-            DatePicker("Exam Date", selection: $session.profile.date, displayedComponents: .date)
+            DatePicker("Exam Date", selection: $sessionViewModel.profile.date, displayedComponents: .date)
             
             HStack {
                 Text("Exam Room/Department")
-                TextField("Exam Room/Department", text: $session.profile.room_department)
+                TextField("Exam Room/Department", text: $sessionViewModel.profile.room_department)
                     .multilineTextAlignment(TextAlignment.trailing)
             }
             
@@ -395,16 +393,15 @@ extension FinalProfileView{
         .frame(maxWidth: .infinity)
         .alert(alertText, isPresented: $showingAlert) {
             Button("OK", role: .cancel) {
-                session.loadData(bundleName: self.bundleName)
+                sessionViewModel.loadData(bundleName: self.bundleName)
             }
         }
     }
 }
-struct FinalProfileView_Previews: PreviewProvider {
-    static var previews: some View {
-        FinalProfileView(bundleName: "modular", session: SessionModel())
-            .onAppear {
-                theme()
-            }
-    }
+#Preview {
+    FinalProfileView(bundleName: "modular")
+        .environmentObject(SessionViewModel())
+        .onAppear {
+            theme()
+        }
 }

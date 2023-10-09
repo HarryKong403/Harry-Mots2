@@ -8,7 +8,8 @@
 import SwiftUI
 
 struct ReportMenuView: View {
-    @StateObject var session: SessionModel
+    @EnvironmentObject var sessionViewModel: SessionViewModel
+    
     @State private var searchText = ""
     @State private var isShowingTestScore = false
     @StateObject var orderModel: ConfigureOrderViewModel = ConfigureOrderViewModel(OrderItems: [ConfigureOrderModel(name: "Run")])
@@ -27,8 +28,8 @@ struct ReportMenuView: View {
                         .foregroundColor(Color.gray)
                         .multilineTextAlignment(.center)
                         .frame(width: 700)
-                        .padding(.bottom, 50)
-                    
+                        .padding(.bottom, 100)
+          
                     testScoreButton
                     
                     configureGraph
@@ -38,19 +39,16 @@ struct ReportMenuView: View {
                     configureOrder
                     
                     previewButton
-    
-                    
+                    Spacer()
                 }
             }
-        TestScoresView(session: session)
-                    .padding(.top, -60)
         }.navigationViewStyle(StackNavigationViewStyle())
     }
 }
 
 extension ReportMenuView{
-    var testScoreButton: some View{
-            NavigationLink(destination: TestScoresView(session: session)) {
+    var testScoreButton: some View {
+            NavigationLink(destination: TestScoresView()) {
                 ZStack {
                     HStack(spacing: 20){
                         Image(systemName: "book.circle")
@@ -62,15 +60,15 @@ extension ReportMenuView{
                     }.frame(width: 390, alignment: .leading)
                 }
                 .foregroundColor(.white)
-                .frame(width: 650, height: 120)
-                .background(Color.gray).cornerRadius(30)
+                .frame(width: 650, height: 80)
+                .background(Color.gray).cornerRadius(15)
             }
         }
     }
 
 extension ReportMenuView{
     var configureGraph: some View{
-        NavigationLink(destination: ConfigureReportView(session:session)) {
+        NavigationLink(destination: ConfigureReportView()) {
             ZStack {
                 HStack(spacing: 20){
                     Image(systemName: "chart.line.uptrend.xyaxis.circle")
@@ -81,15 +79,15 @@ extension ReportMenuView{
                 }.frame(width: 390, alignment: .leading)
             }
             .foregroundColor(.white)
-            .frame(width: 650, height: 120)
-            .background(Color.gray).cornerRadius(30)
+            .frame(width: 650, height: 80)
+            .background(Color.gray).cornerRadius(15)
         }
     }
 }
 
 extension ReportMenuView{
     var summaryButton: some View{
-            NavigationLink(destination: ReviewSummaryView(session: session)) {
+            NavigationLink(destination: ReviewSummaryView()) {
                 ZStack {
                     HStack(spacing: 20){
                         Image(systemName: "square.and.pencil.circle")
@@ -100,15 +98,15 @@ extension ReportMenuView{
                     }.frame(width: 390, alignment: .leading)
                 }
                 .foregroundColor(.white)
-                .frame(width: 650, height: 120)
-                .background(Color.gray).cornerRadius(30)
+                .frame(width: 650, height: 80)
+                .background(Color.gray).cornerRadius(15)
             }
     }
 }
 
 extension ReportMenuView {
     var configureOrder: some View {
-        NavigationLink(destination: ConfigureOrderView( session: session)) {
+        NavigationLink(destination: ConfigureOrderView()) {
             ZStack {
                 HStack(spacing: 20){
                     Image(systemName: "list.bullet.circle")
@@ -119,14 +117,14 @@ extension ReportMenuView {
                 }.frame(width: 390, alignment: .leading)
             }
              .foregroundColor(.white)
-             .frame(width: 650, height: 120)
-             .background(Color.gray).cornerRadius(30)
+             .frame(width: 650, height: 80)
+             .background(Color.gray).cornerRadius(15)
         }
     }
 }
 extension ReportMenuView{
     var previewButton: some View{
-            NavigationLink(destination: FinalReportPreviewView(session: session)) {
+            NavigationLink(destination: FinalReportPreviewView()) {
                 ZStack {
                     HStack(spacing: 20){
                         Image(systemName: "newspaper.circle")
@@ -138,8 +136,8 @@ extension ReportMenuView{
                     }.frame(width: 390, alignment: .leading)
                 }
                 .foregroundColor(.white)
-                .frame(width: 650, height: 120)
-                .background(Color.gray).cornerRadius(30)
+                .frame(width: 650, height: 80)
+                .background(Color.gray).cornerRadius(15)
             }
 
     }
@@ -147,13 +145,10 @@ extension ReportMenuView{
 
 struct ReportMenuView_Previews: PreviewProvider {
     static var previews: some View {
-        let session = SessionModel();
-        session.loadData(bundleName: "modular")
-        return ReportMenuView(session: session)
+     ReportMenuView()
+            .environmentObject(SessionViewModel())
     }
 }
-
-
 
 ////
 ////  ScreeningTestScores.swift

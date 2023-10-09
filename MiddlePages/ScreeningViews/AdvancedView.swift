@@ -11,11 +11,10 @@ import SwiftUI
 //add functionality to send the report to different places...
 struct AdvancedViewView: View {
    
-    @StateObject var session: SessionModel
+    @EnvironmentObject var sessionViewModel: SessionViewModel
     
-    
-    private var report: ScreeningReport {
-        self.session.report
+    private var report: ScreeningReport? {
+        self.sessionViewModel.report
     }
     
     var questionHeader: some View {
@@ -94,8 +93,10 @@ struct AdvancedViewView: View {
     var body: some View {
         List {
             Section {
-                Text(report.profile.firstName + " " + report.profile.lastName)
-                Text("Score: \(report.score) out of \(report.questionResults.count)")
+                if let report = sessionViewModel.report {
+                    Text(report.profile.firstName + " " + report.profile.lastName)
+                    Text("Score: \(report.score) out of \(report.questionResults.count)")
+                }
                 
                
             } header: {
@@ -104,8 +105,10 @@ struct AdvancedViewView: View {
             
             Section {
                 self.questionHeader
-                ForEach(report.questionResults, id: \.description.prompt) { result in
-                    self.question(result)
+                if let report = sessionViewModel.report {
+                    ForEach(report.questionResults, id: \.description.prompt) { result in
+                        self.question(result)
+                    }
                 }
             } header: {
                 Text("Questions")
@@ -113,8 +116,10 @@ struct AdvancedViewView: View {
 
             
             Section {
-                ForEach(report.subjectiveAssessment.questions, id: \.title) { question in
-                    self.subjectiveQuestion(question)
+                if let report = sessionViewModel.report {
+                    ForEach(report.subjectiveAssessment.questions, id: \.title) { question in
+                        self.subjectiveQuestion(question)
+                    }
                 }
             } header: {
                 Text("Subjective")
@@ -126,15 +131,12 @@ struct AdvancedViewView: View {
                 .font(.inriaSmall)
         }
         .onAppear {
-            self.session.section = .advancedReport;
+            self.sessionViewModel.section = .advancedReport;
         }
     }
 }
 
-struct AdvancedViewView_Previews: PreviewProvider {
-    static var previews: some View {
-        let session = SessionModel();
-        session.loadData(bundleName: "modular")
-        return AdvancedViewView(session: session)
-    }
+#Preview {
+    AdvancedViewView()
+        .environmentObject(SessionViewModel())
 }

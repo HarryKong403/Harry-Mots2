@@ -11,7 +11,7 @@ import PhotosUI
 
 struct ReviewSummaryView: View {
     @Environment(\.presentationMode) var presentationMode
-    @StateObject var session: SessionModel
+    @EnvironmentObject var sessionViewModel: SessionViewModel
     
     @State private var attentionIsOptedOut = false
     @State private var attentionSocialEmotionalFunctioningTextIsSaved = false
@@ -110,7 +110,7 @@ extension ReviewSummaryView{
 
                 Spacer()
                 
-                OptOutButtonViewModel(isChecked: $session.report.attentionSocialEmotionalFunctioningIsOptedOut)
+                OptOutButtonViewModel(isChecked: $sessionViewModel.attentionSocialEmotionalFunctioningIsOptedOut)
             }
             .padding(.horizontal)
 
@@ -120,7 +120,7 @@ extension ReviewSummaryView{
                     .disabled(attentionIsOptedOut)
                 
                 // Rich text window editor
-                EditorScreen(session: session, element: "attentionEmotionSocial", text: session.attentionSocialEmotionalFunctioningText)
+                EditorScreen(element: "attentionEmotionSocial", text: sessionViewModel.attentionSocialEmotionalFunctioningText)
                 
                 
             }
@@ -149,7 +149,7 @@ extension ReviewSummaryView{
                 
                 Spacer()
 
-                OptOutButtonViewModel(isChecked: $session.report.riskSummaryIsOptedOut)
+                OptOutButtonViewModel(isChecked: $sessionViewModel.riskSummaryIsOptedOut)
             }.padding(.horizontal)
             
             // Create a RichTextEditor entity here
@@ -158,10 +158,10 @@ extension ReviewSummaryView{
                     .disabled(riskSummaryIsOptedOut)
                 
                 // Rich text window editor
-                EditorScreen(session: session, element: "riskSummary", text: session.riskSummaryText)
+                EditorScreen(element: "riskSummary", text: sessionViewModel.riskSummaryText)
             }
             .navigationViewStyle(.stack)
-            .disabled(session.report.riskSummaryIsOptedOut)
+            .disabled(sessionViewModel.riskSummaryIsOptedOut)
             .padding(.horizontal)
         }
     }
@@ -185,7 +185,7 @@ extension ReviewSummaryView{
                 
                 Spacer()
 
-                OptOutButtonViewModel(isChecked: $session.report.summaryOfConclusionsIsOptedOut)
+                OptOutButtonViewModel(isChecked: $sessionViewModel.summaryOfConclusionsIsOptedOut)
             }.padding(.horizontal)
             
             // Create a RichTextEditor entity here
@@ -194,10 +194,10 @@ extension ReviewSummaryView{
                     .disabled(summaryOfConclusionsIsOptedOut)
                 
                 // Rich text window editor
-                EditorScreen(session: session, element: "summaryOfConclusions", text: session.summaryOfConclusionsText)
+                EditorScreen(element: "summaryOfConclusions", text: sessionViewModel.summaryOfConclusionsText)
             }
             .navigationViewStyle(.stack)
-            .disabled(session.report.summaryOfConclusionsIsOptedOut)
+            .disabled(sessionViewModel.summaryOfConclusionsIsOptedOut)
             .padding(.horizontal)
         }
     }
@@ -221,7 +221,7 @@ extension ReviewSummaryView{
                 
                 Spacer()
 
-                OptOutButtonViewModel(isChecked: $session.report.furtherTasksAndRecommendationsIsOptedOut)
+                OptOutButtonViewModel(isChecked: $sessionViewModel.furtherTasksAndRecommendationsIsOptedOut)
             }.padding(.horizontal)
             
             // Create a RichTextEditor entity here
@@ -230,10 +230,10 @@ extension ReviewSummaryView{
                     .disabled(furtherTasksAndRecommendationsIsOptedOut)
                 
                 // Rich text window editor
-                EditorScreen(session: session, element: "furtherTasksAndRecommendations", text: session.furtherTasksAndRecommendationsText)
+                EditorScreen(element: "furtherTasksAndRecommendations", text: sessionViewModel.furtherTasksAndRecommendationsText)
             }
             .navigationViewStyle(.stack)
-            .disabled(session.report.furtherTasksAndRecommendationsIsOptedOut)
+            .disabled(sessionViewModel.furtherTasksAndRecommendationsIsOptedOut)
             .padding(.horizontal)
         }
     }
@@ -257,7 +257,7 @@ extension ReviewSummaryView{
                 
                 Spacer()
 
-                OptOutButtonViewModel(isChecked: $session.report.technologyDetailsIsOptedOut)
+                OptOutButtonViewModel(isChecked: $sessionViewModel.technologyDetailsIsOptedOut)
             }.padding(.horizontal)
             
             // Create a RichTextEditor entity here
@@ -266,10 +266,10 @@ extension ReviewSummaryView{
                     .disabled(technologyDetailsIsOptedOut)
                 
                 // Rich text window editor
-                EditorScreen(session: session, element: "technologyDetails", text: session.technologyDetailsText)
+                EditorScreen(element: "technologyDetails", text: sessionViewModel.technologyDetailsText)
             }
             .navigationViewStyle(.stack)
-            .disabled(session.report.technologyDetailsIsOptedOut)
+            .disabled(sessionViewModel.technologyDetailsIsOptedOut)
             .padding(.horizontal)
         }
     }
@@ -286,7 +286,7 @@ extension ReviewSummaryView {
             
             List {
                 Section {
-                    session.previousTestsHeader
+                    sessionViewModel.previousTestsHeader
                     HStack(spacing: 210) {
                         Text("NLL-A")
                         Text("75")
@@ -317,8 +317,8 @@ extension ReviewSummaryView{
         Button(action: {
             
         }) {
-            NavigationLink(destination: ReportMenuView(session: session)) {
-                HStack{
+            NavigationLink(destination: ReportMenuView()) {
+                HStack  {
                            Spacer()
                            Text("Next")
                                .font(.inria)
@@ -329,7 +329,6 @@ extension ReviewSummaryView{
                                .cornerRadius(20)
                                .padding(.trailing, 60)
                        }
-                
             }
         }
     }
@@ -337,8 +336,7 @@ extension ReviewSummaryView{
 
 struct ReviewSummaryView_Previews: PreviewProvider {
     static var previews: some View {
-        let session = SessionModel();
-        session.loadData(bundleName: "modular")
-      return ReviewSummaryView(session: session)
+        ReviewSummaryView()
+            .environmentObject(SessionViewModel())
     }
 }

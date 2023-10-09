@@ -9,10 +9,8 @@ import SwiftUI
 import PhotosUI
 
 struct PhotoPickerView: View {
-    @StateObject var session: SessionModel
-
+    @StateObject var photoPicker = PhotoPickerViewModel()
     var body: some View {
-        @StateObject var photoPicker = PhotoPickerViewModel(sessionModel: session)
         VStack {
             PhotosPicker(selection: $photoPicker.imageSelection, matching: .images) {
                 Text("Select image")
@@ -23,12 +21,6 @@ struct PhotoPickerView: View {
     }
 }
 
-
-struct PhotoPickerView_Previews: PreviewProvider {
-    static var previews: some View {
-        let sesion = SessionModel()
-        sesion.loadData(bundleName: "modular")
-        return PhotoPickerView(session: sesion)
-    }
+#Preview {
+    PhotoPickerView()
 }
-

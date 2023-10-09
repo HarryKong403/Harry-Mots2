@@ -14,9 +14,12 @@ extension URL: Identifiable {
 }
 
 struct QuestionView: View {
-
-    @ObservedObject var session: SessionModel
-
+    @EnvironmentObject var sessionViewModel: SessionViewModel
+    
+    private var report: ScreeningReport? {
+       return self.sessionViewModel.report
+    }
+    @State var getAgeAppropriateIQuestions: [String] = []
     @State private var choices: [String] = []
     @State private var targets: [CGFloat] = [];
     @State private var imageFocused: UIImage? = nil
@@ -26,12 +29,15 @@ struct QuestionView: View {
 
     @State private var homeConfirm = false
 
+    
+   
     var header: some View {
         VStack(alignment: .center) {
             HStack {
-                Text("ID #\(self.session.activeQuestion.id)")
-
-                Text("\(session.questionIndex.description) of \(session.model.questions.count)")
+             //   Text("ID #\(sessionViewModel.activeQuestion.id)")
+                if let model = sessionViewModel.model {
+                    Text("\(sessionViewModel.questionIndex.description) of \(model.questions.count)")
+                }
             }
             .foregroundColor(.gray)
             .toolbar {
@@ -43,7 +49,9 @@ struct QuestionView: View {
                     VStack {
                         Text("Confirm Exit Session")
                         Button("Go Home") {
-                            self.session.showingScreening.wrappedValue.toggle()
+                            if let showingScreening = sessionViewModel.showingScreening {
+                                showingScreening.wrappedValue.toggle()
+                            }
                         }
 
                         Button("Cancel") {
@@ -58,45 +66,34 @@ struct QuestionView: View {
             .ignoresSafeArea()
 
             HStack {
-//                CyclicProgressView(progress: Double(session.questionIndex) / Double(session.model.questions.count), label: String(format: "%d%%", Int(Double(session.questionIndex) / Double(session.model.questions.count) * 100)), color: .green)
-//                    .padding()
-
-//                Spacer()
-                
-                VStack{
-                    Text(self.session.activeQuestion.prompt)
-                        .font(.inriaBold)
-                        .fontWeight(.bold)
-                    
+                VStack {
+               
+                    Text(sessionViewModel.activeQuestion.prompt)
+//                        .font(.inriaBold)
+//                        .fontWeight(.bold)
                 }
 //
-//                Spacer()
 
-//                CyclicProgressView(secondsStart: session.activeQuestion.maxTime, secondsLeft: session.activeQuestion.maxTime - session.activeReport.time)
-//                    .onAppear {
-//                        self.startTime = Date();
-//                    }
-//                    .onChange(of: self.session.questionIndex) { _ in
-//                        self.startTime = Date();
-//                    }
-//                    .onReceive(timer) { time in
-//                        session.activeReport.time = time.timeIntervalSince(self.startTime);
-//                    }
-//                    .onDisappear {
-//                        self.timer.upstream.connect().cancel()
-//                    }
-//                    .padding()
             }
             .padding()
+        }.onAppear {
+            sessionViewModel.loadData(bundleName: "modular")
+           // sessionViewModel.getAgeAppropriatePrompts()
         }
     }
     
+
+    
+//    func getQuestion(_ question: ScreeningQuestionDescriptor) -> some View {
+//        return Text(question.prompt)
+//    }
+    
     var category: some View{
         HStack(spacing: 0) {
-            Text("Category: \(self.session.activeQuestion.category)")
+            Text("Category: \(sessionViewModel.activeQuestion.category)")
                 .font(.inria)
                 .padding(.leading)
-            Text("Sub-category: \(self.session.activeQuestion.subCategory)")
+            Text("Sub-category: \(sessionViewModel.activeQuestion.subCategory)")
                 .font(.inria)
                 .padding(.leading)
         }
@@ -105,27 +102,31 @@ struct QuestionView: View {
 
     var image: some View {
         HStack{
-            CyclicProgressView(progress: Double(session.questionIndex) / Double(session.model.questions.count), label: String(format: "%d%%", Int(Double(session.questionIndex) / Double(session.model.questions.count) * 100)), color: .green)
-                                .padding()
+            if let model = sessionViewModel.model {
+                CyclicProgressView(progress: Double(sessionViewModel.questionIndex) / Double(model.questions.count), label: String(format: "%d%%", Int(Double(sessionViewModel.questionIndex) / Double(model.questions.count) * 100)), color: .green)
+                    .padding()
+            } else {
+                Text("Model is empty")
+            }
             Spacer()
-            Image(self.session.activeQuestion.image)
+            Image(sessionViewModel.activeQuestion.image)
                 .resizable()
                 .aspectRatio(contentMode: .fit)
                 .onTapGesture {
                     withAnimation {
-                        self.imageFocused = UIImage(named: self.session.activeQuestion.image);
+                        self.imageFocused = UIImage(named: sessionViewModel.activeQuestion.image);
                     }
                 }
             Spacer()
-            CyclicProgressView(secondsStart: session.activeQuestion.maxTime, secondsLeft: session.activeQuestion.maxTime - session.activeReport.time)
+            CyclicProgressView(secondsStart: sessionViewModel.activeQuestion.maxTime, secondsLeft: sessionViewModel.activeQuestion.maxTime - sessionViewModel.activeReport.time)
                                 .onAppear {
                                     self.startTime = Date();
                                 }
-                                .onChange(of: self.session.questionIndex) { _ in
+                                .onChange(of: sessionViewModel.questionIndex) { _ in
                                     self.startTime = Date();
                                 }
                                 .onReceive(timer) { time in
-                                    session.activeReport.time = time.timeIntervalSince(self.startTime);
+                                    sessionViewModel.activeReport.time = time.timeIntervalSince(self.startTime);
                                 }
                                 .onDisappear {
                                     self.timer.upstream.connect().cancel()
@@ -147,7 +148,7 @@ struct QuestionView: View {
     var reportNotes: some View {
         
         VStack {
-            TextField("Type Your Notes...", text: self.$session.activeReport.notes)
+            TextField("Type Your Notes...", text: $sessionViewModel.activeReport.notes)
                 .padding(30)
                 .padding(.horizontal)
                 .font(.inria)
@@ -190,9 +191,6 @@ struct QuestionView: View {
                
                 .foregroundColor(.green)
                 .cornerRadius(30)
-//                .padding(.horizontal)
-//                .padding(.leading)
-//                .padding(.bottom)
                 
                 .overlay(
                         RoundedRectangle(cornerRadius: 30)
@@ -213,8 +211,8 @@ struct QuestionView: View {
             //notes/media
             Group {
                 Button("Incorrect") {
-                    self.session.activeReport.score = false;
-                    self.session.nextQuestion()
+                    sessionViewModel.activeReport.score = false;
+                    sessionViewModel.nextQuestion()
                 }
                 .font(.inriaBoldSubtitle)
                 .foregroundColor(.red)
@@ -237,7 +235,7 @@ struct QuestionView: View {
                             .font(.inriaBoldSubtitle)
 
                         HStack {
-                            if let url = self.session.activeReport.videoURL {
+                            if let url = sessionViewModel.activeReport.videoURL {
                                 Button("View Recording") {
                                     showingRecording = url as URL;
                                     showingVideoNotes = false;
@@ -257,7 +255,7 @@ struct QuestionView: View {
                                 .padding()
                             }
 
-                            if self.session.activeReport.photo != nil {
+                            if sessionViewModel.activeReport.photo != nil {
                                 Button("View Photo") {
                                     showingPhoto = true;
                                     showingVideoNotes = false;
@@ -285,13 +283,13 @@ struct QuestionView: View {
                     VideoPlayer(player: AVPlayer(url: url as URL))
                 }
                 .fullScreenCover(isPresented: $recording) {
-                    ScreeningVideoRecorder(recording: $recording, movieDump: self.$session.activeReport.videoURL)
+                    ScreeningVideoRecorder(recording: $recording, movieDump: $sessionViewModel.activeReport.videoURL)
                 }
                 .sheet(isPresented: $showingPhoto) {
-                    Image(uiImage: self.session.activeReport.photo!)
+                    Image(uiImage: sessionViewModel.activeReport.photo!)
                 }
                 .fullScreenCover(isPresented: $takingPhoto) {
-                    ScreeningPhotoRecorder(takingPhoto: $takingPhoto, dump: self.$session.activeReport.photo)
+                    ScreeningPhotoRecorder(takingPhoto: $takingPhoto, dump: $sessionViewModel.activeReport.photo)
                 }
 
                 QuestionControl(systemName: "pencil") {
@@ -304,9 +302,9 @@ struct QuestionView: View {
                 QuestionControl(systemName: "info.circle.fill") {
                    showingInfo = true
                 }.popover(isPresented: $showingInfo) {
-                    Text(self.session.activeQuestion.hint)
+                    Text(sessionViewModel.activeQuestion.hint)
                         .onAppear {
-                            self.session.activeReport.hints += 1
+                            sessionViewModel.activeReport.hints += 1
                         }
                         .font(.inriaSmall)
                         .multilineTextAlignment(.center)
@@ -322,8 +320,8 @@ struct QuestionView: View {
 
             Group {
                 Button("Correct") {
-                    self.session.activeReport.score = true;
-                    self.session.nextQuestion()
+                    sessionViewModel.activeReport.score = true;
+                    sessionViewModel.nextQuestion()
                 }
                 .font(.inriaBoldSubtitle)
                 .foregroundColor(.green)
@@ -390,9 +388,9 @@ struct QuestionView: View {
         
             HStack {
                 
-                ForEach(self.session.activeQuestion.helpers, id: \.self) { helper in
+                ForEach(sessionViewModel.activeQuestion.helpers, id: \.self) { helper in
                     Button(helper) {
-                        self.session.activeReport.notes = helper
+                        sessionViewModel.activeReport.notes = helper
                     }
                     .font(.inria)
                     .padding()
@@ -429,48 +427,20 @@ struct QuestionView: View {
                 self.imageFocus
             }
 
-            NavigationLink(destination: CompletionView(session: session), tag: SessionModel.ScreeningSection.finished, selection: $session.section) {
+            NavigationLink(destination: CompletionView(), tag: SessionViewModel.ScreeningSection.finished, selection: $sessionViewModel.section) {
                 EmptyView()
             }
         }
         .navigationTitle("Screening")
         .onAppear {
-            self.session.section = .main;
+            sessionViewModel.section = .main;
         }
     }
 }
 
-struct QuestionView_Previews: PreviewProvider {
-    static var main: some View {
-        let sesion = SessionModel()
-        sesion.loadData(bundleName: "modular")
-        return QuestionView(session: sesion)
-    }
-
-    static var previews: some View {
-        Group {
-            if #available(iOS 15.0, *) {
-                Group {
-                    self.main
-                    self.main
-                        .preferredColorScheme(.dark)
-                }
-               // .previewInterfaceOrientation(.landscapeLeft)
-            } else {
-                // Fallback on earlier versions
-            };
-            if #available(iOS 15.0, *) {
-                Group {
-                    self.main
-                    self.main
-                        .preferredColorScheme(.dark)
-                }
-                //.previewInterfaceOrientation(.portrait)
-            } else {
-                // Fallback on earlier versions
-            }
-        }
-    }
+#Preview {
+    QuestionView()
+        .environmentObject(SessionViewModel())
 }
 
 

@@ -9,7 +9,7 @@
 import SwiftUI
 
 struct ChildMoodAndShirtColorView: View {
-    @StateObject var session: SessionModel
+    @EnvironmentObject var sessionViewModel: SessionViewModel
     
     let moods = ["Happy", "Neutral", "Nervous", "Confident", "Sad", "Angry", "Excited", "Tired"]
     let shirtColors = ["Red", "Blue", "Green", "Yellow", "Orange", "Pink", "Purple", "White", "Black", "Gray"]
@@ -30,14 +30,14 @@ struct ChildMoodAndShirtColorView: View {
                 }.padding(.leading, 20)
                 HStack {
                     Menu {
-                        Picker("Child Mood", selection: $session.selectedMood) {
+                        Picker("Child Mood", selection: $sessionViewModel.selectedMood) {
                             ForEach(moods, id: \.self) {
                                 Text("\($0)")
                             }
                         }
                     } label: {
                         HStack {
-                            Text(session.selectedMood)
+                            Text(sessionViewModel.selectedMood)
                                 .font(.custom("Montserrat Regular", size: 16))
                                 .foregroundColor(.black)
                                 .padding()
@@ -54,7 +54,7 @@ struct ChildMoodAndShirtColorView: View {
                     Spacer().frame(maxWidth: 130)
                     
                     Menu {
-                        Picker("Select shirt color", selection: $session.selectedShirtColor) {
+                        Picker("Select shirt color", selection: $sessionViewModel.selectedShirtColor) {
                             ForEach(shirtColors, id: \.self) {
                                 Text("\($0)")
                             }
@@ -62,7 +62,7 @@ struct ChildMoodAndShirtColorView: View {
                         
                     } label: {
                         HStack {
-                            Text(session.selectedShirtColor)
+                            Text(sessionViewModel.selectedShirtColor)
                                 .font(.custom("Montserrat Regular", size: 16))
                                 .foregroundColor(.black)
                                 .padding()
@@ -81,10 +81,8 @@ struct ChildMoodAndShirtColorView: View {
     }
 }
 
-struct ChildMoodView_Previews: PreviewProvider  {
-    static var previews: some View {
-        let session = SessionModel();
-        session.loadData(bundleName: "modular")
-        return ChildMoodAndShirtColorView(session: session)
-    }
+#Preview  {
+    ChildMoodAndShirtColorView()
+        .environmentObject(SessionViewModel())
 }
+ 

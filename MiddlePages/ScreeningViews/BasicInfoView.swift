@@ -8,8 +8,9 @@
 import SwiftUI
 
 struct BasicInfoView: View {
-   @State private var referralReasonBackgroundInfoText = ""
-   @StateObject var session: SessionModel
+    @EnvironmentObject var sessionViewModel: SessionViewModel
+    @State private var referralReasonBackgroundInfoText = ""
+
     var body: some View {
         ZStack{
             Color.gradientBackground.ignoresSafeArea()
@@ -126,7 +127,7 @@ extension BasicInfoView {
                 }
                 List {
                     Section {
-                        session.previousTestsHeader
+                        sessionViewModel.previousTestsHeader
                             .padding(.trailing, 50)
                         HStack {
                             Text("1")
@@ -415,7 +416,7 @@ extension BasicInfoView {
                 }
                 List {
                     Section {
-                        session.previousTestsHeader
+                        sessionViewModel.previousTestsHeader
                             .padding(.trailing, 50)
                         HStack {
                             Text("1")
@@ -472,9 +473,8 @@ struct ScreeningPreviousTestsHeader: View {
 
 struct BasicInfoView_Previews: PreviewProvider {
     static var previews: some View {
-        let session = SessionModel();
-        session.loadData(bundleName: "modular")
-        return BasicInfoView(session: session)
+        BasicInfoView()
+            .environmentObject(SessionViewModel())
     }
 }
 
@@ -897,13 +897,5 @@ struct BasicInfoView_Previews: PreviewProvider {
 //            Text("Date")
 //                .font(.custom("InriaSans-Regular", size: 20))
 //        }.listRowBackground(Color("ui-commentBackground"))
-//    }
-//}
-//
-//struct BasicInfoView_Previews: PreviewProvider {
-//    static var previews: some View {
-//        let session = SessionModel();
-//        session.loadData(bundleName: "modular")
-//        return BasicInfoView(session: session)
 //    }
 //}

@@ -6,10 +6,10 @@ fileprivate let fps: Double = 15
 fileprivate let names: [String] = ["CongratulationsPageAnimation1", "CongratulationsPageAnimation2", "CongratulationsPageAnimation3", "CongratulationsPageAnimation4", "CongratulationsPageAnimation5", "CongratulationsPageAnimation6", "CongratulationsPageAnimation7", "CongratulationsPageAnimation8", "CongratulationsPageAnimation9", "CongratulationsPageAnimation10", "CongratulationsPageAnimation11", "CongratulationsPageAnimation12", "CongratulationsPageAnimation13", "CongratulationsPageAnimation14", "CongratulationsPageAnimation15", "CongratulationsPageAnimation16", "CongratulationsPageAnimation17"]
 
 struct CompletionView: View {
+    @EnvironmentObject var sessionViewModel: SessionViewModel
+    
     @State private var isActive = false
     @State private var selectedTab: Int?
-
-    @StateObject var session: SessionModel
     @State private var startTime: Date = Date().addingTimeInterval(3)
     @State private var currTime: Date = Date()
     private let timer = Timer.publish(every: 1 / fps, on: .main, in: .common).autoconnect()
@@ -73,15 +73,15 @@ struct CompletionView: View {
                 }}
             .navigationTitle("Screening Complete")
             .onAppear {
-                self.session.section = .finished;
+                self.sessionViewModel.section = .finished;
             }
-            .tabItem {}.tag(0)
-            SubjectiveView(session: session)
-                .tabItem { }
-                .tag(1)
-            ConfigureReportView(session: session)
-                .tabItem {}
-                .tag(2)
+//            .tabItem {}.tag(0)
+//            SubjectiveView()
+//                .tabItem { }
+//                .tag(1)
+//            ConfigureReportView(session: session)
+//                .tabItem {}
+//                .tag(2)
         }.tabViewStyle(.page(indexDisplayMode: .never))
          .ignoresSafeArea()
 
@@ -130,7 +130,7 @@ extension CompletionView{
                     .cornerRadius(10)
             }
             .background(
-                NavigationLink(destination: SubjectiveView(session: session), isActive: $isActive) {
+                NavigationLink(destination: SubjectiveView(), isActive: $isActive) {
                     EmptyView()
                 }
                     .hidden()
@@ -143,8 +143,7 @@ extension CompletionView{
 }
 struct CompletionView_Previews: PreviewProvider {
     static var previews: some View {
-        let sesion = SessionModel()
-        sesion.loadData(bundleName: "modular")
-        return CompletionView(session: sesion)
+       CompletionView()
+            .environmentObject(SessionViewModel())
     }
 }
