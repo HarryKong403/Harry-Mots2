@@ -9,13 +9,15 @@ import Foundation
 import SwiftUI
 
 struct ScreeningQuestionReport {
-    let description: ScreeningQuestionDescriptor
+    var description: ScreeningQuestionDescriptor
     let index: Int
    
     var time: TimeInterval
-    var hints: Int
+    var prompts: Int
+    var procedures: Int
     var score: Bool
     var notes: String
+    var repeats: Int
    
     var videoURL: NSURL?
     var photo: UIImage?
@@ -23,10 +25,11 @@ struct ScreeningQuestionReport {
 
 struct ScreeningQuestionDescriptor: Codable {
     let id: String
-    let prompt: String
+    let question: String
     let category: String
     let subCategory: String
-    let hint: String
+    let prompt: String
+    let procedure: String
     
     let helpers: [String]
     
@@ -67,18 +70,36 @@ struct ScreeningModel: Codable {
     var questions: [ScreeningQuestionDescriptor]
 }
 
-//struct PreviousTests {
-//    let name: String = "NLL-A"
-//    let score: String = "75"
-//    let date: String = "06/28/2023"
-//
-//    var previousTests: [PreviousTests]
-//}
+struct PreviousTests {
+    let name: String = "NLL-A"
+    let score: String = "75"
+    let date: String = "06/28/2023"
+    
+    var previousTests: [PreviousTests]
+}
 
 
 
 struct ScreeningReport: Identifiable, Hashable {
-
+    var observationImpressionCommentsIsOptedOut = false
+    var observationImpressionCommentsTextIsSaved = false
+    
+    var attentionSocialEmotionalFunctioningIsOptedOut = false
+    var attentionSocialEmotionalFunctioningTextIsSaved = false
+    
+    var riskSummaryIsOptedOut = false
+    var riskSummaryTextIsSaved = false
+    
+    var summaryOfConclusionsIsOptedOut = false
+    var summaryOfConclusionsTextIsSaved = false
+    
+    var furtherTasksAndRecommendationsIsOptedOut = false
+    var furtherTasksAndRecommendationsTextIsSaved = false
+    
+    var technologyDetailsIsOptedOut = false
+    var technologyDetailsTextIsSaved = false
+    
+    var weakestCategoriesIsOptedOut = false
     
     var id: String {
         databaseID
@@ -318,6 +339,20 @@ struct ChartAndGraphModel: Identifiable {
     let categoryPercentage: Int
     let color: Color
     
+    //goes to next question OR goes to finished if no more exist
+    func nextQuestion() {
+        if (self.questionIndex < self.model.questions.count - 85) {
+            self.questionIndex += 1
+        } else {
+            self.section = .finished;
+        }
+    }
+    
+    func previousQuestion() {
+        if (self.questionIndex > 0) {
+            self.questionIndex -= 1
+        }
+    }
 }
 
 

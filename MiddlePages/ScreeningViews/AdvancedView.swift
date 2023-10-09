@@ -47,7 +47,7 @@ struct AdvancedViewView: View {
     func question(_ question: ScreeningQuestionReport) -> some View {
         HStack {
             Text((question.index + 1).description)
-            Text(question.description.prompt)
+            Text(question.description.question)
                 .fontWeight(.bold)
                 .frame(minWidth: 200, maxWidth: .infinity, alignment: .leading)
             HStack {
@@ -76,7 +76,9 @@ struct AdvancedViewView: View {
                 .frame(width: 60)
             Text(question.time > question.description.maxTime ? "LATE" : "")
                 .frame(width: 60)
-            Text(question.hints > 0 ? question.hints.description : "")
+            Text(question.prompts > 0 ? question.description.prompt : "")
+                .frame(width: 60)
+            Text(question.procedures > 0 ? question.description.procedure : "")
                 .frame(width: 60)
             Text(question.notes)
                 .frame(width: 200)

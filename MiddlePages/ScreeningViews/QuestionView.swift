@@ -66,14 +66,102 @@ struct QuestionView: View {
             .ignoresSafeArea()
 
             HStack {
-                VStack {
-               
-                    Text(sessionViewModel.activeQuestion.prompt)
-//                        .font(.inriaBold)
-//                        .fontWeight(.bold)
+                Spacer()
+                
+                Button {
+                    self.sessionViewModel.previousQuestion()
+                } label: {
+                    Image(systemName: "arrow.backward.square.fill")
+                        .font(.system(size: 60))
+                        .fontWeight(.bold)
                 }
+                
+                Spacer()
+                
+                // By skipping a question, it is counted as incorrect
+                Button {
+                    self.sessionViewModel.activeReport.score = false
+                    
+                    sessionViewModel.correct[session.questionIndex] = 0
+                    sessionViewModel.incorrect[session.questionIndex] = 0
+                    sessionViewModel.skip[session.questionIndex] = 1
+                    
+                    self.sessionViewModel.nextQuestion()
+                } label: {
+                    Text("Skip Question")
+                        .foregroundColor(.black)
+                        .padding(.horizontal, 40)
+                        .padding(.vertical, 15)
+                        .background(Color.gray.opacity(0.2))
+                        .cornerRadius(20)
+                        .font(.inria)
+                        .fontWeight(.bold)
+                }
+                
+                Spacer()
+                
+                Button {
+                    // If no response was given then count it as a skipped question
+                    if sessionViewModel.correct[sessionViewModel.questionIndex] == nil && sessionViewModel.incorrect[sessionViewModel.questionIndex] == nil && session.skip[sessionViewModel.questionIndex] == nil {
+                        sessionViewModel.correct[sessionViewModel.questionIndex] = 0
+                        sessionViewModel.incorrect[sessionViewModel.questionIndex] = 0
+                        sessionViewModel.skip[sessionViewModel.questionIndex] = 1
+                    }
+                    
+                    self.sessionViewModel.nextQuestion()
+                } label: {
+                    Image(systemName: "arrow.forward.square.fill")
+                        .font(.system(size: 60))
+                        .fontWeight(.bold)
+                }
+                
+                Spacer()
+            }
+            
+            HStack {
+//                CyclicProgressView(progress: Double(session.questionIndex) / Double(session.model.questions.count), label: String(format: "%d%%", Int(Double(session.questionIndex) / Double(session.model.questions.count) * 100)), color: .green)
+//                    .padding()
+
+//                Spacer()
+                
+                VStack{
+                    Text(self.sessionViewModel.activeQuestion.question)
+                        .font(.inriaBold)
+                        .fontWeight(.bold)
+                    
+                    HStack {
+                        Button {
+                            self.sessionViewModel.activeReport.repeats += 1
+                        } label: {
+                            Text("Repeat Question")
+                                .foregroundColor(.black)
+                                .padding(.horizontal, 40)
+                                .padding(.vertical, 15)
+                                .background(Color.gray.opacity(0.2))
+                                .cornerRadius(20)
+                        }
+                        .font(.inria)
+                        .fontWeight(.bold)
+                        
+                    }
+                }
+                
 //
 
+//                CyclicProgressView(secondsStart: session.activeQuestion.maxTime, secondsLeft: session.activeQuestion.maxTime - session.activeReport.time)
+//                    .onAppear {
+//                        self.startTime = Date();
+//                    }
+//                    .onChange(of: self.session.questionIndex) { _ in
+//                        self.startTime = Date();
+//                    }
+//                    .onReceive(timer) { time in
+//                        session.activeReport.time = time.timeIntervalSince(self.startTime);
+//                    }
+//                    .onDisappear {
+//                        self.timer.upstream.connect().cancel()
+//                    }
+//                    .padding()
             }
             .padding()
         }.onAppear {
@@ -97,7 +185,6 @@ struct QuestionView: View {
                 .font(.inria)
                 .padding(.leading)
         }
-        
     }
 
     var image: some View {
@@ -108,6 +195,7 @@ struct QuestionView: View {
             } else {
                 Text("Model is empty")
             }
+            
             Spacer()
             Image(sessionViewModel.activeQuestion.image)
                 .resizable()
@@ -133,16 +221,16 @@ struct QuestionView: View {
                                 }
                                 .padding()
         }
-            .padding(20)
+        .padding(20)
     }
-    
 
     @State private var showingVideoNotes = false;
     @State private var showingRecording: URL? = nil
     @State private var recording = false
     @State private var showingPhoto = false;
-    @State private var takingPhoto = false
-    @State private var showingInfo = false;
+    @State private var takingPhoto = false;
+    @State private var showingPrompt = false;
+    @State private var showingProcedure = false;
     @State private var showingNotes = false;
 
     var reportNotes: some View {
@@ -209,19 +297,31 @@ struct QuestionView: View {
     var mainControls: some View {
         HStack {
             //notes/media
-            Group {
-                Button("Incorrect") {
-                    sessionViewModel.activeReport.score = false;
-                    sessionViewModel.nextQuestion()
+            VStack {
+                
+                
+                Group {
+                    Button {
+                        self.sessionViewModel.activeReport.score = false
+
+                        sessionViewModel.correct[session.questionIndex] = 0
+                        sessionViewModel.incorrect[session.questionIndex] = 1
+                        sessionViewModel.skip[session.questionIndex] = 0
+                        
+                        self.sessionViewModel.nextQuestion()
+                    } label: {
+                        Text("0")
+                            .font(.inriaBoldSubtitle)
+                            .foregroundColor(.red)
+                            .padding(.horizontal, 40)
+                            .padding(.vertical, 10)
+                    }
                 }
-                .font(.inriaBoldSubtitle)
-                .foregroundColor(.red)
-                .padding(10.5)
-            }
-            .overlay(
-                    RoundedRectangle(cornerRadius: 30)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 20)
                         .stroke(Color.red, lineWidth: 3)
                 )
+            }
         
             Spacer()
 
@@ -291,7 +391,7 @@ struct QuestionView: View {
                 .fullScreenCover(isPresented: $takingPhoto) {
                     ScreeningPhotoRecorder(takingPhoto: $takingPhoto, dump: $sessionViewModel.activeReport.photo)
                 }
-
+                
                 QuestionControl(systemName: "pencil") {
                     showingNotes = true;
                 }.popover(isPresented: $showingNotes) {
@@ -301,34 +401,47 @@ struct QuestionView: View {
                 //test info  hints / repeat
                 QuestionControl(systemName: "info.circle.fill") {
                    showingInfo = true
-                }.popover(isPresented: $showingInfo) {
-                    Text(sessionViewModel.activeQuestion.hint)
+                }.popover(isPresented: $showingPrompt) {
+                    Text(sessionViewModel.activeQuestion.prompt)
                         .onAppear {
-                            sessionViewModel.activeReport.hints += 1
+                            sessionViewModel.activeReport.prompts = 1
                         }
                         .font(.inriaSmall)
                         .multilineTextAlignment(.center)
                         .padding(10)
                 }
-                
-                QuestionControl(systemName: "repeat") {
 
+                QuestionControl(systemName: "info.circle.fill") {
+                    showingProcedure = true
+                }.popover(isPresented: $showingProcedure) {
+                    Text(self.session.activeQuestion.procedure)
+                        .font(.inriaSmall)
+                        .multilineTextAlignment(.center)
+                        .padding(10)
                 }
             }
 
             Spacer()
 
             Group {
-                Button("Correct") {
-                    sessionViewModel.activeReport.score = true;
-                    sessionViewModel.nextQuestion()
+                Button {
+                    self.sessionViewModel.activeReport.score = true
+                    
+                    sessionViewModel.correct[session.questionIndex] = 1
+                    sessionViewModel.incorrect[session.questionIndex] = 0
+                    sessionViewModel.skip[session.questionIndex] = 0
+                    
+                    self.sessionViewModel.nextQuestion()
+                } label: {
+                    Text("+1")
+                        .font(.inriaBoldSubtitle)
+                        .foregroundColor(.green)
+                        .padding(.horizontal, 40)
+                        .padding(.vertical, 10)
                 }
-                .font(.inriaBoldSubtitle)
-                .foregroundColor(.green)
-                .padding(10.5)
             }
             .overlay(
-                    RoundedRectangle(cornerRadius: 30)
+                    RoundedRectangle(cornerRadius: 20)
                         .stroke(Color.green, lineWidth: 3)
                 )
             
@@ -387,7 +500,6 @@ struct QuestionView: View {
     var helpers: some View {
         
             HStack {
-                
                 ForEach(sessionViewModel.activeQuestion.helpers, id: \.self) { helper in
                     Button(helper) {
                         sessionViewModel.activeReport.notes = helper
@@ -399,6 +511,13 @@ struct QuestionView: View {
                     .cornerRadius(20)
                
                 }
+                .font(.inria)
+                .padding()
+                .background(Color.gray.opacity(0.2))
+                .foregroundColor(.black)
+                .cornerRadius(20)
+           
+            }
         }
     }
 

@@ -52,7 +52,9 @@ extension EditorScreen {
     
     var saveButton: some View {
         Button(action: {
-            if element == "attentionEmotionSocial" {
+            if element == "additionalComments" {
+                sessionViewModel.additionalCommentsText = text
+            } else if element == "attentionEmotionSocial" {
                 sessionViewModel.attentionSocialEmotionalFunctioningText = text
             } else if element == "riskSummary" {
                 sessionViewModel.riskSummaryText = text

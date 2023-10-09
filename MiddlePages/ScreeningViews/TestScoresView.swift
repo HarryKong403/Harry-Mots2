@@ -46,10 +46,16 @@ struct TestScoresView: View {
     @State var skippedValue: Float = 0.0
     @State var incorrectValue: Float = 0.0
     
+    @State var correct = 0
+    @State var incorrect = 0
+    @State var skip = 0
+    
     // for info button
     @State private var isPopoverPresented = false
 
-    
+    @State private var videoHighlight = false
+    @State private var photoHighlight = false
+    @State private var audioHighlight = false
     
     var body: some View {
         ZStack {
@@ -80,92 +86,114 @@ struct TestScoresView: View {
             Text("Media")
                 .frame(width: 70, alignment: .center)
                 .padding(.horizontal)
-            Text("Question")
-                .frame(width: 340, alignment: .center)
-                .padding(.horizontal)
-            Text("Score")
-                .frame(width: 50, alignment: .center)
+            Text("Question/Task")
+                .frame(width: 320, alignment: .center)
                 .padding(.horizontal)
             Text("P/R/OT")
                 .frame(width: 100, alignment: .center)
                 .padding(.horizontal)
+            
+            if selectedDisplayMode == "Default" {
+                Text("Category")
+                    .frame(width: 80, alignment: .center)
+                    .padding(.horizontal)
+            }
+            
+            Text("Score")
+                .frame(width: 50, alignment: .center)
+                .padding(.horizontal)
             Text("Notes")
                 .frame(alignment: .center)
                 .padding(.horizontal)
-        }.font(.custom("InriaSans-regular", size: 20))
-         .bold()
+            
+        }
+        .font(.custom("InriaSans-regular", size: 20))
+        .bold()
     }
+    
     func question(_ question: ScreeningQuestionReport) -> some View {
+        
         HStack {
             Text((question.index + 1).description)
                 .font(.custom("InriaSans-regular", size: 20))
                 .frame(width: 30)
             
             HStack {
-             //   if let url = question.videoURL {
-                    Button {
-                     //  showingVideo = url as URL;
-                    } label: {
-                        Image(systemName: "video.fill")
-                            .resizable()
-                            .scaledToFit()
-                            .foregroundColor(.black)
-                            .frame(width: 15, height: 15)
-                    }
-                // }
-           //     if let url = question.photo {
-                    Button {
-                         showingPhoto = true
-                    } label: {
-                        Image(systemName: "headphones")
-                            .resizable()
-                            .scaledToFit()
-                            .foregroundColor(.black)
-                            .frame(width: 12, height: 12)
-                    }
-                    .sheet(isPresented: $showingPhoto) {
-                      //  Image(uiImage: url)
-                    }
                 Button {
-                        showingPhoto = true
-                    } label: {
-                        Image(systemName: "camera.fill")
-                            .resizable()
-                            .scaledToFit()
-                            .foregroundColor(.black)
-                            .frame(width: 15, height: 15)
+                    if session.activeReport.videoURL != nil {
+                        videoHighlight = true
                     }
-                    .sheet(isPresented: $showingPhoto) {
-                    //    Image(uiImage: url)
+                } label: {
+                    Image(systemName: "video.fill")
+                        .resizable()
+                        .scaledToFit()
+                        .foregroundColor(.black)
+                        .frame(width: 15, height: 15)
+                        .padding(5)
+                        .background(videoHighlight ? Color.white : .clear)
+                        .cornerRadius(5)
+                }
+
+                Button {
+                    if session.activeReport.photo != nil {
+                        photoHighlight = true
                     }
-          //      }
+                } label: {
+                    Image(systemName: "camera.fill")
+                        .resizable()
+                        .scaledToFit()
+                        .foregroundColor(.black)
+                        .frame(width: 15, height: 15)
+                        .padding(5)
+                        .background(photoHighlight ? Color.white : .clear)
+                        .cornerRadius(5)
+                }
+                .sheet(isPresented: $showingPhoto) {
+                //    Image(uiImage: url)
+                }
             }
             .frame(width: 70, alignment: .center)
             .padding(.horizontal)
             
          
-            Text(question.description.prompt)
+            Text(question.description.question)
                 .font(.custom("InriaSans-regular", size: 20))
-                .frame(width: 340, alignment: .leading)
+                .frame(width: 320, alignment: .leading)
                 .padding(.horizontal)
+            
+            if question.time > 60 {
+                let minsOT = Int(question.time - 60) / 60
+                let secsOT = Int(question.time - 60) % 60
+                
+                Text("\(String(question.prompts)) / \(String(question.repeats)) / \(String(format: "%d:%02d", minsOT, secsOT))")
+                    .font(.custom("InriaSans-regular", size: 17))
+                    .frame(width: 100, alignment: .center)
+                    .padding(.horizontal)
+            } else {
+                Text("\(String(question.prompts)) / \(String(question.repeats)) / ")
+                    .font(.custom("InriaSans-regular", size: 17))
+                    .frame(width: 100, alignment: .center)
+                    .padding(.horizontal)
+            }
+               
+            if selectedDisplayMode == "Default" {
+                Text(question.description.category)
+                    .font(.custom("InriaSans-regular", size: 17))
+                    .frame(width: 80, alignment: .center)
+                    .padding(.horizontal)
+            }
             
             Text(question.score ? "1" : "0")
+                .font(.custom("InriaSans-regular", size: 20))
                 .frame(width: 50, alignment: .center)
                 .padding(.horizontal)
-//            Text(question.time > question.description.maxTime ? "LATE" : "")
-//                .frame(width: 60)
-//            Text(question.hints > 0 ? question.hints.description : "")
-//                .frame(width: 60)
             
-            Text(question.description.category)
-                .font(.custom("InriaSans-regular", size: 17))
-                .frame(width: 100, alignment: .center)
-                .padding(.horizontal)
-               
             Text(question.notes)
-                .frame(alignment: .leading)
+                .font(.custom("InriaSans-regular", size: 17))
+                .frame(alignment: .center)
                 .padding(.horizontal)
         }
+        .listRowBackground(question.score ? .green : Color.accentColor)
     }
 }
 
@@ -311,10 +339,11 @@ extension TestScoresView {
                         }
                     }
                 }
-                }.listStyle(PlainListStyle())
-                 .sheet(item: self.$showingVideo) { url in
+            }
+            .listStyle(PlainListStyle())
+            .sheet(item: self.$showingVideo) { url in
                     VideoPlayer(player: AVPlayer(url: url as URL))
-                }
+            }
         }.frame(minHeight: 670)
          .font(.inriaSmall)
          .scrollContentBackground(.hidden)
@@ -575,6 +604,7 @@ struct animationScore: View{
     @Binding var score: Float
     @Binding var skipped: Float
     @Binding var incorrect: Float
+
     var body: some View{
         ZStack{
             Circle()
@@ -587,7 +617,6 @@ struct animationScore: View{
             }
             
             // correct
-
             Circle()
                 .trim(from: 0.02, to: CGFloat(min(self.score, 1.0)))
                 .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
@@ -603,7 +632,7 @@ struct animationScore: View{
             Circle()
                 .trim(from: CGFloat(score+0.03),  to: CGFloat(score + skipped))
                 .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
-                .foregroundColor(Color.accentColor)
+                .foregroundColor(Color.gray)
                 .rotationEffect(Angle(degrees: 270))
                                         .animation(.easeInOut(duration: 2.0), value: skipped)
             
@@ -614,11 +643,10 @@ struct animationScore: View{
                         
             
             // incorrect
-            
             Circle()
                 .trim(from: CGFloat(score+skipped+0.03), to: 0.99)
                 .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
-                .foregroundColor(Color.black.opacity(0.6))
+                .foregroundColor(Color.red)
                 .rotationEffect(Angle(degrees: 270))
                                         .animation(.easeInOut(duration: 2.0), value: skipped)
 
@@ -630,7 +658,7 @@ struct animationScore: View{
 extension TestScoresView{
     var score: some View{
         VStack{
-            HStack{
+            HStack {
                 Text("TOTAL SCORE")
                     .font(.custom("InriaSans-Regular", size: 35))
                     .bold()
@@ -639,23 +667,42 @@ extension TestScoresView{
            HStack{
                animationScore(score: self.$scoreValue, skipped: self.$skippedValue, incorrect: self.$incorrectValue)
                     .frame(width: 160.0, height: 160.0)
-                    .padding(20).onAppear(){
-                        self.scoreValue = 0.71
-                        self.skippedValue = 0.07
-                        self.incorrectValue = 0.22
+                    .padding(20)
+                    .onAppear(){
+                        
+                        for (_, value) in self.session.correct {
+                            if value == 1 {
+                                correct += 1
+                            }
+                        }
+                        
+                        for (_, value) in self.session.incorrect {
+                            if value == 1 {
+                                incorrect += 1
+                            }
+                        }
+                        
+                        for (_, value) in self.session.skip {
+                            if value == 1 {
+                                skip += 1
+                            }
+                        }
+                        
+                        self.scoreValue = Float(correct) / Float(self.session.activeReport.index + 1)
+                        self.skippedValue = Float(skip) / Float(self.session.activeReport.index + 1)
+                        self.incorrectValue = Float(incorrect) / Float(self.session.activeReport.index + 1)
                     }
                
                VStack{
                    HStack{
                        Rectangle()
                            .cornerRadius(5)
-                           .opacity(0.60)
                            .foregroundColor(Color.forestGreen)
                            .frame(width: 25, height: 25)
                        Text("Correct:")
                            .padding()
                            .font(.inria)
-                       Text("\(Int(scoreValue * 100))/100")
+                       Text("\(Int((scoreValue) * Float(self.session.activeReport.index + 1)))/\(self.session.activeReport.index + 1)")
                        // convert float to int for display
                            .font(.inria)
                    }
@@ -663,13 +710,12 @@ extension TestScoresView{
                    HStack{
                        Rectangle()
                            .cornerRadius(5)
-                           .opacity(0.40)
-                           .foregroundColor(Color.black)
+                           .foregroundColor(Color.red)
                            .frame(width: 25, height: 25)
                        Text("Incorrect:")
                            .padding()
                            .font(.inria)
-                       Text("\(Int(incorrectValue * 100))/100")
+                       Text("\(Int((incorrectValue) * Float(self.session.activeReport.index + 1)))/\(self.session.activeReport.index + 1)")
                        // convert float to int for display
                            .font(.inria)
                    }
@@ -679,13 +725,12 @@ extension TestScoresView{
                    HStack{
                        Rectangle()
                            .cornerRadius(5)
-                           .opacity(0.50)
-                           .foregroundColor(Color.accentColor)
+                           .foregroundColor(Color.gray)
                            .frame(width: 25, height: 25)
                        Text("Skipped:")
                            .padding()
                            .font(.inria)
-                       Text("\(Int(skippedValue * 100))/100")
+                       Text("\(Int((skippedValue) * Float(self.session.activeReport.index + 1)))/\(self.session.activeReport.index + 1)")
                            .font(.inria)
                    }
                    .padding(.horizontal)
@@ -698,7 +743,7 @@ extension TestScoresView{
                             Text("Pass") // Display "Pass" when score is 80% or higher
                                 .font(.inriaBoldSubtitle)
                         } else {
-                            Text("Fail") // Display "Fail" when score is less than 80%
+                            Text("Needs Improvement") // Display "Needs Improvement" when score is less than 80%
                                 .font(.inriaBold)
                         }
 

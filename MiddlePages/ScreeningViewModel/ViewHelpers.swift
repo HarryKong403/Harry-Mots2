@@ -33,8 +33,9 @@ struct QuestionControl: View {
                 .frame(width: 40, height: 40)
                 .bold()
         }
-        .buttonStyle(.plain)
+        .foregroundColor(.black)
         .padding(.horizontal)
+
     }
 }
 
@@ -51,15 +52,20 @@ struct CyclicProgressView: View {
     }
     
     init(secondsStart: TimeInterval, secondsLeft: TimeInterval, color: Color? = nil) {
-        var secondsLeft = secondsLeft;
-        if secondsLeft < 0 {
-            secondsLeft = 0;
+        let secondsLeft = secondsLeft;
+        
+        if secondsLeft > 0 {
+            let minutes = Int(secondsLeft) / 60;
+            let seconds = Int(secondsLeft) % 60
+            self.label = String(format: "%d:%02d", minutes, seconds);
+
+        } else {
+//            let minutes = Int(-secondsLeft) / 60;
+//            let seconds = Int(-secondsLeft) % 60
+            self.label = String(format: "0:00");
+
         }
         self.progress = secondsLeft / secondsStart
-        
-        let minutes = Int(secondsLeft) / 60;
-        let seconds = Int(secondsLeft) % 60
-        self.label = String(format: "%d:%02d", minutes, seconds);
         
         self.color = color ?? Color.complement;
     }
