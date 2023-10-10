@@ -39,7 +39,6 @@ struct ScreeningQuestionDescriptor: Codable {
 }
 
 
-
 struct ScreeningSubjectiveQuestion {
     let title: String
     var answer: Float
@@ -339,20 +338,6 @@ struct ChartAndGraphModel: Identifiable {
     let categoryPercentage: Int
     let color: Color
     
-    //goes to next question OR goes to finished if no more exist
-    func nextQuestion() {
-        if (self.questionIndex < self.model.questions.count - 85) {
-            self.questionIndex += 1
-        } else {
-            self.section = .finished;
-        }
-    }
-    
-    func previousQuestion() {
-        if (self.questionIndex > 0) {
-            self.questionIndex -= 1
-        }
-    }
 }
 
 

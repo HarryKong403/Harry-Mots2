@@ -58,10 +58,15 @@ class SessionViewModel: ObservableObject {
     
     @Published var questionIndex = 0;
     
+    @Published var correct: [Int: Int] = [:]
+    @Published var incorrect: [Int: Int] = [:]
+    @Published var skip: [Int: Int] = [:]
+    
     @Published var previousTestsHeader = ScreeningPreviousTestsHeader()
     
     @Published var observationImpressionText = NSAttributedString.empty
     
+    @Published var additionalCommentsText = NSAttributedString.empty
     @Published var riskSummaryText = NSAttributedString.empty
     @Published var attentionSocialEmotionalFunctioningText = NSAttributedString.empty
     @Published var summaryOfConclusionsText = NSAttributedString.empty
@@ -89,11 +94,12 @@ class SessionViewModel: ObservableObject {
         // For example, you can return a default question descriptor here:
         return ScreeningQuestionDescriptor(
             id: "",
-            prompt: "No questions",
+            question: "No questions",
             category: "",
             subCategory: "",
-            hint: "",
-            helpers: [],
+            prompt: "",
+            procedure: "",
+            helpers: [""],
             image: "",
             maxTime: 0.0,
             ageRange: ""
@@ -106,7 +112,7 @@ class SessionViewModel: ObservableObject {
                 return report.questionResults[self.questionIndex]
             } else {
                 // Return a default ScreeningQuestionReport when self.report is nil
-                return ScreeningQuestionReport(description: ScreeningQuestionDescriptor(id: "", prompt: "", category: "", subCategory: "", hint: "", helpers: [], image: "", maxTime: 0.0, ageRange: ""), index: 0, time: 0, hints: 0, score: false, notes: "")
+                return ScreeningQuestionReport(description: ScreeningQuestionDescriptor(id: "", question: "", category: "", subCategory: "", prompt: "", procedure: "", helpers: [], image: "", maxTime: 0.0, ageRange: ""), index: 0, time: 0.0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0, videoURL: nil, photo: nil)
             }
         }
         
@@ -161,10 +167,11 @@ class SessionViewModel: ObservableObject {
             } else {
                 let defaultQuestion = ScreeningQuestionDescriptor(
                     id: "",
-                    prompt: "No prompts available for the given age.",
+                    question: "No prompts available for the given age.",
                     category: "",
                     subCategory: "",
-                    hint: "",
+                    prompt: "",
+                    procedure: "",
                     helpers: [],
                     image: "",
                     maxTime: 0.0,
@@ -210,8 +217,11 @@ class SessionViewModel: ObservableObject {
         
         // Initialize other properties based on the loaded model if needed
         self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults: model.questions.enumerated().map { (index, question) in
-            return ScreeningQuestionReport(description: question, index: index, time: 0, hints: 0, score: false, notes: "")
+            return ScreeningQuestionReport(description: question,  index: 0, time: 0.0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0, videoURL: nil, photo: nil)
         }, subjectiveAssessment: ScreeningSubjectiveAssessment())
+        
+        self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults:  model.questions.enumerated().map({ScreeningQuestionReport(description: $1,  index: 0, time: 0.0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0, videoURL: nil, photo: nil)}), subjectiveAssessment: ScreeningSubjectiveAssessment());
+      
 
         self.questionIndex = 0
         self.section = .main
@@ -227,6 +237,12 @@ class SessionViewModel: ObservableObject {
             } else {
                 self.section = .finished;
             }
+        }
+    }
+    
+    func previousQuestion() {
+        if (self.questionIndex > 0) {
+            self.questionIndex -= 1
         }
     }
 }

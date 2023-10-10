@@ -23,14 +23,21 @@ struct QuestionView: View {
     @State private var choices: [String] = []
     @State private var targets: [CGFloat] = [];
     @State private var imageFocused: UIImage? = nil
+    
+    @State private var showingVideoNotes = false
+    @State private var showingRecording: URL? = nil
+    @State private var recording = false
+    @State private var showingPhoto = false
+    @State private var takingPhoto = false
+    @State private var showingPrompt = false
+    @State private var showingProcedure = false
+    @State private var showingNotes = false
 
     @State private var startTime: Date = Date()
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     @State private var homeConfirm = false
 
-    
-   
     var header: some View {
         VStack(alignment: .center) {
             HStack {
@@ -82,9 +89,9 @@ struct QuestionView: View {
                 Button {
                     self.sessionViewModel.activeReport.score = false
                     
-                    sessionViewModel.correct[session.questionIndex] = 0
-                    sessionViewModel.incorrect[session.questionIndex] = 0
-                    sessionViewModel.skip[session.questionIndex] = 1
+                    sessionViewModel.correct[ sessionViewModel.questionIndex] = 0
+                    sessionViewModel.incorrect[ sessionViewModel.questionIndex] = 0
+                    sessionViewModel.skip[ sessionViewModel.questionIndex] = 1
                     
                     self.sessionViewModel.nextQuestion()
                 } label: {
@@ -102,7 +109,7 @@ struct QuestionView: View {
                 
                 Button {
                     // If no response was given then count it as a skipped question
-                    if sessionViewModel.correct[sessionViewModel.questionIndex] == nil && sessionViewModel.incorrect[sessionViewModel.questionIndex] == nil && session.skip[sessionViewModel.questionIndex] == nil {
+                    if sessionViewModel.correct[sessionViewModel.questionIndex] == nil && sessionViewModel.incorrect[sessionViewModel.questionIndex] == nil &&  sessionViewModel.skip[sessionViewModel.questionIndex] == nil {
                         sessionViewModel.correct[sessionViewModel.questionIndex] = 0
                         sessionViewModel.incorrect[sessionViewModel.questionIndex] = 0
                         sessionViewModel.skip[sessionViewModel.questionIndex] = 1
@@ -224,15 +231,6 @@ struct QuestionView: View {
         .padding(20)
     }
 
-    @State private var showingVideoNotes = false;
-    @State private var showingRecording: URL? = nil
-    @State private var recording = false
-    @State private var showingPhoto = false;
-    @State private var takingPhoto = false;
-    @State private var showingPrompt = false;
-    @State private var showingProcedure = false;
-    @State private var showingNotes = false;
-
     var reportNotes: some View {
         
         VStack {
@@ -304,9 +302,9 @@ struct QuestionView: View {
                     Button {
                         self.sessionViewModel.activeReport.score = false
 
-                        sessionViewModel.correct[session.questionIndex] = 0
-                        sessionViewModel.incorrect[session.questionIndex] = 1
-                        sessionViewModel.skip[session.questionIndex] = 0
+                        sessionViewModel.correct[sessionViewModel.questionIndex] = 0
+                        sessionViewModel.incorrect[sessionViewModel.questionIndex] = 1
+                        sessionViewModel.skip[sessionViewModel.questionIndex] = 0
                         
                         self.sessionViewModel.nextQuestion()
                     } label: {
@@ -399,12 +397,12 @@ struct QuestionView: View {
                 }
 
                 //test info  hints / repeat
-                QuestionControl(systemName: "info.circle.fill") {
-                   showingInfo = true
+                QuestionControl(systemName: "lightbulb.fill") {
+                    showingPrompt = true
                 }.popover(isPresented: $showingPrompt) {
-                    Text(sessionViewModel.activeQuestion.prompt)
+                    Text(self.sessionViewModel.activeQuestion.prompt)
                         .onAppear {
-                            sessionViewModel.activeReport.prompts = 1
+                            self.sessionViewModel.activeReport.prompts = 1
                         }
                         .font(.inriaSmall)
                         .multilineTextAlignment(.center)
@@ -414,22 +412,21 @@ struct QuestionView: View {
                 QuestionControl(systemName: "info.circle.fill") {
                     showingProcedure = true
                 }.popover(isPresented: $showingProcedure) {
-                    Text(self.session.activeQuestion.procedure)
+                    Text(self.sessionViewModel.activeQuestion.procedure)
                         .font(.inriaSmall)
                         .multilineTextAlignment(.center)
                         .padding(10)
                 }
             }
-
             Spacer()
 
             Group {
                 Button {
                     self.sessionViewModel.activeReport.score = true
                     
-                    sessionViewModel.correct[session.questionIndex] = 1
-                    sessionViewModel.incorrect[session.questionIndex] = 0
-                    sessionViewModel.skip[session.questionIndex] = 0
+                    sessionViewModel.correct[sessionViewModel.questionIndex] = 1
+                    sessionViewModel.incorrect[sessionViewModel.questionIndex] = 0
+                    sessionViewModel.skip[sessionViewModel.questionIndex] = 0
                     
                     self.sessionViewModel.nextQuestion()
                 } label: {
@@ -511,50 +508,43 @@ struct QuestionView: View {
                     .cornerRadius(20)
                
                 }
-                .font(.inria)
-                .padding()
-                .background(Color.gray.opacity(0.2))
-                .foregroundColor(.black)
-                .cornerRadius(20)
-           
             }
         }
-    }
 
     /* For image transition */
-    @State private var imageOffset: CGFloat = 0;
+@State private var imageOffset: CGFloat = 0;
 
-    var body: some View {
-        VStack {
-            ZStack {
-                Color.background.ignoresSafeArea()
+var body: some View {
+    VStack {
+        ZStack {
+            Color.background.ignoresSafeArea()
 
-                VStack {
-                    self.header
-                    Spacer()
+            VStack {
+                self.header
+                Spacer()
 
-                    self.image
-                    Spacer()
-                    
-                    self.category
-                    
-                    self.helpers
+                self.image
+                Spacer()
+                
+                self.category
+                
+                self.helpers
 
-                    self.controls
-                }
-
-                self.imageFocus
+                self.controls
             }
 
-            NavigationLink(destination: CompletionView(), tag: SessionViewModel.ScreeningSection.finished, selection: $sessionViewModel.section) {
-                EmptyView()
-            }
+            self.imageFocus
         }
-        .navigationTitle("Screening")
-        .onAppear {
-            sessionViewModel.section = .main;
+
+        NavigationLink(destination: CompletionView(), tag: SessionViewModel.ScreeningSection.finished, selection: $sessionViewModel.section) {
+            EmptyView()
         }
     }
+    .navigationTitle("Screening")
+    .onAppear {
+        self.sessionViewModel.section = .main;
+    }
+}
 }
 
 #Preview {

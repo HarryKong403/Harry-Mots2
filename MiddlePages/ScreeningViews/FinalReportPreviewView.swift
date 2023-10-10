@@ -509,7 +509,7 @@ extension FinalReportPreviewView {
             Text("Additional Comments")
                 .font(.custom("InriaSans-Bold", size: 26))
                 .padding(.top, 20)
-            Text(AttributedString(session.additionalCommentsText))
+            Text(AttributedString(sessionViewModel.additionalCommentsText))
                 .font(.custom("InriaSans-Regular", size: 24))
                 .padding()
                 .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)

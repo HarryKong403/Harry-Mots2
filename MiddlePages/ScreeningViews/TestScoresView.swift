@@ -120,7 +120,7 @@ struct TestScoresView: View {
             
             HStack {
                 Button {
-                    if session.activeReport.videoURL != nil {
+                    if sessionViewModel.activeReport.videoURL != nil {
                         videoHighlight = true
                     }
                 } label: {
@@ -135,7 +135,7 @@ struct TestScoresView: View {
                 }
 
                 Button {
-                    if session.activeReport.photo != nil {
+                    if sessionViewModel.activeReport.photo != nil {
                         photoHighlight = true
                     }
                 } label: {
@@ -670,27 +670,27 @@ extension TestScoresView{
                     .padding(20)
                     .onAppear(){
                         
-                        for (_, value) in self.session.correct {
+                        for (_, value) in self.sessionViewModel.correct {
                             if value == 1 {
                                 correct += 1
                             }
                         }
                         
-                        for (_, value) in self.session.incorrect {
+                        for (_, value) in self.sessionViewModel.incorrect {
                             if value == 1 {
                                 incorrect += 1
                             }
                         }
                         
-                        for (_, value) in self.session.skip {
+                        for (_, value) in self.sessionViewModel.skip {
                             if value == 1 {
                                 skip += 1
                             }
                         }
                         
-                        self.scoreValue = Float(correct) / Float(self.session.activeReport.index + 1)
-                        self.skippedValue = Float(skip) / Float(self.session.activeReport.index + 1)
-                        self.incorrectValue = Float(incorrect) / Float(self.session.activeReport.index + 1)
+                        self.scoreValue = Float(correct) / Float(self.sessionViewModel.activeReport.index + 1)
+                        self.skippedValue = Float(skip) / Float(self.sessionViewModel.activeReport.index + 1)
+                        self.incorrectValue = Float(incorrect) / Float(self.sessionViewModel.activeReport.index + 1)
                     }
                
                VStack{
@@ -702,7 +702,7 @@ extension TestScoresView{
                        Text("Correct:")
                            .padding()
                            .font(.inria)
-                       Text("\(Int((scoreValue) * Float(self.session.activeReport.index + 1)))/\(self.session.activeReport.index + 1)")
+                       Text("\(Int((scoreValue) * Float(self.sessionViewModel.activeReport.index + 1)))/\(self.sessionViewModel.activeReport.index + 1)")
                        // convert float to int for display
                            .font(.inria)
                    }
@@ -715,7 +715,7 @@ extension TestScoresView{
                        Text("Incorrect:")
                            .padding()
                            .font(.inria)
-                       Text("\(Int((incorrectValue) * Float(self.session.activeReport.index + 1)))/\(self.session.activeReport.index + 1)")
+                       Text("\(Int((incorrectValue) * Float(self.sessionViewModel.activeReport.index + 1)))/\(self.sessionViewModel.activeReport.index + 1)")
                        // convert float to int for display
                            .font(.inria)
                    }
@@ -730,7 +730,7 @@ extension TestScoresView{
                        Text("Skipped:")
                            .padding()
                            .font(.inria)
-                       Text("\(Int((skippedValue) * Float(self.session.activeReport.index + 1)))/\(self.session.activeReport.index + 1)")
+                       Text("\(Int((skippedValue) * Float(self.sessionViewModel.activeReport.index + 1)))/\(self.sessionViewModel.activeReport.index + 1)")
                            .font(.inria)
                    }
                    .padding(.horizontal)
