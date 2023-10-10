@@ -9,8 +9,7 @@ import SwiftUI
 
 struct ConfigureOrderView: View {
     @EnvironmentObject var configureOrderViewModel: ConfigureOrderViewModel
-    @ObservedObject var session: SessionModel
-
+    
     @State var previewOrder: Bool = false
     var body: some View {
             ZStack {
@@ -39,9 +38,17 @@ struct ConfigureOrderView: View {
                                     .foregroundColor(.gray)
                                     .offset(y: -3)
                                     .padding(.trailing, 20)
-                                Text(item.name)
-                                    .font(.custom("InriaSans-regular", size: 30))
-                                    .padding(.bottom, 10)
+                                if configureOrderViewModel.checkboxStates[index] {
+                                    Text(item.name)
+                                        .font(.custom("InriaSans-regular", size: 30))
+                                        .padding(.bottom, 10)
+                                        .foregroundColor(.gray)
+                                } else {
+                                    Text(item.name)
+                                        .font(.custom("InriaSans-regular", size: 30))
+                                        .padding(.bottom, 10)
+                                }
+                                    
                                 Spacer()
 
                                 Button(action: {
@@ -103,13 +110,11 @@ struct ConfigureOrderView: View {
 }
 
 struct ConfigureOrderView_previews: PreviewProvider {
-    static let configureOrderViewModel: ConfigureOrderViewModel = ConfigureOrderViewModel(OrderItems: [ConfigureOrderModel(name: "Subjective Scoring")])
-  
+   static let configureOrderViewModel: ConfigureOrderViewModel = ConfigureOrderViewModel(OrderItems: [ConfigureOrderModel(name: "Subjective Scoring")])
     static var previews: some View {
-        let session = SessionModel()
-//        session.loadData(bundleName: "modular")
-        ConfigureOrderView(session: session)
+        ConfigureOrderView()
             .environmentObject(configureOrderViewModel)
+           // .environmentObject(SessionViewModel())
     }
 }
 

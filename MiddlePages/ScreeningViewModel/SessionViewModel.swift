@@ -1,0 +1,248 @@
+//
+//  SessionViewModel.swift
+//  MiddlePages
+//
+//  Created by Romaric Allahramadji on 9/16/23.
+//
+
+import SwiftUI
+import Foundation
+
+class SessionViewModel: ObservableObject {
+    enum ScreeningSection: Int, Hashable {
+        case meta
+        case main
+        case finished
+        case subjectiveAssessment
+        case report
+        case advancedReport
+    }
+    
+    let masterReports: Binding<[ScreeningReport]>?
+    let showingScreening: Binding<Bool>?
+    
+    var observationImpressionCommentsTextIsSaved = false
+
+    var riskSummaryIsOptedOut = false
+    var riskSummaryTextIsSaved = false
+    
+    var summaryOfConclusionsIsOptedOut = false
+    var summaryOfConclusionsTextIsSaved = false
+    
+    var furtherTasksAndRecommendationsIsOptedOut = false
+    var furtherTasksAndRecommendationsTextIsSaved = false
+    
+    var technologyDetailsIsOptedOut = false
+    var technologyDetailsTextIsSaved = false
+    
+    var weakestCategoriesIsOptedOut = false
+    
+    
+    @Published var observationImpressionCommentsIsOptedOut = false
+    @Published var attentionSocialEmotionalFunctioningIsOptedOut = false
+    @Published var attentionSocialEmotionalFunctioningTextIsSaved = false
+    
+    
+    @Published var selectedMood = "Select Mood"
+    @Published var selectedShirtColor = "Select Shirt Color"
+    
+    @Published var selectedCategory = "Large Object Manipulation"
+    
+    @Published var section: ScreeningSection? = .meta
+
+    @Published var testConfig = ScreeningTestConfiguration()
+    @Published var profile = ScreeningProfile();
+    
+    @Published var model: ScreeningModel?
+    @Published var report: ScreeningReport?
+    
+    @Published var questionIndex = 0;
+    
+    @Published var correct: [Int: Int] = [:]
+    @Published var incorrect: [Int: Int] = [:]
+    @Published var skip: [Int: Int] = [:]
+    
+    @Published var previousTestsHeader = ScreeningPreviousTestsHeader()
+    
+    @Published var observationImpressionText = NSAttributedString.empty
+    
+    @Published var additionalCommentsText = NSAttributedString.empty
+    @Published var riskSummaryText = NSAttributedString.empty
+    @Published var attentionSocialEmotionalFunctioningText = NSAttributedString.empty
+    @Published var summaryOfConclusionsText = NSAttributedString.empty
+    @Published var furtherTasksAndRecommendationsText = NSAttributedString.empty
+    @Published var technologyDetailsText = NSAttributedString.empty
+    
+    // load and identify charts across configure report view and final report view.
+    // all the charts are automatically selected but administrators can customize and choose to deselect
+    
+    @Published var totalScoreIsChecked = true
+    @Published var strengthIsChecked = true
+    @Published var unansweredQuestionsIsChecked = true
+    @Published var barChartIsChecked = true
+    @Published var scatterChartIsChecked = true
+    @Published var pieChartIsChecked = true
+    @Published var radarChartIsChecked = false
+    @Published var allCategoriesIsChecked = true
+    @Published var weakestChartIsChecked = true
+       
+    var activeQuestion: ScreeningQuestionDescriptor {
+        if let model = model {
+            return model.questions[self.questionIndex]
+        }
+       // Provide a default value or handle the case when model is nil
+        // For example, you can return a default question descriptor here:
+        return ScreeningQuestionDescriptor(
+            id: "",
+            question: "No questions",
+            category: "",
+            subCategory: "",
+            prompt: "",
+            procedure: "",
+            helpers: [""],
+            image: "",
+            maxTime: 0.0,
+            ageRange: ""
+        )
+    }
+    
+    var activeReport: ScreeningQuestionReport {
+        get {
+            if let report = self.report {
+                return report.questionResults[self.questionIndex]
+            } else {
+                // Return a default ScreeningQuestionReport when self.report is nil
+                return ScreeningQuestionReport(description: ScreeningQuestionDescriptor(id: "", question: "", category: "", subCategory: "", prompt: "", procedure: "", helpers: [], image: "", maxTime: 0.0, ageRange: ""), index: 0, time: 0.0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0, videoURL: nil, photo: nil)
+            }
+        }
+        
+        set {
+            if var report = self.report {
+                report.questionResults[self.questionIndex] = newValue
+                self.report = report // Update the optional report
+            } else {
+                // Handle the case when self.report is nil
+                print("self.report is nil")
+            }
+        }
+    }
+
+    init(showingScreening: Binding<Bool>? = nil, masterReports: Binding<[ScreeningReport]>? = nil) {
+        self.showingScreening = showingScreening;
+        self.masterReports = masterReports;
+    }
+    
+//    func loadData(bundleName: String) {
+//        guard let file = Bundle.main.url(forResource: bundleName, withExtension: "json"),
+//              let data = try? Data(contentsOf: file) else {
+//            return
+//        }
+//        
+//        self.loadData(json: data);
+//    }
+    func getAgeAppropriatePrompts() {
+        if var updateModel = model {
+            // Create an array to store questions within age range
+            var ageAppropriateQuestions: [ScreeningQuestionDescriptor] = []
+            for question in updateModel.questions {
+                //Age range is of format "0 to 2"
+                let promptAgeRangeComponents = question.ageRange.split(separator: " to ")
+                if let minAge = Int(promptAgeRangeComponents[0]) {
+                    
+                    let maxAgeString = promptAgeRangeComponents[1]
+                    let maxAgeComponents = maxAgeString.split(separator: " ")
+                    
+                    if let maxAge = Int(maxAgeComponents[0]) {
+                        if minAge <= profile.age && profile.age <= maxAge {
+                            // Add the question to the array
+                            ageAppropriateQuestions.append(question)
+                        }
+                    }
+                }
+            }
+            // Replace the questions in updateModel with the appropriate questions
+            if !ageAppropriateQuestions.isEmpty {
+                updateModel.questions = ageAppropriateQuestions
+                self.model = updateModel
+            } else {
+                let defaultQuestion = ScreeningQuestionDescriptor(
+                    id: "",
+                    question: "No prompts available for the given age.",
+                    category: "",
+                    subCategory: "",
+                    prompt: "",
+                    procedure: "",
+                    helpers: [],
+                    image: "",
+                    maxTime: 0.0,
+                    ageRange: ""
+                )
+                ageAppropriateQuestions.append(defaultQuestion)
+                updateModel.questions = ageAppropriateQuestions
+                self.model = updateModel
+                
+            }
+        }
+    }
+
+    
+    func loadData(bundleName: String) {
+        guard let file = Bundle.main.url(forResource: bundleName, withExtension: "json") else {
+            // Handle the case when the JSON file is not found
+            return
+        }
+
+        do {
+            let data = try Data(contentsOf: file)
+            try loadData(jsonData: data)
+        } catch {
+            // Handle any errors that occur during data loading
+            print("Error loading data: \(error)")
+        }
+    }
+
+
+    
+    func loadData(jsonData: Data) throws {
+        let decoder = JSONDecoder()
+        let model = try decoder.decode(ScreeningModel.self, from: jsonData)
+
+   
+        
+        // Assign the loaded model to your property
+        self.model = model
+ 
+        //loads only the questions/prompts that fall within the age range of the child
+        getAgeAppropriatePrompts()
+        
+        // Initialize other properties based on the loaded model if needed
+        self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults: model.questions.enumerated().map { (index, question) in
+            return ScreeningQuestionReport(description: question,  index: 0, time: 0.0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0, videoURL: nil, photo: nil)
+        }, subjectiveAssessment: ScreeningSubjectiveAssessment())
+        
+        self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults:  model.questions.enumerated().map({ScreeningQuestionReport(description: $1,  index: 0, time: 0.0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0, videoURL: nil, photo: nil)}), subjectiveAssessment: ScreeningSubjectiveAssessment());
+      
+
+        self.questionIndex = 0
+        self.section = .main
+    }
+        
+
+
+    //goes to next question OR goes to finished if no more exist
+    func nextQuestion() {
+        if let model = model {
+            if (self.questionIndex < model.questions.count - 1) {
+                self.questionIndex += 1
+            } else {
+                self.section = .finished;
+            }
+        }
+    }
+    
+    func previousQuestion() {
+        if (self.questionIndex > 0) {
+            self.questionIndex -= 1
+        }
+    }
+}

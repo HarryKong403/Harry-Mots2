@@ -12,7 +12,7 @@ import WebKit
 
 
 struct ConfigureReportView: View {
-    @StateObject var session: SessionModel
+    @EnvironmentObject var sessionViewModel: SessionViewModel
 
     @State var scoreValue: Float = 0.0
 
@@ -20,10 +20,10 @@ struct ConfigureReportView: View {
     
         var diagramStates: [String: Binding<Bool>] {
             [
-                "Bar Chart": $session.barChartIsChecked,
-                "Scatter Plot": $session.scatterChartIsChecked,
-                "Pie Chart": $session.pieChartIsChecked,
-                "Radar Chart": $session.radarChartIsChecked
+                "Bar Chart": $sessionViewModel.barChartIsChecked,
+                "Scatter Plot": $sessionViewModel.scatterChartIsChecked,
+                "Pie Chart": $sessionViewModel.pieChartIsChecked,
+                "Radar Chart": $sessionViewModel.radarChartIsChecked
     
             ]
         }
@@ -62,19 +62,19 @@ struct ConfigureReportView: View {
                     
                     diagrams
    
-                        WeakestCategoriesView(session: session)
+                        WeakestCategoriesView()
                     }
                     
-                    if session.scatterChartIsChecked{
+                    if sessionViewModel.scatterChartIsChecked{
                         scatterChart
                         
                     }
                     
-                    if session.barChartIsChecked {
+                    if sessionViewModel.barChartIsChecked {
                         barChart
                     }
 //                        
-//                if session.pieChartIsChecked {
+//                if sessionViewModel.pieChartIsChecked {
 //                    pieChart
 //                }
             
@@ -84,7 +84,7 @@ struct ConfigureReportView: View {
 }
 
 struct WeakestCategoriesView: View {
-    @StateObject var session: SessionModel
+    @EnvironmentObject var sessionViewModel: SessionViewModel
 
     @State var selectedTimeRange: String = "Past 3 months"
     @State var selectedCategory: String = "Weakest Category"
@@ -180,7 +180,7 @@ extension ConfigureReportView {
     var nextButton: some View {
         HStack {
             Spacer().frame(maxWidth: 600)
-            NavigationLink(destination: ReportMenuView(session: session)) {
+            NavigationLink(destination: ReportMenuView()) {
                 // Next button to navigate to the ScreeningReportView
                 HStack(spacing: 5) {
                     Text("Next")
@@ -222,16 +222,16 @@ extension ConfigureReportView {
 
             HStack {
                 Spacer()
-                CheckBoxViewModel(isChecked: $session.strengthIsChecked)
-                CheckBoxViewModel(isChecked: $session.strengthIsChecked)
+                CheckBoxViewModel(isChecked: $sessionViewModel.strengthIsChecked)
+                CheckBoxViewModel(isChecked: $sessionViewModel.strengthIsChecked)
                 Text("Areas of Strength")
                     .font(.custom("InriaSans-Regular", size: 22))
                     .padding(.trailing)
-                CheckBoxViewModel(isChecked: $session.unansweredQuestionsIsChecked)
+                CheckBoxViewModel(isChecked: $sessionViewModel.unansweredQuestionsIsChecked)
                 Text("Top Category Skipped")
                     .font(.custom("InriaSans-Regular", size: 22))
                     .padding(.trailing)
-//                CheckBoxViewModel(isChecked: $session.allCategoriesIsChecked)
+//                CheckBoxViewModel(isChecked: $sessionViewModel.allCategoriesIsChecked)
 //                Text("All")
 //                    .font(.custom("InriaSans-Regular", size: 22))
 //                    .padding(.trailing)
@@ -393,7 +393,7 @@ extension ConfigureReportView{
     }
 extension ConfigureReportView{
     var patientProfile: some View{
-            NavigationLink(destination:  BasicInfoView(session: session)) {
+            NavigationLink(destination:  BasicInfoView()) {
                 HStack{
                     Image(systemName: "person.crop.circle.fill")
                         .resizable()
@@ -414,10 +414,7 @@ extension ConfigureReportView{
         }
     }
 
-struct ConfigureReportView_Previews: PreviewProvider {
-    static var previews: some View {
-        let sesion = SessionModel()
-        sesion.loadData(bundleName: "modular")
-        return ConfigureReportView(session: sesion)
-    }
+#Preview {
+    ConfigureReportView()
+          .environmentObject(SessionViewModel())
 }

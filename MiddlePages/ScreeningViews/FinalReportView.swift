@@ -13,7 +13,7 @@ import Charts
 
 struct FinalReportView: View {
     @Environment(\.presentationMode) var presentationMode
-    @StateObject var session: SessionModel
+    @EnvironmentObject var sessionViewModel: SessionViewModel
     
     
     @State private var technologyDetailsText = ""
@@ -71,8 +71,8 @@ struct FinalReportView: View {
                         subjectiveScoring
                     }
                 
-                    if !session.report.weakestCategoriesIsOptedOut {
-                        WeakestCategoriesView(session: session)
+                    if !sessionViewModel.weakestCategoriesIsOptedOut {
+                        WeakestCategoriesView()
                             .disabled(true)
                     }
              
@@ -119,14 +119,14 @@ extension FinalReportView {
                 Circle()
                     .fill(Color("ui-commentBackground"))
                     .frame(width: 200)
-                Image(uiImage: session.profile.profilePicture)
+                Image(uiImage: sessionViewModel.profile.profilePicture)
                     .resizable()
                     .scaledToFill()
                     .frame(width: 200, height: 200)
                     .clipShape(Circle())
                     .overlay(Circle().stroke(Color.white, lineWidth: 4))
             }
-            Text(session.profile.firstName)
+            Text(sessionViewModel.profile.firstName)
                 .font(.custom("InriaSans-bold", size: 36))
             
             VStack(alignment: .leading) {
@@ -134,7 +134,7 @@ extension FinalReportView {
                     Rectangle()
                         .fill(Color("ui-commentBackground"))
                         .cornerRadius(10)
-                    Text("Date of Birth: \(session.profile.birthday.formatted(date: .long, time: .omitted))")
+                    Text("Date of Birth: \(sessionViewModel.profile.birthday.formatted(date: .long, time: .omitted))")
                         .font(.custom("InriaSans-Regular", size: 24))
                         .padding(10)
                 }
@@ -142,7 +142,7 @@ extension FinalReportView {
                     Rectangle()
                         .fill(Color("ui-commentBackground"))
                         .cornerRadius(10)
-                    Text("Age: \(session.profile.age)")
+                    Text("Age: \(sessionViewModel.profile.age)")
                         .font(.custom("InriaSans-Regular", size: 24))
                         .padding(10)
                 }
@@ -150,7 +150,7 @@ extension FinalReportView {
                     Rectangle()
                         .fill(Color("ui-commentBackground"))
                         .cornerRadius(10)
-                    Text("Grade: \(session.profile.grade.rawValue)")
+                    Text("Grade: \(sessionViewModel.profile.grade.rawValue)")
                         .font(.custom("InriaSans-Regular", size: 24))
                         .padding(10)
                 }
@@ -159,7 +159,7 @@ extension FinalReportView {
                         Rectangle()
                             .fill(Color("ui-commentBackground"))
                             .cornerRadius(10)
-                        Text("Organization Name: \(session.profile.organization)")
+                        Text("Organization Name: \(sessionViewModel.profile.organization)")
                             .font(.custom("InriaSans-Regular", size: 24))
                             .padding(10)
                     }
@@ -168,7 +168,7 @@ extension FinalReportView {
                             .fill(Color("ui-commentBackground"))
                             .cornerRadius(10)
                         
-                        Text("Location: \(session.profile.room_department)")
+                        Text("Location: \(sessionViewModel.profile.room_department)")
                             .font(.custom("InriaSans-Regular", size: 24))
                             .padding(10)
                     }
@@ -176,7 +176,7 @@ extension FinalReportView {
                         Rectangle()
                             .fill(Color("ui-commentBackground"))
                             .cornerRadius(10)
-                        Text("State/Province:  \(session.profile.screeningLocationState)")
+                        Text("State/Province:  \(sessionViewModel.profile.screeningLocationState)")
                             .font(.custom("InriaSans-Regular", size: 24))
                             .padding(10)
                     }
@@ -184,7 +184,7 @@ extension FinalReportView {
                         Rectangle()
                             .fill(Color("ui-commentBackground"))
                             .cornerRadius(10)
-                        Text("City:  \(session.profile.screeningLocationCity)")
+                        Text("City:  \(sessionViewModel.profile.screeningLocationCity)")
                             .font(.custom("InriaSans-Regular", size: 24))
                             .padding(10)
                     }
@@ -192,7 +192,7 @@ extension FinalReportView {
                         Rectangle()
                             .fill(Color("ui-commentBackground"))
                             .cornerRadius(10)
-                        Text("Parent/Guardian1:  \(session.profile.teacher_pcpFirstName)  \(session.profile.teacher_pcpLastName)")
+                        Text("Parent/Guardian1:  \(sessionViewModel.profile.teacher_pcpFirstName)  \(sessionViewModel.profile.teacher_pcpLastName)")
                             .font(.custom("InriaSans-Regular", size: 24))
                             .padding(10)
                     }
@@ -228,7 +228,7 @@ extension FinalReportView {
                         )
                         .padding(.bottom, 30)
                     VStack(alignment: .leading){
-                        Text("Name:  \(session.profile.specialistFirstName)  \(session.profile.specialistLastName)")
+                        Text("Name:  \(sessionViewModel.profile.specialistFirstName)  \(sessionViewModel.profile.specialistLastName)")
                             .padding(.vertical, 5)
                             .font(.custom("InriaSans-Regular", size: 20))
                         Text("Specialist type: \n Unknown")
@@ -281,7 +281,7 @@ extension FinalReportView {
 
 extension FinalReportView {
     var subjectiveAnalysis: some View {
-        return Text("A \(session.selectedMood.lowercased()) \(session.profile.firstName) in a \(session.selectedShirtColor.lowercased()) shirt was screened for gross and fine motor skills. He scored 61/90 indicating that 67% of the questions were answered correctly. Fine motor skills tasks were included in this screening."
+        return Text("A \(sessionViewModel.selectedMood.lowercased()) \(sessionViewModel.profile.firstName) in a \(sessionViewModel.selectedShirtColor.lowercased()) shirt was screened for gross and fine motor skills. He scored 61/90 indicating that 67% of the questions were answered correctly. Fine motor skills tasks were included in this screening."
         )
         .font(.custom("InriaSans-Regular", size: 28))
     }
@@ -295,7 +295,7 @@ extension FinalReportView {
                     .font(.custom("InriaSans-Bold", size: 25))
                 Spacer().frame(maxWidth: 400)
                 
-                NavigationLink(destination: SubjectiveView(session: session)) {
+                NavigationLink(destination: SubjectiveView()) {
                     Text("Modify Score")
                         .font(.custom("InriaSans-Bold", size: 22))
                         .foregroundColor(.black)
@@ -322,8 +322,10 @@ extension FinalReportView {
                         Circle()
                             .fill(Color(red: 248/250, green: 214/250, blue: 99/250, opacity: 1.0))
                             .frame(width: 110)
-                        Text("\(Int(session.report.subjectiveAssessment.performance1.answer))/10")
-                            .font(.custom("InriaSans-Bold", size: 28))
+                        if let report = sessionViewModel.report {
+                            Text("\(Int(report.subjectiveAssessment.performance1.answer))/10")
+                                .font(.custom("InriaSans-Bold", size: 28))
+                        }
                     }
                 }.padding(.horizontal, 10)
                     
@@ -342,8 +344,10 @@ extension FinalReportView {
                         Circle()
                             .fill(Color(red: 232/250, green: 130/250, blue: 127/250, opacity: 1.0))
                             .frame(width: 110)
-                        Text("\(Int(session.report.subjectiveAssessment.performance2.answer))/10")
-                            .font(.custom("InriaSans-Bold", size: 28))
+                        if let report = sessionViewModel.report {
+                            Text("\(Int(report.subjectiveAssessment.performance2.answer))/10")
+                                .font(.custom("InriaSans-Bold", size: 28))
+                        }
                     }
                 }.padding(.trailing)
                 VStack {
@@ -361,8 +365,10 @@ extension FinalReportView {
                         Circle()
                             .fill(Color(red: 191/250, green: 225/250, blue: 167/250, opacity: 1.0))
                             .frame(width: 110)
-                        Text("\(Int(session.report.subjectiveAssessment.performance3.answer))/10")
-                            .font(.custom("InriaSans-Bold", size: 28))
+                        if let report = sessionViewModel.report {
+                            Text("\(Int(report.subjectiveAssessment.performance3.answer))/10")
+                                .font(.custom("InriaSans-Bold", size: 28))
+                        }
                     }
                 }.padding(30)
             }.background(Color.white)
@@ -477,7 +483,7 @@ extension FinalReportView {
             Text("Additional Comments")
                 .font(.custom("InriaSans-Bold", size: 26))
                 .padding(.top, 20)
-            Text(AttributedString(session.additionalCommentsText))
+            Text(AttributedString(sessionViewModel.additionalCommentsText))
                 .font(.custom("InriaSans-Regular", size: 24))
                 .padding()
                 .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
@@ -489,13 +495,14 @@ extension FinalReportView {
 extension FinalReportView {
     var  attentionAndEmotion: some View {
         VStack(alignment: .leading) {
-            if session.report.attentionSocialEmotionalFunctioningIsOptedOut {
+            
+            if sessionViewModel.attentionSocialEmotionalFunctioningIsOptedOut {
                 EmptyView()
             } else {
                 Text("Attention, Emotional and Social Functioning")
                     .font(.custom("InriaSans-Bold", size: 26))
                     .padding(.top, 20)
-                Text(AttributedString(session.attentionSocialEmotionalFunctioningText))
+                Text(AttributedString(sessionViewModel.attentionSocialEmotionalFunctioningText))
                     .font(.custom("InriaSans-Regular", size: 24))
                     .padding()
                     .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
@@ -508,13 +515,13 @@ extension FinalReportView {
 extension FinalReportView {
     var riskSummary: some View {
         VStack(alignment: .leading) {
-            if session.report.riskSummaryIsOptedOut {
+            if sessionViewModel.riskSummaryIsOptedOut {
                 EmptyView()
             } else {
                 Text("Risk Summary")
                     .font(.custom("InriaSans-Bold", size: 26))
                     .padding(.top, 20)
-                Text(AttributedString(session.riskSummaryText))
+                Text(AttributedString(sessionViewModel.riskSummaryText))
                     .font(.custom("InriaSans-Regular", size: 24))
                     .padding()
                     .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
@@ -614,17 +621,10 @@ struct FinalReportView_Previews: PreviewProvider {
     }
     
     static func previewForDevice(_ device: String) -> some View {
-        let session = SessionModel()
-        session.loadData(bundleName: "modular")
-        
-        
-        return FinalReportView(session: session)
+      FinalReportView()
+            .environmentObject(SessionViewModel())
             .previewDevice(PreviewDevice(rawValue: device))
             .previewDisplayName(device)
     }
     
 }
-
-//import SwiftUI
-//
-

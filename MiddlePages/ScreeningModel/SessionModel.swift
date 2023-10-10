@@ -39,7 +39,6 @@ struct ScreeningQuestionDescriptor: Codable {
 }
 
 
-
 struct ScreeningSubjectiveQuestion {
     let title: String
     var answer: Float
@@ -67,7 +66,7 @@ struct ScreeningSubjectiveAssessment {
 }
 
 struct ScreeningModel: Codable {
-    var questions: [ScreeningQuestionDescriptor];
+    var questions: [ScreeningQuestionDescriptor]
 }
 
 struct PreviousTests {
@@ -343,123 +342,3 @@ struct ChartAndGraphModel: Identifiable {
 
 
 
-class SessionModel: ObservableObject {
-    enum ScreeningSection: Int, Hashable {
-        case meta
-        case main
-        case finished
-        case subjectiveAssessment
-        case report
-        case advancedReport
-    }
-    
-    let masterReports: Binding<[ScreeningReport]>!
-    let showingScreening: Binding<Bool>!
-    
-    @Published var selectedMood = "Select Mood"
-    @Published var selectedShirtColor = "Select Shirt Color"
-    
-    @Published var selectedCategory = "Large Object Manipulation"
-    
-    @Published var section: ScreeningSection! = .meta
-
-    @Published var testConfig = ScreeningTestConfiguration()
-    @Published var profile = ScreeningProfile();
-    
-    @Published var model: ScreeningModel!
-    @Published var report: ScreeningReport!
-    
-    @Published var questionIndex = 0;
-    
-    @Published var correct: [Int: Int] = [:]
-    @Published var incorrect: [Int: Int] = [:]
-    @Published var skip: [Int: Int] = [:]
-    
-    @Published var previousTestsHeader = ScreeningPreviousTestsHeader()
-    
-    @Published var observationImpressionText = NSAttributedString.empty
-    
-    @Published var additionalCommentsText = NSAttributedString.empty
-    @Published var riskSummaryText = NSAttributedString.empty
-    @Published var attentionSocialEmotionalFunctioningText = NSAttributedString.empty
-    @Published var summaryOfConclusionsText = NSAttributedString.empty
-    @Published var furtherTasksAndRecommendationsText = NSAttributedString.empty
-    @Published var technologyDetailsText = NSAttributedString.empty
-    
-    
-    // load and identify charts across configure report view and final report view.
-    // all the charts are automatically selected but administrators can customize and choose to deselect
-    
-    @Published var totalScoreIsChecked = true
-    @Published var strengthIsChecked = true
-    @Published var unansweredQuestionsIsChecked = true
-    @Published var barChartIsChecked = true
-    @Published var scatterChartIsChecked = true
-    @Published var pieChartIsChecked = true
-    @Published var radarChartIsChecked = false
-    @Published var allCategoriesIsChecked = true
-    @Published var weakestChartIsChecked = true
-   
-    
-    var activeQuestion: ScreeningQuestionDescriptor {
-        return self.model.questions[self.questionIndex]
-    }
-   
-    var activeReport: ScreeningQuestionReport {
-        get {
-            self.report.questionResults[self.questionIndex]
-        }
-        set {
-            self.report.questionResults[self.questionIndex] = newValue;
-        }
-    }
-    
-    init(showingScreening: Binding<Bool>! = nil, masterReports: Binding<[ScreeningReport]>! = nil) {
-        self.showingScreening = showingScreening;
-        self.masterReports = masterReports;
-    }
-    
-    func loadData(bundleName: String) {
-        guard let file = Bundle.main.url(forResource: bundleName, withExtension: "json"),
-              let data = try? Data(contentsOf: file) else {
-            return
-        }
-        
-        self.loadData(json: data);
-    }
-    
-    func loadData(json: String) {
-        guard let data = json.data(using: .utf8) else {
-            return;
-        }
-        
-        self.loadData(json: data);
-    }
-    
-    func loadData(json: Data) {
-        let encoder = JSONDecoder()
-        guard let model = try? encoder.decode(ScreeningModel.self, from: json) else {
-            return;
-        }
-        self.model = model
-        self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults:  self.model.questions.enumerated().map({ScreeningQuestionReport(description: $1, index: $0, time: 0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0)}), subjectiveAssessment: ScreeningSubjectiveAssessment());
-        self.questionIndex = 0
-        
-        self.section = .main
-    }
-    
-    //goes to next question OR goes to finished if no more exist
-    func nextQuestion() {
-        if (self.questionIndex < self.model.questions.count - 85) {
-            self.questionIndex += 1
-        } else {
-            self.section = .finished;
-        }
-    }
-    
-    func previousQuestion() {
-        if (self.questionIndex > 0) {
-            self.questionIndex -= 1
-        }
-    }
-}

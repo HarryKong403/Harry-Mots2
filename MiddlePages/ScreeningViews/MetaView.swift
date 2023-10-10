@@ -13,7 +13,7 @@ import SwiftUI
 struct MetaView: View {
     #warning("TODO -> fill this in with URL loading at some point")
     let bundleName: String
-    @StateObject var session: SessionModel
+    @EnvironmentObject var sessionViewModel: SessionViewModel
     
     
     // Provide variables access to the CoreData model
@@ -110,7 +110,7 @@ extension MetaView{
     var configurationSection: some View{
         Section(header: Text("Configuration")) {
             
-            Picker("Age Range", selection: $session.testConfig.ageRange) {
+            Picker("Age Range", selection: $sessionViewModel.testConfig.ageRange) {
                 ForEach(ScreeningTestConfiguration.AgeRange.entries, id: \.self) { range in
                     Text(range.rawValue)
                         .tag(range.rawValue)
@@ -118,7 +118,7 @@ extension MetaView{
             }
 
             
-            Picker("Time Limit", selection: $session.testConfig.timeLimit) {
+            Picker("Time Limit", selection: $sessionViewModel.testConfig.timeLimit) {
                 ForEach(ScreeningTestConfiguration.TimeLimit.entries, id: \.self) { limit in
                     Text(limit.rawValue)
                         .tag(limit.rawValue)
@@ -134,13 +134,13 @@ extension MetaView{
             
             ForEach(ScreeningTestConfiguration.Categories.entries, id: \.self) { category in
                 Toggle(isOn: Binding(get: {
-                    return session.testConfig.categories.contains(category)
+                    return sessionViewModel.testConfig.categories.contains(category)
                 }, set: { on in
                     if on {
-                        session.testConfig.categories.insert(category)
+                        sessionViewModel.testConfig.categories.insert(category)
                         //                            selectedCategory = category.rawValue
                     } else {
-                        session.testConfig.categories.remove(category)
+                        sessionViewModel.testConfig.categories.remove(category)
                         //selectedCategory = ""
                     }
                 })){
@@ -161,7 +161,7 @@ extension MetaView{
                 
                 //if they select unlimited time they cannot change the toggles
                 
-                .disabled(session.testConfig.timeLimit == .unlimited)
+                .disabled(sessionViewModel.testConfig.timeLimit == .unlimited)
             }
         }
     }
@@ -169,7 +169,7 @@ extension MetaView{
 
 extension MetaView{
     var continueButton: some View{
-        NavigationLink(destination: ScreeningProfileView(bundleName: self.bundleName, session: session)) {
+        NavigationLink(destination: ScreeningProfileView(bundleName: self.bundleName)) {
             Text("Continue")
         }
             .listRowBackground(Color.gradientBackground)
@@ -185,7 +185,8 @@ extension MetaView{
 
 struct MetaView_Previews: PreviewProvider {
     static var previews: some View {
-        MetaView(bundleName: "modular", session: SessionModel())
+        MetaView(bundleName: "modular")
+            .environmentObject(SessionViewModel())
             .onAppear {
                theme()
             }

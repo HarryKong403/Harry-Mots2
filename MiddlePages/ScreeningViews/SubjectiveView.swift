@@ -8,7 +8,7 @@ import SwiftUI
 
 
 struct SubjectiveView: View {
-    @StateObject var session: SessionModel
+    @EnvironmentObject var sessionViewModel: SessionViewModel
     
     @State private var matchingResults = 13
     @State private var showSearchResults = false
@@ -37,9 +37,14 @@ struct SubjectiveView: View {
                             .frame(width: 650)
                     }
                     VStack {
-                        ForEach($session.report.subjectiveAssessment.questions, id: \.title) { question in
-                            self.slider(for: question)
+                        
+                        if let report = sessionViewModel.report {
+                            ForEach(report.subjectiveAssessment.questions, id: \.title) { question in
+                                @State var quest = question
+                                self.slider(for: $quest)
+                            }
                         }
+
                     }.padding(10)
                         Text("Please move the slider button right or left on a 10-graded scale to rate the child's overall development based on your own experience and understanding.")
                             .font(.custom("InriaSans-Regular", size: 24))
@@ -48,7 +53,7 @@ struct SubjectiveView: View {
                             .frame(width: 700)
                             .padding()
                         
-                        ChildMoodAndShirtColorView(session: session)
+                        ChildMoodAndShirtColorView()
                 
                         additionalComments
                         
@@ -63,6 +68,8 @@ struct SubjectiveView: View {
                  
                         .padding(50)
                 }
+        }.onAppear {
+            sessionViewModel.loadData(bundleName: "modular")
         }
     }
 //    func slider(for question: Binding<ScreeningSubjectiveQuestion>) -> some View {
@@ -246,7 +253,7 @@ extension SubjectiveView {
                 
                 Spacer().frame(width: 40)
                 NavigationLink(destination:
-                                ReportMenuView(session: session)) {
+                                ReportMenuView()) {
                     HStack(spacing: 5) {
                         Text("Next")
                             .font(.custom("InriaSans-Regular", size: 25))
@@ -287,7 +294,7 @@ extension SubjectiveView {
                 .font(.custom("InriaSans-bold", size: 26))
             
             // Rich text window editor
-            EditorScreen(session: session, element: "additionalComments", text: session.additionalCommentsText)
+            EditorScreen(element: "additionalComments", text: sessionViewModel.additionalCommentsText)
             
         }
         .navigationViewStyle(.stack)
@@ -327,12 +334,9 @@ extension SubjectiveView {
     }
 }
 
-struct SubjectiveView_Previews: PreviewProvider {
-    static var previews: some View {
-        let sesion = SessionModel()
-        sesion.loadData(bundleName: "modular")
-        return SubjectiveView(session: sesion)
-    }
+#Preview {
+    SubjectiveView()
+        .environmentObject(SessionViewModel())
 }
 
 

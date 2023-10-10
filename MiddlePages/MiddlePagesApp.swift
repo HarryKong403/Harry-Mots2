@@ -41,6 +41,7 @@ struct MiddlePagesApp: App {
     var body: some Scene {
         WindowGroup {
                 HomePage()
+                    .environmentObject(SessionViewModel())
                     .environment(\.managedObjectContext, dataController.container.viewContext)
                     .background(Color.gradientBackground.ignoresSafeArea())
                     .environmentObject(configureOrderModel)

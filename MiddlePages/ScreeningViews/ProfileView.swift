@@ -9,7 +9,8 @@ import SwiftUI
 
 struct ScreeningProfileView: View {
     let bundleName: String
-    @StateObject var session: SessionModel
+    @EnvironmentObject var sessionViewModel: SessionViewModel
+
 //    @StateObject var photoPicker = PhotoPickerViewModel()
     
     @State private var ageFormat = false
@@ -74,18 +75,18 @@ struct ScreeningProfileView: View {
                 .alert(alertText, isPresented: $showingAlert) {
                     Button("OK", role: .cancel) {
                         validScreeningProfile = true
-                        session.loadData(bundleName: self.bundleName)
+                        sessionViewModel.loadData(bundleName: self.bundleName)
                     }
                 }
             }
             
-            NavigationLink(destination: FinalProfileView(bundleName: self.bundleName, session: session), tag: SessionModel.ScreeningSection.main, selection: $session.section) {
+            NavigationLink(destination: FinalProfileView(bundleName: self.bundleName), tag: SessionViewModel.ScreeningSection.main, selection: $sessionViewModel.section) {
                             EmptyView()
                         }
                     }
                     .background(Color.gradientBackground.ignoresSafeArea())
                     .onAppear {
-                        self.session.section = .meta;
+                        self.sessionViewModel.section = .meta;
                     }
                 }
     
@@ -116,32 +117,32 @@ struct ScreeningProfileView: View {
         if validScreeningProfile == true {
             showingAlert = true
             
-            childProfile.firstName = session.profile.firstName
-            childProfile.preferredName = session.profile.preferredName
-            childProfile.middleName = session.profile.middleName
-            childProfile.lastName = session.profile.lastName
-            childProfile.pronouns = session.profile.pronouns.rawValue
-            childProfile.gender = session.profile.gender.rawValue
-            childProfile.birthday = session.profile.birthday
-            childProfile.age = Int16(session.profile.age)
-            childProfile.organization = session.profile.organization
-            childProfile.grade = session.profile.grade.rawValue
-            childProfile.race = session.profile.race1.rawValue
-            childProfile.ethnicity = session.profile.ethnicity1.rawValue
-            childProfile.languages = session.profile.nativeLanguages.rawValue
-            childProfile.specialistFirstName = session.profile.specialistFirstName
-            childProfile.specialistLastName = session.profile.specialistLastName
-            childProfile.teacherPCPFirstName = session.profile.teacher_pcpFirstName
-            childProfile.teacherPCPLastName = session.profile.teacher_pcpLastName
-            childProfile.country = session.profile.screeningLocationCountry
-            childProfile.state = session.profile.screeningLocationState
-            childProfile.city = session.profile.screeningLocationCity
-            childProfile.examDate = session.profile.date
-            childProfile.visionTestDate = session.profile.visionTestDate
-            childProfile.visionTestPassed = session.profile.visionTestResult.rawValue
-            childProfile.hearingTestDate = session.profile.hearingTestDate
-            childProfile.hearingTestPassed = session.profile.hearingTestResult.rawValue
-            childProfile.profilePicture = session.profile.profilePicture.jpegData(compressionQuality: 0.8)
+            childProfile.firstName = sessionViewModel.profile.firstName
+            childProfile.preferredName = sessionViewModel.profile.preferredName
+            childProfile.middleName = sessionViewModel.profile.middleName
+            childProfile.lastName = sessionViewModel.profile.lastName
+            childProfile.pronouns = sessionViewModel.profile.pronouns.rawValue
+            childProfile.gender = sessionViewModel.profile.gender.rawValue
+            childProfile.birthday = sessionViewModel.profile.birthday
+            childProfile.age = Int16(sessionViewModel.profile.age)
+            childProfile.organization = sessionViewModel.profile.organization
+            childProfile.grade = sessionViewModel.profile.grade.rawValue
+            childProfile.race = sessionViewModel.profile.race1.rawValue
+            childProfile.ethnicity = sessionViewModel.profile.ethnicity1.rawValue
+            childProfile.languages = sessionViewModel.profile.nativeLanguages.rawValue
+            childProfile.specialistFirstName = sessionViewModel.profile.specialistFirstName
+            childProfile.specialistLastName = sessionViewModel.profile.specialistLastName
+            childProfile.teacherPCPFirstName = sessionViewModel.profile.teacher_pcpFirstName
+            childProfile.teacherPCPLastName = sessionViewModel.profile.teacher_pcpLastName
+            childProfile.country = sessionViewModel.profile.screeningLocationCountry
+            childProfile.state = sessionViewModel.profile.screeningLocationState
+            childProfile.city = sessionViewModel.profile.screeningLocationCity
+            childProfile.examDate = sessionViewModel.profile.date
+            childProfile.visionTestDate = sessionViewModel.profile.visionTestDate
+            childProfile.visionTestPassed = sessionViewModel.profile.visionTestResult.rawValue
+            childProfile.hearingTestDate = sessionViewModel.profile.hearingTestDate
+            childProfile.hearingTestPassed = sessionViewModel.profile.hearingTestResult.rawValue
+            childProfile.profilePicture = sessionViewModel.profile.profilePicture.jpegData(compressionQuality: 0.8)
             try? moc.save()
         }
     }
@@ -212,10 +213,10 @@ extension ScreeningProfileView{
                     Text("First Name")
                     Text("*")
                         .foregroundColor(.accentColor)
-                    TextField("First Name", text: $session.profile.firstName)
+                    TextField("First Name", text: $sessionViewModel.profile.firstName)
                         .multilineTextAlignment(TextAlignment.trailing)
-                        .onChange(of: session.profile.firstName) { newValue in
-                            if !session.profile.firstName.isEmpty {
+                        .onChange(of: sessionViewModel.profile.firstName) { newValue in
+                            if !sessionViewModel.profile.firstName.isEmpty {
                                 formChecks["firstName"] = true
                             } else {
                                 formChecks["firstName"] = false
@@ -226,13 +227,13 @@ extension ScreeningProfileView{
                 
                 HStack {
                     Text("Preferred Name")
-                    TextField("Preferred Name", text: $session.profile.preferredName)
+                    TextField("Preferred Name", text: $sessionViewModel.profile.preferredName)
                         .multilineTextAlignment(TextAlignment.trailing)
                 }
                 
                 HStack {
                     Text("Middle Name")
-                    TextField("Middle Name", text: $session.profile.middleName)
+                    TextField("Middle Name", text: $sessionViewModel.profile.middleName)
                         .multilineTextAlignment(TextAlignment.trailing)
                 }
                 
@@ -240,10 +241,10 @@ extension ScreeningProfileView{
                     Text("Last Name")
                     Text("*")
                         .foregroundColor(.accentColor)
-                    TextField("Last Name", text: $session.profile.lastName)
+                    TextField("Last Name", text: $sessionViewModel.profile.lastName)
                         .multilineTextAlignment(TextAlignment.trailing)
-                        .onChange(of: session.profile.lastName) { newValue in
-                            if !session.profile.lastName.isEmpty {
+                        .onChange(of: sessionViewModel.profile.lastName) { newValue in
+                            if !sessionViewModel.profile.lastName.isEmpty {
                                 formChecks["lastName"] = true
                             } else {
                                 formChecks["lastName"] = false
@@ -254,7 +255,7 @@ extension ScreeningProfileView{
             }
             
             Group {
-                Picker("Gender Pronouns", selection: $session.profile.pronouns) {
+                Picker("Gender Pronouns", selection: $sessionViewModel.profile.pronouns) {
                     ForEach(ScreeningProfile.Pronouns.entries, id: \.self) { pronoun in
                         Text(pronoun.rawValue)
                             .tag(pronoun.rawValue)
@@ -265,14 +266,14 @@ extension ScreeningProfileView{
                     Text("Gender")
                     Text("*")
                         .foregroundColor(.accentColor)
-                    Picker("", selection: $session.profile.gender) {
+                    Picker("", selection: $sessionViewModel.profile.gender) {
                         ForEach(ScreeningProfile.Gender.entries, id: \.self) { gender in
                             Text(gender.rawValue)
                                 .tag(gender.rawValue)
                         }
                     }
-                    .onChange(of: session.profile.gender) { newValue in
-                        if session.profile.gender.rawValue != "Other" {
+                    .onChange(of: sessionViewModel.profile.gender) { newValue in
+                        if sessionViewModel.profile.gender.rawValue != "Other" {
                             formChecks["gender"] = true
                         } else {
                             formChecks["gender"] = false
@@ -295,18 +296,18 @@ extension ScreeningProfileView{
                     }
                     
                     Spacer()
-                    DatePicker("", selection: $session.profile.birthday, displayedComponents: .date)
-                        .onChange(of: session.profile.birthday) { newValue in
+                    DatePicker("", selection: $sessionViewModel.profile.birthday, displayedComponents: .date)
+                        .onChange(of: sessionViewModel.profile.birthday) { newValue in
                             birthdayFormat = true
                             if ageFormat == false && birthdayFormat == true {
                                 ageNote = true
-                                session.profile.age = Calendar.current.dateComponents([.year], from: session.profile.birthday, to: Date()).year ?? Int(Float(0))
+                                sessionViewModel.profile.age = Calendar.current.dateComponents([.year], from: sessionViewModel.profile.birthday, to: Date()).year ?? Int(Float(0))
                             } else {
                                 ageFormat = false
                                 birthdayFormat = false
                             }
                             
-                            if session.profile.birthday <= Date.now {
+                            if sessionViewModel.profile.birthday <= Date.now {
                                 formChecks["birthday"] = true
                             } else {
                                 formChecks["birthday"] = false
@@ -329,7 +330,7 @@ extension ScreeningProfileView{
                     }
                     
                     Spacer()
-                    Picker("Age", selection: $session.profile.age) {
+                    Picker("Age", selection: $sessionViewModel.profile.age) {
                         ForEach(0 ... 100, id: \.self) { number in
                             Text("\(number)")
                         }
@@ -337,11 +338,11 @@ extension ScreeningProfileView{
                     .pickerStyle(.wheel)
                     .frame(width: 150, height: 100)
                     .clipped()
-                    .onChange(of: session.profile.age) { newValue in
+                    .onChange(of: sessionViewModel.profile.age) { newValue in
                         ageFormat = true
                         if ageFormat == true && birthdayFormat == false {
                             ageNote = false
-                            session.profile.birthday = Calendar.current.date(byAdding: .year, value: -Int(session.profile.age), to: Date()) ?? Date.now
+                            sessionViewModel.profile.birthday = Calendar.current.date(byAdding: .year, value: -Int(sessionViewModel.profile.age), to: Date()) ?? Date.now
                         } else {
                             ageFormat = false
                             birthdayFormat = false
@@ -355,10 +356,10 @@ extension ScreeningProfileView{
                     Text("School/Organization")
                     Text("*")
                         .foregroundColor(.accentColor)
-                    TextField("School/Organization", text: $session.profile.organization)
+                    TextField("School/Organization", text: $sessionViewModel.profile.organization)
                         .multilineTextAlignment(TextAlignment.trailing)
-                        .onChange(of: session.profile.organization) { newValue in
-                            if !session.profile.organization.isEmpty {
+                        .onChange(of: sessionViewModel.profile.organization) { newValue in
+                            if !sessionViewModel.profile.organization.isEmpty {
                                 formChecks["organization"] = true
                             } else {
                                 formChecks["organization"] = false
@@ -368,7 +369,7 @@ extension ScreeningProfileView{
                 }
             }
             
-            Picker("Grade", selection: $session.profile.grade) {
+            Picker("Grade", selection: $sessionViewModel.profile.grade) {
                 ForEach(ScreeningProfile.Grade.entries, id: \.self) { grade in
                     Text(grade.rawValue)
                         .tag(grade.rawValue)
@@ -388,14 +389,14 @@ extension ScreeningProfileView{
                         .foregroundColor(.gray)
                     
                     HStack {
-                        Picker("", selection: $session.profile.race1) {
+                        Picker("", selection: $sessionViewModel.profile.race1) {
                             ForEach(ScreeningProfile.Race.entries, id: \.self) { race in
                                 Text(race.rawValue)
                                     .tag(race.rawValue)
                             }
                         }
-                        .onChange(of: session.profile.race1) { newValue in
-                            if !session.profile.race1.rawValue.isEmpty {
+                        .onChange(of: sessionViewModel.profile.race1) { newValue in
+                            if !sessionViewModel.profile.race1.rawValue.isEmpty {
                                 formChecks["race"] = true
                             } else {
                                 formChecks["race"] = false
@@ -403,14 +404,14 @@ extension ScreeningProfileView{
                             buttonValidate()
                         }
                         
-                        Picker("", selection: $session.profile.race2) {
+                        Picker("", selection: $sessionViewModel.profile.race2) {
                             ForEach(ScreeningProfile.Race.entries, id: \.self) { race in
                                 Text(race.rawValue)
                                     .tag(race.rawValue)
                             }
                         }
                         
-                        Picker("", selection: $session.profile.race3) {
+                        Picker("", selection: $sessionViewModel.profile.race3) {
                             ForEach(ScreeningProfile.Race.entries, id: \.self) { race in
                                 Text(race.rawValue)
                                     .tag(race.rawValue)
@@ -434,14 +435,14 @@ extension ScreeningProfileView{
                         .foregroundColor(.gray)
                     
                     HStack {
-                        Picker("", selection: $session.profile.ethnicity1) {
+                        Picker("", selection: $sessionViewModel.profile.ethnicity1) {
                             ForEach(ScreeningProfile.Ethnicity.entries, id: \.self) { ethnicity in
                                 Text(ethnicity.rawValue)
                                     .tag(ethnicity.rawValue)
                             }
                         }
-                        .onChange(of: session.profile.ethnicity1) { newValue in
-                            if !session.profile.ethnicity1.rawValue.isEmpty {
+                        .onChange(of: sessionViewModel.profile.ethnicity1) { newValue in
+                            if !sessionViewModel.profile.ethnicity1.rawValue.isEmpty {
                                 formChecks["ethnicity"] = true
                             } else {
                                 formChecks["ethnicity"] = false
@@ -449,14 +450,14 @@ extension ScreeningProfileView{
                             buttonValidate()
                         }
                         
-                        Picker("", selection: $session.profile.ethnicity2) {
+                        Picker("", selection: $sessionViewModel.profile.ethnicity2) {
                             ForEach(ScreeningProfile.Ethnicity.entries, id: \.self) { ethnicity in
                                 Text(ethnicity.rawValue)
                                     .tag(ethnicity.rawValue)
                             }
                         }
                         
-                        Picker("", selection: $session.profile.ethnicity3) {
+                        Picker("", selection: $sessionViewModel.profile.ethnicity3) {
                             ForEach(ScreeningProfile.Ethnicity.entries, id: \.self) { ethnicity in
                                 Text(ethnicity.rawValue)
                                     .tag(ethnicity.rawValue)
@@ -469,7 +470,7 @@ extension ScreeningProfileView{
                 HStack {
                     Text("Native Language(s)")
                     
-                    Picker("", selection: $session.profile.nativeLanguages) {
+                    Picker("", selection: $sessionViewModel.profile.nativeLanguages) {
                         ForEach(ScreeningProfile.Language.entries, id: \.self) { language in
                             Text(language.rawValue)
                                 .tag(language.rawValue)
@@ -479,7 +480,7 @@ extension ScreeningProfileView{
                 HStack {
                     Text("Upload/Take a picture of child ")
                     Spacer()
-                    PhotoPickerView(session: session)
+                    PhotoPickerView()
                 }
             }
         }
@@ -502,7 +503,7 @@ extension ScreeningProfileView {
         .frame(maxWidth: .infinity)
         .alert(alertText, isPresented: $showingAlert) {
             Button("OK", role: .cancel) {
-                session.loadData(bundleName: self.bundleName)
+                sessionViewModel.loadData(bundleName: self.bundleName)
             }
         }
     }
@@ -510,7 +511,8 @@ extension ScreeningProfileView {
 
 struct ScreeningProfileView_Previews: PreviewProvider {
     static var previews: some View {
-        ScreeningProfileView(bundleName: "modular", session: SessionModel())
+        ScreeningProfileView(bundleName: "modular")
+            .environmentObject(SessionViewModel())
             .onAppear {
                theme()
             }

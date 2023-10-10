@@ -11,15 +11,16 @@ import SwiftUI
 /* either question or congratulation */
 struct RecentsModel: View {
     let bundleName: String
-    @StateObject private var session: SessionModel
+    @EnvironmentObject var sessionViewModel: SessionViewModel
+    
 
     init(bundleName: String, showingScreening: Binding<Bool>!, masterReports: Binding<[ScreeningReport]>!) {
         self.bundleName = bundleName
-        self._session = StateObject(wrappedValue: SessionModel(showingScreening: showingScreening, masterReports: masterReports))
+      //  self.sessionViewModel = StateObject(wrappedValue: SessionViewModel(showingScreening: showingScreening, masterReports: masterReports))
     }
 
     var body: some View {
-        MetaView(bundleName: bundleName, session: session)
+        MetaView(bundleName: bundleName)
             .background(Color.gradientBackground.ignoresSafeArea())
     }
 }
