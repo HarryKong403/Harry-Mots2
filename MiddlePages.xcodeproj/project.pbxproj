@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 52;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -661,7 +661,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_ASSET_PATHS = "\"MiddlePages/Resources/Preview Content\"";
-				DEVELOPMENT_TEAM = T35KD9JHQ6;
+				DEVELOPMENT_TEAM = W87HBFBU8F;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = MiddlePages/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
@@ -683,7 +683,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_ASSET_PATHS = "\"MiddlePages/Resources/Preview Content\"";
-				DEVELOPMENT_TEAM = T35KD9JHQ6;
+				DEVELOPMENT_TEAM = W87HBFBU8F;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = MiddlePages/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;

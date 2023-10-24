@@ -23,7 +23,6 @@ struct HomePage: View {
             ScreeningRecents(showScreenings: $showScreenings)
         } else if showButtonsView {
             ButtonsView()
-
         } else {
             ZStack {
                 Color.gradientBackground
