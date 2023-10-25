@@ -22,19 +22,48 @@ struct ConfigureReportView: View {
     @State private var meanString: String = "100%"
     @State private var medianString: String = "100%"
     @State private var deviationString: String = "0"
+    
+    /* Chart Data
+     Data passed to this view,
+     or fetched from a model layer
+     */
+    @State private var chartData: [ChartAndGraphModel]
+    @State private var sortedChartData: [ChartAndGraphModel]
+    @State private var outlierMax: Double
+    
+    /* Bar outlier settings
+     There are three (3) variables for the outliers.
+     Two of the variables can be easily saved in the session
+
+     one to represent the lowest outliers to remove
+     one to represent the top outliers to remove
+     one to "flip" the top outliers so that the slider UI runs right to left instead of right to left (UI)
+     */
+    @State private var barOutliersHighFlipped: Double
+    @State private var barOutliersHigh: Double
+    @State private var barOutliersLow: Double
+    
+    @State private var scatterOutliersHighFlipped: Double
+    @State private var scatterOutliersHigh: Double
+    @State private var scatterOutliersLow: Double
+    
+    @State private var pieOutliersHighFlipped: Double
+    @State private var pieOutliersHigh: Double
+    @State private var pieOutliersLow: Double
 
     let diagramTypes = ["Total Score", "Top Category Skipped", "Areas of Strength", "Bar Chart", "Scatter Plot", "Pie Chart", "Radar Chart", "Average/Mean", "Median", "Standard Deviation & Variance", "Weakest Categories"]
     
-        var diagramStates: [String: Binding<Bool>] {
-            [
-                "Bar Chart": $sessionViewModel.barChartIsChecked,
-                "Scatter Plot": $sessionViewModel.scatterChartIsChecked,
-                "Pie Chart": $sessionViewModel.pieChartIsChecked,
-                "Radar Chart": $sessionViewModel.radarChartIsChecked
-    
-            ]
-        }
+    var diagramStates: [String: Binding<Bool>] {
+        [
+            "Bar Chart": $sessionViewModel.barChartIsChecked,
+            "Scatter Plot": $sessionViewModel.scatterChartIsChecked,
+            "Pie Chart": $sessionViewModel.pieChartIsChecked,
+            "Radar Chart": $sessionViewModel.radarChartIsChecked
 
+        ]
+    }
+
+    
     let lastSession: [ChartAndGraphModel] = [
         .init(category: "Reflexes", categoryPercentage: 48, color: .blue ),
         .init(category: "Stationary", categoryPercentage: 68, color: .green ),
@@ -47,7 +76,7 @@ struct ConfigureReportView: View {
     
     let currentSession: [ChartAndGraphModel]
     
-    @State private var chartData: [ChartAndGraphModel]
+    
     init(){
         //Fetch last session here
         
@@ -59,11 +88,50 @@ struct ConfigureReportView: View {
             .init(category: "Movement", categoryPercentage: 72, color: .purple),
             .init(category: "Grasping", categoryPercentage: 35, color: .red),
             .init(category: "Visual Motor Integration", categoryPercentage: 19,color: .teal),
-            .init(category: "Object Manipulation", categoryPercentage: 95, color: .yellow)
+            .init(category: "Object Manipulation", categoryPercentage: 97, color: .yellow)
         ]
         
         self.chartData = currentSession
+        
+        self.sortedChartData = currentSession.sorted { $0.categoryPercentage < $1.categoryPercentage}
+        self.outlierMax = Double(Int(currentSession.count / 2))
+        
+        self.barOutliersHighFlipped = Double(Int(currentSession.count / 2))
+        self.barOutliersHigh = 0.0
+        self.barOutliersLow = 0.0
+        
+        self.scatterOutliersLow = 0.0
+        self.scatterOutliersHigh = 0.0
+        self.scatterOutliersHighFlipped = Double(Int(currentSession.count / 2))
+        
+        self.pieOutliersLow = 0.0
+        self.pieOutliersHigh = 0.0
+        self.pieOutliersHighFlipped = Double(Int(currentSession.count / 2))
+
     }
+    func updateCharts() {
+        if selectedSession == 0{
+            self.chartData = lastSession
+        } else if selectedSession == 1 {
+            self.chartData = currentSession
+        } else {
+            //Unconfigured Data Selection
+        }
+        let meanValue = calculateMean(session: self.chartData)
+        self.meanString = "\(Int(meanValue))%"
+        
+        let medianValue = calculateMedian(session: self.chartData)
+        self.medianString = "\(Int(medianValue))%"
+        
+        let deviationValue = calculateStandardDeviation(session: self.chartData)
+        self.deviationString = "\(Int(deviationValue))%"
+    
+        
+        self.sortedChartData = chartData.sorted { $0.categoryPercentage < $1.categoryPercentage}
+        self.outlierMax = Double(Int(chartData.count / 2))
+
+    }
+    
     func calculateMean(session: [ChartAndGraphModel]) -> Float{
         guard !session.isEmpty else {
             //Session empty
@@ -110,24 +178,7 @@ struct ConfigureReportView: View {
         return sqrt(Float(sumOfSquaredDifferences) / n)
     }
     
-    func updateCharts() {
-        if selectedSession == 0{
-            self.chartData = lastSession
-        } else if selectedSession == 1 {
-            self.chartData = currentSession
-        } else {
-            //Unconfigured Data Selection
-        }
-        let meanValue = calculateMean(session: self.chartData)
-        self.meanString = "\(Int(meanValue))%"
-        
-        let medianValue = calculateMedian(session: self.chartData)
-        self.medianString = "\(Int(medianValue))%"
-        
-        let deviationValue = calculateStandardDeviation(session: self.chartData)
-        self.deviationString = "\(Int(deviationValue))%"
-    
-    }
+
 
 
     var body: some View {
@@ -169,7 +220,7 @@ struct ConfigureReportView: View {
                         diagrams
                         stats
                         charts
-                        
+                        nextButton
                         
                     }
                 
@@ -307,15 +358,41 @@ extension ConfigureReportView {
             
             if sessionViewModel.barChartIsChecked {
                 barChart
+                    .frame(width: UIScreen.main.bounds.width * ( 2 / 3) )
+                RangeSlider(lowerOutliers: $barOutliersLow, upperOutliers: $barOutliersHigh, flippedUpperOutliers: $barOutliersHighFlipped, range: 0.0...outlierMax)
+                    .frame(width: UIScreen.main.bounds.width * ( 2 / 3) )
+                
             }
             
-            if sessionViewModel.scatterChartIsChecked{
-                scatterChart
+            HStack{
+                
+                if sessionViewModel.pieChartIsChecked{
+                    Spacer() // add alignment if pie chart enable
+                }
+                
+                if sessionViewModel.scatterChartIsChecked{
+                    VStack{
+                        scatterChart
+                            .frame(width: UIScreen.main.bounds.width * ( 1 / 3) )
+                        RangeSlider(lowerOutliers: $scatterOutliersLow, upperOutliers: $scatterOutliersHigh, flippedUpperOutliers: $scatterOutliersHighFlipped, range: 0.0...outlierMax)
+                            .frame(width: UIScreen.main.bounds.width * ( 1 / 3) )
+                    }
+                }
+                
+                if sessionViewModel.pieChartIsChecked{
+                    Spacer()
+                    VStack{
+                        PieChartView(segments: self.chartData)
+                            .frame(width: UIScreen.main.bounds.width * ( 1 / 3) )
+                        RangeSlider(lowerOutliers: $pieOutliersLow, upperOutliers: $pieOutliersHigh, flippedUpperOutliers: $pieOutliersHighFlipped, range: 0.0...outlierMax)
+                            .frame(width: UIScreen.main.bounds.width * ( 1 / 3) )
+                    }
+                    Spacer()
+                    // pie chart
+                }
             }
             
-            if sessionViewModel.pieChartIsChecked{
-                // pie chart
-            }
+            
             
             if sessionViewModel.radarChartIsChecked {
                 // radar chart
@@ -329,8 +406,8 @@ extension ConfigureReportView {
                 unansweredQuestions
             }
             
+            
         }
-        
     }
 }
 
@@ -359,105 +436,162 @@ extension ConfigureReportView {
 
 extension ConfigureReportView {
     var diagrams: some View {
-        VStack {
+        HStack {
+                      
+            //Column 1
+            VStack {
+                
+                HStack{
+                    CheckBoxViewModel(isChecked: $sessionViewModel.averageMeanIsChecked)
+                    Text("Average/Mean")
+                        .font(.custom("InriaSans-Regular", size: 22))
+                        .onTapGesture {
+                            $sessionViewModel.averageMeanIsChecked.wrappedValue.toggle()
+                        }
+                    Spacer()
+
+                }
+                .frame(width: UIScreen.main.bounds.width / 4)
+
+
+
+                HStack{
+                    CheckBoxViewModel(isChecked: $sessionViewModel.medianIsChecked)
+                    Text("Median")
+                        .font(.custom("InriaSans-Regular", size: 22))
+                        .onTapGesture {
+                            $sessionViewModel.medianIsChecked.wrappedValue.toggle()
+                        }
+                    Spacer()
+
+
+                }
+                .frame(width: UIScreen.main.bounds.width / 4)
+
+
+                HStack{
+                    CheckBoxViewModel(isChecked: $sessionViewModel.stdDeviationIsChecked)
+                    Text("Standard Deviation & Variance")
+                        .font(.custom("InriaSans-Regular", size: 22))
+                        .onTapGesture {
+                            $sessionViewModel.stdDeviationIsChecked.wrappedValue.toggle()
+                        }
+                    Spacer()
+
+
+                }
+                .frame(width: UIScreen.main.bounds.width / 4)
+
+                Spacer()
+            }
+            Spacer()
+            //Column 2
+            VStack{
+                HStack{
+                    CheckBoxViewModel(isChecked: $sessionViewModel.barChartIsChecked)
                     
-            //Row 1
-            HStack{
-                CheckBoxViewModel(isChecked: $sessionViewModel.barChartIsChecked)
-                Text("Bar Chart")
-                    .font(.custom("InriaSans-Regular", size: 22))
-                    .onTapGesture {
-                        $sessionViewModel.barChartIsChecked.wrappedValue.toggle()
-                    }
+                    Text("Bar Chart")
+                        .font(.custom("InriaSans-Regular", size: 22))
+                        .onTapGesture {
+                            $sessionViewModel.barChartIsChecked.wrappedValue.toggle()
+                        }
+                    Spacer()
+                }
+                .frame(width: UIScreen.main.bounds.width / 4)
+               
+                HStack{
+                    CheckBoxViewModel(isChecked: $sessionViewModel.scatterChartIsChecked)
+                    Text("Scatter Plot")
+                        .font(.custom("InriaSans-Regular", size: 22))
+                        .onTapGesture {
+                            $sessionViewModel.scatterChartIsChecked.wrappedValue.toggle()
+                        }
+                    Spacer()
+                }
+                .frame(width: UIScreen.main.bounds.width / 4)
 
                 
-                CheckBoxViewModel(isChecked: $sessionViewModel.scatterChartIsChecked)
-                Text("Scatter Plot")
-                    .font(.custom("InriaSans-Regular", size: 22))
-                    .onTapGesture {
-                        $sessionViewModel.scatterChartIsChecked.wrappedValue.toggle()
-                    }
+                HStack{
+                    CheckBoxViewModel(isChecked: $sessionViewModel.pieChartIsChecked)
+                    Text("Pie Chart")
+                        .font(.custom("InriaSans-Regular", size: 22))
+                        .onTapGesture {
+                            $sessionViewModel.pieChartIsChecked.wrappedValue.toggle()
+                        }
+                    Spacer()
+                }
+                .frame(width: UIScreen.main.bounds.width / 4)
 
                 
-                CheckBoxViewModel(isChecked: $sessionViewModel.pieChartIsChecked)
-                Text("Pie Chart")
-                    .font(.custom("InriaSans-Regular", size: 22))
-                    .onTapGesture {
-                        $sessionViewModel.pieChartIsChecked.wrappedValue.toggle()
-                    }
+                HStack{
+                    CheckBoxViewModel(isChecked: $sessionViewModel.radarChartIsChecked)
+                    Text("Radar Chart")
+                        .font(.custom("InriaSans-Regular", size: 22))
+                        .onTapGesture {
+                            $sessionViewModel.radarChartIsChecked.wrappedValue.toggle()
+                        }
+                    Spacer()
+                }
+                .frame(width: UIScreen.main.bounds.width / 4)
 
-                
-                CheckBoxViewModel(isChecked: $sessionViewModel.radarChartIsChecked)
-                Text("Radar Chart")
-                    .font(.custom("InriaSans-Regular", size: 22))
-                    .onTapGesture {
-                        $sessionViewModel.radarChartIsChecked.wrappedValue.toggle()
-                    }
+                Spacer()
 
                 
             }
-            .padding([.leading,.trailing, .top])
 
-            //Row 2
+
             
-            HStack {
-                CheckBoxViewModel(isChecked: $sessionViewModel.averageMeanIsChecked)
-                Text("Average/Mean")
-                    .font(.custom("InriaSans-Regular", size: 22))
-                    .onTapGesture {
-                        $sessionViewModel.averageMeanIsChecked.wrappedValue.toggle()
-                    }
+            Spacer()
+            
+            //Column 3
+            VStack {
+                HStack{
+                    CheckBoxViewModel(isChecked: $sessionViewModel.strengthIsChecked)
+                    Text("Strength")
+                        .font(.custom("InriaSans-Regular", size: 22))
+                        .onTapGesture {
+                            $sessionViewModel.strengthIsChecked.wrappedValue.toggle()
+                        }
+                    Spacer()
 
+
+                }
+                .frame(width: UIScreen.main.bounds.width / 4)
                 
-                CheckBoxViewModel(isChecked: $sessionViewModel.medianIsChecked)
-                Text("Median")
-                    .font(.custom("InriaSans-Regular", size: 22))
-                    .onTapGesture {
-                        $sessionViewModel.medianIsChecked.wrappedValue.toggle()
-                    }
+                HStack{
+                    CheckBoxViewModel(isChecked: $sessionViewModel.topCategorySkippedIsChecked)
+                    Text("Top Category Skipped")
+                        .font(.custom("InriaSans-Regular", size: 22))
+                        .onTapGesture {
+                            $sessionViewModel.topCategorySkippedIsChecked.wrappedValue.toggle()
+                        }
+                    Spacer()
 
+
+                }
+                .frame(width: UIScreen.main.bounds.width / 4)
                 
-                CheckBoxViewModel(isChecked: $sessionViewModel.stdDeviationIsChecked)
-                Text("Standard Deviation & Variance")
-                    .font(.custom("InriaSans-Regular", size: 22))
-                    .onTapGesture {
-                        $sessionViewModel.stdDeviationIsChecked.wrappedValue.toggle()
-                    }
+                HStack{
+                    CheckBoxViewModel(isChecked: $sessionViewModel.weakestChartIsChecked)
+                    Text("Weakest Categories")
+                        .font(.custom("InriaSans-Regular", size: 22))
+                        .onTapGesture {
+                            $sessionViewModel.weakestChartIsChecked.wrappedValue.toggle()
+                        }
+                    Spacer()
 
+
+                }
+                .frame(width: UIScreen.main.bounds.width / 4)
+                
+                Spacer()
             }
             
-            //Row 3
-            
-            HStack {
-                CheckBoxViewModel(isChecked: $sessionViewModel.strengthIsChecked)
-                Text("Areas of Strength")
-                    .font(.custom("InriaSans-Regular", size: 22))
-                    .onTapGesture {
-                        $sessionViewModel.strengthIsChecked.wrappedValue.toggle()
-                    }
-                
-                
-                CheckBoxViewModel(isChecked: $sessionViewModel.topCategorySkippedIsChecked)
-                Text("Top Category Skipped")
-                    .font(.custom("InriaSans-Regular", size: 22))
-                    .onTapGesture {
-                        $sessionViewModel.topCategorySkippedIsChecked.wrappedValue.toggle()
-                    }
-                
-                
-                CheckBoxViewModel(isChecked: $sessionViewModel.weakestChartIsChecked)
-                Text("Weakest Categories")
-                    .font(.custom("InriaSans-Regular", size: 22))
-                    .onTapGesture {
-                        $sessionViewModel.weakestChartIsChecked.wrappedValue.toggle()
-                    }
-                
-            }
-            .padding([.leading,.trailing, .bottom])
+
 
         }
         
-        .padding(.leading, 20)
+        .padding( 20)
         .background(Color.black.opacity(0.1))
         .cornerRadius(30)
         .padding()
@@ -474,10 +608,19 @@ extension ConfigureReportView{
                     .frame(width: 700, height: 500)
                 Chart {
                     ForEach(chartData) { data in
-                        BarMark(
-                            x: .value("Score", data.category),
-                            y: .value("Category", data.categoryPercentage)
-                        ).foregroundStyle(by: .value("Category", data.category))
+
+                        //Remove both upper and lower outliers using the sortedChartData
+                        if(data.categoryPercentage >= sortedChartData[Int(barOutliersLow)].categoryPercentage &&
+                           data.categoryPercentage <= sortedChartData[sortedChartData.count - 1 - Int(barOutliersHigh)].categoryPercentage){
+                            BarMark(
+                                x: .value("Score", data.category),
+                                y: .value("Category", data.categoryPercentage)
+                            ).foregroundStyle(by: .value("Category", data.category))
+                        }
+                        
+                        
+                        
+
                     }
                 }.frame(width: 600, height: 400)
 
@@ -489,6 +632,7 @@ extension ConfigureReportView{
         }
     }
 }
+
 
 extension ConfigureReportView{
     var average: some View {
@@ -568,10 +712,15 @@ extension ConfigureReportView{
                     Text("Scatter Plot")
                     Chart {
                         ForEach(chartData) { data in
-                            PointMark(
-                                x: .value("Score", data.category),
-                                y: .value("Category", data.categoryPercentage)
-                            ).foregroundStyle(by: .value("Category", data.category))
+                            //Remove outliers
+                            if(data.categoryPercentage >= sortedChartData[Int(scatterOutliersLow)].categoryPercentage &&
+                               data.categoryPercentage <= sortedChartData[sortedChartData.count - 1 - Int(scatterOutliersHigh)].categoryPercentage) {
+                                
+                                PointMark(
+                                    x: .value("Score", data.category),
+                                    y: .value("Category", data.categoryPercentage)
+                                ).foregroundStyle(by: .value("Category", data.category))
+                            }
                         }
                     }   .frame(maxWidth: 500, minHeight: 300, maxHeight: 300)
                         .chartYAxis {
@@ -697,6 +846,44 @@ extension ConfigureReportView{
             }
         }
     }
+
+struct RangeSlider: View {
+    @Binding var lowerOutliers: Double
+    @Binding var upperOutliers: Double
+    @Binding var flippedUpperOutliers: Double //set to maxOutliers
+    var range: ClosedRange<Double>
+
+
+    var body: some View {
+        HStack {
+            Text("Remove lowest: \(Int(lowerOutliers))")
+            Slider(value: $lowerOutliers, in: range, step: 1)
+            Slider(value: $flippedUpperOutliers, in: range, step: 1)
+                .onChange(of: flippedUpperOutliers){ newVal in
+                    upperOutliers = range.upperBound - flippedUpperOutliers
+                }
+               
+            Text("Remove highest: \(Int(upperOutliers))")
+        }
+    }
+}
+
+
+struct PieChartView: View {
+    var segments: [ChartAndGraphModel]
+    
+    var body: some View {
+        ZStack{
+            Circle()
+                .foregroundStyle(.blue)
+            Text("pie chart")
+                .foregroundStyle(.white)
+
+        }
+    }
+    
+}
+
 
 #Preview {
     ConfigureReportView()
