@@ -46,10 +46,6 @@ struct TestScoresView: View {
     @State var skippedValue: Float = 0.0
     @State var incorrectValue: Float = 0.0
     
-    @State var correct = 0
-    @State var incorrect = 0
-    @State var skip = 0
-    
     // for info button
     @State private var isPopoverPresented = false
 
@@ -114,7 +110,7 @@ struct TestScoresView: View {
     func question(_ question: ScreeningQuestionReport) -> some View {
         
         HStack {
-            Text((question.index + 1).description)
+            Text(question.description.id)
                 .font(.custom("InriaSans-regular", size: 20))
                 .frame(width: 30)
             
@@ -601,57 +597,60 @@ extension  TestScoresView {
 
 // test scores chart
 struct animationScore: View{
-    @Binding var score: Float
-    @Binding var skipped: Float
-    @Binding var incorrect: Float
+    var score: Float
+    var skipped: Float
+    var incorrect: Float
 
     var body: some View{
+        
+        let scorePercentage = score / (score + skipped + incorrect) * 100
+        let scoreString = String(format: "%.0f", scorePercentage)
+
         ZStack{
             Circle()
                 .stroke(lineWidth: 20.0)
                 .opacity(0.20)
                 .foregroundColor(Color.white)
             VStack{
-                Text("\(Int(score * 100))%") // convert float to int
+                Text("\(scoreString)%")
                     .font(.custom("InriaSans-Regular", size: 45))
             }
             
             // correct
             Circle()
-                .trim(from: 0.02, to: CGFloat(min(self.score, 1.0)))
+                .trim(from: 0.02, to: CGFloat(Double(score / (score + skipped + incorrect))))
                 .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
                 .foregroundColor(Color.forestGreen)
                 .rotationEffect(Angle(degrees: 270))
-                .animation(.easeInOut(duration: 2.0), value: score)
+                .animation(.easeInOut(duration: 2.0), value: score / (score + skipped + incorrect))
             
             Circle()
-                            .trim(from: CGFloat(score + 0.01), to: CGFloat(score + 0.02))
-                            .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
-                            .foregroundColor(Color.clear)
+                .trim(from: CGFloat(Double(score / (score + skipped + incorrect)) + 0.01), to: CGFloat(Double(score / (score + skipped + incorrect)) + 0.02))
+                .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
+                .foregroundColor(Color.clear)
+            
             // skipped
             Circle()
-                .trim(from: CGFloat(score+0.03),  to: CGFloat(score + skipped))
+                .trim(from: CGFloat(Double(score / (score + skipped + incorrect)) + 0.03), to: CGFloat(Double((score + skipped) / (score + skipped + incorrect))))
                 .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
                 .foregroundColor(Color.gray)
                 .rotationEffect(Angle(degrees: 270))
-                                        .animation(.easeInOut(duration: 2.0), value: skipped)
+                .animation(.easeInOut(duration: 2.0), value: skipped / (score + skipped + incorrect))
             
             Circle()
-                            .trim(from: CGFloat(score + skipped + 0.02), to: CGFloat(score + skipped + 0.02))
-                            .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
-                            .foregroundColor(Color.clear)
-                        
+                .trim(from: CGFloat(Double((score + skipped) / (score + skipped + incorrect)) + 0.02), to: CGFloat(Double((score + skipped) / (score + skipped + incorrect)) + 0.02))
+                .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
+                .foregroundColor(Color.clear)
             
             // incorrect
             Circle()
-                .trim(from: CGFloat(score+skipped+0.03), to: 0.99)
+                .trim(from: CGFloat(Double((score + skipped) / (score + skipped + incorrect))+0.03), to: 0.99)
                 .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
                 .foregroundColor(Color.red)
                 .rotationEffect(Angle(degrees: 270))
-                                        .animation(.easeInOut(duration: 2.0), value: skipped)
+                .animation(.easeInOut(duration: 2.0), value: skipped / (score + skipped + incorrect))
 
-                  }
-
+                }
             }
         }
  
@@ -665,35 +664,41 @@ extension TestScoresView{
                     .padding()
             }
            HStack{
-               animationScore(score: self.$scoreValue, skipped: self.$skippedValue, incorrect: self.$incorrectValue)
+               animationScore(score: scoreValue, skipped: skippedValue, incorrect: incorrectValue)
                     .frame(width: 160.0, height: 160.0)
                     .padding(20)
                     .onAppear(){
                         
-                        for (_, value) in self.sessionViewModel.correct {
+                        for (_, value) in sessionViewModel.correct {
                             if value == 1 {
-                                correct += 1
+                                scoreValue += 1
                             }
                         }
                         
-                        for (_, value) in self.sessionViewModel.incorrect {
+                        for (_, value) in sessionViewModel.skip {
                             if value == 1 {
-                                incorrect += 1
+                                skippedValue += 1
                             }
                         }
                         
-                        for (_, value) in self.sessionViewModel.skip {
+                        for (_, value) in sessionViewModel.incorrect {
                             if value == 1 {
-                                skip += 1
+                                incorrectValue += 1
                             }
                         }
-                        
-                        self.scoreValue = Float(correct) / Float(self.sessionViewModel.activeReport.index + 1)
-                        self.skippedValue = Float(skip) / Float(self.sessionViewModel.activeReport.index + 1)
-                        self.incorrectValue = Float(incorrect) / Float(self.sessionViewModel.activeReport.index + 1)
                     }
                
                VStack{
+                   HStack {
+                       Text("Total:")
+                           .padding()
+                           .font(.inria)
+                       Text("\(Int(scoreValue + skippedValue + incorrectValue))")
+                       // convert float to int for display
+                           .font(.inria)
+                   }
+                   .padding(.bottom, -30)
+                   .frame(width: 230, alignment: .leading)
                    HStack{
                        Rectangle()
                            .cornerRadius(5)
@@ -702,11 +707,13 @@ extension TestScoresView{
                        Text("Correct:")
                            .padding()
                            .font(.inria)
-                       Text("\(Int((scoreValue) * Float(self.sessionViewModel.activeReport.index + 1)))/\(self.sessionViewModel.activeReport.index + 1)")
+                       Text("\(Int(scoreValue))")
                        // convert float to int for display
                            .font(.inria)
                    }
                    .padding(.bottom, -30)
+                   .frame(width: 300, alignment: .leading)
+                   
                    HStack{
                        Rectangle()
                            .cornerRadius(5)
@@ -715,12 +722,12 @@ extension TestScoresView{
                        Text("Incorrect:")
                            .padding()
                            .font(.inria)
-                       Text("\(Int((incorrectValue) * Float(self.sessionViewModel.activeReport.index + 1)))/\(self.sessionViewModel.activeReport.index + 1)")
+                       Text("\(Int(incorrectValue))")
                        // convert float to int for display
                            .font(.inria)
                    }
                    .padding(.bottom, -30)
-                   .padding(.leading, 27) // lines up with correct
+                   .frame(width: 300, alignment: .leading)
                    
                    HStack{
                        Rectangle()
@@ -730,16 +737,15 @@ extension TestScoresView{
                        Text("Skipped:")
                            .padding()
                            .font(.inria)
-                       Text("\(Int((skippedValue) * Float(self.sessionViewModel.activeReport.index + 1)))/\(self.sessionViewModel.activeReport.index + 1)")
+                       Text("\(Int(skippedValue))")
                            .font(.inria)
                    }
-                   .padding(.horizontal)
-                   .padding(.leading, -5) //lines up correct
+                   .frame(width: 300, alignment: .leading)
                }
 
             }
 
-            if scoreValue >= 0.8 {
+            if scoreValue / (scoreValue + skippedValue + incorrectValue) * 100 >= 80 {
                             Text("Pass") // Display "Pass" when score is 80% or higher
                                 .font(.inriaBoldSubtitle)
                         } else {
@@ -762,3 +768,4 @@ struct TestScoresView_Previews: PreviewProvider {
             .environmentObject(sessionViewModel)
     }
 }
+
