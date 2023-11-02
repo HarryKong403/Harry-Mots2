@@ -669,6 +669,10 @@ extension TestScoresView{
                     .padding(20)
                     .onAppear(){
                         
+                        scoreValue = 0.0
+                        skippedValue = 0.0
+                        incorrectValue = 0.0
+                        
                         for (_, value) in sessionViewModel.correct {
                             if value == 1 {
                                 scoreValue += 1
