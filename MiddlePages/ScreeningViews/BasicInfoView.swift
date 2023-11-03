@@ -19,7 +19,7 @@ struct BasicInfoView: View {
                     .font(.inriaBold)
                     .padding(.vertical, 40)
                     .frame(alignment: .center)
-
+                
                 VStack{
                     ZStack{
                         Image(systemName: "person.crop.circle.fill")
@@ -34,34 +34,32 @@ struct BasicInfoView: View {
                         birthdate
                     }
                 }
-                VStack() {
-
-                    date
-                    age
-                    grade
-                    specialist
-                    teacher
-                    city
-                    location
-
-
-                    VStack(spacing: 30) {
-
-                        referralReason
-
-                        backgroundInfo
-                        
-                        accommodationInstruction
-
-                        testsAdministed
-                        
-                        externalTests
-                    }
-
-                    Spacer()
-                }.padding(20)
-                }
-            }
+                
+                
+                date
+                age
+                grade
+                specialist
+                teacher
+                city
+                location
+                
+                
+                
+                
+                referralReason
+                
+                backgroundInfo
+                
+                accommodationInstruction
+                
+                testsAdministed
+                
+                externalTests
+                
+                Spacer()
+            }.padding(20)
+        }
     }
 }
 
@@ -125,42 +123,43 @@ extension BasicInfoView {
                         .frame(width: 25)
                     
                 }
-                List {
-                    Section {
-                        sessionViewModel.previousTestsHeader
-                            .padding(.trailing, 50)
-                        HStack {
-                            Text("1")
-                                .padding(.trailing, 30)
-                            HStack(spacing: 200) {
-                                Text("NLL-A")
-                                Text("75")
-                                Text( "06/28/2022")
-                            }
+            List {
+                Section {
+                    ScreeningPreviousTestsHeader()
+                        .padding(.trailing, 50)
+                    HStack {
+                        Text("1")
+                            .padding(.trailing, 30)
+                        HStack(spacing: 200) {
+                            Text("NLL-A")
+                            Text("75")
+                            Text( "06/28/2022")
                         }
-                        HStack {
-                            Text("2")
-                                .padding(.trailing, 30)
-                            HStack(spacing: 200) {
-                                Text("NLL-A")
-                                Text("50")
-                                Text( "01/20/2023")
-                            }
+                    }
+                    HStack {
+                        Text("2")
+                            .padding(.trailing, 30)
+                        HStack(spacing: 200) {
+                            Text("NLL-A")
+                            Text("50")
+                            Text( "01/20/2023")
                         }
-                        HStack {
-                            Text("3")
-                                .padding(.trailing, 30)
-                            HStack(spacing: 200) {
-                                Text("NLR-A")
-                                Text("89")
-                                Text( "02/02/2023")
-                            }
+                    }
+                    HStack {
+                        Text("3")
+                            .padding(.trailing, 30)
+                        HStack(spacing: 200) {
+                            Text("NLR-A")
+                            Text("89")
+                            Text( "02/02/2023")
                         }
                     }
                 }
-                .scrollContentBackground(.hidden)
+            }
                 .padding(.top, -40)
                 .frame(maxWidth: 720, minHeight: 200)
+                . scrollContentBackground(.hidden)
+
         }.padding(.leading, -18)
     }
 }
@@ -402,7 +401,8 @@ extension BasicInfoView{
 
 extension BasicInfoView {
     var externalTests: some View {
-            VStack(alignment: .leading) {
+        VStack(alignment: .leading)
+            {
                 HStack {
                     Text("External Test(s)")
                         .font(.custom("InriaSans-Regular", size: 24))
@@ -416,7 +416,7 @@ extension BasicInfoView {
                 }
                 List {
                     Section {
-                        sessionViewModel.previousTestsHeader
+                        ScreeningPreviousTestsHeader()
                             .padding(.trailing, 50)
                         HStack {
                             Text("1")
@@ -447,10 +447,11 @@ extension BasicInfoView {
                             }
                         }
                     }
+                    
                 }
-                .scrollContentBackground(.hidden)
                 .padding(.top, -40)
                 .frame(maxWidth: 720, minHeight: 200)
+                .scrollContentBackground(.hidden)
             }.padding(.leading, -18)
     }
 }
@@ -470,13 +471,11 @@ struct ScreeningPreviousTestsHeader: View {
 }
 
 
-
-struct BasicInfoView_Previews: PreviewProvider {
-    static var previews: some View {
+#Preview {
         BasicInfoView()
             .environmentObject(SessionViewModel())
-    }
 }
+
 
 //
 //import SwiftUI

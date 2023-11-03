@@ -49,7 +49,7 @@ class ConfigureOrderViewModel: ObservableObject {
             ConfigureOrderModel(name: "Risk Summary"),
             ConfigureOrderModel(name: "Further Testing and Recommendation"),
             ConfigureOrderModel(name: "Accommodation and Instruction"),
-            ConfigureOrderModel(name: "Technology details(AAC device i.e)"),
+            ConfigureOrderModel(name: "Technology Details"),
             ConfigureOrderModel(name: "Test Scores"),
             ConfigureOrderModel(name: "Summary of Conclusion")
         ]

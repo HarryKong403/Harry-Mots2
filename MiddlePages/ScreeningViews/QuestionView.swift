@@ -16,13 +16,15 @@ extension URL: Identifiable {
 struct QuestionView: View {
     @EnvironmentObject var sessionViewModel: SessionViewModel
     
-    private var report: ScreeningReport? {
+    private var report: ScreeningReport {
        return self.sessionViewModel.report
     }
+    
     @State var getAgeAppropriateIQuestions: [String] = []
     @State private var choices: [String] = []
     @State private var targets: [CGFloat] = [];
     @State private var imageFocused: UIImage? = nil
+    
     
     @State private var showingVideoNotes = false
     @State private var showingRecording: URL? = nil
@@ -126,11 +128,6 @@ struct QuestionView: View {
             }
             
             HStack {
-//                CyclicProgressView(progress: Double(session.questionIndex) / Double(session.model.questions.count), label: String(format: "%d%%", Int(Double(session.questionIndex) / Double(session.model.questions.count) * 100)), color: .green)
-//                    .padding()
-
-//                Spacer()
-                
                 VStack{
                     Text(self.sessionViewModel.activeQuestion.question)
                         .font(.inriaBold)
@@ -422,7 +419,7 @@ struct QuestionView: View {
 
             Group {
                 Button {
-                    self.sessionViewModel.activeReport.score = true
+                    sessionViewModel.activeReport.score = true
                     
                     sessionViewModel.correct[sessionViewModel.questionIndex] = 1
                     sessionViewModel.incorrect[sessionViewModel.questionIndex] = 0

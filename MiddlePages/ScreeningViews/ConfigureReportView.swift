@@ -11,6 +11,17 @@ import SwiftUICharts
 import WebKit
 
 
+extension Color {
+    static let forestGreen = Color(red: 34/255, green: 139/255, blue: 34/255)
+    static let lightGray = Color(red: 152/255, green: 152/255, blue: 152/255)
+
+    static let gradientBar = LinearGradient(
+        gradient: Gradient(colors: [Color.lightGray, Color.forestGreen]),
+        startPoint: .topLeading,
+        endPoint: .bottomTrailing
+    )
+}
+
 struct ConfigureReportView: View {
     @EnvironmentObject var sessionViewModel: SessionViewModel
 
@@ -73,7 +84,6 @@ struct ConfigureReportView: View {
                     if sessionViewModel.barChartIsChecked {
                         barChart
                     }
-//                        
 //                if sessionViewModel.pieChartIsChecked {
 //                    pieChart
 //                }

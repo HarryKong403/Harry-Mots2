@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct ScreeningProfileView: View {
+struct ProfileView: View {
     let bundleName: String
     @EnvironmentObject var sessionViewModel: SessionViewModel
 
@@ -80,7 +80,7 @@ struct ScreeningProfileView: View {
                 }
             }
             
-            NavigationLink(destination: FinalProfileView(bundleName: self.bundleName), tag: SessionViewModel.ScreeningSection.main, selection: $sessionViewModel.section) {
+            NavigationLink(destination: FinalProfileView(bundleName: self.bundleName).environmentObject(sessionViewModel), tag: SessionViewModel.ScreeningSection.main, selection: $sessionViewModel.section) {
                             EmptyView()
                         }
                     }
@@ -152,7 +152,7 @@ struct ScreeningProfileView: View {
 
 // COMPONENTS
 
-extension ScreeningProfileView{
+extension ProfileView{
     var progressBar: some View{
         HStack{
             VStack{
@@ -187,7 +187,7 @@ extension ScreeningProfileView{
     }
 }
 
-extension ScreeningProfileView{
+extension ProfileView{
     var indicatesrRequiredField: some View{
         HStack{
             Section(header: Text("Indicates required field")
@@ -204,7 +204,7 @@ extension ScreeningProfileView{
     }
 }
 
-extension ScreeningProfileView{
+extension ProfileView{
     var backgroundInfo: some View{
         Section(header: Text("Background Information")) {
             
@@ -487,7 +487,7 @@ extension ScreeningProfileView{
     }
 }
 
-extension ScreeningProfileView {
+extension ProfileView {
     var continueButton: some View {
         Button("Continue") {
             formValidate()
@@ -509,9 +509,9 @@ extension ScreeningProfileView {
     }
 }
 
-struct ScreeningProfileView_Previews: PreviewProvider {
+struct ProfileView_Previews: PreviewProvider {
     static var previews: some View {
-        ScreeningProfileView(bundleName: "modular")
+        ProfileView(bundleName: "modular")
             .environmentObject(SessionViewModel())
             .onAppear {
                theme()

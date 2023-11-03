@@ -22,5 +22,6 @@ struct RecentsModel: View {
     var body: some View {
         MetaView(bundleName: bundleName)
             .background(Color.gradientBackground.ignoresSafeArea())
+            .environmentObject(sessionViewModel)
     }
 }

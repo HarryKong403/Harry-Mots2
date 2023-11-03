@@ -58,7 +58,12 @@ struct AttentionEmotionView: View {
                     Text("Attached Images:")
                         .font(.custom("InriaSans-bold", size: 26))
                         .frame(alignment: .leading)
-                    ImagePickerView()
+                    if #available(iOS 16.0, *) {
+                        ImagePickerView()
+                    } else {
+                        // Fallback on earlier versions
+                    }
+                   
                 }
                 .disabled(sessionViewModel.attentionSocialEmotionalFunctioningIsOptedOut)
                

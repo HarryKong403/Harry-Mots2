@@ -12,6 +12,7 @@ import PhotosUI
 
 
 //add functionality to send the report to different places...
+@MainActor
 struct TestScoresView: View {
    
     @Environment(\.presentationMode) var presentationMode
@@ -20,6 +21,7 @@ struct TestScoresView: View {
     private var report: ScreeningReport? {
        return self.sessionViewModel.report
     }
+        
 
     @State var ConfigureOrderHasAppeared = false
     
@@ -42,13 +44,7 @@ struct TestScoresView: View {
     @State var selectedDisplayMode = "Default"
     
     // temporary values and variables for test score diagram
-    @State var scoreValue: Float = 0.0
-    @State var skippedValue: Float = 0.0
-    @State var incorrectValue: Float = 0.0
-    
-    @State var correct = 0
-    @State var incorrect = 0
-    @State var skip = 0
+ 
     
     // for info button
     @State private var isPopoverPresented = false
@@ -62,6 +58,7 @@ struct TestScoresView: View {
             Color.gradientBackground.ignoresSafeArea()
             ScrollView {
                 VStack {
+                    
                     screeningTestScoresViewHeader
                    
                     ByCategory(displayMode: $selectedDisplayMode)
@@ -216,7 +213,7 @@ extension TestScoresView {
                     .frame(width: 650)
                 
             }
-            score
+            TotalScoreView().environmentObject(sessionViewModel)
                 .padding(.bottom, 50)
             VStack{
                 Text("Detailed Results")
@@ -395,7 +392,6 @@ extension TestScoresView {
             VStack {
                 ImagePickerView()
                     .disabled(observationImpressionCommentsIsOptedOut)
-                
                 // Rich text window editor
                 EditorScreen(element: "observationImpressionComments", text: sessionViewModel.observationImpressionText)
             }
@@ -527,7 +523,7 @@ extension TestScoresView {
 
 extension TestScoresView {
     var basicInfoButton: some View{
-        NavigationLink(destination:  BasicInfoView()) {
+        NavigationLink(destination:  BasicInfoView().environmentObject(sessionViewModel)) {
             HStack{
                 Image(systemName: "person.crop.circle.fill")
                     .resizable()
@@ -600,7 +596,7 @@ extension  TestScoresView {
 
 
 // test scores chart
-struct animationScore: View{
+struct animationScore: View {
     @Binding var score: Float
     @Binding var skipped: Float
     @Binding var incorrect: Float
@@ -625,9 +621,9 @@ struct animationScore: View{
                 .animation(.easeInOut(duration: 2.0), value: score)
             
             Circle()
-                            .trim(from: CGFloat(score + 0.01), to: CGFloat(score + 0.02))
-                            .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
-                            .foregroundColor(Color.clear)
+                .trim(from: CGFloat(score + 0.01), to: CGFloat(score + 0.02))
+                .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
+                .foregroundColor(Color.clear)
             // skipped
             Circle()
                 .trim(from: CGFloat(score+0.03),  to: CGFloat(score + skipped))
@@ -637,9 +633,9 @@ struct animationScore: View{
                                         .animation(.easeInOut(duration: 2.0), value: skipped)
             
             Circle()
-                            .trim(from: CGFloat(score + skipped + 0.02), to: CGFloat(score + skipped + 0.02))
-                            .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
-                            .foregroundColor(Color.clear)
+                .trim(from: CGFloat(score + skipped + 0.02), to: CGFloat(score + skipped + 0.02))
+                .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
+                .foregroundColor(Color.clear)
                         
             
             // incorrect
@@ -655,21 +651,30 @@ struct animationScore: View{
             }
         }
  
-extension TestScoresView{
-    var score: some View{
+struct TotalScoreView: View {
+    @EnvironmentObject var sessionViewModel: SessionViewModel
+    
+    @State var scoreValue: Float = 0.0
+    @State var skippedValue: Float = 0.0
+    @State var incorrectValue: Float = 0.0
+    
+    @State var correct = 0.0
+    @State var incorrect = 0.0
+    @State var skip = 0.0
+    
+    var body: some View{
         VStack{
             HStack {
-                Text("TOTAL SCORE")
-                    .font(.custom("InriaSans-Regular", size: 35))
+                Text("Total Score")
+                    .font(.custom("InriaSans-Regular", size: 30))
                     .bold()
                     .padding()
             }
-           HStack{
-               animationScore(score: self.$scoreValue, skipped: self.$skippedValue, incorrect: self.$incorrectValue)
+           HStack {
+                animationScore(score: self.$scoreValue, skipped: self.$skippedValue, incorrect: self.$incorrectValue)
                     .frame(width: 160.0, height: 160.0)
                     .padding(20)
                     .onAppear(){
-                        
                         for (_, value) in self.sessionViewModel.correct {
                             if value == 1 {
                                 correct += 1
@@ -687,66 +692,80 @@ extension TestScoresView{
                                 skip += 1
                             }
                         }
-                        
-                        self.scoreValue = Float(correct) / Float(self.sessionViewModel.activeReport.index + 1)
-                        self.skippedValue = Float(skip) / Float(self.sessionViewModel.activeReport.index + 1)
-                        self.incorrectValue = Float(incorrect) / Float(self.sessionViewModel.activeReport.index + 1)
+                        if let model = sessionViewModel.model {
+                            
+                            let questionCount = model.questions.count
+                            
+                            scoreValue = Float(correct) / Float(questionCount)
+                            skippedValue = Float(skip) / Float(questionCount)
+                            incorrectValue = Float(incorrect) / Float(questionCount)
                     }
-               
-               VStack{
+
+               }
+               VStack(alignment: .leading){
                    HStack{
                        Rectangle()
                            .cornerRadius(5)
                            .foregroundColor(Color.forestGreen)
-                           .frame(width: 25, height: 25)
+                           .frame(width: 20, height: 20)
                        Text("Correct:")
-                           .padding()
-                           .font(.inria)
-                       Text("\(Int((scoreValue) * Float(self.sessionViewModel.activeReport.index + 1)))/\(self.sessionViewModel.activeReport.index + 1)")
-                       // convert float to int for display
-                           .font(.inria)
+                           .padding(5)
+                           .font(.custom("InriaSans", size: 24))
+                       if let model = sessionViewModel.model {
+                           let score = String(format: "%.0f", Float(correct))
+                           let totalQuestions = String(format: "%.0f", Float(model.questions.count))
+                           Text("\(score) / \(totalQuestions)")
+                               .font(.inria)
+                               .padding(.leading, 12)
+                       }
                    }
-                   .padding(.bottom, -30)
                    HStack{
                        Rectangle()
                            .cornerRadius(5)
                            .foregroundColor(Color.red)
-                           .frame(width: 25, height: 25)
+                           .frame(width: 20, height: 20)
                        Text("Incorrect:")
-                           .padding()
-                           .font(.inria)
-                       Text("\(Int((incorrectValue) * Float(self.sessionViewModel.activeReport.index + 1)))/\(self.sessionViewModel.activeReport.index + 1)")
-                       // convert float to int for display
-                           .font(.inria)
+                           .padding(5)
+                           .font(.custom("InriaSans", size: 24))
+                       if let model = sessionViewModel.model {
+                           let score = String(format: "%.0f", Float(incorrect))
+                           let totalQuestions = String(format: "%.0f", Float(model.questions.count))
+                           Text("\(score) / \(totalQuestions)")
+                               .font(.inria)
+                       }
                    }
-                   .padding(.bottom, -30)
-                   .padding(.leading, 27) // lines up with correct
-                   
                    HStack{
                        Rectangle()
                            .cornerRadius(5)
                            .foregroundColor(Color.gray)
-                           .frame(width: 25, height: 25)
+                           .frame(width: 20, height: 20)
                        Text("Skipped:")
-                           .padding()
-                           .font(.inria)
-                       Text("\(Int((skippedValue) * Float(self.sessionViewModel.activeReport.index + 1)))/\(self.sessionViewModel.activeReport.index + 1)")
-                           .font(.inria)
+                           .padding(5)
+                           .font(.custom("InriaSans", size: 24))
+                         
+                       if let model = sessionViewModel.model {
+                           let score = String(format: "%.0f",Float(skip))
+                           let totalQuestions = String(format: "%.0f", Float(model.questions.count))
+                           Text("\(score) / \(totalQuestions)")
+                               .font(.inria)
+                               .padding(.leading, 8)
+                       }
                    }
-                   .padding(.horizontal)
-                   .padding(.leading, -5) //lines up correct
                }
 
             }
-
-            if scoreValue >= 0.8 {
-                            Text("Pass") // Display "Pass" when score is 80% or higher
-                                .font(.inriaBoldSubtitle)
-                        } else {
-                            Text("Needs Improvement") // Display "Needs Improvement" when score is less than 80%
-                                .font(.inriaBold)
-                        }
-
+            if let model = sessionViewModel.model {
+                let totalQuestions =  Double(model.questions.count)
+                if correct >= totalQuestions * 0.8 {
+                    Text("Pass") // Display "Pass" when score is 80% or higher
+                        .font(.custom("InriaSans", size: 24))
+                        .font(.inria)
+                } else {
+                    Text("Needs Improvement") // Display "Needs Improvement" when score is less than 80%
+                        .font(.custom("InriaSans", size: 24))
+                        .font(.inria)
+                }
+            }
         }
         .padding()
         .background(Color("ui-commentBackground"))
@@ -755,10 +774,7 @@ extension TestScoresView{
 }
 
 
-struct TestScoresView_Previews: PreviewProvider {
-    static let sessionViewModel: SessionViewModel = SessionViewModel()
-    static var previews: some View {
+#Preview {
         TestScoresView()
-            .environmentObject(sessionViewModel)
-    }
+            .environmentObject(SessionViewModel())
 }

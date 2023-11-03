@@ -31,7 +31,7 @@ struct QuestionControl: View {
                 .resizable()
                 .aspectRatio(contentMode: .fit)
                 .frame(width: 40, height: 40)
-                .bold()
+//                .bold()
         }
         .foregroundColor(.black)
         .padding(.horizontal)

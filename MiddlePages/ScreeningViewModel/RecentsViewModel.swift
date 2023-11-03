@@ -8,6 +8,7 @@ import SwiftUI
 
 #warning("TODO")
 struct ScreeningRecents: View {
+    @EnvironmentObject var sessionViewModel: SessionViewModel
     @State private var isActive = false
     @State private var showProfile = false
     
@@ -70,7 +71,7 @@ struct ScreeningRecents: View {
                     }
                 }
                 
-                NavigationLink(destination: RecentsModel(bundleName: "modular", showingScreening: $showScreenings, masterReports: $reports), isActive: self.$isActive) {
+                NavigationLink(destination: RecentsModel(bundleName: "modular", showingScreening: $showScreenings, masterReports: $reports).environmentObject(sessionViewModel), isActive: self.$isActive) {
                     EmptyView()
                 }
                 .isDetailLink(false)
@@ -317,6 +318,7 @@ extension ScreeningRecents{
 struct ScreeningRecents_Previews: PreviewProvider {
     static var previews: some View {
         ScreeningRecents(showScreenings: .constant(true))
+            .environmentObject(SessionViewModel())
     }
 }
 
