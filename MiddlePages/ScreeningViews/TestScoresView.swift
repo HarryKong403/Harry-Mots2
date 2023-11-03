@@ -44,7 +44,9 @@ struct TestScoresView: View {
     @State var selectedDisplayMode = "Default"
     
     // temporary values and variables for test score diagram
- 
+    @State var scoreValue: Float = 0.0
+    @State var skippedValue: Float = 0.0
+    @State var incorrectValue: Float = 0.0
     
     // for info button
     @State private var isPopoverPresented = false
@@ -111,7 +113,7 @@ struct TestScoresView: View {
     func question(_ question: ScreeningQuestionReport) -> some View {
         
         HStack {
-            Text((question.index + 1).description)
+            Text(question.description.id)
                 .font(.custom("InriaSans-regular", size: 20))
                 .frame(width: 30)
             
@@ -602,52 +604,56 @@ struct animationScore: View {
     @Binding var incorrect: Float
 
     var body: some View{
+        
+        let scorePercentage = score / (score + skipped + incorrect) * 100
+        let scoreString = String(format: "%.0f", scorePercentage)
+
         ZStack{
             Circle()
                 .stroke(lineWidth: 20.0)
                 .opacity(0.20)
                 .foregroundColor(Color.white)
             VStack{
-                Text("\(Int(score * 100))%") // convert float to int
+                Text("\(scoreString)%")
                     .font(.custom("InriaSans-Regular", size: 45))
             }
             
             // correct
             Circle()
-                .trim(from: 0.02, to: CGFloat(min(self.score, 1.0)))
+                .trim(from: 0.02, to: CGFloat(Double(score / (score + skipped + incorrect))))
                 .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
                 .foregroundColor(Color.forestGreen)
                 .rotationEffect(Angle(degrees: 270))
-                .animation(.easeInOut(duration: 2.0), value: score)
+                .animation(.easeInOut(duration: 2.0), value: score / (score + skipped + incorrect))
             
             Circle()
-                .trim(from: CGFloat(score + 0.01), to: CGFloat(score + 0.02))
+                .trim(from: CGFloat(Double(score / (score + skipped + incorrect)) + 0.01), to: CGFloat(Double(score / (score + skipped + incorrect)) + 0.02))
                 .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
                 .foregroundColor(Color.clear)
+            
             // skipped
             Circle()
-                .trim(from: CGFloat(score+0.03),  to: CGFloat(score + skipped))
+                .trim(from: CGFloat(Double(score / (score + skipped + incorrect)) + 0.03), to: CGFloat(Double((score + skipped) / (score + skipped + incorrect))))
                 .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
                 .foregroundColor(Color.gray)
                 .rotationEffect(Angle(degrees: 270))
-                                        .animation(.easeInOut(duration: 2.0), value: skipped)
+                .animation(.easeInOut(duration: 2.0), value: skipped / (score + skipped + incorrect))
             
             Circle()
-                .trim(from: CGFloat(score + skipped + 0.02), to: CGFloat(score + skipped + 0.02))
+                .trim(from: CGFloat(Double((score + skipped) / (score + skipped + incorrect)) + 0.02), to: CGFloat(Double((score + skipped) / (score + skipped + incorrect)) + 0.02))
                 .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
                 .foregroundColor(Color.clear)
                         
             
             // incorrect
             Circle()
-                .trim(from: CGFloat(score+skipped+0.03), to: 0.99)
+                .trim(from: CGFloat(Double((score + skipped) / (score + skipped + incorrect))+0.03), to: 0.99)
                 .stroke(style: StrokeStyle(lineWidth: 12.0, lineCap: .round, lineJoin: .round))
                 .foregroundColor(Color.red)
                 .rotationEffect(Angle(degrees: 270))
-                                        .animation(.easeInOut(duration: 2.0), value: skipped)
+                .animation(.easeInOut(duration: 2.0), value: skipped / (score + skipped + incorrect))
 
-                  }
-
+                }
             }
         }
  
@@ -675,83 +681,94 @@ struct TotalScoreView: View {
                     .frame(width: 160.0, height: 160.0)
                     .padding(20)
                     .onAppear(){
-                        for (_, value) in self.sessionViewModel.correct {
+                        
+                        scoreValue = 0.0
+                        skippedValue = 0.0
+                        incorrectValue = 0.0
+                        
+                        for (_, value) in sessionViewModel.correct {
                             if value == 1 {
-                                correct += 1
+                                scoreValue += 1
                             }
                         }
                         
-                        for (_, value) in self.sessionViewModel.incorrect {
+                        for (_, value) in sessionViewModel.skip {
                             if value == 1 {
-                                incorrect += 1
+                                skippedValue += 1
                             }
                         }
                         
-                        for (_, value) in self.sessionViewModel.skip {
+                        for (_, value) in sessionViewModel.incorrect {
                             if value == 1 {
-                                skip += 1
+                                incorrectValue += 1
                             }
                         }
-                        if let model = sessionViewModel.model {
-                            
-                            let questionCount = model.questions.count
-                            
-                            scoreValue = Float(correct) / Float(questionCount)
-                            skippedValue = Float(skip) / Float(questionCount)
-                            incorrectValue = Float(incorrect) / Float(questionCount)
                     }
-
-               }
-               VStack(alignment: .leading){
+               
+               VStack{
+                   HStack {
+                       Text("Total:")
+                           .padding()
+                           .font(.inria)
+                       Text("\(Int(scoreValue + skippedValue + incorrectValue))")
+                       // convert float to int for display
+                           .font(.inria)
+                   }
+                   .padding(.bottom, -30)
+                   .frame(width: 230, alignment: .leading)
                    HStack{
                        Rectangle()
                            .cornerRadius(5)
                            .foregroundColor(Color.forestGreen)
                            .frame(width: 20, height: 20)
                        Text("Correct:")
-                           .padding(5)
-                           .font(.custom("InriaSans", size: 24))
-                       if let model = sessionViewModel.model {
-                           let score = String(format: "%.0f", Float(correct))
-                           let totalQuestions = String(format: "%.0f", Float(model.questions.count))
-                           Text("\(score) / \(totalQuestions)")
-                               .font(.inria)
-                               .padding(.leading, 12)
-                       }
+                           .padding()
+                           .font(.inria)
+                       Text("\(Int(scoreValue))")
+                       // convert float to int for display
+                           .font(.inria)
                    }
+                   .padding(.bottom, -30)
+                   .frame(width: 300, alignment: .leading)
+                   
                    HStack{
                        Rectangle()
                            .cornerRadius(5)
                            .foregroundColor(Color.red)
                            .frame(width: 20, height: 20)
                        Text("Incorrect:")
-                           .padding(5)
-                           .font(.custom("InriaSans", size: 24))
-                       if let model = sessionViewModel.model {
-                           let score = String(format: "%.0f", Float(incorrect))
-                           let totalQuestions = String(format: "%.0f", Float(model.questions.count))
-                           Text("\(score) / \(totalQuestions)")
-                               .font(.inria)
-                       }
+                           .padding()
+                           .font(.inria)
+                       Text("\(Int(incorrectValue))")
+                       // convert float to int for display
+                           .font(.inria)
                    }
+                   .padding(.bottom, -30)
+                   .frame(width: 300, alignment: .leading)
+                   
                    HStack{
                        Rectangle()
                            .cornerRadius(5)
                            .foregroundColor(Color.gray)
                            .frame(width: 20, height: 20)
                        Text("Skipped:")
-                           .padding(5)
-                           .font(.custom("InriaSans", size: 24))
-                         
-                       if let model = sessionViewModel.model {
-                           let score = String(format: "%.0f",Float(skip))
-                           let totalQuestions = String(format: "%.0f", Float(model.questions.count))
-                           Text("\(score) / \(totalQuestions)")
-                               .font(.inria)
-                               .padding(.leading, 8)
-                       }
+                           .padding()
+                           .font(.inria)
+                       Text("\(Int(skippedValue))")
+                           .font(.inria)
                    }
+                   .frame(width: 300, alignment: .leading)
                }
+
+            }
+
+            if scoreValue / (scoreValue + skippedValue + incorrectValue) * 100 >= 80 {
+                            Text("Pass") // Display "Pass" when score is 80% or higher
+                                .font(.inriaBoldSubtitle)
+                        } else {
+                            Text("Needs Improvement") // Display "Needs Improvement" when score is less than 80%
+                                .font(.inriaBold)
+                        }
 
             }
             if let model = sessionViewModel.model {
@@ -778,3 +795,4 @@ struct TotalScoreView: View {
         TestScoresView()
             .environmentObject(SessionViewModel())
 }
+

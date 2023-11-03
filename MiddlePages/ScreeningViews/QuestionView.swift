@@ -89,7 +89,7 @@ struct QuestionView: View {
                 
                 // By skipping a question, it is counted as incorrect
                 Button {
-                    self.sessionViewModel.activeReport.score = false
+                    sessionViewModel.activeReport.score = false
                     
                     sessionViewModel.correct[ sessionViewModel.questionIndex] = 0
                     sessionViewModel.incorrect[ sessionViewModel.questionIndex] = 0
@@ -297,12 +297,12 @@ struct QuestionView: View {
                 
                 Group {
                     Button {
-                        self.sessionViewModel.activeReport.score = false
+                        sessionViewModel.activeReport.score = false
 
                         sessionViewModel.correct[sessionViewModel.questionIndex] = 0
                         sessionViewModel.incorrect[sessionViewModel.questionIndex] = 1
                         sessionViewModel.skip[sessionViewModel.questionIndex] = 0
-                        
+
                         self.sessionViewModel.nextQuestion()
                     } label: {
                         Text("0")
@@ -424,6 +424,7 @@ struct QuestionView: View {
                     sessionViewModel.correct[sessionViewModel.questionIndex] = 1
                     sessionViewModel.incorrect[sessionViewModel.questionIndex] = 0
                     sessionViewModel.skip[sessionViewModel.questionIndex] = 0
+
                     
                     self.sessionViewModel.nextQuestion()
                 } label: {
@@ -917,3 +918,4 @@ var body: some View {
 //        }
 //    }
 //}
+

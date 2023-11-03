@@ -25,7 +25,7 @@ struct ScreeningQuestionReport {
 
 struct ScreeningQuestionDescriptor: Codable {
     let id: String
-    let question: String
+    var question: String
     let category: String
     let subCategory: String
     let prompt: String

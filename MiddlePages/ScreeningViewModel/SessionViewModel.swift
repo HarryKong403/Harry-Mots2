@@ -83,8 +83,12 @@ class SessionViewModel: ObservableObject {
     @Published var barChartIsChecked = true
     @Published var scatterChartIsChecked = true
     @Published var pieChartIsChecked = true
-    @Published var radarChartIsChecked = false
+    @Published var radarChartIsChecked = true
+    @Published var averageMeanIsChecked = true
+    @Published var medianIsChecked = true
+    @Published var stdDeviationIsChecked = true
     @Published var allCategoriesIsChecked = true
+    @Published var topCategorySkippedIsChecked = true
     @Published var weakestChartIsChecked = true
        
     var activeQuestion: ScreeningQuestionDescriptor {
