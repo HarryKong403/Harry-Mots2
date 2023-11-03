@@ -206,7 +206,7 @@ class SessionViewModel: ObservableObject {
         
         // Assign the loaded model to your property
         
-       // self.model = getAgeAppropriatePrompts(model: model)
+//        self.model = getAgeAppropriatePrompts(model: model)
  
         getAgeAppropriatePrompts(modelQuestions:  model)
         //loads only the questions/prompts that fall within the age range of the child

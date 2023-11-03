@@ -676,7 +676,7 @@ struct TotalScoreView: View {
                     .bold()
                     .padding()
             }
-           HStack {
+            HStack {
                 animationScore(score: self.$scoreValue, skipped: self.$skippedValue, incorrect: self.$incorrectValue)
                     .frame(width: 160.0, height: 160.0)
                     .padding(20)
@@ -704,92 +704,84 @@ struct TotalScoreView: View {
                             }
                         }
                     }
-               
-               VStack{
-                   HStack {
-                       Text("Total:")
-                           .padding()
-                           .font(.inria)
-                       Text("\(Int(scoreValue + skippedValue + incorrectValue))")
-                       // convert float to int for display
-                           .font(.inria)
-                   }
-                   .padding(.bottom, -30)
-                   .frame(width: 230, alignment: .leading)
-                   HStack{
-                       Rectangle()
-                           .cornerRadius(5)
-                           .foregroundColor(Color.forestGreen)
-                           .frame(width: 20, height: 20)
-                       Text("Correct:")
-                           .padding()
-                           .font(.inria)
-                       Text("\(Int(scoreValue))")
-                       // convert float to int for display
-                           .font(.inria)
-                   }
-                   .padding(.bottom, -30)
-                   .frame(width: 300, alignment: .leading)
-                   
-                   HStack{
-                       Rectangle()
-                           .cornerRadius(5)
-                           .foregroundColor(Color.red)
-                           .frame(width: 20, height: 20)
-                       Text("Incorrect:")
-                           .padding()
-                           .font(.inria)
-                       Text("\(Int(incorrectValue))")
-                       // convert float to int for display
-                           .font(.inria)
-                   }
-                   .padding(.bottom, -30)
-                   .frame(width: 300, alignment: .leading)
-                   
-                   HStack{
-                       Rectangle()
-                           .cornerRadius(5)
-                           .foregroundColor(Color.gray)
-                           .frame(width: 20, height: 20)
-                       Text("Skipped:")
-                           .padding()
-                           .font(.inria)
-                       Text("\(Int(skippedValue))")
-                           .font(.inria)
-                   }
-                   .frame(width: 300, alignment: .leading)
-               }
-
-            }
-
-            if scoreValue / (scoreValue + skippedValue + incorrectValue) * 100 >= 80 {
-                            Text("Pass") // Display "Pass" when score is 80% or higher
-                                .font(.inriaBoldSubtitle)
-                        } else {
-                            Text("Needs Improvement") // Display "Needs Improvement" when score is less than 80%
-                                .font(.inriaBold)
-                        }
-
-            }
-            if let model = sessionViewModel.model {
-                let totalQuestions =  Double(model.questions.count)
-                if correct >= totalQuestions * 0.8 {
-                    Text("Pass") // Display "Pass" when score is 80% or higher
-                        .font(.custom("InriaSans", size: 24))
-                        .font(.inria)
-                } else {
-                    Text("Needs Improvement") // Display "Needs Improvement" when score is less than 80%
-                        .font(.custom("InriaSans", size: 24))
-                        .font(.inria)
+                
+                VStack{
+                    HStack {
+                        Text("Total:")
+                            .padding()
+                            .font(.inria)
+                        Text("\(Int(scoreValue + skippedValue + incorrectValue))")
+                        // convert float to int for display
+                            .font(.inria)
+                    }
+                    .padding(.bottom, -30)
+                    .frame(width: 230, alignment: .leading)
+                    HStack{
+                        Rectangle()
+                            .cornerRadius(5)
+                            .foregroundColor(Color.forestGreen)
+                            .frame(width: 20, height: 20)
+                        Text("Correct:")
+                            .padding()
+                            .font(.inria)
+                        Text("\(Int(scoreValue))")
+                        // convert float to int for display
+                            .font(.inria)
+                    }
+                    .padding(.bottom, -30)
+                    .frame(width: 300, alignment: .leading)
+                    
+                    HStack{
+                        Rectangle()
+                            .cornerRadius(5)
+                            .foregroundColor(Color.red)
+                            .frame(width: 20, height: 20)
+                        Text("Incorrect:")
+                            .padding()
+                            .font(.inria)
+                        Text("\(Int(incorrectValue))")
+                        // convert float to int for display
+                            .font(.inria)
+                    }
+                    .padding(.bottom, -30)
+                    .frame(width: 300, alignment: .leading)
+                    
+                    HStack{
+                        Rectangle()
+                            .cornerRadius(5)
+                            .foregroundColor(Color.gray)
+                            .frame(width: 20, height: 20)
+                        Text("Skipped:")
+                            .padding()
+                            .font(.inria)
+                        Text("\(Int(skippedValue))")
+                            .font(.inria)
+                    }
+                    .frame(width: 300, alignment: .leading)
                 }
             }
+            if scoreValue / (scoreValue + skippedValue + incorrectValue) * 100 >= 80 {
+                Text("Pass") // Display "Pass" when score is 80% or higher
+                    .font(.inriaBoldSubtitle)
+            } else {
+                Text("Needs Improvement") // Display "Needs Improvement" when score is less than 80%
+                    .font(.inriaBold)
+            }
         }
-        .padding()
-        .background(Color("ui-commentBackground"))
-        .cornerRadius(30)
+        if let model = sessionViewModel.model {
+            let totalQuestions =  Double(model.questions.count)
+            if correct >= totalQuestions * 0.8 {
+                Text("Pass") // Display "Pass" when score is 80% or higher
+                    .font(.custom("InriaSans", size: 24))
+                    .font(.inria)
+            } else {
+                Text("Needs Improvement") // Display "Needs Improvement" when score is less than 80%
+                    .font(.custom("InriaSans", size: 24))
+                    .font(.inria)
+            }
+        }
     }
 }
-
 
 #Preview {
         TestScoresView()
