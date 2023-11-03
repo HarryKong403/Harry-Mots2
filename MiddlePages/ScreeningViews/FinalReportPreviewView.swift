@@ -27,8 +27,7 @@ struct FinalReportPreviewView: View {
     ]
     
     let remarks: [String] = ["Needs to improve", "Good", "Excellent"]
-    
-// Don't know why this is here....Romaric
+
 //    func subjectiveQuestion(_ question: ScreeningSubjectiveQuestion) -> some View {
 //        Text("\(question.title): \(Int(question.answer))")
 //    }
@@ -36,8 +35,7 @@ struct FinalReportPreviewView: View {
     var body: some View {
         
         let configureGraph = ConfigureReportView()
-        let testScore = TestScoresView()
-        
+//        let testScore = TestScoresView()
         ZStack {
             Color.background.ignoresSafeArea()
             ScrollView {
@@ -49,7 +47,7 @@ struct FinalReportPreviewView: View {
                         
                         subjectiveAnalysis
                         
-                        subjectiveScoring
+                        //subjectiveScoring
                     }
                 
                     if sessionViewModel.weakestChartIsChecked{
@@ -61,9 +59,11 @@ struct FinalReportPreviewView: View {
                         //TotalScore()
                     
                         
-                        if sessionViewModel.totalScoreIsChecked{
-                            testScore.score
-                        }
+                      //  if sessionViewModel.totalScoreIsChecked{
+                            if let _ = sessionViewModel.model {
+                                TotalScoreView().environmentObject(sessionViewModel)
+                            }
+                      //  }
                     
                     HStack{
                         
@@ -78,7 +78,6 @@ struct FinalReportPreviewView: View {
                         }
                         
                     }
-                    
                         ForEach(configureOrderViewModel.OrderItems.indices, id: \.self) { index in
                             let item = configureOrderViewModel.OrderItems[index]
                             switch item.name {
@@ -98,7 +97,7 @@ struct FinalReportPreviewView: View {
                                     summaryOfConclusions
                                 case "Further Testing and Recommendation" where configureOrderViewModel.furtherTestingIsChecked:
                                     furtherTasksAndRecommendations
-                                case "Technology details(AAC device i.e)" where configureOrderViewModel.technologyDetailsIsChecked:
+                                case "Technology Details" where configureOrderViewModel.technologyDetailsIsChecked:
                                     technologyDetails
                                 case "Weakest Categories" where sessionViewModel.weakestChartIsChecked:
                                     WeakestCategoriesView()
@@ -107,22 +106,24 @@ struct FinalReportPreviewView: View {
                                 default:
                                     EmptyView()
                             }
+                        }.onAppear {
+                            print(configureOrderViewModel.attentionIsChecked)
                         }
-                    
+                
                     VStack(alignment: .leading) {
-                        additionalComments
+               //         additionalComments
                         
-                        observationImpressionComments
+                        //      observationImpressionComments
                         
-                        attentionAndEmotion
+                   //     attentionAndEmotion
                         
-                        riskSummary
+                      //  riskSummary
                         
-                        summaryOfConclusions
+                      //  summaryOfConclusions
                         
-                        furtherTasksAndRecommendations
+                      //  furtherTasksAndRecommendations
                         
-                        technologyDetails
+                   //     technologyDetails
                         
                     }
 //
@@ -362,8 +363,8 @@ extension FinalReportPreviewView {
                         Circle()
                             .fill(Color(red: 248/250, green: 214/250, blue: 99/250, opacity: 1.0))
                             .frame(width: 110)
-                        if let report = sessionViewModel.report {
-                            Text("\(Int(report.subjectiveAssessment.performance1.answer))/10")
+                        if sessionViewModel.report != nil {
+                            Text("\(Int(sessionViewModel.report.subjectiveAssessment.performance1.answer))/10")
                                 .font(.custom("InriaSans-Bold", size: 28))
                         }
                     }
@@ -384,8 +385,8 @@ extension FinalReportPreviewView {
                         Circle()
                             .fill(Color(red: 232/250, green: 130/250, blue: 127/250, opacity: 1.0))
                             .frame(width: 110)
-                        if let report = sessionViewModel.report {
-                            Text("\(Int(report.subjectiveAssessment.performance2.answer))/10")
+                        if sessionViewModel.report != nil {
+                            Text("\(Int(sessionViewModel.report.subjectiveAssessment.performance2.answer))/10")
                                 .font(.custom("InriaSans-Bold", size: 28))
                         }
                     }
@@ -405,8 +406,8 @@ extension FinalReportPreviewView {
                         Circle()
                             .fill(Color(red: 191/250, green: 225/250, blue: 167/250, opacity: 1.0))
                             .frame(width: 110)
-                        if let report = sessionViewModel.report {
-                            Text("\(Int(report.subjectiveAssessment.performance3.answer))/10")
+                        if sessionViewModel.report != nil {
+                            Text("\(Int(sessionViewModel.report.subjectiveAssessment.performance3.answer))/10")
                                 .font(.custom("InriaSans-Bold", size: 28))
                         }
                     }
@@ -450,26 +451,19 @@ extension FinalReportPreviewView {
     var pieChart: some View {
         Group {
             ZStack {
-                if #available(iOS 17.0, *) {
                     RoundedRectangle(cornerRadius: 24)
                         .fill(Color.white)
                         .frame(maxWidth: 700, minHeight: 400)
-                   Text("Pie chart available in xcode 15")
-#warning("Pie chart available in xcode 15")
                     VStack {
                         Text("Pie Chart")
                         Chart(chartData) { data in
-//                            SectorMark(
-//                                angle: .value("Pie Chart", data.categoryPercentage), angularInset: 1.7
-//                            )
-//                            .foregroundStyle(by: .value("Category", data.category))
-//                            .cornerRadius(3)
-//
+                            SectorMark(
+                                angle: .value("Pie Chart", data.categoryPercentage), angularInset: 1.7
+                            )
+                            .foregroundStyle(by: .value("Category", data.category))
+                            .cornerRadius(3)
+
                         }.frame(maxWidth: 350, minHeight: 330, maxHeight: 330)
-                    }
-                    } else {
-                        // Fallback on earlier versions
-                        Text("Pie chart available in xcode 15")
                     }
             }
         }
@@ -652,22 +646,9 @@ extension FinalReportPreviewView {
 
 
 
-struct FinalReportPreviewView_Previews: PreviewProvider {
-    static var previews: some View {
-        Group {
-            previewForDevice("iPad mini (6th generation)")
-            previewForDevice("iPad Air (5th generation)")
-            previewForDevice("iPad Pro (11-inch) (4th generation)")
-            // Add more preview functions for additional devices
-        }
-    }
-    static let configureOrderViewModel: ConfigureOrderViewModel = ConfigureOrderViewModel(OrderItems: [ConfigureOrderModel(name: "Subjective Scoring")])
-    static func previewForDevice(_ device: String) -> some View {
-        FinalReportPreviewView()
-            .environmentObject(configureOrderViewModel)
-            .environmentObject(SessionViewModel())
-            .previewDevice(PreviewDevice(rawValue: device))
-            .previewDisplayName(device)
-    }
-    
+#Preview {
+    FinalReportPreviewView()
+        .environmentObject(SessionViewModel())
+        .environmentObject(ConfigureOrderViewModel(OrderItems: [ConfigureOrderModel(name: "Subjective Scoring")]))
+      
 }

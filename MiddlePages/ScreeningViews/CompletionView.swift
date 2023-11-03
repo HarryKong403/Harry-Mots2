@@ -130,7 +130,7 @@ extension CompletionView{
                     .cornerRadius(10)
             }
             .background(
-                NavigationLink(destination: SubjectiveView(), isActive: $isActive) {
+                NavigationLink(destination: SubjectiveView().environmentObject(sessionViewModel), isActive: $isActive) {
                     EmptyView()
                 }
                     .hidden()

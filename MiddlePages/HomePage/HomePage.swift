@@ -10,6 +10,8 @@ import AVFoundation
 
 
 struct HomePage: View {
+    @EnvironmentObject var sessionViewModel: SessionViewModel
+    
     @State private var isHidden = false
     @State private var isToggle = false
 
@@ -20,7 +22,7 @@ struct HomePage: View {
     var body: some View {
 //        NavigationView {
         if showScreenings {
-            ScreeningRecents(showScreenings: $showScreenings)
+            ScreeningRecents(showScreenings: $showScreenings).environmentObject(sessionViewModel)
         } else if showButtonsView {
             ButtonsView()
         } else {

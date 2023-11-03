@@ -10,7 +10,11 @@ import SwiftUI
 extension Form {
     func themed(_ title: String) -> some View {
         VStack {
-            self.scrollContentBackground(.hidden)
+            if #available(iOS 16.0, *) {
+                scrollContentBackground(.hidden)
+            } else {
+                // Fallback on earlier versions
+            }
         }
         .navigationTitle(title)
         .font(.inria)

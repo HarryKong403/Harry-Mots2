@@ -48,7 +48,7 @@ struct ReportMenuView: View {
 
 extension ReportMenuView{
     var testScoreButton: some View {
-            NavigationLink(destination: TestScoresView()) {
+        NavigationLink(destination: TestScoresView().environmentObject(sessionViewModel)) {
                 ZStack {
                     HStack(spacing: 20){
                         Image(systemName: "book.circle")
@@ -124,7 +124,7 @@ extension ReportMenuView {
 }
 extension ReportMenuView{
     var previewButton: some View{
-            NavigationLink(destination: FinalReportPreviewView()) {
+        NavigationLink(destination: FinalReportPreviewView().environmentObject(sessionViewModel)) {
                 ZStack {
                     HStack(spacing: 20){
                         Image(systemName: "newspaper.circle")
