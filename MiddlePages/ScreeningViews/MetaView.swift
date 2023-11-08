@@ -114,7 +114,9 @@ extension MetaView{
                         Text(range.rawValue)
                             .tag(range.rawValue)
                     }
-                }.onChange(of: sessionViewModel.testConfig.ageRange ) {
+                }.onChange(of: sessionViewModel.testConfig.ageRange ) { newVal in
+
+
                     if sessionViewModel.testConfig.ageRange.rawValue == "0 - 0.5" {
                         sessionViewModel.profile.age = 0
                     } else if  sessionViewModel.testConfig.ageRange.rawValue == "0.6 - 1" {
