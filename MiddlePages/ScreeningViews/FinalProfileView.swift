@@ -81,7 +81,7 @@ struct FinalProfileView: View {
                 }
             }
             
-            NavigationLink(destination: QuestionView(), tag: SessionViewModel.ScreeningSection.main, selection: $sessionViewModel.section) {
+            NavigationLink(destination: QuestionView().environmentObject(sessionViewModel), tag: SessionViewModel.ScreeningSection.main, selection: $sessionViewModel.section) {
                 EmptyView()
             }
         }

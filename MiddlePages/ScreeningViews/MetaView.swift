@@ -109,15 +109,32 @@ extension MetaView{
    
     var configurationSection: some View{
         Section(header: Text("Configuration")) {
-            
-            Picker("Age Range", selection: $sessionViewModel.testConfig.ageRange) {
-                ForEach(ScreeningTestConfiguration.AgeRange.entries, id: \.self) { range in
-                    Text(range.rawValue)
-                        .tag(range.rawValue)
+                Picker("Age Range", selection: $sessionViewModel.testConfig.ageRange) {
+                    ForEach(ScreeningTestConfiguration.AgeRange.entries, id: \.self) { range in
+                        Text(range.rawValue)
+                            .tag(range.rawValue)
+                    }
+                }.onChange(of: sessionViewModel.testConfig.ageRange ) { newVal in
+                    if sessionViewModel.testConfig.ageRange.rawValue == "0 - 0.5" {
+                        sessionViewModel.profile.age = 0
+                    } else if  sessionViewModel.testConfig.ageRange.rawValue == "0.6 - 1" {
+                        sessionViewModel.profile.age = 0
+                    } else if  sessionViewModel.testConfig.ageRange.rawValue == "0 - 1" {
+                        sessionViewModel.profile.age = 1
+                    } else if  sessionViewModel.testConfig.ageRange.rawValue ==  "1.1 - 2" {
+                        sessionViewModel.profile.age = 2
+                    } else if  sessionViewModel.testConfig.ageRange.rawValue ==  "2.1 - 3" {
+                        sessionViewModel.profile.age = 3
+                    } else if  sessionViewModel.testConfig.ageRange.rawValue ==  "4.1 - 5" {
+                        sessionViewModel.profile.age = 5
+                    }  else if  sessionViewModel.testConfig.ageRange.rawValue ==  "5.1 - 7" {
+                        sessionViewModel.profile.age = 6
+                    } else if  sessionViewModel.testConfig.ageRange.rawValue ==  "7.1 - 9" {
+                        sessionViewModel.profile.age = 8
+                    } else {
+                        sessionViewModel.profile.age = 9
+                    }
                 }
-            }
-
-            
             Picker("Time Limit", selection: $sessionViewModel.testConfig.timeLimit) {
                 ForEach(ScreeningTestConfiguration.TimeLimit.entries, id: \.self) { limit in
                     Text(limit.rawValue)
@@ -169,7 +186,7 @@ extension MetaView{
 
 extension MetaView{
     var continueButton: some View{
-        NavigationLink(destination: ScreeningProfileView(bundleName: self.bundleName)) {
+        NavigationLink(destination: ProfileView(bundleName: self.bundleName).environmentObject(sessionViewModel)) {
             Text("Continue")
         }
             .listRowBackground(Color.gradientBackground)

@@ -7,28 +7,184 @@
 
 import SwiftUI
 import Charts
-import SwiftUICharts
 import WebKit
+import CoreData
 
+/*
+ Custom font usage
+ 
+ Text("8/12")
+     .font(.custom("InriaSans-Regular", size: 35))
+     .foregroundColor(.gray)
+     .bold()
+     .padding()
+ */
+
+ //Custom color
+ extension Color {
+     static let forestGreen = Color(red: 34/255, green: 139/255, blue: 34/255)
+     static let lightGray = Color(red: 152/255, green: 152/255, blue: 152/255)
+
+     static let gradientBar = LinearGradient(
+         gradient: Gradient(colors: [Color.lightGray, Color.forestGreen]),
+         startPoint: .topLeading,
+         endPoint: .bottomTrailing
+     )
+ }
+
+
+struct RangeSlider: View {
+    @Binding var lowerOutliers: Double
+    @Binding var upperOutliers: Double
+    @Binding var flippedUpperOutliers: Double //set to maxOutliers
+    var range: ClosedRange<Double>
+
+
+    var body: some View {
+        HStack {
+            Text("Remove lowest: \(Int(lowerOutliers))")
+            Slider(value: $lowerOutliers, in: range, step: 1)
+            Slider(value: $flippedUpperOutliers, in: range, step: 1)
+                .onChange(of: flippedUpperOutliers){ newVal in
+                    upperOutliers = range.upperBound - flippedUpperOutliers
+                }
+               
+            Text("Remove highest: \(Int(upperOutliers))")
+        }
+    }
+}
+
+//
+struct RangeSliderNoText: View {
+    @Binding var lowerOutliers: Double
+    @Binding var upperOutliers: Double
+    @Binding var flippedUpperOutliers: Double //set to maxOutliers
+    var range: ClosedRange<Double>
+
+
+    var body: some View {
+        HStack {
+            Text("\(Int(lowerOutliers))")
+            Slider(value: $lowerOutliers, in: range, step: 1)
+            Slider(value: $flippedUpperOutliers, in: range, step: 1)
+                .onChange(of: flippedUpperOutliers){ newVal in
+                    upperOutliers = range.upperBound - flippedUpperOutliers
+                }
+               
+            Text("\(Int(upperOutliers))")
+        }
+    }
+}
+
+
+//struct fetchView: View {
+//    @Environment(\.managedObjectContext) private var viewContext
+//
+//    @FetchRequest(sortDescriptors: [NSSortDescriptor(keyPath: \Session.date, ascending: true)], animation: .default) var sessions: FetchedResults<Session>
+//    var body: some View {
+//        VStack {
+//            Text("Fetch view")
+//            List {
+//                ForEach(profiles) { profile in
+//                    Text("Profile: \(profile.firstName ?? "No Name")")
+//                }
+//            }
+//        }
+//            .onAppear(){
+                //Make a new account
+//                print("Make an account")
+//                let newAccount = Account(context:viewContext)
+//                newAccount.id = UUID()
+//                newAccount.firstName = "Engineer@neuroleap"
+//
+//                do {
+//                    try viewContext.save()
+//                } catch {
+//                    let nsError = error as NSError
+//                    fatalError("Unresolved error \(nsError), \(nsError.userInfo)")
+//                }
+    
+//            }
+//    }
+//}
 
 struct ConfigureReportView: View {
-    @EnvironmentObject var sessionViewModel: SessionViewModel
 
+    @Environment(\.managedObjectContext) private var viewContext
+
+    @EnvironmentObject var sessionViewModel: SessionViewModel
     @State var scoreValue: Float = 0.0
     
-    @State private var selectedSession = 1 //The index to the sessionOptions Array
+    @State private var toggleSession = 1 //The index to the sessionOptions Array
     let sessionOptions = ["Last Session", "Current Session"]
     
     @State private var meanString: String = "100%"
+    @State private var meanVal: Int = 100
     @State private var medianString: String = "100%"
-    @State private var deviationString: String = "0"
+    @State private var medianVal: Int = 100
+    @State private var deviationString: String = "0%"
+    @State private var deviationVal: (standardDeviation: Float, variance: Float) = (100, 100)
     
-    /* Chart Data
-     Data passed to this view,
-     or fetched from a model layer
-     */
+    @State private var deviationValBar: (standardDeviation: Float, variance: Float) = (100, 100)
+    @State private var medianValBar: Int = 100
+    @State private var meanValBar: Int = 100
+    
+    @State private var deviationValScat: (standardDeviation: Float, variance: Float) = (100, 100)
+    @State private var medianValScat: Int = 100
+    @State private var meanValScat: Int = 100
+
+    @State private var varianceString: String = "0%"
+    @State private var varianceVal: Int = 100
+    
+    @State var dateText: String
+    
+    @State var selectedDateIndex: Int = 0
+    let sessionDates: [Date] = [
+        Date.now,
+        Calendar.current.date(byAdding: .day, value: -1, to: Date.now)!,
+        Calendar.current.date(byAdding: .day, value: -2, to: Date.now)!,
+        Calendar.current.date(byAdding: .day, value: -3, to: Date.now)!
+    ]
+    var dateFormatter: DateFormatter {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .short
+        return formatter
+    }
+
+    
+    let diagramTypes = ["Total Score", "Top Category Skipped", "Areas of Strength", "Bar Chart", "Scatter Plot", "Pie Chart", "Radar Chart", "Average/Mean", "Median", "Standard Deviation & Variance", "Weakest Categories"]
+    
+        var diagramStates: [String: Binding<Bool>] {
+            [
+                "Bar Chart": $sessionViewModel.barChartIsChecked,
+                "Scatter Plot": $sessionViewModel.scatterChartIsChecked,
+                "Pie Chart": $sessionViewModel.pieChartIsChecked,
+                "Radar Chart": $sessionViewModel.radarChartIsChecked
+    
+            ]
+        }
+
+    @State var lastSession: [ChartAndGraphModel] = [
+        .init(category: "Reflexes", categoryPercentage: 38, color: .blue ),
+        .init(category: "Stationary", categoryPercentage: 58, color: .green ),
+        .init(category: "Locomotion", categoryPercentage: 35, color: .orange ),
+        .init(category: "Movement", categoryPercentage: 55, color: .purple),
+        .init(category: "Grasping", categoryPercentage: 35, color: .red),
+        .init(category: "Visual Motor Integration", categoryPercentage: 28,color: .teal),
+        .init(category: "Object Manipulation", categoryPercentage: 91, color: .yellow)
+    ]
+    
+    let currentSession: [ChartAndGraphModel]
+    
+    
     @State private var chartData: [ChartAndGraphModel]
     @State private var sortedChartData: [ChartAndGraphModel]
+    
+    //Each graph should have its own data set, so the user can change the subset of one graph without affecting another
+    @State private var barData: [ChartAndGraphModel]
+    @State private var scatterData: [ChartAndGraphModel]
+    @State private var pieData: [ChartAndGraphModel]
+    @State private var radarData: [ChartAndGraphModel]
     @State private var outlierMax: Double
     
     /* Bar outlier settings
@@ -50,85 +206,123 @@ struct ConfigureReportView: View {
     @State private var pieOutliersHighFlipped: Double
     @State private var pieOutliersHigh: Double
     @State private var pieOutliersLow: Double
+    
+    @State private var selectedSession: Session?
+    
+    @State private var savedSession: Bool = false
+    
+    @State private var sessions: [Session] = []
+    //@FetchRequest(sortDescriptors: [NSSortDescriptor(keyPath: \Session.session_date, ascending: true)], animation: .default) var sessions: FetchedResults<Session>
 
-    let diagramTypes = ["Total Score", "Top Category Skipped", "Areas of Strength", "Bar Chart", "Scatter Plot", "Pie Chart", "Radar Chart", "Average/Mean", "Median", "Standard Deviation & Variance", "Weakest Categories"]
-    
-    var diagramStates: [String: Binding<Bool>] {
-        [
-            "Bar Chart": $sessionViewModel.barChartIsChecked,
-            "Scatter Plot": $sessionViewModel.scatterChartIsChecked,
-            "Pie Chart": $sessionViewModel.pieChartIsChecked,
-            "Radar Chart": $sessionViewModel.radarChartIsChecked
-
-        ]
-    }
-
-    
-    let lastSession: [ChartAndGraphModel] = [
-        .init(category: "Reflexes", categoryPercentage: 48, color: .blue ),
-        .init(category: "Stationary", categoryPercentage: 68, color: .green ),
-        .init(category: "Locomotion", categoryPercentage: 45, color: .orange ),
-        .init(category: "Movement", categoryPercentage: 65, color: .purple),
-        .init(category: "Grasping", categoryPercentage: 35, color: .red),
-        .init(category: "Visual Motor Integration", categoryPercentage: 19,color: .teal),
-        .init(category: "Object Manipulation", categoryPercentage: 92, color: .yellow)
-    ]
-    
-    let currentSession: [ChartAndGraphModel]
-    
     
     init(){
         //Fetch last session here
         
         //Set chartData to current session as default session
         self.currentSession = [
-            .init(category: "Reflexes", categoryPercentage: 49, color: .blue ),
-            .init(category: "Stationary", categoryPercentage: 67, color: .green ),
-            .init(category: "Locomotion", categoryPercentage: 53, color: .orange ),
-            .init(category: "Movement", categoryPercentage: 72, color: .purple),
-            .init(category: "Grasping", categoryPercentage: 35, color: .red),
-            .init(category: "Visual Motor Integration", categoryPercentage: 19,color: .teal),
-            .init(category: "Object Manipulation", categoryPercentage: 97, color: .yellow)
+            .init(category: "Reflexes", categoryPercentage: 50, color: .blue ),
+            .init(category: "Stationary", categoryPercentage: 51, color: .green ),
+            .init(category: "Locomotion", categoryPercentage: 77, color: .orange ),
+            .init(category: "Movement", categoryPercentage: 52, color: .purple),
+            .init(category: "Grasping", categoryPercentage: 60, color: .red),
+            .init(category: "Visual Motor Integration", categoryPercentage: 50,color: .teal),
+            .init(category: "Object Manipulation", categoryPercentage: 47, color: .yellow)
         ]
+        
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateStyle = .short
+        self.dateText = dateFormatter.string(from: Date.now)
+        
         
         self.chartData = currentSession
         
         self.sortedChartData = currentSession.sorted { $0.categoryPercentage < $1.categoryPercentage}
         self.outlierMax = Double(Int(currentSession.count / 2))
         
+        self.barData = currentSession
         self.barOutliersHighFlipped = Double(Int(currentSession.count / 2))
         self.barOutliersHigh = 0.0
         self.barOutliersLow = 0.0
+        self.meanValBar = 100
+        self.medianValBar = 100
+        self.deviationValBar = (100,1000)
         
+        self.scatterData = currentSession
         self.scatterOutliersLow = 0.0
         self.scatterOutliersHigh = 0.0
         self.scatterOutliersHighFlipped = Double(Int(currentSession.count / 2))
         
+        
+        self.pieData = currentSession
         self.pieOutliersLow = 0.0
         self.pieOutliersHigh = 0.0
         self.pieOutliersHighFlipped = Double(Int(currentSession.count / 2))
+        
+        self.radarData = currentSession
+        
 
+        
     }
+    
     func updateCharts() {
-        if selectedSession == 0{
+        if toggleSession == 0{
             self.chartData = lastSession
-        } else if selectedSession == 1 {
+        } else if toggleSession == 1 {
             self.chartData = currentSession
         } else {
             //Unconfigured Data Selection
         }
-        let meanValue = calculateMean(session: self.chartData)
-        self.meanString = "\(Int(meanValue))%"
+        self.meanVal = Int(calculateMean(session: self.chartData))
+        self.meanString = "\(Int(meanVal))%"
         
-        let medianValue = calculateMedian(session: self.chartData)
-        self.medianString = "\(Int(medianValue))%"
+        self.medianVal = Int(calculateMedian(session: self.chartData))
+        self.medianString = "\(medianVal)%"
         
-        let deviationValue = calculateStandardDeviation(session: self.chartData)
-        self.deviationString = "\(Int(deviationValue))%"
+        self.deviationVal = calculateStandardDeviation(session: self.chartData)
+        self.varianceString = "\(Int(deviationVal.variance))%"
     
         
         self.sortedChartData = chartData.sorted { $0.categoryPercentage < $1.categoryPercentage}
         self.outlierMax = Double(Int(chartData.count / 2))
+        
+        self.barData = []
+        for data in chartData {
+            //Remove both upper and lower outliers using the sortedChartData
+            if(data.categoryPercentage >= sortedChartData[Int(barOutliersLow)].categoryPercentage &&
+               data.categoryPercentage <= sortedChartData[sortedChartData.count - 1 - Int(barOutliersHigh)].categoryPercentage){
+                barData.append(data)
+            }
+            
+        }
+        
+        self.meanValBar = Int(calculateMean(session: barData))
+        self.medianValBar = Int(calculateMedian(session: barData))
+        self.deviationValBar = calculateStandardDeviation(session: barData)
+        self.deviationString = "\(Int(deviationValBar.standardDeviation))%"
+
+//        self.barOutliersLow = 0.0
+//        self.barOutliersHigh = 0.0
+//        self.barOutliersHighFlipped = Double(Int(currentSession.count / 2))
+
+        self.scatterData = []
+        for data in chartData {
+            //Remove both upper and lower outliers using the sortedChartData
+            if(data.categoryPercentage >= sortedChartData[Int(scatterOutliersLow)].categoryPercentage &&
+               data.categoryPercentage <= sortedChartData[sortedChartData.count - 1 - Int(scatterOutliersHigh)].categoryPercentage){
+                scatterData.append(data)
+            }
+            
+        }
+        self.meanValScat = Int(calculateMean(session: scatterData))
+        self.medianValScat = Int(calculateMedian(session: scatterData))
+        self.deviationValScat = calculateStandardDeviation(session: scatterData)
+//        self.scatterOutliersLow = 0.0
+//        self.scatterOutliersHigh = 0.0
+//        self.scatterOutliersHighFlipped = Double(Int(currentSession.count / 2))
+//
+        self.pieData = pieData
+//        self.pieOutliersHigh = 0.0
+//        self.pieOutliersHighFlipped = Double(Int(currentSession.count / 2))
 
     }
     
@@ -162,9 +356,9 @@ struct ConfigureReportView: View {
         }
         
     }
-    func calculateStandardDeviation(session: [ChartAndGraphModel]) -> Float {
+    func calculateStandardDeviation(session: [ChartAndGraphModel]) -> (standardDeviation: Float, variance: Float) {
         guard !session.isEmpty else {
-            return 0.0
+            return (0.0, 0.0)
         }
         
         let n = Float(session.count)
@@ -175,22 +369,67 @@ struct ConfigureReportView: View {
             return sum + Double(difference * difference)
         }
         
-        return sqrt(Float(sumOfSquaredDifferences) / n)
+        let variance = Float(sumOfSquaredDifferences) / n
+        let standardDeviation = sqrt(variance)
+        
+        
+        return (standardDeviation, variance)
     }
     
+    func loadSelectedSession(){
+        
+        print("load lastSession")
+        //print("ReflexScore: \(selectedSession!.reflexScore)")
+        
+        var newLastSession: [ChartAndGraphModel] = [
+            .init(category: "Reflexes", categoryPercentage: Int(selectedSession?.reflexScore ?? 0), color: .blue ),
+            .init(category: "Stationary", categoryPercentage: Int(selectedSession?.stationaryScore ?? 0), color: .green ),
+            .init(category: "Locomotion", categoryPercentage: Int(selectedSession?.locomotionScore ?? 0), color: .orange ),
+            .init(category: "Movement", categoryPercentage: Int(selectedSession?.movementScore ?? 0), color: .purple),
+            .init(category: "Grasping", categoryPercentage: Int(selectedSession?.graspingScore ?? 0), color: .red),
+            .init(category: "Visual Motor Integration", categoryPercentage: Int(selectedSession?.visualMotorIntegrationScore ?? 0),color: .teal),
+            .init(category: "Object Manipulation", categoryPercentage: Int(selectedSession?.largeObjectManipulationScore ?? 0), color: .yellow)
+        ]
+        
+        //lastSession[0] = ChartAndGraphModel(category: "Reflexes", categoryPercentage: Int(selectedSession!.reflexScore), color: .blue )
+        
+        self.lastSession = newLastSession
+        updateCharts()
+    }
 
-
+    @State var showPickSession = false
 
     var body: some View {
 
         ZStack {
-            Color.gradientBackground.ignoresSafeArea()
+            Color.white.ignoresSafeArea()
             VStack{
                 HStack{
-                    Picker("Session", selection: $selectedSession) {
+//                    dateView(dateText: $dateText)
+//                        .padding([.leading])
+                    Button(action: { showPickSession.toggle() }, label: {
+                        Image(systemName: "calendar")
+
+                    })
+                    .padding([.leading])
+
+                    Picker("Session", selection: $toggleSession) {
                         ForEach(0..<sessionOptions.count, id: \.self) { index in
-                            Text(sessionOptions[index])
-                                .tag(index)
+                            
+                            if index == 0 {
+                                if(selectedSession != nil) {
+                                    Text("Session on \(selectedSession!.session_date!, style: .date)")
+                                        .tag(index)
+                                } else {
+                                    Text("No previous sessions")
+                                        .tag(index)
+                                }
+                            } else if index == 1{
+                                Text("Current Session")
+                                    .tag(index)
+                            } else {
+                                //Unknwon session
+                            }
                         }
                     }
                     .pickerStyle(SegmentedPickerStyle())
@@ -198,9 +437,50 @@ struct ConfigureReportView: View {
                     .onAppear(){
                         updateCharts()
                     }
-                    .onChange(of: selectedSession){ newValue in
+                    .onChange(of: toggleSession){ newValue in
                         updateCharts()
                     }
+                    
+                    Button(savedSession ? "Saved" : "Save Session"){
+                        print("Save session")
+                        
+                        print("Save a session")
+                        let newSession = Session(context:viewContext)
+                        //Find account from login
+                        newSession.account_ID = UUID()
+            
+                        //Find child_profile from view model
+                        newSession.child_profile_ID = UUID()
+            
+                        //Create new session ID
+                        newSession.session_ID = UUID()
+            
+                        newSession.visualMotorIntegrationScore = Int32(self.currentSession.first { $0.category == "Reflexes"}?.categoryPercentage ?? 0)
+                        newSession.stationaryScore = Int32(self.currentSession.first { $0.category == "Stationary"}?.categoryPercentage ?? 0)
+                        newSession.movementScore = Int32(self.currentSession.first { $0.category == "Movement"}?.categoryPercentage ?? 0)
+                        newSession.reflexScore = Int32(self.currentSession.first { $0.category == "Reflexes"}?.categoryPercentage ?? 0)
+                        newSession.locomotionScore = Int32(self.currentSession.first { $0.category == "Locomotion"}?.categoryPercentage ?? 0)
+                        newSession.largeObjectManipulationScore = Int32(self.currentSession.first { $0.category == "Object Manipulation"}?.categoryPercentage ?? 0)
+                        newSession.graspingScore = Int32(self.currentSession.first { $0.category == "Grasping"}?.categoryPercentage ?? 0)
+                        newSession.session_date = Date.now
+            
+                        newSession.barChartIsChecked = true
+                        newSession.scatterChartIsChecked = true
+                        newSession.pieChartIsChecked = true
+                        newSession.radarChartIsChecked = true
+            
+                        do {
+                            try viewContext.save()
+                            self.savedSession = true
+                        } catch {
+                            let err = error as NSError
+                            self.savedSession = false
+                            print("Unresolved error, could not save: \(err)")
+                            //fatalError("Unresolved error \(err)")
+                        }
+                            
+                    }
+                    
                     patientProfile
                         .padding([.leading,.trailing])
                 }
@@ -212,15 +492,14 @@ struct ConfigureReportView: View {
                             .font(.custom("InriaSans-Regular", size: 48))
                             .padding(.top, 50)
                         Text("View your Patients Score and Select which Charts to include in the Final Report")
-                            .font(.inriaBoldSubtitle)
+                            .font(.subheadline)
                             .foregroundColor(Color.gray)
                             .multilineTextAlignment(.center)
                             .frame(width: 600)
                         
                         diagrams
-                        stats
                         charts
-                        nextButton
+                        
                         
                     }
                 
@@ -228,7 +507,194 @@ struct ConfigureReportView: View {
 
                 
             }
+            
+            //Overlay layer
+            //to do: device rotation
+            if(showPickSession){
+
+                pickSession(selectedDateIndex: $selectedDateIndex, showPickSession: $showPickSession, size: CGSize(width: 300, height: 500), sessionDates: sessionDates, selectedSession: $selectedSession)
+                    .onChange(of: selectedSession){ newVal in
+                        print("Update lastSession")
+                        print("ReflexScore: \(selectedSession!.reflexScore)")
+                        
+                        var newLastSession: [ChartAndGraphModel] = [
+                            .init(category: "Reflexes", categoryPercentage: Int(selectedSession!.reflexScore), color: .blue ),
+                            .init(category: "Stationary", categoryPercentage: Int(selectedSession!.stationaryScore), color: .green ),
+                            .init(category: "Locomotion", categoryPercentage: Int(selectedSession!.locomotionScore), color: .orange ),
+                            .init(category: "Movement", categoryPercentage: Int(selectedSession!.movementScore), color: .purple),
+                            .init(category: "Grasping", categoryPercentage: Int(selectedSession!.graspingScore), color: .red),
+                            .init(category: "Visual Motor Integration", categoryPercentage: Int(selectedSession!.visualMotorIntegrationScore),color: .teal),
+                            .init(category: "Object Manipulation", categoryPercentage: Int(selectedSession!.largeObjectManipulationScore), color: .yellow)
+                        ]
+                        
+                        //lastSession[0] = ChartAndGraphModel(category: "Reflexes", categoryPercentage: Int(selectedSession!.reflexScore), color: .blue )
+                        
+                        self.lastSession = newLastSession
+                        updateCharts()
+                    }
+            }
+            
+            
+        }.onAppear(){
+            do {
+                let fetchRequest: NSFetchRequest<Session> = Session.fetchRequest()
+                let sortDescriptor = NSSortDescriptor(key: "session_date", ascending: true)
+                fetchRequest.sortDescriptors = [sortDescriptor]
+                sessions = try viewContext.fetch(fetchRequest)
+                print("Number of sessions in main view: \(sessions.count)")
+                print("eariliest session: \(sessions.first?.session_date ?? Date.now)")
+                
+                selectedSession = sessions.first
+                self.loadSelectedSession()
+                
+            } catch {
+                print("Error fetching sessions")
+            }
         }
+    }
+}
+
+struct blurView: UIViewRepresentable {
+    var style: UIBlurEffect.Style
+    
+    func makeUIView(context: Context) -> UIVisualEffectView {
+        let blurEffect = UIBlurEffect(style: style)
+        let blurView = UIVisualEffectView(effect: blurEffect)
+        return blurView
+    }
+    
+    func updateUIView(_ uiView: UIVisualEffectView, context: Context) {
+        uiView.effect = UIBlurEffect(style: style)
+    }
+}
+
+
+struct pickSession: View {
+    @Environment(\.managedObjectContext) private var viewContext
+    @FetchRequest(sortDescriptors: [NSSortDescriptor(keyPath: \Session.session_date, ascending: false)], animation: .default) var sessions: FetchedResults<Session>
+
+    @Binding var selectedDateIndex: Int
+    @Binding var showPickSession:Bool
+    let pointTapped: CGPoint = CGPoint(x: 50, y: 50)
+    let size: CGSize
+
+    var dateFormatter: DateFormatter {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .short
+        return formatter
+    }
+    
+    let sessionDates: [Date]
+    
+    @Binding var selectedSession: Session?
+
+    var body: some View {
+        ZStack {
+            blurView(style: .regular)
+                .frame(width: size.width, height: size.height)
+            
+            //UIBlurEffect()
+            VStack{
+                Text("Saved Sessions")
+                    .font(.system(size: 15.0))
+                    .padding()
+                ScrollView{
+                    VStack{
+                        ForEach(sessions, id: \.self) { session in
+                            Text("Nueroleap Engineer's session with child_zero on \(session.session_date ?? Date.now, style: .date)")
+                            //Text("Nueroleap Engineer's session on ")
+
+                                .font(.system(size: 15.0))
+                                .padding()
+                                .onTapGesture {
+                                    print("Selected : \(session)")
+                                    self.selectedSession = session
+                                }
+                                .backgroundStyle(Color.clear)
+                            Divider()
+                            
+                            
+                        }
+                        Spacer()
+                        Spacer()
+                    }
+                }
+                                
+                Spacer()
+            }
+        }
+        .cornerRadius(15)
+        .frame(width: size.width, height: size.height)
+        .offset(CGSize(width: (-1 * UIScreen.main.bounds.width / 2 + (size.width / 2)) + (60) , height: -1 * UIScreen.main.bounds.height / 2 + (size.height  / 2) + (60)))
+        .onAppear(){
+            print("Init Sessions picker")
+            print("Make an account")
+            
+            
+           //                let newAccount = Account(context:viewContext)
+           //                newAccount.id = UUID()
+           //                newAccount.firstName = "Engineer@neuroleap"
+           //
+           //                do {
+           //                    try viewContext.save()
+           //                } catch {
+           //                    let nsError = error as NSError
+           //                    fatalError("Unresolved error \(nsError), \(nsError.userInfo)")
+           //                }
+            
+            
+            
+            do {
+                try viewContext.fetch(Session.fetchRequest())
+                print("Number of sessions: \(sessions.count)")
+            } catch{
+                print("Error fetching sessions")
+            }
+            
+//            print("Save a session")
+//            let newSession = Session(context:viewContext)
+//            //Find account from login
+//            newSession.account_ID = UUID()
+//
+//            //Find child_profile from view model
+//            newSession.child_profile_ID = UUID()
+//            
+//            //Create new session ID
+//            newSession.session_ID = UUID()
+//
+//            newSession.visualMotorIntegrationScore = 50
+//            newSession.stationaryScore = 45
+//            newSession.movementScore = 62
+//            newSession.reflexScore = 28
+//            newSession.locomotionScore = 48
+//            newSession.largeObjectManipulationScore = 38
+//            newSession.graspingScore = 30
+//            
+//            let calendar = Calendar.current
+//            var dateComponents = DateComponents()
+//            dateComponents.year = 2023
+//            dateComponents.month = 10
+//            dateComponents.day = 31
+//            
+//            
+//            
+//            newSession.session_date = calendar.date(from: dateComponents)
+//            
+//            newSession.barChartIsChecked = true
+//            newSession.scatterChartIsChecked = true
+//            newSession.pieChartIsChecked = false
+//            newSession.radarChartIsChecked = false
+//
+//            do {
+//                try viewContext.save()
+//            } catch {
+//                let err = error as NSError
+//                fatalError("Unresolved error \(err)")
+//            }
+//            
+
+        }
+        //.border(.blue)
     }
 }
 
@@ -251,6 +717,8 @@ struct WeakestCategoriesView: View {
         .init(category: "Visual Motor Integration", categoryPercentage: 89, color: .orange),
         .init(category: "Reflex", categoryPercentage: 89, color: .orange)
     ]
+    
+
 
     var body: some View  {
         ZStack {
@@ -259,6 +727,7 @@ struct WeakestCategoriesView: View {
                 .frame(width: 717, height: 450)
             VStack {
                 HStack {
+
                     Menu {
                         Picker("Weakest Categories", selection: $selectedCategory) {
                             ForEach(weakestCategories, id: \.self) {
@@ -299,6 +768,9 @@ struct WeakestCategoriesView: View {
                             data.categoryPercentage < 30 ? Color.orange :
                                 data.categoryPercentage < 80  ? Color.blue : Color.green
                         ).cornerRadius(10)
+                        
+
+                        
                         RuleMark(y: .value("Needs to improve", 25))
                             .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
                             .foregroundStyle(Color.red)
@@ -325,6 +797,7 @@ struct WeakestCategoriesView: View {
                 }.frame(width: 700, height: 300)
             }
         }
+        
     }
 }
 
@@ -333,7 +806,7 @@ extension ConfigureReportView {
     var nextButton: some View {
         HStack {
             Spacer().frame(maxWidth: 600)
-            NavigationLink(destination: ReportMenuView()) {
+            NavigationLink(destination: Text("Report Menu")) {
                 // Next button to navigate to the ScreeningReportView
                 HStack(spacing: 5) {
                     Text("Next")
@@ -352,31 +825,115 @@ extension ConfigureReportView {
     }
 }
 
+
+struct dateView: View {
+    @State var date = Date.now
+    @Binding var dateText: String
+
+    var dateRange: ClosedRange<Date> = {
+        let calendar = Calendar.current
+        let startComponents = DateComponents(year: 2023, month: 10, day: 31)
+        let endComponents = DateComponents(year: 2023, month: 11, day: 3)
+        return calendar.date(from: startComponents)! ... calendar.date(from: endComponents)!
+
+        
+    }()
+
+    
+    var body: some View {
+        DatePicker("Date", selection: $date, in: dateRange, displayedComponents: [.date])
+            .labelsHidden()
+            .datePickerStyle(.compact)
+            .onChange(of: date){ newVal in
+                let dateFormatter = DateFormatter()
+                dateFormatter.dateStyle = .short
+                dateText = dateFormatter.string(from: date)
+            }
+    }
+    
+}
+
+struct CalendarPicker: UIViewRepresentable {
+    @State var selectedDate: Date = Date()
+    var minimumDate: Date?
+    var maximumDate: Date?
+    
+    func makeUIView(context: Context) -> UIDatePicker {
+        let datePicker = UIDatePicker()
+        datePicker.datePickerMode = .date
+        datePicker.addTarget(context.coordinator, action: #selector(context.coordinator.dateChanged), for: .valueChanged)
+        
+        if let minDate = minimumDate {
+            datePicker.minimumDate = minDate
+            
+        }
+        
+        if let maxDate = maximumDate {
+            datePicker.maximumDate = maximumDate
+        }
+        
+        return datePicker
+    }
+    
+    func updateUIView(_ uiView: UIDatePicker, context: Context) {
+        uiView.date = selectedDate
+    }
+    
+    func makeCoordinator() -> Coordinator {
+        Coordinator(self)
+    }
+    
+    class Coordinator: NSObject {
+        var parent: CalendarPicker
+        
+        init(_ parent: CalendarPicker) {
+            self.parent = parent
+        }
+        
+        @objc func dateChanged(_ sender: UIDatePicker) {
+            parent.selectedDate = sender.date
+        }
+    }
+    
+}
+
 extension ConfigureReportView {
+    
+    
     var charts: some View {
         VStack {
-            
             if sessionViewModel.barChartIsChecked {
                 barChart
                     .frame(width: UIScreen.main.bounds.width * ( 2 / 3) )
-                RangeSlider(lowerOutliers: $barOutliersLow, upperOutliers: $barOutliersHigh, flippedUpperOutliers: $barOutliersHighFlipped, range: 0.0...outlierMax)
-                    .frame(width: UIScreen.main.bounds.width * ( 2 / 3) )
-                
+                    .onChange(of: [barOutliersLow, barOutliersHigh]){ newval in
+                        updateCharts()
+                    }
+
+
             }
             
-            HStack{
-                
-                if sessionViewModel.pieChartIsChecked{
-                    Spacer() // add alignment if pie chart enable
+            if sessionViewModel.scatterChartIsChecked {
+                VStack{
+                    scatterChart
+                        .frame(width: UIScreen.main.bounds.width * ( 2 / 3) )
+                        .onChange(of: [scatterOutliersLow, scatterOutliersHigh]){ newval in
+                            updateCharts()
+                        }
+                    
                 }
-                
-                if sessionViewModel.scatterChartIsChecked{
+            }
+            
+            HStack {
+                if sessionViewModel.radarChartIsChecked{
+                    Spacer()
                     VStack{
-                        scatterChart
+                        RadarChartView(segments: self.chartData)
                             .frame(width: UIScreen.main.bounds.width * ( 1 / 3) )
-                        RangeSlider(lowerOutliers: $scatterOutliersLow, upperOutliers: $scatterOutliersHigh, flippedUpperOutliers: $scatterOutliersHighFlipped, range: 0.0...outlierMax)
+                        RangeSlider(lowerOutliers: $pieOutliersLow, upperOutliers: $pieOutliersHigh, flippedUpperOutliers: $pieOutliersHighFlipped, range: 0.0...outlierMax)
                             .frame(width: UIScreen.main.bounds.width * ( 1 / 3) )
                     }
+                    
+
                 }
                 
                 if sessionViewModel.pieChartIsChecked{
@@ -386,13 +943,17 @@ extension ConfigureReportView {
                             .frame(width: UIScreen.main.bounds.width * ( 1 / 3) )
                         RangeSlider(lowerOutliers: $pieOutliersLow, upperOutliers: $pieOutliersHigh, flippedUpperOutliers: $pieOutliersHighFlipped, range: 0.0...outlierMax)
                             .frame(width: UIScreen.main.bounds.width * ( 1 / 3) )
-                    }
+                    }                            
+                    .frame(width: UIScreen.main.bounds.width * ( 1 / 3) )
+
                     Spacer()
                     // pie chart
                 }
-            }
+            }                            
+            .frame(width: UIScreen.main.bounds.width * ( 2 / 3), height: 400)
+
             
-            
+
             
             if sessionViewModel.radarChartIsChecked {
                 // radar chart
@@ -406,8 +967,8 @@ extension ConfigureReportView {
                 unansweredQuestions
             }
             
-            
         }
+        
     }
 }
 
@@ -419,14 +980,15 @@ extension ConfigureReportView {
                     median
                 }
                 
-                if sessionViewModel.averageMeanIsChecked{
+                if sessionViewModel.averageMeanIsChecked {
                     average
                 }
-                
-                if sessionViewModel.stdDeviationIsChecked{
+                if sessionViewModel.stdDeviationIsChecked {
                     deviation
                 }
+                
             }
+
             
         }
         
@@ -535,11 +1097,8 @@ extension ConfigureReportView {
                 .frame(width: UIScreen.main.bounds.width / 4)
 
                 Spacer()
-
                 
             }
-
-
             
             Spacer()
             
@@ -605,26 +1164,223 @@ extension ConfigureReportView{
             ZStack {
                 RoundedRectangle(cornerRadius: 24)
                     .fill(Color.black.opacity(0.08))
-                    .frame(width: 700, height: 500)
-                Chart {
-                    ForEach(chartData) { data in
+                    .frame(width: UIScreen.main.bounds.width - (UIScreen.main.bounds.width / 4), height: 700)
+                
+                VStack {
+                    RoundedRectangle(cornerRadius: 24)
+                        .fill(Color.clear)
+                        .frame(height: 50)
 
-                        //Remove both upper and lower outliers using the sortedChartData
-                        if(data.categoryPercentage >= sortedChartData[Int(barOutliersLow)].categoryPercentage &&
-                           data.categoryPercentage <= sortedChartData[sortedChartData.count - 1 - Int(barOutliersHigh)].categoryPercentage){
+                    Chart {
+                        ForEach(barData) { data in
+
+
                             BarMark(
                                 x: .value("Score", data.category),
                                 y: .value("Category", data.categoryPercentage)
-                            ).foregroundStyle(by: .value("Category", data.category))
+                            )
+                            .foregroundStyle(by: .value("Color", data.category))
+                        
+                            if(sessionViewModel.averageMeanIsChecked){
+                                if(sessionViewModel.medianIsChecked) {
+                                    //Only show mean if not overlapping median, otherwise show both in mean line
+                                    if (medianValBar - meanValBar > 2 || meanValBar - medianValBar > 2) {
+                                        
+                                        RuleMark(y: .value("Mean", meanValBar))
+                                            .foregroundStyle(Color(red: 0.5, green: 0.5, blue: 0.5))
+                                            .annotation(position: .leading, alignment: .trailing){
+                                                Text("Mean")
+                                                    .font(.custom("InriaSans-Regular", size: 10))
+                                            }
+                                    } else {
+                                        RuleMark(y: .value("Mean", meanValBar))
+                                            .foregroundStyle(Color(red: 0.5, green: 0.5, blue: 0.5))
+                                            .annotation(position: .leading, alignment: .trailing){
+                                                Text("Mean & Median")
+                                                    .font(.custom("InriaSans-Regular", size: 10))
+                                                
+                                            }
+                                    }
+                                    
+                                } else {
+                                    RuleMark(y: .value("Mean", meanValBar))
+                                        .foregroundStyle(Color(red: 0.5, green: 0.5, blue: 0.5))
+                                        .annotation(position: .leading, alignment: .trailing){
+                                            Text("Mean")
+                                                .font(.custom("InriaSans-Regular", size: 10))
+                                        }
+                                }
+                            }
+                            
+                            if(sessionViewModel.medianIsChecked){
+                                if(sessionViewModel.averageMeanIsChecked) { //Only show median if not overlapping mean
+                                    if (medianValBar - meanValBar > 2 || meanValBar - medianValBar > 2) {
+                                        RuleMark(y: .value("Median", medianValBar))
+                                            .foregroundStyle(Color(red: 0.65, green: 0.65, blue: 0.65))
+                                            .annotation(position: .leading, alignment: .trailing){
+                                                Text("Median")
+                                                    .font(.custom("InriaSans-Regular", size: 10))
+                                                
+                                            }
+                                    }
+                                } else { //Mean isn't checked, always show median
+                                    RuleMark(y: .value("Median", medianValBar))
+                                        .foregroundStyle(Color(red: 0.65, green: 0.65, blue: 0.65))
+                                        .annotation(position: .leading, alignment: .trailing){
+                                            Text("Median")
+                                                .font(.custom("InriaSans-Regular", size: 10))
+                                            
+                                        }
+                                }
+                                
+                            }
+                            if(sessionViewModel.stdDeviationIsChecked){
+                                RuleMark(y: .value("StdDev", meanValBar + Int(deviationValBar.standardDeviation)))
+                                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
+                                    .foregroundStyle(.gray)
+                                    .annotation(position: .leading, alignment: .trailing){
+                                        if(deviationValBar.standardDeviation > 5) {
+                                            Text("Std Dev")
+                                                .font(.custom("InriaSans-Regular", size: 10))
+                                        }
+
+                                    }
+                                
+                                RuleMark(y: .value("StdDev", meanValBar - Int(deviationValBar.standardDeviation)))
+                                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
+                                    .foregroundStyle(.gray)
+                                    .annotation(position: .leading, alignment: .trailing){
+                                        if(deviationValBar.standardDeviation > 5) {
+                                            Text("Std Dev")
+                                                .font(.custom("InriaSans-Regular", size: 10))
+                                        }
+
+                                    }
+                                
+                                
+                                if(deviationValBar.variance < 50 && deviationValBar.variance > 10){
+                                    RuleMark(y: .value("Var", meanValBar + Int(deviationValBar.variance)))
+                                        .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
+                                        .foregroundStyle(.gray)
+                                        .annotation(position: .leading, alignment: .trailing){
+                                            Text("Variance")
+                                                .font(.custom("InriaSans-Regular", size: 10))
+                                        }
+                                    
+                                    RuleMark(y: .value("Var", meanValBar - Int(deviationValBar.variance)))
+                                        .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
+                                        .foregroundStyle(.gray)
+                                        .annotation(position: .leading, alignment: .trailing){
+                                            Text("Variance")
+                                                .font(.custom("InriaSans-Regular", size: 10))
+                                        }
+                                }
+                                
+                            }
+                            
+                            
+                            
+
                         }
-                        
-                        
-                        
-
                     }
-                }.frame(width: 600, height: 400)
+                    //160 px extra space for Rule Mark labels (eg mean, median, std dev)
+                    .frame(width: UIScreen.main.bounds.width - (UIScreen.main.bounds.width / 4) - 160)
+                    .chartYScale(domain: [0,100])
 
-                 .chartXAxis{}
+                    
+
+                     .chartXAxis{}
+                    
+                    /*
+                     Legend
+                     */
+                    ZStack{
+                        RoundedRectangle(cornerRadius: 24)
+                            .fill(Color.clear)
+                            .frame(width: 600, height: 100)
+                        
+                        VStack{
+                            if(sessionViewModel.medianIsChecked){
+                                HStack{
+                                    Text("Median: \(Int(medianValBar))%")
+                                        .font(.custom("InriaSans-Regular", size: 10))
+                                    Rectangle()
+                                        .frame(width: 100, height: 2)
+                                        .foregroundStyle(.gray)
+                                    Spacer()
+                                }
+                            }
+                            
+                            if(sessionViewModel.averageMeanIsChecked){
+                                HStack{
+                                    Text("Mean: \(Int(meanValBar))%")
+                                        .font(.custom("InriaSans-Regular", size: 10))
+                                    Rectangle()
+                                        .frame(width: 100, height: 2)
+                                        .foregroundStyle(.gray)
+                                    Spacer()
+                                }
+                            }
+                            
+                            if(sessionViewModel.stdDeviationIsChecked){
+                                HStack {
+                                    Text("Standard Deviation: \(Int(deviationValBar.standardDeviation))%")
+                                        .font(.custom("InriaSans-Regular", size: 10))
+                                    DottedLine(lineLength: 8, lineSpacing: 7)
+                                        .frame(width: 100, height: 1)
+                                        .foregroundStyle(.gray)
+
+                                    Spacer()
+                                }
+                                
+                                HStack{
+                                    if(deviationValBar.variance < 50) {
+                                        Text("Variance: \(Int(deviationValBar.variance))%")
+                                            .font(.custom("InriaSans-Regular", size: 10))
+                                        DottedLine(lineLength: 8, lineSpacing: 7)
+                                            .frame(width: 100, height: 1)
+                                            .foregroundStyle(.gray)
+
+                                        Spacer()
+                                    } else {
+                                        Text("Variance: \(Int(deviationValBar.variance))% (off chart)")
+                                            .font(.custom("InriaSans-Regular", size: 10))
+                                        DottedLine(lineLength: 8, lineSpacing: 7)
+                                            .frame(width: 100, height: 1)
+                                            .foregroundStyle(.gray)
+
+                                        Spacer()
+                                    }
+                                }
+                                
+                                
+                                
+                            }
+                        }
+                    }
+                    .frame(width: UIScreen.main.bounds.width - (UIScreen.main.bounds.width / 4) - 160, height: 100) //legend
+                    
+                    /*
+                     Sliders
+                     */
+                    ZStack {
+                        Rectangle()
+                            .fill(Color.clear)
+                        VStack{
+                            HStack{
+                                Text("Remove outliers:")
+                                    .font(.custom("InriaSans-Regular", size: 10))
+                                Spacer()
+                                Spacer()
+                            }
+                            RangeSliderNoText(lowerOutliers: $barOutliersLow, upperOutliers: $barOutliersHigh, flippedUpperOutliers: $barOutliersHighFlipped, range: 0.0...outlierMax)
+                            Spacer()
+                        }
+                    }
+                    .frame(width: UIScreen.main.bounds.width - (UIScreen.main.bounds.width / 4) - 160, height: 100)  //sliders
+                }
+                
+
 
             }.padding(.horizontal, 25)
 
@@ -633,21 +1389,42 @@ extension ConfigureReportView{
     }
 }
 
+struct DottedLine: Shape {
+    var lineLength: CGFloat
+    var lineSpacing: CGFloat
+    
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        
+        let totalDistance = lineLength + lineSpacing
+        let numberOfLines = Int(rect.width / totalDistance)
+        
+        for index in 0..<numberOfLines {
+            let startX = CGFloat(index) * totalDistance
+            let endX = startX + lineLength
+            
+            let line = CGRect(x: startX, y: 0, width: lineLength, height: rect.height)
+            path.addRect(line)
+        }
+        
+        return path
+    }
+}
 
 extension ConfigureReportView{
     var average: some View {
         VStack {
             Text("Average/Mean")
-                .font(.custom("InriaSans-Regular", size: 24))
+                .font(.custom("InriaSans-Regular", size: 20))
                 .bold()
                 .foregroundColor(.white)
                 .padding()
             Text(meanString)
-                .font(.custom("InriaSans-Regular", size: 35))
+                .font(.custom("InriaSans-Regular", size: 24))
                 .foregroundColor(.white)
                 .bold()
                 .padding(25)
-                .padding(.horizontal, 30)
+                .padding(.horizontal, 25)
                 .background(Color.accentColor)
                 .cornerRadius(30)
         }
@@ -660,16 +1437,16 @@ extension ConfigureReportView{
     var median: some View {
         VStack {
             Text("Median")
-                .font(.custom("InriaSans-Regular", size: 24))
+                .font(.custom("InriaSans-Regular", size: 20))
                 .bold()
                 .foregroundColor(.white)
                 .padding()
             Text(medianString)
-                .font(.custom("InriaSans-Regular", size: 35))
+                .font(.custom("InriaSans-Regular", size: 24))
                 .foregroundColor(.white)
                 .bold()
                 .padding(25)
-                .padding(.horizontal, 30)
+                .padding(.horizontal, 25)
                 .background(Color.accentColor)
                 .cornerRadius(30)
         }
@@ -680,21 +1457,33 @@ extension ConfigureReportView{
     }
     var deviation: some View {
         VStack {
-            Text("Standard Deviation")
-                .font(.custom("InriaSans-Regular", size: 24))
+            
+                
+            Text("Standard Deviation & Variance")
+                .font(.custom("InriaSans-Regular", size: 20))
                 .bold()
                 .foregroundColor(.white)
                 .padding()
-            Text(deviationString)
-                .font(.custom("InriaSans-Regular", size: 35))
-                .foregroundColor(.white)
-                .bold()
-                .padding(25)
-                .padding(.horizontal, 30)
-                .background(Color.accentColor)
-                .cornerRadius(30)
+            HStack{
+                Text(deviationString)
+                    .font(.custom("InriaSans-Regular", size: 24))
+                    .foregroundColor(.white)
+                    .bold()
+                    .padding(25)
+                    .padding(.horizontal, 25)
+                    .background(Color.accentColor)
+                    .cornerRadius(30)
+                Text(varianceString)
+                    .font(.custom("InriaSans-Regular", size: 24))
+                    .foregroundColor(.white)
+                    .bold()
+                    .padding(25)
+                    .padding(.horizontal, 25)
+                    .background(Color.accentColor)
+                    .cornerRadius(30)
+            }
         }
-        .frame(width: UIScreen.main.bounds.width / 4)
+        .frame(width: UIScreen.main.bounds.width / 3)
         .padding()
         .background(Color.black.opacity(0.3))
         .cornerRadius(30)
@@ -705,34 +1494,236 @@ extension ConfigureReportView{
 
 
 extension ConfigureReportView{
+    var chartWidth:CGFloat{ UIScreen.main.bounds.width * ( 2 / 3)  } //Adjusts the size of the chart
+    var chartWidthMinusMargin: CGFloat { chartWidth - 160 }
+    var chartHeight: CGFloat { 300 }
+
     var scatterChart: some View {
         ZStack {
-            HStack{
-                VStack {
-                    Text("Scatter Plot")
-                    Chart {
-                        ForEach(chartData) { data in
-                            //Remove outliers
-                            if(data.categoryPercentage >= sortedChartData[Int(scatterOutliersLow)].categoryPercentage &&
-                               data.categoryPercentage <= sortedChartData[sortedChartData.count - 1 - Int(scatterOutliersHigh)].categoryPercentage) {
+            
+            RoundedRectangle(cornerRadius: 24)
+                .fill(Color.clear)
+                .frame(width: chartWidth)
+            
+            RoundedRectangle(cornerRadius: 24)
+                .fill(Color.black.opacity(0.08))
+                .frame(width: chartWidth)
+
+           
+            VStack {
+                Rectangle()
+                    .fill(Color.clear)
+                    .frame(height: 20)
+                Chart {
+                    ForEach(scatterData) { data in
+                        PointMark(
+                            x: .value("Score", data.category),
+                            y: .value("Category", data.categoryPercentage)
+                        ).foregroundStyle(by: .value("Category", data.category))
+                        
+                        if(sessionViewModel.averageMeanIsChecked){
+                            if(sessionViewModel.medianIsChecked) {
+                                //Only show mean if not overlapping median, otherwise show both in mean line
+                                if (medianValScat - meanValScat > 2 || meanValScat - medianValScat > 2) {
+                                    
+                                    RuleMark(y: .value("Mean", meanValScat))
+                                        .foregroundStyle(Color(red: 0.5, green: 0.5, blue: 0.5))
+                                        .annotation(position: .leading, alignment: .trailing){
+                                            Text("Mean")
+                                                .font(.custom("InriaSans-Regular", size: 10))
+                                        }
+                                } else {
+                                    RuleMark(y: .value("Mean", meanValScat))
+                                        .foregroundStyle(Color(red: 0.5, green: 0.5, blue: 0.5))
+                                        .annotation(position: .leading, alignment: .trailing){
+                                            Text("Mean & Median")
+                                                .font(.custom("InriaSans-Regular", size: 10))
+                                            
+                                        }
+                                }
                                 
-                                PointMark(
-                                    x: .value("Score", data.category),
-                                    y: .value("Category", data.categoryPercentage)
-                                ).foregroundStyle(by: .value("Category", data.category))
+                            } else {
+                                RuleMark(y: .value("Mean", meanValScat))
+                                    .foregroundStyle(Color(red: 0.5, green: 0.5, blue: 0.5))
+                                    .annotation(position: .leading, alignment: .trailing){
+                                        Text("Mean")
+                                            .font(.custom("InriaSans-Regular", size: 10))
+                                    }
                             }
                         }
-                    }   .frame(maxWidth: 500, minHeight: 300, maxHeight: 300)
-                        .chartYAxis {
-                            AxisMarks(position: .leading)
+                        
+                        if(sessionViewModel.medianIsChecked){
+                            if(sessionViewModel.averageMeanIsChecked) { //Only show median if not overlapping mean
+                                if (medianValScat - meanValScat > 2 || meanValScat - medianValScat > 2) {
+                                    RuleMark(y: .value("Median", medianValScat))
+                                        .foregroundStyle(Color(red: 0.65, green: 0.65, blue: 0.65))
+                                        .annotation(position: .leading, alignment: .trailing){
+                                            Text("Median")
+                                                .font(.custom("InriaSans-Regular", size: 10))
+                                            
+                                        }
+                                }
+                            } else { //Mean isn't checked, always show median
+                                RuleMark(y: .value("Median", medianValScat))
+                                    .foregroundStyle(Color(red: 0.65, green: 0.65, blue: 0.65))
+                                    .annotation(position: .leading, alignment: .trailing){
+                                        Text("Median")
+                                            .font(.custom("InriaSans-Regular", size: 10))
+                                        
+                                    }
+                            }
+                            
                         }
-                        .chartXAxis{}
+                        if(sessionViewModel.stdDeviationIsChecked){
+                            RuleMark(y: .value("StdDev", meanValScat + Int(deviationValScat.standardDeviation)))
+                                .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
+                                .foregroundStyle(.gray)
+                                .annotation(position: .leading, alignment: .trailing){
+                                    if(deviationValScat.standardDeviation > 5) {
+                                        Text("Std Dev")
+                                            .font(.custom("InriaSans-Regular", size: 10))
+                                    }
+
+                                }
+                            
+                            RuleMark(y: .value("StdDev", meanValScat - Int(deviationValScat.standardDeviation)))
+                                .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
+                                .foregroundStyle(.gray)
+                                .annotation(position: .leading, alignment: .trailing){
+                                    if(deviationValScat.standardDeviation > 5) {
+                                        Text("Std Dev")
+                                            .font(.custom("InriaSans-Regular", size: 10))
+                                    }
+
+                                }
+                            
+                            
+                            if(deviationValScat.variance < 50 && deviationValScat.variance > 10){
+                                RuleMark(y: .value("Var", meanValScat + Int(deviationValScat.variance)))
+                                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
+                                    .foregroundStyle(.gray)
+                                    .annotation(position: .leading, alignment: .trailing){
+                                        Text("Variance")
+                                            .font(.custom("InriaSans-Regular", size: 10))
+                                    }
+                                
+                                RuleMark(y: .value("Var", meanValScat - Int(deviationValScat.variance)))
+                                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
+                                    .foregroundStyle(.gray)
+                                    .annotation(position: .leading, alignment: .trailing){
+                                        Text("Variance")
+                                            .font(.custom("InriaSans-Regular", size: 10))
+                                    }
+                            }
+                        }
+                    }
                 }
-                .padding()
-                .background(Color.white.opacity(0.5))
-                .cornerRadius(30)
+                .frame(width: chartWidthMinusMargin, height: chartHeight)
+                .chartYScale(domain: [0,100])
+                .chartYAxis {
+                    AxisMarks(position: .trailing)
+                }
+                .chartXAxis{}
+                
+                /*
+                 Legend
+                 */
+                
+                ZStack {
+                    RoundedRectangle(cornerRadius: 24)
+                        .fill(Color.clear)
+                        .frame(height: 100)
+                    VStack{
+                        
+                        if(sessionViewModel.medianIsChecked){
+                            HStack{
+                                Text("Median: \(Int(medianValScat))%")
+                                    .font(.custom("InriaSans-Regular", size: 10))
+                                Rectangle()
+                                    .frame(width: 100, height: 2)
+                                    .foregroundStyle(.gray)
+                                Spacer()
+                            }
+                        }
+                        
+                        if(sessionViewModel.averageMeanIsChecked){
+                            HStack{
+                                Text("Mean: \(Int(meanValScat))%")
+                                    .font(.custom("InriaSans-Regular", size: 10))
+                                Rectangle()
+                                    .frame(width: 100, height: 2)
+                                    .foregroundStyle(.gray)
+                                Spacer()
+                            }
+                        }
+                        
+                        if(sessionViewModel.stdDeviationIsChecked){
+                            HStack {
+                                Text("Standard Deviation: \(Int(deviationValScat.standardDeviation))%")
+                                    .font(.custom("InriaSans-Regular", size: 10))
+                                DottedLine(lineLength: 8, lineSpacing: 7)
+                                    .frame(width: 100, height: 1)
+                                    .foregroundStyle(.gray)
+
+                                Spacer()
+                            }
+                            
+                            HStack{
+                                if(deviationValScat.variance < 50) {
+                                    Text("Variance: \(Int(deviationValScat.variance))%")
+                                        .font(.custom("InriaSans-Regular", size: 10))
+                                    DottedLine(lineLength: 8, lineSpacing: 7)
+                                        .frame(width: 100, height: 1)
+                                        .foregroundStyle(.gray)
+                                    Spacer()
+                                } else {
+                                    Text("Variance: \(Int(deviationValScat.variance))% (off chart)")
+                                        .font(.custom("InriaSans-Regular", size: 10))
+                                    DottedLine(lineLength: 8, lineSpacing: 7)
+                                        .frame(width: 100, height: 1)
+                                        .foregroundStyle(.gray)
+
+                                    Spacer()
+                                }
+                            }
+                            
+                            
+                            
+                        }
+                    }
+                }
+                .frame(width: chartWidthMinusMargin)
+
+                
+                /*
+                 Sliders
+                 */
+                
+                ZStack {
+                    VStack{
+                        HStack{
+                            Text("Remove outliers:")
+                                .font(.custom("InriaSans-Regular", size: 10))
+                            Spacer()
+                            Spacer()
+                        }
+                        .frame(width: chartWidthMinusMargin)
+
+                        RangeSliderNoText(lowerOutliers: $scatterOutliersLow, upperOutliers: $scatterOutliersHigh, flippedUpperOutliers: $scatterOutliersHighFlipped, range: 0.0...outlierMax)
+                            .frame(width: chartWidthMinusMargin)
+                        
+                    }
+                }
+                .frame(width: chartWidth)
+
+                
+                
                 
             }
+            .padding()
+            .cornerRadius(30)
+                
+            
         }
     }
 }
@@ -795,7 +1786,7 @@ extension ConfigureReportView{
                                 .foregroundColor(.white)
                                 .bold()
                                 .padding(25)
-                                .background(Color.forestGreen.opacity(0.75))
+                                .background(Color.green.opacity(0.75))
                                 .cornerRadius(30)
                         }
         
@@ -826,57 +1817,70 @@ extension ConfigureReportView{
     }
 extension ConfigureReportView{
     var patientProfile: some View{
-            NavigationLink(destination:  BasicInfoView()) {
-                HStack{
-                    Image(systemName: "person.crop.circle.fill")
-                        .resizable()
-                        .frame(width: 25, height: 25, alignment: .center)
-                        .foregroundColor(.black)
-                    Text("Basic Info")
-                        .font(.custom("InriaSans-Regular", size: 20))
-                        .bold()
-                        .foregroundColor(.black)
-                        .padding(.trailing, 5)
-                    Image(systemName: "chevron.right")
-                    
-                }
-                .frame(width: 180, height: 50, alignment: .center)
-                    .background(Color(.gray).opacity(0.25))
-                    .cornerRadius(30)
+        NavigationLink(destination:  Text("Basic info")) {
+            HStack{
+                Image(systemName: "person.crop.circle.fill")
+                    .resizable()
+                    .frame(width: 25, height: 25, alignment: .center)
+                    .foregroundColor(.black)
+                Text("Basic Info")
+                    .font(.custom("InriaSans-Regular", size: 20))
+                    .bold()
+                    .foregroundColor(.black)
+                    .padding(.trailing, 5)
+                Image(systemName: "chevron.right")
+                
             }
+            .frame(width: 180, height: 50, alignment: .center)
+            .background(Color(.gray).opacity(0.25))
+            .cornerRadius(30)
         }
     }
-
-struct RangeSlider: View {
-    @Binding var lowerOutliers: Double
-    @Binding var upperOutliers: Double
-    @Binding var flippedUpperOutliers: Double //set to maxOutliers
-    var range: ClosedRange<Double>
-
-
-    var body: some View {
-        HStack {
-            Text("Remove lowest: \(Int(lowerOutliers))")
-            Slider(value: $lowerOutliers, in: range, step: 1)
-            Slider(value: $flippedUpperOutliers, in: range, step: 1)
-                .onChange(of: flippedUpperOutliers){ newVal in
-                    upperOutliers = range.upperBound - flippedUpperOutliers
-                }
-               
-            Text("Remove highest: \(Int(upperOutliers))")
-        }
-    }
+    
+    
 }
-
 
 struct PieChartView: View {
     var segments: [ChartAndGraphModel]
     
     var body: some View {
+        
+        if #available(iOS 17.0, *) {
+            Chart(segments) { data in
+                SectorMark(
+                    angle: .value("Pie Chart",data.categoryPercentage), angularInset: 1.7
+                )
+                    .foregroundStyle(by: .value("Category", data.category))
+                    .cornerRadius(3)
+                
+            }                            
+            .frame(width: UIScreen.main.bounds.width * ( 1 / 3) )
+
+        } else {
+            ZStack{
+                Circle()
+                    .foregroundStyle(.blue)
+                Text("Pie")
+                    .foregroundStyle(.white)
+                
+            }
+        }
+    }
+    
+}
+
+struct RadarChartView: View {
+    var segments: [ChartAndGraphModel]
+    
+    var body: some View {
+        
+        if #available(iOS 17.0, *) {
+            
+        }
         ZStack{
-            Circle()
-                .foregroundStyle(.blue)
-            Text("pie chart")
+            TriangleShape()
+                .foregroundStyle(.purple)
+            Text("Radar")
                 .foregroundStyle(.white)
 
         }
@@ -884,8 +1888,35 @@ struct PieChartView: View {
     
 }
 
+struct TriangleShape: Shape {
+    
+    var points: [CGPoint] = [CGPoint(x: 0, y: 200),CGPoint(x: 100, y: 280),CGPoint(x: 340, y: 250), CGPoint(x: 280, y: 200), CGPoint(x: 170, y: 100)]
+    
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        
+        let point1 =  points[0]
+        let point2 = points[1]
+        let point3 = points[2]
+        let point4 = points[3]
+        let point5 = points[4]
 
-#Preview {
-    ConfigureReportView()
-          .environmentObject(SessionViewModel())
+        
+        path.move(to: point1)
+        path.addLine(to: point2)
+        path.addLine(to: point3)
+        path.addLine(to: point4)
+        path.addLine(to: point5)
+        path.addLine(to: point1)
+
+        path.closeSubpath()
+        
+        return path
+    }
 }
+
+
+//#Preview {
+//    ConfigureReportView()
+//          .environmentObject(SessionViewModel())
+//}

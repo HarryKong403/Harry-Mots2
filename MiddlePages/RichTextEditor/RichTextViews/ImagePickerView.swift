@@ -8,6 +8,7 @@
 import PhotosUI
 import SwiftUI
 
+@available(iOS 16.0, *)
 struct ImagePickerView: View {
     @State private var selectedItems = [PhotosPickerItem]()
     @State private var selectedImages = [Image]()
@@ -23,7 +24,7 @@ struct ImagePickerView: View {
                 .padding()
                 .font(.inriaSmall)
                 .foregroundColor(.white)
-                .bold()
+//                .bold()
                 .background(Color.accentColor)
                 .cornerRadius(10)
         }
@@ -57,7 +58,7 @@ struct ImagePickerView: View {
         
     }
 }
-
+@available(iOS 16.0, *)
 struct ImagePickerView_Previews: PreviewProvider {
     static var previews: some View {
         ImagePickerView()

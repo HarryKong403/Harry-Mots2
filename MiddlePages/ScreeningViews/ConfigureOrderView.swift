@@ -38,17 +38,12 @@ struct ConfigureOrderView: View {
                                     .foregroundColor(.gray)
                                     .offset(y: -3)
                                     .padding(.trailing, 20)
-                                if configureOrderViewModel.checkboxStates[index] {
-                                    Text(item.name)
-                                        .font(.custom("InriaSans-regular", size: 30))
-                                        .padding(.bottom, 10)
-                                        .foregroundColor(.gray)
-                                } else {
-                                    Text(item.name)
-                                        .font(.custom("InriaSans-regular", size: 30))
-                                        .padding(.bottom, 10)
-                                }
-                                    
+                            
+                                Text(item.name)
+                                    .font(.custom("InriaSans-regular", size: 30))
+                                    .padding(.bottom, 10)
+                                    .foregroundColor(configureOrderViewModel.checkboxStates[index] ? .gray : .black)
+
                                 Spacer()
 
                                 Button(action: {
@@ -91,15 +86,16 @@ struct ConfigureOrderView: View {
             
         } else if item.name == "Observations and Impressions" {
             configureOrderViewModel.ObservationsIsChecked.toggle()
-        } else if item.name == "Attention, Emotion and Social Functioning" {
+        } else if item.name == "Attention, Emotion & Social Functioning" {
             configureOrderViewModel.attentionIsChecked.toggle()
+            print(configureOrderViewModel.attentionIsChecked)
         } else if item.name == "Risk Summary" {
             configureOrderViewModel.riskSummaryIsChecked.toggle()
         } else if item.name == "Further Testing and Recommendation" {
             configureOrderViewModel.furtherTestingIsChecked.toggle()
         } else if item.name == "Accommodation and Instruction" {
             configureOrderViewModel.accommodationIsChecked.toggle()
-        } else if item.name == "Technology Details(AAC device i.e" {
+        } else if item.name == "Technology Details" {
             configureOrderViewModel.technologyDetailsIsChecked.toggle()
         } else if item.name == "Test Scores" {
             configureOrderViewModel.TestScoresIsChecked.toggle()

@@ -8,6 +8,8 @@
 import SwiftUI
 import Foundation
 
+
+@MainActor
 class SessionViewModel: ObservableObject {
     enum ScreeningSection: Int, Hashable {
         case meta
@@ -37,7 +39,6 @@ class SessionViewModel: ObservableObject {
     
     var weakestCategoriesIsOptedOut = false
     
-    
     @Published var observationImpressionCommentsIsOptedOut = false
     @Published var attentionSocialEmotionalFunctioningIsOptedOut = false
     @Published var attentionSocialEmotionalFunctioningTextIsSaved = false
@@ -54,7 +55,7 @@ class SessionViewModel: ObservableObject {
     @Published var profile = ScreeningProfile();
     
     @Published var model: ScreeningModel?
-    @Published var report: ScreeningReport?
+    @Published var report: ScreeningReport!
     
     @Published var questionIndex = 0;
     
@@ -112,22 +113,10 @@ class SessionViewModel: ObservableObject {
     
     var activeReport: ScreeningQuestionReport {
         get {
-            if let report = self.report {
-                return report.questionResults[self.questionIndex]
-            } else {
-                // Return a default ScreeningQuestionReport when self.report is nil
-                return ScreeningQuestionReport(description: ScreeningQuestionDescriptor(id: "", question: "", category: "", subCategory: "", prompt: "", procedure: "", helpers: [], image: "", maxTime: 0.0, ageRange: ""), index: 0, time: 0.0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0, videoURL: nil, photo: nil)
-            }
+            self.report.questionResults[self.questionIndex]
         }
-        
         set {
-            if var report = self.report {
-                report.questionResults[self.questionIndex] = newValue
-                self.report = report // Update the optional report
-            } else {
-                // Handle the case when self.report is nil
-                print("self.report is nil")
-            }
+            self.report.questionResults[self.questionIndex] = newValue;
         }
     }
 
@@ -144,11 +133,11 @@ class SessionViewModel: ObservableObject {
 //        
 //        self.loadData(json: data);
 //    }
-    func getAgeAppropriatePrompts() {
-        if var updateModel = model {
+    func getAgeAppropriatePrompts(modelQuestions: ScreeningModel)  {
             // Create an array to store questions within age range
             var ageAppropriateQuestions: [ScreeningQuestionDescriptor] = []
-            for question in updateModel.questions {
+        var screeningModelQuestions: ScreeningModel = ScreeningModel(questions: ageAppropriateQuestions)
+            for question in modelQuestions.questions {
                 //Age range is of format "0 to 2"
                 let promptAgeRangeComponents = question.ageRange.split(separator: " to ")
                 if let minAge = Int(promptAgeRangeComponents[0]) {
@@ -159,35 +148,34 @@ class SessionViewModel: ObservableObject {
                     if let maxAge = Int(maxAgeComponents[0]) {
                         if minAge <= profile.age && profile.age <= maxAge {
                             // Add the question to the array
-                            ageAppropriateQuestions.append(question)
+                            //ageAppropriateQuestions.append(question)
+                            screeningModelQuestions.questions.append(question)
                         }
                     }
                 }
             }
-            // Replace the questions in updateModel with the appropriate questions
-            if !ageAppropriateQuestions.isEmpty {
-                updateModel.questions = ageAppropriateQuestions
-                self.model = updateModel
-            } else {
-                let defaultQuestion = ScreeningQuestionDescriptor(
-                    id: "",
-                    question: "No prompts available for the given age.",
-                    category: "",
-                    subCategory: "",
-                    prompt: "",
-                    procedure: "",
-                    helpers: [],
-                    image: "",
-                    maxTime: 0.0,
-                    ageRange: ""
-                )
-                ageAppropriateQuestions.append(defaultQuestion)
-                updateModel.questions = ageAppropriateQuestions
-                self.model = updateModel
-                
-            }
-        }
+        self.model = screeningModelQuestions
     }
+
+//            // Replace the questions in updateModel with the appropriate questions
+//            if !ageAppropriateQuestions.isEmpty {
+//                self.model?.questions = ageAppropriateQuestions
+//            } else {
+//                let defaultQuestion = ScreeningQuestionDescriptor(
+//                    id: "",
+//                    question: "No prompts available for the given age.",
+//                    category: "",
+//                    subCategory: "",
+//                    prompt: "",
+//                    procedure: "",
+//                    helpers: [],
+//                    image: "",
+//                    maxTime: 0.0,
+//                    ageRange: ""
+//                )
+//                ageAppropriateQuestions.append(defaultQuestion)
+//                self.model?.questions = ageAppropriateQuestions
+//            }
 
     
     func loadData(bundleName: String) {
@@ -208,26 +196,30 @@ class SessionViewModel: ObservableObject {
 
     
     func loadData(jsonData: Data) throws {
+        
+       
+        
         let decoder = JSONDecoder()
         let model = try decoder.decode(ScreeningModel.self, from: jsonData)
 
-   
+      
         
         // Assign the loaded model to your property
-        self.model = model
+        
+//        self.model = getAgeAppropriatePrompts(model: model)
  
+        getAgeAppropriatePrompts(modelQuestions:  model)
         //loads only the questions/prompts that fall within the age range of the child
-        getAgeAppropriatePrompts()
+   
         
         // Initialize other properties based on the loaded model if needed
-        self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults: model.questions.enumerated().map { (index, question) in
-            return ScreeningQuestionReport(description: question,  index: 0, time: 0.0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0, videoURL: nil, photo: nil)
-        }, subjectiveAssessment: ScreeningSubjectiveAssessment())
-        
-        self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults:  model.questions.enumerated().map({ScreeningQuestionReport(description: $1,  index: 0, time: 0.0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0, videoURL: nil, photo: nil)}), subjectiveAssessment: ScreeningSubjectiveAssessment());
-      
-
-        self.questionIndex = 0
+//        self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults: model.questions.enumerated().map { (index, question) in
+//            return ScreeningQuestionReport(description: question,  index: 0, time: 0.0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0, videoURL: nil, photo: nil)
+//        }, subjectiveAssessment: ScreeningSubjectiveAssessment())
+        if let models = self.model {
+            self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults:  models.questions.enumerated().map({ScreeningQuestionReport(description: $1,  index: 0, time: 0.0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0, videoURL: nil, photo: nil)}), subjectiveAssessment: ScreeningSubjectiveAssessment());
+        }
+       // self.questionIndex = 0
         self.section = .main
     }
         

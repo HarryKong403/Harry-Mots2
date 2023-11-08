@@ -25,7 +25,7 @@ struct ScreeningQuestionReport {
 
 struct ScreeningQuestionDescriptor: Codable {
     let id: String
-    let question: String
+    var question: String
     let category: String
     let subCategory: String
     let prompt: String
@@ -42,7 +42,7 @@ struct ScreeningQuestionDescriptor: Codable {
 struct ScreeningSubjectiveQuestion {
     let title: String
     var answer: Float
-    var notApplicable: Bool = false
+    var notApplicable: Bool
 }
 
 struct ScreeningSubjectiveAssessment {
@@ -66,7 +66,7 @@ struct ScreeningSubjectiveAssessment {
 }
 
 struct ScreeningModel: Codable {
-    var questions: [ScreeningQuestionDescriptor]
+    var questions: [ScreeningQuestionDescriptor] = []
 }
 
 struct PreviousTests {
@@ -128,48 +128,19 @@ struct ScreeningReport: Identifiable, Hashable {
 struct ScreeningTestConfiguration {
     
     enum AgeRange: String, CaseIterable {
-        case zeroToOne
-        case zeroToTwo
-        case zeroToThree
-        case oneToTwo
-        case twoToThree
-        case twoToFour
-        case twoToSix
-        case treeToFour
-        case treeToFive
-        case fourToFive
-        case fourToSix
-        case fourToSeven
-        case fiveToSix
-        case fiveToSeven
-        case fiveToEight
-        case sixToEight
-        case tenPlus
+        case zeroToHalf = "0 - 0.5"
+        case halfToOne = "0.6 - 1"
+        case oneToTwo = "1.1 - 2"
+        case twoToThree = "2.1 - 3"
+        case threeToFour = "3.1 - 4"
+        case fourToFive = "4.1 - 5"
+        case fiveToSeven = "5.1 - 7"
+        case sevenToNine = "7.1 - 9"
+        case ninePlus = "9+"
+ 
+ 
         
-        
-        var title: String {
-            switch self {
-            case .zeroToOne: return "0 to 1 years"
-            case .zeroToTwo: return  "0 to 2 years"
-            case .zeroToThree: return "0 to 3 years"
-            case .oneToTwo: return "1 to 2 years"
-            case .twoToThree: return "2 to 3 years"
-            case .twoToFour: return "2 to 4 years"
-            case .twoToSix: return "2 to 6 years"
-            case .treeToFour: return "3 to 4 years"
-            case .treeToFive: return "3 to 5 years"
-            case .fourToFive: return "4 to 5 years"
-            case .fourToSix: return "4 to 6 years"
-            case .fourToSeven: return "4 to 7 years"
-            case .fiveToSix: return "5 to 6 years"
-            case .fiveToSeven: return "5 to 7 years"
-            case .fiveToEight: return "5 to 8 years"
-            case .sixToEight: return "6 to 8 years"
-            case .tenPlus: return  "10+ years"
-            }
-            
-        }
-        static let entries: [AgeRange] = [.zeroToOne, .zeroToTwo, .zeroToThree, .oneToTwo, .twoToThree, .twoToFour, .twoToSix, .treeToFour, .treeToFive, .fourToFive, .fourToSix, .fourToSeven, .fiveToSix, .fiveToSeven, .fiveToEight, .sixToEight, .tenPlus]
+        static let entries: [AgeRange] = [.zeroToHalf, .halfToOne, .oneToTwo, .twoToThree, .threeToFour, .fourToFive, .fiveToSeven, .sevenToNine, .ninePlus]
     }
     
     enum TimeLimit: String {
@@ -195,7 +166,7 @@ struct ScreeningTestConfiguration {
             static let entries: [Categories] = [.largeObjectManipulation, .stationary, .locomotion, .movement, .grasping, .visualMotorIntegration, .reflex]
         }
     
-    var ageRange: AgeRange = .zeroToTwo;
+    var ageRange: AgeRange = .zeroToHalf;
     var timeLimit: TimeLimit = .unlimited
     var categories: Set<Categories> = Set(Categories.entries)
 }
