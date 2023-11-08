@@ -457,11 +457,13 @@ extension FinalReportPreviewView {
                     VStack {
                         Text("Pie Chart")
                         Chart(chartData) { data in
-//                            SectorMark(
-//                                angle: .value("Pie Chart", data.categoryPercentage), angularInset: 1.7
-//                            )
-//                            .foregroundStyle(by: .value("Category", data.category))
-//                            .cornerRadius(3)
+
+                            SectorMark(
+                                angle: .value("Pie Chart", data.categoryPercentage), angularInset: 1.7
+                            )
+                            .foregroundStyle(by: .value("Category", data.category))
+                            .cornerRadius(3)
+
 
                         }.frame(maxWidth: 350, minHeight: 330, maxHeight: 330)
                     }
