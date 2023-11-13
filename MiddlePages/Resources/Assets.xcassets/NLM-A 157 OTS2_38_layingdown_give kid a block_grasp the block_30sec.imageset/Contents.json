@@ -1,0 +1,21 @@
+{
+  "images" : [
+    {
+      "filename" : "NLM-A 157 OTS2_38_layingdown_give kid a block_grasp the block_30sec.png",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "idiom" : "universal",
+      "scale" : "3x"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
