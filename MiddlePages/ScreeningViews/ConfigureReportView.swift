@@ -108,16 +108,6 @@ struct RangeSliderNoText: View {
 //    }
 //}
 
-extension Color {
-    static let forestGreen = Color(red: 34/255, green: 139/255, blue: 34/255)
-    static let lightGray = Color(red: 152/255, green: 152/255, blue: 152/255)
-
-    static let gradientBar = LinearGradient(
-        gradient: Gradient(colors: [Color.lightGray, Color.forestGreen]),
-        startPoint: .topLeading,
-        endPoint: .bottomTrailing
-    )
-}
 
 struct ConfigureReportView: View {
 
@@ -222,18 +212,11 @@ struct ConfigureReportView: View {
     
     @State private var savedSession: Bool = false
 
-    let diagramTypes = ["Total Score", "Top Category Skipped", "Areas of Strength", "Bar Chart", "Scatter Plot", "Pie Chart", "Radar Chart", "Average/Mean", "Median", "Standard Deviation & Variance", "Weakest Categories"]
+ //   let diagramTypes = ["Total Score", "Top Category Skipped", "Areas of Strength", "Bar Chart", "Scatter Plot", "Pie Chart", "Radar Chart", "Average/Mean", "Median", "Standard Deviation & Variance", "Weakest Categories"]
     
     @State private var sessions: [Session] = []
     //@FetchRequest(sortDescriptors: [NSSortDescriptor(keyPath: \Session.session_date, ascending: true)], animation: .default) var sessions: FetchedResults<Session>
-    var diagramStates: [String: Binding<Bool>] {
-        [
-            "Bar Chart": $sessionViewModel.barChartIsChecked,
-            "Scatter Plot": $sessionViewModel.scatterChartIsChecked,
-            "Pie Chart": $sessionViewModel.pieChartIsChecked,
-            "Radar Chart": $sessionViewModel.radarChartIsChecked
-        ]
-    }
+
 
     
     init(){
