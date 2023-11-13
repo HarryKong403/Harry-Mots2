@@ -221,11 +221,6 @@ extension TestScoresView {
                 Text("Detailed Results")
                     .font(.inriaBoldSubtitle)
                     .foregroundColor(.gray)
-//                Text("You May Optionally Include this Section in Your Report As well.")
-//                    .font(.inria)
-//                    .foregroundColor(.gray)
-//                    .frame(width: 650)
-//                    .multilineTextAlignment(.center)
             }
            
             searchBar
@@ -329,13 +324,6 @@ extension TestScoresView {
                             .font(.custom("InriaSans-regular", size: 18))
                             .bold()
                             .padding(.leading, 10)
-                        Spacer()
-                        if let report = report {
-                            Text("Total Score: \(report.score)/\(questionCount)")
-                                .bold()
-                                .foregroundColor(.gray)
-                                .font(.custom("InriaSans-regular", size: 18))
-                        }
                     }
                 }
             }
@@ -402,75 +390,6 @@ extension TestScoresView {
             .padding(.horizontal)
         }
     }
-    
-    
-//    var observationImpressionComments: some View {
-//        Group{
-//            ScrollView {
-//
-//                Spacer()
-//
-//                HStack {
-//
-//                    if observationImpressionOptedOut {
-//                        Text("Observation & Impression Comments")
-//                            .font(.inria)
-//                        //.font(.custom("InriaSans-regular", size: 20))
-//                            .foregroundColor(.gray)
-//                            .bold()
-//                    } else {
-//
-//                        Text("Observation & Impression Comments")
-//                            .font(.inria)
-//                        //.font(.custom("InriaSans-regular", size: 20))
-//                            .bold()
-//                            .padding(.top, 40)
-//                    }
-//                    HStack{
-//                        Button(action: {
-//                            isPopoverPresented.toggle()
-//                        }) {
-//                            Image(systemName: "info.circle.fill")
-//                                .font(.system(size: 18))
-//                                .foregroundColor(.black)
-//                                .padding(.top, 40)
-//                        }
-//                        .popover(isPresented: $isPopoverPresented, content: {
-//                            VStack{
-//                                Text("In the Following Text Box, Please Type Any Additional Notes You Would Like to Include in Your Final Report. Please Note, This is Not the Only Comment Box. The Remaining Sections Include Additional Boxes You may Choose to Complete.")
-//                                    .font(.inriaSmall)
-//                                    .bold()
-//                                    .foregroundColor(.white)
-//                                    .multilineTextAlignment(.leading)
-//                                    .padding()
-//                            }.frame(width:600, height: 100)
-//                                .background(Color.black)
-////                            InfoPopover()
-//                        })
-//
-//                    }
-//                    Spacer()
-//                    OptOutButtonViewModel(isChecked: $observationImpressionOptedOut)
-//                        .padding(.top, 40)
-//                }
-//
-//            }
-//            .padding(.horizontal)
-//
-//            VStack {
-//                ImagePickerView()
-//                    .disabled(observationImpressionOptedOut)
-//
-//                // Rich text window editor
-//                EditorScreen(session: session, element: "observationImpressionComments", text: session.observationImpressionText)
-//            }
-//            .navigationViewStyle(.stack)
-//            .disabled(observationImpressionOptedOut)
-//            .padding(.horizontal)
-//
-//
-//        }
-//    }
 }
 
 struct InfoPopover: View{
@@ -487,7 +406,7 @@ struct InfoPopover: View{
 extension TestScoresView {
     var searchBar: some View{
             HStack {
-                HStack() {
+                HStack {
                     Image(systemName: "magnifyingglass")
                         .foregroundColor(.gray)
                     
@@ -541,7 +460,7 @@ extension TestScoresView {
             }
             .frame(width: 180, height: 50, alignment: .center)
                 .background(Color(.gray).opacity(0.25))
-                .cornerRadius(30)
+                .cornerRadius(10)
         }
     }
 }
@@ -567,7 +486,7 @@ extension  TestScoresView {
             }
             .frame(width: 500, height: 50)
             .background(Color(red: 153/255, green: 153/255, blue: 153/255))
-            .cornerRadius(30)
+            .cornerRadius(10)
         }
     }
 }
@@ -590,7 +509,7 @@ extension  TestScoresView {
             }
             .frame(width: 200, height: 50)
             .background(Color("AccentColor"))
-            .cornerRadius(30)
+            .cornerRadius(10)
             
         }
     }
@@ -762,22 +681,11 @@ struct TotalScoreView: View {
             }
             if scoreValue / (scoreValue + skippedValue + incorrectValue) * 100 >= 80 {
                 Text("Pass") // Display "Pass" when score is 80% or higher
-                    .font(.inriaBoldSubtitle)
-            } else {
-                Text("Needs Improvement") // Display "Needs Improvement" when score is less than 80%
-                    .font(.inriaBold)
-            }
-        }
-        if let model = sessionViewModel.model {
-            let totalQuestions =  Double(model.questions.count)
-            if correct >= totalQuestions * 0.8 {
-                Text("Pass") // Display "Pass" when score is 80% or higher
                     .font(.custom("InriaSans", size: 24))
-                    .font(.inria)
+              
             } else {
                 Text("Needs Improvement") // Display "Needs Improvement" when score is less than 80%
                     .font(.custom("InriaSans", size: 24))
-                    .font(.inria)
             }
         }
     }

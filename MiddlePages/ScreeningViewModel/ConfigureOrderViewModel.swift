@@ -51,7 +51,9 @@ class ConfigureOrderViewModel: ObservableObject {
             ConfigureOrderModel(name: "Accommodation and Instruction"),
             ConfigureOrderModel(name: "Technology Details"),
             ConfigureOrderModel(name: "Test Scores"),
-            ConfigureOrderModel(name: "Summary of Conclusion")
+            ConfigureOrderModel(name: "Summary of Conclusions"),
+            ConfigureOrderModel(name: "Weakest Category")
+            
         ]
     }
     

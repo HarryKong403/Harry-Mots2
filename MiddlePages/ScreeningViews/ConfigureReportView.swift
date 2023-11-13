@@ -108,16 +108,6 @@ struct RangeSliderNoText: View {
 //    }
 //}
 
-extension Color {
-    static let forestGreen = Color(red: 34/255, green: 139/255, blue: 34/255)
-    static let lightGray = Color(red: 152/255, green: 152/255, blue: 152/255)
-
-    static let gradientBar = LinearGradient(
-        gradient: Gradient(colors: [Color.lightGray, Color.forestGreen]),
-        startPoint: .topLeading,
-        endPoint: .bottomTrailing
-    )
-}
 
 struct ConfigureReportView: View {
 
@@ -221,9 +211,12 @@ struct ConfigureReportView: View {
     @State private var selectedSession: Session?
     
     @State private var savedSession: Bool = false
+
+ //   let diagramTypes = ["Total Score", "Top Category Skipped", "Areas of Strength", "Bar Chart", "Scatter Plot", "Pie Chart", "Radar Chart", "Average/Mean", "Median", "Standard Deviation & Variance", "Weakest Categories"]
     
     @State private var sessions: [Session] = []
     //@FetchRequest(sortDescriptors: [NSSortDescriptor(keyPath: \Session.session_date, ascending: true)], animation: .default) var sessions: FetchedResults<Session>
+
 
     
     init(){
@@ -733,7 +726,7 @@ struct WeakestCategoriesView: View {
 
     var body: some View  {
         ZStack {
-            RoundedRectangle(cornerRadius: 24)
+            RoundedRectangle(cornerRadius: 10)
                 .fill(Color.white.opacity(0.6))
                 .frame(width: 717, height: 450)
             VStack {
@@ -786,7 +779,8 @@ struct WeakestCategoriesView: View {
                             .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
                             .foregroundStyle(Color.red)
                             .annotation(alignment: .trailing) {
-                                Text("Needs to improve")                                    .font(.custom("InriaSans-Bold", size: 14))
+                                Text("Needs to improve")                                 
+                                    .font(.custom("InriaSans-Bold", size: 14))
                             }
                         RuleMark(y: .value("Needs to improve", 50))
                             .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
@@ -1010,7 +1004,7 @@ extension ConfigureReportView {
 extension ConfigureReportView {
     var diagrams: some View {
         HStack {
-                      
+            
             //Column 1
             VStack {
                 
@@ -1022,12 +1016,12 @@ extension ConfigureReportView {
                             $sessionViewModel.averageMeanIsChecked.wrappedValue.toggle()
                         }
                     Spacer()
-
+                    
                 }
                 .frame(width: UIScreen.main.bounds.width / 4)
-
-
-
+                
+                
+                
                 HStack{
                     CheckBoxViewModel(isChecked: $sessionViewModel.medianIsChecked)
                     Text("Median")
@@ -1036,12 +1030,12 @@ extension ConfigureReportView {
                             $sessionViewModel.medianIsChecked.wrappedValue.toggle()
                         }
                     Spacer()
-
-
+                    
+                    
                 }
                 .frame(width: UIScreen.main.bounds.width / 4)
-
-
+                
+                
                 HStack{
                     CheckBoxViewModel(isChecked: $sessionViewModel.stdDeviationIsChecked)
                     Text("Standard Deviation & Variance")
@@ -1050,11 +1044,11 @@ extension ConfigureReportView {
                             $sessionViewModel.stdDeviationIsChecked.wrappedValue.toggle()
                         }
                     Spacer()
-
-
+                    
+                    
                 }
                 .frame(width: UIScreen.main.bounds.width / 4)
-
+                
                 Spacer()
             }
             Spacer()
@@ -1071,7 +1065,7 @@ extension ConfigureReportView {
                     Spacer()
                 }
                 .frame(width: UIScreen.main.bounds.width / 4)
-               
+                
                 HStack{
                     CheckBoxViewModel(isChecked: $sessionViewModel.scatterChartIsChecked)
                     Text("Scatter Plot")
@@ -1082,7 +1076,7 @@ extension ConfigureReportView {
                     Spacer()
                 }
                 .frame(width: UIScreen.main.bounds.width / 4)
-
+                
                 
                 HStack{
                     CheckBoxViewModel(isChecked: $sessionViewModel.pieChartIsChecked)
@@ -1094,7 +1088,7 @@ extension ConfigureReportView {
                     Spacer()
                 }
                 .frame(width: UIScreen.main.bounds.width / 4)
-
+                
                 
                 HStack{
                     CheckBoxViewModel(isChecked: $sessionViewModel.radarChartIsChecked)
@@ -1106,10 +1100,13 @@ extension ConfigureReportView {
                     Spacer()
                 }
                 .frame(width: UIScreen.main.bounds.width / 4)
-
+                
                 Spacer()
                 
+                
             }
+            
+            
             
             Spacer()
             
@@ -1123,8 +1120,8 @@ extension ConfigureReportView {
                             $sessionViewModel.strengthIsChecked.wrappedValue.toggle()
                         }
                     Spacer()
-
-
+                    
+                    
                 }
                 .frame(width: UIScreen.main.bounds.width / 4)
                 
@@ -1136,8 +1133,8 @@ extension ConfigureReportView {
                             $sessionViewModel.topCategorySkippedIsChecked.wrappedValue.toggle()
                         }
                     Spacer()
-
-
+                    
+                    
                 }
                 .frame(width: UIScreen.main.bounds.width / 4)
                 
@@ -1149,21 +1146,17 @@ extension ConfigureReportView {
                             $sessionViewModel.weakestChartIsChecked.wrappedValue.toggle()
                         }
                     Spacer()
-
-
+                    
+                    
                 }
                 .frame(width: UIScreen.main.bounds.width / 4)
                 
                 Spacer()
             }
-            
-
-
         }
-        
         .padding( 20)
         .background(Color.black.opacity(0.1))
-        .cornerRadius(30)
+        .cornerRadius(10)
         .padding()
     }
 }
@@ -1173,7 +1166,7 @@ extension ConfigureReportView{
     var barChart: some View {
         HStack {
             ZStack {
-                RoundedRectangle(cornerRadius: 24)
+                RoundedRectangle(cornerRadius: 10)
                     .fill(Color.black.opacity(0.08))
                     .frame(width: UIScreen.main.bounds.width - (UIScreen.main.bounds.width / 4), height: 700)
                 
@@ -1437,12 +1430,12 @@ extension ConfigureReportView{
                 .padding(25)
                 .padding(.horizontal, 25)
                 .background(Color.accentColor)
-                .cornerRadius(30)
+                .cornerRadius(10)
         }
         .frame(width: UIScreen.main.bounds.width / 4)
         .padding()
         .background(Color.black.opacity(0.3))
-        .cornerRadius(30)
+        .cornerRadius(10)
     }
     
     var median: some View {
@@ -1459,12 +1452,12 @@ extension ConfigureReportView{
                 .padding(25)
                 .padding(.horizontal, 25)
                 .background(Color.accentColor)
-                .cornerRadius(30)
+                .cornerRadius(10)
         }
         .frame(width: UIScreen.main.bounds.width / 4)
         .padding()
         .background(Color.black.opacity(0.3))
-        .cornerRadius(30)
+        .cornerRadius(10)
     }
     var deviation: some View {
         VStack {
@@ -1497,7 +1490,7 @@ extension ConfigureReportView{
         .frame(width: UIScreen.main.bounds.width / 3)
         .padding()
         .background(Color.black.opacity(0.3))
-        .cornerRadius(30)
+        .cornerRadius(10)
     }
 
     
@@ -1757,7 +1750,7 @@ extension ConfigureReportView{
                     .bold()
                     .padding(25)
                     .background(Color("ui-commentBackground"))
-                    .cornerRadius(30)
+                    .cornerRadius(10)
                 
                 Text("Category Amount Skipped")
                     .font(.custom("InriaSans-Regular", size: 24))
@@ -1772,13 +1765,13 @@ extension ConfigureReportView{
                     .padding(25)
                     .padding(.horizontal, 30)
                     .background(Color.accentColor)
-                    .cornerRadius(30)
+                    .cornerRadius(10)
             }
 
         }
         .padding()
         .background(Color.black.opacity(0.3))
-        .cornerRadius(30)
+        .cornerRadius(10)
     }
 }
 extension ConfigureReportView{
@@ -1809,7 +1802,7 @@ extension ConfigureReportView{
         
                         Rectangle()
                             .fill(Color.black.opacity(0.1))
-                            .frame(width: 190, height: 90).cornerRadius(30)
+                            .frame(width: 190, height: 90).cornerRadius(10)
                             .overlay(
                                 Text("8/12")
                                     .font(.custom("InriaSans-Regular", size: 35))
@@ -1821,7 +1814,7 @@ extension ConfigureReportView{
                     .padding()
                     .padding(.bottom)
                     .background(Color.white.opacity(0.3))
-                    .cornerRadius(30)
+                    .cornerRadius(10)
         
                 }
             }

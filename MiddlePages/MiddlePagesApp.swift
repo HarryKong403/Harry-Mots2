@@ -39,7 +39,7 @@ struct MiddlePagesApp: App {
     
     @StateObject var sessionViewModel: SessionViewModel = SessionViewModel()
     @StateObject var configureOrderModel: ConfigureOrderViewModel = ConfigureOrderViewModel(OrderItems: [ConfigureOrderModel(name: "Subjective Scoring")])
-    
+    @StateObject var photoPickerViewModel: PhotoPickerViewModel = PhotoPickerViewModel()
     var body: some Scene {
         WindowGroup {
                 HomePage()
@@ -47,6 +47,7 @@ struct MiddlePagesApp: App {
                     .environment(\.managedObjectContext, dataController.container.viewContext)
                     .background(Color.gradientBackground.ignoresSafeArea())
                     .environmentObject(configureOrderModel)
+                    .environmentObject(photoPickerViewModel)
                     .onAppear {
                         theme()
                     }

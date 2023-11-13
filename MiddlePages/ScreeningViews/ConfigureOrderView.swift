@@ -101,6 +101,8 @@ struct ConfigureOrderView: View {
             configureOrderViewModel.TestScoresIsChecked.toggle()
         } else if item.name == "Summary of Conclusions" {
             configureOrderViewModel.SummaryOfConclusionIsChecked.toggle()
+        } else if item.name == "Weakest Category" {
+            configureOrderViewModel.weakestChartIsChecked.toggle()
         }
     }
 }

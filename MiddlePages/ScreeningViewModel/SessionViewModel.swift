@@ -11,6 +11,7 @@ import Foundation
 
 @MainActor
 class SessionViewModel: ObservableObject {
+    
     enum ScreeningSection: Int, Hashable {
         case meta
         case main
@@ -55,7 +56,7 @@ class SessionViewModel: ObservableObject {
     @Published var profile = ScreeningProfile();
     
     @Published var model: ScreeningModel?
-    @Published var report: ScreeningReport!
+    @Published var report: ScreeningReport?
     
     @Published var questionIndex = 0;
     
@@ -77,6 +78,8 @@ class SessionViewModel: ObservableObject {
     // load and identify charts across configure report view and final report view.
     // all the charts are automatically selected but administrators can customize and choose to deselect
     
+    
+    
     @Published var totalScoreIsChecked = true
     @Published var strengthIsChecked = true
     @Published var unansweredQuestionsIsChecked = true
@@ -90,10 +93,13 @@ class SessionViewModel: ObservableObject {
     @Published var allCategoriesIsChecked = true
     @Published var topCategorySkippedIsChecked = true
     @Published var weakestChartIsChecked = true
+    @Published var observationsImpressionsIsChecked = true
        
     var activeQuestion: ScreeningQuestionDescriptor {
         if let model = model {
-            return model.questions[self.questionIndex]
+            if !model.questions.isEmpty {
+                return model.questions[self.questionIndex]
+            }
         }
        // Provide a default value or handle the case when model is nil
         // For example, you can return a default question descriptor here:
@@ -113,10 +119,24 @@ class SessionViewModel: ObservableObject {
     
     var activeReport: ScreeningQuestionReport {
         get {
-            self.report.questionResults[self.questionIndex]
+            if let report = self.report {
+                if !report.questionResults.isEmpty {
+                    return report.questionResults[self.questionIndex]
+                }
+            }
+            return ScreeningQuestionReport(description: ScreeningQuestionDescriptor(id: "", question: "", category: "", subCategory: "", prompt: "", procedure: "", helpers: [], image: "", maxTime: 0.0, ageRange: ""), index: 0, time: 0.0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0, videoURL: nil, photo: nil)
         }
+        
         set {
-            self.report.questionResults[self.questionIndex] = newValue;
+            if var report = self.report {
+                if !report.questionResults.isEmpty {
+                    report.questionResults[self.questionIndex] = newValue
+                    self.report = report // Update the optional report
+                }
+            } else {
+                // Handle the case when self.report is nil
+                print("self.report is nil")
+            }
         }
     }
 
@@ -135,7 +155,7 @@ class SessionViewModel: ObservableObject {
 //    }
     func getAgeAppropriatePrompts(modelQuestions: ScreeningModel)  {
             // Create an array to store questions within age range
-            var ageAppropriateQuestions: [ScreeningQuestionDescriptor] = []
+            let ageAppropriateQuestions: [ScreeningQuestionDescriptor] = []
         var screeningModelQuestions: ScreeningModel = ScreeningModel(questions: ageAppropriateQuestions)
             for question in modelQuestions.questions {
                 //Age range is of format "0 to 2"
