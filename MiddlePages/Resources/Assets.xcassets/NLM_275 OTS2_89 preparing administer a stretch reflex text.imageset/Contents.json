@@ -1,0 +1,21 @@
+{
+  "images" : [
+    {
+      "filename" : "NLM_275 OTS2_89 preparing administer a stretch reflex text.png",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "idiom" : "universal",
+      "scale" : "3x"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "images" : [
+    {
+      "filename" : "NLM-A 35 OTS2_21__Stationary_copy legs poses on the screen_per 2second_ 3 out of 6  copy.png",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "idiom" : "universal",
+      "scale" : "3x"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

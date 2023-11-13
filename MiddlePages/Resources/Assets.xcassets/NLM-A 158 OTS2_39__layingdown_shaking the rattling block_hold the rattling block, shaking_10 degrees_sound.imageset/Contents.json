@@ -1,0 +1,21 @@
+{
+  "images" : [
+    {
+      "filename" : "NLM-A 158 OTS2_39__layingdown_shaking the rattling block_hold the rattling block, shaking_10 degrees_sound.png",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "idiom" : "universal",
+      "scale" : "3x"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
