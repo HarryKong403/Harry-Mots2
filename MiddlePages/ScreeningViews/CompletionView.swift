@@ -29,17 +29,15 @@ struct CompletionView: View {
                 .scaledToFit()
                 .frame(width: 350, height: 350)
                 //.padding([.top, .leading], 50)
+        }.onAppear {
+            self.startTime = Date();
         }
-       
-            .onAppear {
-                self.startTime = Date();
-            }
-            .onReceive(timer) { time in
-                currTime = time
-            }
-            .onDisappear {
-                self.timer.upstream.connect().cancel()
-            }
+        .onReceive(timer) { time in
+            currTime = time
+        }
+        .onDisappear {
+            self.timer.upstream.connect().cancel()
+        }
     }
 
     var body: some View {

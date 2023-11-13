@@ -50,8 +50,6 @@ struct ScreeningSubjectiveAssessment {
     var performance2 = ScreeningSubjectiveQuestion(title: "Adaptation Skill Level", answer: 5, notApplicable: false)
     var performance3 = ScreeningSubjectiveQuestion(title: "Intelligibility", answer: 2, notApplicable: false)
     
-    
-    
     var questions: [ScreeningSubjectiveQuestion] {
         get {
             [performance1, performance2, performance3]
@@ -152,8 +150,7 @@ struct ScreeningTestConfiguration {
         
         static let entries: [TimeLimit] = [.five, .ten, .twenty, .thirty, .unlimited]
     }
-   
-    /* not implemented as an option set, since that's annoying to iterate on */
+
     enum Categories: String , CaseIterable {
                 case reflex     = "Large Object Manipulation"
                 case stationary = "Stationary"

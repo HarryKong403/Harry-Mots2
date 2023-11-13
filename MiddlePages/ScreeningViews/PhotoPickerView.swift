@@ -9,7 +9,7 @@ import SwiftUI
 import PhotosUI
 
 struct PhotoPickerView: View {
-    @StateObject var photoPicker = PhotoPickerViewModel()
+    @EnvironmentObject var photoPicker: PhotoPickerViewModel
     var body: some View {
         VStack {
             PhotosPicker(selection: $photoPicker.imageSelection, matching: .images) {

@@ -271,9 +271,6 @@ import SwiftUI
 
 
 
-
-import SwiftUI
-
 struct SubjectiveView: View {
     @EnvironmentObject var sessionViewModel: SessionViewModel
 
@@ -283,8 +280,21 @@ struct SubjectiveView: View {
     @State private var comments = ""
     @State private var ageRange = ""
     
-//@State private var question: ScreeningSubjectiveQuestion = ScreeningSubjectiveQuestion(title: "", answer: <#Float#>)
 
+    var bindingSubjectiveQuestions: [Binding<ScreeningSubjectiveQuestion>] {
+          sessionViewModel.report?.subjectiveAssessment.questions.map { question in
+              Binding(
+                  get: { question },
+                  set: { newValue in
+                      // Update the question in the report when the binding is set
+                      if let index = sessionViewModel.report?.subjectiveAssessment.questions.firstIndex(where: { $0.title == question.title }) {
+                          sessionViewModel.report?.subjectiveAssessment.questions[index] = newValue
+                      }
+                  }
+              )
+          } ?? []
+      }
+    
 
     @State private var naToggle = false
 
@@ -306,11 +316,11 @@ struct SubjectiveView: View {
                             .frame(width: 650)
                     }
                     VStack {
-                        if sessionViewModel.report != nil {
-                            ForEach($sessionViewModel.report.subjectiveAssessment.questions, id: \.title) { question in
-                                self.slider(for: question)
-                            }
+                        
+                        ForEach(bindingSubjectiveQuestions, id: \.wrappedValue.title) { bindingQuestion in
+                            self.slider(for: bindingQuestion)
                         }
+                            
 
                     }.padding(10)
                     Text("Please move the slider button right or left on a 10-graded scale to rate the child's overall development based on your own experience and understanding.")

@@ -6,7 +6,7 @@
 //
 
 import SwiftUI
-import SwiftUICharts
+//import SwiftUICharts
 import Charts
 
 struct FinalReportPreviewView: View {
@@ -28,10 +28,7 @@ struct FinalReportPreviewView: View {
     
     let remarks: [String] = ["Needs to improve", "Good", "Excellent"]
 
-//    func subjectiveQuestion(_ question: ScreeningSubjectiveQuestion) -> some View {
-//        Text("\(question.title): \(Int(question.answer))")
-//    }
-//
+//MARK: Main Body
     var body: some View {
         
         let configureGraph = ConfigureReportView()
@@ -47,34 +44,23 @@ struct FinalReportPreviewView: View {
                         
                         subjectiveAnalysis
                         
-                        //subjectiveScoring
                     }
-                
-                    if sessionViewModel.weakestChartIsChecked{
-                        WeakestCategoriesView()
+                  
+                    if let _ = sessionViewModel.model {
+                        TotalScoreView().environmentObject(sessionViewModel)
                     }
+                  
                     
-                    
-                      //  QuestionsNotAnswered()
-                        //TotalScore()
-                    
-                        
-                      //  if sessionViewModel.totalScoreIsChecked{
-                            if let _ = sessionViewModel.model {
-                                TotalScoreView().environmentObject(sessionViewModel)
-                            }
-                      //  }
-                    
-                    HStack{
+                    HStack {
                         
                         if sessionViewModel.unansweredQuestionsIsChecked{
                             configureGraph.unansweredQuestions
                                 .padding(.leading, 30)
                                 .padding(.trailing, 30)
                         }
-                            
+                        
                         if sessionViewModel.strengthIsChecked{
-                                configureGraph.strength
+                            configureGraph.strength
                         }
                         
                     }
@@ -93,14 +79,18 @@ struct FinalReportPreviewView: View {
                                     attentionAndEmotion
                                 case "Risk Summary" where configureOrderViewModel.riskSummaryIsChecked:
                                     riskSummary
-                                case "Summary of Conclusion" where configureOrderViewModel.SummaryOfConclusionIsChecked:
+                                case "Summary of Conclusions" where configureOrderViewModel.SummaryOfConclusionIsChecked:
                                     summaryOfConclusions
                                 case "Further Testing and Recommendation" where configureOrderViewModel.furtherTestingIsChecked:
                                     furtherTasksAndRecommendations
                                 case "Technology Details" where configureOrderViewModel.technologyDetailsIsChecked:
                                     technologyDetails
-                                case "Weakest Categories" where sessionViewModel.weakestChartIsChecked:
+                                case "Weakest Category" where configureOrderViewModel.weakestChartIsChecked:
                                     WeakestCategoriesView()
+                                case "Observations & Impressions" where configureOrderViewModel.ObservationsIsChecked:
+                                    observationImpressionComments
+                                case "Additional Comments" where configureOrderViewModel.additionalComments:
+                                    additionalComments
 //                                case "Test Scores" where configureOrderViewModel.totalScoreIsChecked:
 //                                    resultDetailsView.score
                                 default:
@@ -109,40 +99,6 @@ struct FinalReportPreviewView: View {
                         }.onAppear {
                             print(configureOrderViewModel.attentionIsChecked)
                         }
-                
-                    VStack(alignment: .leading) {
-               //         additionalComments
-                        
-                        //      observationImpressionComments
-                        
-                   //     attentionAndEmotion
-                        
-                      //  riskSummary
-                        
-                      //  summaryOfConclusions
-                        
-                      //  furtherTasksAndRecommendations
-                        
-                   //     technologyDetails
-                        
-                    }
-//
-//                    if sessionViewModel.weakestChartIsChecked{
-//                        WeakestCategoriesView()
-//                    }
-//
-//                    HStack{
-//
-//                        if sessionViewModel.unansweredQuestionsIsChecked{
-//                            resultDetailsView.unansweredQuestions
-//                                .padding(.leading, 30)
-//                                .padding(.trailing, 30)
-//                        }
-//
-//                        if sessionViewModel.strengthIsChecked {
-//                            resultDetailsView.strength
-//
-
                 }
                 generateButton
                 }.padding()
@@ -150,6 +106,7 @@ struct FinalReportPreviewView: View {
         }
     }
 
+//MARK: Final Report Header
 extension FinalReportPreviewView {
     var finalReportHeader: some View {
         VStack {
@@ -251,6 +208,7 @@ extension FinalReportPreviewView {
     }
 }
 
+//MARK: Specialists
 extension FinalReportPreviewView {
     var specialists: some View {
         VStack(alignment: .leading) {
@@ -320,14 +278,16 @@ extension FinalReportPreviewView {
     }
 }
 
+//MARK: Subjective Analysis
 extension FinalReportPreviewView {
     var subjectiveAnalysis: some View {
-        return Text("A \(sessionViewModel.selectedMood.lowercased()) \(sessionViewModel.profile.firstName) in a \(sessionViewModel.selectedShirtColor.lowercased()) shirt was screened for gross and fine motor skills. He scored 61/90 indicating that 67% of the questions were answered correctly. Fine motor skills tasks were included in this screening."
+        return Text("A \(sessionViewModel.selectedMood == "Select Mood" ? "" : sessionViewModel.selectedMood.lowercased()) \(sessionViewModel.profile.firstName) in a \(sessionViewModel.selectedShirtColor == "Select Shirt Color" ? "" : sessionViewModel.selectedShirtColor.lowercased()) shirt was screened for gross and fine motor skills. He scored 61/90 indicating that 67% of the questions were answered correctly. Fine motor skills tasks were included in this screening."
         )
         .font(.custom("InriaSans-Regular", size: 28))
     }
 }
 
+//MARK: Subjective Scoring
 extension FinalReportPreviewView {
     var subjectiveScoring: some View {
         VStack(alignment: .leading) {
@@ -363,8 +323,8 @@ extension FinalReportPreviewView {
                         Circle()
                             .fill(Color(red: 248/250, green: 214/250, blue: 99/250, opacity: 1.0))
                             .frame(width: 110)
-                        if sessionViewModel.report != nil {
-                            Text("\(Int(sessionViewModel.report.subjectiveAssessment.performance1.answer))/10")
+                        if let report = sessionViewModel.report {
+                            Text("\(Int(report.subjectiveAssessment.performance1.answer))/10")
                                 .font(.custom("InriaSans-Bold", size: 28))
                         }
                     }
@@ -385,8 +345,8 @@ extension FinalReportPreviewView {
                         Circle()
                             .fill(Color(red: 232/250, green: 130/250, blue: 127/250, opacity: 1.0))
                             .frame(width: 110)
-                        if sessionViewModel.report != nil {
-                            Text("\(Int(sessionViewModel.report.subjectiveAssessment.performance2.answer))/10")
+                        if let report = sessionViewModel.report {
+                            Text("\(Int(report.subjectiveAssessment.performance2.answer))/10")
                                 .font(.custom("InriaSans-Bold", size: 28))
                         }
                     }
@@ -406,8 +366,8 @@ extension FinalReportPreviewView {
                         Circle()
                             .fill(Color(red: 191/250, green: 225/250, blue: 167/250, opacity: 1.0))
                             .frame(width: 110)
-                        if sessionViewModel.report != nil {
-                            Text("\(Int(sessionViewModel.report.subjectiveAssessment.performance3.answer))/10")
+                        if let report = sessionViewModel.report {
+                            Text("\(Int(report.subjectiveAssessment.performance3.answer))/10")
                                 .font(.custom("InriaSans-Bold", size: 28))
                         }
                     }
@@ -418,6 +378,7 @@ extension FinalReportPreviewView {
     }
 }
 
+//MARK: Bar Chart
 extension FinalReportPreviewView{
     var barChart: some View {
         ZStack {
@@ -447,11 +408,12 @@ extension FinalReportPreviewView{
     }
 }
 
+//MARK: Pie Chart
 extension FinalReportPreviewView {
     var pieChart: some View {
         Group {
             ZStack {
-                    RoundedRectangle(cornerRadius: 24)
+                    RoundedRectangle(cornerRadius: 10)
                         .fill(Color.white)
                         .frame(maxWidth: 700, minHeight: 400)
                     VStack {
@@ -470,10 +432,11 @@ extension FinalReportPreviewView {
     }
 }
 
+//MARK: Scatter Chart
 extension FinalReportPreviewView{
     var scatterChart: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: 24)
+            RoundedRectangle(cornerRadius: 10)
                 .fill(Color.white)
                 .frame(maxWidth: 700, minHeight: 400)
             VStack {
@@ -496,7 +459,7 @@ extension FinalReportPreviewView{
     }
 }
 
-
+//MARK: Additional Comments
 extension FinalReportPreviewView {
     var additionalComments: some View {
         VStack(alignment: .leading) {
@@ -512,7 +475,7 @@ extension FinalReportPreviewView {
     }
 }
 
-
+//MARK: observations & Impressions
 extension FinalReportPreviewView {
     var observationImpressionComments: some View {
         VStack(alignment: .leading) {
@@ -533,6 +496,7 @@ extension FinalReportPreviewView {
 }
 
 
+//MARK: Attention & Emotion
 extension FinalReportPreviewView {
     var  attentionAndEmotion: some View {
         VStack(alignment: .leading) {
@@ -552,6 +516,7 @@ extension FinalReportPreviewView {
     }
 }
 
+//MARK: Risk Summary
 extension FinalReportPreviewView {
     var riskSummary: some View {
         VStack(alignment: .leading) {
@@ -571,6 +536,7 @@ extension FinalReportPreviewView {
     }
 }
 
+//MARK: Summary of Conclusions
 extension FinalReportPreviewView{
     var summaryOfConclusions: some View {
         VStack(alignment: .leading) {
@@ -590,7 +556,7 @@ extension FinalReportPreviewView{
     }
 }
 
-
+//MARK: Further Tasks
 extension FinalReportPreviewView {
     var furtherTasksAndRecommendations: some View {
         VStack(alignment: .leading) {
@@ -610,7 +576,7 @@ extension FinalReportPreviewView {
     }
 }
 
-
+//MARK: Technology Details
 extension FinalReportPreviewView {
     var technologyDetails: some View {
         VStack(alignment: .leading) {
@@ -630,7 +596,7 @@ extension FinalReportPreviewView {
     }
 }
 
-
+//MARK: Generate Button
 extension FinalReportPreviewView {
     var generateButton: some View {
         NavigationLink(destination: FinalReportView()) {
@@ -638,14 +604,16 @@ extension FinalReportPreviewView {
                 .font(.custom("InriaSans-Regular", size: 36))
                 .foregroundColor(.white)
                 .frame(width: 150, height: 40)
-                .background(Color.gray).cornerRadius(5)
+                .padding(10)
+                .background(Color.gray).cornerRadius(10)
+               
         }.padding()
     }
 }
 
 
 
-
+//MARK: Preview
 #Preview {
     FinalReportPreviewView()
         .environmentObject(SessionViewModel())
