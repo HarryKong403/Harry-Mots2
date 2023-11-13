@@ -64,7 +64,7 @@ struct ScreeningSubjectiveAssessment {
 }
 
 struct ScreeningModel: Codable {
-    var questions: [ScreeningQuestionDescriptor]
+    var questions: [ScreeningQuestionDescriptor] = []
 }
 
 struct PreviousTests {
