@@ -20,7 +20,9 @@ import CoreData
      .padding()
  */
 
- //Custom color
+
+//Custom color
+ 
  extension Color {
      static let forestGreen = Color(red: 34/255, green: 139/255, blue: 34/255)
      static let lightGray = Color(red: 152/255, green: 152/255, blue: 152/255)
@@ -31,7 +33,9 @@ import CoreData
          endPoint: .bottomTrailing
      )
  }
+ 
 
+//checkbox usage
 
 struct RangeSlider: View {
     @Binding var lowerOutliers: Double
@@ -77,6 +81,28 @@ struct RangeSliderNoText: View {
 }
 
 
+struct RangeSliderPercentage: View {
+    @Binding var lowerOutliers: Double
+    @Binding var upperOutliers: Double
+    @Binding var flippedUpperOutliers: Double //set to maxOutliers
+    var range: ClosedRange<Double>
+
+
+    var body: some View {
+        HStack {
+            Text("\(Int(lowerOutliers))%")
+            Slider(value: $lowerOutliers, in: range, step: 1)
+            Slider(value: $flippedUpperOutliers, in: range, step: 5)
+                .onChange(of: flippedUpperOutliers){ newVal in
+                    upperOutliers = range.upperBound - flippedUpperOutliers
+                }
+               
+            Text("\(Int(100 - upperOutliers))%")
+        }
+    }
+}
+
+
 //struct fetchView: View {
 //    @Environment(\.managedObjectContext) private var viewContext
 //
@@ -107,7 +133,6 @@ struct RangeSliderNoText: View {
 //            }
 //    }
 //}
-
 
 struct ConfigureReportView: View {
 
@@ -183,10 +208,13 @@ struct ConfigureReportView: View {
     
     //Each graph should have its own data set, so the user can change the subset of one graph without affecting another
     @State private var barData: [ChartAndGraphModel]
+    @State private var barDataCompare: [ChartAndGraphModel] = []
+
     @State private var scatterData: [ChartAndGraphModel]
     @State private var pieData: [ChartAndGraphModel]
     @State private var radarData: [ChartAndGraphModel]
     @State private var outlierMax: Double
+    @State private var outlierMaxPercentage: Double
     
     /* Bar outlier settings
      There are three (3) variables for the outliers.
@@ -200,6 +228,10 @@ struct ConfigureReportView: View {
     @State private var barOutliersHigh: Double
     @State private var barOutliersLow: Double
     
+    @State private var barOutliersHighFlippedPercentage: Double
+    @State private var barOutliersHighPercentage: Double
+    @State private var barOutliersLowPercentage: Double
+    
     @State private var scatterOutliersHighFlipped: Double
     @State private var scatterOutliersHigh: Double
     @State private var scatterOutliersLow: Double
@@ -211,12 +243,15 @@ struct ConfigureReportView: View {
     @State private var selectedSession: Session?
     
     @State private var savedSession: Bool = false
-
- //   let diagramTypes = ["Total Score", "Top Category Skipped", "Areas of Strength", "Bar Chart", "Scatter Plot", "Pie Chart", "Radar Chart", "Average/Mean", "Median", "Standard Deviation & Variance", "Weakest Categories"]
+    
+    @State private var showAlert: Bool = false
+    
+    @State private var showOutlierHigh: Bool = false
+    @State private var showOutlierLow: Bool = false
+    
     
     @State private var sessions: [Session] = []
     //@FetchRequest(sortDescriptors: [NSSortDescriptor(keyPath: \Session.session_date, ascending: true)], animation: .default) var sessions: FetchedResults<Session>
-
 
     
     init(){
@@ -224,13 +259,13 @@ struct ConfigureReportView: View {
         
         //Set chartData to current session as default session
         self.currentSession = [
-            .init(category: "Reflexes", categoryPercentage: 50, color: .blue ),
-            .init(category: "Stationary", categoryPercentage: 51, color: .green ),
-            .init(category: "Locomotion", categoryPercentage: 77, color: .orange ),
-            .init(category: "Movement", categoryPercentage: 52, color: .purple),
-            .init(category: "Grasping", categoryPercentage: 60, color: .red),
-            .init(category: "Visual Motor Integration", categoryPercentage: 50,color: .teal),
-            .init(category: "Object Manipulation", categoryPercentage: 47, color: .yellow)
+            .init(category: "Reflexes", categoryPercentage: 52, color: .blue ),
+            .init(category: "Stationary", categoryPercentage: 56, color: .green ),
+            .init(category: "Locomotion", categoryPercentage: 78, color: .orange ),
+            .init(category: "Movement", categoryPercentage: 43, color: .purple),
+            .init(category: "Grasping", categoryPercentage: 62, color: .red),
+            .init(category: "Visual Motor Integration", categoryPercentage: 52,color: .teal),
+            .init(category: "Object Manipulation", categoryPercentage: 43, color: .yellow)
         ]
         
         let dateFormatter = DateFormatter()
@@ -244,9 +279,16 @@ struct ConfigureReportView: View {
         self.outlierMax = Double(Int(currentSession.count / 2))
         
         self.barData = currentSession
+        self.barDataCompare = currentSession
         self.barOutliersHighFlipped = Double(Int(currentSession.count / 2))
         self.barOutliersHigh = 0.0
         self.barOutliersLow = 0.0
+        self.outlierMaxPercentage = Double(50)
+
+        self.barOutliersHighFlippedPercentage = Double(50)
+        self.barOutliersLowPercentage = 0.0
+        self.barOutliersHighPercentage = 0.0
+        
         self.meanValBar = 100
         self.medianValBar = 100
         self.deviationValBar = (100,1000)
@@ -292,12 +334,22 @@ struct ConfigureReportView: View {
         self.barData = []
         for data in chartData {
             //Remove both upper and lower outliers using the sortedChartData
-            if(data.categoryPercentage >= sortedChartData[Int(barOutliersLow)].categoryPercentage &&
-               data.categoryPercentage <= sortedChartData[sortedChartData.count - 1 - Int(barOutliersHigh)].categoryPercentage){
+            if(data.categoryPercentage >= Int(barOutliersLowPercentage) && data.categoryPercentage <= Int(100 - barOutliersHighPercentage)) {
                 barData.append(data)
             }
             
         }
+        
+        self.barDataCompare = []
+        let barDataCompareSorted: [ChartAndGraphModel] = []
+        
+
+        for data in lastSession {
+            
+            barDataCompare.append(data)
+            
+        }
+        
         
         self.meanValBar = Int(calculateMean(session: barData))
         self.medianValBar = Int(calculateMedian(session: barData))
@@ -383,7 +435,6 @@ struct ConfigureReportView: View {
     func loadSelectedSession(){
         
         print("load lastSession")
-        //print("ReflexScore: \(selectedSession!.reflexScore)")
         
         var newLastSession: [ChartAndGraphModel] = [
             .init(category: "Reflexes", categoryPercentage: Int(selectedSession?.reflexScore ?? 0), color: .blue ),
@@ -395,6 +446,7 @@ struct ConfigureReportView: View {
             .init(category: "Object Manipulation", categoryPercentage: Int(selectedSession?.largeObjectManipulationScore ?? 0), color: .yellow)
         ]
         
+        
         //lastSession[0] = ChartAndGraphModel(category: "Reflexes", categoryPercentage: Int(selectedSession!.reflexScore), color: .blue )
         
         self.lastSession = newLastSession
@@ -402,6 +454,7 @@ struct ConfigureReportView: View {
     }
 
     @State var showPickSession = false
+    @State private var timer: Timer? = nil
 
     var body: some View {
 
@@ -422,10 +475,17 @@ struct ConfigureReportView: View {
                             
                             if index == 0 {
                                 if(selectedSession != nil) {
-                                    Text("Session on \(selectedSession!.session_date!, style: .date)")
-                                        .tag(index)
+                                    
+                                    if(selectedSession != nil && selectedSession?.session_date != nil){
+                                        Text("Session on \(selectedSession!.session_date!, style: .date)")
+                                            .tag(index)
+                                    } else {
+                                        Text("Select a session")
+                                            .tag(index)
+                                    }
+                                    
                                 } else {
-                                    Text("No previous sessions")
+                                    Text("Session on \(dateText)")
                                         .tag(index)
                                 }
                             } else if index == 1{
@@ -442,47 +502,51 @@ struct ConfigureReportView: View {
                         updateCharts()
                     }
                     .onChange(of: toggleSession){ newValue in
+                        if(toggleSession == 0){
+                            $sessionViewModel.strengthIsChecked.wrappedValue = false
+                        }
                         updateCharts()
                     }
                     
-                    Button(savedSession ? "Saved" : "Save Session"){
+                    Button(savedSession ? "Session Saved" : "Save Session"){
                         print("Save session")
                         
                         print("Save a session")
-                        let newSession = Session(context:viewContext)
-                        //Find account from login
-                        newSession.account_ID = UUID()
-            
-                        //Find child_profile from view model
-                        newSession.child_profile_ID = UUID()
-            
-                        //Create new session ID
-                        newSession.session_ID = UUID()
-            
-                        newSession.visualMotorIntegrationScore = Int32(self.currentSession.first { $0.category == "Reflexes"}?.categoryPercentage ?? 0)
-                        newSession.stationaryScore = Int32(self.currentSession.first { $0.category == "Stationary"}?.categoryPercentage ?? 0)
-                        newSession.movementScore = Int32(self.currentSession.first { $0.category == "Movement"}?.categoryPercentage ?? 0)
-                        newSession.reflexScore = Int32(self.currentSession.first { $0.category == "Reflexes"}?.categoryPercentage ?? 0)
-                        newSession.locomotionScore = Int32(self.currentSession.first { $0.category == "Locomotion"}?.categoryPercentage ?? 0)
-                        newSession.largeObjectManipulationScore = Int32(self.currentSession.first { $0.category == "Object Manipulation"}?.categoryPercentage ?? 0)
-                        newSession.graspingScore = Int32(self.currentSession.first { $0.category == "Grasping"}?.categoryPercentage ?? 0)
-                        newSession.session_date = Date.now
-            
-                        newSession.barChartIsChecked = true
-                        newSession.scatterChartIsChecked = true
-                        newSession.pieChartIsChecked = true
-                        newSession.radarChartIsChecked = true
-            
-                        do {
-                            try viewContext.save()
-                            self.savedSession = true
-                        } catch {
-                            let err = error as NSError
-                            self.savedSession = false
-                            print("Unresolved error, could not save: \(err)")
-                            //fatalError("Unresolved error \(err)")
-                        }
+                        if(savedSession == false) {
+                            let newSession = Session(context:viewContext)
+                            //Find account from login
+                            newSession.account_ID = UUID()
                             
+                            //Find child_profile from view model
+                            newSession.child_profile_ID = UUID()
+                            
+                            //Create new session ID
+                            newSession.session_ID = UUID()
+                            
+                            newSession.visualMotorIntegrationScore = Int32(self.currentSession.first { $0.category == "Reflexes"}?.categoryPercentage ?? 0)
+                            newSession.stationaryScore = Int32(self.currentSession.first { $0.category == "Stationary"}?.categoryPercentage ?? 0)
+                            newSession.movementScore = Int32(self.currentSession.first { $0.category == "Movement"}?.categoryPercentage ?? 0)
+                            newSession.reflexScore = Int32(self.currentSession.first { $0.category == "Reflexes"}?.categoryPercentage ?? 0)
+                            newSession.locomotionScore = Int32(self.currentSession.first { $0.category == "Locomotion"}?.categoryPercentage ?? 0)
+                            newSession.largeObjectManipulationScore = Int32(self.currentSession.first { $0.category == "Object Manipulation"}?.categoryPercentage ?? 0)
+                            newSession.graspingScore = Int32(self.currentSession.first { $0.category == "Grasping"}?.categoryPercentage ?? 0)
+                            newSession.session_date = Date.now
+                            
+                            newSession.barChartIsChecked = true
+                            newSession.scatterChartIsChecked = true
+                            newSession.pieChartIsChecked = true
+                            newSession.radarChartIsChecked = true
+                            
+                            do {
+                                try viewContext.save()
+                                self.savedSession = true
+                            } catch {
+                                let err = error as NSError
+                                self.savedSession = false
+                                print("Unresolved error, could not save: \(err)")
+                                //fatalError("Unresolved error \(err)")
+                            }
+                        }
                     }
                     
                     patientProfile
@@ -515,28 +579,31 @@ struct ConfigureReportView: View {
             //Overlay layer
             //to do: device rotation
             if(showPickSession){
-
-                pickSession(selectedDateIndex: $selectedDateIndex, showPickSession: $showPickSession, size: CGSize(width: 300, height: 500), sessionDates: sessionDates, selectedSession: $selectedSession)
-                    .onChange(of: selectedSession){ newVal in
-                        print("Update lastSession")
-                        print("ReflexScore: \(selectedSession!.reflexScore)")
-                        
-                        var newLastSession: [ChartAndGraphModel] = [
-                            .init(category: "Reflexes", categoryPercentage: Int(selectedSession!.reflexScore), color: .blue ),
-                            .init(category: "Stationary", categoryPercentage: Int(selectedSession!.stationaryScore), color: .green ),
-                            .init(category: "Locomotion", categoryPercentage: Int(selectedSession!.locomotionScore), color: .orange ),
-                            .init(category: "Movement", categoryPercentage: Int(selectedSession!.movementScore), color: .purple),
-                            .init(category: "Grasping", categoryPercentage: Int(selectedSession!.graspingScore), color: .red),
-                            .init(category: "Visual Motor Integration", categoryPercentage: Int(selectedSession!.visualMotorIntegrationScore),color: .teal),
-                            .init(category: "Object Manipulation", categoryPercentage: Int(selectedSession!.largeObjectManipulationScore), color: .yellow)
-                        ]
-                        
-                        //lastSession[0] = ChartAndGraphModel(category: "Reflexes", categoryPercentage: Int(selectedSession!.reflexScore), color: .blue )
-                        
-                        self.lastSession = newLastSession
-                        updateCharts()
-                    }
+                ZStack{
+                    pickSession(selectedDateIndex: $selectedDateIndex, showPickSession: $showPickSession, size: CGSize(width: 300, height: 500), showAlert: $showAlert, sessionDates: sessionDates, selectedSession: $selectedSession, toggleSession: $toggleSession)
+                        .onChange(of: selectedSession){ newVal in
+                            print("Update lastSession")
+                            print("ReflexScore: \(selectedSession!.reflexScore)")
+                            
+                            var newLastSession: [ChartAndGraphModel] = [
+                                .init(category: "Reflexes", categoryPercentage: Int(selectedSession!.reflexScore), color: .blue ),
+                                .init(category: "Stationary", categoryPercentage: Int(selectedSession!.stationaryScore), color: .green ),
+                                .init(category: "Locomotion", categoryPercentage: Int(selectedSession!.locomotionScore), color: .orange ),
+                                .init(category: "Movement", categoryPercentage: Int(selectedSession!.movementScore), color: .purple),
+                                .init(category: "Grasping", categoryPercentage: Int(selectedSession!.graspingScore), color: .red),
+                                .init(category: "Visual Motor Integration", categoryPercentage: Int(selectedSession!.visualMotorIntegrationScore),color: .teal),
+                                .init(category: "Object Manipulation", categoryPercentage: Int(selectedSession!.largeObjectManipulationScore), color: .yellow)
+                            ]
+                            
+                            //lastSession[0] = ChartAndGraphModel(category: "Reflexes", categoryPercentage: Int(selectedSession!.reflexScore), color: .blue )
+                            
+                            self.lastSession = newLastSession
+                            updateCharts()
+                        }
+                    
+                }
             }
+
             
             
         }.onAppear(){
@@ -588,43 +655,130 @@ struct pickSession: View {
         return formatter
     }
     
+    
+    @Binding var showAlert:Bool
+    
     let sessionDates: [Date]
+    @State var deleteSession: Session?
     
     @Binding var selectedSession: Session?
+    @Binding var toggleSession: Int
 
+
+    
     var body: some View {
         ZStack {
-            blurView(style: .regular)
+            blurView(style: .prominent)
                 .frame(width: size.width, height: size.height)
             
-            //UIBlurEffect()
             VStack{
-                Text("Saved Sessions")
-                    .font(.system(size: 15.0))
-                    .padding()
-                ScrollView{
-                    VStack{
-                        ForEach(sessions, id: \.self) { session in
-                            Text("Nueroleap Engineer's session with child_zero on \(session.session_date ?? Date.now, style: .date)")
-                            //Text("Nueroleap Engineer's session on ")
-
-                                .font(.system(size: 15.0))
+                
+                //ScrollView{
+                HStack {
+                    HStack{
+                        Button(action: {
+                            showPickSession = false
+                        }) {
+                            Text("Close")
                                 .padding()
-                                .onTapGesture {
-                                    print("Selected : \(session)")
-                                    self.selectedSession = session
-                                }
-                                .backgroundStyle(Color.clear)
-                            Divider()
-                            
-                            
                         }
-                        Spacer()
-                        Spacer()
                     }
+                    Text("Saved Sessions")
+                        .font(.system(size: 15.0))
+                        .padding()
+                    Spacer()
                 }
+                List {
+                    ForEach(sessions, id: \.self) { session in
+                        Text("Nueroleap Engineer's session with child_zero on \(session.session_date ?? Date.now, style: .date)")
+                            .font(.system(size: 15.0))
+                            .padding()
+                            .onTapGesture(){
+                                selectedSession = session
+                                toggleSession = 0
+                            }
+                            .swipeActions() {
+                                Button() {
+                                    deleteSession = session
+                                    self.showAlert = true
+                                } label: {
+                                    Label("Delete", systemImage: "trash")
+                                        .backgroundStyle(.red)
+                                        .foregroundStyle(.red)
+                                }
+                            }
+
+                    }
+
+                }
+                .listStyle(InsetGroupedListStyle())
+
+//
+                    
+               // }
                                 
                 Spacer()
+            }
+            
+            if(showAlert) {
+                ZStack{
+                    blurView(style: .regular)
+                    VStack{
+                        Spacer()
+                        HStack{
+                            Spacer()
+                            Text("Are you sure you want to delete this session from the device?")
+                            Spacer()
+                        }
+                        Spacer()
+                        Divider()
+                        HStack{
+                            
+                            HStack{
+                                Spacer()
+                                Text("Cancel")
+                                Spacer()
+                            }
+                            .padding([.top], 5)
+                            .padding([.bottom], 10)
+
+                            .contentShape(Rectangle())
+                            .onTapGesture{
+                                //print("Don't delete")
+                                self.showAlert = false
+                            }
+
+                            Rectangle()
+                                .frame(width: 1, height: 25)
+                                .foregroundStyle(Color.gray)
+                            HStack{
+                                Spacer()
+                                Text("Delete")
+                                    .foregroundStyle(.red)
+                                Spacer()
+                            }
+                            .padding([.top], 5)
+                            .padding([.bottom], 10)
+                            .contentShape(Rectangle())
+                            .onTapGesture{
+                                print("Delete")
+                                
+                                viewContext.delete(deleteSession!)
+                                try! viewContext.save()
+                                
+                                self.showAlert = false
+                                
+                            }
+                        }
+                        //.padding(.bottom,10)
+
+                    }
+                }
+                .frame(width: size.width - 50, height: size.width / 2)
+                .clipShape(RoundedRectangle(cornerSize: CGSize(width: 15, height: 15)))
+                .shadow(radius: 1)
+
+                
             }
         }
         .cornerRadius(15)
@@ -662,28 +816,28 @@ struct pickSession: View {
 //
 //            //Find child_profile from view model
 //            newSession.child_profile_ID = UUID()
-//            
+//
 //            //Create new session ID
 //            newSession.session_ID = UUID()
 //
-//            newSession.visualMotorIntegrationScore = 50
-//            newSession.stationaryScore = 45
-//            newSession.movementScore = 62
+//            newSession.visualMotorIntegrationScore = 56
+//            newSession.stationaryScore = 55
+//            newSession.movementScore = 44
 //            newSession.reflexScore = 28
-//            newSession.locomotionScore = 48
-//            newSession.largeObjectManipulationScore = 38
-//            newSession.graspingScore = 30
-//            
+//            newSession.locomotionScore = 29
+//            newSession.largeObjectManipulationScore = 52
+//            newSession.graspingScore = 58
+//
 //            let calendar = Calendar.current
 //            var dateComponents = DateComponents()
 //            dateComponents.year = 2023
-//            dateComponents.month = 10
-//            dateComponents.day = 31
-//            
-//            
-//            
+//            dateComponents.month = 11
+//            dateComponents.day = 7
+//
+//
+//
 //            newSession.session_date = calendar.date(from: dateComponents)
-//            
+//
 //            newSession.barChartIsChecked = true
 //            newSession.scatterChartIsChecked = true
 //            newSession.pieChartIsChecked = false
@@ -695,7 +849,8 @@ struct pickSession: View {
 //                let err = error as NSError
 //                fatalError("Unresolved error \(err)")
 //            }
-//            
+//
+
 
         }
         //.border(.blue)
@@ -726,7 +881,7 @@ struct WeakestCategoriesView: View {
 
     var body: some View  {
         ZStack {
-            RoundedRectangle(cornerRadius: 10)
+            RoundedRectangle(cornerRadius: 24)
                 .fill(Color.white.opacity(0.6))
                 .frame(width: 717, height: 450)
             VStack {
@@ -779,8 +934,7 @@ struct WeakestCategoriesView: View {
                             .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
                             .foregroundStyle(Color.red)
                             .annotation(alignment: .trailing) {
-                                Text("Needs to improve")                                 
-                                    .font(.custom("InriaSans-Bold", size: 14))
+                                Text("Needs to improve")                                    .font(.custom("InriaSans-Bold", size: 14))
                             }
                         RuleMark(y: .value("Needs to improve", 50))
                             .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
@@ -910,7 +1064,36 @@ extension ConfigureReportView {
             if sessionViewModel.barChartIsChecked {
                 barChart
                     .frame(width: UIScreen.main.bounds.width * ( 2 / 3) )
+                    .onChange(of: barOutliersHighPercentage) { newVal in
+                        showOutlierHigh = true
+                        
+                        timer?.invalidate()
+                        timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: false){ timer in
+                            withAnimation(.easeOut){
+                                showOutlierHigh = false
+                                showOutlierLow = false
+
+                            }
+                        }
+                         
+                    }
+                    .onChange(of: barOutliersLowPercentage) { newVal in
+                        showOutlierLow = true
+                        
+                        timer?.invalidate()
+                        timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: false){ timer in
+                            withAnimation(.easeOut){
+                                showOutlierLow = false
+                                showOutlierHigh = false
+
+                            }
+                        }
+                         
+                    }
                     .onChange(of: [barOutliersLow, barOutliersHigh]){ newval in
+                        updateCharts()
+                    }
+                    .onChange(of: [barOutliersLowPercentage, barOutliersHighPercentage]){ newval in
                         updateCharts()
                     }
 
@@ -928,49 +1111,30 @@ extension ConfigureReportView {
                 }
             }
             
-            HStack {
-                if sessionViewModel.radarChartIsChecked{
-                    Spacer()
-                    VStack{
-                        RadarChartView(segments: self.chartData)
-                            .frame(width: UIScreen.main.bounds.width * ( 1 / 3) )
-                        RangeSlider(lowerOutliers: $pieOutliersLow, upperOutliers: $pieOutliersHigh, flippedUpperOutliers: $pieOutliersHighFlipped, range: 0.0...outlierMax)
-                            .frame(width: UIScreen.main.bounds.width * ( 1 / 3) )
-                    }
-                    
-
+            if sessionViewModel.pieChartIsChecked{
+                VStack{
+                    PieChartView(segments: self.chartData)
+                        .frame(width: UIScreen.main.bounds.width * ( 2 / 3), height: 400)
+                    RangeSlider(lowerOutliers: $pieOutliersLow, upperOutliers: $pieOutliersHigh, flippedUpperOutliers: $pieOutliersHighFlipped, range: 0.0...outlierMax)
+                        .frame(width: UIScreen.main.bounds.width * ( 2 / 3) )
+                }
+                // pie chart
+            }
+            
+            
+            if sessionViewModel.radarChartIsChecked{
+                VStack{
+                    RadarChartView(segments: self.chartData)
+                        .frame(width: UIScreen.main.bounds.width * ( 2 / 3) )
+                    RangeSlider(lowerOutliers: $pieOutliersLow, upperOutliers: $pieOutliersHigh, flippedUpperOutliers: $pieOutliersHighFlipped, range: 0.0...outlierMax)
+                        .frame(width: UIScreen.main.bounds.width * ( 2 / 3) )
                 }
                 
-                if sessionViewModel.pieChartIsChecked{
-                    Spacer()
-                    VStack{
-                        PieChartView(segments: self.chartData)
-                            .frame(width: UIScreen.main.bounds.width * ( 1 / 3) )
-                        RangeSlider(lowerOutliers: $pieOutliersLow, upperOutliers: $pieOutliersHigh, flippedUpperOutliers: $pieOutliersHighFlipped, range: 0.0...outlierMax)
-                            .frame(width: UIScreen.main.bounds.width * ( 1 / 3) )
-                    }                            
-                    .frame(width: UIScreen.main.bounds.width * ( 1 / 3) )
 
-                    Spacer()
-                    // pie chart
-                }
-            }                            
-            .frame(width: UIScreen.main.bounds.width * ( 2 / 3), height: 400)
+            }
 
-            
 
-            
-            if sessionViewModel.radarChartIsChecked {
-                // radar chart
-            }
-            
-            if sessionViewModel.weakestChartIsChecked {
-                WeakestCategoriesView()
-            }
-            
-            if sessionViewModel.topCategorySkippedIsChecked {
-                unansweredQuestions
-            }
+
             
         }
         
@@ -1004,7 +1168,7 @@ extension ConfigureReportView {
 extension ConfigureReportView {
     var diagrams: some View {
         HStack {
-            
+                      
             //Column 1
             VStack {
                 
@@ -1016,12 +1180,12 @@ extension ConfigureReportView {
                             $sessionViewModel.averageMeanIsChecked.wrappedValue.toggle()
                         }
                     Spacer()
-                    
+
                 }
                 .frame(width: UIScreen.main.bounds.width / 4)
-                
-                
-                
+
+
+
                 HStack{
                     CheckBoxViewModel(isChecked: $sessionViewModel.medianIsChecked)
                     Text("Median")
@@ -1030,12 +1194,12 @@ extension ConfigureReportView {
                             $sessionViewModel.medianIsChecked.wrappedValue.toggle()
                         }
                     Spacer()
-                    
-                    
+
+
                 }
                 .frame(width: UIScreen.main.bounds.width / 4)
-                
-                
+
+
                 HStack{
                     CheckBoxViewModel(isChecked: $sessionViewModel.stdDeviationIsChecked)
                     Text("Standard Deviation & Variance")
@@ -1044,11 +1208,11 @@ extension ConfigureReportView {
                             $sessionViewModel.stdDeviationIsChecked.wrappedValue.toggle()
                         }
                     Spacer()
-                    
-                    
+
+
                 }
                 .frame(width: UIScreen.main.bounds.width / 4)
-                
+
                 Spacer()
             }
             Spacer()
@@ -1065,7 +1229,7 @@ extension ConfigureReportView {
                     Spacer()
                 }
                 .frame(width: UIScreen.main.bounds.width / 4)
-                
+               
                 HStack{
                     CheckBoxViewModel(isChecked: $sessionViewModel.scatterChartIsChecked)
                     Text("Scatter Plot")
@@ -1076,7 +1240,7 @@ extension ConfigureReportView {
                     Spacer()
                 }
                 .frame(width: UIScreen.main.bounds.width / 4)
-                
+
                 
                 HStack{
                     CheckBoxViewModel(isChecked: $sessionViewModel.pieChartIsChecked)
@@ -1088,7 +1252,7 @@ extension ConfigureReportView {
                     Spacer()
                 }
                 .frame(width: UIScreen.main.bounds.width / 4)
-                
+
                 
                 HStack{
                     CheckBoxViewModel(isChecked: $sessionViewModel.radarChartIsChecked)
@@ -1100,13 +1264,10 @@ extension ConfigureReportView {
                     Spacer()
                 }
                 .frame(width: UIScreen.main.bounds.width / 4)
-                
+
                 Spacer()
                 
-                
             }
-            
-            
             
             Spacer()
             
@@ -1114,49 +1275,33 @@ extension ConfigureReportView {
             VStack {
                 HStack{
                     CheckBoxViewModel(isChecked: $sessionViewModel.strengthIsChecked)
-                    Text("Strength")
+                    Text("Compare Sessions")
                         .font(.custom("InriaSans-Regular", size: 22))
-                        .onTapGesture {
-                            $sessionViewModel.strengthIsChecked.wrappedValue.toggle()
+                        .onChange(of: sessionViewModel.strengthIsChecked){ newVal in
+                            if(toggleSession == 1){
+                                //allow the toggle
+                            } else {
+                                $sessionViewModel.strengthIsChecked.wrappedValue = false
+
+                            }
                         }
                     Spacer()
-                    
-                    
-                }
-                .frame(width: UIScreen.main.bounds.width / 4)
-                
-                HStack{
-                    CheckBoxViewModel(isChecked: $sessionViewModel.topCategorySkippedIsChecked)
-                    Text("Top Category Skipped")
-                        .font(.custom("InriaSans-Regular", size: 22))
-                        .onTapGesture {
-                            $sessionViewModel.topCategorySkippedIsChecked.wrappedValue.toggle()
-                        }
-                    Spacer()
-                    
-                    
-                }
-                .frame(width: UIScreen.main.bounds.width / 4)
-                
-                HStack{
-                    CheckBoxViewModel(isChecked: $sessionViewModel.weakestChartIsChecked)
-                    Text("Weakest Categories")
-                        .font(.custom("InriaSans-Regular", size: 22))
-                        .onTapGesture {
-                            $sessionViewModel.weakestChartIsChecked.wrappedValue.toggle()
-                        }
-                    Spacer()
-                    
-                    
+
+
                 }
                 .frame(width: UIScreen.main.bounds.width / 4)
                 
                 Spacer()
+
             }
+            
+
+
         }
+        
         .padding( 20)
         .background(Color.black.opacity(0.1))
-        .cornerRadius(10)
+        .cornerRadius(30)
         .padding()
     }
 }
@@ -1166,7 +1311,7 @@ extension ConfigureReportView{
     var barChart: some View {
         HStack {
             ZStack {
-                RoundedRectangle(cornerRadius: 10)
+                RoundedRectangle(cornerRadius: 24)
                     .fill(Color.black.opacity(0.08))
                     .frame(width: UIScreen.main.bounds.width - (UIScreen.main.bounds.width / 4), height: 700)
                 
@@ -1177,13 +1322,25 @@ extension ConfigureReportView{
 
                     Chart {
                         ForEach(barData) { data in
+                            
+                            let compareBar = barDataCompare.first(where: {$0.category == data.category})
+                            
+                            if(sessionViewModel.strengthIsChecked) {
+                                BarMark(
+                                    x: .value("Category", "\(compareBar!.category) - Compare"),
+                                    y: .value("Score", compareBar!.categoryPercentage)
+                                )
+                                .foregroundStyle(by: .value("Color", data.category))
 
+                            }
 
                             BarMark(
-                                x: .value("Score", data.category),
-                                y: .value("Category", data.categoryPercentage)
+                                x: .value("Category", data.category),
+                                y: .value("Score", data.categoryPercentage)
                             )
                             .foregroundStyle(by: .value("Color", data.category))
+                            
+ 
                         
                             if(sessionViewModel.averageMeanIsChecked){
                                 if(sessionViewModel.medianIsChecked) {
@@ -1276,6 +1433,25 @@ extension ConfigureReportView{
                                         .foregroundStyle(.gray)
                                         .annotation(position: .leading, alignment: .trailing){
                                             Text("Variance")
+                                                .font(.custom("InriaSans-Regular", size: 10))
+                                        }
+                                }
+                                
+                                if(showOutlierHigh == true){
+                                    RuleMark(y: .value("Outlier High", Int(100 - barOutliersHighPercentage)))
+                                        //.lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
+                                        .foregroundStyle(.red)
+                                        .annotation(position: .trailing, alignment: .trailing){
+                                            Text("Outlier")
+                                                .font(.custom("InriaSans-Regular", size: 10))
+                                        }
+                                }
+                                if(showOutlierLow == true){
+                                    RuleMark(y: .value("Outlier Low", Int(barOutliersLowPercentage)))
+                                        //.lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
+                                        .foregroundStyle(.red)
+                                        .annotation(position: .trailing, alignment: .trailing){
+                                            Text("Outlier")
                                                 .font(.custom("InriaSans-Regular", size: 10))
                                         }
                                 }
@@ -1377,7 +1553,8 @@ extension ConfigureReportView{
                                 Spacer()
                                 Spacer()
                             }
-                            RangeSliderNoText(lowerOutliers: $barOutliersLow, upperOutliers: $barOutliersHigh, flippedUpperOutliers: $barOutliersHighFlipped, range: 0.0...outlierMax)
+//                            RangeSliderNoText(lowerOutliers: $barOutliersLow, upperOutliers: $barOutliersHigh, flippedUpperOutliers: $barOutliersHighFlipped, range: 0.0...outlierMax)
+                            RangeSliderPercentage(lowerOutliers: $barOutliersLowPercentage, upperOutliers: $barOutliersHighPercentage, flippedUpperOutliers: $barOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
                             Spacer()
                         }
                     }
@@ -1430,12 +1607,12 @@ extension ConfigureReportView{
                 .padding(25)
                 .padding(.horizontal, 25)
                 .background(Color.accentColor)
-                .cornerRadius(10)
+                .cornerRadius(30)
         }
         .frame(width: UIScreen.main.bounds.width / 4)
         .padding()
         .background(Color.black.opacity(0.3))
-        .cornerRadius(10)
+        .cornerRadius(30)
     }
     
     var median: some View {
@@ -1452,12 +1629,12 @@ extension ConfigureReportView{
                 .padding(25)
                 .padding(.horizontal, 25)
                 .background(Color.accentColor)
-                .cornerRadius(10)
+                .cornerRadius(30)
         }
         .frame(width: UIScreen.main.bounds.width / 4)
         .padding()
         .background(Color.black.opacity(0.3))
-        .cornerRadius(10)
+        .cornerRadius(30)
     }
     var deviation: some View {
         VStack {
@@ -1490,7 +1667,7 @@ extension ConfigureReportView{
         .frame(width: UIScreen.main.bounds.width / 3)
         .padding()
         .background(Color.black.opacity(0.3))
-        .cornerRadius(10)
+        .cornerRadius(30)
     }
 
     
@@ -1750,7 +1927,7 @@ extension ConfigureReportView{
                     .bold()
                     .padding(25)
                     .background(Color("ui-commentBackground"))
-                    .cornerRadius(10)
+                    .cornerRadius(30)
                 
                 Text("Category Amount Skipped")
                     .font(.custom("InriaSans-Regular", size: 24))
@@ -1765,13 +1942,13 @@ extension ConfigureReportView{
                     .padding(25)
                     .padding(.horizontal, 30)
                     .background(Color.accentColor)
-                    .cornerRadius(10)
+                    .cornerRadius(30)
             }
 
         }
         .padding()
         .background(Color.black.opacity(0.3))
-        .cornerRadius(10)
+        .cornerRadius(30)
     }
 }
 extension ConfigureReportView{
@@ -1802,7 +1979,7 @@ extension ConfigureReportView{
         
                         Rectangle()
                             .fill(Color.black.opacity(0.1))
-                            .frame(width: 190, height: 90).cornerRadius(10)
+                            .frame(width: 190, height: 90).cornerRadius(30)
                             .overlay(
                                 Text("8/12")
                                     .font(.custom("InriaSans-Regular", size: 35))
@@ -1814,7 +1991,7 @@ extension ConfigureReportView{
                     .padding()
                     .padding(.bottom)
                     .background(Color.white.opacity(0.3))
-                    .cornerRadius(10)
+                    .cornerRadius(30)
         
                 }
             }
@@ -1844,6 +2021,7 @@ extension ConfigureReportView{
     
 }
 
+
 struct PieChartView: View {
     var segments: [ChartAndGraphModel]
     
@@ -1857,9 +2035,7 @@ struct PieChartView: View {
                     .foregroundStyle(by: .value("Category", data.category))
                     .cornerRadius(3)
                 
-            }                            
-            .frame(width: UIScreen.main.bounds.width * ( 1 / 3) )
-
+            }
         } else {
             ZStack{
                 Circle()
@@ -1875,42 +2051,75 @@ struct PieChartView: View {
 
 struct RadarChartView: View {
     var segments: [ChartAndGraphModel]
+    var size: CGSize = CGSize(width: 200, height: 200)
     
     var body: some View {
         
         if #available(iOS 17.0, *) {
+            ZStack{
+                
+                Rectangle()
+                    .frame(width: size.width, height: size.height)
+                    .foregroundStyle(Color.gray)
             
-        }
-        ZStack{
-            TriangleShape()
-                .foregroundStyle(.purple)
-            Text("Radar")
-                .foregroundStyle(.white)
+                TriangleShape(segments: segments, center: CGPointMake(size.width, size.height))
+                    .frame(width: size.width, height: size.height)
+                    .foregroundStyle(.purple)
+                
+                Text("Radar")
+                    .foregroundStyle(.white)
 
+            }
+        } else {
+            ZStack{
+                
+                Rectangle()
+                    .frame(width: size.width, height: size.height)
+                    .foregroundStyle(Color.gray)
+                
+                TriangleShape(segments: segments, center: CGPointMake(size.width, size.height))
+                    .frame(width: size.width, height: size.height)
+                    .foregroundStyle(.purple)
+                
+                Text("Radar")
+                    .foregroundStyle(.white)
+                
+            }
         }
     }
     
 }
 
 struct TriangleShape: Shape {
-    
-    var points: [CGPoint] = [CGPoint(x: 0, y: 200),CGPoint(x: 100, y: 280),CGPoint(x: 340, y: 250), CGPoint(x: 280, y: 200), CGPoint(x: 170, y: 100)]
-    
+    var segments: [ChartAndGraphModel]
+
+    var points: [CGPoint] {
+        
+        var findPoints:[CGPoint] = []
+        
+        var index: Int = 0
+        
+        for data in segments {
+            var currentPoint: CGPoint = CGPoint(x: index * 20, y:data.categoryPercentage)
+            
+            findPoints.append(currentPoint)
+        }
+        
+        return findPoints
+    }
+    var center: CGPoint
     func path(in rect: CGRect) -> Path {
         var path = Path()
         
         let point1 =  points[0]
         let point2 = points[1]
         let point3 = points[2]
-        let point4 = points[3]
-        let point5 = points[4]
 
         
         path.move(to: point1)
         path.addLine(to: point2)
         path.addLine(to: point3)
-        path.addLine(to: point4)
-        path.addLine(to: point5)
+
         path.addLine(to: point1)
 
         path.closeSubpath()
@@ -1919,6 +2128,23 @@ struct TriangleShape: Shape {
     }
 }
 
+
+//struct CheckBoxViewModel: View {
+//        @Binding var isChecked: Bool
+//
+//        var body: some View {
+//            Image(systemName: isChecked ? "checkmark.square.fill" : "square")
+//                .resizable()
+//                .scaledToFit()
+//                .foregroundColor(.gray)
+//                .frame(width: 22, height: 22, alignment: .leading)
+//                .background(.white)
+//                .onTapGesture {
+//                    self.isChecked.toggle()
+//                }
+//        }
+//    }
+ 
 
 //#Preview {
 //    ConfigureReportView()

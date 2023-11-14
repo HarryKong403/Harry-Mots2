@@ -81,7 +81,7 @@ class SessionViewModel: ObservableObject {
     
     
     @Published var totalScoreIsChecked = true
-    @Published var strengthIsChecked = true
+    @Published var strengthIsChecked = false
     @Published var unansweredQuestionsIsChecked = true
     @Published var barChartIsChecked = true
     @Published var scatterChartIsChecked = true
