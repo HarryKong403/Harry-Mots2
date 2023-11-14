@@ -22,7 +22,7 @@ class ConfigureOrderViewModel: ObservableObject {
         @Published var technologyDetailsIsChecked = true
         @Published var TestScoresIsChecked = true
         @Published var totalScoreIsChecked = true
-        @Published var strengthIsChecked = true
+        @Published var strengthIsChecked = false
         @Published var unansweredQuestionsIsChecked = true
         @Published var scatterPlotIsChecked = true
         @Published var allCategoriesIsChecked = true
