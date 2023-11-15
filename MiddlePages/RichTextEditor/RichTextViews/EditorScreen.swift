@@ -52,22 +52,38 @@ extension EditorScreen {
     
     var saveButton: some View {
         Button(action: {
-            if element == "additionalComments" {
+            switch element {
+            case "additionalComments":
                 sessionViewModel.additionalCommentsText = text
-            } else if element == "attentionEmotionSocial" {
+            case "attentionEmotionSocial":
                 sessionViewModel.attentionSocialEmotionalFunctioningText = text
-            } else if element == "riskSummary" {
+            case "riskSummary":
                 sessionViewModel.riskSummaryText = text
-            } else if element == "summaryOfConclusions" {
+            case "summaryOfConclusions":
                 sessionViewModel.summaryOfConclusionsText = text
-            } else if element == "furtherTasksAndRecommendations" {
+            case "furtherTasksAndRecommendations":
                 sessionViewModel.furtherTasksAndRecommendationsText = text
-            } else if element == "technologyDetails" {
+            case "technologyDetails":
                 sessionViewModel.technologyDetailsText = text
-            } else if element == "observationImpressionComments" {
+            case "observationImpressionComments":
                 sessionViewModel.observationImpressionText = text
+            case "largeObjectManipulationComments":
+                sessionViewModel.largeObjectManipulationText = text
+            case "stationaryComments":
+                sessionViewModel.stationaryText = text
+            case "locomotionComments":
+                sessionViewModel.locomotionText = text
+            case "movementComments":
+                sessionViewModel.movementText = text
+            case "graspingComments":
+                sessionViewModel.graspingText = text
+            case "visualMotorIntegrationComments":
+                sessionViewModel.visualMotorIntegrationText = text
+            case "reflexComments":
+                sessionViewModel.reflexText = text
+            default:
+                print("No match for textbox.")
             }
-            
         }) {
             Text("Save")
                 .font(.custom("InriaSans-Regular", size: 36))

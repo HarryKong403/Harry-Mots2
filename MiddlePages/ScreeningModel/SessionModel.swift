@@ -34,6 +34,7 @@ struct ScreeningQuestionDescriptor: Codable {
     let helpers: [String]
     
     let image: String //image id
+    let childViewImage: String
     let maxTime: TimeInterval
     let ageRange: String
 }
