@@ -23,8 +23,6 @@ class SessionViewModel: ObservableObject {
     
     let masterReports: Binding<[ScreeningReport]>?
     let showingScreening: Binding<Bool>?
-    
-    var observationImpressionCommentsTextIsSaved = false
 
     var riskSummaryIsOptedOut = false
     var riskSummaryTextIsSaved = false
@@ -41,6 +39,22 @@ class SessionViewModel: ObservableObject {
     var weakestCategoriesIsOptedOut = false
     
     @Published var observationImpressionCommentsIsOptedOut = false
+    @Published var observationImpressionCommentsTextIsSaved = false
+    @Published var largeObjectManipulationCommentsIsOptedOut = false
+    @Published var largeObjectManipulationCommentsTextIsSaved = false
+    @Published var stationaryCommentsIsOptedOut = false
+    @Published var stationaryCommentsTextIsSaved = false
+    @Published var locomotionCommentsIsOptedOut = false
+    @Published var locomotionCommentsTextIsSaved = false
+    @Published var movementCommentsIsOptedOut = false
+    @Published var movementCommentsTextIsSaved = false
+    @Published var graspingCommentsIsOptedOut = false
+    @Published var graspingCommentsTextIsSaved = false
+    @Published var visualMotorIntegrationCommentsIsOptedOut = false
+    @Published var visualMotorIntegrationCommentsTextIsSaved = false
+    @Published var reflexCommentsIsOptedOut = false
+    @Published var reflexCommentsTextIsSaved = false
+    
     @Published var attentionSocialEmotionalFunctioningIsOptedOut = false
     @Published var attentionSocialEmotionalFunctioningTextIsSaved = false
     
@@ -67,6 +81,13 @@ class SessionViewModel: ObservableObject {
     @Published var previousTestsHeader = ScreeningPreviousTestsHeader()
     
     @Published var observationImpressionText = NSAttributedString.empty
+    @Published var largeObjectManipulationText = NSAttributedString.empty
+    @Published var stationaryText = NSAttributedString.empty
+    @Published var locomotionText = NSAttributedString.empty
+    @Published var movementText = NSAttributedString.empty
+    @Published var graspingText = NSAttributedString.empty
+    @Published var visualMotorIntegrationText = NSAttributedString.empty
+    @Published var reflexText = NSAttributedString.empty
     
     @Published var additionalCommentsText = NSAttributedString.empty
     @Published var riskSummaryText = NSAttributedString.empty
@@ -112,6 +133,7 @@ class SessionViewModel: ObservableObject {
             procedure: "",
             helpers: [""],
             image: "",
+            childViewImage: "",
             maxTime: 0.0,
             ageRange: ""
         )
@@ -124,7 +146,7 @@ class SessionViewModel: ObservableObject {
                     return report.questionResults[self.questionIndex]
                 }
             }
-            return ScreeningQuestionReport(description: ScreeningQuestionDescriptor(id: "", question: "", category: "", subCategory: "", prompt: "", procedure: "", helpers: [], image: "", maxTime: 0.0, ageRange: ""), index: 0, time: 0.0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0, videoURL: nil, photo: nil)
+            return ScreeningQuestionReport(description: ScreeningQuestionDescriptor(id: "", question: "", category: "", subCategory: "", prompt: "", procedure: "", helpers: [], image: "", childViewImage: "", maxTime: 0.0, ageRange: ""), index: 0, time: 0.0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0, videoURL: nil, photo: nil)
         }
         
         set {

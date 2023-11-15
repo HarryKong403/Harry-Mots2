@@ -493,6 +493,97 @@ extension FinalReportPreviewView {
                     .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
                     .background(Color("ui-commentBackground")).cornerRadius(10)
             }
+            
+            if sessionViewModel.largeObjectManipulationCommentsIsOptedOut {
+                EmptyView()
+            } else {
+                Text("Large Object Manipulation Comments")
+                    .font(.custom("InriaSans-Bold", size: 26))
+                    .padding(.top, 20)
+                Text(AttributedString(sessionViewModel.largeObjectManipulationText))
+                    .font(.custom("InriaSans-Regular", size: 24))
+                    .padding()
+                    .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
+                    .background(Color("ui-commentBackground")).cornerRadius(10)
+            }
+            
+            if sessionViewModel.stationaryCommentsIsOptedOut {
+                EmptyView()
+            } else {
+                Text("Stationary Comments")
+                    .font(.custom("InriaSans-Bold", size: 26))
+                    .padding(.top, 20)
+                Text(AttributedString(sessionViewModel.stationaryText))
+                    .font(.custom("InriaSans-Regular", size: 24))
+                    .padding()
+                    .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
+                    .background(Color("ui-commentBackground")).cornerRadius(10)
+            }
+            
+            if sessionViewModel.locomotionCommentsIsOptedOut {
+                EmptyView()
+            } else {
+                Text("Locomotion Comments")
+                    .font(.custom("InriaSans-Bold", size: 26))
+                    .padding(.top, 20)
+                Text(AttributedString(sessionViewModel.locomotionText))
+                    .font(.custom("InriaSans-Regular", size: 24))
+                    .padding()
+                    .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
+                    .background(Color("ui-commentBackground")).cornerRadius(10)
+            }
+            
+            if sessionViewModel.movementCommentsIsOptedOut {
+                EmptyView()
+            } else {
+                Text("Movement Comments")
+                    .font(.custom("InriaSans-Bold", size: 26))
+                    .padding(.top, 20)
+                Text(AttributedString(sessionViewModel.movementText))
+                    .font(.custom("InriaSans-Regular", size: 24))
+                    .padding()
+                    .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
+                    .background(Color("ui-commentBackground")).cornerRadius(10)
+            }
+            
+            if sessionViewModel.graspingCommentsIsOptedOut {
+                EmptyView()
+            } else {
+                Text("Grasping Comments")
+                    .font(.custom("InriaSans-Bold", size: 26))
+                    .padding(.top, 20)
+                Text(AttributedString(sessionViewModel.graspingText))
+                    .font(.custom("InriaSans-Regular", size: 24))
+                    .padding()
+                    .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
+                    .background(Color("ui-commentBackground")).cornerRadius(10)
+            }
+            
+            if sessionViewModel.visualMotorIntegrationCommentsIsOptedOut {
+                EmptyView()
+            } else {
+                Text("Visual Motor Integration Comments")
+                    .font(.custom("InriaSans-Bold", size: 26))
+                    .padding(.top, 20)
+                Text(AttributedString(sessionViewModel.visualMotorIntegrationText))
+                    .font(.custom("InriaSans-Regular", size: 24))
+                    .padding()
+                    .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
+                    .background(Color("ui-commentBackground")).cornerRadius(10)
+            }
+            
+            if sessionViewModel.reflexCommentsIsOptedOut {
+                EmptyView()
+            } else {
+                Text("Reflex Comments")
+                    .font(.custom("InriaSans-Bold", size: 26))
+                    .padding(.top, 20)
+                Text(AttributedString(sessionViewModel.reflexText))
+                    .font(.custom("InriaSans-Regular", size: 24))
+                    .padding()
+                    .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
+                    .background(Color("ui-commentBackground")).cornerRadius(10)
+            }
         }
     }
 }
