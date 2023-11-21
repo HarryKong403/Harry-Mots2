@@ -42,7 +42,6 @@
 		9B27DEA42AA2AF52004E1E80 /* EthnicityListModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B27DEA32AA2AF52004E1E80 /* EthnicityListModel.swift */; };
 		9B27DEA62AA2B13B004E1E80 /* LanguageListModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B27DEA52AA2B13B004E1E80 /* LanguageListModel.swift */; };
 		9BCAD47C2A154A2E00BECBEF /* LocationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BCAD47B2A154A2E00BECBEF /* LocationViewModel.swift */; };
-		9BCAD4842A180A0B00BECBEF /* DataModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 9BCAD4822A180A0B00BECBEF /* DataModel.xcdatamodeld */; };
 		9BCAD4862A1C1CD500BECBEF /* DataController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BCAD4852A1C1CD500BECBEF /* DataController.swift */; };
 		9BD87A862A6F33D100F8501A /* RichTextKit in Frameworks */ = {isa = PBXBuildFile; productRef = 9BD87A852A6F33D100F8501A /* RichTextKit */; };
 		9BD87A8C2A6F388D00F8501A /* EditorScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BD87A8B2A6F388D00F8501A /* EditorScreen.swift */; };
@@ -76,6 +75,7 @@
 		E06924902A5DD8D000E4C968 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E069248F2A5DD8D000E4C968 /* ProfileView.swift */; };
 		E06924922A5E023E00E4C968 /* FinalProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E06924912A5E023E00E4C968 /* FinalProfileView.swift */; };
 		E08F55F62A6C752D00F128B4 /* backgroundGradient.swift in Sources */ = {isa = PBXBuildFile; fileRef = E08F55F52A6C752D00F128B4 /* backgroundGradient.swift */; };
+		F1C0E8562B0C4EDE0022B0A7 /* DataModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = F1C0E8542B0C4EDE0022B0A7 /* DataModel.xcdatamodeld */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -115,7 +115,6 @@
 		9B27DEA32AA2AF52004E1E80 /* EthnicityListModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EthnicityListModel.swift; sourceTree = "<group>"; };
 		9B27DEA52AA2B13B004E1E80 /* LanguageListModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageListModel.swift; sourceTree = "<group>"; };
 		9BCAD47B2A154A2E00BECBEF /* LocationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationViewModel.swift; sourceTree = "<group>"; };
-		9BCAD4832A180A0B00BECBEF /* DataModel.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = DataModel.xcdatamodel; sourceTree = "<group>"; };
 		9BCAD4852A1C1CD500BECBEF /* DataController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataController.swift; sourceTree = "<group>"; };
 		9BD87A8B2A6F388D00F8501A /* EditorScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorScreen.swift; sourceTree = "<group>"; };
 		9BD87A8D2A6F389B00F8501A /* ImagePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePickerView.swift; sourceTree = "<group>"; };
@@ -148,6 +147,7 @@
 		E069248F2A5DD8D000E4C968 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		E06924912A5E023E00E4C968 /* FinalProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinalProfileView.swift; sourceTree = "<group>"; };
 		E08F55F52A6C752D00F128B4 /* backgroundGradient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = backgroundGradient.swift; sourceTree = "<group>"; };
+		F1C0E8552B0C4EDE0022B0A7 /* DataModel.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = DataModel.xcdatamodel; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -276,7 +276,7 @@
 		9BCAD4812A1809E800BECBEF /* CoreDataModel */ = {
 			isa = PBXGroup;
 			children = (
-				9BCAD4822A180A0B00BECBEF /* DataModel.xcdatamodeld */,
+				F1C0E8542B0C4EDE0022B0A7 /* DataModel.xcdatamodeld */,
 				9BCAD4852A1C1CD500BECBEF /* DataController.swift */,
 			);
 			path = CoreDataModel;
@@ -471,7 +471,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9BCAD4842A180A0B00BECBEF /* DataModel.xcdatamodeld in Sources */,
 				10E6C1D028C8405D00BD46FB /* InformationView.swift in Sources */,
 				984E18BE2A9861E300EB1159 /* ConfigureOrderView.swift in Sources */,
 				10E6C1D128C8405D00BD46FB /* AboutNeuroLeapView.swift in Sources */,
@@ -496,6 +495,7 @@
 				B47243F72957D4760074379F /* SettingsView.swift in Sources */,
 				B47243F52957D2A20074379F /* VaccinationSubview.swift in Sources */,
 				61E995E22A4773E9006F2CBD /* BasicInfoView.swift in Sources */,
+				F1C0E8562B0C4EDE0022B0A7 /* DataModel.xcdatamodeld in Sources */,
 				61F0CA082A43F221007DF81F /* ReportMenuView.swift in Sources */,
 				B46A2DC02980E7E000BBA610 /* FormViewModel.swift in Sources */,
 				B43195022977ACC7009587C4 /* AdvancedView.swift in Sources */,
@@ -661,13 +661,10 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_ASSET_PATHS = "\"MiddlePages/Resources/Preview Content\"";
-
-
 				DEVELOPMENT_TEAM = 9C8AG5RRJ3;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = MiddlePages/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -686,12 +683,10 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_ASSET_PATHS = "\"MiddlePages/Resources/Preview Content\"";
-
 				DEVELOPMENT_TEAM = 9C8AG5RRJ3;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = MiddlePages/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -759,13 +754,14 @@
 /* End XCSwiftPackageProductDependency section */
 
 /* Begin XCVersionGroup section */
-		9BCAD4822A180A0B00BECBEF /* DataModel.xcdatamodeld */ = {
+		F1C0E8542B0C4EDE0022B0A7 /* DataModel.xcdatamodeld */ = {
 			isa = XCVersionGroup;
 			children = (
-				9BCAD4832A180A0B00BECBEF /* DataModel.xcdatamodel */,
+				F1C0E8552B0C4EDE0022B0A7 /* DataModel.xcdatamodel */,
 			);
-			currentVersion = 9BCAD4832A180A0B00BECBEF /* DataModel.xcdatamodel */;
-			path = DataModel.xcdatamodeld;
+			currentVersion = F1C0E8552B0C4EDE0022B0A7 /* DataModel.xcdatamodel */;
+			name = DataModel.xcdatamodeld;
+			path = ../../../../../../Downloads/configureReportWithTests/configureReportWithTests/DataModel.xcdatamodeld;
 			sourceTree = "<group>";
 			versionGroupType = wrapper.xcdatamodel;
 		};
