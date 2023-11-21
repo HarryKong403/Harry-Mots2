@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22225" systemVersion="22G120" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22225" systemVersion="22G313" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
     <entity name="Account" representedClassName="Account" syncable="YES" codeGenerationType="class">
         <attribute name="city" optional="YES" attributeType="String"/>
         <attribute name="country" optional="YES" attributeType="String"/>
@@ -49,6 +49,8 @@
         <attribute name="account_ID" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
         <attribute name="barChartIsChecked" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
         <attribute name="child_profile_ID" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="fetch_end_day" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="fetch_start_day" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="graspingScore" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="largeObjectManipulationScore" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="locomotionScore" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
@@ -61,5 +63,39 @@
         <attribute name="session_ID" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
         <attribute name="stationaryScore" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="visualMotorIntegrationScore" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <fetchedProperty name="sessions_on_date" optional="YES">
+            <fetchRequest name="fetchedPropertyFetchRequest" entity="Session" predicateString="session_date &gt; $FETCH_SOURCE.fetch_start_day AND session_date &lt; $FETCH_SOURCE.fetch_end_day"/>
+        </fetchedProperty>
+        <fetchedProperty name="sessions_on_date1" optional="YES" transient="YES">
+            <fetchRequest name="fetchedPropertyFetchRequest" predicateString="session_date &gt; $FETCH_SOURCE.fetch_start_day AND session_date &lt; $FETCH_SOURCE.fetch_end_day"/>
+        </fetchedProperty>
+        <fetchedProperty name="sessions_on_date2" optional="YES" transient="YES">
+            <fetchRequest name="fetchedPropertyFetchRequest" predicateString="session_date &gt; $FETCH_SOURCE.fetch_start_day AND session_date &lt; $FETCH_SOURCE.fetch_end_day"/>
+        </fetchedProperty>
+        <fetchedProperty name="sessions_on_date3" optional="YES" transient="YES">
+            <fetchRequest name="fetchedPropertyFetchRequest" predicateString="session_date &gt; $FETCH_SOURCE.fetch_start_day AND session_date &lt; $FETCH_SOURCE.fetch_end_day"/>
+        </fetchedProperty>
+    </entity>
+    <entity name="Session1" representedClassName="Session" syncable="YES" codeGenerationType="class">
+        <attribute name="account_ID" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="barChartIsChecked" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="child_profile_ID" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="fetch_end_day" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="fetch_start_day" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="graspingScore" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="largeObjectManipulationScore" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="locomotionScore" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="movementScore" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="pieChartIsChecked" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="radarChartIsChecked" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="reflexScore" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="scatterChartIsChecked" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="session_date" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="session_ID" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="stationaryScore" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="visualMotorIntegrationScore" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <fetchedProperty name="sessions_on_date" optional="YES" transient="YES">
+            <fetchRequest name="fetchedPropertyFetchRequest" entity="Session1" predicateString="session_date &gt; $FETCH_SOURCE.fetch_start_day AND session_date &lt; $FETCH_SOURCE.fetch_end_day"/>
+        </fetchedProperty>
     </entity>
 </model>

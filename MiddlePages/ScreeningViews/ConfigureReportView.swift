@@ -36,6 +36,23 @@ import CoreData
  
 
 //checkbox usage
+//struct CheckBoxViewModel: View {
+//        @Binding var isChecked: Bool
+//
+//        var body: some View {
+//            Image(systemName: isChecked ? "checkmark.square.fill" : "square")
+//                .resizable()
+//                .scaledToFit()
+//                .foregroundColor(.gray)
+//                .frame(width: 22, height: 22, alignment: .leading)
+//                .background(.white)
+//                .onTapGesture {
+//                    self.isChecked.toggle()
+//                }
+//        }
+//    }
+// 
+// 
 
 struct RangeSlider: View {
     @Binding var lowerOutliers: Double
@@ -92,7 +109,7 @@ struct RangeSliderPercentage: View {
         HStack {
             Text("\(Int(lowerOutliers))%")
             Slider(value: $lowerOutliers, in: range, step: 1)
-            Slider(value: $flippedUpperOutliers, in: range, step: 5)
+            Slider(value: $flippedUpperOutliers, in: range, step: 1)
                 .onChange(of: flippedUpperOutliers){ newVal in
                     upperOutliers = range.upperBound - flippedUpperOutliers
                 }
@@ -236,9 +253,16 @@ struct ConfigureReportView: View {
     @State private var scatterOutliersHigh: Double
     @State private var scatterOutliersLow: Double
     
+    @State private var scatterOutliersHighFlippedPercentage: Double
+    @State private var scatterOutliersHighPercentage: Double
+    @State private var scatterOutliersLowPercentage: Double
+    
     @State private var pieOutliersHighFlipped: Double
     @State private var pieOutliersHigh: Double
     @State private var pieOutliersLow: Double
+    @State private var pieOutliersHighFlippedPercentage: Double
+    @State private var pieOutliersHighPercentage: Double
+    @State private var pieOutliersLowPercentage: Double
     
     @State private var selectedSession: Session?
     
@@ -246,9 +270,11 @@ struct ConfigureReportView: View {
     
     @State private var showAlert: Bool = false
     
-    @State private var showOutlierHigh: Bool = false
-    @State private var showOutlierLow: Bool = false
-    
+    //Outlier bars
+    @State private var showOutlierHighBar: Bool = false
+    @State private var showOutlierLowBar: Bool = false
+    @State private var showOutlierHighScat: Bool = false
+    @State private var showOutlierLowScat: Bool = false
     
     @State private var sessions: [Session] = []
     //@FetchRequest(sortDescriptors: [NSSortDescriptor(keyPath: \Session.session_date, ascending: true)], animation: .default) var sessions: FetchedResults<Session>
@@ -259,13 +285,13 @@ struct ConfigureReportView: View {
         
         //Set chartData to current session as default session
         self.currentSession = [
-            .init(category: "Reflexes", categoryPercentage: 52, color: .blue ),
-            .init(category: "Stationary", categoryPercentage: 56, color: .green ),
-            .init(category: "Locomotion", categoryPercentage: 78, color: .orange ),
-            .init(category: "Movement", categoryPercentage: 43, color: .purple),
-            .init(category: "Grasping", categoryPercentage: 62, color: .red),
-            .init(category: "Visual Motor Integration", categoryPercentage: 52,color: .teal),
-            .init(category: "Object Manipulation", categoryPercentage: 43, color: .yellow)
+            .init(category: "Reflexes", categoryPercentage: 50, color: .blue ),
+            .init(category: "Stationary", categoryPercentage: 51, color: .green ),
+            .init(category: "Locomotion", categoryPercentage: 77, color: .orange ),
+            .init(category: "Movement", categoryPercentage: 52, color: .purple),
+            .init(category: "Grasping", categoryPercentage: 50, color: .red),
+            .init(category: "Visual Motor Integration", categoryPercentage: 50,color: .teal),
+            .init(category: "Object Manipulation", categoryPercentage: 47, color: .yellow)
         ]
         
         let dateFormatter = DateFormatter()
@@ -297,12 +323,17 @@ struct ConfigureReportView: View {
         self.scatterOutliersLow = 0.0
         self.scatterOutliersHigh = 0.0
         self.scatterOutliersHighFlipped = Double(Int(currentSession.count / 2))
-        
+        self.scatterOutliersHighFlippedPercentage = Double(50)
+        self.scatterOutliersLowPercentage = 0.0
+        self.scatterOutliersHighPercentage = 0.0
         
         self.pieData = currentSession
         self.pieOutliersLow = 0.0
         self.pieOutliersHigh = 0.0
         self.pieOutliersHighFlipped = Double(Int(currentSession.count / 2))
+        self.pieOutliersHighFlippedPercentage = Double(50)
+        self.pieOutliersLowPercentage = 0.0
+        self.pieOutliersHighPercentage = 0.0
         
         self.radarData = currentSession
         
@@ -363,8 +394,7 @@ struct ConfigureReportView: View {
         self.scatterData = []
         for data in chartData {
             //Remove both upper and lower outliers using the sortedChartData
-            if(data.categoryPercentage >= sortedChartData[Int(scatterOutliersLow)].categoryPercentage &&
-               data.categoryPercentage <= sortedChartData[sortedChartData.count - 1 - Int(scatterOutliersHigh)].categoryPercentage){
+            if(data.categoryPercentage >= Int(scatterOutliersLowPercentage) && data.categoryPercentage <= Int(100 - scatterOutliersHighPercentage)) {
                 scatterData.append(data)
             }
             
@@ -376,7 +406,15 @@ struct ConfigureReportView: View {
 //        self.scatterOutliersHigh = 0.0
 //        self.scatterOutliersHighFlipped = Double(Int(currentSession.count / 2))
 //
-        self.pieData = pieData
+        self.pieData = []
+        for data in chartData {
+            //Remove both upper and lower outliers using the sortedChartData
+            if(data.categoryPercentage >= Int(pieOutliersLowPercentage) && data.categoryPercentage <= Int(100 - pieOutliersHighPercentage)) {
+                pieData.append(data)
+            }
+            
+        }
+        
 //        self.pieOutliersHigh = 0.0
 //        self.pieOutliersHighFlipped = Double(Int(currentSession.count / 2))
 
@@ -488,7 +526,7 @@ struct ConfigureReportView: View {
                                     Text("Session on \(dateText)")
                                         .tag(index)
                                 }
-                            } else if index == 1{
+                            } else if index == 1 {
                                 Text("Current Session")
                                     .tag(index)
                             } else {
@@ -505,6 +543,13 @@ struct ConfigureReportView: View {
                         if(toggleSession == 0){
                             $sessionViewModel.strengthIsChecked.wrappedValue = false
                         }
+                        updateCharts()
+                    }
+                    .onChange(of: pieOutliersHighPercentage){ newVal in
+                        print("Outliers high: \(pieOutliersHigh)")
+                        updateCharts()
+                    }
+                    .onChange(of: pieOutliersLowPercentage) { newVal in
                         updateCharts()
                     }
                     
@@ -621,6 +666,14 @@ struct ConfigureReportView: View {
             } catch {
                 print("Error fetching sessions")
             }
+            
+            /* Both of these fetches return a session on a date */
+            print(sessionViewModel.getSessionIDsWithFetchedProperties(date: Date.now))  //Use on-device Core-Data store
+            print(sessionViewModel.getSessionIDsWithDate(date: Date.now)) //Use with multiple persistent stores
+            
+
+            
+            
         }
     }
 }
@@ -690,7 +743,7 @@ struct pickSession: View {
                 }
                 List {
                     ForEach(sessions, id: \.self) { session in
-                        Text("Nueroleap Engineer's session with child_zero on \(session.session_date ?? Date.now, style: .date)")
+                        Text("Neuroleap Engineer's session with child_zero on \(session.session_date ?? Date.now, style: .date)")
                             .font(.system(size: 15.0))
                             .padding()
                             .onTapGesture(){
@@ -713,7 +766,6 @@ struct pickSession: View {
                 }
                 .listStyle(InsetGroupedListStyle())
 
-//
                     
                // }
                                 
@@ -727,7 +779,7 @@ struct pickSession: View {
                         Spacer()
                         HStack{
                             Spacer()
-                            Text("Are you sure you want to delete this session from the device?")
+                            Text("Are you sure you want to delete the session on \(selectedSession!.session_date!, style: .date)?")
                             Spacer()
                         }
                         Spacer()
@@ -803,7 +855,7 @@ struct pickSession: View {
             
             
             do {
-                try viewContext.fetch(Session.fetchRequest())
+                //try viewContext.fetch(Session.fetchRequest())
                 print("Number of sessions: \(sessions.count)")
             } catch{
                 print("Error fetching sessions")
@@ -1065,26 +1117,26 @@ extension ConfigureReportView {
                 barChart
                     .frame(width: UIScreen.main.bounds.width * ( 2 / 3) )
                     .onChange(of: barOutliersHighPercentage) { newVal in
-                        showOutlierHigh = true
+                        showOutlierHighBar = true
                         
                         timer?.invalidate()
                         timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: false){ timer in
                             withAnimation(.easeOut){
-                                showOutlierHigh = false
-                                showOutlierLow = false
+                                showOutlierHighBar = false
+                                showOutlierLowBar = false
 
                             }
                         }
                          
                     }
                     .onChange(of: barOutliersLowPercentage) { newVal in
-                        showOutlierLow = true
+                        showOutlierLowBar = true
                         
                         timer?.invalidate()
                         timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: false){ timer in
                             withAnimation(.easeOut){
-                                showOutlierLow = false
-                                showOutlierHigh = false
+                                showOutlierLowBar = false
+                                showOutlierHighBar = false
 
                             }
                         }
@@ -1107,17 +1159,48 @@ extension ConfigureReportView {
                         .onChange(of: [scatterOutliersLow, scatterOutliersHigh]){ newval in
                             updateCharts()
                         }
+                        .onChange(of: scatterOutliersHighPercentage) { newVal in
+                            showOutlierHighScat = true
+                            timer?.invalidate()
+                            timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: false){ timer in
+                                withAnimation(.easeOut){
+                                    showOutlierHighScat = false
+                                    showOutlierLowScat = false
+                                }
+                            }
+                            
+                        }
+                        .onChange(of: scatterOutliersLowPercentage) { newVal in
+                                showOutlierLowScat = true
+                                
+                            timer?.invalidate()
+                            timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: false){ timer in
+                                withAnimation(.easeOut){
+                                    showOutlierLowScat = false
+                                    showOutlierHighScat = false
+                                }
+                            }
+                        }
+                        .onChange(of: [scatterOutliersLowPercentage, scatterOutliersHighPercentage]){ newval in
+                            updateCharts()
+                        }
                     
                 }
             }
             
             if sessionViewModel.pieChartIsChecked{
-                VStack{
-                    PieChartView(segments: self.chartData)
-                        .frame(width: UIScreen.main.bounds.width * ( 2 / 3), height: 400)
-                    RangeSlider(lowerOutliers: $pieOutliersLow, upperOutliers: $pieOutliersHigh, flippedUpperOutliers: $pieOutliersHighFlipped, range: 0.0...outlierMax)
-                        .frame(width: UIScreen.main.bounds.width * ( 2 / 3) )
+                HStack{
+                    VStack{
+                        PieChartView(pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage, pieData: $pieData)
+                            .frame(width: UIScreen.main.bounds.width * ( 2 / 3), height: 400 )
+
+                        RangeSliderPercentage(lowerOutliers: $pieOutliersLowPercentage, upperOutliers: $pieOutliersHighPercentage, flippedUpperOutliers: $pieOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
+                            .frame(width: UIScreen.main.bounds.width * ( 2 / 3) )
+                    }
+                    
+
                 }
+
                 // pie chart
             }
             
@@ -1278,11 +1361,13 @@ extension ConfigureReportView {
                     Text("Compare Sessions")
                         .font(.custom("InriaSans-Regular", size: 22))
                         .onChange(of: sessionViewModel.strengthIsChecked){ newVal in
-                            if(toggleSession == 1){
-                                //allow the toggle
-                            } else {
-                                $sessionViewModel.strengthIsChecked.wrappedValue = false
-
+                            if(sessionViewModel.strengthIsChecked == true){
+                                if(toggleSession == 1){
+                                    //allow the toggle
+                                } else {
+                                    //$sessionViewModel.strengthIsChecked.wrappedValue = false
+                                    toggleSession = 1
+                                }
                             }
                         }
                     Spacer()
@@ -1437,7 +1522,7 @@ extension ConfigureReportView{
                                         }
                                 }
                                 
-                                if(showOutlierHigh == true){
+                                if(showOutlierHighBar == true){
                                     RuleMark(y: .value("Outlier High", Int(100 - barOutliersHighPercentage)))
                                         //.lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
                                         .foregroundStyle(.red)
@@ -1446,7 +1531,7 @@ extension ConfigureReportView{
                                                 .font(.custom("InriaSans-Regular", size: 10))
                                         }
                                 }
-                                if(showOutlierLow == true){
+                                if(showOutlierLowBar == true){
                                     RuleMark(y: .value("Outlier Low", Int(barOutliersLowPercentage)))
                                         //.lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
                                         .foregroundStyle(.red)
@@ -1797,6 +1882,24 @@ extension ConfigureReportView{
                                     }
                             }
                         }
+                        
+                        if(showOutlierHighScat == true){
+                            RuleMark(y: .value("Outlier High", Int(100 - scatterOutliersHighPercentage)))
+                                .foregroundStyle(.red)
+                                .annotation(position: .trailing, alignment: .trailing){
+                                    Text("Outlier")
+                                        .font(.custom("InriaSans-Regular", size: 10))
+                                }
+                        }
+                        if(showOutlierLowScat == true){
+                            RuleMark(y: .value("Outlier Low", Int(scatterOutliersLowPercentage)))
+                                .foregroundStyle(.red)
+                                .annotation(position: .trailing, alignment: .trailing){
+                                    Text("Outlier")
+                                        .font(.custom("InriaSans-Regular", size: 10))
+                                }
+                        }
+                        
                     }
                 }
                 .frame(width: chartWidthMinusMargin, height: chartHeight)
@@ -1890,8 +1993,10 @@ extension ConfigureReportView{
                         }
                         .frame(width: chartWidthMinusMargin)
 
-                        RangeSliderNoText(lowerOutliers: $scatterOutliersLow, upperOutliers: $scatterOutliersHigh, flippedUpperOutliers: $scatterOutliersHighFlipped, range: 0.0...outlierMax)
+
+                        RangeSliderPercentage(lowerOutliers: $scatterOutliersLowPercentage, upperOutliers: $scatterOutliersHighPercentage, flippedUpperOutliers: $scatterOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
                             .frame(width: chartWidthMinusMargin)
+
                         
                     }
                 }
@@ -2021,30 +2126,158 @@ extension ConfigureReportView{
     
 }
 
+struct CircleShape: View {
 
-struct PieChartView: View {
-    var segments: [ChartAndGraphModel]
+    @Binding var size: CGSize
+    @Binding var outliersHigh: Double
+    @Binding var outliersLow: Double
+
+    @Binding var chartData: [ChartAndGraphModel]
+    @State var pieHundred:Int = 3
+    @State var pieTotal: Int = 100
+    
+    @Binding var pieOutliersHighFlippedPercentage: Double
+    @Binding var pieOutliersLowPercentage: Double
+    
+    @State var showOutliersHighPie = false
+    @State var showOutliersLowPie = false
+    @State private var timer: Timer? = nil
     
     var body: some View {
         
-        if #available(iOS 17.0, *) {
-            Chart(segments) { data in
-                SectorMark(
-                    angle: .value("Pie Chart",data.categoryPercentage), angularInset: 1.7
-                )
-                    .foregroundStyle(by: .value("Category", data.category))
-                    .cornerRadius(3)
-                
+        ZStack{
+            //Low outliers
+            if(showOutliersLowPie){
+                Path { path in
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let radius: CGFloat = size.width / 2
+                    if(outliersLow != 0){
+                        
+                        path.move(to: center)
+                        
+                        
+                        path.addArc(center: center, radius: radius, startAngle: .degrees(22 + 0), endAngle: .degrees(22 + 360 * (Double(pieHundred) / Double(pieTotal)) * (outliersLow / 100)), clockwise: false)
+                        
+                        path.addLine(to: center)
+                    }
+                    
+                }
+                //.stroke(Color.red, lineWidth: 2)
+                .fill(Color.red)
+
+                .aspectRatio(contentMode: .fit)
             }
-        } else {
-            ZStack{
-                Circle()
-                    .foregroundStyle(.blue)
-                Text("Pie")
-                    .foregroundStyle(.white)
-                
+            // High outlier
+            if(showOutliersHighPie && showOutliersLowPie == false){
+                Path { path in
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let radius: CGFloat = size.width / 2
+                    
+                    path.move(to: center)
+                    
+                    
+                    path.addArc(center: center, radius: radius, startAngle: .degrees(22 + 0), endAngle: .degrees(22 + 360 * (Double(pieHundred) / Double(pieTotal)) * (outliersHigh / 100)), clockwise: false)
+                    
+                    path.addLine(to: center)
+                    
+                    
+                    
+                }
+                .fill(Color.red)
+                .aspectRatio(contentMode: .fit)
             }
         }
+        .onAppear(){
+            updatePieChart()
+        }
+        .onChange(of: outliersHigh){ newVal in
+            showOutliersHighPie = true
+            timer?.invalidate()
+            timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: false){ timer in
+                withAnimation(.easeOut){
+                    showOutliersLowPie = false
+                    showOutliersHighPie = false
+                }
+            }
+            
+            
+        }
+        .onChange(of: pieOutliersLowPercentage){ newVal in
+            showOutliersLowPie = true
+            timer?.invalidate()
+            timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: false){ timer in
+                withAnimation(.easeOut){
+                    showOutliersLowPie = false
+                    showOutliersHighPie = false
+                }
+            }
+            
+
+            
+        }
+
+
+        
+    }
+    
+    func updatePieChart(){
+        var total = chartData.reduce(0) { $0 + 100 + ($1.categoryPercentage*0)}
+        pieHundred = Int(total / chartData.count)
+        
+        pieTotal = total
+    }
+}
+
+
+struct PieChartView: View {
+    //legend
+    @State private var circleSize = CGSizeMake(100, 100)
+    @Binding var pieOutliersHighFlippedPercentage: Double
+    @Binding var pieOutliersLowPercentage: Double
+    @State var outliersHigh: Double = 100
+    @State var outliersLow: Double = 0
+    @Binding var pieData: [ChartAndGraphModel]
+
+    
+    var body: some View {
+        VStack{
+            if #available(iOS 17.0, *) {
+                Chart(pieData) { data in
+                    SectorMark(
+                        angle: .value("Pie Chart",data.categoryPercentage), angularInset: 1.7
+                    )
+                    .foregroundStyle(by: .value("Category", data.category))
+                    .cornerRadius(3)
+
+                    
+                }
+                .frame(width: 300, height: 300 )
+
+            } else {
+                ZStack{
+                    Circle()
+                        .foregroundStyle(.blue)
+                    Text("Pie")
+                        .foregroundStyle(.white)
+                    
+                }
+                .frame(width: 300, height: 300 )
+
+            }
+            HStack{
+                Text("Outliers:")
+                    .font(.custom("InriaSans-Regular", size: 10))
+                CircleShape(size: $circleSize, outliersHigh: $outliersHigh, outliersLow: $outliersLow, chartData: $pieData, pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage)
+                    .frame(width: 100, height:     100 )
+                    .onChange(of: [pieOutliersHighFlippedPercentage, pieOutliersLowPercentage]){ newVal in
+                        outliersHigh = pieOutliersHighFlippedPercentage + 50
+                        outliersLow = pieOutliersLowPercentage
+                        print(outliersHigh)
+
+                    }
+            }
+
+                        }
     }
     
 }
