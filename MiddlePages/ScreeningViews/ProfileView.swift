@@ -481,6 +481,7 @@ extension ProfileView{
                     Text("Upload/Take a picture of child ")
                     Spacer()
                     PhotoPickerView()
+                        .environmentObject(sessionViewModel)
                 }
             }
         }

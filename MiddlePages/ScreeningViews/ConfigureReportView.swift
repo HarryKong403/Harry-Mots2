@@ -1281,10 +1281,6 @@ extension ConfigureReportView{
                                 }
                                 
                             }
-                            
-                            
-                            
-
                         }
                     }
                     //160 px extra space for Rule Mark labels (eg mean, median, std dev)
@@ -1356,13 +1352,11 @@ extension ConfigureReportView{
                                         Spacer()
                                     }
                                 }
-                                
-                                
-                                
                             }
                         }
                     }
                     .frame(width: UIScreen.main.bounds.width - (UIScreen.main.bounds.width / 4) - 160, height: 100) //legend
+
                     
                     /*
                      Sliders

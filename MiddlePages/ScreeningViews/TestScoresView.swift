@@ -39,7 +39,6 @@ struct TestScoresView: View {
     
     let scoreDisplayMode = ["Default", "By Category"]
     @State var selectedDisplayMode = "Default"
-    
     @State var selectedIndex = 0
     
     // temporary values and variables for test score diagram
@@ -191,7 +190,7 @@ struct TestScoresView: View {
                 .frame(alignment: .center)
                 .padding(.horizontal)
         }
-        .listRowBackground(question.score ? .green : Color.accentColor)
+        .listRowBackground(question.score ? Color(uiColor: UIColor(red: 0.00, green: 0.50, blue: 0.00, alpha: 0.15)) : Color(uiColor: UIColor(red: 0.97, green: 0.51, blue: 0.08, alpha: 0.15)))
     }
 }
 
@@ -349,7 +348,8 @@ extension TestScoresView {
                         Text("Observation & Impression Comments")
                             .font(.custom("InriaSans-bold", size: 26))
                     }
-                } else {
+                } 
+                else {
                     switch selectedIndex {
                     case 0:
                         if sessionViewModel.largeObjectManipulationCommentsIsOptedOut {
