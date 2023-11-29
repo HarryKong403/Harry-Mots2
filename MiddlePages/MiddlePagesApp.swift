@@ -47,7 +47,7 @@ struct MiddlePagesApp: App {
                     .environment(\.managedObjectContext, dataController.container.viewContext)
                     .background(Color.gradientBackground.ignoresSafeArea())
                     .environmentObject(configureOrderModel)
-                    .environmentObject(photoPickerViewModel)
+                    .environmentObject(photoPickerViewModel).environmentObject(sessionViewModel)
                     .onAppear {
                         theme()
                     }

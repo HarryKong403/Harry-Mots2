@@ -12,7 +12,6 @@ import Combine
 
 @MainActor
 class SessionViewModel: ObservableObject {
-    
     enum ScreeningSection: Int, Hashable {
         case meta
         case main
@@ -68,7 +67,7 @@ class SessionViewModel: ObservableObject {
     @Published var section: ScreeningSection? = .meta
 
     @Published var testConfig = ScreeningTestConfiguration()
-    @Published var profile = ScreeningProfile();
+    @Published var profile = ScreeningProfile()
     
     @Published var model: ScreeningModel?
     @Published var report: ScreeningReport?
