@@ -54,6 +54,110 @@ import CoreData
 // 
  
 
+struct WeakestCategoriesView: View {
+    @EnvironmentObject var sessionViewModel: SessionViewModel
+
+    @State var selectedTimeRange: String = "Past 3 months"
+    @State var selectedCategory: String = "Weakest Category"
+    let timeRange = ["Past 3 months", "Past 6 months", "Past 1 year", "Past 3 years", "All"]
+    let weakestCategories = ["Weakest Category", "Two Weakest Categories", "Three Weakest Categories"]
+
+
+    let chartData: [ChartAndGraphModel] = [
+        .init(category: "Large Object Manipulation", categoryPercentage: 26, color: .green),
+        .init(category: "Motor Skills", categoryPercentage: 26, color: .green),
+        .init(category: "Stationary", categoryPercentage: 66, color: .blue),
+        .init(category: "Locomotion", categoryPercentage: 66, color: .blue),
+        .init(category: "Movement", categoryPercentage: 66, color: .blue),
+        .init(category: "Grasping", categoryPercentage: 89, color: .orange),
+        .init(category: "Visual Motor Integration", categoryPercentage: 89, color: .orange),
+        .init(category: "Reflex", categoryPercentage: 89, color: .orange)
+    ]
+    
+
+
+    var body: some View  {
+        ZStack {
+            RoundedRectangle(cornerRadius: 24)
+                .fill(Color.white.opacity(0.6))
+                .frame(width: 717, height: 450)
+            VStack {
+                HStack {
+
+                    Menu {
+                        Picker("Weakest Categories", selection: $selectedCategory) {
+                            ForEach(weakestCategories, id: \.self) {
+                                Text("\($0)")
+                            }
+                        }
+                    } label: {
+                        HStack {
+                            Text(selectedCategory)
+                                .bold()
+                                .font(.custom("InriaSans-Bold", size: 18))
+                                .foregroundColor(.black)
+                                .padding()
+                            Spacer()
+                            Image(systemName: "chevron.down")
+                                .foregroundColor(.black)
+                                .padding(.trailing, 10)
+                        }
+                        .frame(width:280, height: 60)
+                        .background(Color.white).cornerRadius(10)
+                        .padding(.leading, 30)
+                    }
+
+                                 }
+                Picker("Time range", selection: $selectedTimeRange) {
+                    ForEach(timeRange, id: \.self) {
+                        Text("\($0)")
+                    }
+                }.pickerStyle(.segmented).cornerRadius(10)
+                    .colorMultiply(.orange)
+                    .frame(width: 700)
+                Chart {
+                    ForEach(chartData) { data in
+                        BarMark(
+                            x: .value("Score", data.category),
+                            y: .value("Category", data.categoryPercentage)
+                        ).foregroundStyle(
+                            data.categoryPercentage < 30 ? Color.orange :
+                                data.categoryPercentage < 80  ? Color.blue : Color.green
+                        ).cornerRadius(10)
+                        
+
+                        
+                        RuleMark(y: .value("Needs to improve", 25))
+                            .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
+                            .foregroundStyle(Color.red)
+                            .annotation(alignment: .trailing) {
+                                Text("Needs to improve")                                    .font(.custom("InriaSans-Bold", size: 14))
+                            }
+                        RuleMark(y: .value("Needs to improve", 50))
+                            .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
+                            .foregroundStyle(Color.blue)
+                            .annotation(alignment: .trailing) {
+                                Text("Good")
+                                Text("Good")
+                                    .font(.custom("InriaSans-Bold", size: 14))
+                            }
+                        RuleMark(y: .value("Needs to improve", 80))
+                            .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
+                            .foregroundStyle(Color.green)
+                            .annotation(alignment: .trailing) {
+                                Text("Excellent")
+                                    .font(.custom("InriaSans-Bold", size: 14))
+                            }
+                    }
+
+                }.frame(width: 700, height: 300)
+            }
+        }
+        
+    }
+}
+
+
 struct RangeSlider: View {
     @Binding var lowerOutliers: Double
     @Binding var upperOutliers: Double
@@ -264,6 +368,13 @@ struct ConfigureReportView: View {
     @State private var pieOutliersHighPercentage: Double
     @State private var pieOutliersLowPercentage: Double
     
+    @State private var radarOutliersHighFlipped: Double
+    @State private var radarOutliersHigh: Double
+    @State private var radarOutliersLow: Double
+    @State private var radarOutliersHighFlippedPercentage: Double
+    @State private var radarOutliersHighPercentage: Double
+    @State private var radarOutliersLowPercentage: Double
+    
     @State private var selectedSession: Session?
     
     @State private var savedSession: Bool = false
@@ -285,13 +396,13 @@ struct ConfigureReportView: View {
         
         //Set chartData to current session as default session
         self.currentSession = [
-            .init(category: "Reflexes", categoryPercentage: 55, color: .blue ),
-            .init(category: "Stationary", categoryPercentage: 50, color: .green ),
-            .init(category: "Locomotion", categoryPercentage: 79, color: .orange ),
-            .init(category: "Movement", categoryPercentage: 43, color: .purple),
-            .init(category: "Grasping", categoryPercentage: 53, color: .red),
-            .init(category: "Visual Motor Integration", categoryPercentage: 50,color: .teal),
-            .init(category: "Object Manipulation", categoryPercentage: 57, color: .yellow)
+            .init(category: "Reflexes", categoryPercentage: 51, color: .blue ),
+            .init(category: "Stationary", categoryPercentage: 68, color: .green ),
+            .init(category: "Locomotion", categoryPercentage: 77, color: .orange ),
+            .init(category: "Movement", categoryPercentage: 38, color: .purple),
+            .init(category: "Grasping", categoryPercentage: 41, color: .red),
+            .init(category: "Visual Motor Integration", categoryPercentage: 58,color: .teal),
+            .init(category: "Object Manipulation", categoryPercentage: 42, color: .yellow)
         ]
         
         let dateFormatter = DateFormatter()
@@ -336,6 +447,12 @@ struct ConfigureReportView: View {
         self.pieOutliersHighPercentage = 0.0
         
         self.radarData = currentSession
+        self.radarOutliersLow = 0.0
+        self.radarOutliersHigh = 0.0
+        self.radarOutliersHighFlipped = Double(Int(currentSession.count / 2))
+        self.radarOutliersHighFlippedPercentage = Double(50)
+        self.radarOutliersLowPercentage = 0.0
+        self.radarOutliersHighPercentage = 0.0
         
 
         
@@ -414,6 +531,16 @@ struct ConfigureReportView: View {
             }
             
         }
+        
+        self.radarData = []
+        for data in chartData {
+            //Remove both upper and lower outliers using the sortedChartData
+            if(data.categoryPercentage >= Int(radarOutliersLowPercentage) && data.categoryPercentage <= Int(100 - radarOutliersHighPercentage)) {
+                radarData.append(data)
+            }
+            
+        }
+        
         
 //        self.pieOutliersHigh = 0.0
 //        self.pieOutliersHighFlipped = Double(Int(currentSession.count / 2))
@@ -538,6 +665,53 @@ struct ConfigureReportView: View {
                     .padding(.leading)
                     .onAppear(){
                         updateCharts()
+                        
+                        //Fixes a bug where the Session isn't loaded in memory
+                        if(savedSession == false) {
+                            let tmp = Session(context:viewContext)
+                            //Find account from login
+                            tmp.account_ID = UUID()
+                            
+                            //Find child_profile from view model
+                            tmp.child_profile_ID = UUID()
+                            
+                            //Create new session ID
+                            tmp.session_ID = UUID()
+                            
+                            tmp.visualMotorIntegrationScore = Int32(self.currentSession.first { $0.category == "Reflexes"}?.categoryPercentage ?? 0)
+                            tmp.stationaryScore = Int32(self.currentSession.first { $0.category == "Stationary"}?.categoryPercentage ?? 0)
+                            tmp.movementScore = Int32(self.currentSession.first { $0.category == "Movement"}?.categoryPercentage ?? 0)
+                            tmp.reflexScore = Int32(self.currentSession.first { $0.category == "Reflexes"}?.categoryPercentage ?? 0)
+                            tmp.locomotionScore = Int32(self.currentSession.first { $0.category == "Locomotion"}?.categoryPercentage ?? 0)
+                            tmp.largeObjectManipulationScore = Int32(self.currentSession.first { $0.category == "Object Manipulation"}?.categoryPercentage ?? 0)
+                            tmp.graspingScore = Int32(self.currentSession.first { $0.category == "Grasping"}?.categoryPercentage ?? 0)
+                            tmp.session_date = Date.now
+                            
+                            tmp.barChartIsChecked = true
+                            tmp.scatterChartIsChecked = true
+                            tmp.pieChartIsChecked = true
+                            tmp.radarChartIsChecked = true
+                            
+                            do {
+                                try viewContext.save()
+                                try viewContext.delete(tmp)
+                                try viewContext.save()
+                            } catch {
+                                let err = error as NSError
+                                self.savedSession = false
+                                print("Unresolved error, could not save: \(err)")
+                                //fatalError("Unresolved error \(err)")
+                            }
+                        }
+                        
+                        do {
+                            try viewContext.save()
+
+                        } catch {
+                            let err = error as NSError
+                            print("Unresolved error, could not save: \(err)")
+                            //fatalError("Unresolved error \(err)")
+                        }
                     }
                     .onChange(of: toggleSession){ newValue in
                         if(toggleSession == 0){
@@ -617,6 +791,7 @@ struct ConfigureReportView: View {
             //Overlay layer
             //to do: device rotation
             if(showPickSession){
+
                 ZStack{
                     pickSession(selectedDateIndex: $selectedDateIndex, showPickSession: $showPickSession, size: CGSize(width: 300, height: 500), showAlert: $showAlert, sessionDates: sessionDates, selectedSession: $selectedSession, toggleSession: $toggleSession)
                         .onChange(of: selectedSession){ newVal in
@@ -634,6 +809,8 @@ struct ConfigureReportView: View {
                             ]
                             
                             //lastSession[0] = ChartAndGraphModel(category: "Reflexes", categoryPercentage: Int(selectedSession!.reflexScore), color: .blue )
+                            
+                            
                             
                             self.lastSession = newLastSession
                             updateCharts()
@@ -653,7 +830,12 @@ struct ConfigureReportView: View {
                 print("Number of sessions in main view: \(sessions.count)")
                 print("eariliest session: \(sessions.first?.session_date ?? Date.now)")
                 
-                selectedSession = sessions.first
+                if sessions.isEmpty == false {
+                    selectedSession = sessions.first
+                } else {
+                    selectedSession = nil
+                }
+                
                 self.loadSelectedSession()
                 
             } catch {
@@ -688,8 +870,8 @@ struct blurView: UIViewRepresentable {
 
 struct pickSession: View {
     @Environment(\.managedObjectContext) private var viewContext
-    @FetchRequest(sortDescriptors: [NSSortDescriptor(keyPath: \Session.session_date, ascending: false)], animation: .default) var sessions: FetchedResults<Session>
-
+    @FetchRequest(sortDescriptors: [NSSortDescriptor(keyPath: \Session.session_date!, ascending: false)], animation: .default) var sessions: FetchedResults<Session>
+    
     @Binding var selectedDateIndex: Int
     @Binding var showPickSession:Bool
     let pointTapped: CGPoint = CGPoint(x: 50, y: 50)
@@ -710,7 +892,20 @@ struct pickSession: View {
     @Binding var selectedSession: Session?
     @Binding var toggleSession: Int
 
+    init(selectedDateIndex: Binding<Int>, showPickSession: Binding<Bool>, size: CGSize, showAlert: Binding<Bool>, sessionDates: [Date], selectedSession: Binding<Session?>, toggleSession: Binding<Int>){
 
+        
+        self._selectedDateIndex = selectedDateIndex
+        self._showPickSession = showPickSession
+        self.size = size
+        self._showAlert = showAlert
+        self.sessionDates = sessionDates
+        self._selectedSession = selectedSession
+        self._toggleSession = toggleSession
+        
+
+        
+    }
     
     var body: some View {
         ZStack {
@@ -772,7 +967,7 @@ struct pickSession: View {
                         Spacer()
                         HStack{
                             Spacer()
-                            Text("Are you sure you want to delete the session on \(selectedSession?.session_date ?? Date.now, style: .date)?")
+                            Text("Are you sure you want to delete the session on \(deleteSession!.session_date ?? Date.now, style: .date)?")
                             Spacer()
                         }
                         Spacer()
@@ -847,13 +1042,13 @@ struct pickSession: View {
             
             
             
-            do {
-                try viewContext.fetch(Session.fetchRequest())
-                print("Number of sessions: \(sessions.count)")
-            } catch{
-                print("Error fetching sessions")
-            }
-            
+//            do {
+//                try viewContext.fetch(Session.fetchRequest())
+//                //print("Number of sessions: \(sessions.count)")
+//            } catch{
+//                print("Error fetching sessions")
+//            }
+//
 //            print("Save a session")
 //            let newSession = Session(context:viewContext)
 //            //Find account from login
@@ -899,109 +1094,6 @@ struct pickSession: View {
 
         }
         //.border(.blue)
-    }
-}
-
-struct WeakestCategoriesView: View {
-    @EnvironmentObject var sessionViewModel: SessionViewModel
-
-    @State var selectedTimeRange: String = "Past 3 months"
-    @State var selectedCategory: String = "Weakest Category"
-    let timeRange = ["Past 3 months", "Past 6 months", "Past 1 year", "Past 3 years", "All"]
-    let weakestCategories = ["Weakest Category", "Two Weakest Categories", "Three Weakest Categories"]
-
-
-    let chartData: [ChartAndGraphModel] = [
-        .init(category: "Large Object Manipulation", categoryPercentage: 26, color: .green),
-        .init(category: "Motor Skills", categoryPercentage: 26, color: .green),
-        .init(category: "Stationary", categoryPercentage: 66, color: .blue),
-        .init(category: "Locomotion", categoryPercentage: 66, color: .blue),
-        .init(category: "Movement", categoryPercentage: 66, color: .blue),
-        .init(category: "Grasping", categoryPercentage: 89, color: .orange),
-        .init(category: "Visual Motor Integration", categoryPercentage: 89, color: .orange),
-        .init(category: "Reflex", categoryPercentage: 89, color: .orange)
-    ]
-    
-
-
-    var body: some View  {
-        ZStack {
-            RoundedRectangle(cornerRadius: 24)
-                .fill(Color.white.opacity(0.6))
-                .frame(width: 717, height: 450)
-            VStack {
-                HStack {
-
-                    Menu {
-                        Picker("Weakest Categories", selection: $selectedCategory) {
-                            ForEach(weakestCategories, id: \.self) {
-                                Text("\($0)")
-                            }
-                        }
-                    } label: {
-                        HStack {
-                            Text(selectedCategory)
-                                .bold()
-                                .font(.custom("InriaSans-Bold", size: 18))
-                                .foregroundColor(.black)
-                                .padding()
-                            Spacer()
-                            Image(systemName: "chevron.down")
-                                .foregroundColor(.black)
-                                .padding(.trailing, 10)
-                        }
-                        .frame(width:280, height: 60)
-                        .background(Color.white).cornerRadius(10)
-                        .padding(.leading, 30)
-                    }
-
-                                 }
-                Picker("Time range", selection: $selectedTimeRange) {
-                    ForEach(timeRange, id: \.self) {
-                        Text("\($0)")
-                    }
-                }.pickerStyle(.segmented).cornerRadius(10)
-                    .colorMultiply(.orange)
-                    .frame(width: 700)
-                Chart {
-                    ForEach(chartData) { data in
-                        BarMark(
-                            x: .value("Score", data.category),
-                            y: .value("Category", data.categoryPercentage)
-                        ).foregroundStyle(
-                            data.categoryPercentage < 30 ? Color.orange :
-                                data.categoryPercentage < 80  ? Color.blue : Color.green
-                        ).cornerRadius(10)
-                        
-
-                        
-                        RuleMark(y: .value("Needs to improve", 25))
-                            .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
-                            .foregroundStyle(Color.red)
-                            .annotation(alignment: .trailing) {
-                                Text("Needs to improve")                                    .font(.custom("InriaSans-Bold", size: 14))
-                            }
-                        RuleMark(y: .value("Needs to improve", 50))
-                            .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
-                            .foregroundStyle(Color.blue)
-                            .annotation(alignment: .trailing) {
-                                Text("Good")
-                                Text("Good")
-                                    .font(.custom("InriaSans-Bold", size: 14))
-                            }
-                        RuleMark(y: .value("Needs to improve", 80))
-                            .lineStyle(StrokeStyle(lineWidth: 0, dash: [10]))
-                            .foregroundStyle(Color.green)
-                            .annotation(alignment: .trailing) {
-                                Text("Excellent")
-                                    .font(.custom("InriaSans-Bold", size: 14))
-                            }
-                    }
-
-                }.frame(width: 700, height: 300)
-            }
-        }
-        
     }
 }
 
@@ -1186,7 +1278,7 @@ extension ConfigureReportView {
             if sessionViewModel.pieChartIsChecked{
                 HStack{
                     VStack{
-                        PieChartView(pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage, pieData: $pieData)
+                        PieChartView(pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage, pieOutliersHighPercentage: $pieOutliersHighPercentage, pieData: $pieData)
                             .frame(width: UIScreen.main.bounds.width * ( 2 / 3), height: 400 )
 
                         RangeSliderPercentage(lowerOutliers: $pieOutliersLowPercentage, upperOutliers: $pieOutliersHighPercentage, flippedUpperOutliers: $pieOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
@@ -1195,6 +1287,9 @@ extension ConfigureReportView {
                     
 
                 }
+                .onChange(of: [pieOutliersLowPercentage, pieOutliersHighPercentage]){ newval in
+                    updateCharts()
+                }
 
                 // pie chart
             }
@@ -1202,10 +1297,13 @@ extension ConfigureReportView {
             
             if sessionViewModel.radarChartIsChecked{
                 VStack{
-                    RadarChartView(pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage, pieData: $pieData)
+                    RadarChartView(radarOutliersHighFlippedPercentage: $radarOutliersHighFlippedPercentage, radarOutliersLowPercentage: $radarOutliersLowPercentage, radarOutliersHighPercentage: $radarOutliersHighPercentage, radarData: $radarData)
                         .frame(width: UIScreen.main.bounds.width * ( 2 / 3) )
-                    RangeSlider(lowerOutliers: $pieOutliersLow, upperOutliers: $pieOutliersHigh, flippedUpperOutliers: $pieOutliersHighFlipped, range: 0.0...outlierMax)
+                    RangeSliderPercentage(lowerOutliers: $radarOutliersLowPercentage, upperOutliers: $radarOutliersHighPercentage, flippedUpperOutliers: $radarOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
                         .frame(width: UIScreen.main.bounds.width * ( 2 / 3) )
+                }
+                .onChange(of: [radarOutliersLowPercentage, radarOutliersHighPercentage]){ newval in
+                    updateCharts()
                 }
                 
 
@@ -2127,6 +2225,8 @@ struct CircleShape: View {
     
     @Binding var pieOutliersHighFlippedPercentage: Double
     @Binding var pieOutliersLowPercentage: Double
+    @Binding var pieOutliersHighPercentage: Double
+
     
     @State var showOutliersHighPie = false
     @State var showOutliersLowPie = false
@@ -2179,7 +2279,7 @@ struct CircleShape: View {
         .onAppear(){
             updatePieChart()
         }
-        .onChange(of: outliersHigh){ newVal in
+        .onChange(of: pieOutliersHighPercentage){ newVal in
             showOutliersHighPie = true
             timer?.invalidate()
             timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: false){ timer in
@@ -2220,6 +2320,8 @@ struct PieChartView: View {
     @State private var circleSize = CGSizeMake(400, 400)
     @Binding var pieOutliersHighFlippedPercentage: Double
     @Binding var pieOutliersLowPercentage: Double
+    @Binding var pieOutliersHighPercentage: Double
+
     @State var outliersHigh: Double = 100
     @State var outliersLow: Double = 0
     @Binding var pieData: [ChartAndGraphModel]
@@ -2247,12 +2349,11 @@ struct PieChartView: View {
                 .frame(width: 400, height: 400 )
 
             }
-            CircleShape(size: $circleSize, outliersHigh: $outliersHigh, outliersLow: $outliersLow, chartData: $pieData, pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage)
+            CircleShape(size: $circleSize, outliersHigh: $outliersHigh, outliersLow: $outliersLow, chartData: $pieData, pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage, pieOutliersHighPercentage: $pieOutliersHighPercentage)
                 .frame(width: 400, height: 400 )
                 .onChange(of: [pieOutliersHighFlippedPercentage, pieOutliersLowPercentage]){ newVal in
                     outliersHigh = pieOutliersHighFlippedPercentage + 50
                     outliersLow = pieOutliersLowPercentage
-                    print(outliersHigh)
 
                 }
             }
@@ -2262,11 +2363,13 @@ struct PieChartView: View {
 
 struct RadarChartView: View {
     @State private var circleSize = CGSizeMake(400, 400)
-    @Binding var pieOutliersHighFlippedPercentage: Double
-    @Binding var pieOutliersLowPercentage: Double
+    @Binding var radarOutliersHighFlippedPercentage: Double
+    @Binding var radarOutliersLowPercentage: Double
+    @Binding var radarOutliersHighPercentage: Double
+
     @State var outliersHigh: Double = 100
     @State var outliersLow: Double = 0
-    @Binding var pieData: [ChartAndGraphModel]
+    @Binding var radarData: [ChartAndGraphModel]
     var body: some View {
         ZStack{
             
@@ -2274,12 +2377,11 @@ struct RadarChartView: View {
                 .frame(width: 400, height: 400)
                 .foregroundStyle(Color(red: 0.8, green: 0.8, blue: 1.0))
             
-            CircleShapeRadar(size: $circleSize, outliersHigh: $outliersHigh, outliersLow: $outliersLow, chartData: $pieData, pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage)
+            CircleShapeRadar(size: $circleSize, outliersHigh: $outliersHigh, outliersLow: $outliersLow, chartData: $radarData, radarOutliersHighFlippedPercentage: $radarOutliersHighFlippedPercentage, radarOutliersLowPercentage: $radarOutliersLowPercentage, radarOutliersHighPercentage: $radarOutliersHighPercentage)
                 .frame(width: 400, height: 400 )
-                .onChange(of: [pieOutliersHighFlippedPercentage, pieOutliersLowPercentage]){ newVal in
-                    outliersHigh = pieOutliersHighFlippedPercentage + 50
-                    outliersLow = pieOutliersLowPercentage
-                    print(outliersHigh)
+                .onChange(of: [radarOutliersHighFlippedPercentage, radarOutliersLowPercentage]){ newVal in
+                    outliersHigh = radarOutliersHighFlippedPercentage + 50
+                    outliersLow = radarOutliersLowPercentage
                     
                 }
             
@@ -2299,14 +2401,13 @@ struct CircleShapeRadar: View {
     @Binding var outliersLow: Double
 
     @Binding var chartData: [ChartAndGraphModel]
-    @State var pieHundred:Int = 3
-    @State var pieTotal: Int = 100
     
-    @Binding var pieOutliersHighFlippedPercentage: Double
-    @Binding var pieOutliersLowPercentage: Double
-    
-    @State var showOutliersHighPie = false
-    @State var showOutliersLowPie = false
+    @Binding var radarOutliersHighFlippedPercentage: Double
+    @Binding var radarOutliersLowPercentage: Double
+    @Binding var radarOutliersHighPercentage: Double
+
+    @State var showOutliersHighRadar = false
+    @State var showOutliersLowRadar = false
     @State private var timer: Timer? = nil
     
     
@@ -2370,6 +2471,80 @@ struct CircleShapeRadar: View {
                 //.stroke(Color.purple, lineWidth: 2)
                 .fill(Color.blue)
                 
+                
+                
+                //Origin
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 5, y: size.height / 2 - 5)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 10, height: 10))
+                    
+                }
+                .fill(Color.white)
+                
+                //Grid
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 50, y: size.height / 2 - 50)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 100, height: 100))
+                    
+                }
+                .stroke(Color.white)
+                
+                
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 100, y: size.height / 2 - 100)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 200, height: 200))
+                    
+                }
+                .stroke(Color.white)
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 150, y: size.height / 2 - 150)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 300, height: 300))
+                    
+                }
+                .stroke(Color.white)
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 200, y: size.height / 2 - 200)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 400, height: 400))
+                    
+                }
+                .stroke(Color.white)
+                
+
+                
                 Path { path in
                     
                     //Distance calibrated to 200 (multiply cat percentage by 2)
@@ -2413,18 +2588,7 @@ struct CircleShapeRadar: View {
                 }
                 .stroke(Color.white, lineWidth: 2)
                 
-                Path { path in
-                    
-                    //Distance calibrated to 200 (multiply cat percentage by 2)
-                    
-                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
 
-                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 10, height: 10))
-                    
-                }
-                .fill(Color.white)
                 
                 Path { path in
                     
@@ -2543,34 +2707,1101 @@ struct CircleShapeRadar: View {
                 }
                 .fill(Color.orange)
                 
+
+                
+                //Grid
+                
                 //.fill(Color.red)
                 //.aspectRatio(contentMode: .fit)
                 
             }
+            
+            if(chartData.count == 6) {
+                
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    
+                    var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*2, origin: (0,0))
+                    let point0 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
+                    path.move(to: point0)
+                    
+                    endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*2, origin: (0,0))
+                    let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
+                    path.addLine(to: point1)
+                    
+                    endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*2, origin: (0,0))
+                    let point2 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
+                    path.addLine(to: point2)
+                    
+                    endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[3].categoryPercentage)*2, origin: (0,0))
+                    let point3 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
+                    path.addLine(to: point3)
+                    
+                    endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[4].categoryPercentage)*2, origin: (0,0))
+                    let point4 = CGPoint(x: center.x - endpoint.x, y: center.y - endpoint.y)
+                    path.addLine(to: point4)
+                    
+                    
+                    endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[5].categoryPercentage)*2, origin: (0,0))
+                    let point6 = CGPoint(x: center.x + endpoint.x, y: center.y - endpoint.y)
+                    path.addLine(to: point6)
+                    
+                    
+                    path.addLine(to: point0)
+                    
+                }
+                //.stroke(Color.purple, lineWidth: 2)
+                .fill(Color.blue)
+                
+                
+                
+                //Origin
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 5, y: size.height / 2 - 5)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 10, height: 10))
+                    
+                }
+                .fill(Color.white)
+                
+                //Grid
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 50, y: size.height / 2 - 50)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 100, height: 100))
+                    
+                }
+                .stroke(Color.white)
+                
+                
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 100, y: size.height / 2 - 100)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 200, height: 200))
+                    
+                }
+                .stroke(Color.white)
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 150, y: size.height / 2 - 150)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 300, height: 300))
+                    
+                }
+                .stroke(Color.white)
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 200, y: size.height / 2 - 200)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 400, height: 400))
+                    
+                }
+                .stroke(Color.white)
+
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    
+                    var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*2, origin: (0,0))
+                    let point0 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
+                    path.move(to: point0)
+                    
+                    endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*2, origin: (0,0))
+                    let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
+                    path.addLine(to: point1)
+                    
+                    endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*2, origin: (0,0))
+                    let point2 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
+                    path.addLine(to: point2)
+                    
+                    endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[3].categoryPercentage)*2, origin: (0,0))
+                    let point3 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
+                    path.addLine(to: point3)
+                    
+                    endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[4].categoryPercentage)*2, origin: (0,0))
+                    let point4 = CGPoint(x: center.x - endpoint.x, y: center.y - endpoint.y)
+                    path.addLine(to: point4)
+                    
+                    
+                    endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[5].categoryPercentage)*2, origin: (0,0))
+                    let point6 = CGPoint(x: center.x + endpoint.x, y: center.y - endpoint.y)
+                    path.addLine(to: point6)
+                    
+                    
+                    path.addLine(to: point0)
+                    
+                }
+                .stroke(Color.white, lineWidth: 2)
+                
+
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    
+                    var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*2, origin: (0,0))
+                    let point0 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
+                    path.addEllipse(in: CGRect(x: point0.x - 5, y: point0.y - 5, width: 10, height: 10))
+                    
+                }
+                .fill(Color.purple)
+                            
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    
+                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*2, origin: (0,0))
+                    let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
+                    path.addEllipse(in: CGRect(x: point1.x - 5, y: point1.y - 5, width: 10, height: 10))
+
+                    
+                }
+                .fill(Color.red)
+                                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    
+                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*2, origin: (0,0))
+                    let point2 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
+                    path.addEllipse(in: CGRect(x: point2.x - 5, y: point2.y - 5, width: 10, height: 10))
+                    
+                }
+                .fill(Color.cyan)
+                
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    
+                    var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[3].categoryPercentage)*2, origin: (0,0))
+                    let point3 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
+                    path.addEllipse(in: CGRect(x: point3.x - 5, y: point3.y - 5, width: 10, height: 10))
+                    
+                }
+                .fill(Color.yellow)
+                
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    
+                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[4].categoryPercentage)*2, origin: (0,0))
+                    let point4 = CGPoint(x: center.x - endpoint.x, y: center.y - endpoint.y)
+                    path.addEllipse(in: CGRect(x: point4.x - 5, y: point4.y - 5, width: 10, height: 10))
+                    
+                }
+                .fill(Color.blue)
+                
+                
+
+                
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    
+                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[5].categoryPercentage)*2, origin: (0,0))
+                    let point6 = CGPoint(x: center.x + endpoint.x, y: center.y - endpoint.y)
+                    path.addEllipse(in: CGRect(x: point6.x - 5, y: point6.y - 5, width: 10, height: 10))
+                    
+                }
+                .fill(Color.orange)
+                
+
+                
+                //Grid
+                
+                //.fill(Color.red)
+                //.aspectRatio(contentMode: .fit)
+                
+            }
+            
+            
+            if(chartData.count == 5) {
+                
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    
+                    var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*2, origin: (0,0))
+                    let point0 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
+                    path.move(to: point0)
+                    
+                    endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*2, origin: (0,0))
+                    let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
+                    path.addLine(to: point1)
+                    
+                    endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*2, origin: (0,0))
+                    let point2 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
+                    path.addLine(to: point2)
+                    
+                    endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[3].categoryPercentage)*2, origin: (0,0))
+                    let point3 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
+                    path.addLine(to: point3)
+
+                    
+                    endpoint = calculateEndPoint(angle: 360, distance: Double(chartData[4].categoryPercentage)*2, origin: (0,0))
+                    let point5 = CGPoint(x: center.x, y: center.y - endpoint.y)
+                    path.addLine(to: point5)
+
+                    
+                    
+                    path.addLine(to: point0)
+                    
+                }
+                //.stroke(Color.purple, lineWidth: 2)
+                .fill(Color.blue)
+                
+                
+                
+                //Origin
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 5, y: size.height / 2 - 5)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 10, height: 10))
+                    
+                }
+                .fill(Color.white)
+                
+                //Grid
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 50, y: size.height / 2 - 50)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 100, height: 100))
+                    
+                }
+                .stroke(Color.white)
+                
+                
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 100, y: size.height / 2 - 100)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 200, height: 200))
+                    
+                }
+                .stroke(Color.white)
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 150, y: size.height / 2 - 150)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 300, height: 300))
+                    
+                }
+                .stroke(Color.white)
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 200, y: size.height / 2 - 200)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 400, height: 400))
+                    
+                }
+                .stroke(Color.white)
+                
+
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    
+                    var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*2, origin: (0,0))
+                    let point0 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
+                    path.move(to: point0)
+                    
+                    endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*2, origin: (0,0))
+                    let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
+                    path.addLine(to: point1)
+                    
+                    endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*2, origin: (0,0))
+                    let point2 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
+                    path.addLine(to: point2)
+                    
+                    endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[3].categoryPercentage)*2, origin: (0,0))
+                    let point3 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
+                    path.addLine(to: point3)
+                    
+
+                    endpoint = calculateEndPoint(angle: 360, distance: Double(chartData[4].categoryPercentage)*2, origin: (0,0))
+                    let point5 = CGPoint(x: center.x, y: center.y - endpoint.y)
+                    path.addLine(to: point5)
+                    
+     
+                    
+                    
+                    path.addLine(to: point0)
+                    
+                }
+                .stroke(Color.white, lineWidth: 2)
+                
+
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    
+                    var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*2, origin: (0,0))
+                    let point0 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
+                    path.addEllipse(in: CGRect(x: point0.x - 5, y: point0.y - 5, width: 10, height: 10))
+                    
+                }
+                .fill(Color.purple)
+                            
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    
+                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*2, origin: (0,0))
+                    let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
+                    path.addEllipse(in: CGRect(x: point1.x - 5, y: point1.y - 5, width: 10, height: 10))
+
+                    
+                }
+                .fill(Color.red)
+                                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    
+                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*2, origin: (0,0))
+                    let point2 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
+                    path.addEllipse(in: CGRect(x: point2.x - 5, y: point2.y - 5, width: 10, height: 10))
+                    
+                }
+                .fill(Color.cyan)
+                
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    
+                    var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[3].categoryPercentage)*2, origin: (0,0))
+                    let point3 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
+                    path.addEllipse(in: CGRect(x: point3.x - 5, y: point3.y - 5, width: 10, height: 10))
+                    
+                }
+                .fill(Color.yellow)
+
+                
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    
+                    var endpoint = calculateEndPoint(angle: 360, distance: Double(chartData[4].categoryPercentage)*2, origin: (0,0))
+                    let point5 = CGPoint(x: center.x, y: center.y - endpoint.y)
+                    path.addEllipse(in: CGRect(x: point5.x - 5, y: point5.y - 5, width: 10, height: 10))
+                    
+                }
+                .fill(Color.green)
+            
+                //Grid
+                
+                //.fill(Color.red)
+                //.aspectRatio(contentMode: .fit)
+                
+            }
+            
+            
+            
+            if(chartData.count == 4) {
+                
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+
+                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[0].categoryPercentage)*2, origin: (0,0))
+                    let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
+                    path.move(to: point1)
+                    
+                    endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*2, origin: (0,0))
+                    let point2 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
+                    path.addLine(to: point2)
+                    
+ 
+                    endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*2, origin: (0,0))
+                    let point4 = CGPoint(x: center.x - endpoint.x, y: center.y - endpoint.y)
+                    path.addLine(to: point4)
+                    
+                    
+                    endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[3].categoryPercentage)*2, origin: (0,0))
+                    let point6 = CGPoint(x: center.x + endpoint.x, y: center.y - endpoint.y)
+                    path.addLine(to: point6)
+                    
+                    
+                    path.addLine(to: point1)
+                    
+                }
+                //.stroke(Color.purple, lineWidth: 2)
+                .fill(Color.blue)
+                
+                
+                
+                //Origin
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 5, y: size.height / 2 - 5)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 10, height: 10))
+                    
+                }
+                .fill(Color.white)
+                
+                //Grid
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 50, y: size.height / 2 - 50)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 100, height: 100))
+                    
+                }
+                .stroke(Color.white)
+                
+                
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 100, y: size.height / 2 - 100)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 200, height: 200))
+                    
+                }
+                .stroke(Color.white)
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 150, y: size.height / 2 - 150)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 300, height: 300))
+                    
+                }
+                .stroke(Color.white)
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 200, y: size.height / 2 - 200)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 400, height: 400))
+                    
+                }
+                .stroke(Color.white)
+
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    
+
+                    
+                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[0].categoryPercentage)*2, origin: (0,0))
+                    var point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
+                    path.move(to: point1)
+                    
+                    endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*2, origin: (0,0))
+                    let point2 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
+                    path.addLine(to: point2)
+                    
+  
+                    endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*2, origin: (0,0))
+                    let point4 = CGPoint(x: center.x - endpoint.x, y: center.y - endpoint.y)
+                    path.addLine(to: point4)
+                    
+                    
+                    endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[3].categoryPercentage)*2, origin: (0,0))
+                    let point6 = CGPoint(x: center.x + endpoint.x, y: center.y - endpoint.y)
+                    path.addLine(to: point6)
+                    
+                    
+                    path.addLine(to: point1)
+                    
+                }
+                .stroke(Color.white, lineWidth: 2)
+                
+
+
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    
+                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[0].categoryPercentage)*2, origin: (0,0))
+                    let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
+                    path.addEllipse(in: CGRect(x: point1.x - 5, y: point1.y - 5, width: 10, height: 10))
+
+                    
+                }
+                .fill(Color.red)
+                                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    
+                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*2, origin: (0,0))
+                    let point2 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
+                    path.addEllipse(in: CGRect(x: point2.x - 5, y: point2.y - 5, width: 10, height: 10))
+                    
+                }
+                .fill(Color.cyan)
+                
+                
+
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    
+                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*2, origin: (0,0))
+                    let point4 = CGPoint(x: center.x - endpoint.x, y: center.y - endpoint.y)
+                    path.addEllipse(in: CGRect(x: point4.x - 5, y: point4.y - 5, width: 10, height: 10))
+                    
+                }
+                .fill(Color.blue)
+                
+                
+
+                
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    
+                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[3].categoryPercentage)*2, origin: (0,0))
+                    let point6 = CGPoint(x: center.x + endpoint.x, y: center.y - endpoint.y)
+                    path.addEllipse(in: CGRect(x: point6.x - 5, y: point6.y - 5, width: 10, height: 10))
+                    
+                }
+                .fill(Color.orange)
+                
+
+                
+                //Grid
+                
+                //.fill(Color.red)
+                //.aspectRatio(contentMode: .fit)
+                
+            }
+            
+            if(chartData.count == 3) {
+                
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+
+                    
+                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[0].categoryPercentage)*2, origin: (0,0))
+                    let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
+                    path.move(to: point1)
+                    
+
+                    
+                    endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[1].categoryPercentage)*2, origin: (0,0))
+                    let point3 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
+                    path.addLine(to: point3)
+                    
+
+                    
+                    endpoint = calculateEndPoint(angle: 360, distance: Double(chartData[2].categoryPercentage)*2, origin: (0,0))
+                    let point5 = CGPoint(x: center.x, y: center.y - endpoint.y)
+                    path.addLine(to: point5)
+
+                    
+                    path.addLine(to: point1)
+                    
+                }
+                //.stroke(Color.purple, lineWidth: 2)
+                .fill(Color.blue)
+                
+                
+                
+                //Origin
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 5, y: size.height / 2 - 5)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 10, height: 10))
+                    
+                }
+                .fill(Color.white)
+                
+                //Grid
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 50, y: size.height / 2 - 50)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 100, height: 100))
+                    
+                }
+                .stroke(Color.white)
+                
+                
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 100, y: size.height / 2 - 100)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 200, height: 200))
+                    
+                }
+                .stroke(Color.white)
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 150, y: size.height / 2 - 150)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 300, height: 300))
+                    
+                }
+                .stroke(Color.white)
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 200, y: size.height / 2 - 200)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 400, height: 400))
+                    
+                }
+                .stroke(Color.white)
+
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    
+
+                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[0].categoryPercentage)*2, origin: (0,0))
+                    let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
+                    path.move(to: point1)
+
+                    endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[1].categoryPercentage)*2, origin: (0,0))
+                    let point3 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
+                    path.addLine(to: point3)
+                    
+
+                    endpoint = calculateEndPoint(angle: 360, distance: Double(chartData[2].categoryPercentage)*2, origin: (0,0))
+                    let point5 = CGPoint(x: center.x, y: center.y - endpoint.y)
+                    path.addLine(to: point5)
+
+                    
+                    path.addLine(to: point1)
+                    
+                }
+                .stroke(Color.white, lineWidth: 2)
+                
+
+
+                            
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    
+                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[0].categoryPercentage)*2, origin: (0,0))
+                    let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
+                    path.addEllipse(in: CGRect(x: point1.x - 5, y: point1.y - 5, width: 10, height: 10))
+                }
+                .fill(Color.red)
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    
+                    var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[1].categoryPercentage)*2, origin: (0,0))
+                    let point3 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
+                    path.addEllipse(in: CGRect(x: point3.x - 5, y: point3.y - 5, width: 10, height: 10))
+                    
+                }
+                .fill(Color.yellow)
+                
+                
+
+                
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    
+                    var endpoint = calculateEndPoint(angle: 360, distance: Double(chartData[2].categoryPercentage)*2, origin: (0,0))
+                    let point5 = CGPoint(x: center.x, y: center.y - endpoint.y)
+                    path.addEllipse(in: CGRect(x: point5.x - 5, y: point5.y - 5, width: 10, height: 10))
+                    
+                }
+                .fill(Color.green)
+                
+
+
+                
+                //Grid
+                
+                //.fill(Color.red)
+                //.aspectRatio(contentMode: .fit)
+                
+            }
+            
+            if(chartData.count == 2 || chartData.count == 1 || chartData.count == 0) {
+                
+                //Origin
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 5, y: size.height / 2 - 5)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 10, height: 10))
+                    
+                }
+                .fill(Color.white)
+                
+                //Grid
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 50, y: size.height / 2 - 50)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 100, height: 100))
+                    
+                }
+                .stroke(Color.white)
+                
+                
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 100, y: size.height / 2 - 100)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 200, height: 200))
+                    
+                }
+                .stroke(Color.white)
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 150, y: size.height / 2 - 150)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 300, height: 300))
+                    
+                }
+                .stroke(Color.white)
+                
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - 200, y: size.height / 2 - 200)
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 400, height: 400))
+                    
+                }
+                .stroke(Color.white)
+
+                
+            }
+            
+            /*
+             Outlier circles
+             */
+            
+            if(showOutliersHighRadar){
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - ((radarOutliersHighFlippedPercentage + 50) * 2), y: size.height / 2 -  ((radarOutliersHighFlippedPercentage + 50) * 2))
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: (radarOutliersHighFlippedPercentage + 50) * 4, height: (radarOutliersHighFlippedPercentage + 50) * 4))
+                    
+                }
+                .stroke(Color.red)
+            }
+            
+            if(showOutliersLowRadar && radarOutliersLowPercentage > 2){
+                Path { path in
+                    
+                    //Distance calibrated to 200 (multiply cat percentage by 2)
+                    
+                    let center = CGPoint(x: size.width / 2 - ((radarOutliersLowPercentage) * 2), y: size.height / 2 -  ((radarOutliersLowPercentage) * 2))
+                    let origin = CGPoint(x: 0, y: 0)
+                    let radius: CGFloat = size.width / 2
+                    
+                    path.addEllipse(in: CGRect(x: center.x, y: center.y, width: (radarOutliersLowPercentage) * 4, height: (radarOutliersLowPercentage) * 4))
+                    
+                }
+                .stroke(Color.red)
+            }
+            
         }
+        
+
+        
         .onAppear(){
-            updatePieChart()
+            updateRadarChart()
             
             print(Double(chartData[0].categoryPercentage))
         }
-        .onChange(of: outliersHigh){ newVal in
-            showOutliersHighPie = true
+        .onChange(of: radarOutliersHighPercentage){ newVal in
+            
+            print(radarOutliersHighFlippedPercentage + 50)
+            showOutliersHighRadar = true
             timer?.invalidate()
             timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: false){ timer in
                 withAnimation(.easeOut){
-                    showOutliersLowPie = false
-                    showOutliersHighPie = false
+                    showOutliersLowRadar = false
+                    showOutliersHighRadar = false
                 }
             }
             
         }
-        .onChange(of: pieOutliersLowPercentage){ newVal in
-            showOutliersLowPie = true
+        .onChange(of: radarOutliersLowPercentage){ newVal in
+            showOutliersLowRadar = true
             timer?.invalidate()
             timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: false){ timer in
                 withAnimation(.easeOut){
-                    showOutliersLowPie = false
-                    showOutliersHighPie = false
+                    showOutliersLowRadar = false
+                    showOutliersHighRadar = false
                 }
             }
             
@@ -2580,11 +3811,9 @@ struct CircleShapeRadar: View {
         
     }
     
-    func updatePieChart(){
+    func updateRadarChart(){
         var total = chartData.reduce(0) { $0 + 100 + ($1.categoryPercentage*0)}
-        pieHundred = Int(total / chartData.count)
         
-        pieTotal = total
     }
 }
 

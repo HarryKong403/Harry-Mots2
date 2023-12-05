@@ -77,6 +77,7 @@
 		E06924902A5DD8D000E4C968 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E069248F2A5DD8D000E4C968 /* ProfileView.swift */; };
 		E06924922A5E023E00E4C968 /* FinalProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E06924912A5E023E00E4C968 /* FinalProfileView.swift */; };
 		E08F55F62A6C752D00F128B4 /* backgroundGradient.swift in Sources */ = {isa = PBXBuildFile; fileRef = E08F55F52A6C752D00F128B4 /* backgroundGradient.swift */; };
+		F1A1C0322B18023200332EB1 /* DataModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = F1A1C0302B18023200332EB1 /* DataModel.xcdatamodeld */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -150,6 +151,7 @@
 		E069248F2A5DD8D000E4C968 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		E06924912A5E023E00E4C968 /* FinalProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinalProfileView.swift; sourceTree = "<group>"; };
 		E08F55F52A6C752D00F128B4 /* backgroundGradient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = backgroundGradient.swift; sourceTree = "<group>"; };
+		F1A1C0312B18023200332EB1 /* DataModel.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = DataModel.xcdatamodel; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -286,7 +288,7 @@
 		9BCAD4812A1809E800BECBEF /* CoreDataModel */ = {
 			isa = PBXGroup;
 			children = (
-				9B2E26E22B19374A00FB28E9 /* DataModel.xcdatamodeld */,
+				F1A1C0302B18023200332EB1 /* DataModel.xcdatamodeld */,
 				9BCAD4852A1C1CD500BECBEF /* DataController.swift */,
 			);
 			path = CoreDataModel;
@@ -506,9 +508,9 @@
 				B47243F72957D4760074379F /* SettingsView.swift in Sources */,
 				B47243F52957D2A20074379F /* VaccinationSubview.swift in Sources */,
 				61E995E22A4773E9006F2CBD /* BasicInfoView.swift in Sources */,
-				9B2E26E42B19374A00FB28E9 /* DataModel.xcdatamodeld in Sources */,
 				61F0CA082A43F221007DF81F /* ReportMenuView.swift in Sources */,
 				B46A2DC02980E7E000BBA610 /* FormViewModel.swift in Sources */,
+				F1A1C0322B18023200332EB1 /* DataModel.xcdatamodeld in Sources */,
 				B43195022977ACC7009587C4 /* AdvancedView.swift in Sources */,
 				9BD87A922A6F38C600F8501A /* ViewDebug.swift in Sources */,
 				B43D1B7D2932DACC0072E40E /* SubjectiveView.swift in Sources */,
@@ -766,12 +768,12 @@
 /* End XCSwiftPackageProductDependency section */
 
 /* Begin XCVersionGroup section */
-		9B2E26E22B19374A00FB28E9 /* DataModel.xcdatamodeld */ = {
+		F1A1C0302B18023200332EB1 /* DataModel.xcdatamodeld */ = {
 			isa = XCVersionGroup;
 			children = (
-				9B2E26E32B19374A00FB28E9 /* DataModel.xcdatamodel */,
+				F1A1C0312B18023200332EB1 /* DataModel.xcdatamodel */,
 			);
-			currentVersion = 9B2E26E32B19374A00FB28E9 /* DataModel.xcdatamodel */;
+			currentVersion = F1A1C0312B18023200332EB1 /* DataModel.xcdatamodel */;
 			path = DataModel.xcdatamodeld;
 			sourceTree = "<group>";
 			versionGroupType = wrapper.xcdatamodel;
