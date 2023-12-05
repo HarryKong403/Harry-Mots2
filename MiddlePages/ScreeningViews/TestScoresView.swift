@@ -190,7 +190,9 @@ struct TestScoresView: View {
                 .frame(alignment: .center)
                 .padding(.horizontal)
         }
-        .listRowBackground(question.score ? Color(uiColor: UIColor(red: 0.00, green: 0.50, blue: 0.00, alpha: 0.15)) : Color(uiColor: UIColor(red: 0.97, green: 0.51, blue: 0.08, alpha: 0.15)))
+//        .listRowBackground(question.score ? Color(uiColor: UIColor(red: 0.00, green: 0.50, blue: 0.00, alpha: 0.15)) : Color(uiColor: UIColor(red: 0.97, green: 0.51, blue: 0.08, alpha: 0.15)))
+        .listRowBackground((question.status == 1) ? Color(uiColor: UIColor(red: 0.00, green: 0.50, blue: 0.00, alpha: 0.15)) : ((question.status == 0) ? Color(uiColor: UIColor(red: 0.50, green: 0.50, blue: 0.50, alpha: 0.15)) : Color(uiColor: UIColor(red: 0.97, green: 0.51, blue: 0.08, alpha: 0.15))))
+        
     }
 }
 
@@ -462,7 +464,7 @@ extension TestScoresView {
                     ImagePickerView()
                         .disabled(sessionViewModel.observationImpressionCommentsIsOptedOut)
                     // Rich text window editor
-                    EditorScreen(element: "observationImpressionComments", text: sessionViewModel.observationImpressionText)
+                    EditorScreen(element: "observationImpressionComments", text: sessionViewModel.observationImpressionText, mutableString: sessionViewModel.observationImpressionText)
                 }
                 .navigationViewStyle(.stack)
                 .disabled(sessionViewModel.observationImpressionCommentsIsOptedOut)
@@ -474,21 +476,21 @@ extension TestScoresView {
                     
                     switch selectedIndex {
                     case 0:
-                        EditorScreen(element: "largeObjectManipulationComments", text: sessionViewModel.largeObjectManipulationText)
+                        EditorScreen(element: "largeObjectManipulationComments", text: sessionViewModel.largeObjectManipulationText, mutableString: sessionViewModel.largeObjectManipulationText)
                     case 1:
-                        EditorScreen(element: "stationaryComments", text: sessionViewModel.stationaryText)
+                        EditorScreen(element: "stationaryComments", text: sessionViewModel.stationaryText, mutableString: sessionViewModel.stationaryText)
                     case 2:
-                        EditorScreen(element: "locomotionComments", text: sessionViewModel.locomotionText)
+                        EditorScreen(element: "locomotionComments", text: sessionViewModel.locomotionText, mutableString: sessionViewModel.locomotionText)
                     case 3:
-                        EditorScreen(element: "movementComments", text: sessionViewModel.movementText)
+                        EditorScreen(element: "movementComments", text: sessionViewModel.movementText, mutableString: sessionViewModel.movementText)
                     case 4:
-                        EditorScreen(element: "graspingComments", text: sessionViewModel.graspingText)
+                        EditorScreen(element: "graspingComments", text: sessionViewModel.graspingText, mutableString: sessionViewModel.graspingText)
                     case 5:
-                        EditorScreen(element: "visualMotorIntegrationComments", text: sessionViewModel.visualMotorIntegrationText)
+                        EditorScreen(element: "visualMotorIntegrationComments", text: sessionViewModel.visualMotorIntegrationText, mutableString: sessionViewModel.visualMotorIntegrationText)
                     case 6:
-                        EditorScreen(element: "reflexComments", text: sessionViewModel.reflexText)
+                        EditorScreen(element: "reflexComments", text: sessionViewModel.reflexText, mutableString: sessionViewModel.reflexText)
                     default:
-                        EditorScreen(element: "observationImpressionComments", text: sessionViewModel.observationImpressionText)
+                        EditorScreen(element: "observationImpressionComments", text: sessionViewModel.observationImpressionText, mutableString: sessionViewModel.observationImpressionText)
                     }
                 }
                 .navigationViewStyle(.stack)
@@ -788,11 +790,11 @@ struct TotalScoreView: View {
             }
             if scoreValue / (scoreValue + skippedValue + incorrectValue) * 100 >= 80 {
                 Text("Pass") // Display "Pass" when score is 80% or higher
-                    .font(.custom("InriaSans", size: 24))
+                    .font(.custom("InriaSans", size: 48))
               
             } else {
                 Text("Needs Improvement") // Display "Needs Improvement" when score is less than 80%
-                    .font(.custom("InriaSans", size: 24))
+                    .font(.custom("InriaSans", size: 48))
             }
         }
     }
