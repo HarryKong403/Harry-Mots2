@@ -243,6 +243,7 @@ struct QuestionView: View {
             Group {
                 Button {
                     self.sessionViewModel.activeReport.score = false
+                    self.sessionViewModel.activeReport.status = -1
                     
                     sessionViewModel.correct[sessionViewModel.questionIndex] = 0
                     sessionViewModel.incorrect[sessionViewModel.questionIndex] = 1
@@ -370,6 +371,7 @@ struct QuestionView: View {
             Group {
                 Button {
                     self.sessionViewModel.activeReport.score = true
+                    self.sessionViewModel.activeReport.status = 1
                     
                     sessionViewModel.correct[sessionViewModel.questionIndex] = 1
                     sessionViewModel.incorrect[sessionViewModel.questionIndex] = 0
@@ -498,6 +500,7 @@ var body: some View {
                     
                     Button {
                         self.sessionViewModel.activeReport.score = false
+                        self.sessionViewModel.activeReport.status = 0
                         
                         sessionViewModel.correct[ sessionViewModel.questionIndex] = 0
                         sessionViewModel.incorrect[ sessionViewModel.questionIndex] = 0

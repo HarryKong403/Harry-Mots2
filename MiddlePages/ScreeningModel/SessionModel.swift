@@ -18,6 +18,7 @@ struct ScreeningQuestionReport {
     var score: Bool
     var notes: String
     var repeats: Int
+    var status: Int
    
     var videoURL: NSURL?
     var photo: UIImage?

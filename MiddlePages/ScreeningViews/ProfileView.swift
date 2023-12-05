@@ -53,6 +53,8 @@ struct ProfileView: View {
             
             indicatesrRequiredField
            
+//            EditorScreen(element: "observationImpressionComments", text: sessionViewModel.observationImpressionText, mutableString: sessionViewModel.observationImpressionText)
+                        
             Form {
                backgroundInfo
                 

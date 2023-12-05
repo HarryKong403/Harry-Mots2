@@ -12,9 +12,13 @@ struct EditorScreen: View {
     @EnvironmentObject var sessionViewModel: SessionViewModel
     @StateObject var context = RichTextContext()
     
+    @State private var showingNote = false
+    @State private var abbrevDetect = false
+    
     var element: String
 
     @State var text: NSAttributedString
+    @State var mutableString = NSMutableAttributedString.empty
     
     var body: some View {
         VStack {
@@ -29,6 +33,12 @@ struct EditorScreen: View {
         .viewDebug()
     }
     
+}
+
+extension String {
+    func contains(_ strings: [String: String]) -> Bool {
+        strings.keys.contains { contains($0) }
+    }
 }
 
 extension EditorScreen {
@@ -49,9 +59,23 @@ extension EditorScreen {
             trailingButtons: {}
         )
     }
-    
+        
     var saveButton: some View {
         Button(action: {
+            if text.string.lowercased().contains(abbreviations) {
+                abbrevDetect = true
+                
+                for (abbrev, phrase) in abbreviations {
+                    text = NSAttributedString(string: text.string.replacingOccurrences(of: abbrev, with: phrase))
+                    
+                    
+                }
+            } else {
+                abbrevDetect = false
+            }
+            
+            showingNote = true
+            
             switch element {
             case "additionalComments":
                 sessionViewModel.additionalCommentsText = text
@@ -84,6 +108,8 @@ extension EditorScreen {
             default:
                 print("No match for textbox.")
             }
+            
+//            print(AttributedString(text))
         }) {
             Text("Save")
                 .font(.custom("InriaSans-Regular", size: 36))
@@ -93,6 +119,13 @@ extension EditorScreen {
                 .cornerRadius(10)
         }
         .padding(.bottom, 20)
+        .alert(isPresented: $showingNote) {
+            if abbrevDetect {
+                Alert(title: Text("Abbreviations have been converted."), message: Text("Please review text."), dismissButton: .default(Text("OK")))
+            } else {
+                Alert(title: Text("No abbreviations used."), dismissButton: .default(Text("OK")))
+            }
+        }
     }
 }
 

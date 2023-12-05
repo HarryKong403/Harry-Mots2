@@ -228,7 +228,7 @@ class SessionViewModel: ObservableObject {
                     return report.questionResults[self.questionIndex]
                 }
             }
-            return ScreeningQuestionReport(description: ScreeningQuestionDescriptor(id: "", question: "", category: "", subCategory: "", prompt: "", procedure: "", helpers: [], image: "", childViewImage: "", maxTime: 0.0, ageRange: ""), index: 0, time: 0.0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0, videoURL: nil, photo: nil)
+            return ScreeningQuestionReport(description: ScreeningQuestionDescriptor(id: "", question: "", category: "", subCategory: "", prompt: "", procedure: "", helpers: [], image: "", childViewImage: "", maxTime: 0.0, ageRange: ""), index: 0, time: 0.0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0, status: 0, videoURL: nil, photo: nil)
         }
         
         set {
@@ -341,7 +341,7 @@ class SessionViewModel: ObservableObject {
 //            return ScreeningQuestionReport(description: question,  index: 0, time: 0.0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0, videoURL: nil, photo: nil)
 //        }, subjectiveAssessment: ScreeningSubjectiveAssessment())
         if let models = self.model {
-            self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults:  models.questions.enumerated().map({ScreeningQuestionReport(description: $1,  index: 0, time: 0.0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0, videoURL: nil, photo: nil)}), subjectiveAssessment: ScreeningSubjectiveAssessment());
+            self.report = ScreeningReport(test: self.testConfig, profile: self.profile, questionResults:  models.questions.enumerated().map({ScreeningQuestionReport(description: $1,  index: 0, time: 0.0, prompts: 0, procedures: 0, score: false, notes: "", repeats: 0, status: 0, videoURL: nil, photo: nil)}), subjectiveAssessment: ScreeningSubjectiveAssessment());
         }
        // self.questionIndex = 0
         self.section = .main
