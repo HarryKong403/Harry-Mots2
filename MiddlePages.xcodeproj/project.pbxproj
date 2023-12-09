@@ -75,6 +75,7 @@
 		E06924902A5DD8D000E4C968 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E069248F2A5DD8D000E4C968 /* ProfileView.swift */; };
 		E06924922A5E023E00E4C968 /* FinalProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E06924912A5E023E00E4C968 /* FinalProfileView.swift */; };
 		E08F55F62A6C752D00F128B4 /* backgroundGradient.swift in Sources */ = {isa = PBXBuildFile; fileRef = E08F55F52A6C752D00F128B4 /* backgroundGradient.swift */; };
+		F17301DA2B2410AD00F1810C /* WeakestCategoriesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17301D92B2410AD00F1810C /* WeakestCategoriesView.swift */; };
 		F1A1C0322B18023200332EB1 /* DataModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = F1A1C0302B18023200332EB1 /* DataModel.xcdatamodeld */; };
 /* End PBXBuildFile section */
 
@@ -147,6 +148,7 @@
 		E069248F2A5DD8D000E4C968 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		E06924912A5E023E00E4C968 /* FinalProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinalProfileView.swift; sourceTree = "<group>"; };
 		E08F55F52A6C752D00F128B4 /* backgroundGradient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = backgroundGradient.swift; sourceTree = "<group>"; };
+		F17301D92B2410AD00F1810C /* WeakestCategoriesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeakestCategoriesView.swift; sourceTree = "<group>"; };
 		F1A1C0312B18023200332EB1 /* DataModel.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = DataModel.xcdatamodel; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -189,6 +191,7 @@
 				B4294C162925D3EA00706D86 /* CompletionView.swift */,
 				984E18BD2A9861E300EB1159 /* ConfigureOrderView.swift */,
 				61F0CA042A43F221007DF81F /* ConfigureReportView.swift */,
+				F17301D92B2410AD00F1810C /* WeakestCategoriesView.swift */,
 				E06924912A5E023E00E4C968 /* FinalProfileView.swift */,
 				989AFB7C2A68E81A008378FD /* FinalReportPreviewView.swift */,
 				98C59F6A2A69963900DB34A5 /* FinalReportView.swift */,
@@ -526,6 +529,7 @@
 				61F0CA012A43F174007DF81F /* ChildMoodAndShirtColorView.swift in Sources */,
 				61F0CA0A2A43F3F3007DF81F /* ConfigureReportMenuModel.swift in Sources */,
 				9BD87A902A6F38BC00F8501A /* Image.swift in Sources */,
+				F17301DA2B2410AD00F1810C /* WeakestCategoriesView.swift in Sources */,
 				E06924902A5DD8D000E4C968 /* ProfileView.swift in Sources */,
 				B47243FF2957D4AC0074379F /* SignUpView.swift in Sources */,
 				B4294C0B2925873600706D86 /* RecentsModel.swift in Sources */,
