@@ -12,9 +12,13 @@ struct EditorScreen: View {
     @EnvironmentObject var sessionViewModel: SessionViewModel
     @StateObject var context = RichTextContext()
     
+    @State private var showingNote = false
+    @State private var abbrevDetect = false
+    
     var element: String
 
     @State var text: NSAttributedString
+    @State var mutableString = NSMutableAttributedString.empty
     
     var body: some View {
         VStack {
@@ -29,6 +33,12 @@ struct EditorScreen: View {
         .viewDebug()
     }
     
+}
+
+extension String {
+    func contains(_ strings: [String: String]) -> Bool {
+        strings.keys.contains { contains($0) }
+    }
 }
 
 extension EditorScreen {
@@ -49,25 +59,57 @@ extension EditorScreen {
             trailingButtons: {}
         )
     }
-    
+        
     var saveButton: some View {
         Button(action: {
-            if element == "additionalComments" {
-                sessionViewModel.additionalCommentsText = text
-            } else if element == "attentionEmotionSocial" {
-                sessionViewModel.attentionSocialEmotionalFunctioningText = text
-            } else if element == "riskSummary" {
-                sessionViewModel.riskSummaryText = text
-            } else if element == "summaryOfConclusions" {
-                sessionViewModel.summaryOfConclusionsText = text
-            } else if element == "furtherTasksAndRecommendations" {
-                sessionViewModel.furtherTasksAndRecommendationsText = text
-            } else if element == "technologyDetails" {
-                sessionViewModel.technologyDetailsText = text
-            } else if element == "observationImpressionComments" {
-                sessionViewModel.observationImpressionText = text
+            if text.string.lowercased().contains(abbreviations) {
+                abbrevDetect = true
+                
+                for (abbrev, phrase) in abbreviations {
+                    text = NSAttributedString(string: text.string.replacingOccurrences(of: abbrev, with: phrase))
+                    
+                    
+                }
+            } else {
+                abbrevDetect = false
             }
             
+            showingNote = true
+            
+            switch element {
+            case "additionalComments":
+                sessionViewModel.additionalCommentsText = text
+            case "attentionEmotionSocial":
+                sessionViewModel.attentionSocialEmotionalFunctioningText = text
+            case "riskSummary":
+                sessionViewModel.riskSummaryText = text
+            case "summaryOfConclusions":
+                sessionViewModel.summaryOfConclusionsText = text
+            case "furtherTasksAndRecommendations":
+                sessionViewModel.furtherTasksAndRecommendationsText = text
+            case "technologyDetails":
+                sessionViewModel.technologyDetailsText = text
+            case "observationImpressionComments":
+                sessionViewModel.observationImpressionText = text
+            case "largeObjectManipulationComments":
+                sessionViewModel.largeObjectManipulationText = text
+            case "stationaryComments":
+                sessionViewModel.stationaryText = text
+            case "locomotionComments":
+                sessionViewModel.locomotionText = text
+            case "movementComments":
+                sessionViewModel.movementText = text
+            case "graspingComments":
+                sessionViewModel.graspingText = text
+            case "visualMotorIntegrationComments":
+                sessionViewModel.visualMotorIntegrationText = text
+            case "reflexComments":
+                sessionViewModel.reflexText = text
+            default:
+                print("No match for textbox.")
+            }
+            
+//            print(AttributedString(text))
         }) {
             Text("Save")
                 .font(.custom("InriaSans-Regular", size: 36))
@@ -77,6 +119,13 @@ extension EditorScreen {
                 .cornerRadius(10)
         }
         .padding(.bottom, 20)
+        .alert(isPresented: $showingNote) {
+            if abbrevDetect {
+                Alert(title: Text("Abbreviations have been converted."), message: Text("Please review text."), dismissButton: .default(Text("OK")))
+            } else {
+                Alert(title: Text("No abbreviations used."), dismissButton: .default(Text("OK")))
+            }
+        }
     }
 }
 

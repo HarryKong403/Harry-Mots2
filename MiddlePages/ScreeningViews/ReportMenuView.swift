@@ -68,7 +68,7 @@ extension ReportMenuView{
 
 extension ReportMenuView{
     var configureGraph: some View{
-        NavigationLink(destination: ConfigureReportView()) {
+        NavigationLink(destination: ConfigureReportView().environmentObject(sessionViewModel)) {
             ZStack {
                 HStack(spacing: 20){
                     Image(systemName: "chart.line.uptrend.xyaxis.circle")

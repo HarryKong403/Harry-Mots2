@@ -491,7 +491,7 @@ extension SubjectiveView {
                 .font(.custom("InriaSans-bold", size: 26))
 
             // Rich text window editor
-            EditorScreen(element: "additionalComments", text: sessionViewModel.additionalCommentsText)
+            EditorScreen(element: "additionalComments", text: sessionViewModel.additionalCommentsText, mutableString: sessionViewModel.additionalCommentsText)
 
         }
         .navigationViewStyle(.stack)

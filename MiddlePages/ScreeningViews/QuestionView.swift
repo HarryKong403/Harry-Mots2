@@ -33,6 +33,7 @@ struct QuestionView: View {
     @State private var showingPrompt = false
     @State private var showingProcedure = false
     @State private var showingNotes = false
+    @State private var showingChildView = false
 
     @State private var startTime: Date = Date()
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
@@ -124,15 +125,42 @@ struct QuestionView: View {
             }
             
             Spacer()
-            Image(sessionViewModel.activeQuestion.image)
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-                .onTapGesture {
-                    withAnimation {
-                        self.imageFocused = UIImage(named: sessionViewModel.activeQuestion.image);
+            
+            VStack {
+                HStack {
+                    if sessionViewModel.activeQuestion.childViewImage != "" {
+                        Text("Tap for Child View: ")
+                            .font(.inria)
+                        
+                        Button {
+                            showingChildView = true
+                        } label: {
+                            Image(sessionViewModel.activeQuestion.childViewImage)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 100)
+                        }
+                        .popover(isPresented: $showingChildView) {
+                            Image(sessionViewModel.activeQuestion.childViewImage)
+                                .resizable()
+                                .scaledToFit()
+                        }
                     }
                 }
+                
+                Spacer()
+                
+                Image(sessionViewModel.activeQuestion.image)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                //                .onTapGesture {
+                //                    withAnimation {
+                //                        self.imageFocused = UIImage(named: sessionViewModel.activeQuestion.image);
+                //                    }
+                //                }
+            }
             Spacer()
+                        
             CyclicProgressView(secondsStart: sessionViewModel.activeQuestion.maxTime, secondsLeft: sessionViewModel.activeQuestion.maxTime - sessionViewModel.activeReport.time)
                                 .onAppear {
                                     self.startTime = Date();
@@ -215,6 +243,7 @@ struct QuestionView: View {
             Group {
                 Button {
                     self.sessionViewModel.activeReport.score = false
+                    self.sessionViewModel.activeReport.status = -1
                     
                     sessionViewModel.correct[sessionViewModel.questionIndex] = 0
                     sessionViewModel.incorrect[sessionViewModel.questionIndex] = 1
@@ -342,6 +371,7 @@ struct QuestionView: View {
             Group {
                 Button {
                     self.sessionViewModel.activeReport.score = true
+                    self.sessionViewModel.activeReport.status = 1
                     
                     sessionViewModel.correct[sessionViewModel.questionIndex] = 1
                     sessionViewModel.incorrect[sessionViewModel.questionIndex] = 0
@@ -470,6 +500,7 @@ var body: some View {
                     
                     Button {
                         self.sessionViewModel.activeReport.score = false
+                        self.sessionViewModel.activeReport.status = 0
                         
                         sessionViewModel.correct[ sessionViewModel.questionIndex] = 0
                         sessionViewModel.incorrect[ sessionViewModel.questionIndex] = 0

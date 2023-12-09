@@ -53,6 +53,8 @@ struct ProfileView: View {
             
             indicatesrRequiredField
            
+//            EditorScreen(element: "observationImpressionComments", text: sessionViewModel.observationImpressionText, mutableString: sessionViewModel.observationImpressionText)
+                        
             Form {
                backgroundInfo
                 
@@ -481,6 +483,7 @@ extension ProfileView{
                     Text("Upload/Take a picture of child ")
                     Spacer()
                     PhotoPickerView()
+                        .environmentObject(sessionViewModel)
                 }
             }
         }

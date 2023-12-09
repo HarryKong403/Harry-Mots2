@@ -1547,10 +1547,6 @@ extension ConfigureReportView{
                                 }
                                 
                             }
-                            
-                            
-                            
-
                         }
                     }
                     //160 px extra space for Rule Mark labels (eg mean, median, std dev)
@@ -1622,9 +1618,6 @@ extension ConfigureReportView{
                                         Spacer()
                                     }
                                 }
-                                
-                                
-                                
                             }
                         }
                     }

@@ -34,14 +34,12 @@ struct TestScoresView: View {
     
     @State private var searchText = ""
     
-    @State private var observationImpressionCommentsIsOptedOut = false
-    @State private var observationImpressionCommentsTextIsSaved = false
-    
     // patient profile button at the top
     @State private var showBasicInfo = false
     
     let scoreDisplayMode = ["Default", "By Category"]
     @State var selectedDisplayMode = "Default"
+    @State var selectedIndex = 0
     
     // temporary values and variables for test score diagram
     @State var scoreValue: Float = 0.0
@@ -63,7 +61,7 @@ struct TestScoresView: View {
                     
                     screeningTestScoresViewHeader
                    
-                    ByCategory(displayMode: $selectedDisplayMode)
+                    ByCategory(selectedIndex: $selectedIndex, displayMode: $selectedDisplayMode)
                     
                     assessmentDetails
                     
@@ -192,7 +190,9 @@ struct TestScoresView: View {
                 .frame(alignment: .center)
                 .padding(.horizontal)
         }
-        .listRowBackground(question.score ? .green : Color.accentColor)
+//        .listRowBackground(question.score ? Color(uiColor: UIColor(red: 0.00, green: 0.50, blue: 0.00, alpha: 0.15)) : Color(uiColor: UIColor(red: 0.97, green: 0.51, blue: 0.08, alpha: 0.15)))
+        .listRowBackground((question.status == 1) ? Color(uiColor: UIColor(red: 0.00, green: 0.50, blue: 0.00, alpha: 0.15)) : ((question.status == 0) ? Color(uiColor: UIColor(red: 0.50, green: 0.50, blue: 0.50, alpha: 0.15)) : Color(uiColor: UIColor(red: 0.97, green: 0.51, blue: 0.08, alpha: 0.15))))
+        
     }
 }
 
@@ -231,9 +231,9 @@ extension TestScoresView {
 struct ByCategory: View {
     @EnvironmentObject var sessionViewModel: SessionViewModel
 
-    @State private var selectedIndex = 0
-    @Binding var displayMode: String
     let categories = ["Large Object Manipulation", "Stationary", "Locomotion", "Movement", "Grasping", "Visual Motor Integration", "Reflex"]
+    @Binding var selectedIndex: Int
+    @Binding var displayMode: String
     var body: some View {
         if displayMode == "By Category" {
             VStack {
@@ -252,14 +252,15 @@ struct ByCategory: View {
             }
         }
     }
-        func incrementIndex() {
-            selectedIndex = (selectedIndex + 1) % categories.count
-        }
-        
-        func decrementIndex() {
-            selectedIndex = (selectedIndex - 1 + categories .count) % categories .count
-        }
+    
+    func incrementIndex() {
+        selectedIndex = (selectedIndex + 1) % categories.count
     }
+    
+    func decrementIndex() {
+        selectedIndex = (selectedIndex - 1 + categories .count) % categories .count
+    }
+}
 
 enum ArrowDirection {
     case left
@@ -340,14 +341,93 @@ extension TestScoresView {
     var observationImpressionComments: some View{
         VStack {
             HStack {
-                if observationImpressionCommentsIsOptedOut {
-                    Text("Observation & Impression Comments")
-                        .font(.custom("InriaSans-bold", size: 26))
-                        .foregroundColor(.gray)
-                } else {
-                    Text("Observation & Impression Comments")
-                        .font(.custom("InriaSans-bold", size: 26))
+                if selectedDisplayMode == "Default" {
+                    if sessionViewModel.observationImpressionCommentsIsOptedOut {
+                        Text("Observation & Impression Comments")
+                            .font(.custom("InriaSans-bold", size: 26))
+                            .foregroundColor(.gray)
+                    } else {
+                        Text("Observation & Impression Comments")
+                            .font(.custom("InriaSans-bold", size: 26))
+                    }
+                } 
+                else {
+                    switch selectedIndex {
+                    case 0:
+                        if sessionViewModel.largeObjectManipulationCommentsIsOptedOut {
+                            Text("Large Object Manipulation Comments")
+                                .font(.custom("InriaSans-bold", size: 26))
+                                .foregroundColor(.gray)
+                        } else {
+                            Text("Large Object Manipulation Comments")
+                                .font(.custom("InriaSans-bold", size: 26))
+                        }
+                    case 1:
+                        if sessionViewModel.stationaryCommentsIsOptedOut {
+                            Text("Stationary Comments")
+                                .font(.custom("InriaSans-bold", size: 26))
+                                .foregroundColor(.gray)
+                        } else {
+                            Text("Stationary Comments")
+                                .font(.custom("InriaSans-bold", size: 26))
+                        }
+                    case 2:
+                        if sessionViewModel.locomotionCommentsIsOptedOut {
+                            Text("Locomotion Comments")
+                                .font(.custom("InriaSans-bold", size: 26))
+                                .foregroundColor(.gray)
+                        } else {
+                            Text("Locomotion Comments")
+                                .font(.custom("InriaSans-bold", size: 26))
+                        }
+                    case 3:
+                        if sessionViewModel.movementCommentsIsOptedOut {
+                            Text("Movement Comments")
+                                .font(.custom("InriaSans-bold", size: 26))
+                                .foregroundColor(.gray)
+                        } else {
+                            Text("Movement Comments")
+                                .font(.custom("InriaSans-bold", size: 26))
+                        }
+                    case 4:
+                        if sessionViewModel.graspingCommentsIsOptedOut {
+                            Text("Grasping Comments")
+                                .font(.custom("InriaSans-bold", size: 26))
+                                .foregroundColor(.gray)
+                        } else {
+                            Text("Grasping Comments")
+                                .font(.custom("InriaSans-bold", size: 26))
+                        }
+                    case 5:
+                        if sessionViewModel.visualMotorIntegrationCommentsIsOptedOut {
+                            Text("Visual Motor Integration Comments")
+                                .font(.custom("InriaSans-bold", size: 26))
+                                .foregroundColor(.gray)
+                        } else {
+                            Text("Visual Motor Integration Comments")
+                                .font(.custom("InriaSans-bold", size: 26))
+                        }
+                    case 6:
+                        if sessionViewModel.reflexCommentsIsOptedOut {
+                            Text("Reflex Comments")
+                                .font(.custom("InriaSans-bold", size: 26))
+                                .foregroundColor(.gray)
+                        } else {
+                            Text("ReflexComments")
+                                .font(.custom("InriaSans-bold", size: 26))
+                        }
+                    default:
+                        if sessionViewModel.observationImpressionCommentsIsOptedOut {
+                            Text("Observation & Impression Comments")
+                                .font(.custom("InriaSans-bold", size: 26))
+                                .foregroundColor(.gray)
+                        } else {
+                            Text("Observation & Impression Comments")
+                                .font(.custom("InriaSans-bold", size: 26))
+                        }
+                    }
                 }
+                
                 HStack{
                     Button(action: {
                         isPopoverPresented.toggle()
@@ -378,16 +458,45 @@ extension TestScoresView {
                 }
             }.padding(.horizontal)
             
-            // Create a RichTextEditor entity here
-            VStack {
-                ImagePickerView()
-                    .disabled(observationImpressionCommentsIsOptedOut)
-                // Rich text window editor
-                EditorScreen(element: "observationImpressionComments", text: sessionViewModel.observationImpressionText)
+            if selectedDisplayMode == "Default" {
+                // Create a RichTextEditor entity here
+                VStack {
+                    ImagePickerView()
+                        .disabled(sessionViewModel.observationImpressionCommentsIsOptedOut)
+                    // Rich text window editor
+                    EditorScreen(element: "observationImpressionComments", text: sessionViewModel.observationImpressionText, mutableString: sessionViewModel.observationImpressionText)
+                }
+                .navigationViewStyle(.stack)
+                .disabled(sessionViewModel.observationImpressionCommentsIsOptedOut)
+                .padding(.horizontal)
+            } else {
+                VStack {
+                    ImagePickerView()
+                        .disabled(sessionViewModel.observationImpressionCommentsIsOptedOut)
+                    
+                    switch selectedIndex {
+                    case 0:
+                        EditorScreen(element: "largeObjectManipulationComments", text: sessionViewModel.largeObjectManipulationText, mutableString: sessionViewModel.largeObjectManipulationText)
+                    case 1:
+                        EditorScreen(element: "stationaryComments", text: sessionViewModel.stationaryText, mutableString: sessionViewModel.stationaryText)
+                    case 2:
+                        EditorScreen(element: "locomotionComments", text: sessionViewModel.locomotionText, mutableString: sessionViewModel.locomotionText)
+                    case 3:
+                        EditorScreen(element: "movementComments", text: sessionViewModel.movementText, mutableString: sessionViewModel.movementText)
+                    case 4:
+                        EditorScreen(element: "graspingComments", text: sessionViewModel.graspingText, mutableString: sessionViewModel.graspingText)
+                    case 5:
+                        EditorScreen(element: "visualMotorIntegrationComments", text: sessionViewModel.visualMotorIntegrationText, mutableString: sessionViewModel.visualMotorIntegrationText)
+                    case 6:
+                        EditorScreen(element: "reflexComments", text: sessionViewModel.reflexText, mutableString: sessionViewModel.reflexText)
+                    default:
+                        EditorScreen(element: "observationImpressionComments", text: sessionViewModel.observationImpressionText, mutableString: sessionViewModel.observationImpressionText)
+                    }
+                }
+                .navigationViewStyle(.stack)
+                .disabled(sessionViewModel.observationImpressionCommentsIsOptedOut)
+                .padding(.horizontal)
             }
-            .navigationViewStyle(.stack)
-            .disabled(sessionViewModel.observationImpressionCommentsIsOptedOut)
-            .padding(.horizontal)
         }
     }
 }
@@ -468,7 +577,7 @@ extension TestScoresView {
 extension  TestScoresView {
     var saveButton: some View{
         Button(action: {
-            observationImpressionCommentsTextIsSaved = true
+            sessionViewModel.observationImpressionCommentsTextIsSaved = true
             presentationMode.wrappedValue.dismiss()
            
         }) {
@@ -477,7 +586,7 @@ extension  TestScoresView {
                     .font(.custom("InriaSans-Regular", size: 36))
                     .foregroundColor(.white)
                     .padding()
-                if observationImpressionCommentsTextIsSaved {
+                if sessionViewModel.observationImpressionCommentsTextIsSaved {
                     Image(systemName: "checkmark")
                         .font(.custom("InriaSans-Regular", size: 30))
                         .foregroundColor(Color("ui-background"))
@@ -681,11 +790,11 @@ struct TotalScoreView: View {
             }
             if scoreValue / (scoreValue + skippedValue + incorrectValue) * 100 >= 80 {
                 Text("Pass") // Display "Pass" when score is 80% or higher
-                    .font(.custom("InriaSans", size: 24))
+                    .font(.custom("InriaSans", size: 48))
               
             } else {
                 Text("Needs Improvement") // Display "Needs Improvement" when score is less than 80%
-                    .font(.custom("InriaSans", size: 24))
+                    .font(.custom("InriaSans", size: 48))
             }
         }
     }

@@ -18,6 +18,7 @@ struct ScreeningQuestionReport {
     var score: Bool
     var notes: String
     var repeats: Int
+    var status: Int
    
     var videoURL: NSURL?
     var photo: UIImage?
@@ -34,6 +35,7 @@ struct ScreeningQuestionDescriptor: Codable {
     let helpers: [String]
     
     let image: String //image id
+    let childViewImage: String
     let maxTime: TimeInterval
     let ageRange: String
 }
