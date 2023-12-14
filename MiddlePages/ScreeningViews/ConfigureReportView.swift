@@ -1,7 +1,22 @@
+
+
 import SwiftUI
 import Charts
 import WebKit
 import CoreData
+
+/*
+ Custom font usage
+ 
+ Text("8/12")
+     .font(.custom("InriaSans-Regular", size: 35))
+     .foregroundColor(.gray)
+     .bold()
+     .padding()
+ */
+
+
+//Custom color
  
  extension Color {
      static let forestGreen = Color(red: 34/255, green: 139/255, blue: 34/255)
@@ -14,6 +29,15 @@ import CoreData
      )
  }
  
+/* Here is the implementaiton of the main ConfigureReportView Struct
+ This main struct contains all of the connections to the model, state var, bindings, computed variables, and functions
+ to update the graphs both live & after report configuration (it is the ConfigureReportView, afterall.
+ 
+ This view includes many variables like charts, diagrams, stats, outlier sliders, & legend modifiers
+ that are implemented after with view variables or extensions to this view .
+ */
+
+
 struct ConfigureReportView: View {
 
     @Environment(\.managedObjectContext) private var viewContext
@@ -21,8 +45,48 @@ struct ConfigureReportView: View {
     @EnvironmentObject var sessionViewModel: SessionViewModel
     @State var scoreValue: Float = 0.0
     
+    /*
+     The view has functionality to toggle sessions from the current session to past sessions
+     using Core Data fetches & updating the var from fetch
+     
+     Here we store the days the coorespond to a session & enable toggling.
+     */
+    @State private var selectedSession: Session?
+    @State private var savedSession: Bool = false
     @State private var toggleSession = 1 //The index to the sessionOptions Array
+    @State var showPickSession = false //This controls the "calendar" symbol that allows activation of the pickSession view
+
     let sessionOptions = ["Last Session", "Current Session"]
+    
+    
+    //Dates updated when session picker gets opened, initilized with a simple array containing 4 example days.
+    @State var dateText: String
+    @State var selectedDateIndex: Int = 0
+    let sessionDates: [Date] = [
+        Date.now, //today
+        Calendar.current.date(byAdding: .day, value: -1, to: Date.now)!, //Yesterday
+        Calendar.current.date(byAdding: .day, value: -2, to: Date.now)!, //2 days ago
+        Calendar.current.date(byAdding: .day, value: -3, to: Date.now)!  //3 days ago
+    ]
+    var dateFormatter: DateFormatter {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .short
+        return formatter
+    }
+
+    //When the user deletes a core data session, an overlay shows to confirm deletion
+    //This activates the delete alert overlay
+    @State private var showAlert: Bool = false
+
+
+    /*
+     Graph configuration bindings
+     mean
+     median
+     deviation & variance
+     
+     calculated in upadate() and stored here to auto update the charts
+     */
     
     @State private var meanString: String = "100%"
     @State private var meanVal: Int = 100
@@ -42,34 +106,29 @@ struct ConfigureReportView: View {
     @State private var varianceString: String = "0%"
     @State private var varianceVal: Int = 100
     
-    @State var dateText: String
     
-    @State var selectedDateIndex: Int = 0
-    let sessionDates: [Date] = [
-        Date.now,
-        Calendar.current.date(byAdding: .day, value: -1, to: Date.now)!,
-        Calendar.current.date(byAdding: .day, value: -2, to: Date.now)!,
-        Calendar.current.date(byAdding: .day, value: -3, to: Date.now)!
-    ]
-    var dateFormatter: DateFormatter {
-        let formatter = DateFormatter()
-        formatter.dateStyle = .short
-        return formatter
-    }
 
+    /*
+     The core functionality of the checkbox configuration view
+     The view is linked to the sessionViewModel, where bindings are stored & passed to outside this view (to the final configuration report).
+     */
     
     let diagramTypes = ["Total Score", "Top Category Skipped", "Areas of Strength", "Bar Chart", "Scatter Plot", "Pie Chart", "Radar Chart", "Average/Mean", "Median", "Standard Deviation & Variance", "Weakest Categories"]
     
-        var diagramStates: [String: Binding<Bool>] {
-            [
-                "Bar Chart": $sessionViewModel.barChartIsChecked,
-                "Scatter Plot": $sessionViewModel.scatterChartIsChecked,
-                "Pie Chart": $sessionViewModel.pieChartIsChecked,
-                "Radar Chart": $sessionViewModel.radarChartIsChecked
-    
-            ]
-        }
+    var diagramStates: [String: Binding<Bool>] {
+        [
+            "Bar Chart": $sessionViewModel.barChartIsChecked,
+            "Scatter Plot": $sessionViewModel.scatterChartIsChecked,
+            "Pie Chart": $sessionViewModel.pieChartIsChecked,
+            "Radar Chart": $sessionViewModel.radarChartIsChecked
 
+        ]
+    }
+
+    
+    /* The lastSession is initialized to values that get overwritten upon update()
+     This is the "previous session" that the user can toggle to compare between two sessions
+     */
     @State var lastSession: [ChartAndGraphModel] = [
         .init(category: "Reflexes", categoryPercentage: 38, color: .blue ),
         .init(category: "Stationary", categoryPercentage: 58, color: .green ),
@@ -80,8 +139,17 @@ struct ConfigureReportView: View {
         .init(category: "Object Manipulation", categoryPercentage: 91, color: .yellow)
     ]
     
+    //Similarly, here is the current session array.
     let currentSession: [ChartAndGraphModel]
     
+    //Core data fetches the sessions when the view loads, and they are stored in this variable
+    @State private var sessions: [Session] = []
+
+    /*Chart Data
+     In this implementation, each chart gets its own copy of the whatever session is currently selected
+     Upon selected a session, update() gets called
+     and all of these variables are calculated, input, and displayed in the view
+     */
     
     @State private var chartData: [ChartAndGraphModel]
     @State private var sortedChartData: [ChartAndGraphModel]
@@ -97,6 +165,7 @@ struct ConfigureReportView: View {
     @State private var outlierMax: Double
     @State private var outlierMaxPercentage: Double
     
+    //You might wonder why there are three outlier variables instead of just two for high and low outliers.
     /* Bar outlier settings
      There are three (3) variables for the outliers.
      Two of the variables can be easily saved in the session
@@ -105,6 +174,7 @@ struct ConfigureReportView: View {
      one to represent the top outliers to remove
      one to "flip" the top outliers so that the slider UI runs right to left instead of right to left (UI)
      */
+    //Each chart gets its own copy using this strategy
     @State private var barOutliersHighFlipped: Double
     @State private var barOutliersHigh: Double
     @State private var barOutliersLow: Double
@@ -134,21 +204,13 @@ struct ConfigureReportView: View {
     @State private var radarOutliersHighFlippedPercentage: Double
     @State private var radarOutliersHighPercentage: Double
     @State private var radarOutliersLowPercentage: Double
-    
-    @State private var selectedSession: Session?
-    
-    @State private var savedSession: Bool = false
-    
-    @State private var showAlert: Bool = false
-    
-    //Outlier bars
+   
     @State private var showOutlierHighBar: Bool = false
     @State private var showOutlierLowBar: Bool = false
     @State private var showOutlierHighScat: Bool = false
     @State private var showOutlierLowScat: Bool = false
     
-    @State private var sessions: [Session] = []
-    //@FetchRequest(sortDescriptors: [NSSortDescriptor(keyPath: \Session.session_date, ascending: true)], animation: .default) var sessions: FetchedResults<Session>
+
 
     
     init(){
@@ -215,9 +277,13 @@ struct ConfigureReportView: View {
         self.radarOutliersLowPercentage = 0.0
         self.radarOutliersHighPercentage = 0.0
         
-
-        
     }
+    
+    /* updateChart()
+     Here is the most used function in this view
+     updateCharts() calculates new data for each of the charts when any are configure.
+     it is also used in the initialize function to change any placeholder data with data from the actual session
+     */
     
     func updateCharts() {
         if toggleSession == 0{
@@ -250,13 +316,9 @@ struct ConfigureReportView: View {
         }
         
         self.barDataCompare = []
-        let barDataCompareSorted: [ChartAndGraphModel] = []
-        
 
         for data in lastSession {
-            
             barDataCompare.append(data)
-            
         }
         
         
@@ -264,10 +326,6 @@ struct ConfigureReportView: View {
         self.medianValBar = Int(calculateMedian(session: barData))
         self.deviationValBar = calculateStandardDeviation(session: barData)
         self.deviationString = "\(Int(deviationValBar.standardDeviation))%"
-
-//        self.barOutliersLow = 0.0
-//        self.barOutliersHigh = 0.0
-//        self.barOutliersHighFlipped = Double(Int(currentSession.count / 2))
 
         self.scatterData = []
         for data in chartData {
@@ -280,10 +338,7 @@ struct ConfigureReportView: View {
         self.meanValScat = Int(calculateMean(session: scatterData))
         self.medianValScat = Int(calculateMedian(session: scatterData))
         self.deviationValScat = calculateStandardDeviation(session: scatterData)
-//        self.scatterOutliersLow = 0.0
-//        self.scatterOutliersHigh = 0.0
-//        self.scatterOutliersHighFlipped = Double(Int(currentSession.count / 2))
-//
+
         self.pieData = []
         for data in chartData {
             //Remove both upper and lower outliers using the sortedChartData
@@ -306,14 +361,15 @@ struct ConfigureReportView: View {
         
 
         for data in lastSession {
-            
             radarDataCompare.append(data)
-            
         }
-//        self.pieOutliersHigh = 0.0
-//        self.pieOutliersHighFlipped = Double(Int(currentSession.count / 2))
 
+        
+        //Data for charts updated
     }
+    /*Calculation fns for update()
+      mean, median, std. dev.
+     */
     
     func calculateMean(session: [ChartAndGraphModel]) -> Float{
         guard !session.isEmpty else {
@@ -365,10 +421,11 @@ struct ConfigureReportView: View {
         return (standardDeviation, variance)
     }
     
+    //After we select a session, we have to get the session *out* of core data and *into* the state variable
+    //So that all the views can update live
+    //This function simply sets a array up with new values from the CoreData selected session ManagedObject
     func loadSelectedSession(){
-        
-        print("load lastSession")
-        
+                
         var newLastSession: [ChartAndGraphModel] = [
             .init(category: "Reflexes", categoryPercentage: Int(selectedSession?.reflexScore ?? 0), color: .blue ),
             .init(category: "Stationary", categoryPercentage: Int(selectedSession?.stationaryScore ?? 0), color: .green ),
@@ -379,14 +436,12 @@ struct ConfigureReportView: View {
             .init(category: "Object Manipulation", categoryPercentage: Int(selectedSession?.largeObjectManipulationScore ?? 0), color: .yellow)
         ]
         
-        
-        //lastSession[0] = ChartAndGraphModel(category: "Reflexes", categoryPercentage: Int(selectedSession!.reflexScore), color: .blue )
-        
+                
         self.lastSession = newLastSession
         updateCharts()
     }
 
-    @State var showPickSession = false
+    
     @State private var timer: Timer? = nil
 
     var body: some View {
@@ -2166,9 +2221,7 @@ struct PieChartView: View {
         ZStack{
             if #available(iOS 17.0, *) {
                 Chart(pieData) { data in
-                    SectorMark(
-                        angle: .value("Pie Chart",data.categoryPercentage), angularInset: 1.7
-                    )
+                    SectorMark(angle: .value("Pie Chart",data.categoryPercentage), angularInset: 1.7)
                     .foregroundStyle(by: .value("Category", data.category))
                     .cornerRadius(3)
                     
@@ -6137,3 +6190,5 @@ extension ConfigureReportView{
     }
 
 
+
+ 
