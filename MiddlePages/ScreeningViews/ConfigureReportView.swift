@@ -5,16 +5,6 @@ import Charts
 import WebKit
 import CoreData
 
-/*
- Custom font usage
- 
- Text("8/12")
-     .font(.custom("InriaSans-Regular", size: 35))
-     .foregroundColor(.gray)
-     .bold()
-     .padding()
- */
-
 
 //Custom color
  
@@ -29,9 +19,9 @@ import CoreData
      )
  }
  
-/* Here is the implementaiton of the main ConfigureReportView Struct
- This main struct contains all of the connections to the model, state var, bindings, computed variables, and functions
- to update the graphs both live & after report configuration (it is the ConfigureReportView, afterall.
+/* Here is the implementation of the main ConfigureReportView Struct
+ This main struct contains all of the connections to the model, state var, bindings, computed variables,
+functions that update the graphs live, bindings to persist the configuration.
  
  This view includes many variables like charts, diagrams, stats, outlier sliders, & legend modifiers
  that are implemented after with view variables or extensions to this view .
@@ -426,7 +416,7 @@ struct ConfigureReportView: View {
     //This function simply sets a array up with new values from the CoreData selected session ManagedObject
     func loadSelectedSession(){
                 
-        var newLastSession: [ChartAndGraphModel] = [
+        let newLastSession: [ChartAndGraphModel] = [
             .init(category: "Reflexes", categoryPercentage: Int(selectedSession?.reflexScore ?? 0), color: .blue ),
             .init(category: "Stationary", categoryPercentage: Int(selectedSession?.stationaryScore ?? 0), color: .green ),
             .init(category: "Locomotion", categoryPercentage: Int(selectedSession?.locomotionScore ?? 0), color: .orange ),
@@ -516,7 +506,7 @@ struct ConfigureReportView: View {
                             
                             do {
                                 try viewContext.save()
-                                try viewContext.delete(tmp)
+                                viewContext.delete(tmp)
                                 try viewContext.save()
                             } catch {
                                 let err = error as NSError
@@ -602,12 +592,10 @@ struct ConfigureReportView: View {
                         diagrams
                         charts
                         
-                        
                     }
                 
                 }
 
-                
             }
             
             //Overlay layer
@@ -620,7 +608,7 @@ struct ConfigureReportView: View {
                             print("Update lastSession")
                             print("ReflexScore: \(selectedSession!.reflexScore)")
                             
-                            var newLastSession: [ChartAndGraphModel] = [
+                            let newLastSession: [ChartAndGraphModel] = [
                                 .init(category: "Reflexes", categoryPercentage: Int(selectedSession!.reflexScore), color: .blue ),
                                 .init(category: "Stationary", categoryPercentage: Int(selectedSession!.stationaryScore), color: .green ),
                                 .init(category: "Locomotion", categoryPercentage: Int(selectedSession!.locomotionScore), color: .orange ),
@@ -637,7 +625,6 @@ struct ConfigureReportView: View {
                             self.lastSession = newLastSession
                             updateCharts()
                         }
-                    
                 }
             }
 
@@ -664,9 +651,9 @@ struct ConfigureReportView: View {
                 print("Error fetching sessions")
             }
             
-            /* Both of these fetches return a session on a date */
-            print(sessionViewModel.getSessionIDsWithFetchedProperties(date: Date.now))  //Use on-device Core-Data store
-            print(sessionViewModel.getSessionIDsWithDate(date: Date.now)) //Use with multiple persistent stores
+            /* Both of these fetch sessions use the helper functions in the Model */
+            //print(sessionViewModel.getSessionIDsWithFetchedProperties(date: Date.now))  //Use on-device Core-Data store
+            //print(sessionViewModel.getSessionIDsWithDate(date: Date.now)) //Use with multiple persistent stores
             
 
             
@@ -769,7 +756,7 @@ struct blurView: UIViewRepresentable {
 }
 
 /* Pick Session
- This view allows the client to pick a Core Data Session that is persisently stored to d.isk
+ This view allows the client to pick a Core Data Session that is persisently stored to disk
  It also allows deletion of sessions with a configuration prompt for
  added confirmation.
  */
@@ -1210,7 +1197,7 @@ extension ConfigureReportView {
  several checkboxes indicate the part of report that the client wants to configure i.e.
  it "configures the report"
  
- This implemention plugs right in to the sessionViewModel, which is where saving/loading, fetching, & passing through the heirarchy happens.
+ This implementation plugs right in to the sessionViewModel, which is  saving/loading, fetching, & passing through the heirarchy.
  */
 
 
@@ -1725,7 +1712,6 @@ struct DottedLine: Shape {
         
         for index in 0..<numberOfLines {
             let startX = CGFloat(index) * totalDistance
-            let endX = startX + lineLength
             
             let line = CGRect(x: startX, y: 0, width: lineLength, height: rect.height)
             path.addRect(line)
@@ -2109,7 +2095,7 @@ struct CircleShapeHigh: View {
     }
     
     func updatePieChart(){
-        var total = chartData.reduce(0) { $0 + 100 + ($1.categoryPercentage*0)}
+        let total = chartData.reduce(0) { $0 + 100 + ($1.categoryPercentage*0)}
         pieHundred = Int(total / chartData.count)
         
         pieTotal = total
@@ -2197,7 +2183,7 @@ struct CircleShapeLow: View {
     }
     
     func updatePieChart(){
-        var total = chartData.reduce(0) { $0 + 100 + ($1.categoryPercentage*0)}
+        let total = chartData.reduce(0) { $0 + 100 + ($1.categoryPercentage*0)}
         pieHundred = Int(total / chartData.count)
         
         pieTotal = total
@@ -2205,57 +2191,55 @@ struct CircleShapeLow: View {
 }
 var piePadding = 210.0
 
+
+/* Pie Chart Implementation
+ The pie chart outleirs is implemented differently than scatter & bar
+ pie uses a calculation of of the data that is relative to the total data
+ e.g. bar would calculate a score of 70% and have it effected by outlier by sliding to 70%
+ (if pie were implemented this way, the outlier would remove a section of the pie chart that is 70%  -- much larger than intended)
+ pie recalates 70% into a slice of pie that is essentially: (total pie) / 70%, then removes that part of the pie & recalculates to total
+
+ 
+ Pie chart consists the above outler implementation displayed in a left & right "dash", slider views to control the outliers, and the stock SwiftUI Pie chart.
+ */
 struct PieChartView: View {
     
     @State private var circleSize = CGSizeMake(100, 100)
     @Binding var pieOutliersHighFlippedPercentage: Double
     @Binding var pieOutliersLowPercentage: Double
     @Binding var pieOutliersHighPercentage: Double
-
+    
     @State var outliersHigh: Double = 100
     @State var outliersLow: Double = 0
     @Binding var pieData: [ChartAndGraphModel]
-
+    
     
     var body: some View {
         ZStack{
             if #available(iOS 17.0, *) {
                 Chart(pieData) { data in
                     SectorMark(angle: .value("Pie Chart",data.categoryPercentage), angularInset: 1.7)
-                    .foregroundStyle(by: .value("Category", data.category))
-                    .cornerRadius(3)
+                        .foregroundStyle(by: .value("Category", data.category))
+                        .cornerRadius(3)
                     
                 }
             } else {
-                ZStack{
-                    VStack {
-                        Circle()
-                            .foregroundStyle(.blue)
-                            .frame(width: 400, height: 400 )
-                        Rectangle()
-                            .frame(height: 100)
-                            .foregroundStyle(Color.clear)
-                    }
-
-                    Text("Pie")
-                        .foregroundStyle(.white)
-                    
-                }
-                .frame(width: 500, height: 500 )
-
+                
+                //Currently pie chart is only available in iOS 17,
+                //If interested in device support for iOS 16 & below, implement here
+                
             }
             VStack {
                 Rectangle()
                     .frame(height: UIScreen.main.bounds.width - piePadding - 100)
                     .foregroundStyle(Color.clear)
-                Spacer()
+                
                 HStack{
                     CircleShapeLow(size: $circleSize, outliersHigh: $outliersHigh, outliersLow: $outliersLow, chartData: $pieData, pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage, pieOutliersHighPercentage: $pieOutliersHighPercentage)
                         .frame(width: 100, height: 100 )
                         .onChange(of: [pieOutliersHighFlippedPercentage, pieOutliersLowPercentage]){ newVal in
                             outliersHigh = pieOutliersHighFlippedPercentage + 50
                             outliersLow = pieOutliersLowPercentage
-
                         }
                     Spacer()
                     CircleShapeHigh(size: $circleSize, outliersHigh: $outliersHigh, outliersLow: $outliersLow, chartData: $pieData, pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage, pieOutliersHighPercentage: $pieOutliersHighPercentage)
@@ -2263,22 +2247,33 @@ struct PieChartView: View {
                         .onChange(of: [pieOutliersHighFlippedPercentage, pieOutliersLowPercentage]){ newVal in
                             outliersHigh = pieOutliersHighFlippedPercentage + 50
                             outliersLow = pieOutliersLowPercentage
-
+                            
                         }
                 }
-    
+                
             }
-            .frame(height: UIScreen.main.bounds.width - piePadding)
-
             
-            }
+        }
+        
     }
-    
 }
 
+//Control the *total* size of the radar chart
 var radarPadding = 210.0
+//Control the size of the *points& of the radar chart
 var radarScalar = 2.0
 
+/* Radar chart
+ 
+ radar chart is implemented from scratch & has a outlier mechanism that grows from the origin or concentrates from the outside.
+ 
+ radar chart also manually implements several versions of the same graph for different cases the number of points.
+ the most broad case is case 7, then the cases get less complex to 3 (2 & 1 arent displayed)
+ 
+ An angle is compted for the point, then the point is moved away from the origin based on the categoryPercentage.
+ When the outlier clips, the angle is recomputed and points redrawn
+
+ */
 struct RadarChartView: View {
     @State private var circleSize = CGSizeMake(UIScreen.main.bounds.width - radarPadding, UIScreen.main.bounds.width - radarPadding)
     
@@ -2356,9 +2351,6 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
-                    
                     
                     var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point0 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
@@ -2403,8 +2395,6 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 10, y: size.height / 2 - 10)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 20, height: 20))
                     
@@ -2418,8 +2408,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 50 * radarScalar, y: size.height / 2 - 50 * radarScalar)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 100 * radarScalar, height: 100 * radarScalar))
                     
@@ -2430,8 +2419,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 100 * radarScalar, y: size.height / 2 - 100 * radarScalar)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 200 * radarScalar, height: 200 * radarScalar))
                     
@@ -2443,8 +2431,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 150 * radarScalar, y: size.height / 2 - 150 * radarScalar)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 300 * radarScalar, height: 300 * radarScalar))
                     
@@ -2456,8 +2443,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 200 * radarScalar, y: size.height / 2 - 200 * radarScalar)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 400 * radarScalar, height: 400 * radarScalar))
                     
@@ -2471,8 +2457,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+
                     
                     
                     var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar * 2, origin: (0,0))
@@ -2516,11 +2501,10 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+
                     
                     
-                    var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar * 2, origin: (0,0))
+                    let endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar * 2, origin: (0,0))
                     let point0 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                     path.addEllipse(in: CGRect(x: point0.x - 15, y: point0.y - 15, width: 30, height: 30))
                     
@@ -2532,11 +2516,8 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
-                    
-                    
-                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*radarScalar*2, origin: (0,0))
+
+                    let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                     path.addEllipse(in: CGRect(x: point1.x - 15, y: point1.y - 15, width: 30, height: 30))
 
@@ -2549,11 +2530,8 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
                     
-                    
-                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*radarScalar*2, origin: (0,0))
+                    let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point2 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
                     path.addEllipse(in: CGRect(x: point2.x - 15, y: point2.y - 15, width: 30, height: 30))
                     
@@ -2566,11 +2544,8 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
                     
-                    
-                    var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[3].categoryPercentage)*radarScalar*2, origin: (0,0))
+                    let endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[3].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point3 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
                     path.addEllipse(in: CGRect(x: point3.x - 15, y: point3.y - 15, width: 30, height: 30))
                     
@@ -2583,11 +2558,10 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
-                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[4].categoryPercentage)*radarScalar*2, origin: (0,0))
+                    let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[4].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point4 = CGPoint(x: center.x - endpoint.x, y: center.y - endpoint.y)
                     path.addEllipse(in: CGRect(x: point4.x - 15, y: point4.y - 15, width: 30, height: 30))
                     
@@ -2600,11 +2574,10 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
-                    var endpoint = calculateEndPoint(angle: 360, distance: Double(chartData[5].categoryPercentage)*radarScalar*2, origin: (0,0))
+                    let endpoint = calculateEndPoint(angle: 360, distance: Double(chartData[5].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point5 = CGPoint(x: center.x, y: center.y - endpoint.y)
                     path.addEllipse(in: CGRect(x: point5.x - 15, y: point5.y - 15, width: 30, height: 30))
                     
@@ -2617,11 +2590,10 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
-                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[6].categoryPercentage)*radarScalar*2, origin: (0,0))
+                    let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[6].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point6 = CGPoint(x: center.x + endpoint.x, y: center.y - endpoint.y)
                     path.addEllipse(in: CGRect(x: point6.x - 15, y: point6.y - 15, width: 30, height: 30))
                     
@@ -2644,8 +2616,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
                         var endpoint = calculateEndPoint(angle: 0, distance: Double(chartDataCompare[0].categoryPercentage)*radarScalar*2, origin: (0,0))
@@ -2694,8 +2665,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
                         var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
@@ -2739,8 +2709,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 10, y: size.height / 2 - 10)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 20, height: 20))
                         
@@ -2754,8 +2723,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 50 * radarScalar, y: size.height / 2 - 50 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 100 * radarScalar, height: 100 * radarScalar))
                         
@@ -2766,8 +2734,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 100 * radarScalar, y: size.height / 2 - 100 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 200 * radarScalar, height: 200 * radarScalar))
                         
@@ -2779,8 +2746,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 150 * radarScalar, y: size.height / 2 - 150 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 300 * radarScalar, height: 300 * radarScalar))
                         
@@ -2792,8 +2758,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 200 * radarScalar, y: size.height / 2 - 200 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 400 * radarScalar, height: 400 * radarScalar))
                         
@@ -2809,8 +2774,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
                         var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar * 2, origin: (0,0))
@@ -2854,11 +2818,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar * 2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar * 2, origin: (0,0))
                         let point0 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point0.x - 15, y: point0.y - 15, width: 30, height: 30))
                         
@@ -2870,11 +2833,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point1.x - 15, y: point1.y - 15, width: 30, height: 30))
 
@@ -2887,11 +2849,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point2 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point2.x - 15, y: point2.y - 15, width: 30, height: 30))
                         
@@ -2904,11 +2865,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[3].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[3].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point3 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point3.x - 15, y: point3.y - 15, width: 30, height: 30))
                         
@@ -2921,11 +2881,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[4].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[4].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point4 = CGPoint(x: center.x - endpoint.x, y: center.y - endpoint.y)
                         path.addEllipse(in: CGRect(x: point4.x - 15, y: point4.y - 15, width: 30, height: 30))
                         
@@ -2938,11 +2897,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 360, distance: Double(chartData[5].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 360, distance: Double(chartData[5].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point5 = CGPoint(x: center.x, y: center.y - endpoint.y)
                         path.addEllipse(in: CGRect(x: point5.x - 15, y: point5.y - 15, width: 30, height: 30))
                         
@@ -2955,11 +2913,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[6].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[6].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point6 = CGPoint(x: center.x + endpoint.x, y: center.y - endpoint.y)
                         path.addEllipse(in: CGRect(x: point6.x - 15, y: point6.y - 15, width: 30, height: 30))
                         
@@ -2973,8 +2930,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
                         var endpoint = calculateEndPoint(angle: 0, distance: Double(chartDataCompare[0].categoryPercentage)*radarScalar*2, origin: (0,0))
@@ -3015,11 +2971,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 0, distance: Double(chartDataCompare[0].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 0, distance: Double(chartDataCompare[0].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point0 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point0.x - 15, y: point0.y - 15, width: 30, height: 30))
                         
@@ -3031,11 +2986,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[1].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[1].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point1.x - 15, y: point1.y - 15, width: 30, height: 30))
 
@@ -3048,11 +3002,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[2].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[2].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point2 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point2.x - 15, y: point2.y - 15, width: 30, height: 30))
                         
@@ -3065,11 +3018,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 0, distance: Double(chartDataCompare[3].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 0, distance: Double(chartDataCompare[3].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point3 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point3.x - 15, y: point3.y - 15, width: 30, height: 30))
                         
@@ -3082,11 +3034,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[4].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[4].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point4 = CGPoint(x: center.x - endpoint.x, y: center.y - endpoint.y)
                         path.addEllipse(in: CGRect(x: point4.x - 15, y: point4.y - 15, width: 30, height: 30))
                         
@@ -3099,11 +3050,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 360, distance: Double(chartDataCompare[5].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 360, distance: Double(chartDataCompare[5].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point5 = CGPoint(x: center.x, y: center.y - endpoint.y)
                         path.addEllipse(in: CGRect(x: point5.x - 15, y: point5.y - 15, width: 30, height: 30))
                         
@@ -3116,11 +3066,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[6].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[6].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point6 = CGPoint(x: center.x + endpoint.x, y: center.y - endpoint.y)
                         path.addEllipse(in: CGRect(x: point6.x - 15, y: point6.y - 15, width: 30, height: 30))
                         
@@ -3140,8 +3089,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
                     var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
@@ -3184,8 +3132,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 10, y: size.height / 2 - 10)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 20, height: 20))
                     
@@ -3199,8 +3146,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 50 * radarScalar, y: size.height / 2 - 50 * radarScalar)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 100 * radarScalar, height: 100 * radarScalar))
                     
@@ -3214,8 +3160,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 100 * radarScalar, y: size.height / 2 - 100 * radarScalar)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 200 * radarScalar, height: 200 * radarScalar))
                     
@@ -3227,8 +3172,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 150 * radarScalar, y: size.height / 2 - 150 * radarScalar)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 300 * radarScalar, height: 300 * radarScalar))
                     
@@ -3240,8 +3184,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 200 * radarScalar, y: size.height / 2 - 200 * radarScalar)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 400 * radarScalar, height: 400 * radarScalar))
                     
@@ -3254,8 +3197,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
                     var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
@@ -3296,11 +3238,10 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
-                    var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
+                    let endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point0 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                     path.addEllipse(in: CGRect(x: point0.x - 15, y: point0.y - 15, width: 30, height: 30))
                     
@@ -3312,11 +3253,10 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
-                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*radarScalar*2, origin: (0,0))
+                    let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                     path.addEllipse(in: CGRect(x: point1.x - 15, y: point1.y - 15, width: 30, height: 30))
 
@@ -3329,11 +3269,10 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
-                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*radarScalar*2, origin: (0,0))
+                    let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point2 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
                     path.addEllipse(in: CGRect(x: point2.x - 15, y: point2.y - 15, width: 30, height: 30))
                     
@@ -3346,11 +3285,10 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
-                    var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[3].categoryPercentage)*radarScalar*2, origin: (0,0))
+                    let endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[3].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point3 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
                     path.addEllipse(in: CGRect(x: point3.x - 15, y: point3.y - 15, width: 30, height: 30))
                     
@@ -3363,11 +3301,10 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
-                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[4].categoryPercentage)*radarScalar*2, origin: (0,0))
+                    let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[4].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point4 = CGPoint(x: center.x - endpoint.x, y: center.y - endpoint.y)
                     path.addEllipse(in: CGRect(x: point4.x - 15, y: point4.y - 15, width: 30, height: 30))
                     
@@ -3383,11 +3320,10 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
-                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[5].categoryPercentage)*radarScalar*2, origin: (0,0))
+                    let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[5].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point6 = CGPoint(x: center.x + endpoint.x, y: center.y - endpoint.y)
                     path.addEllipse(in: CGRect(x: point6.x - 15, y: point6.y - 15, width: 30, height: 30))
                     
@@ -3408,8 +3344,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
                         var endpoint = calculateEndPoint(angle: 0, distance: Double(chartDataCompare[0].categoryPercentage)*radarScalar*2, origin: (0,0))
@@ -3450,8 +3385,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
                         var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
@@ -3494,8 +3428,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 10, y: size.height / 2 - 10)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 20, height: 20))
                         
@@ -3509,8 +3442,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 50 * radarScalar, y: size.height / 2 - 50 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 100 * radarScalar, height: 100 * radarScalar))
                         
@@ -3524,8 +3456,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 100 * radarScalar, y: size.height / 2 - 100 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 200 * radarScalar, height: 200 * radarScalar))
                         
@@ -3537,8 +3468,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 150 * radarScalar, y: size.height / 2 - 150 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 300 * radarScalar, height: 300 * radarScalar))
                         
@@ -3550,8 +3480,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 200 * radarScalar, y: size.height / 2 - 200 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 400 * radarScalar, height: 400 * radarScalar))
                         
@@ -3564,8 +3493,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
                         var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
@@ -3606,11 +3534,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point0 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point0.x - 15, y: point0.y - 15, width: 30, height: 30))
                         
@@ -3622,11 +3549,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point1.x - 15, y: point1.y - 15, width: 30, height: 30))
 
@@ -3639,11 +3565,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point2 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point2.x - 15, y: point2.y - 15, width: 30, height: 30))
                         
@@ -3656,11 +3581,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[3].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[3].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point3 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point3.x - 15, y: point3.y - 15, width: 30, height: 30))
                         
@@ -3673,11 +3597,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[4].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[4].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point4 = CGPoint(x: center.x - endpoint.x, y: center.y - endpoint.y)
                         path.addEllipse(in: CGRect(x: point4.x - 15, y: point4.y - 15, width: 30, height: 30))
                         
@@ -3693,11 +3616,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[5].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[5].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point6 = CGPoint(x: center.x + endpoint.x, y: center.y - endpoint.y)
                         path.addEllipse(in: CGRect(x: point6.x - 15, y: point6.y - 15, width: 30, height: 30))
                         
@@ -3713,8 +3635,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 10, y: size.height / 2 - 10)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 20, height: 20))
                         
@@ -3728,8 +3649,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 50 * radarScalar, y: size.height / 2 - 50 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 100 * radarScalar, height: 100 * radarScalar))
                         
@@ -3743,8 +3663,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 100 * radarScalar, y: size.height / 2 - 100 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 200 * radarScalar, height: 200 * radarScalar))
                         
@@ -3756,8 +3675,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 150 * radarScalar, y: size.height / 2 - 150 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 300 * radarScalar, height: 300 * radarScalar))
                         
@@ -3769,8 +3687,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 200 * radarScalar, y: size.height / 2 - 200 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 400 * radarScalar, height: 400 * radarScalar))
                         
@@ -3783,8 +3700,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
                         var endpoint = calculateEndPoint(angle: 0, distance: Double(chartDataCompare[0].categoryPercentage)*radarScalar*2, origin: (0,0))
@@ -3825,11 +3741,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point0 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point0.x - 15, y: point0.y - 15, width: 30, height: 30))
                         
@@ -3841,11 +3756,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[1].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[1].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point1.x - 15, y: point1.y - 15, width: 30, height: 30))
 
@@ -3858,11 +3772,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[2].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[2].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point2 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point2.x - 15, y: point2.y - 15, width: 30, height: 30))
                         
@@ -3875,11 +3788,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+
                         
                         
-                        var endpoint = calculateEndPoint(angle: 0, distance: Double(chartDataCompare[3].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 0, distance: Double(chartDataCompare[3].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point3 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point3.x - 15, y: point3.y - 15, width: 30, height: 30))
                         
@@ -3892,11 +3804,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[4].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[4].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point4 = CGPoint(x: center.x - endpoint.x, y: center.y - endpoint.y)
                         path.addEllipse(in: CGRect(x: point4.x - 15, y: point4.y - 15, width: 30, height: 30))
                         
@@ -3912,11 +3823,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[5].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[5].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point6 = CGPoint(x: center.x + endpoint.x, y: center.y - endpoint.y)
                         path.addEllipse(in: CGRect(x: point6.x - 15, y: point6.y - 15, width: 30, height: 30))
                         
@@ -3944,8 +3854,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
                     var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
@@ -3985,8 +3894,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 10, y: size.height / 2 - 10)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 20, height: 20))
                     
@@ -4000,8 +3908,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 50 * radarScalar, y: size.height / 2 - 50 * radarScalar)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 100 * radarScalar, height: 100 * radarScalar))
                     
@@ -4015,8 +3922,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 100 * radarScalar, y: size.height / 2 - 100 * radarScalar)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 200 * radarScalar, height: 200 * radarScalar))
                     
@@ -4028,8 +3934,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 150 * radarScalar, y: size.height / 2 - 150 * radarScalar)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 300 * radarScalar, height: 300 * radarScalar))
                     
@@ -4041,8 +3946,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 200 * radarScalar, y: size.height / 2 - 200 * radarScalar)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 400 * radarScalar, height: 400 * radarScalar))
                     
@@ -4055,8 +3959,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
                     var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
@@ -4095,11 +3998,10 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
-                    var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
+                    let endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point0 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                     path.addEllipse(in: CGRect(x: point0.x - 15, y: point0.y - 15, width: 30, height: 30))
                     
@@ -4111,11 +4013,10 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
-                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*radarScalar*2, origin: (0,0))
+                    let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                     path.addEllipse(in: CGRect(x: point1.x - 15, y: point1.y - 15, width: 30, height: 30))
 
@@ -4128,11 +4029,10 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
-                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*radarScalar*2, origin: (0,0))
+                    let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point2 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
                     path.addEllipse(in: CGRect(x: point2.x - 15, y: point2.y - 15, width: 30, height: 30))
                     
@@ -4145,11 +4045,10 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
-                    var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[3].categoryPercentage)*radarScalar*2, origin: (0,0))
+                    let endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[3].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point3 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
                     path.addEllipse(in: CGRect(x: point3.x - 15, y: point3.y - 15, width: 30, height: 30))
                     
@@ -4163,11 +4062,10 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
-                    var endpoint = calculateEndPoint(angle: 360, distance: Double(chartData[4].categoryPercentage)*radarScalar*2, origin: (0,0))
+                    let endpoint = calculateEndPoint(angle: 360, distance: Double(chartData[4].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point5 = CGPoint(x: center.x, y: center.y - endpoint.y)
                     path.addEllipse(in: CGRect(x: point5.x - 15, y: point5.y - 15, width: 30, height: 30))
                     
@@ -4185,8 +4083,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
                         var endpoint = calculateEndPoint(angle: 0, distance: Double(chartDataCompare[0].categoryPercentage)*radarScalar*2, origin: (0,0))
@@ -4224,8 +4121,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
                         var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
@@ -4265,8 +4161,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 10, y: size.height / 2 - 10)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 20, height: 20))
                         
@@ -4280,8 +4175,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 50 * radarScalar, y: size.height / 2 - 50 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 100 * radarScalar, height: 100 * radarScalar))
                         
@@ -4295,8 +4189,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 100 * radarScalar, y: size.height / 2 - 100 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 200 * radarScalar, height: 200 * radarScalar))
                         
@@ -4308,8 +4201,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 150 * radarScalar, y: size.height / 2 - 150 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 300 * radarScalar, height: 300 * radarScalar))
                         
@@ -4321,8 +4213,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 200 * radarScalar, y: size.height / 2 - 200 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 400 * radarScalar, height: 400 * radarScalar))
                         
@@ -4335,8 +4226,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
                         var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
@@ -4375,11 +4265,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point0 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point0.x - 15, y: point0.y - 15, width: 30, height: 30))
                         
@@ -4391,11 +4280,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point1.x - 15, y: point1.y - 15, width: 30, height: 30))
 
@@ -4408,11 +4296,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point2 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point2.x - 15, y: point2.y - 15, width: 30, height: 30))
                         
@@ -4425,11 +4312,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[3].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[3].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point3 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point3.x - 15, y: point3.y - 15, width: 30, height: 30))
                         
@@ -4443,11 +4329,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 360, distance: Double(chartData[4].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 360, distance: Double(chartData[4].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point5 = CGPoint(x: center.x, y: center.y - endpoint.y)
                         path.addEllipse(in: CGRect(x: point5.x - 15, y: point5.y - 15, width: 30, height: 30))
                         
@@ -4461,8 +4346,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 10, y: size.height / 2 - 10)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 20, height: 20))
                         
@@ -4476,8 +4360,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 50 * radarScalar, y: size.height / 2 - 50 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 100 * radarScalar, height: 100 * radarScalar))
                         
@@ -4491,8 +4374,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 100 * radarScalar, y: size.height / 2 - 100 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 200 * radarScalar, height: 200 * radarScalar))
                         
@@ -4504,8 +4386,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 150 * radarScalar, y: size.height / 2 - 150 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 300 * radarScalar, height: 300 * radarScalar))
                         
@@ -4517,8 +4398,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 200 * radarScalar, y: size.height / 2 - 200 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 400 * radarScalar, height: 400 * radarScalar))
                         
@@ -4531,8 +4411,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
                         var endpoint = calculateEndPoint(angle: 0, distance: Double(chartDataCompare[0].categoryPercentage)*radarScalar*2, origin: (0,0))
@@ -4571,11 +4450,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 0, distance: Double(chartDataCompare[0].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 0, distance: Double(chartDataCompare[0].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point0 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point0.x - 15, y: point0.y - 15, width: 30, height: 30))
                         
@@ -4587,11 +4465,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[1].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[1].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point1.x - 15, y: point1.y - 15, width: 30, height: 30))
 
@@ -4604,11 +4481,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[2].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[2].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point2 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point2.x - 15, y: point2.y - 15, width: 30, height: 30))
                         
@@ -4621,11 +4497,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 0, distance: Double(chartDataCompare[3].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 0, distance: Double(chartDataCompare[3].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point3 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point3.x - 15, y: point3.y - 15, width: 30, height: 30))
                         
@@ -4639,11 +4514,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 360, distance: Double(chartDataCompare[4].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 360, distance: Double(chartDataCompare[4].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point5 = CGPoint(x: center.x, y: center.y - endpoint.y)
                         path.addEllipse(in: CGRect(x: point5.x - 15, y: point5.y - 15, width: 30, height: 30))
                         
@@ -4669,8 +4543,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
 
                     var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
@@ -4705,8 +4578,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 10, y: size.height / 2 - 10)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 20, height: 20))
                     
@@ -4720,8 +4592,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 50 * radarScalar, y: size.height / 2 - 50 * radarScalar)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 100 * radarScalar, height: 100 * radarScalar))
                     
@@ -4735,8 +4606,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 100 * radarScalar, y: size.height / 2 - 100 * radarScalar)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 200 * radarScalar, height: 200 * radarScalar))
                     
@@ -4748,8 +4618,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 150 * radarScalar, y: size.height / 2 - 150 * radarScalar)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 300 * radarScalar, height: 300 * radarScalar))
                     
@@ -4761,8 +4630,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 200 * radarScalar, y: size.height / 2 - 200 * radarScalar)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 400 * radarScalar, height: 400 * radarScalar))
                     
@@ -4774,14 +4642,13 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
 
                     
                     var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
-                    var point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
+                    let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                     path.move(to: point1)
                     
                     endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*radarScalar*2, origin: (0,0))
@@ -4811,11 +4678,10 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
-                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
+                    let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                     path.addEllipse(in: CGRect(x: point1.x - 15, y: point1.y - 15, width: 30, height: 30))
 
@@ -4828,11 +4694,10 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
-                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*radarScalar*2, origin: (0,0))
+                    let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point2 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
                     path.addEllipse(in: CGRect(x: point2.x - 15, y: point2.y - 15, width: 30, height: 30))
                     
@@ -4847,11 +4712,10 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
-                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*radarScalar*2, origin: (0,0))
+                    let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point4 = CGPoint(x: center.x - endpoint.x, y: center.y - endpoint.y)
                     path.addEllipse(in: CGRect(x: point4.x - 15, y: point4.y - 15, width: 30, height: 30))
                     
@@ -4867,11 +4731,10 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
-                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[3].categoryPercentage)*radarScalar*2, origin: (0,0))
+                    let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[3].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point6 = CGPoint(x: center.x + endpoint.x, y: center.y - endpoint.y)
                     path.addEllipse(in: CGRect(x: point6.x - 15, y: point6.y - 15, width: 30, height: 30))
                     
@@ -4885,8 +4748,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
 
                         var endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[0].categoryPercentage)*radarScalar*2, origin: (0,0))
@@ -4921,8 +4783,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
 
                         var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
@@ -4948,7 +4809,7 @@ struct CircleShapeRadar: View {
                         
                     }
                     //.stroke(Color.purple, lineWidth: 2)
-                    .fill(Color(red: 1.0, green: 0.0, blue: 0.0, opacity: 0.5))
+                    .fill(Color(red: 1.0, green: 0.0, blue: 0.0, opacity: 0.7))
                     
                     
                     //Origin
@@ -4957,8 +4818,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 10, y: size.height / 2 - 10)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 20, height: 20))
                         
@@ -4972,8 +4832,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 50 * radarScalar, y: size.height / 2 - 50 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 100 * radarScalar, height: 100 * radarScalar))
                         
@@ -4987,8 +4846,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 100 * radarScalar, y: size.height / 2 - 100 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 200 * radarScalar, height: 200 * radarScalar))
                         
@@ -5000,8 +4858,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 150 * radarScalar, y: size.height / 2 - 150 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 300 * radarScalar, height: 300 * radarScalar))
                         
@@ -5013,8 +4870,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 200 * radarScalar, y: size.height / 2 - 200 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 400 * radarScalar, height: 400 * radarScalar))
                         
@@ -5026,14 +4882,13 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
 
                         
                         var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
-                        var point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
+                        let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                         path.move(to: point1)
                         
                         endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*radarScalar*2, origin: (0,0))
@@ -5063,11 +4918,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point1.x - 15, y: point1.y - 15, width: 30, height: 30))
 
@@ -5080,11 +4934,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[1].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point2 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point2.x - 15, y: point2.y - 15, width: 30, height: 30))
                         
@@ -5099,11 +4952,8 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
                         
-                        
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[2].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point4 = CGPoint(x: center.x - endpoint.x, y: center.y - endpoint.y)
                         path.addEllipse(in: CGRect(x: point4.x - 15, y: point4.y - 15, width: 30, height: 30))
                         
@@ -5119,11 +4969,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[3].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[3].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point6 = CGPoint(x: center.x + endpoint.x, y: center.y - endpoint.y)
                         path.addEllipse(in: CGRect(x: point6.x - 15, y: point6.y - 15, width: 30, height: 30))
                         
@@ -5137,8 +4986,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 10, y: size.height / 2 - 10)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 20, height: 20))
                         
@@ -5152,8 +5000,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 50 * radarScalar, y: size.height / 2 - 50 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 100 * radarScalar, height: 100 * radarScalar))
                         
@@ -5167,8 +5014,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 100 * radarScalar, y: size.height / 2 - 100 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 200 * radarScalar, height: 200 * radarScalar))
                         
@@ -5180,8 +5026,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 150 * radarScalar, y: size.height / 2 - 150 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 300 * radarScalar, height: 300 * radarScalar))
                         
@@ -5193,8 +5038,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 200 * radarScalar, y: size.height / 2 - 200 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 400 * radarScalar, height: 400 * radarScalar))
                         
@@ -5206,14 +5050,13 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
 
                         
                         var endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[0].categoryPercentage)*radarScalar*2, origin: (0,0))
-                        var point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
+                        let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                         path.move(to: point1)
                         
                         endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[1].categoryPercentage)*radarScalar*2, origin: (0,0))
@@ -5243,11 +5086,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[0].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[0].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point1.x - 15, y: point1.y - 15, width: 30, height: 30))
 
@@ -5260,11 +5102,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[1].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[1].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point2 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point2.x - 15, y: point2.y - 15, width: 30, height: 30))
                         
@@ -5279,11 +5120,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[2].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[2].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point4 = CGPoint(x: center.x - endpoint.x, y: center.y - endpoint.y)
                         path.addEllipse(in: CGRect(x: point4.x - 15, y: point4.y - 15, width: 30, height: 30))
                         
@@ -5299,11 +5139,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[3].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[3].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point6 = CGPoint(x: center.x + endpoint.x, y: center.y - endpoint.y)
                         path.addEllipse(in: CGRect(x: point6.x - 15, y: point6.y - 15, width: 30, height: 30))
                         
@@ -5333,8 +5172,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
 
                     
@@ -5368,8 +5206,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 10, y: size.height / 2 - 10)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 20, height: 20))
                     
@@ -5383,8 +5220,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 50 * radarScalar, y: size.height / 2 - 50 * radarScalar)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 100 * radarScalar, height: 100 * radarScalar))
                     
@@ -5398,8 +5234,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 100 * radarScalar, y: size.height / 2 - 100 * radarScalar)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 200 * radarScalar, height: 200 * radarScalar))
                     
@@ -5411,8 +5246,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 150 * radarScalar, y: size.height / 2 - 150 * radarScalar)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 300 * radarScalar, height: 300 * radarScalar))
                     
@@ -5424,8 +5258,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 200 * radarScalar, y: size.height / 2 - 200 * radarScalar)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 400 * radarScalar, height: 400 * radarScalar))
                     
@@ -5438,8 +5271,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
 
@@ -5470,11 +5302,10 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
-                    var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
+                    let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                     path.addEllipse(in: CGRect(x: point1.x - 15, y: point1.y - 15, width: 30, height: 30))
                 }
@@ -5485,11 +5316,10 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
-                    var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[1].categoryPercentage)*radarScalar*2, origin: (0,0))
+                    let endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[1].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point3 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
                     path.addEllipse(in: CGRect(x: point3.x - 15, y: point3.y - 15, width: 30, height: 30))
                     
@@ -5505,11 +5335,10 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     
-                    var endpoint = calculateEndPoint(angle: 360, distance: Double(chartData[2].categoryPercentage)*radarScalar*2, origin: (0,0))
+                    let endpoint = calculateEndPoint(angle: 360, distance: Double(chartData[2].categoryPercentage)*radarScalar*2, origin: (0,0))
                     let point5 = CGPoint(x: center.x, y: center.y - endpoint.y)
                     path.addEllipse(in: CGRect(x: point5.x - 15, y: point5.y - 15, width: 30, height: 30))
                     
@@ -5524,8 +5353,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
 
                         
@@ -5558,8 +5386,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
 
                         
@@ -5583,7 +5410,7 @@ struct CircleShapeRadar: View {
                         path.addLine(to: point1)
                         
                     }
-                    .fill(Color(red: 1.0, green: 0.0, blue: 0.0, opacity: 0.5))
+                    .fill(Color(red: 1.0, green: 0.0, blue: 0.0, opacity: 0.7))
 
                     
                     
@@ -5593,8 +5420,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 10, y: size.height / 2 - 10)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 20, height: 20))
                         
@@ -5608,8 +5434,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 50 * radarScalar, y: size.height / 2 - 50 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 100 * radarScalar, height: 100 * radarScalar))
                         
@@ -5623,8 +5448,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 100 * radarScalar, y: size.height / 2 - 100 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 200 * radarScalar, height: 200 * radarScalar))
                         
@@ -5636,8 +5460,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 150 * radarScalar, y: size.height / 2 - 150 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 300 * radarScalar, height: 300 * radarScalar))
                         
@@ -5649,8 +5472,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 200 * radarScalar, y: size.height / 2 - 200 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 400 * radarScalar, height: 400 * radarScalar))
                         
@@ -5663,8 +5485,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
 
@@ -5695,11 +5516,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartData[0].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point1.x - 15, y: point1.y - 15, width: 30, height: 30))
                     }
@@ -5710,11 +5530,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[1].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 0, distance: Double(chartData[1].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point3 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point3.x - 15, y: point3.y - 15, width: 30, height: 30))
                         
@@ -5730,11 +5549,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 360, distance: Double(chartData[2].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 360, distance: Double(chartData[2].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point5 = CGPoint(x: center.x, y: center.y - endpoint.y)
                         path.addEllipse(in: CGRect(x: point5.x - 15, y: point5.y - 15, width: 30, height: 30))
                         
@@ -5748,8 +5566,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 10, y: size.height / 2 - 10)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 20, height: 20))
                         
@@ -5763,8 +5580,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 50 * radarScalar, y: size.height / 2 - 50 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 100 * radarScalar, height: 100 * radarScalar))
                         
@@ -5778,8 +5594,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 100 * radarScalar, y: size.height / 2 - 100 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 200 * radarScalar, height: 200 * radarScalar))
                         
@@ -5791,8 +5606,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 150 * radarScalar, y: size.height / 2 - 150 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 300 * radarScalar, height: 300 * radarScalar))
                         
@@ -5804,8 +5618,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2 - 200 * radarScalar, y: size.height / 2 - 200 * radarScalar)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
 
                         path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 400 * radarScalar, height: 400 * radarScalar))
                         
@@ -5818,8 +5631,7 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
 
@@ -5850,11 +5662,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[0].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 45, distance: Double(chartDataCompare[0].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point1 = CGPoint(x: center.x + endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point1.x - 15, y: point1.y - 15, width: 30, height: 30))
                     }
@@ -5865,11 +5676,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 0, distance: Double(chartDataCompare[1].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 0, distance: Double(chartDataCompare[1].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point3 = CGPoint(x: center.x - endpoint.x, y: center.y + endpoint.y)
                         path.addEllipse(in: CGRect(x: point3.x - 15, y: point3.y - 15, width: 30, height: 30))
                         
@@ -5885,11 +5695,10 @@ struct CircleShapeRadar: View {
                         //Distance calibrated to 200 (multiply cat percentage by 2)
                         
                         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                        let origin = CGPoint(x: 0, y: 0)
-                        let radius: CGFloat = size.width / 2
+                         
                         
                         
-                        var endpoint = calculateEndPoint(angle: 360, distance: Double(chartDataCompare[2].categoryPercentage)*radarScalar*2, origin: (0,0))
+                        let endpoint = calculateEndPoint(angle: 360, distance: Double(chartDataCompare[2].categoryPercentage)*radarScalar*2, origin: (0,0))
                         let point5 = CGPoint(x: center.x, y: center.y - endpoint.y)
                         path.addEllipse(in: CGRect(x: point5.x - 15, y: point5.y - 15, width: 30, height: 30))
                         
@@ -5914,8 +5723,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 10, y: size.height / 2 - 10)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 20, height: 20))
                     
@@ -5929,8 +5737,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 50 * radarScalar, y: size.height / 2 - 50 * radarScalar)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 100 * radarScalar, height: 100 * radarScalar))
                     
@@ -5944,8 +5751,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 100 * radarScalar, y: size.height / 2 - 100 * radarScalar)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 200 * radarScalar, height: 200 * radarScalar))
                     
@@ -5957,8 +5763,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 150 * radarScalar, y: size.height / 2 - 150 * radarScalar)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 300 * radarScalar, height: 300 * radarScalar))
                     
@@ -5970,8 +5775,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - 200 * radarScalar, y: size.height / 2 - 200 * radarScalar)
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
 
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: 400 * radarScalar, height: 400 * radarScalar))
                     
@@ -5991,8 +5795,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - ((radarOutliersHighFlippedPercentage + 50) * radarScalar * 2), y: size.height / 2 -  ((radarOutliersHighFlippedPercentage + 50) * radarScalar * 2))
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: (radarOutliersHighFlippedPercentage + 50) * radarScalar * 4, height: (radarOutliersHighFlippedPercentage + 50) * radarScalar * 4))
                     
@@ -6006,8 +5809,7 @@ struct CircleShapeRadar: View {
                     //Distance calibrated to 200 (multiply cat percentage by 2)
                     
                     let center = CGPoint(x: size.width / 2 - ((radarOutliersLowPercentage) * radarScalar * 2), y: size.height / 2 -  ((radarOutliersLowPercentage) * radarScalar * 2))
-                    let origin = CGPoint(x: 0, y: 0)
-                    let radius: CGFloat = size.width / 2
+  
                     
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: (radarOutliersLowPercentage) * radarScalar * 4, height: (radarOutliersLowPercentage) * radarScalar * 4))
                     
@@ -6020,7 +5822,6 @@ struct CircleShapeRadar: View {
 
         
         .onAppear(){
-            updateRadarChart()
             
             print(Double(chartData[0].categoryPercentage))
         }
@@ -6053,10 +5854,7 @@ struct CircleShapeRadar: View {
         
     }
     
-    func updateRadarChart(){
-        var total = chartData.reduce(0) { $0 + 100 + ($1.categoryPercentage*0)}
-        
-    }
+
 }
 
 
@@ -6067,10 +5865,10 @@ struct TriangleShape: Shape {
         
         var findPoints:[CGPoint] = []
         
-        var index: Int = 0
+        let index: Int = 0
         
         for data in segments {
-            var currentPoint: CGPoint = CGPoint(x: index * 20, y:data.categoryPercentage)
+            let currentPoint: CGPoint = CGPoint(x: index * 20, y:data.categoryPercentage)
             
             findPoints.append(currentPoint)
         }
@@ -6190,5 +5988,3 @@ extension ConfigureReportView{
     }
 
 
-
- 
