@@ -6,6 +6,7 @@ import WebKit
 import CoreData
 
 
+
 //Custom color
  
  extension Color {
@@ -21,10 +22,10 @@ import CoreData
  
 /* Here is the implementation of the main ConfigureReportView Struct
  This main struct contains all of the connections to the model, state var, bindings, computed variables,
-functions that update the graphs live, bindings to persist the configuration.
+functions to update the graphs in real-time, & bindings to persist the configuration.
  
- This view includes many variables like charts, diagrams, stats, outlier sliders, & legend modifiers
- that are implemented after with view variables or extensions to this view .
+ This view includes many variables like charts, diagrams, stats, outlier sliders, & legend modifiers that
+ are implemented in this document
  */
 
 
@@ -39,7 +40,7 @@ struct ConfigureReportView: View {
      The view has functionality to toggle sessions from the current session to past sessions
      using Core Data fetches & updating the var from fetch
      
-     Here we store the days the coorespond to a session & enable toggling.
+     Here we store the days that coorespond to a session & enable toggling.
      */
     @State private var selectedSession: Session?
     @State private var savedSession: Bool = false
@@ -47,7 +48,6 @@ struct ConfigureReportView: View {
     @State var showPickSession = false //This controls the "calendar" symbol that allows activation of the pickSession view
 
     let sessionOptions = ["Last Session", "Current Session"]
-    
     
     //Dates updated when session picker gets opened, initilized with a simple array containing 4 example days.
     @State var dateText: String
@@ -136,8 +136,8 @@ struct ConfigureReportView: View {
     @State private var sessions: [Session] = []
 
     /*Chart Data
-     In this implementation, each chart gets its own copy of the whatever session is currently selected
-     Upon selected a session, update() gets called
+     In this implementation, each chart gets its own copy of the currently selected session
+     Upon selecting a session, update() gets called
      and all of these variables are calculated, input, and displayed in the view
      */
     
@@ -149,6 +149,9 @@ struct ConfigureReportView: View {
     @State private var barDataCompare: [ChartAndGraphModel] = []
 
     @State private var scatterData: [ChartAndGraphModel]
+    @State private var scatterDataCompare: [ChartAndGraphModel] = []
+
+    
     @State private var pieData: [ChartAndGraphModel]
     @State private var radarData: [ChartAndGraphModel]
     @State private var radarDataCompare: [ChartAndGraphModel]
@@ -162,7 +165,7 @@ struct ConfigureReportView: View {
 
      one to represent the lowest outliers to remove
      one to represent the top outliers to remove
-     one to "flip" the top outliers so that the slider UI runs right to left instead of right to left (UI)
+     one to "flip" the top outliers so that the slider UI runs right to left instead of left to right (UI)
      */
     //Each chart gets its own copy using this strategy
     @State private var barOutliersHighFlipped: Double
@@ -243,6 +246,7 @@ struct ConfigureReportView: View {
         self.deviationValBar = (100,1000)
         
         self.scatterData = currentSession
+        self.scatterDataCompare = currentSession
         self.scatterOutliersLow = 0.0
         self.scatterOutliersHigh = 0.0
         self.scatterOutliersHighFlipped = Double(Int(currentSession.count / 2))
@@ -271,7 +275,7 @@ struct ConfigureReportView: View {
     
     /* updateChart()
      Here is the most used function in this view
-     updateCharts() calculates new data for each of the charts when any are configure.
+     updateCharts() calculates new data for each of the charts when any are configured.
      it is also used in the initialize function to change any placeholder data with data from the actual session
      */
     
@@ -329,6 +333,15 @@ struct ConfigureReportView: View {
         self.medianValScat = Int(calculateMedian(session: scatterData))
         self.deviationValScat = calculateStandardDeviation(session: scatterData)
 
+        
+        self.scatterDataCompare = []
+
+        for data in lastSession {
+            scatterDataCompare.append(data)
+        }
+        print(scatterDataCompare)
+        
+        
         self.pieData = []
         for data in chartData {
             //Remove both upper and lower outliers using the sortedChartData
@@ -533,9 +546,7 @@ struct ConfigureReportView: View {
                     }
                     
                     Button(savedSession ? "Session Saved" : "Save Session"){
-                        print("Save session")
                         
-                        print("Save a session")
                         if(savedSession == false) {
                             let newSession = Session(context:viewContext)
                             //Find account from login
@@ -605,8 +616,6 @@ struct ConfigureReportView: View {
                 ZStack{
                     pickSession(selectedDateIndex: $selectedDateIndex, showPickSession: $showPickSession, size: CGSize(width: 300, height: 500), showAlert: $showAlert, sessionDates: sessionDates, selectedSession: $selectedSession, toggleSession: $toggleSession)
                         .onChange(of: selectedSession){ newVal in
-                            print("Update lastSession")
-                            print("ReflexScore: \(selectedSession!.reflexScore)")
                             
                             let newLastSession: [ChartAndGraphModel] = [
                                 .init(category: "Reflexes", categoryPercentage: Int(selectedSession!.reflexScore), color: .blue ),
@@ -618,26 +627,19 @@ struct ConfigureReportView: View {
                                 .init(category: "Object Manipulation", categoryPercentage: Int(selectedSession!.largeObjectManipulationScore), color: .yellow)
                             ]
                             
-                            //lastSession[0] = ChartAndGraphModel(category: "Reflexes", categoryPercentage: Int(selectedSession!.reflexScore), color: .blue )
-                            
-                            
-                            
                             self.lastSession = newLastSession
                             updateCharts()
                         }
                 }
             }
 
-            
-            
         }.onAppear(){
             do {
                 let fetchRequest: NSFetchRequest<Session> = Session.fetchRequest()
                 let sortDescriptor = NSSortDescriptor(key: "session_date", ascending: true)
                 fetchRequest.sortDescriptors = [sortDescriptor]
                 sessions = try viewContext.fetch(fetchRequest)
-                print("Number of sessions in main view: \(sessions.count)")
-                print("eariliest session: \(sessions.first?.session_date ?? Date.now)")
+
                 
                 if sessions.isEmpty == false {
                     selectedSession = sessions.first
@@ -656,15 +658,13 @@ struct ConfigureReportView: View {
             //print(sessionViewModel.getSessionIDsWithDate(date: Date.now)) //Use with multiple persistent stores
             
 
-            
-            
         }
     }
 }
 
 /*
  There are three available Rangle sliders for use with outlier sliders
- RangeSliderPerntage is currently the selected view for all the current charts
+ RangeSliderPercentage is currently the selected view for all the current charts
  */
 struct RangeSlider: View {
     @Binding var lowerOutliers: Double
@@ -797,8 +797,6 @@ struct pickSession: View {
         self._selectedSession = selectedSession
         self._toggleSession = toggleSession
         
-
-        
     }
     
     var body: some View {
@@ -892,7 +890,6 @@ struct pickSession: View {
                             .padding([.bottom], 10)
                             .contentShape(Rectangle())
                             .onTapGesture{
-                                print("Delete")
                                 
                                 viewContext.delete(deleteSession!)
                                 try! viewContext.save()
@@ -902,7 +899,6 @@ struct pickSession: View {
                             }
                         }
                         //.padding(.bottom,10)
-
                     }
                 }
                 .frame(width: size.width - 50, height: size.width / 2)
@@ -1193,11 +1189,11 @@ extension ConfigureReportView {
 }
 
 /* Diagrams
- This view enables the core funcitonality of the parent view
+ This view enables the core functionality of the parent view
  several checkboxes indicate the part of report that the client wants to configure i.e.
  it "configures the report"
  
- This implementation plugs right in to the sessionViewModel, which is  saving/loading, fetching, & passing through the heirarchy.
+ This implementation plugs right in to the sessionViewModel, which is saving/loading, fetching, & passing through the heirarchy.
  */
 
 
@@ -1749,6 +1745,16 @@ extension ConfigureReportView{
                     .frame(height: 20)
                 Chart {
                     ForEach(scatterData) { data in
+                        
+                        let compareScatter = scatterDataCompare.first(where: {$0.category == data.category})
+
+                        if(sessionViewModel.strengthIsChecked){
+                            PointMark(
+                                x: .value("Score", "\(compareScatter!.category) - Compare"),
+                                y: .value("Category", compareScatter!.categoryPercentage)
+                            ).foregroundStyle(by: .value("Color", data.category))
+                        }
+                        
                         PointMark(
                             x: .value("Score", data.category),
                             y: .value("Category", data.categoryPercentage)
@@ -2197,7 +2203,7 @@ var piePadding = 210.0
  pie uses a calculation of of the data that is relative to the total data
  e.g. bar would calculate a score of 70% and have it effected by outlier by sliding to 70%
  (if pie were implemented this way, the outlier would remove a section of the pie chart that is 70%  -- much larger than intended)
- pie recalates 70% into a slice of pie that is essentially: (total pie) / 70%, then removes that part of the pie & recalculates to total
+ pie recalculates 70% into a slice of pie that is essentially: (total pie) / 70%, then removes that part of the pie & recalculates the total
 
  
  Pie chart consists the above outler implementation displayed in a left & right "dash", slider views to control the outliers, and the stock SwiftUI Pie chart.
@@ -2260,17 +2266,17 @@ struct PieChartView: View {
 
 //Control the *total* size of the radar chart
 var radarPadding = 210.0
-//Control the size of the *points& of the radar chart
+//Control the size of the *points* of the radar chart
 var radarScalar = 2.0
 
 /* Radar chart
  
  radar chart is implemented from scratch & has a outlier mechanism that grows from the origin or concentrates from the outside.
  
- radar chart also manually implements several versions of the same graph for different cases the number of points.
+ radar chart also manually implements several versions of the same graph for different cases (e.g 7 pts or 6 pts).
  the most broad case is case 7, then the cases get less complex to 3 (2 & 1 arent displayed)
  
- An angle is compted for the point, then the point is moved away from the origin based on the categoryPercentage.
+ An angle is computed for the point, then the point is moved away from the origin based on that angle * categoryPercentage.
  When the outlier clips, the angle is recomputed and points redrawn
 
  */
@@ -2302,14 +2308,12 @@ struct RadarChartView: View {
                     
                 }
             
-//            Text("Radar")
-//                .foregroundStyle(.white)
-            
         }
         
         
     }
 }
+
 
 struct CircleShapeRadar: View {
 
@@ -5800,6 +5804,7 @@ struct CircleShapeRadar: View {
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: (radarOutliersHighFlippedPercentage + 50) * radarScalar * 4, height: (radarOutliersHighFlippedPercentage + 50) * radarScalar * 4))
                     
                 }
+                .stroke(Color.white, lineWidth: 5.0)
                 .stroke(Color.red, lineWidth: 3.0)
             }
             
@@ -5814,6 +5819,7 @@ struct CircleShapeRadar: View {
                     path.addEllipse(in: CGRect(x: center.x, y: center.y, width: (radarOutliersLowPercentage) * radarScalar * 4, height: (radarOutliersLowPercentage) * radarScalar * 4))
                     
                 }
+                .stroke(Color.white, lineWidth: 5.0)
                 .stroke(Color.red, lineWidth: 3.0)
             }
             
@@ -5858,43 +5864,6 @@ struct CircleShapeRadar: View {
 }
 
 
-struct TriangleShape: Shape {
-    var segments: [ChartAndGraphModel]
-
-    var points: [CGPoint] {
-        
-        var findPoints:[CGPoint] = []
-        
-        let index: Int = 0
-        
-        for data in segments {
-            let currentPoint: CGPoint = CGPoint(x: index * 20, y:data.categoryPercentage)
-            
-            findPoints.append(currentPoint)
-        }
-        
-        return findPoints
-    }
-    var center: CGPoint
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        
-        let point1 =  points[0]
-        let point2 = points[1]
-        let point3 = points[2]
-
-        
-        path.move(to: point1)
-        path.addLine(to: point2)
-        path.addLine(to: point3)
-
-        path.addLine(to: point1)
-
-        path.closeSubpath()
-        
-        return path
-    }
-}
 
 //Keep Compatibility ---------------------------------------
 
@@ -5988,3 +5957,30 @@ extension ConfigureReportView{
     }
 
 
+/*
+ Custom font
+ 
+ Text("8/12")
+     .font(.custom("InriaSans-Regular", size: 35))
+     .foregroundColor(.gray)
+     .bold()
+     .padding()
+ */
+
+
+//struct CheckBoxViewModel: View {
+//        @Binding var isChecked: Bool
+//
+//        var body: some View {
+//            Image(systemName: isChecked ? "checkmark.square.fill" : "square")
+//                .resizable()
+//                .scaledToFit()
+//                .foregroundColor(.gray)
+//                .frame(width: 22, height: 22, alignment: .leading)
+//                .background(.white)
+//                .onTapGesture {
+//                    self.isChecked.toggle()
+//                }
+//        }
+//    }
+// 
