@@ -77,6 +77,7 @@
 		E08F55F62A6C752D00F128B4 /* backgroundGradient.swift in Sources */ = {isa = PBXBuildFile; fileRef = E08F55F52A6C752D00F128B4 /* backgroundGradient.swift */; };
 		F17301DA2B2410AD00F1810C /* WeakestCategoriesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17301D92B2410AD00F1810C /* WeakestCategoriesView.swift */; };
 		F1A1C0322B18023200332EB1 /* DataModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = F1A1C0302B18023200332EB1 /* DataModel.xcdatamodeld */; };
+		F1C0975C2B4385B600364E7C /* session.json in Resources */ = {isa = PBXBuildFile; fileRef = F1C0975B2B4385B600364E7C /* session.json */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -150,6 +151,7 @@
 		E08F55F52A6C752D00F128B4 /* backgroundGradient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = backgroundGradient.swift; sourceTree = "<group>"; };
 		F17301D92B2410AD00F1810C /* WeakestCategoriesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeakestCategoriesView.swift; sourceTree = "<group>"; };
 		F1A1C0312B18023200332EB1 /* DataModel.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = DataModel.xcdatamodel; sourceTree = "<group>"; };
+		F1C0975B2B4385B600364E7C /* session.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = session.json; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -280,6 +282,7 @@
 			isa = PBXGroup;
 			children = (
 				F1A1C0302B18023200332EB1 /* DataModel.xcdatamodeld */,
+				F1C0975B2B4385B600364E7C /* session.json */,
 				9BCAD4852A1C1CD500BECBEF /* DataController.swift */,
 			);
 			path = CoreDataModel;
@@ -463,6 +466,7 @@
 				10E6C1CA28C8405D00BD46FB /* tutorialData.json in Resources */,
 				B40870EE29498AA400A7A17D /* modular.json in Resources */,
 				B46A2DB929806B9500BBA610 /* InriaSans-Regular.ttf in Resources */,
+				F1C0975C2B4385B600364E7C /* session.json in Resources */,
 				3A7A88D42703FAB00001161E /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
