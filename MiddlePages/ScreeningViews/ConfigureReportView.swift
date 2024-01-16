@@ -339,6 +339,7 @@ struct ConfigureReportView: View {
         for data in lastSession {
             scatterDataCompare.append(data)
         }
+        print("Scatter Compare")
         print(scatterDataCompare)
         
         
@@ -1441,155 +1442,156 @@ extension ConfigureReportView{
         HStack {
             ZStack {
                 RoundedRectangle(cornerRadius: 24)
-                    .fill(Color.black.opacity(0.08))
-                    .frame(width: UIScreen.main.bounds.width - 50, height: 700)
+                    .fill(Color(red: 0.9, green: 0.9, blue: 0.9))
+                    .frame(width: UIScreen.main.bounds.width - 50, height: UIScreen.main.bounds.width - 50 - 160 + 200)
                 
                 VStack {
                     RoundedRectangle(cornerRadius: 24)
                         .fill(Color.clear)
                         .frame(height: 50)
 
-                    Chart {
-                        ForEach(barData) { data in
-                            
-                            let compareBar = barDataCompare.first(where: {$0.category == data.category})
-                            
-                            if(sessionViewModel.strengthIsChecked) {
-                                BarMark(
-                                    x: .value("Category", "\(compareBar!.category) - Compare"),
-                                    y: .value("Score", compareBar!.categoryPercentage)
-                                )
-                                .foregroundStyle(by: .value("Color", data.category))
-
-                            }
-
-                            BarMark(
-                                x: .value("Category", data.category),
-                                y: .value("Score", data.categoryPercentage)
-                            )
-                            .foregroundStyle(by: .value("Color", data.category))
-                            
-                        
-                            if(sessionViewModel.averageMeanIsChecked){
-                                if(sessionViewModel.medianIsChecked) {
-                                    //Only show mean if not overlapping median, otherwise show both in mean line
-                                    if (medianValBar - meanValBar > 2 || meanValBar - medianValBar > 2) {
-                                        
-                                        RuleMark(y: .value("Mean", meanValBar))
-                                            .foregroundStyle(Color(red: 0.5, green: 0.5, blue: 0.5))
-                                            .annotation(position: .leading, alignment: .trailing){
-                                                Text("Mean")
-                                                    .font(.custom("InriaSans-Regular", size: 10))
-                                            }
-                                    } else {
-                                        RuleMark(y: .value("Mean", meanValBar))
-                                            .foregroundStyle(Color(red: 0.5, green: 0.5, blue: 0.5))
-                                            .annotation(position: .leading, alignment: .trailing){
-                                                Text("Mean & Median")
-                                                    .font(.custom("InriaSans-Regular", size: 10))
-                                                
-                                            }
-                                    }
-                                    
-                                } else {
-                                    RuleMark(y: .value("Mean", meanValBar))
-                                        .foregroundStyle(Color(red: 0.5, green: 0.5, blue: 0.5))
-                                        .annotation(position: .leading, alignment: .trailing){
-                                            Text("Mean")
-                                                .font(.custom("InriaSans-Regular", size: 10))
-                                        }
-                                }
-                            }
-                            
-                            if(sessionViewModel.medianIsChecked){
-                                if(sessionViewModel.averageMeanIsChecked) { //Only show median if not overlapping mean
-                                    if (medianValBar - meanValBar > 2 || meanValBar - medianValBar > 2) {
-                                        RuleMark(y: .value("Median", medianValBar))
-                                            .foregroundStyle(Color(red: 0.65, green: 0.65, blue: 0.65))
-                                            .annotation(position: .leading, alignment: .trailing){
-                                                Text("Median")
-                                                    .font(.custom("InriaSans-Regular", size: 10))
-                                                
-                                            }
-                                    }
-                                } else { //Mean isn't checked, always show median
-                                    RuleMark(y: .value("Median", medianValBar))
-                                        .foregroundStyle(Color(red: 0.65, green: 0.65, blue: 0.65))
-                                        .annotation(position: .leading, alignment: .trailing){
-                                            Text("Median")
-                                                .font(.custom("InriaSans-Regular", size: 10))
-                                            
-                                        }
-                                }
-                                
-                            }
-                            if(sessionViewModel.stdDeviationIsChecked){
-                                RuleMark(y: .value("StdDev", meanValBar + Int(deviationValBar.standardDeviation)))
-                                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
-                                    .foregroundStyle(.gray)
-                                    .annotation(position: .leading, alignment: .trailing){
-                                        if(deviationValBar.standardDeviation > 5) {
-                                            Text("Std Dev")
-                                                .font(.custom("InriaSans-Regular", size: 10))
-                                        }
-
-                                    }
-                                
-                                RuleMark(y: .value("StdDev", meanValBar - Int(deviationValBar.standardDeviation)))
-                                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
-                                    .foregroundStyle(.gray)
-                                    .annotation(position: .leading, alignment: .trailing){
-                                        if(deviationValBar.standardDeviation > 5) {
-                                            Text("Std Dev")
-                                                .font(.custom("InriaSans-Regular", size: 10))
-                                        }
-
-                                    }
-                                
-                                
-                                if(deviationValBar.variance < 50 && deviationValBar.variance > 10){
-                                    RuleMark(y: .value("Var", meanValBar + Int(deviationValBar.variance)))
-                                        .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
-                                        .foregroundStyle(.gray)
-                                        .annotation(position: .leading, alignment: .trailing){
-                                            Text("Variance")
-                                                .font(.custom("InriaSans-Regular", size: 10))
-                                        }
-                                    
-                                    RuleMark(y: .value("Var", meanValBar - Int(deviationValBar.variance)))
-                                        .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
-                                        .foregroundStyle(.gray)
-                                        .annotation(position: .leading, alignment: .trailing){
-                                            Text("Variance")
-                                                .font(.custom("InriaSans-Regular", size: 10))
-                                        }
-                                }
-                                
-                                if(showOutlierHighBar == true){
-                                    RuleMark(y: .value("Outlier High", Int(100 - barOutliersHighPercentage)))
-                                        //.lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
-                                        .foregroundStyle(.red)
-                                        .annotation(position: .trailing, alignment: .trailing){
-                                            Text("Outlier")
-                                                .font(.custom("InriaSans-Regular", size: 10))
-                                        }
-                                }
-                                if(showOutlierLowBar == true){
-                                    RuleMark(y: .value("Outlier Low", Int(barOutliersLowPercentage)))
-                                        //.lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
-                                        .foregroundStyle(.red)
-                                        .annotation(position: .trailing, alignment: .trailing){
-                                            Text("Outlier")
-                                                .font(.custom("InriaSans-Regular", size: 10))
-                                        }
-                                }
-                                
-                            }
-                        }
-                    }
-                    //160 px extra space for Rule Mark labels (eg mean, median, std dev)
-                    .frame(width: UIScreen.main.bounds.width - 50 - 160)
-                    .chartYScale(domain: [0,100])
+//                    Chart {
+//                        ForEach(barData) { data in
+//
+//                            let compareBar = barDataCompare.first(where: {$0.category == data.category})
+//
+//                            if(sessionViewModel.strengthIsChecked) {
+//                                BarMark(
+//                                    x: .value("Category", "\(compareBar!.category) - Compare"),
+//                                    y: .value("Score", compareBar!.categoryPercentage)
+//                                )
+//                                .foregroundStyle(by: .value("Color", data.category))
+//
+//                            }
+//
+//                            BarMark(
+//                                x: .value("Category", data.category),
+//                                y: .value("Score", data.categoryPercentage)
+//                            )
+//                            .foregroundStyle(by: .value("Color", data.category))
+//
+//
+//                            if(sessionViewModel.averageMeanIsChecked){
+//                                if(sessionViewModel.medianIsChecked) {
+//                                    //Only show mean if not overlapping median, otherwise show both in mean line
+//                                    if (medianValBar - meanValBar > 2 || meanValBar - medianValBar > 2) {
+//
+//                                        RuleMark(y: .value("Mean", meanValBar))
+//                                            .foregroundStyle(Color(red: 0.5, green: 0.5, blue: 0.5))
+//                                            .annotation(position: .leading, alignment: .trailing){
+//                                                Text("Mean")
+//                                                    .font(.custom("InriaSans-Regular", size: 10))
+//                                            }
+//                                    } else {
+//                                        RuleMark(y: .value("Mean", meanValBar))
+//                                            .foregroundStyle(Color(red: 0.5, green: 0.5, blue: 0.5))
+//                                            .annotation(position: .leading, alignment: .trailing){
+//                                                Text("Mean & Median")
+//                                                    .font(.custom("InriaSans-Regular", size: 10))
+//
+//                                            }
+//                                    }
+//
+//                                } else {
+//                                    RuleMark(y: .value("Mean", meanValBar))
+//                                        .foregroundStyle(Color(red: 0.5, green: 0.5, blue: 0.5))
+//                                        .annotation(position: .leading, alignment: .trailing){
+//                                            Text("Mean")
+//                                                .font(.custom("InriaSans-Regular", size: 10))
+//                                        }
+//                                }
+//                            }
+//
+//                            if(sessionViewModel.medianIsChecked){
+//                                if(sessionViewModel.averageMeanIsChecked) { //Only show median if not overlapping mean
+//                                    if (medianValBar - meanValBar > 2 || meanValBar - medianValBar > 2) {
+//                                        RuleMark(y: .value("Median", medianValBar))
+//                                            .foregroundStyle(Color(red: 0.65, green: 0.65, blue: 0.65))
+//                                            .annotation(position: .leading, alignment: .trailing){
+//                                                Text("Median")
+//                                                    .font(.custom("InriaSans-Regular", size: 10))
+//
+//                                            }
+//                                    }
+//                                } else { //Mean isn't checked, always show median
+//                                    RuleMark(y: .value("Median", medianValBar))
+//                                        .foregroundStyle(Color(red: 0.65, green: 0.65, blue: 0.65))
+//                                        .annotation(position: .leading, alignment: .trailing){
+//                                            Text("Median")
+//                                                .font(.custom("InriaSans-Regular", size: 10))
+//
+//                                        }
+//                                }
+//
+//                            }
+//                            if(sessionViewModel.stdDeviationIsChecked){
+//                                RuleMark(y: .value("StdDev", meanValBar + Int(deviationValBar.standardDeviation)))
+//                                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
+//                                    .foregroundStyle(.gray)
+//                                    .annotation(position: .leading, alignment: .trailing){
+//                                        if(deviationValBar.standardDeviation > 5) {
+//                                            Text("Std Dev")
+//                                                .font(.custom("InriaSans-Regular", size: 10))
+//                                        }
+//
+//                                    }
+//
+//                                RuleMark(y: .value("StdDev", meanValBar - Int(deviationValBar.standardDeviation)))
+//                                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
+//                                    .foregroundStyle(.gray)
+//                                    .annotation(position: .leading, alignment: .trailing){
+//                                        if(deviationValBar.standardDeviation > 5) {
+//                                            Text("Std Dev")
+//                                                .font(.custom("InriaSans-Regular", size: 10))
+//                                        }
+//
+//                                    }
+//
+//
+//                                if(deviationValBar.variance < 50 && deviationValBar.variance > 10){
+//                                    RuleMark(y: .value("Var", meanValBar + Int(deviationValBar.variance)))
+//                                        .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
+//                                        .foregroundStyle(.gray)
+//                                        .annotation(position: .leading, alignment: .trailing){
+//                                            Text("Variance")
+//                                                .font(.custom("InriaSans-Regular", size: 10))
+//                                        }
+//
+//                                    RuleMark(y: .value("Var", meanValBar - Int(deviationValBar.variance)))
+//                                        .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
+//                                        .foregroundStyle(.gray)
+//                                        .annotation(position: .leading, alignment: .trailing){
+//                                            Text("Variance")
+//                                                .font(.custom("InriaSans-Regular", size: 10))
+//                                        }
+//                                }
+//
+//                                if(showOutlierHighBar == true){
+//                                    RuleMark(y: .value("Outlier High", Int(100 - barOutliersHighPercentage)))
+//                                        //.lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
+//                                        .foregroundStyle(.red)
+//                                        .annotation(position: .trailing, alignment: .trailing){
+//                                            Text("Outlier")
+//                                                .font(.custom("InriaSans-Regular", size: 10))
+//                                        }
+//                                }
+//                                if(showOutlierLowBar == true){
+//                                    RuleMark(y: .value("Outlier Low", Int(barOutliersLowPercentage)))
+//                                        //.lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
+//                                        .foregroundStyle(.red)
+//                                        .annotation(position: .trailing, alignment: .trailing){
+//                                            Text("Outlier")
+//                                                .font(.custom("InriaSans-Regular", size: 10))
+//                                        }
+//                                }
+//
+//                            }
+//                        }
+//                    }
+//                    //160 px extra space for Rule Mark labels (eg mean, median, std dev)
+                    barController()
+                        .frame(width: UIScreen.main.bounds.width - 50 - 160, height: UIScreen.main.bounds.width - 50 - 160)
+                        .chartYScale(domain: [0,100])
 
                     
 
@@ -1752,7 +1754,7 @@ extension ConfigureReportView{
                             PointMark(
                                 x: .value("Score", "\(compareScatter!.category) - Compare"),
                                 y: .value("Category", compareScatter!.categoryPercentage)
-                            ).foregroundStyle(by: .value("Color", data.category))
+                            ).foregroundStyle(Color.black)
                         }
                         
                         PointMark(
@@ -2314,7 +2316,6 @@ struct RadarChartView: View {
     }
 }
 
-
 struct CircleShapeRadar: View {
 
     @Binding var size: CGSize
@@ -2347,8 +2348,6 @@ struct CircleShapeRadar: View {
         ZStack{
             //Low outliers
             if(chartData.count == 7) {
-                
-                
                 
                 Path { path in
                     
@@ -5805,7 +5804,7 @@ struct CircleShapeRadar: View {
                     
                 }
                 .stroke(Color.white, lineWidth: 5.0)
-                .stroke(Color.red, lineWidth: 3.0)
+                .stroke(Color.red, lineWidth: 1.0)
             }
             
             if(showOutliersLowRadar && radarOutliersLowPercentage > 2){
@@ -5820,20 +5819,14 @@ struct CircleShapeRadar: View {
                     
                 }
                 .stroke(Color.white, lineWidth: 5.0)
-                .stroke(Color.red, lineWidth: 3.0)
+                .stroke(Color.red, lineWidth: 1.0)
             }
             
         }
         
 
-        
-        .onAppear(){
-            
-            print(Double(chartData[0].categoryPercentage))
-        }
         .onChange(of: radarOutliersHighPercentage){ newVal in
             
-            print(radarOutliersHighFlippedPercentage + 50)
             showOutliersHighRadar = true
             timer?.invalidate()
             timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: false){ timer in
@@ -5862,7 +5855,6 @@ struct CircleShapeRadar: View {
     
 
 }
-
 
 
 //Keep Compatibility ---------------------------------------
@@ -5968,19 +5960,4 @@ extension ConfigureReportView{
  */
 
 
-//struct CheckBoxViewModel: View {
-//        @Binding var isChecked: Bool
-//
-//        var body: some View {
-//            Image(systemName: isChecked ? "checkmark.square.fill" : "square")
-//                .resizable()
-//                .scaledToFit()
-//                .foregroundColor(.gray)
-//                .frame(width: 22, height: 22, alignment: .leading)
-//                .background(.white)
-//                .onTapGesture {
-//                    self.isChecked.toggle()
-//                }
-//        }
-//    }
-// 
+ 
