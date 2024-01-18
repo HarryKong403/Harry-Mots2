@@ -464,7 +464,7 @@ extension TestScoresView {
                     ImagePickerView()
                         .disabled(sessionViewModel.observationImpressionCommentsIsOptedOut)
                     // Rich text window editor
-                    EditorScreen(element: "observationImpressionComments", text: sessionViewModel.observationImpressionText, mutableString: sessionViewModel.observationImpressionText)
+                    EditorScreen(element: "observationImpressionComments", text: sessionViewModel.observationImpressionText)
                 }
                 .navigationViewStyle(.stack)
                 .disabled(sessionViewModel.observationImpressionCommentsIsOptedOut)
@@ -476,21 +476,21 @@ extension TestScoresView {
                     
                     switch selectedIndex {
                     case 0:
-                        EditorScreen(element: "largeObjectManipulationComments", text: sessionViewModel.largeObjectManipulationText, mutableString: sessionViewModel.largeObjectManipulationText)
+                        EditorScreen(element: "largeObjectManipulationComments", text: sessionViewModel.largeObjectManipulationText)
                     case 1:
-                        EditorScreen(element: "stationaryComments", text: sessionViewModel.stationaryText, mutableString: sessionViewModel.stationaryText)
+                        EditorScreen(element: "stationaryComments", text: sessionViewModel.stationaryText)
                     case 2:
-                        EditorScreen(element: "locomotionComments", text: sessionViewModel.locomotionText, mutableString: sessionViewModel.locomotionText)
+                        EditorScreen(element: "locomotionComments", text: sessionViewModel.locomotionText)
                     case 3:
-                        EditorScreen(element: "movementComments", text: sessionViewModel.movementText, mutableString: sessionViewModel.movementText)
+                        EditorScreen(element: "movementComments", text: sessionViewModel.movementText)
                     case 4:
-                        EditorScreen(element: "graspingComments", text: sessionViewModel.graspingText, mutableString: sessionViewModel.graspingText)
+                        EditorScreen(element: "graspingComments", text: sessionViewModel.graspingText)
                     case 5:
-                        EditorScreen(element: "visualMotorIntegrationComments", text: sessionViewModel.visualMotorIntegrationText, mutableString: sessionViewModel.visualMotorIntegrationText)
+                        EditorScreen(element: "visualMotorIntegrationComments", text: sessionViewModel.visualMotorIntegrationText)
                     case 6:
-                        EditorScreen(element: "reflexComments", text: sessionViewModel.reflexText, mutableString: sessionViewModel.reflexText)
+                        EditorScreen(element: "reflexComments", text: sessionViewModel.reflexText)
                     default:
-                        EditorScreen(element: "observationImpressionComments", text: sessionViewModel.observationImpressionText, mutableString: sessionViewModel.observationImpressionText)
+                        EditorScreen(element: "observationImpressionComments", text: sessionViewModel.observationImpressionText)
                     }
                 }
                 .navigationViewStyle(.stack)

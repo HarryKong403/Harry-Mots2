@@ -120,7 +120,7 @@ extension ReviewSummaryView{
                     .disabled(attentionIsOptedOut)
                 
                 // Rich text window editor
-                EditorScreen(element: "attentionEmotionSocial", text: sessionViewModel.attentionSocialEmotionalFunctioningText, mutableString: sessionViewModel.attentionSocialEmotionalFunctioningText)
+                EditorScreen(element: "attentionEmotionSocial", text: sessionViewModel.attentionSocialEmotionalFunctioningText)
                 
                 
             }
@@ -158,7 +158,7 @@ extension ReviewSummaryView{
                     .disabled(riskSummaryIsOptedOut)
                 
                 // Rich text window editor
-                EditorScreen(element: "riskSummary", text: sessionViewModel.riskSummaryText, mutableString: sessionViewModel.riskSummaryText)
+                EditorScreen(element: "riskSummary", text: sessionViewModel.riskSummaryText)
             }
             .navigationViewStyle(.stack)
             .disabled(sessionViewModel.riskSummaryIsOptedOut)
@@ -194,7 +194,7 @@ extension ReviewSummaryView{
                     .disabled(summaryOfConclusionsIsOptedOut)
                 
                 // Rich text window editor
-                EditorScreen(element: "summaryOfConclusions", text: sessionViewModel.summaryOfConclusionsText, mutableString: sessionViewModel.summaryOfConclusionsText)
+                EditorScreen(element: "summaryOfConclusions", text: sessionViewModel.summaryOfConclusionsText)
             }
             .navigationViewStyle(.stack)
             .disabled(sessionViewModel.summaryOfConclusionsIsOptedOut)
@@ -230,7 +230,7 @@ extension ReviewSummaryView{
                     .disabled(furtherTasksAndRecommendationsIsOptedOut)
                 
                 // Rich text window editor
-                EditorScreen(element: "furtherTasksAndRecommendations", text: sessionViewModel.furtherTasksAndRecommendationsText, mutableString: sessionViewModel.furtherTasksAndRecommendationsText)
+                EditorScreen(element: "furtherTasksAndRecommendations", text: sessionViewModel.furtherTasksAndRecommendationsText)
             }
             .navigationViewStyle(.stack)
             .disabled(sessionViewModel.furtherTasksAndRecommendationsIsOptedOut)
@@ -266,7 +266,7 @@ extension ReviewSummaryView{
                     .disabled(technologyDetailsIsOptedOut)
                 
                 // Rich text window editor
-                EditorScreen(element: "technologyDetails", text: sessionViewModel.technologyDetailsText, mutableString: sessionViewModel.technologyDetailsText)
+                EditorScreen(element: "technologyDetails", text: sessionViewModel.technologyDetailsText)
             }
             .navigationViewStyle(.stack)
             .disabled(sessionViewModel.technologyDetailsIsOptedOut)

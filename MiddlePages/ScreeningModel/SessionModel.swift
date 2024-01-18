@@ -240,6 +240,14 @@ struct ScreeningProfile {
     var preferredName = ""
     var middleName = ""
     var lastName = ""
+    var customId = ""
+    
+    var parentGuardian1FirstName = ""
+    var parentGuardian1LastName = ""
+    var parentGuardian1PhoneNumber = ""
+    var parentGuardian2FirstName = ""
+    var parentGuardian2LastName = ""
+    var parentGuardian2PhoneNumber = ""
 
     var pronouns = Pronouns.other
     var gender = Gender.other
@@ -248,6 +256,9 @@ struct ScreeningProfile {
     var age = Int()
     
     var organization = ""
+    var program = ""
+    var programType = ""
+    var address = ""
     var grade = Grade.none
     
     var race1 = Race.other
@@ -273,6 +284,8 @@ struct ScreeningProfile {
     var date = Date()
     
     var profilePicture = UIImage()
+    
+    var consentSignDate = Date()
     
     enum testStatuses: String {
         case failed = "Failed"
