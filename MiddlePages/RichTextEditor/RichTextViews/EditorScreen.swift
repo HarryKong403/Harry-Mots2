@@ -18,7 +18,6 @@ struct EditorScreen: View {
     var element: String
 
     @State var text: NSAttributedString
-    @State var mutableString = NSMutableAttributedString.empty
     
     var body: some View {
         VStack {
@@ -64,12 +63,15 @@ extension EditorScreen {
         Button(action: {
             if text.string.lowercased().contains(abbreviations) {
                 abbrevDetect = true
+                    
+                // Need to figure out how to implement automatic abbreviation conversion
                 
-                for (abbrev, phrase) in abbreviations {
-                    text = NSAttributedString(string: text.string.replacingOccurrences(of: abbrev, with: phrase))
-                    
-                    
-                }
+                let mutable = NSMutableAttributedString(attributedString: text)
+                
+//                for (abbrev, phrase) in abbreviations {
+//                    text = NSAttributedString(string: text.string.replacingOccurrences(of: abbrev, with: phrase))
+//                }
+                                                
             } else {
                 abbrevDetect = false
             }
@@ -121,7 +123,7 @@ extension EditorScreen {
         .padding(.bottom, 20)
         .alert(isPresented: $showingNote) {
             if abbrevDetect {
-                Alert(title: Text("Abbreviations have been converted."), message: Text("Please review text."), dismissButton: .default(Text("OK")))
+                Alert(title: Text("Abbreviations have been detected."), message: Text("Abbreviations are not automatically converted."), dismissButton: .default(Text("OK")))
             } else {
                 Alert(title: Text("No abbreviations used."), dismissButton: .default(Text("OK")))
             }

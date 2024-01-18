@@ -53,10 +53,12 @@ struct ProfileView: View {
             
             indicatesrRequiredField
            
-//            EditorScreen(element: "observationImpressionComments", text: sessionViewModel.observationImpressionText, mutableString: sessionViewModel.observationImpressionText)
+//            EditorScreen(element: "observationImpressionComments", text: sessionViewModel.observationImpressionText)
                         
             Form {
-               backgroundInfo
+                backgroundInfo
+                
+                parentInfo
                 
                 // Push data to CoreData once the button is clicked and form is validated
                 
@@ -207,7 +209,7 @@ extension ProfileView{
 }
 
 extension ProfileView{
-    var backgroundInfo: some View{
+    var backgroundInfo: some View {
         Section(header: Text("Background Information")) {
             
             Group {
@@ -253,6 +255,11 @@ extension ProfileView{
                             }
                             buttonValidate()
                         }
+                }
+                
+                HStack {
+                    Text("Custom ID")
+                    TextField("CustomID", text: $sessionViewModel.profile.customId)
                 }
             }
             
@@ -369,6 +376,24 @@ extension ProfileView{
                             buttonValidate()
                         }
                 }
+                    
+                HStack {
+                    Text("Program")
+                    TextField("Program", text: $sessionViewModel.profile.program)
+                        .multilineTextAlignment(TextAlignment.trailing)
+                }
+                
+                HStack {
+                    Text("Program Type")
+                    TextField("Program Type", text: $sessionViewModel.profile.programType)
+                        .multilineTextAlignment(TextAlignment.trailing)
+                }
+                
+                HStack {
+                    Text("Address")
+                    TextField("Address", text: $sessionViewModel.profile.address)
+                        .multilineTextAlignment(TextAlignment.trailing)
+                }
             }
             
             Picker("Grade", selection: $sessionViewModel.profile.grade) {
@@ -484,6 +509,55 @@ extension ProfileView{
                     Spacer()
                     PhotoPickerView()
                         .environmentObject(sessionViewModel)
+                }
+                
+                HStack {
+                    Text("Screening plan consent sign date")
+                    DatePicker("", selection: $sessionViewModel.profile.consentSignDate, displayedComponents: .date)
+                }
+            }
+        }
+    }
+}
+
+extension ProfileView {
+    var parentInfo: some View {
+        Section(header: Text("Parent/Guardian Information")) {
+            Group {
+                HStack {
+                    Text("Parent/Guardian 1 First Name")
+                    TextField("Parent/Guardian 1 First Name", text: $sessionViewModel.profile.parentGuardian1FirstName)
+                        .multilineTextAlignment(TextAlignment.trailing)
+                }
+
+                HStack {
+                    Text("Parent/Guardian 1 Last Name")
+                    TextField("Parent/Guardian 1 Last Name", text: $sessionViewModel.profile.parentGuardian1LastName)
+                        .multilineTextAlignment(TextAlignment.trailing)
+                }
+
+                HStack {
+                    Text("Parent/Guardian 1 Phone Number")
+                    TextField("Parent/Guardian 1 Phone Number", text: $sessionViewModel.profile.parentGuardian1PhoneNumber)
+                        .multilineTextAlignment(TextAlignment.trailing)
+                }
+
+                HStack {
+                    Text("Parent/Guardian 2 First Name")
+                    TextField("Parent/Guardian 2 First Name", text: $sessionViewModel.profile.parentGuardian2FirstName)
+                        .multilineTextAlignment(TextAlignment.trailing)
+                }
+
+                HStack {
+                    Text("Parent/Guardian 2 Last Name")
+                    TextField("Parent/Guardian 2 Last Name", text: $sessionViewModel.profile.parentGuardian2LastName)
+                        .multilineTextAlignment(TextAlignment.trailing)
+                }
+
+                HStack {
+                    Text("Parent/Guardian 2 Phone Number")
+                    TextField("Parent/Guardian 2 Phone Number", text: $sessionViewModel.profile.parentGuardian2PhoneNumber)
+                        .multilineTextAlignment(TextAlignment.trailing)
                 }
             }
         }
