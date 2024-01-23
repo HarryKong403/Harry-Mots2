@@ -447,6 +447,8 @@ struct ConfigureReportView: View {
 
     
     @State private var timer: Timer? = nil
+    var metalController: controller = controller()
+    var metalControllerCompare: controllerCompare = controllerCompare()
 
     var body: some View {
 
@@ -1321,7 +1323,9 @@ extension ConfigureReportView {
                                     //$sessionViewModel.strengthIsChecked.wrappedValue = false
                                     toggleSession = 1
                                 }
+                                
                             }
+                            
                         }
                     Spacer()
 
@@ -1438,12 +1442,13 @@ extension ConfigureReportView{
  */
 
 extension ConfigureReportView{
+    
     var barChart: some View {
         HStack {
             ZStack {
                 RoundedRectangle(cornerRadius: 24)
                     .fill(Color(red: 0.9, green: 0.9, blue: 0.9))
-                    .frame(width: UIScreen.main.bounds.width - 50, height: UIScreen.main.bounds.width - 50 - 160 + 200)
+                    .frame(width: UIScreen.main.bounds.width - 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2 + 200)
                 
                 VStack {
                     RoundedRectangle(cornerRadius: 24)
@@ -1589,14 +1594,13 @@ extension ConfigureReportView{
 //                        }
 //                    }
 //                    //160 px extra space for Rule Mark labels (eg mean, median, std dev)
-                    barController()
-                        .frame(width: UIScreen.main.bounds.width - 50 - 160, height: UIScreen.main.bounds.width - 50 - 160)
-                        .chartYScale(domain: [0,100])
-
-                    
-
-                     .chartXAxis{}
-                    
+                    if(sessionViewModel.strengthIsChecked){
+                        metalControllerCompare
+                            .frame(width: UIScreen.main.bounds.width - 50 - 160, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                    } else {
+                        metalController
+                            .frame(width: UIScreen.main.bounds.width - 50 - 160, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                    }
                     /*
                      Legend
                      */
@@ -1684,8 +1688,6 @@ extension ConfigureReportView{
                     .frame(width: UIScreen.main.bounds.width - 50 - 160, height: 100)  //sliders
                 }
                 
-
-
             }.padding(.horizontal, 25)
 
 
@@ -1749,18 +1751,18 @@ extension ConfigureReportView{
                     ForEach(scatterData) { data in
                         
                         let compareScatter = scatterDataCompare.first(where: {$0.category == data.category})
-
+                        
+                        PointMark(
+                            x: .value("Score", data.category),
+                            y: .value("Category", data.categoryPercentage)
+                        ).foregroundStyle(by: .value("Category", data.category))
+                        
                         if(sessionViewModel.strengthIsChecked){
                             PointMark(
                                 x: .value("Score", "\(compareScatter!.category) - Compare"),
                                 y: .value("Category", compareScatter!.categoryPercentage)
                             ).foregroundStyle(Color.black)
                         }
-                        
-                        PointMark(
-                            x: .value("Score", data.category),
-                            y: .value("Category", data.categoryPercentage)
-                        ).foregroundStyle(by: .value("Category", data.category))
                         
                         if(sessionViewModel.averageMeanIsChecked){
                             if(sessionViewModel.medianIsChecked) {
@@ -5960,4 +5962,3 @@ extension ConfigureReportView{
  */
 
 
- 
