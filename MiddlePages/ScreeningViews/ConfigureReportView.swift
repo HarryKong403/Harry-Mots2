@@ -96,7 +96,7 @@ struct ConfigureReportView: View {
     @State private var varianceString: String = "0%"
     @State private var varianceVal: Int = 100
     
-    
+    @State private var POLComp: Bool = false
 
     /*
      The core functionality of the checkbox configuration view
@@ -1680,10 +1680,25 @@ extension ConfigureReportView{
                                 Spacer()
                                 Spacer()
                             }
-
-                            RangeSliderPercentage(lowerOutliers: $barOutliersLowPercentage, upperOutliers: $barOutliersHighPercentage, flippedUpperOutliers: $barOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
+                            HStack{
+                                RangeSliderPercentage(lowerOutliers: $barOutliersLowPercentage, upperOutliers: $barOutliersHighPercentage, flippedUpperOutliers: $barOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
+                                Toggle("", isOn: $POLComp)
+                                    .frame(width: 50)
+                            }
                             Spacer()
                         }
+                    }
+                    .onChange(of: barOutliersHighPercentage){
+                        print("Bar outliers high change: \(barOutliersHighPercentage)")
+                        
+                        if(sessionViewModel.strengthIsChecked){
+                            metalControllerCompare.mViewController.updatePOLin(POLin: 100 - Int(barOutliersHighPercentage), POLComp: POLComp)
+                        } else {
+                            metalController.mViewController.updatePOLin(POLin: 100 - Int(barOutliersHighPercentage), POLComp: POLComp)
+                        }
+                        
+                        
+
                     }
                     .frame(width: UIScreen.main.bounds.width - 50 - 160, height: 100)  //sliders
                 }

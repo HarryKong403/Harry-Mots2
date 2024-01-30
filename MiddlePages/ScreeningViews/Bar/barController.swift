@@ -8,34 +8,68 @@
 import Foundation
 import UIKit
 import SwiftUI
+import simd
 
 class metalViewController: UIViewController {
     
-    var metalView: MetalCAView?
+    var mView: MetalCAView!
     
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        self.metalView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
-        self.view.addSubview(self.metalView!)
-        self.metalView!.prepareForRender()
+        mView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
+        self.view.addSubview(mView)
+        mView.prepareForRender()
         
-        let barData = [93, 98, 95, 98, 95, 100, 87]
-        let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
-
-        self.metalView!.render(barData: barData, barDataCompare: nil)
-    }
-    
-    func render(){
-        let barData = [93, 98, 95, 98, 95, 100, 87]
+        let barData = [90, 98, 88, 90, 82, 100, 87]
         //let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
 
-        self.metalView!.render(barData: barData, barDataCompare: nil)
+        mView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false)
     }
+    
+    func updatePOLin(POLin: Int, POLComp: Bool) {
+        let barData = [90, 98, 88, 90, 82, 100, 87]
+        //let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
 
+
+        mView.render(barData: barData, barDataCompare: nil, POLin: POLin, POLComp: POLComp)
+
+    }
 }
 
+class metalViewControllerCompare: UIViewController {
+    
+    var mView: MetalCAView!
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        mView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
+        self.view.addSubview(mView)
+        mView.prepareForRender()
+        
+        let barData = [90, 98, 88, 90, 82, 100, 87]
+        let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
+
+        mView.render(barData: barData, barDataCompare: barDataCompare, POLin: 100, POLComp: false)
+    }
+    
+    
+    func updatePOLin(POLin: Int, POLComp: Bool) {
+        let barData = [90, 98, 88, 90, 82, 100, 87]
+        let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
+
+
+        mView.render(barData: barData, barDataCompare: barDataCompare, POLin: POLin, POLComp: POLComp)
+
+    }
+}
+
+
 struct controller: UIViewControllerRepresentable {
+    
+    var mViewController = metalViewController()
+    
     class Coordinator: NSObject {
         
     }
@@ -45,8 +79,7 @@ struct controller: UIViewControllerRepresentable {
     }
     
     func makeUIViewController(context: Context) -> some UIViewController {
-        let metalViewController = metalViewController()
-        return metalViewController
+        return mViewController
     }
     
     func updateUIViewController(_ uiViewController: UIViewControllerType, context: Context) {
@@ -54,40 +87,12 @@ struct controller: UIViewControllerRepresentable {
     }
 }
 
-//Quick implementation to show compare functionality
-class metalViewControllerCompare: UIViewController {
-    
-    var metalView: MetalCAView?
-    
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        
-        self.metalView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
-        self.view.addSubview(self.metalView!)
-        self.metalView!.prepareForRender()
-        
-        let barData = [93, 98, 95, 98, 95, 100, 87]
-        let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
-
-        self.metalView!.render(barData: barData, barDataCompare: barDataCompare)
-    }
-    
-    func render(){
-        let barData = [93, 98, 95, 98, 95, 100, 87]
-        let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
-
-        self.metalView!.render(barData: barData, barDataCompare: barDataCompare)
-    }
-    func renderCompare(){
-        let barData = [93, 98, 95, 98, 95, 100, 87]
-        let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
-
-        self.metalView!.render(barData: barData, barDataCompare: barDataCompare)
-    }
-}
 
 
 struct controllerCompare: UIViewControllerRepresentable {
+    
+    var mViewController = metalViewControllerCompare()
+
     class Coordinator: NSObject {
         
     }
@@ -97,11 +102,417 @@ struct controllerCompare: UIViewControllerRepresentable {
     }
     
     func makeUIViewController(context: Context) -> some UIViewController {
-        let metalViewController = metalViewControllerCompare()
-        return metalViewController
+        return mViewController
     }
     
     func updateUIViewController(_ uiViewController: UIViewControllerType, context: Context) {
         //
     }
+}
+
+
+struct Shapes {
+    var position: simd_float3
+    var color: simd_float4
+}
+
+//struct OutData {
+//    var position: vector_float4
+//    var color: vector_float4
+//}
+
+class MetalCAView: UIView {
+    var device: MTLDevice!
+    var commandQueue: MTLCommandQueue!
+    var renderPipelineState: MTLRenderPipelineState!
+    var texture: MTLTexture!
+    var depthTexture: MTLTexture!
+    var pixelFormat: MTLPixelFormat = .bgra8Unorm
+    var drawableRenderDescriptor: MTLRenderPassDescriptor!
+    var viewportSize: vector_int2 = .init(0,0)
+    var frameNumber: Int = 0
+    var metalLayer: CAMetalLayer!
+    //var displayLink: CAMetalDisplayLink!
+    var displayLink: CADisplayLink!
+    
+    var depthState: MTLDepthStencilState!
+    
+    //Required for iOS Metal Layer Backing
+    override class var layerClass: AnyClass {
+        return CAMetalLayer.self
+    }
+    
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        initWithFrame(frame)
+    }
+    
+    required init?(coder: NSCoder) {
+        super.init(coder: coder)
+    }
+    
+    convenience init() {
+        self.init(frame: CGRect.zero)
+    }
+    
+    func initWithFrame(_ frameRect: CGRect) {
+        super.frame = frameRect
+        pixelFormat = .bgra8Unorm
+        metalLayer = layer as? CAMetalLayer //Make the layer's backing store a CAMetal Layer
+        /*
+         You can use a delegate object to provide the layer’s contents, handle the layout of any sublayers, and provide custom actions in response to layer-related changes.
+         */
+        metalLayer.delegate = self
+        viewportSize.x = Int32(frameRect.size.width)
+        viewportSize.y = Int32(frameRect.size.height)
+        metalLayer.drawableSize = CGSize(width: CGFloat(viewportSize.x), height: CGFloat(viewportSize.y))
+        metalLayer.pixelFormat = pixelFormat
+        frameNumber = 0
+        print("View Initilized")
+        prepareForRender()
+    }
+    
+    func drawableSizeWillChange(size: CGRect) {
+        //print("Size change (\(size.size.width), \(size.size.height))")
+        self.frame = size
+        viewportSize.x = Int32(size.size.width)
+        viewportSize.y = Int32(size.size.height)
+    }
+    
+    func prepareForRender() {
+        //Create Device, CommandQueue, Drawable RenderPassDescriptor, Vertex & Fragment functions, RenderPipelineDescriptor and RenderPipelineState.
+        device = MTLCreateSystemDefaultDevice()
+        metalLayer.device = device
+        commandQueue = device.makeCommandQueue()
+        
+        drawableRenderDescriptor = MTLRenderPassDescriptor()
+        //The action stored at the start of a rendering pass for this attatchment
+        //The GPU writes a value to every pixel in the attachment at the start of the render pass
+        drawableRenderDescriptor.colorAttachments[0].loadAction = MTLLoadAction.clear
+        //The action performed at the end of a render pass - The GPU Stores the conteents of the render to the texture
+        drawableRenderDescriptor.colorAttachments[0].storeAction = MTLStoreAction.store
+        drawableRenderDescriptor.colorAttachments[0].clearColor = MTLClearColorMake(0.9, 0.9, 0.9, 1)
+        drawableRenderDescriptor.defaultRasterSampleCount = 1
+        drawableRenderDescriptor.depthAttachment.clearDepth = 1.0
+        
+        let defaultLibrary = device.makeDefaultLibrary()
+        let vertexFunction = defaultLibrary?.makeFunction(name: "vertexFunction")
+        let fragmentFunction = defaultLibrary?.makeFunction(name: "fragmentFunction")
+        
+
+        
+        let renderPipelineDescriptor = MTLRenderPipelineDescriptor()
+        renderPipelineDescriptor.rasterSampleCount = 1
+        renderPipelineDescriptor.vertexFunction = vertexFunction
+        renderPipelineDescriptor.fragmentFunction = fragmentFunction
+        renderPipelineDescriptor.colorAttachments[0].pixelFormat = pixelFormat
+        //An option that determines whether you can update a buffer's contents before related commands use the buffer (default is mutable)
+        //Here, you can modify the buffer's contents
+        renderPipelineDescriptor.vertexBuffers[0].mutability = .mutable
+        //The pixel format of the attachment that stores depth data.
+        renderPipelineDescriptor.depthAttachmentPixelFormat = .depth32Float
+        
+        //A MTLDepthStencilDescriptor object is used to define a configuration of the depth and stencil stages of a rendering pipeline.
+        let depthDescriptor = MTLDepthStencilDescriptor()
+        depthDescriptor.depthCompareFunction = MTLCompareFunction.less
+        depthDescriptor.isDepthWriteEnabled = true
+        depthState = device?.makeDepthStencilState(descriptor: depthDescriptor) //The depth state gets set in the renderencoder before drawing
+        
+        
+        do {
+            renderPipelineState = try device.makeRenderPipelineState(descriptor: renderPipelineDescriptor)
+            print("Render pipeline state created")
+        } catch {
+            print("Error creating pipeline state: \(error)")
+        }
+        
+        //Set up the depth texture
+        let depthTextureDescriptor = MTLTextureDescriptor()
+        depthTextureDescriptor.width = Int(viewportSize.x)
+        depthTextureDescriptor.height = Int(viewportSize.y)
+        depthTextureDescriptor.pixelFormat = .depth32Float
+        depthTextureDescriptor.storageMode = .private
+        //Options that determine how you can use the texture (by default the property is shaderRead)
+        depthTextureDescriptor.usage = .renderTarget
+        
+        depthTexture = device?.makeTexture(descriptor: depthTextureDescriptor)
+        
+        
+        print("Prepared for render (Created Device, CommandQueue, Drawable RenderPassDescriptor, Vertex & Fragment functions, RenderPipelineDescriptor and RenderPipelineState.)")
+        
+
+    }
+    
+    func render(barData: [Int], barDataCompare: [Int]?, POLin: Int, POLComp: Bool) {
+        
+        //let barData = [93, 98, 95, 98, 95, 100, 87]
+        var plot: [Shapes] = []
+        var lines: [Shapes] = []
+
+        let lineColor = vector_float4(0.3,0.3,0.3,0.1)
+
+        //Ref lines are drawn with a depth of 0.1.  The depth causes the line to be drawn in the background. A line with a 0.2 or grater depth value would drawn in front of a line with depth 0.1.
+        //To draw beind the ref lines, ie for a background fill, the depth can be set the value to < 0.1, or 0.0
+        lines.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0,0.9), color: lineColor))
+        lines.append(Shapes(position: vector_float3(Float(viewportSize.x),0.0,0.9), color: lineColor))
+        
+        lines.append(Shapes(position: vector_float3(-Float(viewportSize.x),Float(viewportSize.y - 1),0.9), color: lineColor))
+        lines.append(Shapes(position: vector_float3(Float(viewportSize.x),Float(viewportSize.y - 1),0.9), color: lineColor))
+        
+        lines.append(Shapes(position: vector_float3(-Float(viewportSize.x),-Float(viewportSize.y - viewportSize.y / 2),0.9), color: lineColor))
+        lines.append(Shapes(position: vector_float3(Float(viewportSize.x),-Float(viewportSize.y - viewportSize.y / 2),0.9), color: lineColor))
+        
+        lines.append(Shapes(position: vector_float3(-Float(viewportSize.x),Float(viewportSize.y - viewportSize.y / 2),0.9), color: lineColor))
+        lines.append(Shapes(position: vector_float3(Float(viewportSize.x),Float(viewportSize.y - viewportSize.y / 2),0.9), color: lineColor))
+        
+        lines.append(Shapes(position: vector_float3(-Float(viewportSize.x),-Float(viewportSize.y + 1),0.9), color: lineColor))
+        lines.append(Shapes(position: vector_float3(Float(viewportSize.x),-Float(viewportSize.y + 1),0.9), color: lineColor))
+        
+        //Point Outlier
+        //The metal outlier remover
+        var POL: [Shapes] = []
+        var POLColor1 = vector_float4(1.0,0.0,0.0,1.0)
+        var POLColor2 = vector_float4(0.0,0.0,0.0,1.0)
+        
+        if(POLComp == true){
+            POLColor1 = vector_float4(0.0,0.0,1.0,1.0)
+            POLColor2 = vector_float4(0.0,0.0,0.0,1.0)
+        }
+        
+
+        var POLPNorm:Int = POLin
+        var POLPercentage: Float = (Float(POLPNorm)/100.0)
+        var POLPosition:Float = -Float(viewportSize.y) + POLPercentage * Float(viewportSize.y * 2)
+        var POLHeight: Float = 15.0
+        //0.01 allows POL to be drawn in front of everything drawn in .1 incrementing depth scale, and allow a 'most-front' depth to exist.
+        POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor1))
+        POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor1))
+        POL.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor2))
+        
+        POL.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor2))
+        POL.append(Shapes(position: vector_float3(Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor2))
+        POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor1))
+
+        
+        
+        //Use POLin outlier
+        
+        var barDataOutlier: [Int] = []
+        var barDataCompareOutlier: [Int] = []
+        var selectedPoints: [Int] = []
+        
+        if (POLComp == false) {
+            for i in 0..<barData.count {
+                if barData[i] <= POLin {
+                    barDataOutlier.append(barData[i])
+                    selectedPoints.append(i)
+                }
+                
+            }
+            
+            if (barDataCompare != nil){
+                for i in 0..<barDataOutlier.count {
+                    barDataCompareOutlier.append(barDataCompare![selectedPoints[i]])
+                }
+            }
+        } else {
+            if (barDataCompare != nil){
+                
+                for i in 0..<barDataCompare!.count {
+                    if barDataCompare![i] <= POLin {
+                        barDataCompareOutlier.append(barDataCompare![i])
+                        selectedPoints.append(i)
+                    }
+                    
+                }
+            } else {
+                print("Be sure to set the compare array if using compare-first mode.")
+            }
+            
+            for i in 0..<barDataCompareOutlier.count {
+                barDataOutlier.append(barData[selectedPoints[i]])
+            }
+            
+            
+        }
+        
+        
+        
+        print(barDataOutlier)
+        
+
+        for MOTScoreIndex in 0..<barDataOutlier.count {
+            //An indeterminate spacer, set to zero to fill the whole viewport
+            let spacer = 0.03
+        
+            //The width of a bar point
+            //Multiply by two, as we span from -1->0 then 0->1
+            //In normalized space
+            //Then recaluclated based on the viewport's size
+            var widthNorm = (1.0 / Double(barDataOutlier.count)) * 2 - spacer
+            var width = widthNorm * Double(viewportSize.x)
+            
+            //We need to fit 2x more bars on the graph when in compare mode
+            if(barDataCompare != nil) {
+                widthNorm = (1.0 / Double(barDataCompareOutlier.count)) * 2 - spacer
+                widthNorm = widthNorm / 2.0 //So we divide the size by 2
+                width = widthNorm * Double(viewportSize.x)
+            }
+            
+        
+            //When compare exists, the size of the graph changes, and so should the spacing
+            var spaceWidthNorm = Double(0)
+            if(barDataCompare != nil) {
+                //we need an extra space width of 1 bar graph's width
+                //Because now we are adding 2 graphs in 1 MOTScoreIndex iteration
+                //We also add a slight amount of space between the compare graphs
+                spaceWidthNorm = widthNorm + 0.01
+            }
+
+            //X based on barData parameter
+            //Start at the left hand side of the viewport, and make a x point every iteration until at 1/1 * 2 + width
+            //Diveide SpaceWidthNorm by 2, as coordinates are centered in Metal
+            var xNorm = -1.0 + (Double(MOTScoreIndex) / Double(barDataOutlier.count + 0)) * (2.0) + spacer/2
+            var x = xNorm * Double(viewportSize.x)
+            
+            //X-compare
+            var xNormCompare: Double?
+            var xCompare: Double?
+            if( barDataCompare != nil) {
+                //+1 becomes +0, as it is carried over
+                xNormCompare = -1.0 + (Double(MOTScoreIndex) / Double(barDataCompareOutlier.count)) * (2.0) + (spaceWidthNorm) + spacer/3
+                xCompare = xNormCompare! * Double(viewportSize.x)
+                
+                xNorm = -1.0 + (Double(MOTScoreIndex) / Double(barDataOutlier.count + 0)) * (2.0) + spacer/3
+                x = xNorm * Double(viewportSize.x)
+            }
+            
+            //Y based on barData Parameter
+            let yNorm = Double(barDataOutlier[MOTScoreIndex]) / 100 * 2
+            let y = yNorm * Double(viewportSize.y)
+            
+            var yNormCompare: Double?
+            var yCompare: Double?
+            if (barDataCompare != nil) {
+                yNormCompare = Double(barDataCompareOutlier[MOTScoreIndex]) / 100 * 2
+                yCompare = yNormCompare! * Double(viewportSize.y)
+            }
+            
+            
+            
+            print("x: \(Float(x))")
+            print("y: \(Float(viewportSize.y))")
+            print("width: \(Float(width))")
+            // Create a unique color for each index of barData
+            let color: vector_float4
+            
+            switch MOTScoreIndex {
+            case 0:
+                color = vector_float4(21 / 255,126 / 255,251 / 255,1.0)
+            case 1:
+                color = vector_float4(60 / 255,197 / 255,251 / 94,1.0)
+            case 2:
+                color = vector_float4(253 / 255,149 / 255,38 / 255,1.0)
+            case 3:
+                color = vector_float4(174 / 255,88 / 255,218 / 255,1.0)
+            case 4:
+                color = vector_float4(251 / 255,60 / 255,56 / 255,1.0)
+            case 5:
+                color = vector_float4(56 / 255,175 / 255,197 / 255,1.0)
+            case 6:
+                color = vector_float4(254 / 255,203 / 255,47 / 255,1.0)
+            default:
+                color = vector_float4(1,1,1,1)
+            }
+            //let colorCompare: vector_float4 = vector_float4(0,0,0,1)
+            
+            let colorCompare: vector_float4 = vector_float4(color.x - 0.5, color.y - 0.5, color.z - 0.5, 1.0)
+            let colorCompareShade = vector_float4(0,0,0,0)
+            
+            //The plot has a depth of 0.2, 0.1 will be drawn behind the plot, 0.3 in front of the plot.
+            
+            plot.append(Shapes(position: vector_float3(Float(x),-Float(viewportSize.y),0.2), color: color))
+            plot.append(Shapes(position: vector_float3(Float(x + width),-Float(viewportSize.y),0.2), color: color))
+            plot.append(Shapes(position: vector_float3(Float(x + width),-Float(viewportSize.y) + Float(y),0.2), color: color))
+            
+            plot.append(Shapes(position: vector_float3(Float(x + width),-Float(viewportSize.y) + Float(y),0.2), color: color))
+            
+            plot.append(Shapes(position: vector_float3(Float(x),-Float(viewportSize.y) + Float(y),0.2), color: color))
+            plot.append(Shapes(position: vector_float3(Float(x),-Float(viewportSize.y),0.2), color: color))
+            
+            
+            if(barDataCompare != nil) {
+                
+                plot.append(Shapes(position: vector_float3(Float(xCompare!),-Float(viewportSize.y),0.2), color: colorCompareShade))
+                plot.append(Shapes(position: vector_float3(Float(xCompare! + width),-Float(viewportSize.y),0.2), color: colorCompareShade))
+                plot.append(Shapes(position: vector_float3(Float(xCompare! + width),-Float(viewportSize.y) + Float(yCompare!),0.2), color: colorCompare)) //Top right
+                
+                plot.append(Shapes(position: vector_float3(Float(xCompare! + width),-Float(viewportSize.y) + Float(yCompare!),0.2), color: colorCompare)) //Top right
+                plot.append(Shapes(position: vector_float3(Float(xCompare!),-Float(viewportSize.y) + Float(yCompare!),0.2), color: color))
+                plot.append(Shapes(position: vector_float3(Float(xCompare!),-Float(viewportSize.y),0.2), color: colorCompareShade))
+            }
+            
+            
+            
+        }
+    
+
+        frameNumber += 1
+        metalLayer.drawableSize = CGSize(width: CGFloat(viewportSize.x), height: CGFloat(viewportSize.y))
+        
+        guard let currentDrawable = metalLayer.nextDrawable() else {
+            print("currentDrawable error")
+            return
+        }
+        
+        let commandBuffer = commandQueue.makeCommandBuffer()
+        
+        drawableRenderDescriptor.colorAttachments[0].clearColor = MTLClearColorMake(0.9, 0.9, 0.9, 1)
+        drawableRenderDescriptor.colorAttachments[0].texture = currentDrawable.texture //supply the metal shader with the texture in the render descriptor
+        drawableRenderDescriptor.depthAttachment.texture = depthTexture!
+        let renderEncoder = commandBuffer?.makeRenderCommandEncoder(descriptor: drawableRenderDescriptor)!
+        
+        //Set states
+        renderEncoder?.setRenderPipelineState(renderPipelineState)
+        renderEncoder?.setDepthStencilState(depthState)
+        
+        //ViewPort size must be set before the quad and triangle
+        renderEncoder?.setVertexBytes(&viewportSize, length: MemoryLayout<vector_int2>.size, index: 1)
+        
+        renderEncoder?.setVertexBytes(plot, length: MemoryLayout<Shapes>.size * plot.count, index: 0)
+        renderEncoder?.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: plot.count)
+        
+        renderEncoder?.setVertexBytes(lines, length: MemoryLayout<Shapes>.size * lines.count, index: 0)
+        renderEncoder?.drawPrimitives(type: .line, vertexStart: 0, vertexCount: lines.count)
+        
+        renderEncoder?.setVertexBytes(POL, length: MemoryLayout<Shapes>.size * POL.count, index: 0)
+        renderEncoder?.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: POL.count)
+        
+        renderEncoder?.endEncoding()
+        commandBuffer?.present(currentDrawable)
+        commandBuffer?.commit()
+        
+        
+    }
+    
+    var switchDirections = false
+    
+    @objc func update() {
+
+        //render()
+        
+        
+    }
+    
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        
+//        self.displayLink = CADisplayLink(target: self, selector: #selector(update))
+//
+//        self.displayLink.preferredFramesPerSecond = 60
+//        self.displayLink.add(to: RunLoop.main, forMode: .default)
+//        render()
+    }
+    
+    
 }
