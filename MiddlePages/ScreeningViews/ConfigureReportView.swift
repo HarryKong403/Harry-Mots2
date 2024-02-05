@@ -445,10 +445,11 @@ struct ConfigureReportView: View {
         updateCharts()
     }
 
-    
+    @State private var compare = false
+    @State private var POLin = 100
+    @State private var POLcomp = false
     @State private var timer: Timer? = nil
-    var metalController: controller = controller()
-    var metalControllerCompare: controllerCompare = controllerCompare()
+
 
     var body: some View {
 
@@ -491,6 +492,7 @@ struct ConfigureReportView: View {
                     }
                     .pickerStyle(SegmentedPickerStyle())
                     .padding(.leading)
+                    
                     .onAppear(){
                         updateCharts()
                         
@@ -1316,6 +1318,8 @@ extension ConfigureReportView {
                     Text("Compare Sessions")
                         .font(.custom("InriaSans-Regular", size: 22))
                         .onChange(of: sessionViewModel.strengthIsChecked){ newVal in
+                            
+                            
                             if(sessionViewModel.strengthIsChecked == true){
                                 if(toggleSession == 1){
                                     //allow the toggle
@@ -1594,13 +1598,10 @@ extension ConfigureReportView{
 //                        }
 //                    }
 //                    //160 px extra space for Rule Mark labels (eg mean, median, std dev)
-                    if(sessionViewModel.strengthIsChecked){
-                        metalControllerCompare
+                    
+                    controller(compare: compare, POLin: POLin, POLcomp: POLComp)
                             .frame(width: UIScreen.main.bounds.width - 50 - 160, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
-                    } else {
-                        metalController
-                            .frame(width: UIScreen.main.bounds.width - 50 - 160, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
-                    }
+                    
                     /*
                      Legend
                      */
@@ -1688,16 +1689,17 @@ extension ConfigureReportView{
                             Spacer()
                         }
                     }
+                    .onChange(of: sessionViewModel.strengthIsChecked){ newVal in
+                        //metalController.mViewController.setCompare(compare: newVal)
+                        //metalController.compare = newVal
+                        compare = newVal
+                    }
                     .onChange(of: barOutliersHighPercentage){
                         print("Bar outliers high change: \(barOutliersHighPercentage)")
                         
-                        if(sessionViewModel.strengthIsChecked){
-                            metalControllerCompare.mViewController.updatePOLin(POLin: 100 - Int(barOutliersHighPercentage), POLComp: POLComp)
-                        } else {
-                            metalController.mViewController.updatePOLin(POLin: 100 - Int(barOutliersHighPercentage), POLComp: POLComp)
-                        }
-                        
-                        
+                        //metalController.mViewController.updatePOLin(POLin: 100 - Int(barOutliersHighPercentage), POLComp: POLComp)
+                        POLin = 100 - Int(barOutliersHighPercentage)
+                 
 
                     }
                     .frame(width: UIScreen.main.bounds.width - 50 - 160, height: 100)  //sliders

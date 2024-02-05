@@ -13,26 +13,79 @@ import simd
 class metalViewController: UIViewController {
     
     var mView: MetalCAView!
+    var compare: Bool = false
+    init(){
+        super.init(nibName: nil, bundle: nil)
+        let barData = [90, 98, 88, 90, 82, 100, 87]
+        //let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
+        mView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
+        mView.prepareForRender()
+        mView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false)
+        self.view.addSubview(mView)
+        
+
+
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        mView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
-        self.view.addSubview(mView)
-        mView.prepareForRender()
-        
         let barData = [90, 98, 88, 90, 82, 100, 87]
         //let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
-
-        mView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false)
+//        mView.prepareForRender()
+//        
+//        mView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false)
+    }
+    
+    func setCompare(compare: Bool){
+        self.compare = compare
+        
+        if(self.compare == true){
+            let barData = [90, 98, 88, 90, 82, 100, 87]
+            //let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
+            self.view.subviews.forEach { $0.removeFromSuperview() }
+            var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
+            newView.prepareForRender()
+            newView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false)
+            self.view.addSubview(newView)
+        } else {
+            let barData = [90, 98, 88, 90, 82, 100, 87]
+            let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
+            self.view.subviews.forEach { $0.removeFromSuperview() }
+            var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
+            newView.prepareForRender()
+            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: 100, POLComp: false)
+            self.view.addSubview(newView)
+        }
+        
     }
     
     func updatePOLin(POLin: Int, POLComp: Bool) {
-        let barData = [90, 98, 88, 90, 82, 100, 87]
-        //let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
-
-
-        mView.render(barData: barData, barDataCompare: nil, POLin: POLin, POLComp: POLComp)
+        
+        if(self.compare == true){
+            let barData = [90, 98, 88, 90, 82, 100, 87]
+            //let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
+            print("POLIN: \(POLin)")
+            self.view.subviews.forEach { $0.removeFromSuperview() }
+            var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
+            newView.prepareForRender()
+            newView.render(barData: barData, barDataCompare: nil, POLin: POLin, POLComp: POLComp)
+            self.view.addSubview(newView)
+        } else {
+            let barData = [90, 98, 88, 90, 82, 100, 87]
+            let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
+            print("POLIN: \(POLin)")
+            self.view.subviews.forEach { $0.removeFromSuperview() }
+            var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
+            newView.prepareForRender()
+            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: POLin, POLComp: POLComp)
+            self.view.addSubview(newView)
+        }
+        
 
     }
 }
@@ -41,27 +94,37 @@ class metalViewControllerCompare: UIViewController {
     
     var mView: MetalCAView!
 
+    init(){
+        super.init(nibName: nil, bundle: nil)
+        let barData = [90, 98, 88, 90, 82, 100, 87]
+        let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
+        mView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
+        mView.prepareForRender()
+        mView.render(barData: barData, barDataCompare: barDataCompare, POLin: 100, POLComp: false)
+        self.view.addSubview(mView)
+        
+
+
+    }
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        mView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
-        self.view.addSubview(mView)
-        mView.prepareForRender()
-        
-        let barData = [90, 98, 88, 90, 82, 100, 87]
-        let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
-
-        mView.render(barData: barData, barDataCompare: barDataCompare, POLin: 100, POLComp: false)
     }
-    
+
     
     func updatePOLin(POLin: Int, POLComp: Bool) {
         let barData = [90, 98, 88, 90, 82, 100, 87]
         let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
-
-
-        mView.render(barData: barData, barDataCompare: barDataCompare, POLin: POLin, POLComp: POLComp)
-
+        print("POLIN: \(POLin)")
+        self.view.subviews.forEach { $0.removeFromSuperview() }
+        var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
+        newView.prepareForRender()
+        newView.render(barData: barData, barDataCompare: barDataCompare, POLin: POLin, POLComp: POLComp)
+        self.view.addSubview(newView)
     }
 }
 
@@ -69,7 +132,9 @@ class metalViewControllerCompare: UIViewController {
 struct controller: UIViewControllerRepresentable {
     
     var mViewController = metalViewController()
-    
+    var compare: Bool
+    var POLin: Int
+    var POLcomp: Bool
     class Coordinator: NSObject {
         
     }
@@ -79,11 +144,33 @@ struct controller: UIViewControllerRepresentable {
     }
     
     func makeUIViewController(context: Context) -> some UIViewController {
-        return mViewController
+        return self.mViewController
     }
     
     func updateUIViewController(_ uiViewController: UIViewControllerType, context: Context) {
         //
+        typealias UIViewControllerType = metalViewController
+        print("Update UIView controller\n\n\n")
+        if(compare == false){
+            print("Dont compare")
+            let barData = [90, 98, 88, 90, 82, 100, 87]
+            //let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
+            mViewController.view.subviews.forEach { $0.removeFromSuperview() }
+            var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
+            newView.prepareForRender()
+            newView.render(barData: barData, barDataCompare: nil, POLin: POLin, POLComp: POLcomp)
+            uiViewController.view = newView
+        } else {
+            print("Compare")
+
+            let barData = [90, 98, 88, 90, 82, 100, 87]
+            let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
+            mViewController.view.subviews.forEach { $0.removeFromSuperview() }
+            var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
+            newView.prepareForRender()
+            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: POLin, POLComp: POLcomp)
+            uiViewController.view = newView
+        }
     }
 }
 
@@ -102,11 +189,12 @@ struct controllerCompare: UIViewControllerRepresentable {
     }
     
     func makeUIViewController(context: Context) -> some UIViewController {
-        return mViewController
+        return self.mViewController
     }
     
     func updateUIViewController(_ uiViewController: UIViewControllerType, context: Context) {
         //
+        print("Update")
     }
 }
 
@@ -192,7 +280,7 @@ class MetalCAView: UIView {
         //The action performed at the end of a render pass - The GPU Stores the conteents of the render to the texture
         drawableRenderDescriptor.colorAttachments[0].storeAction = MTLStoreAction.store
         drawableRenderDescriptor.colorAttachments[0].clearColor = MTLClearColorMake(0.9, 0.9, 0.9, 1)
-        drawableRenderDescriptor.defaultRasterSampleCount = 1
+        //drawableRenderDescriptor.sampleCount = 1
         drawableRenderDescriptor.depthAttachment.clearDepth = 1.0
         
         let defaultLibrary = device.makeDefaultLibrary()
@@ -202,7 +290,7 @@ class MetalCAView: UIView {
 
         
         let renderPipelineDescriptor = MTLRenderPipelineDescriptor()
-        renderPipelineDescriptor.rasterSampleCount = 1
+        renderPipelineDescriptor.sampleCount = 1
         renderPipelineDescriptor.vertexFunction = vertexFunction
         renderPipelineDescriptor.fragmentFunction = fragmentFunction
         renderPipelineDescriptor.colorAttachments[0].pixelFormat = pixelFormat
@@ -301,8 +389,11 @@ class MetalCAView: UIView {
         var barDataCompareOutlier: [Int] = []
         var selectedPoints: [Int] = []
         
+        
         if (POLComp == false) {
+            
             for i in 0..<barData.count {
+                print("POLin: \(POLin) BarData[i]: \(barData[i])")
                 if barData[i] <= POLin {
                     barDataOutlier.append(barData[i])
                     selectedPoints.append(i)
