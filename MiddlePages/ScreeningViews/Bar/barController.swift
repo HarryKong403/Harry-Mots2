@@ -153,8 +153,8 @@ struct controller: UIViewControllerRepresentable {
         print("Update UIView controller\n\n\n")
         if(compare == false){
             print("Dont compare")
-            let barData = [90, 98, 88, 90, 82, 100, 87]
-            //let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
+            let barData = [90, 98, 88, 90, 82, 100, 71]
+            //let barDataCompare = [85, 75, 92, 95, 84, 84, 72]
             mViewController.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
@@ -163,8 +163,8 @@ struct controller: UIViewControllerRepresentable {
         } else {
             print("Compare")
 
-            let barData = [90, 98, 88, 90, 82, 100, 87]
-            let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
+            let barData = [90, 98, 88, 90, 82, 100, 77]
+            let barDataCompare = [85, 75, 92, 95, 84, 84, 70]
             mViewController.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
@@ -471,10 +471,10 @@ class MetalCAView: UIView {
             var xCompare: Double?
             if( barDataCompare != nil) {
                 //+1 becomes +0, as it is carried over
-                xNormCompare = -1.0 + (Double(MOTScoreIndex) / Double(barDataCompareOutlier.count)) * (2.0) + (spaceWidthNorm) + spacer/3
+                xNormCompare = -1.0 + (Double(MOTScoreIndex) / Double(barDataCompareOutlier.count)) * (2.0) + spacer/3
                 xCompare = xNormCompare! * Double(viewportSize.x)
                 
-                xNorm = -1.0 + (Double(MOTScoreIndex) / Double(barDataOutlier.count + 0)) * (2.0) + spacer/3
+                xNorm = -1.0 + (Double(MOTScoreIndex) / Double(barDataOutlier.count + 0)) * (2.0) + (spaceWidthNorm) + spacer/3
                 x = xNorm * Double(viewportSize.x)
             }
             
@@ -536,10 +536,10 @@ class MetalCAView: UIView {
                 
                 plot.append(Shapes(position: vector_float3(Float(xCompare!),-Float(viewportSize.y),0.2), color: colorCompareShade))
                 plot.append(Shapes(position: vector_float3(Float(xCompare! + width),-Float(viewportSize.y),0.2), color: colorCompareShade))
-                plot.append(Shapes(position: vector_float3(Float(xCompare! + width),-Float(viewportSize.y) + Float(yCompare!),0.2), color: colorCompare)) //Top right
+                plot.append(Shapes(position: vector_float3(Float(xCompare! + width),-Float(viewportSize.y) + Float(yCompare!),0.2), color: color)) //Top right
                 
-                plot.append(Shapes(position: vector_float3(Float(xCompare! + width),-Float(viewportSize.y) + Float(yCompare!),0.2), color: colorCompare)) //Top right
-                plot.append(Shapes(position: vector_float3(Float(xCompare!),-Float(viewportSize.y) + Float(yCompare!),0.2), color: color))
+                plot.append(Shapes(position: vector_float3(Float(xCompare! + width),-Float(viewportSize.y) + Float(yCompare!),0.2), color: color)) //Top right
+                plot.append(Shapes(position: vector_float3(Float(xCompare!),-Float(viewportSize.y) + Float(yCompare!),0.2), color: colorCompare))
                 plot.append(Shapes(position: vector_float3(Float(xCompare!),-Float(viewportSize.y),0.2), color: colorCompareShade))
             }
             
@@ -571,7 +571,11 @@ class MetalCAView: UIView {
         renderEncoder?.setVertexBytes(&viewportSize, length: MemoryLayout<vector_int2>.size, index: 1)
         
         renderEncoder?.setVertexBytes(plot, length: MemoryLayout<Shapes>.size * plot.count, index: 0)
-        renderEncoder?.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: plot.count)
+        
+        if(plot.count > 0){
+            renderEncoder?.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: plot.count)
+        }
+
         
         renderEncoder?.setVertexBytes(lines, length: MemoryLayout<Shapes>.size * lines.count, index: 0)
         renderEncoder?.drawPrimitives(type: .line, vertexStart: 0, vertexCount: lines.count)
