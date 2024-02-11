@@ -445,10 +445,11 @@ struct ConfigureReportView: View {
         updateCharts()
     }
 
-    
+    @State private var compare = false
+    @State private var POLin = 100
+    @State private var POLcomp = false
     @State private var timer: Timer? = nil
-    var metalController: controller = controller()
-    var metalControllerCompare: controllerCompare = controllerCompare()
+
 
     var body: some View {
 
@@ -491,6 +492,7 @@ struct ConfigureReportView: View {
                     }
                     .pickerStyle(SegmentedPickerStyle())
                     .padding(.leading)
+                    
                     .onAppear(){
                         updateCharts()
                         
@@ -1316,6 +1318,8 @@ extension ConfigureReportView {
                     Text("Compare Sessions")
                         .font(.custom("InriaSans-Regular", size: 22))
                         .onChange(of: sessionViewModel.strengthIsChecked){ newVal in
+                            
+                            
                             if(sessionViewModel.strengthIsChecked == true){
                                 if(toggleSession == 1){
                                     //allow the toggle
@@ -1448,13 +1452,14 @@ extension ConfigureReportView{
             ZStack {
                 RoundedRectangle(cornerRadius: 24)
                     .fill(Color(red: 0.9, green: 0.9, blue: 0.9))
-                    .frame(width: UIScreen.main.bounds.width - 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2 + 200)
+                    .frame(width: UIScreen.main.bounds.width - 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2 + 230)
                 
                 VStack {
                     RoundedRectangle(cornerRadius: 24)
                         .fill(Color.clear)
                         .frame(height: 50)
 
+                    //As an alternative, this implementation uses SwiftUI instead of metal
 //                    Chart {
 //                        ForEach(barData) { data in
 //
@@ -1594,13 +1599,40 @@ extension ConfigureReportView{
 //                        }
 //                    }
 //                    //160 px extra space for Rule Mark labels (eg mean, median, std dev)
-                    if(sessionViewModel.strengthIsChecked){
-                        metalControllerCompare
+                    ZStack{
+                        controller(compare: compare, POLin: POLin, POLcomp: POLComp)
                             .frame(width: UIScreen.main.bounds.width - 50 - 160, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
-                    } else {
-                        metalController
-                            .frame(width: UIScreen.main.bounds.width - 50 - 160, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                        HStack{
+                            Spacer()
+                            Spacer()
+                            VStack{
+                                Spacer()
+                                    .frame(height:14)
+                                Text("100")
+                                    .frame(height:15)
+                                Spacer()
+                                    .frame(height:86)
+                                Text("75")
+                                Spacer()
+                                    .frame(height:83)
+                                Text("50")
+                                Spacer()
+                                    .frame(height:83)
+                                Text("25")
+                                Spacer()
+                                    .frame(height:83)
+                                Text("0")
+                                Spacer()
+                                Spacer()
+                                
+                            }
+                            Spacer()
+                                .frame(width: 50)
+                        
+
+                        }
                     }
+                    
                     /*
                      Legend
                      */
@@ -1682,22 +1714,29 @@ extension ConfigureReportView{
                             }
                             HStack{
                                 RangeSliderPercentage(lowerOutliers: $barOutliersLowPercentage, upperOutliers: $barOutliersHighPercentage, flippedUpperOutliers: $barOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
-                                Toggle("", isOn: $POLComp)
-                                    .frame(width: 50)
+                                if(sessionViewModel.strengthIsChecked){
+                                    Toggle("", isOn: $POLComp)
+                                        .frame(width: 50)
+                                }
+                                
                             }
                             Spacer()
+                        }
+                    }
+                    .onChange(of: sessionViewModel.strengthIsChecked){ newVal in
+                        //metalController.mViewController.setCompare(compare: newVal)
+                        //metalController.compare = newVal
+                        compare = newVal
+                        if(newVal == false){
+                            POLComp = false
                         }
                     }
                     .onChange(of: barOutliersHighPercentage){
                         print("Bar outliers high change: \(barOutliersHighPercentage)")
                         
-                        if(sessionViewModel.strengthIsChecked){
-                            metalControllerCompare.mViewController.updatePOLin(POLin: 100 - Int(barOutliersHighPercentage), POLComp: POLComp)
-                        } else {
-                            metalController.mViewController.updatePOLin(POLin: 100 - Int(barOutliersHighPercentage), POLComp: POLComp)
-                        }
-                        
-                        
+                        //metalController.mViewController.updatePOLin(POLin: 100 - Int(barOutliersHighPercentage), POLComp: POLComp)
+                        POLin = 100 - Int(barOutliersHighPercentage)
+                 
 
                     }
                     .frame(width: UIScreen.main.bounds.width - 50 - 160, height: 100)  //sliders
