@@ -447,6 +447,8 @@ struct ConfigureReportView: View {
 
     @State private var compare = false
     @State private var POLin = 100
+    @State private var POLin1 = 0
+
     @State private var POLcomp = false
     @State private var timer: Timer? = nil
 
@@ -1600,7 +1602,7 @@ extension ConfigureReportView{
 //                    }
 //                    //160 px extra space for Rule Mark labels (eg mean, median, std dev)
                     ZStack{
-                        controller(compare: compare, POLin: POLin, POLcomp: POLComp)
+                        controller(compare: compare, POLin: POLin, POLcomp: POLComp, POLin1: POLin1)
                             .frame(width: UIScreen.main.bounds.width - 50 - 160, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
                         HStack{
                             Spacer()
@@ -1736,6 +1738,14 @@ extension ConfigureReportView{
                         
                         //metalController.mViewController.updatePOLin(POLin: 100 - Int(barOutliersHighPercentage), POLComp: POLComp)
                         POLin = 100 - Int(barOutliersHighPercentage)
+                 
+
+                    }
+                    .onChange(of: barOutliersLowPercentage){
+                        print("Bar outliers low change: \(barOutliersLowPercentage)")
+                        
+                        //metalController.mViewController.updatePOLin(POLin: 100 - Int(barOutliersHighPercentage), POLComp: POLComp)
+                        POLin1 = Int(barOutliersLowPercentage)
                  
 
                     }
