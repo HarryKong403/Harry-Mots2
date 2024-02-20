@@ -111,12 +111,32 @@ struct controller: UIViewControllerRepresentable {
         return self.mViewController
     }
     
+    func getScoresFromJSON() -> [Int]?{
+        if let url = Bundle.main.url(forResource: "session", withExtension: "json") {
+            do {
+                let data = try Data(contentsOf: url)
+                //Parse the JSON data
+                if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
+                    // Extract "Scores" array from JSOn
+                    if let scores = json["scores"] as? [Int] {
+                        return scores
+                    }
+                }
+            } catch {
+                print("Error loading JSON: \(error)")
+            }
+        }
+        return nil
+    }
+    
+    
     func updateUIViewController(_ uiViewController: UIViewControllerType, context: Context) {
         //
         typealias UIViewControllerType = metalViewController
         if(compare == false){
-            let barData = [90, 98, 88, 90, 82, 100, 71]
-            //let barDataCompare = [85, 75, 92, 95, 84, 84, 72]
+            //Demonstrates getting the scroes from JSON
+            let barData = getScoresFromJSON()!
+            
             mViewController.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
@@ -125,7 +145,7 @@ struct controller: UIViewControllerRepresentable {
         } else {
             print("Compare")
 
-            let barData = [90, 98, 88, 90, 82, 100, 77]
+            let barData = [90, 98, 88, 90, 71, 100, 77]
             let barDataCompare = [85, 75, 92, 95, 84, 84, 70]
             mViewController.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))

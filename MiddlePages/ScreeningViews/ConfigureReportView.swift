@@ -451,7 +451,7 @@ struct ConfigureReportView: View {
 
     @State private var POLcomp = false
     @State private var timer: Timer? = nil
-
+    
 
     var body: some View {
 
@@ -1172,6 +1172,39 @@ extension ConfigureReportView {
                 VStack{
                     RadarChartView(radarOutliersHighFlippedPercentage: $radarOutliersHighFlippedPercentage, radarOutliersLowPercentage: $radarOutliersLowPercentage, radarOutliersHighPercentage: $radarOutliersHighPercentage, compareSessions: $sessionViewModel.strengthIsChecked, radarData: $radarData, chartDataCompare: $radarDataCompare)
                         .frame(width: UIScreen.main.bounds.width * ( 3 / 3) )
+                    HStack {
+                        Circle()
+                            .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
+                            .frame(width: 20, height: 20)
+                        Text("Reflexes")
+                        Circle()
+                            .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
+                            .frame(width: 20, height: 20)
+                        Text("Stationary")
+                        Circle()
+                            .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
+                            .frame(width: 20, height: 20)
+                        Text("Locomotion")
+                        Circle()
+                            .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
+                            .frame(width: 20, height: 20)
+                        Text("Movement")
+                        Circle()
+                            .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
+                            .frame(width: 20, height: 20)
+                        Text("Graphing")
+                        Circle()
+                            .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
+                            .frame(width: 20, height: 20)
+                        Text("Visual Motor Integration")
+                        Circle()
+                            .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
+                            .frame(width: 20, height: 20)
+                        Text("Object Manipulation")
+                        Spacer()
+                    }
+                    .frame(width: UIScreen.main.bounds.width * ( 3 / 3) - radarPadding)
+
                     RangeSliderPercentage(lowerOutliers: $radarOutliersLowPercentage, upperOutliers: $radarOutliersHighPercentage, flippedUpperOutliers: $radarOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
                         .frame(width: UIScreen.main.bounds.width * ( 3 / 3) - radarPadding)
                 }
@@ -1644,6 +1677,39 @@ extension ConfigureReportView{
                             .frame(width: 600, height: 100)
                         
                         VStack{
+                            
+                            HStack {
+                                Circle()
+                                    .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Reflexes")
+                                Circle()
+                                    .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Stationary")
+                                Circle()
+                                    .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Locomotion")
+                                Circle()
+                                    .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Movement")
+                                Circle()
+                                    .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Graphing")
+                                Circle()
+                                    .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Visual Motor Integration")
+                                Circle()
+                                    .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Object Manipulation")
+                                Spacer()
+                            }
+                            
                             if(sessionViewModel.medianIsChecked){
                                 HStack{
                                     Text("Median: \(Int(medianValBar))%")
