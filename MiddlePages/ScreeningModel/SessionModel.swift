@@ -5,6 +5,7 @@
 //  Created by Manu Bhat on 11/16/22.
 //
 
+import AVFoundation
 import Foundation
 import SwiftUI
 
@@ -240,14 +241,24 @@ struct ScreeningProfile {
     var preferredName = ""
     var middleName = ""
     var lastName = ""
+    var childCountry = String()
+    var childState = String()
+    var childCity = ""
+    var childStreetAddress = ""
     var customId = ""
     
     var parentGuardian1FirstName = ""
     var parentGuardian1LastName = ""
     var parentGuardian1PhoneNumber = ""
+    var parentGuardian1Email = ""
+    var parentGuardian1Media1 = AVPlayer()
+    var parentGuardian1Media2 = AVPlayer()
     var parentGuardian2FirstName = ""
     var parentGuardian2LastName = ""
     var parentGuardian2PhoneNumber = ""
+    var parentGuardian2Email = ""
+    var parentGuardian2Media1 = AVPlayer()
+    var parentGuardian2Media2 = AVPlayer()
 
     var pronouns = Pronouns.other
     var gender = Gender.other
@@ -258,7 +269,6 @@ struct ScreeningProfile {
     var organization = ""
     var program = ""
     var programType = ""
-    var address = ""
     var grade = Grade.none
     
     var race1 = Race.other
@@ -273,8 +283,10 @@ struct ScreeningProfile {
     
     var specialistFirstName = ""
     var specialistLastName = ""
-    var teacher_pcpFirstName = ""
-    var teacher_pcpLastName = ""
+    var specialistEmail = ""
+    var teacherPcpFirstName = ""
+    var teacherPcpLastName = ""
+    var teachPcpEmail = ""
     var room_department = ""
     
     var screeningLocationCountry = String()

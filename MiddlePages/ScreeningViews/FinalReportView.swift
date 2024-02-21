@@ -192,7 +192,7 @@ extension FinalReportView {
                         Rectangle()
                             .fill(Color("ui-commentBackground"))
                             .cornerRadius(10)
-                        Text("Parent/Guardian1:  \(sessionViewModel.profile.teacher_pcpFirstName)  \(sessionViewModel.profile.teacher_pcpLastName)")
+                        Text("Parent/Guardian1:  \(sessionViewModel.profile.teacherPcpFirstName)  \(sessionViewModel.profile.teacherPcpLastName)")
                             .font(.custom("InriaSans-Regular", size: 24))
                             .padding(10)
                     }
