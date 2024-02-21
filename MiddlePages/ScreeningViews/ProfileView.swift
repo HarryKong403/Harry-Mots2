@@ -5,6 +5,7 @@
 //  Created by yasmin aref on 7/11/23.
 //
 
+import AVFoundation
 import SwiftUI
 
 struct ProfileView: View {
@@ -12,7 +13,7 @@ struct ProfileView: View {
     @EnvironmentObject var sessionViewModel: SessionViewModel
 
 //    @StateObject var photoPicker = PhotoPickerViewModel()
-    
+        
     @State private var ageFormat = false
     @State private var birthdayFormat = false
     @State private var ageNote = true
@@ -23,17 +24,29 @@ struct ProfileView: View {
     
     @State private var buttonColor = Color(.systemGray6)
     @State private var buttonFontColor = Color.gray
+    
+    @State private var customIdUsed = false
+    @State private var customIdButton = false
+    
+    @State private var programButton = false
+    @State private var programTypeButton = false
+    
     let alertText = "Note: \nSome questions require a book, a pencil, and a table. \nPlease tell the child they will sometimes be shown the pictures and other times will not. \nWhen done press 'OK' to start screening."
+    
     @State private var formChecks = ["firstName": true,
-                      "lastName": true,
-                      "gender": true,
-                      "birthday": true,
-                      "organization": true,
-                      "race": true,
-                      "ethnicity": true,
-                      "specialistFirstName": true,
-                      "specialistLastName": true,
-                      "country": true
+                                     "lastName": true,
+                                     "childState": true,
+                                     "childCountry": true,
+                                     "gender": true,
+                                     "birthday": true,
+                                     "organization": true,
+                                     "race": true,
+                                     "ethnicity": true,
+                                     "specialistFirstName": true,
+                                     "specialistLastName": true,
+                                     "country": true,
+                                     "validEmail1": true,
+                                     "validEmail2": true
     ]
     
     // Provide variables access to the CoreData model
@@ -102,8 +115,8 @@ struct ProfileView: View {
                 formCheckCounter += 1
             }
         }
-                
-        if (formCheckCounter >= formChecks.count) {
+                        
+        if (formCheckCounter == formChecks.count) {
             validScreeningProfile = true
             buttonColor = Color.green
             buttonFontColor = Color.white
@@ -125,28 +138,33 @@ struct ProfileView: View {
             childProfile.preferredName = sessionViewModel.profile.preferredName
             childProfile.middleName = sessionViewModel.profile.middleName
             childProfile.lastName = sessionViewModel.profile.lastName
+            childProfile.childStreetAddress = sessionViewModel.profile.childStreetAddress
+            childProfile.childCity = sessionViewModel.profile.childCity
+            childProfile.childState = sessionViewModel.profile.childState
+            childProfile.childCountry = sessionViewModel.profile.childCountry
+            childProfile.customId = sessionViewModel.profile.customId
             childProfile.pronouns = sessionViewModel.profile.pronouns.rawValue
             childProfile.gender = sessionViewModel.profile.gender.rawValue
             childProfile.birthday = sessionViewModel.profile.birthday
             childProfile.age = Int16(sessionViewModel.profile.age)
             childProfile.organization = sessionViewModel.profile.organization
+            childProfile.program = sessionViewModel.profile.program
+            childProfile.programType = sessionViewModel.profile.programType
             childProfile.grade = sessionViewModel.profile.grade.rawValue
             childProfile.race = sessionViewModel.profile.race1.rawValue
             childProfile.ethnicity = sessionViewModel.profile.ethnicity1.rawValue
             childProfile.languages = sessionViewModel.profile.nativeLanguages.rawValue
-            childProfile.specialistFirstName = sessionViewModel.profile.specialistFirstName
-            childProfile.specialistLastName = sessionViewModel.profile.specialistLastName
-            childProfile.teacherPCPFirstName = sessionViewModel.profile.teacher_pcpFirstName
-            childProfile.teacherPCPLastName = sessionViewModel.profile.teacher_pcpLastName
-            childProfile.country = sessionViewModel.profile.screeningLocationCountry
-            childProfile.state = sessionViewModel.profile.screeningLocationState
-            childProfile.city = sessionViewModel.profile.screeningLocationCity
-            childProfile.examDate = sessionViewModel.profile.date
-            childProfile.visionTestDate = sessionViewModel.profile.visionTestDate
-            childProfile.visionTestPassed = sessionViewModel.profile.visionTestResult.rawValue
-            childProfile.hearingTestDate = sessionViewModel.profile.hearingTestDate
-            childProfile.hearingTestPassed = sessionViewModel.profile.hearingTestResult.rawValue
             childProfile.profilePicture = sessionViewModel.profile.profilePicture.jpegData(compressionQuality: 0.8)
+            childProfile.signDate = sessionViewModel.profile.consentSignDate
+            childProfile.parentGuardian1FirstName = sessionViewModel.profile.parentGuardian1FirstName
+            childProfile.parentGuardian1LastName = sessionViewModel.profile.parentGuardian1LastName
+            childProfile.parentGuardian1PhoneNumber = sessionViewModel.profile.parentGuardian1PhoneNumber
+            childProfile.parentGuardian1Email = sessionViewModel.profile.parentGuardian1Email
+            childProfile.parentGuardian2FirstName = sessionViewModel.profile.parentGuardian2FirstName
+            childProfile.parentGuardian2LastName = sessionViewModel.profile.parentGuardian2LastName
+            childProfile.parentGuardian2PhoneNumber = sessionViewModel.profile.parentGuardian2PhoneNumber
+            childProfile.parentGuardian2Email = sessionViewModel.profile.parentGuardian2Email
+            
             try? moc.save()
         }
     }
@@ -214,9 +232,12 @@ extension ProfileView{
             
             Group {
                 HStack {
-                    Text("First Name")
-                    Text("*")
-                        .foregroundColor(.accentColor)
+                    Group {
+                        Text("First Name")
+                            .foregroundColor(customIdUsed ? .gray : .black)
+                        Text("*")
+                            .foregroundColor(.accentColor)
+                    }
                     TextField("First Name", text: $sessionViewModel.profile.firstName)
                         .multilineTextAlignment(TextAlignment.trailing)
                         .onChange(of: sessionViewModel.profile.firstName) { newValue in
@@ -228,6 +249,8 @@ extension ProfileView{
                             buttonValidate()
                         }
                 }
+                .foregroundColor(customIdUsed ? .gray : .black)
+                .disabled(customIdUsed)
                 
                 HStack {
                     Text("Preferred Name")
@@ -240,6 +263,8 @@ extension ProfileView{
                     TextField("Middle Name", text: $sessionViewModel.profile.middleName)
                         .multilineTextAlignment(TextAlignment.trailing)
                 }
+                .foregroundColor(customIdUsed ? .gray : .black)
+                .disabled(customIdUsed)
                 
                 HStack {
                     Text("Last Name")
@@ -256,11 +281,128 @@ extension ProfileView{
                             buttonValidate()
                         }
                 }
+                .foregroundColor(customIdUsed ? .gray : .black)
+                .disabled(customIdUsed)
+                
+                Group {
+                    HStack {
+                        Text("Street Address")
+                        Spacer()
+                        TextField("Enter Street Address...", text: $sessionViewModel.profile.childStreetAddress)
+                            .frame(width: 250)
+                            .multilineTextAlignment(.trailing)
+                    }
+                    .foregroundColor(customIdUsed ? .gray : .black)
+                    .disabled(customIdUsed)
+                    
+                    HStack {
+                        Text("City/Town")
+                        Spacer()
+                        TextField("Enter City Name...", text: $sessionViewModel.profile.childCity)
+                            .frame(width: 250)
+                            .multilineTextAlignment(.trailing)
+                    }
+                    
+                    HStack {
+                        Text("State/Province/Prefecture")
+                        Text("*")
+                            .foregroundColor(.accentColor)
+                        Picker("", selection: $sessionViewModel.profile.childState) {
+                            if sessionViewModel.profile.childCountry == "Canada" {
+                                ForEach(LocationViewModel.CANProvinces.entries, id: \.self) { state in
+                                    Text(state.rawValue)
+                                        .tag(state.rawValue)
+                                }
+                            } else if sessionViewModel.profile.childCountry == "United Kingdom" {
+                                ForEach(LocationViewModel.UKProvinces.entries, id: \.self) { state in
+                                    Text(state.rawValue)
+                                        .tag(state.rawValue)
+                                }
+                            } else if sessionViewModel.profile.childCountry == "United States" {
+                                ForEach(LocationViewModel.USStates.entries, id: \.self) { state in
+                                    Text(state.rawValue)
+                                        .tag(state.rawValue)
+                                }
+                            } else {
+                                Text("Other")
+                            }
+                        }
+                        .onChange(of: sessionViewModel.profile.childState) { newValue in
+                            if !sessionViewModel.profile.childState.isEmpty {
+                                formChecks["childState"] = true
+                            } else {
+                                formChecks["childState"] = false
+                            }
+                            buttonValidate()
+                        }
+                    }
+                    
+                    HStack {
+                        Text("Country")
+                        Text("*")
+                            .foregroundColor(.accentColor)
+                        Picker("", selection: $sessionViewModel.profile.childCountry) {
+                            Text("Select")
+                                .tag("")
+                            ForEach(LocationViewModel.countries.sorted { $0 < $1 }, id: \.self) { country in
+                                Text(country)
+                            }
+                        }
+                        .onChange(of: sessionViewModel.profile.childCountry) { newValue in
+                            if !sessionViewModel.profile.childCountry.isEmpty {
+                                formChecks["childCountry"] = true
+                            } else {
+                                formChecks["childCountry"] = false
+                            }
+                            buttonValidate()
+                        }
+                    }
+                }
                 
                 HStack {
-                    Text("Custom ID")
+                    HStack {
+                        Text("Custom ID")
+                        Button {
+                            customIdButton = true
+                        } label: {
+                            Image(systemName: "info.circle")
+                                .font(.body)
+                                .foregroundStyle(.gray)
+                        }
+                        .popover(isPresented: $customIdButton) {
+                            Text("By using a CustomID, the patient's identifying information will be hidden.")
+                                .font(.inriaSmall)
+                                .multilineTextAlignment(.center)
+                                .padding(10)
+                        }
+                    }
+                    
+                    Spacer()
+                    
+                    Text("Note: CustomID availability will need to be verified\nand may need to be changed later.")
+                        .font(.inriaSmall)
+                        .foregroundStyle(.gray)
+                    
+                    Spacer()
+                    
                     TextField("CustomID", text: $sessionViewModel.profile.customId)
+                        .multilineTextAlignment(TextAlignment.trailing)
+                        .frame(maxWidth: 200)
+                        .onChange(of: sessionViewModel.profile.customId) { newValue in
+                            if !sessionViewModel.profile.customId.isEmpty {
+                                customIdUsed = true
+                                sessionViewModel.profile.firstName = ""
+                                formChecks["firstName"] = true
+                                sessionViewModel.profile.middleName = ""
+                                sessionViewModel.profile.lastName = ""
+                                formChecks["lastName"] = true
+                                sessionViewModel.profile.childStreetAddress = ""
+                            } else {
+                                customIdUsed = false
+                            }
+                        }
                 }
+                .buttonStyle(.plain)
             }
             
             Group {
@@ -378,21 +520,49 @@ extension ProfileView{
                 }
                     
                 HStack {
-                    Text("Program")
-                    TextField("Program", text: $sessionViewModel.profile.program)
-                        .multilineTextAlignment(TextAlignment.trailing)
+                    HStack {
+                        Text("Program")
+                        Button {
+                            programButton = true
+                        } label: {
+                            Image(systemName: "info.circle")
+                                .font(.body)
+                                .foregroundStyle(.gray)
+                        }
+                        .popover(isPresented: $programButton) {
+                            Text("Private School, Public School, Chartered School, Healthcare, Private Practice, or N/A")
+                                .font(.inriaSmall)
+                                .multilineTextAlignment(.center)
+                                .padding(10)
+                        }
+                        
+                        TextField("Program", text: $sessionViewModel.profile.program)
+                            .multilineTextAlignment(TextAlignment.trailing)
+                    }
+                    .buttonStyle(.plain)
                 }
                 
                 HStack {
-                    Text("Program Type")
-                    TextField("Program Type", text: $sessionViewModel.profile.programType)
-                        .multilineTextAlignment(TextAlignment.trailing)
-                }
-                
-                HStack {
-                    Text("Address")
-                    TextField("Address", text: $sessionViewModel.profile.address)
-                        .multilineTextAlignment(TextAlignment.trailing)
+                    HStack {
+                        Text("Program Type")
+                        Button {
+                            programTypeButton = true
+                        } label: {
+                            Image(systemName: "info.circle")
+                                .font(.body)
+                                .foregroundStyle(.gray)
+                        }
+                        .popover(isPresented: $programTypeButton) {
+                            Text("Special Education, General Education, Healthcare Rehab, Other Healthcare, Private Practice, Custom, or N/A")
+                                .font(.inriaSmall)
+                                .multilineTextAlignment(.center)
+                                .padding(10)
+                        }
+                        
+                        TextField("Program Type", text: $sessionViewModel.profile.programType)
+                            .multilineTextAlignment(TextAlignment.trailing)
+                    }
+                    .buttonStyle(.plain)
                 }
             }
             
@@ -526,38 +696,92 @@ extension ProfileView {
             Group {
                 HStack {
                     Text("Parent/Guardian 1 First Name")
-                    TextField("Parent/Guardian 1 First Name", text: $sessionViewModel.profile.parentGuardian1FirstName)
+                    TextField("First Name", text: $sessionViewModel.profile.parentGuardian1FirstName)
                         .multilineTextAlignment(TextAlignment.trailing)
                 }
 
                 HStack {
                     Text("Parent/Guardian 1 Last Name")
-                    TextField("Parent/Guardian 1 Last Name", text: $sessionViewModel.profile.parentGuardian1LastName)
+                    TextField("Last Name", text: $sessionViewModel.profile.parentGuardian1LastName)
                         .multilineTextAlignment(TextAlignment.trailing)
                 }
 
                 HStack {
                     Text("Parent/Guardian 1 Phone Number")
-                    TextField("Parent/Guardian 1 Phone Number", text: $sessionViewModel.profile.parentGuardian1PhoneNumber)
+                    TextField("Phone Number", text: $sessionViewModel.profile.parentGuardian1PhoneNumber)
                         .multilineTextAlignment(TextAlignment.trailing)
+                }
+                
+                HStack {
+                    Text("Parent/Guardian 1 Email")
+                    TextField("Email", text: $sessionViewModel.profile.parentGuardian1Email)
+                        .multilineTextAlignment(TextAlignment.trailing)
+                        .onChange(of: sessionViewModel.profile.parentGuardian1Email) { newValue in
+                            if !sessionViewModel.profile.parentGuardian1Email.isEmpty {
+                                if sessionViewModel.profile.parentGuardian1Email.contains("@") && sessionViewModel.profile.parentGuardian1Email.count > 3 {
+                                    formChecks["validEmail1"] = true
+                                } else {
+                                    formChecks["validEmail1"] = false
+                                }
+                                buttonValidate()
+                            }
+                        }
+                }
+                
+                HStack {
+                    Text("Parent/Guardian 1 Recordings:")
+                    
+                    Spacer()
+                    
+                    VideoPickerView()
+                        .environmentObject(sessionViewModel)
+                        .buttonStyle(.plain)
+                        .foregroundColor(.accentColor)
                 }
 
                 HStack {
                     Text("Parent/Guardian 2 First Name")
-                    TextField("Parent/Guardian 2 First Name", text: $sessionViewModel.profile.parentGuardian2FirstName)
+                    TextField("First Name", text: $sessionViewModel.profile.parentGuardian2FirstName)
                         .multilineTextAlignment(TextAlignment.trailing)
                 }
 
                 HStack {
                     Text("Parent/Guardian 2 Last Name")
-                    TextField("Parent/Guardian 2 Last Name", text: $sessionViewModel.profile.parentGuardian2LastName)
+                    TextField("Last Name", text: $sessionViewModel.profile.parentGuardian2LastName)
                         .multilineTextAlignment(TextAlignment.trailing)
                 }
 
                 HStack {
                     Text("Parent/Guardian 2 Phone Number")
-                    TextField("Parent/Guardian 2 Phone Number", text: $sessionViewModel.profile.parentGuardian2PhoneNumber)
+                    TextField("Phone Number", text: $sessionViewModel.profile.parentGuardian2PhoneNumber)
                         .multilineTextAlignment(TextAlignment.trailing)
+                }
+                
+                HStack {
+                    Text("Parent/Guardian 2 Email")
+                    TextField("Email", text: $sessionViewModel.profile.parentGuardian2Email)
+                        .multilineTextAlignment(TextAlignment.trailing)
+                        .onChange(of: sessionViewModel.profile.parentGuardian2Email) {
+                            if !sessionViewModel.profile.parentGuardian2Email.isEmpty {
+                                if sessionViewModel.profile.parentGuardian2Email.contains("@") && sessionViewModel.profile.parentGuardian2Email.count > 3 {
+                                    formChecks["validEmail2"] = true
+                                } else {
+                                    formChecks["validEmail2"] = false
+                                }
+                                buttonValidate()
+                            }
+                        }
+                }
+                
+                HStack {
+                    Text("Parent/Guardian 2 Recordings:")
+                    
+                    Spacer()
+                    
+                    VideoPickerView()
+                        .environmentObject(sessionViewModel)
+                        .buttonStyle(.plain)
+                        .foregroundColor(.accentColor)
                 }
             }
         }

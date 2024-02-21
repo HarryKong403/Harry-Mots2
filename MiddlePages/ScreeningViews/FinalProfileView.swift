@@ -22,16 +22,13 @@ struct FinalProfileView: View {
     @State private var buttonColor = Color(.systemGray6)
     @State private var buttonFontColor = Color.gray
     let alertText = "Note: \nSome questions require a book, a pencil, and a table. \nPlease tell the child they will sometimes be shown the pictures and other times will not. \nWhen done press 'OK' to start screening."
-    @State private var formChecks = ["firstName": true,
-                      "lastName": true,
-                      "gender": true,
-                      "birthday": true,
-                      "organization": true,
-                      "race": true,
-                      "ethnicity": true,
-                      "specialistFirstName": true,
-                      "specialistLastName": true,
-                      "country": true
+    @State private var formChecks = ["specialistFirstName": true,
+                                     "specialistLastName": true,
+                                     "specialistEmail": true,
+                                     "teacherPcpFirstName": true,
+                                     "teacherPcpLastName": true,
+                                     "teacherPcpEmail": true,
+                                     "country": true
     ]
     
     
@@ -119,18 +116,22 @@ struct FinalProfileView: View {
         if validScreeningProfile == true {
             showingAlert = true
             
-            childProfile.specialistFirstName = sessionViewModel.profile.specialistFirstName
-            childProfile.specialistLastName = sessionViewModel.profile.specialistLastName
-            childProfile.teacherPCPFirstName = sessionViewModel.profile.teacher_pcpFirstName
-            childProfile.teacherPCPLastName = sessionViewModel.profile.teacher_pcpLastName
-            childProfile.country = sessionViewModel.profile.screeningLocationCountry
-            childProfile.state = sessionViewModel.profile.screeningLocationState
-            childProfile.city = sessionViewModel.profile.screeningLocationCity
-            childProfile.examDate = sessionViewModel.profile.date
             childProfile.visionTestDate = sessionViewModel.profile.visionTestDate
             childProfile.visionTestPassed = sessionViewModel.profile.visionTestResult.rawValue
             childProfile.hearingTestDate = sessionViewModel.profile.hearingTestDate
             childProfile.hearingTestPassed = sessionViewModel.profile.hearingTestResult.rawValue
+            
+            childProfile.specialistFirstName = sessionViewModel.profile.specialistFirstName
+            childProfile.specialistLastName = sessionViewModel.profile.specialistLastName
+            childProfile.specialistEmail = sessionViewModel.profile.specialistEmail
+            childProfile.teacherPCPFirstName = sessionViewModel.profile.teacherPcpFirstName
+            childProfile.teacherPCPLastName = sessionViewModel.profile.teacherPcpLastName
+            childProfile.teacherPCPEmail = sessionViewModel.profile.teachPcpEmail
+            childProfile.country = sessionViewModel.profile.screeningLocationCountry
+            childProfile.state = sessionViewModel.profile.screeningLocationState
+            childProfile.city = sessionViewModel.profile.screeningLocationCity
+            childProfile.examDate = sessionViewModel.profile.date
+            childProfile.examRoomDepartment = sessionViewModel.profile.room_department
             
             try? moc.save()
         }
@@ -297,19 +298,51 @@ extension FinalProfileView{
                             buttonValidate()
                         }
                 }
+                
+                HStack {
+                    Text("Specialist Email")
+                    TextField("Specialist Email", text: $sessionViewModel.profile.specialistEmail)
+                        .multilineTextAlignment(TextAlignment.trailing)
+                        .onChange(of: sessionViewModel.profile.specialistEmail) {
+                            if !sessionViewModel.profile.specialistEmail.isEmpty {
+                                if sessionViewModel.profile.specialistEmail.contains("@") && sessionViewModel.profile.specialistEmail.count > 3 {
+                                    formChecks["specialistEmail"] = true
+                                } else {
+                                    formChecks["specialistEmail"] = false
+                                }
+                                buttonValidate()
+                            }
+                        }
+                }
             }
             
             Group {
                 HStack {
                     Text("Teacher/PCP First Name")
-                    TextField("Teacher/PCP First Name", text: $sessionViewModel.profile.teacher_pcpFirstName)
+                    TextField("Teacher/PCP First Name", text: $sessionViewModel.profile.teacherPcpFirstName)
                         .multilineTextAlignment(TextAlignment.trailing)
                 }
                 
                 HStack {
                     Text("Teacher/PCP Last Name")
-                    TextField("Teacher/PCP Last Name", text: $sessionViewModel.profile.teacher_pcpLastName)
+                    TextField("Teacher/PCP Last Name", text: $sessionViewModel.profile.teacherPcpLastName)
                         .multilineTextAlignment(SwiftUI.TextAlignment.trailing)
+                }
+                
+                HStack {
+                    Text("Teacher/PCP Email")
+                    TextField("Teacher/PCP Email", text: $sessionViewModel.profile.teachPcpEmail)
+                        .multilineTextAlignment(TextAlignment.trailing)
+                        .onChange(of: sessionViewModel.profile.teachPcpEmail) {
+                            if !sessionViewModel.profile.teachPcpEmail.isEmpty {
+                                if sessionViewModel.profile.teachPcpEmail.contains("@") && sessionViewModel.profile.teachPcpEmail.count > 3 {
+                                    formChecks["teachPcpEmail"] = true
+                                } else {
+                                    formChecks["teachPcpEmail"] = false
+                                }
+                                buttonValidate()
+                            }
+                        }
                 }
             }
             
@@ -357,7 +390,7 @@ extension FinalProfileView{
                 }
                 
                 HStack {
-                    Text("City/Town (Optional)")
+                    Text("City/Town")
                     Spacer()
                     TextField("Enter City Name...", text: $sessionViewModel.profile.screeningLocationCity)
                         .frame(width: 250)

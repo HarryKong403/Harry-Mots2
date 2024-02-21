@@ -38,20 +38,18 @@ struct PhotoPickerView: View {
                     .frame(width: 300, height: 300)
             }
         }
-            .onChange(of: avatarItem) { _ in
-                Task {
-                    if let data = try? await avatarItem?.loadTransferable(type: Data.self) {
-                        if let uiImage = UIImage(data: data) {
-                            avatarImage = Image(uiImage: uiImage)
-                            sessionViewModel.profile.profilePicture = uiImage
-                            return
-                        }
+        .onChange(of: avatarItem) { _ in
+            Task {
+                if let data = try? await avatarItem?.loadTransferable(type: Data.self) {
+                    if let uiImage = UIImage(data: data) {
+                        avatarImage = Image(uiImage: uiImage)
+                        sessionViewModel.profile.profilePicture = uiImage
+                        return
                     }
                 }
             }
         }
-    
-    
+    }
 }
 
 #Preview {

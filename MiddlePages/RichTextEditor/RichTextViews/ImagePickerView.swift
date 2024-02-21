@@ -20,7 +20,7 @@ struct ImagePickerView: View {
         Button(action: {
 
         }) {
-            PhotosPicker("Select Images", selection: $selectedItems, matching: .images)
+            PhotosPicker("Select Images (\(selectedItems.count) Items)", selection: $selectedItems, matching: .images)
                 .padding()
                 .font(.inriaSmall)
                 .foregroundColor(.white)
