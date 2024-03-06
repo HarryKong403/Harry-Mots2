@@ -1141,12 +1141,83 @@ extension ConfigureReportView {
             
             if sessionViewModel.pieChartIsChecked{
                 HStack{
-                    VStack{
-                        PieChartView(pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage, pieOutliersHighPercentage: $pieOutliersHighPercentage, pieData: $pieData)
-                            .frame(width: UIScreen.main.bounds.width - piePadding, height: UIScreen.main.bounds.width - piePadding + 100 )
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 24)
+                            .fill(Color(red: 0.9, green: 0.9, blue: 0.9))
+                            .frame(width: UIScreen.main.bounds.width - 50, height: (UIScreen.main.bounds.width + 50))
+                        VStack{
+                            PieChartView(pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage, pieOutliersHighPercentage: $pieOutliersHighPercentage, pieData: $pieData)
+                                .frame(width: UIScreen.main.bounds.width - piePadding, height: UIScreen.main.bounds.width - piePadding + 100 )
+                            
+                            // Legend
+                            //ChartLegendView()
+                            
+                            ZStack{
+                                RoundedRectangle(cornerRadius: 24)
+                                    .fill(Color.clear)
+                                    .frame(width: 600, height: 100)
+                                
+                                VStack{
+                                    if(sessionViewModel.medianIsChecked){
+                                        HStack{
+                                            Text("Median: \(Int(medianValBar))%")
+                                                .font(.custom("InriaSans-Regular", size: 10))
+                                            Rectangle()
+                                                .frame(width: 100, height: 2)
+                                                .foregroundStyle(.gray)
+                                            Spacer()
+                                        }
+                                    }
+                                    
+                                    if(sessionViewModel.averageMeanIsChecked){
+                                        HStack{
+                                            Text("Mean: \(Int(meanValBar))%")
+                                                .font(.custom("InriaSans-Regular", size: 10))
+                                            Rectangle()
+                                                .frame(width: 100, height: 2)
+                                                .foregroundStyle(.gray)
+                                            Spacer()
+                                        }
+                                    }
+                                    
+                                    if(sessionViewModel.stdDeviationIsChecked){
+                                        HStack {
+                                            Text("Standard Deviation: \(Int(deviationValBar.standardDeviation))%")
+                                                .font(.custom("InriaSans-Regular", size: 10))
+                                            DottedLine(lineLength: 8, lineSpacing: 7)
+                                                .frame(width: 100, height: 1)
+                                                .foregroundStyle(.gray)
 
-                        RangeSliderPercentage(lowerOutliers: $pieOutliersLowPercentage, upperOutliers: $pieOutliersHighPercentage, flippedUpperOutliers: $pieOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
-                            .frame(width: UIScreen.main.bounds.width - piePadding )
+                                            Spacer()
+                                        }
+                                        
+                                        HStack{
+                                            if(deviationValBar.variance < 50) {
+                                                Text("Variance: \(Int(deviationValBar.variance))%")
+                                                    .font(.custom("InriaSans-Regular", size: 10))
+                                                DottedLine(lineLength: 8, lineSpacing: 7)
+                                                    .frame(width: 100, height: 1)
+                                                    .foregroundStyle(.gray)
+
+                                                Spacer()
+                                            } else {
+                                                Text("Variance: \(Int(deviationValBar.variance))% (off chart)")
+                                                    .font(.custom("InriaSans-Regular", size: 10))
+                                                DottedLine(lineLength: 8, lineSpacing: 7)
+                                                    .frame(width: 100, height: 1)
+                                                    .foregroundStyle(.gray)
+
+                                                Spacer()
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            .frame(width: UIScreen.main.bounds.width - 50 - 160, height: 100) //legend
+                            
+                            RangeSliderPercentage(lowerOutliers: $pieOutliersLowPercentage, upperOutliers: $pieOutliersHighPercentage, flippedUpperOutliers: $pieOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
+                                .frame(width: UIScreen.main.bounds.width - piePadding )
+                        }
                     }
                     
 
@@ -2267,68 +2338,70 @@ var piePadding = 210.0
 
 
 /* Pie Chart Implementation
- The pie chart outleirs is implemented differently than scatter & bar
- pie uses a calculation of of the data that is relative to the total data
+ The pie chart outliers are implemented differently than scatter & bar
+ pie uses a calculation of the data that is relative to the total data
  e.g. bar would calculate a score of 70% and have it effected by outlier by sliding to 70%
  (if pie were implemented this way, the outlier would remove a section of the pie chart that is 70%  -- much larger than intended)
  pie recalculates 70% into a slice of pie that is essentially: (total pie) / 70%, then removes that part of the pie & recalculates the total
 
  
- Pie chart consists the above outler implementation displayed in a left & right "dash", slider views to control the outliers, and the stock SwiftUI Pie chart.
+ Pie chart consists the above outlier implementation displayed in a left & right "dash", slider views to control the outliers, and the stock SwiftUI Pie chart.
  */
-struct PieChartView: View {
-    
-    @State private var circleSize = CGSizeMake(100, 100)
-    @Binding var pieOutliersHighFlippedPercentage: Double
-    @Binding var pieOutliersLowPercentage: Double
-    @Binding var pieOutliersHighPercentage: Double
-    
-    @State var outliersHigh: Double = 100
-    @State var outliersLow: Double = 0
-    @Binding var pieData: [ChartAndGraphModel]
-    
-    
-    var body: some View {
-        ZStack{
-            if #available(iOS 17.0, *) {
-                Chart(pieData) { data in
-                    SectorMark(angle: .value("Pie Chart",data.categoryPercentage), angularInset: 1.7)
-                        .foregroundStyle(by: .value("Category", data.category))
-                        .cornerRadius(3)
+extension ConfigureReportView {
+    struct PieChartView: View {
+        
+        @State private var circleSize = CGSizeMake(100, 100)
+        @Binding var pieOutliersHighFlippedPercentage: Double
+        @Binding var pieOutliersLowPercentage: Double
+        @Binding var pieOutliersHighPercentage: Double
+        
+        @State var outliersHigh: Double = 100
+        @State var outliersLow: Double = 0
+        @Binding var pieData: [ChartAndGraphModel]
+        
+        
+        var body: some View {
+            ZStack{
+                if #available(iOS 17.0, *) {
+                    Chart(pieData) { data in
+                        SectorMark(angle: .value("Pie Chart",data.categoryPercentage), angularInset: 1.7)
+                            .foregroundStyle(by: .value("Category", data.category))
+                            .cornerRadius(3)
+                        
+                    }
+                } else {
+                    
+                    //Currently pie chart is only available in iOS 17,
+                    //If interested in device support for iOS 16 & below, implement here
                     
                 }
-            } else {
-                
-                //Currently pie chart is only available in iOS 17,
-                //If interested in device support for iOS 16 & below, implement here
-                
-            }
-            VStack {
-                Rectangle()
-                    .frame(height: UIScreen.main.bounds.width - piePadding - 100)
-                    .foregroundStyle(Color.clear)
-                
-                HStack{
-                    CircleShapeLow(size: $circleSize, outliersHigh: $outliersHigh, outliersLow: $outliersLow, chartData: $pieData, pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage, pieOutliersHighPercentage: $pieOutliersHighPercentage)
-                        .frame(width: 100, height: 100 )
-                        .onChange(of: [pieOutliersHighFlippedPercentage, pieOutliersLowPercentage]){ newVal in
-                            outliersHigh = pieOutliersHighFlippedPercentage + 50
-                            outliersLow = pieOutliersLowPercentage
-                        }
-                    Spacer()
-                    CircleShapeHigh(size: $circleSize, outliersHigh: $outliersHigh, outliersLow: $outliersLow, chartData: $pieData, pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage, pieOutliersHighPercentage: $pieOutliersHighPercentage)
-                        .frame(width: 100, height: 100 )
-                        .onChange(of: [pieOutliersHighFlippedPercentage, pieOutliersLowPercentage]){ newVal in
-                            outliersHigh = pieOutliersHighFlippedPercentage + 50
-                            outliersLow = pieOutliersLowPercentage
-                            
-                        }
+                VStack {
+                    Rectangle()
+                        .frame(height: UIScreen.main.bounds.width - piePadding - 100)
+                        .foregroundStyle(Color.clear)
+                    
+                    HStack{
+                        CircleShapeLow(size: $circleSize, outliersHigh: $outliersHigh, outliersLow: $outliersLow, chartData: $pieData, pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage, pieOutliersHighPercentage: $pieOutliersHighPercentage)
+                            .frame(width: 100, height: 100 )
+                            .onChange(of: [pieOutliersHighFlippedPercentage, pieOutliersLowPercentage]){ newVal in
+                                outliersHigh = pieOutliersHighFlippedPercentage + 50
+                                outliersLow = pieOutliersLowPercentage
+                            }
+                        Spacer()
+                        CircleShapeHigh(size: $circleSize, outliersHigh: $outliersHigh, outliersLow: $outliersLow, chartData: $pieData, pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage, pieOutliersHighPercentage: $pieOutliersHighPercentage)
+                            .frame(width: 100, height: 100 )
+                            .onChange(of: [pieOutliersHighFlippedPercentage, pieOutliersLowPercentage]){ newVal in
+                                outliersHigh = pieOutliersHighFlippedPercentage + 50
+                                outliersLow = pieOutliersLowPercentage
+                                
+                            }
+                    }
+                    
                 }
                 
             }
             
         }
-        
     }
 }
 
