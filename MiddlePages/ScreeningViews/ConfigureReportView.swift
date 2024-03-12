@@ -97,6 +97,8 @@ struct ConfigureReportView: View {
     @State private var varianceVal: Int = 100
     
     @State private var POLComp: Bool = false
+    @State private var POLCompScat: Bool = false
+
 
     /*
      The core functionality of the checkbox configuration view
@@ -448,10 +450,14 @@ struct ConfigureReportView: View {
     @State private var compare = false
     @State private var POLin = 100
     @State private var POLin1 = 0
+    
+    @State private var POLinScat = 100
+    @State private var POLin1Scat = 0
 
     @State private var POLcomp = false
+    @State private var POLcompScat = false
     @State private var timer: Timer? = nil
-
+    
 
     var body: some View {
 
@@ -1109,6 +1115,9 @@ extension ConfigureReportView {
                                 }
                             }
                             
+                            POLinScat = 100 - Int(scatterOutliersHighPercentage)
+
+                            
                         }
                         .onChange(of: scatterOutliersLowPercentage) { newVal in
                                 showOutlierLowScat = true
@@ -1120,6 +1129,9 @@ extension ConfigureReportView {
                                     showOutlierHighScat = false
                                 }
                             }
+                            
+                            POLin1Scat = Int(scatterOutliersLowPercentage)
+
                         }
                         .onChange(of: [scatterOutliersLowPercentage, scatterOutliersHighPercentage]){ newval in
                             updateCharts()
@@ -1172,6 +1184,39 @@ extension ConfigureReportView {
                 VStack{
                     RadarChartView(radarOutliersHighFlippedPercentage: $radarOutliersHighFlippedPercentage, radarOutliersLowPercentage: $radarOutliersLowPercentage, radarOutliersHighPercentage: $radarOutliersHighPercentage, compareSessions: $sessionViewModel.strengthIsChecked, radarData: $radarData, chartDataCompare: $radarDataCompare)
                         .frame(width: UIScreen.main.bounds.width * ( 3 / 3) )
+                    HStack {
+                        Circle()
+                            .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
+                            .frame(width: 20, height: 20)
+                        Text("Reflexes")
+                        Circle()
+                            .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
+                            .frame(width: 20, height: 20)
+                        Text("Stationary")
+                        Circle()
+                            .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
+                            .frame(width: 20, height: 20)
+                        Text("Locomotion")
+                        Circle()
+                            .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
+                            .frame(width: 20, height: 20)
+                        Text("Movement")
+                        Circle()
+                            .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
+                            .frame(width: 20, height: 20)
+                        Text("Graphing")
+                        Circle()
+                            .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
+                            .frame(width: 20, height: 20)
+                        Text("Visual Motor Integration")
+                        Circle()
+                            .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
+                            .frame(width: 20, height: 20)
+                        Text("Object Manipulation")
+                        Spacer()
+                    }
+                    .frame(width: UIScreen.main.bounds.width * ( 3 / 3) - radarPadding)
+
                     RangeSliderPercentage(lowerOutliers: $radarOutliersLowPercentage, upperOutliers: $radarOutliersHighPercentage, flippedUpperOutliers: $radarOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
                         .frame(width: UIScreen.main.bounds.width * ( 3 / 3) - radarPadding)
                 }
@@ -1329,6 +1374,7 @@ extension ConfigureReportView {
                                     //$sessionViewModel.strengthIsChecked.wrappedValue = false
                                     toggleSession = 1
                                 }
+                                updateCharts()
                                 
                             }
                             
@@ -1644,6 +1690,39 @@ extension ConfigureReportView{
                             .frame(width: 600, height: 100)
                         
                         VStack{
+                            
+                            HStack {
+                                Circle()
+                                    .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Reflexes")
+                                Circle()
+                                    .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Stationary")
+                                Circle()
+                                    .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Locomotion")
+                                Circle()
+                                    .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Movement")
+                                Circle()
+                                    .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Graphing")
+                                Circle()
+                                    .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Visual Motor Integration")
+                                Circle()
+                                    .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Object Manipulation")
+                                Spacer()
+                            }
+                            
                             if(sessionViewModel.medianIsChecked){
                                 HStack{
                                     Text("Median: \(Int(medianValBar))%")
@@ -1717,8 +1796,12 @@ extension ConfigureReportView{
                             HStack{
                                 RangeSliderPercentage(lowerOutliers: $barOutliersLowPercentage, upperOutliers: $barOutliersHighPercentage, flippedUpperOutliers: $barOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
                                 if(sessionViewModel.strengthIsChecked){
-                                    Toggle("", isOn: $POLComp)
-                                        .frame(width: 50)
+                                    HStack{
+                                        Text("Compare")
+                                        Toggle("", isOn: $POLComp)
+                                            .frame(width: 50)
+                                    }
+                                    
                                 }
                                 
                             }
@@ -1731,6 +1814,8 @@ extension ConfigureReportView{
                         compare = newVal
                         if(newVal == false){
                             POLComp = false
+                            POLCompScat = false
+
                         }
                     }
                     .onChange(of: barOutliersHighPercentage){
@@ -1811,158 +1896,293 @@ extension ConfigureReportView{
                 Rectangle()
                     .fill(Color.clear)
                     .frame(height: 20)
-                Chart {
-                    ForEach(scatterData) { data in
-                        
-                        let compareScatter = scatterDataCompare.first(where: {$0.category == data.category})
-                        
-                        PointMark(
-                            x: .value("Score", data.category),
-                            y: .value("Category", data.categoryPercentage)
-                        ).foregroundStyle(by: .value("Category", data.category))
-                        
-                        if(sessionViewModel.strengthIsChecked){
-                            PointMark(
-                                x: .value("Score", "\(compareScatter!.category) - Compare"),
-                                y: .value("Category", compareScatter!.categoryPercentage)
-                            ).foregroundStyle(Color.black)
-                        }
-                        
-                        if(sessionViewModel.averageMeanIsChecked){
-                            if(sessionViewModel.medianIsChecked) {
-                                //Only show mean if not overlapping median, otherwise show both in mean line
-                                if (medianValScat - meanValScat > 2 || meanValScat - medianValScat > 2) {
-                                    
-                                    RuleMark(y: .value("Mean", meanValScat))
-                                        .foregroundStyle(Color(red: 0.5, green: 0.5, blue: 0.5))
-                                        .annotation(position: .leading, alignment: .trailing){
-                                            Text("Mean")
-                                                .font(.custom("InriaSans-Regular", size: 10))
-                                        }
-                                } else {
-                                    RuleMark(y: .value("Mean", meanValScat))
-                                        .foregroundStyle(Color(red: 0.5, green: 0.5, blue: 0.5))
-                                        .annotation(position: .leading, alignment: .trailing){
-                                            Text("Mean & Median")
-                                                .font(.custom("InriaSans-Regular", size: 10))
-                                            
-                                        }
-                                }
-                                
-                            } else {
-                                RuleMark(y: .value("Mean", meanValScat))
-                                    .foregroundStyle(Color(red: 0.5, green: 0.5, blue: 0.5))
-                                    .annotation(position: .leading, alignment: .trailing){
-                                        Text("Mean")
-                                            .font(.custom("InriaSans-Regular", size: 10))
-                                    }
-                            }
-                        }
-                        
-                        if(sessionViewModel.medianIsChecked){
-                            if(sessionViewModel.averageMeanIsChecked) { //Only show median if not overlapping mean
-                                if (medianValScat - meanValScat > 2 || meanValScat - medianValScat > 2) {
-                                    RuleMark(y: .value("Median", medianValScat))
-                                        .foregroundStyle(Color(red: 0.65, green: 0.65, blue: 0.65))
-                                        .annotation(position: .leading, alignment: .trailing){
-                                            Text("Median")
-                                                .font(.custom("InriaSans-Regular", size: 10))
-                                            
-                                        }
-                                }
-                            } else { //Mean isn't checked, always show median
-                                RuleMark(y: .value("Median", medianValScat))
-                                    .foregroundStyle(Color(red: 0.65, green: 0.65, blue: 0.65))
-                                    .annotation(position: .leading, alignment: .trailing){
-                                        Text("Median")
-                                            .font(.custom("InriaSans-Regular", size: 10))
-                                        
-                                    }
-                            }
-                            
-                        }
-                        if(sessionViewModel.stdDeviationIsChecked){
-                            RuleMark(y: .value("StdDev", meanValScat + Int(deviationValScat.standardDeviation)))
-                                .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
-                                .foregroundStyle(.gray)
-                                .annotation(position: .leading, alignment: .trailing){
-                                    if(deviationValScat.standardDeviation > 5) {
-                                        Text("Std Dev")
-                                            .font(.custom("InriaSans-Regular", size: 10))
-                                    }
+//                Chart {
+//                    ForEach(scatterData) { data in
+//                        
+//                        let compareScatter = scatterDataCompare.first(where: {$0.category == data.category})
+//                        
+//                        PointMark(
+//                            x: .value("Score", data.category),
+//                            y: .value("Category", data.categoryPercentage)
+//                        ).foregroundStyle(by: .value("Category", data.category))
+//                        
+//                        if(sessionViewModel.strengthIsChecked){
+//                            PointMark(
+//                                x: .value("Score", "\(compareScatter!.category) - Compare"),
+//                                y: .value("Category", compareScatter!.categoryPercentage)
+//                            ).foregroundStyle(Color.black)
+//                        }
+//                        
+//                        if(sessionViewModel.averageMeanIsChecked){
+//                            if(sessionViewModel.medianIsChecked) {
+//                                //Only show mean if not overlapping median, otherwise show both in mean line
+//                                if (medianValScat - meanValScat > 2 || meanValScat - medianValScat > 2) {
+//                                    
+//                                    RuleMark(y: .value("Mean", meanValScat))
+//                                        .foregroundStyle(Color(red: 0.5, green: 0.5, blue: 0.5))
+//                                        .annotation(position: .leading, alignment: .trailing){
+//                                            Text("Mean")
+//                                                .font(.custom("InriaSans-Regular", size: 10))
+//                                        }
+//                                } else {
+//                                    RuleMark(y: .value("Mean", meanValScat))
+//                                        .foregroundStyle(Color(red: 0.5, green: 0.5, blue: 0.5))
+//                                        .annotation(position: .leading, alignment: .trailing){
+//                                            Text("Mean & Median")
+//                                                .font(.custom("InriaSans-Regular", size: 10))
+//                                            
+//                                        }
+//                                }
+//                                
+//                            } else {
+//                                RuleMark(y: .value("Mean", meanValScat))
+//                                    .foregroundStyle(Color(red: 0.5, green: 0.5, blue: 0.5))
+//                                    .annotation(position: .leading, alignment: .trailing){
+//                                        Text("Mean")
+//                                            .font(.custom("InriaSans-Regular", size: 10))
+//                                    }
+//                            }
+//                        }
+//                        
+//                        if(sessionViewModel.medianIsChecked){
+//                            if(sessionViewModel.averageMeanIsChecked) { //Only show median if not overlapping mean
+//                                if (medianValScat - meanValScat > 2 || meanValScat - medianValScat > 2) {
+//                                    RuleMark(y: .value("Median", medianValScat))
+//                                        .foregroundStyle(Color(red: 0.65, green: 0.65, blue: 0.65))
+//                                        .annotation(position: .leading, alignment: .trailing){
+//                                            Text("Median")
+//                                                .font(.custom("InriaSans-Regular", size: 10))
+//                                            
+//                                        }
+//                                }
+//                            } else { //Mean isn't checked, always show median
+//                                RuleMark(y: .value("Median", medianValScat))
+//                                    .foregroundStyle(Color(red: 0.65, green: 0.65, blue: 0.65))
+//                                    .annotation(position: .leading, alignment: .trailing){
+//                                        Text("Median")
+//                                            .font(.custom("InriaSans-Regular", size: 10))
+//                                        
+//                                    }
+//                            }
+//                            
+//                        }
+//                        if(sessionViewModel.stdDeviationIsChecked){
+//                            RuleMark(y: .value("StdDev", meanValScat + Int(deviationValScat.standardDeviation)))
+//                                .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
+//                                .foregroundStyle(.gray)
+//                                .annotation(position: .leading, alignment: .trailing){
+//                                    if(deviationValScat.standardDeviation > 5) {
+//                                        Text("Std Dev")
+//                                            .font(.custom("InriaSans-Regular", size: 10))
+//                                    }
+//
+//                                }
+//                            
+//                            RuleMark(y: .value("StdDev", meanValScat - Int(deviationValScat.standardDeviation)))
+//                                .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
+//                                .foregroundStyle(.gray)
+//                                .annotation(position: .leading, alignment: .trailing){
+//                                    if(deviationValScat.standardDeviation > 5) {
+//                                        Text("Std Dev")
+//                                            .font(.custom("InriaSans-Regular", size: 10))
+//                                    }
+//
+//                                }
+//                            
+//                            
+//                            if(deviationValScat.variance < 50 && deviationValScat.variance > 10){
+//                                RuleMark(y: .value("Var", meanValScat + Int(deviationValScat.variance)))
+//                                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
+//                                    .foregroundStyle(.gray)
+//                                    .annotation(position: .leading, alignment: .trailing){
+//                                        Text("Variance")
+//                                            .font(.custom("InriaSans-Regular", size: 10))
+//                                    }
+//                                
+//                                RuleMark(y: .value("Var", meanValScat - Int(deviationValScat.variance)))
+//                                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
+//                                    .foregroundStyle(.gray)
+//                                    .annotation(position: .leading, alignment: .trailing){
+//                                        Text("Variance")
+//                                            .font(.custom("InriaSans-Regular", size: 10))
+//                                    }
+//                            }
+//                        }
+//                        
+//                        if(showOutlierHighScat == true){
+//                            RuleMark(y: .value("Outlier High", Int(100 - scatterOutliersHighPercentage)))
+//                                .foregroundStyle(.red)
+//                                .annotation(position: .trailing, alignment: .trailing){
+//                                    Text("Outlier")
+//                                        .font(.custom("InriaSans-Regular", size: 10))
+//                                }
+//                        }
+//                        if(showOutlierLowScat == true){
+//                            RuleMark(y: .value("Outlier Low", Int(scatterOutliersLowPercentage)))
+//                                .foregroundStyle(.red)
+//                                .annotation(position: .trailing, alignment: .trailing){
+//                                    Text("Outlier")
+//                                        .font(.custom("InriaSans-Regular", size: 10))
+//                                }
+//                        }
+//                        
+//                    }
+//                }
+//                .frame(width: chartWidthMinusMargin, height: chartHeight)
+//                .chartYScale(domain: [0,100])
+//                .chartYAxis {
+//                    AxisMarks(position: .trailing)
+//                }
+//                .chartXAxis{}
+//                
+//                /*
+//                 Legend
+//                 */
+//                
+//                ZStack {
+//                    RoundedRectangle(cornerRadius: 24)
+//                        .fill(Color.clear)
+//                        .frame(height: 100)
+//                    VStack{
+//                        
+//                        if(sessionViewModel.medianIsChecked){
+//                            HStack{
+//                                Text("Median: \(Int(medianValScat))%")
+//                                    .font(.custom("InriaSans-Regular", size: 10))
+//                                Rectangle()
+//                                    .frame(width: 100, height: 2)
+//                                    .foregroundStyle(.gray)
+//                                Spacer()
+//                            }
+//                        }
+//                        
+//                        if(sessionViewModel.averageMeanIsChecked){
+//                            HStack{
+//                                Text("Mean: \(Int(meanValScat))%")
+//                                    .font(.custom("InriaSans-Regular", size: 10))
+//                                Rectangle()
+//                                    .frame(width: 100, height: 2)
+//                                    .foregroundStyle(.gray)
+//                                Spacer()
+//                            }
+//                        }
+//                        
+//                        if(sessionViewModel.stdDeviationIsChecked){
+//                            HStack {
+//                                Text("Standard Deviation: \(Int(deviationValScat.standardDeviation))%")
+//                                    .font(.custom("InriaSans-Regular", size: 10))
+//                                DottedLine(lineLength: 8, lineSpacing: 7)
+//                                    .frame(width: 100, height: 1)
+//                                    .foregroundStyle(.gray)
+//
+//                                Spacer()
+//                            }
+//                            
+//                            HStack{
+//                                if(deviationValScat.variance < 50) {
+//                                    Text("Variance: \(Int(deviationValScat.variance))%")
+//                                        .font(.custom("InriaSans-Regular", size: 10))
+//                                    DottedLine(lineLength: 8, lineSpacing: 7)
+//                                        .frame(width: 100, height: 1)
+//                                        .foregroundStyle(.gray)
+//                                    Spacer()
+//                                } else {
+//                                    Text("Variance: \(Int(deviationValScat.variance))% (off chart)")
+//                                        .font(.custom("InriaSans-Regular", size: 10))
+//                                    DottedLine(lineLength: 8, lineSpacing: 7)
+//                                        .frame(width: 100, height: 1)
+//                                        .foregroundStyle(.gray)
+//
+//                                    Spacer()
+//                                }
+//                            }
+//                            
+//                            
+//                            
+//                        }
+//                    }
+//                }
+//                .frame(width: chartWidthMinusMargin)
 
-                                }
+                ZStack{
+                    scatController(compare: compare, POLin: POLinScat, POLcomp: POLCompScat, POLin1: POLin1Scat, median: medianValBar)
+                        .frame(width: UIScreen.main.bounds.width - 50 - 160, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                    HStack{
+                        Spacer()
+                        Spacer()
+                        VStack{
+                            Spacer()
+                                .frame(height:14)
+                            Text("100")
+                                .frame(height:15)
+                            Spacer()
+                                .frame(height:86)
+                            Text("75")
+                            Spacer()
+                                .frame(height:83)
+                            Text("50")
+                            Spacer()
+                                .frame(height:83)
+                            Text("25")
+                            Spacer()
+                                .frame(height:83)
+                            Text("0")
+                            Spacer()
+                            Spacer()
                             
-                            RuleMark(y: .value("StdDev", meanValScat - Int(deviationValScat.standardDeviation)))
-                                .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
-                                .foregroundStyle(.gray)
-                                .annotation(position: .leading, alignment: .trailing){
-                                    if(deviationValScat.standardDeviation > 5) {
-                                        Text("Std Dev")
-                                            .font(.custom("InriaSans-Regular", size: 10))
-                                    }
+                        }
+                        Spacer()
+                            .frame(width: 50)
+                    
 
-                                }
-                            
-                            
-                            if(deviationValScat.variance < 50 && deviationValScat.variance > 10){
-                                RuleMark(y: .value("Var", meanValScat + Int(deviationValScat.variance)))
-                                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
-                                    .foregroundStyle(.gray)
-                                    .annotation(position: .leading, alignment: .trailing){
-                                        Text("Variance")
-                                            .font(.custom("InriaSans-Regular", size: 10))
-                                    }
-                                
-                                RuleMark(y: .value("Var", meanValScat - Int(deviationValScat.variance)))
-                                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
-                                    .foregroundStyle(.gray)
-                                    .annotation(position: .leading, alignment: .trailing){
-                                        Text("Variance")
-                                            .font(.custom("InriaSans-Regular", size: 10))
-                                    }
-                            }
-                        }
-                        
-                        if(showOutlierHighScat == true){
-                            RuleMark(y: .value("Outlier High", Int(100 - scatterOutliersHighPercentage)))
-                                .foregroundStyle(.red)
-                                .annotation(position: .trailing, alignment: .trailing){
-                                    Text("Outlier")
-                                        .font(.custom("InriaSans-Regular", size: 10))
-                                }
-                        }
-                        if(showOutlierLowScat == true){
-                            RuleMark(y: .value("Outlier Low", Int(scatterOutliersLowPercentage)))
-                                .foregroundStyle(.red)
-                                .annotation(position: .trailing, alignment: .trailing){
-                                    Text("Outlier")
-                                        .font(.custom("InriaSans-Regular", size: 10))
-                                }
-                        }
-                        
                     }
                 }
-                .frame(width: chartWidthMinusMargin, height: chartHeight)
-                .chartYScale(domain: [0,100])
-                .chartYAxis {
-                    AxisMarks(position: .trailing)
-                }
-                .chartXAxis{}
                 
                 /*
                  Legend
                  */
-                
-                ZStack {
+                ZStack{
                     RoundedRectangle(cornerRadius: 24)
                         .fill(Color.clear)
-                        .frame(height: 100)
+                        .frame(width: 600, height: 100)
+                    
                     VStack{
+                        
+                        HStack {
+                            Circle()
+                                .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
+                                .frame(width: 20, height: 20)
+                            Text("Reflexes")
+                            Circle()
+                                .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
+                                .frame(width: 20, height: 20)
+                            Text("Stationary")
+                            Circle()
+                                .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
+                                .frame(width: 20, height: 20)
+                            Text("Locomotion")
+                            Circle()
+                                .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
+                                .frame(width: 20, height: 20)
+                            Text("Movement")
+                            Circle()
+                                .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
+                                .frame(width: 20, height: 20)
+                            Text("Graphing")
+                            Circle()
+                                .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
+                                .frame(width: 20, height: 20)
+                            Text("Visual Motor Integration")
+                            Circle()
+                                .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
+                                .frame(width: 20, height: 20)
+                            Text("Object Manipulation")
+                            Spacer()
+                        }
                         
                         if(sessionViewModel.medianIsChecked){
                             HStack{
-                                Text("Median: \(Int(medianValScat))%")
+                                Text("Median: \(Int(medianValBar))%")
                                     .font(.custom("InriaSans-Regular", size: 10))
                                 Rectangle()
                                     .frame(width: 100, height: 2)
@@ -1973,7 +2193,7 @@ extension ConfigureReportView{
                         
                         if(sessionViewModel.averageMeanIsChecked){
                             HStack{
-                                Text("Mean: \(Int(meanValScat))%")
+                                Text("Mean: \(Int(meanValBar))%")
                                     .font(.custom("InriaSans-Regular", size: 10))
                                 Rectangle()
                                     .frame(width: 100, height: 2)
@@ -1984,7 +2204,7 @@ extension ConfigureReportView{
                         
                         if(sessionViewModel.stdDeviationIsChecked){
                             HStack {
-                                Text("Standard Deviation: \(Int(deviationValScat.standardDeviation))%")
+                                Text("Standard Deviation: \(Int(deviationValBar.standardDeviation))%")
                                     .font(.custom("InriaSans-Regular", size: 10))
                                 DottedLine(lineLength: 8, lineSpacing: 7)
                                     .frame(width: 100, height: 1)
@@ -1994,15 +2214,16 @@ extension ConfigureReportView{
                             }
                             
                             HStack{
-                                if(deviationValScat.variance < 50) {
-                                    Text("Variance: \(Int(deviationValScat.variance))%")
+                                if(deviationValBar.variance < 50) {
+                                    Text("Variance: \(Int(deviationValBar.variance))%")
                                         .font(.custom("InriaSans-Regular", size: 10))
                                     DottedLine(lineLength: 8, lineSpacing: 7)
                                         .frame(width: 100, height: 1)
                                         .foregroundStyle(.gray)
+
                                     Spacer()
                                 } else {
-                                    Text("Variance: \(Int(deviationValScat.variance))% (off chart)")
+                                    Text("Variance: \(Int(deviationValBar.variance))% (off chart)")
                                         .font(.custom("InriaSans-Regular", size: 10))
                                     DottedLine(lineLength: 8, lineSpacing: 7)
                                         .frame(width: 100, height: 1)
@@ -2011,14 +2232,10 @@ extension ConfigureReportView{
                                     Spacer()
                                 }
                             }
-                            
-                            
-                            
                         }
                     }
                 }
-                .frame(width: chartWidthMinusMargin)
-
+                .frame(width: UIScreen.main.bounds.width - 50 - 160, height: 100) //legend
                 
                 /*
                  Sliders
@@ -2034,9 +2251,19 @@ extension ConfigureReportView{
                         }
                         .frame(width: chartWidthMinusMargin)
 
+                        HStack{
+                            RangeSliderPercentage(lowerOutliers: $scatterOutliersLowPercentage, upperOutliers: $scatterOutliersHighPercentage, flippedUpperOutliers: $scatterOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
+                                .frame(width: chartWidthMinusMargin)
+                            if(sessionViewModel.strengthIsChecked){
+                                HStack{
+                                    Text("Compare")
+                                    Toggle("", isOn: $POLCompScat)
+                                        .frame(width: 50)
+                                }
 
-                        RangeSliderPercentage(lowerOutliers: $scatterOutliersLowPercentage, upperOutliers: $scatterOutliersHighPercentage, flippedUpperOutliers: $scatterOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
-                            .frame(width: chartWidthMinusMargin)
+                            }
+                        }
+
 
                         
                     }
