@@ -195,6 +195,24 @@ class SessionViewModel: ObservableObject {
     
     }
     
+    func getScoresFromJSON() -> [Int]?{
+        if let url = Bundle.main.url(forResource: "session", withExtension: "json") {
+            do {
+                let data = try Data(contentsOf: url)
+                //Parse the JSON data
+                if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
+                    // Extract "Scores" array from JSOn
+                    if let scores = json["scores"] as? [Int] {
+                        return scores
+                    }
+                }
+            } catch {
+                print("Error loading JSON: \(error)")
+            }
+        }
+        return nil
+    }
+    
 
     
        
