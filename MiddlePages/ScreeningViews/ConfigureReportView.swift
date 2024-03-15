@@ -1160,6 +1160,48 @@ extension ConfigureReportView {
                         VStack{
                             PieChartView(pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage, pieOutliersHighPercentage: $pieOutliersHighPercentage, pieData: $pieData)
                                 .frame(width: UIScreen.main.bounds.width - piePadding, height: UIScreen.main.bounds.width - piePadding + 100 )
+                                .chartBackground { chartProxy in
+                                    GeometryReader { geometry in
+                                        let frame = geometry[chartProxy.plotAreaFrame]
+                                        VStack {
+                                            if(sessionViewModel.averageMeanIsChecked){
+                                                Text("Mean: \(Int(meanValBar))%")
+                                                    .font(.title2.bold())
+                                                    .foregroundColor(.secondary)
+                                            }
+                                            if(sessionViewModel.medianIsChecked){
+                                                Text("Median: \(Int(medianValBar))%")
+                                                    .font(.title2.bold())
+                                                    .foregroundColor(.secondary)
+                                            }
+                                            if(sessionViewModel.stdDeviationIsChecked){
+                                                Text("Standard Deviation: \(Int(deviationValBar.standardDeviation))%")
+                                                    .font(.title2.bold())
+                                                    .foregroundColor(.secondary)
+
+                                                    if(deviationValBar.variance < 50) {
+                                                        Text("Variance: \(Int(deviationValBar.variance))%")
+                                                            .font(.title2.bold())
+                                                            .foregroundColor(.secondary)
+                                                    } else {
+                                                        Text("Variance: \(Int(deviationValBar.variance))% (off chart)")
+                                                            .font(.title2.bold())
+                                                            .foregroundColor(.secondary)
+                                                    }
+                                            }
+//                                            Text("Median: 58%")
+//                                                .font(.callout)
+//                                                .foregroundStyle(.secondary)
+//                                            Text("Mean: 52%")
+//                                                .font(.callout)
+//                                                .foregroundStyle(.secondary)
+//                                            Text("Standard Deviation: 28%")
+//                                                .font(.callout)
+//                                                .foregroundStyle(.secondary)
+                                        }
+                                        .position(x: frame.midX, y: frame.midY)
+                                    }
+                                }
                             
                             // Legend
                             //ChartLegendView()
@@ -2591,10 +2633,12 @@ extension ConfigureReportView {
             ZStack{
                 if #available(iOS 17.0, *) {
                     Chart(pieData) { data in
-                        SectorMark(angle: .value("Pie Chart",data.categoryPercentage), angularInset: 1.7)
-                            .foregroundStyle(by: .value("Category", data.category))
-                            .cornerRadius(3)
-                        
+                        SectorMark(angle: .value("Pie Chart",data.categoryPercentage),
+                                   innerRadius: .ratio(0.618),
+                                   angularInset: 1.7
+                        )
+                        .foregroundStyle(by: .value("Category", data.category))
+                        .cornerRadius(5)
                     }
                 } else {
                     
