@@ -14,14 +14,16 @@ struct VideoPickerView: View {
         case unknown, loading, loaded(Movie), failed
     }
     
-    @State private var selectedItems = [PhotosPickerItem]()
+    let videoType: String
+    
+    @State private var selectedItem: PhotosPickerItem?
     @State private var loadState = LoadState.unknown
     
     @EnvironmentObject var sessionViewModel: SessionViewModel
     
     var body: some View {
         VStack {
-            PhotosPicker("\(selectedItems.count)/4 Videos Selected", selection: $selectedItems, maxSelectionCount: 4, matching: .videos)
+            PhotosPicker("Select Video", selection: $selectedItem, matching: .videos)
 
             switch loadState {
             case .unknown:
@@ -29,30 +31,85 @@ struct VideoPickerView: View {
             case .loading:
                 ProgressView()
             case .loaded(let movie):
-                VideoPlayer(player: AVPlayer(url: movie.url))
-                    .scaledToFit()
-                    .frame(width: 100, height: 100)
+                
+                switch videoType {
+                case "parent1ComeHere":
+                    VideoPlayer(player: AVPlayer(url: sessionViewModel.profile.parentGuardian1RecordingComeHere ?? movie.url))
+                        .scaledToFit()
+                        .frame(width: 100, height: 100)
+                case "parent1Stop":
+                    VideoPlayer(player: AVPlayer(url: sessionViewModel.profile.parentGuardian1RecordingStop ?? movie.url))
+                        .scaledToFit()
+                        .frame(width: 100, height: 100)
+                case "parent1TryAgain":
+                    VideoPlayer(player: AVPlayer(url: sessionViewModel.profile.parentGuardian1RecordingTryAgain ?? movie.url))
+                        .scaledToFit()
+                        .frame(width: 100, height: 100)
+                case "parent1Congratulate":
+                    VideoPlayer(player: AVPlayer(url: sessionViewModel.profile.parentGuardian1RecordingCongratulate ?? movie.url))
+                        .scaledToFit()
+                        .frame(width: 100, height: 100)
+                case "parent2ComeHere":
+                    VideoPlayer(player: AVPlayer(url: sessionViewModel.profile.parentGuardian2RecordingComeHere ?? movie.url))
+                        .scaledToFit()
+                        .frame(width: 100, height: 100)
+                case "parent2Stop":
+                    VideoPlayer(player: AVPlayer(url: sessionViewModel.profile.parentGuardian2RecordingStop ?? movie.url))
+                        .scaledToFit()
+                        .frame(width: 100, height: 100)
+                case "parent2TryAgain":
+                    VideoPlayer(player: AVPlayer(url: sessionViewModel.profile.parentGuardian2RecordingTryAgain ?? movie.url))
+                        .scaledToFit()
+                        .frame(width: 100, height: 100)
+                case "parent2Congratulate":
+                    VideoPlayer(player: AVPlayer(url: sessionViewModel.profile.parentGuardian2RecordingCongratulate ?? movie.url))
+                        .scaledToFit()
+                        .frame(width: 100, height: 100)
+                default:
+                    Text("No Available Videos")
+                }
+                
             case .failed:
                 Text("Video import failed")
             }
         }
-       .onChange(of: selectedItems) { _ in
+       .onChange(of: selectedItem) { _ in
            Task {
-               for item in selectedItems {
-                   do {
-                       loadState = .loading
-                       
-                       if let movie = try await item.loadTransferable(type: Movie.self) {
-                           loadState = .loaded(movie)
-                           
-                           // Add movie to store on core data
-                           
-                       } else {
-                           loadState = .failed
+               do {
+                   loadState = .loading
+                   
+                   if let movie = try await selectedItem?.loadTransferable(type: Movie.self) {
+                       loadState = .loaded(movie)
+                                              
+                       switch videoType {
+                       case "parent1ComeHere":
+                           sessionViewModel.profile.parentGuardian1RecordingComeHere = movie.url
+                       case "parent1Stop":
+                           sessionViewModel.profile.parentGuardian1RecordingStop = movie.url
+                       case "parent1TryAgain":
+                           sessionViewModel.profile.parentGuardian1RecordingTryAgain = movie.url
+                       case "parent1Congratulate":
+                           sessionViewModel.profile.parentGuardian1RecordingCongratulate = movie.url
+                       case "parent2ComeHere":
+                           sessionViewModel.profile.parentGuardian2RecordingComeHere = movie.url
+                       case "parent2Stop":
+                           sessionViewModel.profile.parentGuardian2RecordingStop = movie.url
+                       case "parent2TryAgain":
+                           sessionViewModel.profile.parentGuardian2RecordingTryAgain = movie.url
+                       case "parent2Congratulate":
+                           sessionViewModel.profile.parentGuardian2RecordingCongratulate = movie.url
+                       default:
+                           // Do nothing in default case
+                           print("No video available")
                        }
-                   } catch {
+                       
+                       // Add movie to store on core data
+                       
+                   } else {
                        loadState = .failed
                    }
+               } catch {
+                   loadState = .failed
                }
            }
        }
