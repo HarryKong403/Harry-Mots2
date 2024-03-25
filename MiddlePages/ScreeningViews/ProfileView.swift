@@ -71,7 +71,8 @@ struct ProfileView: View {
             Form {
                 backgroundInfo
                 
-                parentInfo
+                parentInfo1
+                parentInfo2
                 
                 // Push data to CoreData once the button is clicked and form is validated
                 
@@ -691,21 +692,21 @@ extension ProfileView{
 }
 
 extension ProfileView {
-    var parentInfo: some View {
-        Section(header: Text("Parent/Guardian Information")) {
+    var parentInfo1: some View {
+        Section(header: Text("Parent/Guardian 1 Information")) {
             Group {
                 HStack {
                     Text("Parent/Guardian 1 First Name")
                     TextField("First Name", text: $sessionViewModel.profile.parentGuardian1FirstName)
                         .multilineTextAlignment(TextAlignment.trailing)
                 }
-
+                
                 HStack {
                     Text("Parent/Guardian 1 Last Name")
                     TextField("Last Name", text: $sessionViewModel.profile.parentGuardian1LastName)
                         .multilineTextAlignment(TextAlignment.trailing)
                 }
-
+                
                 HStack {
                     Text("Parent/Guardian 1 Phone Number")
                     TextField("Phone Number", text: $sessionViewModel.profile.parentGuardian1PhoneNumber)
@@ -728,29 +729,72 @@ extension ProfileView {
                         }
                 }
                 
-                HStack {
-                    Text("Parent/Guardian 1 Recordings:")
+                Group {
+                    HStack {
+                        Text("Parent/Guardian 1 Recording (Come Here):")
+                        
+                        Spacer()
+                        
+                        VideoPickerView(videoType: "parent1ComeHere")
+                            .environmentObject(sessionViewModel)
+                            .buttonStyle(.plain)
+                            .foregroundColor(.accentColor)
+                    }
                     
-                    Spacer()
+                    HStack {
+                        Text("Parent/Guardian 1 Recording (Stop):")
+                        
+                        Spacer()
+                        
+                        VideoPickerView(videoType: "parent1Stop")
+                            .environmentObject(sessionViewModel)
+                            .buttonStyle(.plain)
+                            .foregroundColor(.accentColor)
+                    }
                     
-                    VideoPickerView()
-                        .environmentObject(sessionViewModel)
-                        .buttonStyle(.plain)
-                        .foregroundColor(.accentColor)
+                    HStack {
+                        Text("Parent/Guardian 1 Recording (Try Again):")
+                        
+                        Spacer()
+                        
+                        VideoPickerView(videoType: "parent1TryAgain")
+                            .environmentObject(sessionViewModel)
+                            .buttonStyle(.plain)
+                            .foregroundColor(.accentColor)
+                    }
+                    
+                    HStack {
+                        Text("Parent/Guardian 1 Recording (Congratulate):")
+                        
+                        Spacer()
+                        
+                        VideoPickerView(videoType: "parent1Congratulate")
+                            .environmentObject(sessionViewModel)
+                            .buttonStyle(.plain)
+                            .foregroundColor(.accentColor)
+                    }
                 }
+            }
+        }
+    }
+}
 
+extension ProfileView {
+    var parentInfo2: some View {
+        Section(header: Text("Parent/Guardian 2 Information")) {
+            Group {
                 HStack {
                     Text("Parent/Guardian 2 First Name")
                     TextField("First Name", text: $sessionViewModel.profile.parentGuardian2FirstName)
                         .multilineTextAlignment(TextAlignment.trailing)
                 }
-
+                
                 HStack {
                     Text("Parent/Guardian 2 Last Name")
                     TextField("Last Name", text: $sessionViewModel.profile.parentGuardian2LastName)
                         .multilineTextAlignment(TextAlignment.trailing)
                 }
-
+                
                 HStack {
                     Text("Parent/Guardian 2 Phone Number")
                     TextField("Phone Number", text: $sessionViewModel.profile.parentGuardian2PhoneNumber)
@@ -774,11 +818,44 @@ extension ProfileView {
                 }
                 
                 HStack {
-                    Text("Parent/Guardian 2 Recordings:")
+                    Text("Parent/Guardian 2 Recording (Come Here):")
                     
                     Spacer()
                     
-                    VideoPickerView()
+                    VideoPickerView(videoType: "parent2ComeHere")
+                        .environmentObject(sessionViewModel)
+                        .buttonStyle(.plain)
+                        .foregroundColor(.accentColor)
+                }
+                
+                HStack {
+                    Text("Parent/Guardian 2 Recording (Stop):")
+                    
+                    Spacer()
+                    
+                    VideoPickerView(videoType: "parent2Stop")
+                        .environmentObject(sessionViewModel)
+                        .buttonStyle(.plain)
+                        .foregroundColor(.accentColor)
+                }
+                
+                HStack {
+                    Text("Parent/Guardian 2 Recording (Try Again):")
+                    
+                    Spacer()
+                    
+                    VideoPickerView(videoType: "parent2TryAgain")
+                        .environmentObject(sessionViewModel)
+                        .buttonStyle(.plain)
+                        .foregroundColor(.accentColor)
+                }
+                
+                HStack {
+                    Text("Parent/Guardian 2 Recordings (Congratulate):")
+                    
+                    Spacer()
+                    
+                    VideoPickerView(videoType: "parent2Congratulate")
                         .environmentObject(sessionViewModel)
                         .buttonStyle(.plain)
                         .foregroundColor(.accentColor)

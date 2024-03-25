@@ -251,15 +251,19 @@ struct ScreeningProfile {
     var parentGuardian1LastName = ""
     var parentGuardian1PhoneNumber = ""
     var parentGuardian1Email = ""
-    var parentGuardian1Media1 = AVPlayer()
-    var parentGuardian1Media2 = AVPlayer()
+    var parentGuardian1RecordingComeHere: URL?
+    var parentGuardian1RecordingStop: URL?
+    var parentGuardian1RecordingTryAgain: URL?
+    var parentGuardian1RecordingCongratulate: URL?
     var parentGuardian2FirstName = ""
     var parentGuardian2LastName = ""
     var parentGuardian2PhoneNumber = ""
     var parentGuardian2Email = ""
-    var parentGuardian2Media1 = AVPlayer()
-    var parentGuardian2Media2 = AVPlayer()
-
+    var parentGuardian2RecordingComeHere: URL?
+    var parentGuardian2RecordingStop: URL?
+    var parentGuardian2RecordingTryAgain: URL?
+    var parentGuardian2RecordingCongratulate: URL?
+    
     var pronouns = Pronouns.other
     var gender = Gender.other
     
