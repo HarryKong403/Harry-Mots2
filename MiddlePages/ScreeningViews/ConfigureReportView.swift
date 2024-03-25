@@ -1158,50 +1158,71 @@ extension ConfigureReportView {
                             .fill(Color(red: 0.9, green: 0.9, blue: 0.9))
                             .frame(width: UIScreen.main.bounds.width - 50, height: (UIScreen.main.bounds.width + 50))
                         VStack{
-                            PieChartView(pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage, pieOutliersHighPercentage: $pieOutliersHighPercentage, pieData: $pieData)
-                                .frame(width: UIScreen.main.bounds.width - piePadding, height: UIScreen.main.bounds.width - piePadding + 100 )
-                                .chartBackground { chartProxy in
-                                    GeometryReader { geometry in
-                                        let frame = geometry[chartProxy.plotAreaFrame]
-                                        VStack {
-                                            if(sessionViewModel.averageMeanIsChecked){
-                                                Text("Mean: \(Int(meanValBar))%")
-                                                    .font(.title2.bold())
-                                                    .foregroundColor(.secondary)
+                            ZStack {
+                                PieChartView(pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage, pieOutliersHighPercentage: $pieOutliersHighPercentage, pieData: $pieData)
+                                    .frame(width: UIScreen.main.bounds.width - piePadding, height: UIScreen.main.bounds.width - piePadding + 10)
+                                    .chartOverlay { chartProxy in
+                                        GeometryReader { geometry in
+                                            let frame = geometry[chartProxy.plotAreaFrame]
+                                            ZStack {
+                    
+                                                if(sessionViewModel.averageMeanIsChecked){
+                                                    Circle()
+                                                        .strokeBorder(Color.black, lineWidth: 3)
+                                                        .frame(width: frame.width * (CGFloat(meanValBar) / 100.0), height: frame.height * (CGFloat(meanValBar) / 100.0))
+                                                    
+                                                    Text("Mean: \(Int(meanValBar))%")
+                                                        .padding(.bottom, (frame.height * (CGFloat(meanValBar) / 100.0)) + 15)
+                                                        .font(.body.bold())
+                                                        .foregroundColor(.black)
+                                                }
+                                                if(sessionViewModel.medianIsChecked){
+                                                    Circle()
+                                                        .strokeBorder(Color.black, lineWidth: 3)
+                                                        .frame(width: frame.width * (CGFloat(medianValBar) / 100.0), height: frame.height * (CGFloat(medianValBar) / 100.0))
+                                                    
+                                                    Text("Median: \(Int(medianValBar))%")
+                                                        .padding(.bottom, (frame.height * (CGFloat(medianValBar) / 100.0)) + 15)
+                                                        .font(.body.bold())
+                                                        .foregroundColor(.black)
+                                                }
+                                                if(sessionViewModel.stdDeviationIsChecked){
+                                                    Circle()
+                                                        .strokeBorder(Color.black, lineWidth: 3)
+                                                        .frame(width: frame.width * (CGFloat(deviationValBar.standardDeviation) / 100.0), height: frame.height * (CGFloat(deviationValBar.standardDeviation) / 100.0))
+                                                    
+                                                    Text("Standard Deviation: \(Int(deviationValBar.standardDeviation))%")
+                                                        .padding(.bottom, (frame.height * (CGFloat(deviationValBar.standardDeviation) / 100.0)) + 15)
+                                                        .font(.body.bold())
+                                                        .foregroundColor(.black)
+                                                    
+//                                                    if(deviationValBar.variance < 50) {
+//                                                        Text("Variance: \(Int(deviationValBar.variance))%")
+//                                                            .font(.title2.bold())
+//                                                            .foregroundColor(.secondary)
+//                                                    } else {
+//                                                        Text("Variance: \(Int(deviationValBar.variance))% (off chart)")
+//                                                            .font(.title2.bold())
+//                                                            .foregroundColor(.secondary)
+//                                                    }
+                                                }
+                                                //                                            Text("Median: 58%")
+                                                //                                                .font(.callout)
+                                                //                                                .foregroundStyle(.secondary)
+                                                //                                            Text("Mean: 52%")
+                                                //                                                .font(.callout)
+                                                //                                                .foregroundStyle(.secondary)
+                                                //                                            Text("Standard Deviation: 28%")
+                                                //                                                .font(.callout)
+                                                //                                                .foregroundStyle(.secondary)
                                             }
-                                            if(sessionViewModel.medianIsChecked){
-                                                Text("Median: \(Int(medianValBar))%")
-                                                    .font(.title2.bold())
-                                                    .foregroundColor(.secondary)
-                                            }
-                                            if(sessionViewModel.stdDeviationIsChecked){
-                                                Text("Standard Deviation: \(Int(deviationValBar.standardDeviation))%")
-                                                    .font(.title2.bold())
-                                                    .foregroundColor(.secondary)
-
-                                                    if(deviationValBar.variance < 50) {
-                                                        Text("Variance: \(Int(deviationValBar.variance))%")
-                                                            .font(.title2.bold())
-                                                            .foregroundColor(.secondary)
-                                                    } else {
-                                                        Text("Variance: \(Int(deviationValBar.variance))% (off chart)")
-                                                            .font(.title2.bold())
-                                                            .foregroundColor(.secondary)
-                                                    }
-                                            }
-//                                            Text("Median: 58%")
-//                                                .font(.callout)
-//                                                .foregroundStyle(.secondary)
-//                                            Text("Mean: 52%")
-//                                                .font(.callout)
-//                                                .foregroundStyle(.secondary)
-//                                            Text("Standard Deviation: 28%")
-//                                                .font(.callout)
-//                                                .foregroundStyle(.secondary)
+                                            .position(x: frame.midX, y: frame.midY)
                                         }
-                                        .position(x: frame.midX, y: frame.midY)
-                                    }
-                                }
+                                    } //
+//                                Circle()
+//                                    .frame(width: UIScreen.main.bounds.width - piePadding, height: UIScreen.main.bounds.width - piePadding + 10)
+//                                    .foregroundStyle(Color(red: 0.9, green: 0.9, blue: 0.9))
+                            }
                             
                             // Legend
                             //ChartLegendView()
@@ -1272,6 +1293,8 @@ extension ConfigureReportView {
                             RangeSliderPercentage(lowerOutliers: $pieOutliersLowPercentage, upperOutliers: $pieOutliersHighPercentage, flippedUpperOutliers: $pieOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
                                 .frame(width: UIScreen.main.bounds.width - piePadding )
                         }
+                            
+                        
                     }
                     
 
@@ -2628,24 +2651,40 @@ extension ConfigureReportView {
         @State var outliersLow: Double = 0
         @Binding var pieData: [ChartAndGraphModel]
         
+        //@State private var selectedAngle: Int?
+        //@State private var selectedCategory: ChartAndGraphModel?
+        
         
         var body: some View {
             ZStack{
                 if #available(iOS 17.0, *) {
                     Chart(pieData) { data in
-                        SectorMark(angle: .value("Pie Chart",data.categoryPercentage),
-                                   innerRadius: .ratio(0.618),
+                        SectorMark(angle: .value("Pie Chart", data.categoryPercentage),
                                    angularInset: 1.7
+//                                   innerRadius: .ratio(0.618),
+//                                   outerRadius: selectedCategory?.category == data.category ?  450: 400,
                         )
                         .foregroundStyle(by: .value("Category", data.category))
                         .cornerRadius(5)
                     }
+//                    .chartAngleSelection(value: $selectedAngle)
+//                    .onChange(of: selectedAngle) { oldValue, newValue in
+//                        if let newValue {
+//                            withAnimation {
+//                                getSelectedPieCategory(value: newValue)
+//                            }
+//                            
+//                        }
+//                    }
+                    
+                    
                 } else {
                     
                     //Currently pie chart is only available in iOS 17,
                     //If interested in device support for iOS 16 & below, implement here
                     
                 }
+                
                 VStack {
                     Rectangle()
                         .frame(height: UIScreen.main.bounds.width - piePadding - 100)
@@ -2673,6 +2712,19 @@ extension ConfigureReportView {
             }
             
         }
+        
+//        private func getSelectedPieCategory(value: Int) {
+//            var cumulativeTotal = 0
+//            let category = pieData.first { category in
+//                cumulativeTotal += category.categoryPercentage
+//                if value <= cumulativeTotal {
+//                    selectedCategory = category
+//                    return true
+//                }
+//                return false
+//            }
+//        }
+        
     }
 }
 
