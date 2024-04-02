@@ -14,8 +14,6 @@ struct VideoPickerView: View {
         case unknown, loading, loaded(Movie), failed
     }
     
-    let videoType: String
-    
     @State private var selectedItem: PhotosPickerItem?
     @State private var loadState = LoadState.unknown
     
