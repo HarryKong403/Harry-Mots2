@@ -735,7 +735,7 @@ extension ProfileView {
                         
                         Spacer()
                         
-                        VideoPickerView(videoType: "parent1ComeHere")
+                        VideoPickerComeHere1View()
                             .environmentObject(sessionViewModel)
                             .buttonStyle(.plain)
                             .foregroundColor(.accentColor)
@@ -746,7 +746,7 @@ extension ProfileView {
                         
                         Spacer()
                         
-                        VideoPickerView(videoType: "parent1Stop")
+                        VideoPickerStop1View()
                             .environmentObject(sessionViewModel)
                             .buttonStyle(.plain)
                             .foregroundColor(.accentColor)
@@ -757,7 +757,7 @@ extension ProfileView {
                         
                         Spacer()
                         
-                        VideoPickerView(videoType: "parent1TryAgain")
+                        VideoPickerTryAgain1View()
                             .environmentObject(sessionViewModel)
                             .buttonStyle(.plain)
                             .foregroundColor(.accentColor)
@@ -768,7 +768,7 @@ extension ProfileView {
                         
                         Spacer()
                         
-                        VideoPickerView(videoType: "parent1Congratulate")
+                        VideoPickerCongratulate1View()
                             .environmentObject(sessionViewModel)
                             .buttonStyle(.plain)
                             .foregroundColor(.accentColor)
@@ -822,7 +822,7 @@ extension ProfileView {
                     
                     Spacer()
                     
-                    VideoPickerView(videoType: "parent2ComeHere")
+                    VideoPickerComeHere2View()
                         .environmentObject(sessionViewModel)
                         .buttonStyle(.plain)
                         .foregroundColor(.accentColor)
@@ -833,7 +833,7 @@ extension ProfileView {
                     
                     Spacer()
                     
-                    VideoPickerView(videoType: "parent2Stop")
+                    VideoPickerStop2View()
                         .environmentObject(sessionViewModel)
                         .buttonStyle(.plain)
                         .foregroundColor(.accentColor)
@@ -844,7 +844,7 @@ extension ProfileView {
                     
                     Spacer()
                     
-                    VideoPickerView(videoType: "parent2TryAgain")
+                    VideoPickerTryAgain2View()
                         .environmentObject(sessionViewModel)
                         .buttonStyle(.plain)
                         .foregroundColor(.accentColor)
@@ -855,7 +855,7 @@ extension ProfileView {
                     
                     Spacer()
                     
-                    VideoPickerView(videoType: "parent2Congratulate")
+                    VideoPickerCongratulate2View()
                         .environmentObject(sessionViewModel)
                         .buttonStyle(.plain)
                         .foregroundColor(.accentColor)
