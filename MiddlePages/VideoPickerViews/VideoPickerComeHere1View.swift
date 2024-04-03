@@ -1,5 +1,5 @@
 //
-//  VideoPickerView.swift
+//  VideoPickerComeHere1View.swift
 //  MiddlePages
 //
 //  Created by Nathaniel Law on 2/12/24.
@@ -9,7 +9,7 @@ import AVKit
 import SwiftUI
 import PhotosUI
 
-struct VideoPickerView: View {
+struct VideoPickerComeHere1View: View {
     enum LoadState {
         case unknown, loading, loaded(Movie), failed
     }
@@ -25,50 +25,41 @@ struct VideoPickerView: View {
 
             switch loadState {
             case .unknown:
-                EmptyView()
+                if let url = sessionViewModel.profile.parentGuardian1RecordingComeHere {
+                    HStack {
+                        VideoPlayer(player: AVPlayer(url: url))
+                            .scaledToFit()
+                            .frame(width: 100, height: 100)
+                        
+                        Button(role: .destructive) {
+                            sessionViewModel.profile.parentGuardian1RecordingComeHere = nil
+                            selectedItem = nil
+                        } label: {
+                            Image(systemName: "xmark.circle")
+                                .foregroundColor(.red)
+                        }
+                    }
+                } else {
+                    EmptyView()
+                }
             case .loading:
                 ProgressView()
             case .loaded(let movie):
-                
-                switch videoType {
-                case "parent1ComeHere":
-                    VideoPlayer(player: AVPlayer(url: sessionViewModel.profile.parentGuardian1RecordingComeHere ?? movie.url))
+                HStack {
+                    VideoPlayer(player: AVPlayer(url: movie.url))
                         .scaledToFit()
                         .frame(width: 100, height: 100)
-                case "parent1Stop":
-                    VideoPlayer(player: AVPlayer(url: sessionViewModel.profile.parentGuardian1RecordingStop ?? movie.url))
-                        .scaledToFit()
-                        .frame(width: 100, height: 100)
-                case "parent1TryAgain":
-                    VideoPlayer(player: AVPlayer(url: sessionViewModel.profile.parentGuardian1RecordingTryAgain ?? movie.url))
-                        .scaledToFit()
-                        .frame(width: 100, height: 100)
-                case "parent1Congratulate":
-                    VideoPlayer(player: AVPlayer(url: sessionViewModel.profile.parentGuardian1RecordingCongratulate ?? movie.url))
-                        .scaledToFit()
-                        .frame(width: 100, height: 100)
-                case "parent2ComeHere":
-                    VideoPlayer(player: AVPlayer(url: sessionViewModel.profile.parentGuardian2RecordingComeHere ?? movie.url))
-                        .scaledToFit()
-                        .frame(width: 100, height: 100)
-                case "parent2Stop":
-                    VideoPlayer(player: AVPlayer(url: sessionViewModel.profile.parentGuardian2RecordingStop ?? movie.url))
-                        .scaledToFit()
-                        .frame(width: 100, height: 100)
-                case "parent2TryAgain":
-                    VideoPlayer(player: AVPlayer(url: sessionViewModel.profile.parentGuardian2RecordingTryAgain ?? movie.url))
-                        .scaledToFit()
-                        .frame(width: 100, height: 100)
-                case "parent2Congratulate":
-                    VideoPlayer(player: AVPlayer(url: sessionViewModel.profile.parentGuardian2RecordingCongratulate ?? movie.url))
-                        .scaledToFit()
-                        .frame(width: 100, height: 100)
-                default:
-                    Text("No Available Videos")
+                    
+                    Button(role: .destructive) {
+                        sessionViewModel.profile.parentGuardian1RecordingComeHere = nil
+                        selectedItem = nil
+                    } label: {
+                        Image(systemName: "xmark.circle")
+                            .foregroundColor(.red)
+                    }
                 }
-                
             case .failed:
-                Text("Video import failed")
+                EmptyView()
             }
         }
        .onChange(of: selectedItem) { _ in
@@ -78,29 +69,10 @@ struct VideoPickerView: View {
                    
                    if let movie = try await selectedItem?.loadTransferable(type: Movie.self) {
                        loadState = .loaded(movie)
-                                              
-                       switch videoType {
-                       case "parent1ComeHere":
-                           sessionViewModel.profile.parentGuardian1RecordingComeHere = movie.url
-                       case "parent1Stop":
-                           sessionViewModel.profile.parentGuardian1RecordingStop = movie.url
-                       case "parent1TryAgain":
-                           sessionViewModel.profile.parentGuardian1RecordingTryAgain = movie.url
-                       case "parent1Congratulate":
-                           sessionViewModel.profile.parentGuardian1RecordingCongratulate = movie.url
-                       case "parent2ComeHere":
-                           sessionViewModel.profile.parentGuardian2RecordingComeHere = movie.url
-                       case "parent2Stop":
-                           sessionViewModel.profile.parentGuardian2RecordingStop = movie.url
-                       case "parent2TryAgain":
-                           sessionViewModel.profile.parentGuardian2RecordingTryAgain = movie.url
-                       case "parent2Congratulate":
-                           sessionViewModel.profile.parentGuardian2RecordingCongratulate = movie.url
-                       default:
-                           // Do nothing in default case
-                           print("No video available")
-                       }
+                       sessionViewModel.profile.parentGuardian1RecordingComeHere = movie.url
                        
+                       print(movie.url)
+
                        // Add movie to store on core data
                        
                    } else {
@@ -114,21 +86,23 @@ struct VideoPickerView: View {
     }
 }
 
-struct Movie: Transferable {
-    let url: URL
-
-    static var transferRepresentation: some TransferRepresentation {
-        FileRepresentation(contentType: .movie) { movie in
-            SentTransferredFile(movie.url)
-        } importing: { received in
-            let copy = URL.documentsDirectory.appending(path: "movie.mp4")
-
-            if FileManager.default.fileExists(atPath: copy.path()) {
-                try FileManager.default.removeItem(at: copy)
+extension VideoPickerComeHere1View {
+    struct Movie: Transferable {
+        let url: URL
+        
+        static var transferRepresentation: some TransferRepresentation {
+            FileRepresentation(contentType: .movie) { movie in
+                SentTransferredFile(movie.url)
+            } importing: { received in
+                let copy = URL.documentsDirectory.appending(path: "come_here_1_movie.mp4")
+                
+                if FileManager.default.fileExists(atPath: copy.path()) {
+                    try FileManager.default.removeItem(at: copy)
+                }
+                
+                try FileManager.default.copyItem(at: received.file, to: copy)
+                return Self.init(url: copy)
             }
-
-            try FileManager.default.copyItem(at: received.file, to: copy)
-            return Self.init(url: copy)
         }
     }
 }
