@@ -48,3 +48,27 @@ float4 fragmentFunction(RasterizerData in [[stage_in]]){ //[[stage_in]] is used 
     //The interpolated data is produced by the rasterization process, which takes data from the vertex function and interpolates it across the fragments (pixels).
     return in.color;
 }
+
+
+struct Vertex {
+    float4 position [[position]];
+    float2 texCoord;
+};
+
+vertex Vertex vertex_main(device Vertex *vertices [[buffer(0)]],
+                          uint vertexID [[vertex_id]])
+{
+    Vertex out;
+    out.position = vertices[vertexID].position;
+    out.texCoord = vertices[vertexID].texCoord;
+    return out;
+}
+
+fragment float4 fragment_main(Vertex in [[stage_in]],
+                              texture2d<float> tex [[texture(0)]])
+{
+    //You can make a sampler in the program source instead of in the API:
+    constexpr sampler textureSampler (mag_filter::linear, min_filter::linear);
+    float4 color = tex.sample(textureSampler, in.texCoord);
+    return color;
+}

@@ -86,6 +86,7 @@
 		E08F55F62A6C752D00F128B4 /* backgroundGradient.swift in Sources */ = {isa = PBXBuildFile; fileRef = E08F55F52A6C752D00F128B4 /* backgroundGradient.swift */; };
 		F17301DA2B2410AD00F1810C /* WeakestCategoriesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F17301D92B2410AD00F1810C /* WeakestCategoriesView.swift */; };
 		F1A1C0322B18023200332EB1 /* DataModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = F1A1C0302B18023200332EB1 /* DataModel.xcdatamodeld */; };
+		F1BEDCE62BB2447400ADE841 /* previousSession.json in Resources */ = {isa = PBXBuildFile; fileRef = F1BEDCE52BB2447400ADE841 /* previousSession.json */; };
 		F1C0975C2B4385B600364E7C /* session.json in Resources */ = {isa = PBXBuildFile; fileRef = F1C0975B2B4385B600364E7C /* session.json */; };
 		F1C0975F2B56050100364E7C /* render.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1C0975E2B56050100364E7C /* render.swift */; };
 		F1C097612B56053900364E7C /* barController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1C097602B56053900364E7C /* barController.swift */; };
@@ -172,6 +173,7 @@
 		E08F55F52A6C752D00F128B4 /* backgroundGradient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = backgroundGradient.swift; sourceTree = "<group>"; };
 		F17301D92B2410AD00F1810C /* WeakestCategoriesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeakestCategoriesView.swift; sourceTree = "<group>"; };
 		F1A1C0312B18023200332EB1 /* DataModel.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = DataModel.xcdatamodel; sourceTree = "<group>"; };
+		F1BEDCE52BB2447400ADE841 /* previousSession.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = previousSession.json; sourceTree = "<group>"; };
 		F1C0975B2B4385B600364E7C /* session.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = session.json; sourceTree = "<group>"; };
 		F1C0975E2B56050100364E7C /* render.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = render.swift; sourceTree = "<group>"; };
 		F1C097602B56053900364E7C /* barController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = barController.swift; sourceTree = "<group>"; };
@@ -217,11 +219,11 @@
 				B4294C162925D3EA00706D86 /* CompletionView.swift */,
 				984E18BD2A9861E300EB1159 /* ConfigureOrderView.swift */,
 				61F0CA042A43F221007DF81F /* ConfigureReportView.swift */,
+				98C59F6A2A69963900DB34A5 /* FinalReportView.swift */,
 				F1C0975D2B5604E800364E7C /* Bar */,
 				F17301D92B2410AD00F1810C /* WeakestCategoriesView.swift */,
 				E06924912A5E023E00E4C968 /* FinalProfileView.swift */,
 				989AFB7C2A68E81A008378FD /* FinalReportPreviewView.swift */,
-				98C59F6A2A69963900DB34A5 /* FinalReportView.swift */,
 				B43EC6ED292B0DF200DFCF64 /* MetaView.swift */,
 				981CAF602A9296A8009474B5 /* PhotoPickerView.swift */,
 				E069248F2A5DD8D000E4C968 /* ProfileView.swift */,
@@ -332,6 +334,7 @@
 			children = (
 				F1A1C0302B18023200332EB1 /* DataModel.xcdatamodeld */,
 				F1C0975B2B4385B600364E7C /* session.json */,
+				F1BEDCE52BB2447400ADE841 /* previousSession.json */,
 				9BCAD4852A1C1CD500BECBEF /* DataController.swift */,
 			);
 			path = CoreDataModel;
@@ -526,6 +529,7 @@
 				10E6C1CA28C8405D00BD46FB /* tutorialData.json in Resources */,
 				B40870EE29498AA400A7A17D /* modular.json in Resources */,
 				B46A2DB929806B9500BBA610 /* InriaSans-Regular.ttf in Resources */,
+				F1BEDCE62BB2447400ADE841 /* previousSession.json in Resources */,
 				F1C0975C2B4385B600364E7C /* session.json in Resources */,
 				3A7A88D42703FAB00001161E /* Assets.xcassets in Resources */,
 			);
