@@ -1,10 +1,11 @@
 {
-    "id": "E02B9C2B-D495-4F8E-9B80-1E3C2EDDE4BCFEB5",
+    "id": "E02B9C2B-D495-4F8E-9B80-1E3C2EDDElBCFEB5",
     
     "date": "Sample Date",
     "practitioner_name": "NeuroLeap Engineer",
     "child_name": "child_zero",
     "skip": false,
     "override_scores": false,
-    "scores": [90, 98, 88, 90, 71, 100, 77]
+    "scores": [0, 25, 78, 96, 82, 100, 77]
 }
+

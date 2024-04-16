@@ -212,16 +212,46 @@ struct ConfigureReportView: View {
         //Fetch last session here
         
         //Set chartData to current session as default session
-        self.currentSession = [
-            .init(category: "Reflexes", categoryPercentage: 10, color: .blue ),
-            .init(category: "Stationary", categoryPercentage: 68, color: .green ),
-            .init(category: "Locomotion", categoryPercentage: 20, color: .orange ),
-            .init(category: "Movement", categoryPercentage: 38, color: .purple),
-            .init(category: "Grasping", categoryPercentage: 98, color: .red),
-            .init(category: "Visual Motor Integration", categoryPercentage: 58,color: .teal),
-            .init(category: "Object Manipulation", categoryPercentage: 77, color: .yellow)
-        ]
+        //Core Data
+//
+//        self.currentSession = [
+//            .init(category: "Reflexes", categoryPercentage: 10, color: .blue ),
+//            .init(category: "Stationary", categoryPercentage: 68, color: .green ),
+//            .init(category: "Locomotion", categoryPercentage: 20, color: .orange ),
+//            .init(category: "Movement", categoryPercentage: 38, color: .purple),
+//            .init(category: "Grasping", categoryPercentage: 98, color: .red),
+//            .init(category: "Visual Motor Integration", categoryPercentage: 58,color: .teal),
+//            .init(category: "Object Manipulation", categoryPercentage: 77, color: .yellow)
+//        ]
         
+        var scoresJSON: [Int] = []
+        
+        if let url = Bundle.main.url(forResource: "session", withExtension: "json") {
+            do {
+                let data = try Data(contentsOf: url)
+                //Parse the JSON data
+                if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
+                    // Extract "Scores" array from JSOn
+                    if let scores = json["scores"] as? [Int] {
+                        scoresJSON = scores
+                    }
+                }
+            } catch {
+                print("Error loading JSON: \(error)")
+            }
+        }
+        
+        self.currentSession = [
+            .init(category: "Reflexes", categoryPercentage: scoresJSON[0], color: .blue ),
+            .init(category: "Stationary", categoryPercentage: scoresJSON[1], color: .green ),
+            .init(category: "Locomotion", categoryPercentage: scoresJSON[2], color: .orange ),
+            .init(category: "Movement", categoryPercentage: scoresJSON[3], color: .purple),
+            .init(category: "Grasping", categoryPercentage: scoresJSON[4], color: .red),
+            .init(category: "Visual Motor Integration", categoryPercentage: scoresJSON[5],color: .teal),
+            .init(category: "Object Manipulation", categoryPercentage: scoresJSON[6], color: .yellow)
+        ]
+
+
         let dateFormatter = DateFormatter()
         dateFormatter.dateStyle = .short
         self.dateText = dateFormatter.string(from: Date.now)
@@ -275,6 +305,57 @@ struct ConfigureReportView: View {
         
     }
     
+    //Using the JSON method to get scores (METAL)
+    func getScoresFromJSON() -> [Int]?{
+        if let url = Bundle.main.url(forResource: "session", withExtension: "json") {
+            do {
+                let data = try Data(contentsOf: url)
+                //Parse the JSON data
+                if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
+                    // Extract "Scores" array from JSOn
+                    if let scores = json["scores"] as? [Int] {
+                        return scores
+                    }
+                }
+            } catch {
+                print("Error loading JSON: \(error)")
+            }
+        }
+        return nil
+    }
+    
+    //Using the JSON method to get previous scores
+    func getPreviousScoresFromJSON() -> [Int]?{
+        if let url = Bundle.main.url(forResource: "previousSession", withExtension: "json") {
+            do {
+                let data = try Data(contentsOf: url)
+                //Parse the JSON data
+                if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
+                    // Extract "Scores" array from JSOn
+                    if let scores = json["scores"] as? [Int] {
+                        return scores
+                    }
+                }
+            } catch {
+                print("Error loading JSON: \(error)")
+            }
+        }
+        return nil
+    }
+    
+    func getLowestScore() -> Int {
+        let scores = getScoresFromJSON()!
+        
+        var lowest:Int = 100
+        for score in scores{
+            if score < lowest {
+                lowest = score
+            }
+        }
+        
+        return lowest
+        
+    }
     /* updateChart()
      Here is the most used function in this view
      updateCharts() calculates new data for each of the charts when any are configured.
@@ -282,6 +363,15 @@ struct ConfigureReportView: View {
      */
     
     func updateCharts() {
+        //Core Data
+//        if toggleSession == 0{
+//            self.chartData = lastSession
+//        } else if toggleSession == 1 {
+//            self.chartData = currentSession
+//        } else {
+//            //Unconfigured Data Selection
+//        }
+        //JSON
         if toggleSession == 0{
             self.chartData = lastSession
         } else if toggleSession == 1 {
@@ -289,6 +379,7 @@ struct ConfigureReportView: View {
         } else {
             //Unconfigured Data Selection
         }
+        
         self.meanVal = Int(calculateMean(session: self.chartData))
         self.meanString = "\(Int(meanVal))%"
         
@@ -370,7 +461,7 @@ struct ConfigureReportView: View {
             radarDataCompare.append(data)
         }
 
-        
+        lowestScore = getLowestScore()
         //Data for charts updated
     }
     /*Calculation fns for update()
@@ -432,14 +523,27 @@ struct ConfigureReportView: View {
     //This function simply sets a array up with new values from the CoreData selected session ManagedObject
     func loadSelectedSession(){
                 
+        let scores = getPreviousScoresFromJSON()!
+        
+        //Core Data
+//        let newLastSession: [ChartAndGraphModel] = [
+//            .init(category: "Reflexes", categoryPercentage: Int(selectedSession?.reflexScore ?? 0), color: .blue ),
+//            .init(category: "Stationary", categoryPercentage: Int(selectedSession?.stationaryScore ?? 0), color: .green ),
+//            .init(category: "Locomotion", categoryPercentage: Int(selectedSession?.locomotionScore ?? 0), color: .orange ),
+//            .init(category: "Movement", categoryPercentage: Int(selectedSession?.movementScore ?? 0), color: .purple),
+//            .init(category: "Grasping", categoryPercentage: Int(selectedSession?.graspingScore ?? 0), color: .red),
+//            .init(category: "Visual Motor Integration", categoryPercentage: Int(selectedSession?.visualMotorIntegrationScore ?? 0),color: .teal),
+//            .init(category: "Object Manipulation", categoryPercentage: Int(selectedSession?.largeObjectManipulationScore ?? 0), color: .yellow)
+//        ]
+//        
         let newLastSession: [ChartAndGraphModel] = [
-            .init(category: "Reflexes", categoryPercentage: Int(selectedSession?.reflexScore ?? 0), color: .blue ),
-            .init(category: "Stationary", categoryPercentage: Int(selectedSession?.stationaryScore ?? 0), color: .green ),
-            .init(category: "Locomotion", categoryPercentage: Int(selectedSession?.locomotionScore ?? 0), color: .orange ),
-            .init(category: "Movement", categoryPercentage: Int(selectedSession?.movementScore ?? 0), color: .purple),
-            .init(category: "Grasping", categoryPercentage: Int(selectedSession?.graspingScore ?? 0), color: .red),
-            .init(category: "Visual Motor Integration", categoryPercentage: Int(selectedSession?.visualMotorIntegrationScore ?? 0),color: .teal),
-            .init(category: "Object Manipulation", categoryPercentage: Int(selectedSession?.largeObjectManipulationScore ?? 0), color: .yellow)
+            .init(category: "Reflexes", categoryPercentage: Int(scores[0] ?? 0), color: .blue ),
+            .init(category: "Stationary", categoryPercentage: Int(scores[1] ?? 0), color: .green ),
+            .init(category: "Locomotion", categoryPercentage: Int(scores[2] ?? 0), color: .orange ),
+            .init(category: "Movement", categoryPercentage: Int(scores[3] ?? 0), color: .purple),
+            .init(category: "Grasping", categoryPercentage: Int(scores[4] ?? 0), color: .red),
+            .init(category: "Visual Motor Integration", categoryPercentage: Int(scores[5] ?? 0),color: .teal),
+            .init(category: "Object Manipulation", categoryPercentage: Int(scores[0] ?? 0), color: .yellow)
         ]
         
                 
@@ -458,7 +562,11 @@ struct ConfigureReportView: View {
     @State private var POLcompScat = false
     @State private var timer: Timer? = nil
     
+    @State private var isShowingPopup = false
+    @State private var isMagnified = true
+    @State private var isMagnifiedPopup = false
 
+    @State private var lowestScore: Int = 0
     var body: some View {
 
         ZStack {
@@ -630,16 +738,34 @@ struct ConfigureReportView: View {
                     pickSession(selectedDateIndex: $selectedDateIndex, showPickSession: $showPickSession, size: CGSize(width: 300, height: 500), showAlert: $showAlert, sessionDates: sessionDates, selectedSession: $selectedSession, toggleSession: $toggleSession)
                         .onChange(of: selectedSession){ newVal in
                             
+                            let scores = getPreviousScoresFromJSON()!
+
+  
+                            //Core Data
+                            
+//                            let newLastSession: [ChartAndGraphModel] = [
+//                                .init(category: "Reflexes", categoryPercentage: Int(selectedSession!.reflexScore), color: .blue ),
+//                                .init(category: "Stationary", categoryPercentage: Int(selectedSession!.stationaryScore), color: .green ),
+//                                .init(category: "Locomotion", categoryPercentage: Int(selectedSession!.locomotionScore), color: .orange ),
+//                                .init(category: "Movement", categoryPercentage: Int(selectedSession!.movementScore), color: .purple),
+//                                .init(category: "Grasping", categoryPercentage: Int(selectedSession!.graspingScore), color: .red),
+//                                .init(category: "Visual Motor Integration", categoryPercentage: Int(selectedSession!.visualMotorIntegrationScore),color: .teal),
+//                                .init(category: "Object Manipulation", categoryPercentage: Int(selectedSession!.largeObjectManipulationScore), color: .yellow)
+//                            ]
+                            
+                            
+                            //JSON
                             let newLastSession: [ChartAndGraphModel] = [
-                                .init(category: "Reflexes", categoryPercentage: Int(selectedSession!.reflexScore), color: .blue ),
-                                .init(category: "Stationary", categoryPercentage: Int(selectedSession!.stationaryScore), color: .green ),
-                                .init(category: "Locomotion", categoryPercentage: Int(selectedSession!.locomotionScore), color: .orange ),
-                                .init(category: "Movement", categoryPercentage: Int(selectedSession!.movementScore), color: .purple),
-                                .init(category: "Grasping", categoryPercentage: Int(selectedSession!.graspingScore), color: .red),
-                                .init(category: "Visual Motor Integration", categoryPercentage: Int(selectedSession!.visualMotorIntegrationScore),color: .teal),
-                                .init(category: "Object Manipulation", categoryPercentage: Int(selectedSession!.largeObjectManipulationScore), color: .yellow)
+                                .init(category: "Reflexes", categoryPercentage: Int(scores[0] ?? 0), color: .blue ),
+                                .init(category: "Stationary", categoryPercentage: Int(scores[1] ?? 0), color: .green ),
+                                .init(category: "Locomotion", categoryPercentage: Int(scores[2] ?? 0), color: .orange ),
+                                .init(category: "Movement", categoryPercentage: Int(scores[3] ?? 0), color: .purple),
+                                .init(category: "Grasping", categoryPercentage: Int(scores[4] ?? 0), color: .red),
+                                .init(category: "Visual Motor Integration", categoryPercentage: Int(scores[5] ?? 0),color: .teal),
+                                .init(category: "Object Manipulation", categoryPercentage: Int(scores[0] ?? 0), color: .yellow)
                             ]
                             
+                                    
                             self.lastSession = newLastSession
                             updateCharts()
                         }
@@ -1204,7 +1330,7 @@ extension ConfigureReportView {
                         Circle()
                             .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
                             .frame(width: 20, height: 20)
-                        Text("Graphing")
+                        Text("Grasping")
                         Circle()
                             .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
                             .frame(width: 20, height: 20)
@@ -1371,7 +1497,7 @@ extension ConfigureReportView {
                                 if(toggleSession == 1){
                                     //allow the toggle
                                 } else {
-                                    //$sessionViewModel.strengthIsChecked.wrappedValue = false
+                                    //$sessionViewMaodel.strengthIsChecked.wrappedValue = false
                                     toggleSession = 1
                                 }
                                 updateCharts()
@@ -1500,7 +1626,7 @@ extension ConfigureReportView{
             ZStack {
                 RoundedRectangle(cornerRadius: 24)
                     .fill(Color(red: 0.9, green: 0.9, blue: 0.9))
-                    .frame(width: UIScreen.main.bounds.width - 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2 + 230)
+                    .frame(width: UIScreen.main.bounds.width - 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2 + 285)
                 
                 VStack {
                     RoundedRectangle(cornerRadius: 24)
@@ -1648,31 +1774,209 @@ extension ConfigureReportView{
 //                    }
 //                    //160 px extra space for Rule Mark labels (eg mean, median, std dev)
                     ZStack{
-                        controller(compare: compare, POLin: POLin, POLcomp: POLComp, POLin1: POLin1)
+
+                        
+                        controller(compare: compare, POLin: POLin, POLcomp: POLComp, POLin1: POLin1, magnify: isMagnified)
                             .frame(width: UIScreen.main.bounds.width - 50 - 160, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+
+                        
                         HStack{
-                            Spacer()
-                            Spacer()
-                            VStack{
-                                Spacer()
-                                    .frame(height:14)
-                                Text("100")
-                                    .frame(height:15)
-                                Spacer()
-                                    .frame(height:86)
-                                Text("75")
-                                Spacer()
-                                    .frame(height:83)
-                                Text("50")
-                                Spacer()
-                                    .frame(height:83)
-                                Text("25")
-                                Spacer()
-                                    .frame(height:83)
-                                Text("0")
-                                Spacer()
-                                Spacer()
+                            Rectangle()
+                                .fill(.clear)
+                                .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
                                 
+                            VStack{
+//                                if (lowestScore <= 25 && isMagnified)
+//                                {
+//                                    Spacer()
+//                                        .frame(height:14)
+//                                    Text("100")
+//                                        .frame(height:15)
+//                                    Spacer()
+//                                        .frame(height:86)
+//                                    Text("75")
+//                                    Spacer()
+//                                        .frame(height:83)
+//                                    Text("50")
+//                                    Spacer()
+//                                        .frame(height:83)
+//                                    Text("25")
+//                                    Spacer()
+//                                        .frame(height:83)
+//                                    Text("0")
+//                                    Spacer()
+//                                    Spacer()
+//                                }
+//                                else if (lowestScore > 25 && lowestScore <= 50 && isMagnified)
+//                                {
+//                                    Spacer()
+//                                        .frame(height:14)
+//                                    Text("100")
+//                                        .frame(height:15)
+//                                    Spacer()
+//                                        .frame(height:86)
+//                                    Text("81")
+//                                    Spacer()
+//                                        .frame(height:83)
+//                                    Text("62")
+//                                    Spacer()
+//                                        .frame(height:83)
+//                                    Text("43")
+//                                    Spacer()
+//                                        .frame(height:83)
+//                                    Text("25")
+//                                    Spacer()
+//                                    Spacer()
+//                                }
+//                                else if (lowestScore > 50 && lowestScore <= 75 && isMagnified)
+//                                {
+//                                    Spacer()
+//                                        .frame(height:14)
+//                                    Text("100")
+//                                        .frame(height:15)
+//                                    Spacer()
+//                                        .frame(height:86)
+//                                    Text("87")
+//                                    Spacer()
+//                                        .frame(height:83)
+//                                    Text("75")
+//                                    Spacer()
+//                                        .frame(height:83)
+//                                    Text("62")
+//                                    Spacer()
+//                                        .frame(height:83)
+//                                    Text("50")
+//                                    Spacer()
+//                                    Spacer()
+//                                }else if (lowestScore > 75 && isMagnified)
+//                                {
+//                                    Spacer()
+//                                        .frame(height:14)
+//                                    Text("100")
+//                                        .frame(height:15)
+//                                    Spacer()
+//                                        .frame(height:86)
+//                                    Text("93")
+//                                    Spacer()
+//                                        .frame(height:83)
+//                                    Text("87")
+//                                    Spacer()
+//                                        .frame(height:83)
+//                                    Text("81")
+//                                    Spacer()
+//                                        .frame(height:83)
+//                                    Text("75")
+//                                    Spacer()
+//                                    Spacer()
+//                                }
+//                                else {
+//                                    Spacer()
+//                                        .frame(height:14)
+//                                    Text("100")
+//                                        .font(.custom("InriaSans-Regular", size: 48))
+
+//                                        .frame(height:15)
+//                                    Spacer()
+//                                        .frame(height:86)
+//                                    Text("75")
+//                                    Spacer()
+//                                        .frame(height:83)
+//                                    Text("50")
+//                                    Spacer()
+//                                        .frame(height:83)
+//                                    Text("25")
+//                                    Spacer()
+//                                        .frame(height:83)
+//                                    Text("0")
+//                                    Spacer()
+//                                    Spacer()
+//                                }
+                                ZStack{
+                                    Rectangle()
+                                        .fill(Color.clear)
+                                        .frame(width: 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+
+                                    VStack(spacing: 0){
+                                        ZStack{
+                                            VStack(spacing: 0){
+                                                ZStack{
+                                                    Rectangle()
+                                                        .fill(Color.clear)
+                                                        .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                                    VStack{
+                                                        Text("\(lowestScore + Int((Float(100 - lowestScore) * 1.00)))")
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
+                                                        Spacer()
+                                                        Spacer()
+                                                    }
+                                                }
+                                            }
+                                            .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                        }
+                                        ZStack{
+                                            VStack(spacing: 0){
+                                                ZStack{
+                                                    Rectangle()
+                                                        .fill(Color.clear)
+                                                        .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                                    VStack{
+                                                        Text("\(lowestScore + Int((Float(100 - lowestScore) * 0.75)))")
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
+                                                        Spacer()
+                                                        Spacer()
+                                                    }
+                                                }
+                                            }
+                                            .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                        }
+                                        ZStack{
+                                            VStack(spacing: 0){
+                                                ZStack{
+                                                    Rectangle()
+                                                        .fill(Color.clear)
+                                                        .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                                    VStack{
+                                                        Text("\(lowestScore + Int((Float(100 - lowestScore) * 0.50)))")
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
+                                                        Spacer()
+                                                        Spacer()
+                                                    }
+                                                }
+                                            }
+                                            .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                        }
+                                        
+                                        ZStack{
+                                            VStack(spacing: 0){
+                                                ZStack{
+                                                    Rectangle()
+                                                        .fill(Color.clear)
+                                                        .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                                    VStack{
+                                                        Text("\(lowestScore + Int((Float(100 - lowestScore) * 0.25)))")
+
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
+                                                        Spacer()
+                                                        Spacer()
+                                                        Text("\(lowestScore)")
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
+                                                    }
+                                                    
+                                                }
+                                            }
+                                            .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                        }
+                                    }
+                                        .frame(width: 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+
+                                    
+                                }
+
                             }
                             Spacer()
                                 .frame(width: 50)
@@ -1685,9 +1989,12 @@ extension ConfigureReportView{
                      Legend
                      */
                     ZStack{
+
                         RoundedRectangle(cornerRadius: 24)
                             .fill(Color.clear)
                             .frame(width: 600, height: 100)
+                        
+
                         
                         VStack{
                             
@@ -1711,7 +2018,7 @@ extension ConfigureReportView{
                                 Circle()
                                     .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
                                     .frame(width: 20, height: 20)
-                                Text("Graphing")
+                                Text("Grasping")
                                 Circle()
                                     .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
                                     .frame(width: 20, height: 20)
@@ -1721,6 +2028,7 @@ extension ConfigureReportView{
                                     .frame(width: 20, height: 20)
                                 Text("Object Manipulation")
                                 Spacer()
+                                
                             }
                             
                             if(sessionViewModel.medianIsChecked){
@@ -1777,13 +2085,17 @@ extension ConfigureReportView{
                                 }
                             }
                         }
+
+
                     }
+                    //legend
                     .frame(width: UIScreen.main.bounds.width - 50 - 160, height: 100) //legend
                     
                     /*
                      Sliders
                      */
                     ZStack {
+
                         Rectangle()
                             .fill(Color.clear)
                         VStack{
@@ -1803,6 +2115,26 @@ extension ConfigureReportView{
                                     }
                                     
                                 }
+                                ZStack{
+                                    RoundedRectangle(cornerSize: CGSize(width: 15, height: 15))
+                                        .foregroundStyle(.white)
+                                        .frame(width: 50, height: 50)
+                                    
+                                    Button(action: {
+                                        if(isMagnified == true){
+                                            isMagnifiedPopup = true
+                                        }
+                                        
+                                        isMagnified.toggle()
+                                        
+                                    }, label: {
+                                        Image(systemName: "magnifyingglass")
+                                            .font(.system(size: 35))
+                                            .foregroundStyle(.orange)
+                                            .padding()
+                                    })
+                                }
+                                
                                 
                             }
                             Spacer()
@@ -1818,6 +2150,9 @@ extension ConfigureReportView{
 
                         }
                     }
+                    .onChange(of: isMagnified){ newVal in
+                            updateCharts()
+                    }
                     .onChange(of: barOutliersHighPercentage){
                         print("Bar outliers high change: \(barOutliersHighPercentage)")
                         
@@ -1831,16 +2166,108 @@ extension ConfigureReportView{
                         
                         //metalController.mViewController.updatePOLin(POLin: 100 - Int(barOutliersHighPercentage), POLComp: POLComp)
                         POLin1 = Int(barOutliersLowPercentage)
-                 
+                    }
+                    .onChange(of: POLComp)
+                    {
+                        self.isShowingPopup = POLComp
+                    }                    
+                    .frame(width: UIScreen.main.bounds.width - 50 - 160, height: 100)  //sliders
+                    
+
+                }
+                
+                if( isShowingPopup) {
+                    ZStack{
+                        RoundedRectangle(cornerRadius: 12)
+                            //.fill(Color.white)
+                            .foregroundStyle(.white)
+                            .opacity(1.0)
+
+                        
+                        HStack{
+                            Spacer()
+                            Rectangle()
+                                .frame(width: 35)
+                                .foregroundStyle(.clear)
+                            Text("""
+                                 The compare toggle anchors the outlier sliders to previous session.
+                                 It also changes the scores in the legend to the previous session.
+                                 """
+                            )
+                            .font(.custom("InriaSans-Regular",  size: 40))
+                            Spacer()
+                            Spacer()
+                            VStack{
+                                Button(action: {
+                                    isShowingPopup = false
+                                }, label: {
+                                    Image(systemName: "xmark.circle.fill")
+                                        .font(.system(size: 50))
+                                        .foregroundStyle(.orange)
+                                        .padding()
+                                })
+                                Spacer()
+                                Spacer()
+                            }
+                            
+                            
+                        }
 
                     }
-                    .frame(width: UIScreen.main.bounds.width - 50 - 160, height: 100)  //sliders
+                    .transition(.scale)
+                    .animation(.easeInOut)
+                    .frame(width: UIScreen.main.bounds.width - 50 - 160, height:  (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+ 
+                        
+                    }
+                if( isMagnifiedPopup) {
+                    ZStack{
+                        RoundedRectangle(cornerRadius: 12)
+                        //.fill(Color.white)
+                            .foregroundStyle(.white)
+                            .opacity(1.0)
+                        
+                        
+                        HStack{
+                            Spacer()
+                            Rectangle()
+                                .frame(width: 35)
+                                .foregroundStyle(.clear)
+                            Text("""
+                                 The magnify button adjusts the scale of the graph to the lowest score (\(lowestScore)).
+                                 """
+                            )
+                            .font(.custom("InriaSans-Regular",  size: 40))
+                            Spacer()
+                            Spacer()
+                            VStack{
+                                Button(action: {
+                                    isMagnifiedPopup = false
+                                }, label: {
+                                    Image(systemName: "xmark.circle.fill")
+                                        .font(.system(size: 50))
+                                        .foregroundStyle(.orange)
+                                        .padding()
+                                })
+                                Spacer()
+                                Spacer()
+                            }
+                            
+                            
+                        }
+                        
+                    }
+                    .transition(.scale)
+                    .animation(.easeInOut)
+                    .frame(width: UIScreen.main.bounds.width - 50 - 160, height:  (UIScreen.main.bounds.width - 50 - 160) / 2.0)
                 }
+                
                 
             }.padding(.horizontal, 25)
 
 
         }
+        
     }
 }
 /* DottedLine
@@ -2105,7 +2532,7 @@ extension ConfigureReportView{
 //                .frame(width: chartWidthMinusMargin)
 
                 ZStack{
-                    scatController(compare: compare, POLin: POLinScat, POLcomp: POLCompScat, POLin1: POLin1Scat, median: medianValBar)
+                    scatController(compare: compare, POLin: POLinScat, POLcomp: POLCompScat, POLin1: POLin1Scat, median: medianValBar, mean: meanValBar)
                         .frame(width: UIScreen.main.bounds.width - 50 - 160, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
                     HStack{
                         Spacer()
@@ -2149,36 +2576,100 @@ extension ConfigureReportView{
                     VStack{
                         
                         HStack {
-                            Circle()
-                                .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
-                                .frame(width: 20, height: 20)
-                            Text("Reflexes")
-                            Circle()
-                                .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
-                                .frame(width: 20, height: 20)
-                            Text("Stationary")
-                            Circle()
-                                .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
-                                .frame(width: 20, height: 20)
-                            Text("Locomotion")
-                            Circle()
-                                .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
-                                .frame(width: 20, height: 20)
-                            Text("Movement")
-                            Circle()
-                                .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
-                                .frame(width: 20, height: 20)
-                            Text("Graphing")
-                            Circle()
-                                .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
-                                .frame(width: 20, height: 20)
-                            Text("Visual Motor Integration")
-                            Circle()
-                                .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
-                                .frame(width: 20, height: 20)
-                            Text("Object Manipulation")
-                            Spacer()
-                        }
+                            
+                            if (POLCompScat == false) {
+                                Circle()
+                                    .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Reflexes \(getScoresFromJSON()![0])")
+                                    .frame(width: 80, height: 80)
+
+                                Circle()
+                                    .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Stationary \(getScoresFromJSON()![1])")
+                                    .frame(width: 80, height: 80)
+
+                                Circle()
+                                    .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Locomotion \(getScoresFromJSON()![2])")
+                                    .frame(width: 80, height: 80)
+
+                                Circle()
+                                    .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Movement \(getScoresFromJSON()![3])")
+                                    .frame(width: 80, height: 80)
+
+                                Circle()
+                                    .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Grasping \(getScoresFromJSON()![4])")
+                                    .frame(width: 80, height: 80)
+
+                                Circle()
+                                    .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Visual Motor Integration \(getScoresFromJSON()![5])")
+                                    .frame(width: 80, height: 80)
+
+                                Circle()
+                                    .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Object Manipulation \(getScoresFromJSON()![6])")
+                                    .frame(width: 80, height: 80)
+
+                                Spacer()
+                            
+                            } else {
+                                Circle()
+                                    .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Reflexes \(getPreviousScoresFromJSON()![0])")
+                                    .frame(width: 80, height: 80)
+
+                                Circle()
+                                    .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Stationary \(getPreviousScoresFromJSON()![1])")
+                                    .frame(width: 80, height: 80)
+
+                                Circle()
+                                    .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Locomotion \(getPreviousScoresFromJSON()![2])")
+                                    .frame(width: 80, height: 80)
+
+                                Circle()
+                                    .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Movement \(getPreviousScoresFromJSON()![3])")
+                                    .frame(width: 80, height: 80)
+
+                                Circle()
+                                    .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Grasping \(getPreviousScoresFromJSON()![4])")
+                                    .frame(width: 80, height: 80)
+
+                                Circle()
+                                    .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Visual Motor Integration \(getPreviousScoresFromJSON()![5])")
+                                    .frame(width: 80, height: 80)
+
+                                Circle()
+                                    .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Object Manipulation \(getPreviousScoresFromJSON()![6])")
+                                    .frame(width: 80, height: 80)
+
+                                Spacer()
+                            }
+                            
+                            }
+                            
                         
                         if(sessionViewModel.medianIsChecked){
                             HStack{
@@ -2186,7 +2677,7 @@ extension ConfigureReportView{
                                     .font(.custom("InriaSans-Regular", size: 10))
                                 Rectangle()
                                     .frame(width: 100, height: 2)
-                                    .foregroundStyle(.gray)
+                                    .foregroundStyle(Color(red: 253 / 255, green: 149 / 255, blue: 38 / 255))
                                 Spacer()
                             }
                         }
@@ -2197,7 +2688,7 @@ extension ConfigureReportView{
                                     .font(.custom("InriaSans-Regular", size: 10))
                                 Rectangle()
                                     .frame(width: 100, height: 2)
-                                    .foregroundStyle(.gray)
+                                    .foregroundStyle(Color(red: 56 / 255, green: 175 / 255, blue: 197 / 255))
                                 Spacer()
                             }
                         }
@@ -2232,10 +2723,37 @@ extension ConfigureReportView{
                                     Spacer()
                                 }
                             }
+                            
+                           
                         }
+                        HStack{
+                            Text("Current Session: ")
+                                .font(.custom("InriaSans-Regular", size: 10))
+                            Rectangle()
+                                .fill(Color(red: 254 / 255, green: 203 / 255, blue: 47 / 255))
+                                .frame(width: 20, height: 20)
+                            
+                            Spacer()
+                            Spacer()
+                        }
+                        .frame(width: chartWidthMinusMargin)
+                        HStack{
+                            Text("Previous Session: ")
+                                .font(.custom("InriaSans-Regular", size: 10))
+                            Triangle()
+                                .fill(Color(red: 174 / 255, green: 88 / 255, blue: 218 / 255))
+                                .frame(width: 25, height: 25)
+                            
+                            Spacer()
+                            Spacer()
+                        }
+                        .frame(width: chartWidthMinusMargin)
+                        Spacer()
+                        
+                        
                     }
                 }
-                .frame(width: UIScreen.main.bounds.width - 50 - 160, height: 100) //legend
+                .frame(width: UIScreen.main.bounds.width - 50 - 160, height: 200) //legend
                 
                 /*
                  Sliders
@@ -2243,6 +2761,8 @@ extension ConfigureReportView{
                 
                 ZStack {
                     VStack{
+
+
                         HStack{
                             Text("Remove outliers:")
                                 .font(.custom("InriaSans-Regular", size: 10))
@@ -6240,6 +6760,25 @@ extension ConfigureReportView{
                 }
             }
     }
+
+struct Triangle: Shape {
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        
+        // Define the poitns of the triangle
+        let startPoint = CGPoint(x: rect.midX, y: rect.minY)
+        let endPoint = CGPoint(x: rect.minX, y: rect.maxY)
+        let controlPoint = CGPoint(x: rect.maxX, y: rect.maxY)
+        
+        // Create the triangle path
+        path.move(to: startPoint)
+        path.addLine(to: endPoint)
+        path.addLine(to: controlPoint)
+        path.closeSubpath()
+        
+        return path
+    }
+}
 
 
 /*
