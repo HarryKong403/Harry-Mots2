@@ -33,7 +33,7 @@ struct VideoPickerCongratulate1View: View {
                         
                         Button(role: .destructive) {
                             sessionViewModel.profile.parentGuardian1RecordingCongratulate = nil
-                            selectedItem = nil
+                            loadState = .failed
                         } label: {
                             Image(systemName: "xmark.circle")
                                 .foregroundColor(.red)
@@ -52,7 +52,7 @@ struct VideoPickerCongratulate1View: View {
                     
                     Button(role: .destructive) {
                         sessionViewModel.profile.parentGuardian1RecordingCongratulate = nil
-                        selectedItem = nil
+                        loadState = .failed
                     } label: {
                         Image(systemName: "xmark.circle")
                             .foregroundColor(.red)

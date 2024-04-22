@@ -26,6 +26,7 @@ struct VideoPickerComeHere1View: View {
             switch loadState {
             case .unknown:
                 if let url = sessionViewModel.profile.parentGuardian1RecordingComeHere {
+                    
                     HStack {
                         VideoPlayer(player: AVPlayer(url: url))
                             .scaledToFit()
@@ -33,7 +34,7 @@ struct VideoPickerComeHere1View: View {
                         
                         Button(role: .destructive) {
                             sessionViewModel.profile.parentGuardian1RecordingComeHere = nil
-                            selectedItem = nil
+                            loadState = .failed
                         } label: {
                             Image(systemName: "xmark.circle")
                                 .foregroundColor(.red)
@@ -52,7 +53,7 @@ struct VideoPickerComeHere1View: View {
                     
                     Button(role: .destructive) {
                         sessionViewModel.profile.parentGuardian1RecordingComeHere = nil
-                        selectedItem = nil
+                        loadState = .failed
                     } label: {
                         Image(systemName: "xmark.circle")
                             .foregroundColor(.red)
@@ -71,8 +72,6 @@ struct VideoPickerComeHere1View: View {
                        loadState = .loaded(movie)
                        sessionViewModel.profile.parentGuardian1RecordingComeHere = movie.url
                        
-                       print(movie.url)
-
                        // Add movie to store on core data
                        
                    } else {

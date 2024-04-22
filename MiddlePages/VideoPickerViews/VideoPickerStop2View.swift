@@ -33,7 +33,7 @@ struct VideoPickerStop2View: View {
                         
                         Button(role: .destructive) {
                             sessionViewModel.profile.parentGuardian2RecordingStop = nil
-                            selectedItem = nil
+                            loadState = .failed
                         } label: {
                             Image(systemName: "xmark.circle")
                                 .foregroundColor(.red)
@@ -52,7 +52,7 @@ struct VideoPickerStop2View: View {
                     
                     Button(role: .destructive) {
                         sessionViewModel.profile.parentGuardian2RecordingStop = nil
-                        selectedItem = nil
+                        loadState = .failed
                     } label: {
                         Image(systemName: "xmark.circle")
                             .foregroundColor(.red)
