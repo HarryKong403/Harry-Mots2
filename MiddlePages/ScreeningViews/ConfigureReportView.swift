@@ -356,6 +356,53 @@ struct ConfigureReportView: View {
         return lowest
         
     }
+    func getLowestScoreRound() -> Int {
+        let scores = getScoresFromJSON()!
+        
+        var lowest:Int = 100
+        for score in scores{
+            if score < lowest {
+                lowest = score
+            }
+        }
+        
+        while(lowest % 10 != 0){
+            lowest-=1
+        }
+        
+        return lowest
+        
+    }
+    func getHighestScore() -> Int {
+        let scores = getScoresFromJSON()!
+        
+        var highest:Int = 0
+        for score in scores{
+            if score > highest {
+                highest = score
+            }
+        }
+        
+        return highest
+        
+    }
+    func getHighestScoreRound() -> Int {
+        let scores = getScoresFromJSON()!
+        
+        var highest:Int = 0
+        for score in scores{
+            if score > highest {
+                highest = score
+            }
+        }
+        
+        while(highest%10 != 0) {
+            highest += 1
+        }
+        
+        return highest
+        
+    }
     /* updateChart()
      Here is the most used function in this view
      updateCharts() calculates new data for each of the charts when any are configured.
@@ -432,9 +479,7 @@ struct ConfigureReportView: View {
         for data in lastSession {
             scatterDataCompare.append(data)
         }
-        print("Scatter Compare")
-        print(scatterDataCompare)
-        
+
         
         self.pieData = []
         for data in chartData {
@@ -461,7 +506,10 @@ struct ConfigureReportView: View {
             radarDataCompare.append(data)
         }
 
-        lowestScore = getLowestScore()
+        lowestScoreExact = getLowestScore()
+        highestScoreExact = getHighestScore()
+        lowestScore = getLowestScoreRound()
+        highestScore = getHighestScoreRound()
         //Data for charts updated
     }
     /*Calculation fns for update()
@@ -566,7 +614,11 @@ struct ConfigureReportView: View {
     @State private var isMagnified = true
     @State private var isMagnifiedPopup = false
 
-    @State private var lowestScore: Int = 0
+    @State private var lowestScore: Int = 0 //These are rounded values
+    @State private var highestScore: Int = 0
+    @State private var lowestScoreExact: Int = 0 //These are exact
+    @State private var highestScoreExact: Int = 0
+    
     var body: some View {
 
         ZStack {
@@ -1626,7 +1678,7 @@ extension ConfigureReportView{
             ZStack {
                 RoundedRectangle(cornerRadius: 24)
                     .fill(Color(red: 0.9, green: 0.9, blue: 0.9))
-                    .frame(width: UIScreen.main.bounds.width - 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2 + 285)
+                    .frame(width: UIScreen.main.bounds.width - 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2 + 285 + 75)
                 
                 VStack {
                     RoundedRectangle(cornerRadius: 24)
@@ -1830,23 +1882,7 @@ extension ConfigureReportView{
 //                                }
 //                                else if (lowestScore > 50 && lowestScore <= 75 && isMagnified)
 //                                {
-//                                    Spacer()
-//                                        .frame(height:14)
-//                                    Text("100")
-//                                        .frame(height:15)
-//                                    Spacer()
-//                                        .frame(height:86)
-//                                    Text("87")
-//                                    Spacer()
-//                                        .frame(height:83)
-//                                    Text("75")
-//                                    Spacer()
-//                                        .frame(height:83)
-//                                    Text("62")
-//                                    Spacer()
-//                                        .frame(height:83)
-//                                    Text("50")
-//                                    Spacer()
+//                                    Spacer()  //                                    Spacer()
 //                                    Spacer()
 //                                }else if (lowestScore > 75 && isMagnified)
 //                                {
@@ -1870,8 +1906,7 @@ extension ConfigureReportView{
 //                                    Spacer()
 //                                }
 //                                else {
-//                                    Spacer()
-//                                        .frame(height:14)
+//                                    Spacer()  //                                        .frame(height:14)
 //                                    Text("100")
 //                                        .font(.custom("InriaSans-Regular", size: 48))
 
@@ -1904,9 +1939,17 @@ extension ConfigureReportView{
                                                         .fill(Color.clear)
                                                         .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
                                                     VStack{
-                                                        Text("\(lowestScore + Int((Float(100 - lowestScore) * 1.00)))")
-                                                            .font(.custom("InriaSans-Regular", size: 24))
-                                                            .frame(height:15)
+                                                        if(isMagnified){
+                                                            Text("\(highestScore)")
+                                                                .font(.custom("InriaSans-Regular", size: 24))
+                                                                .frame(height:15)
+                                                        }
+                                                        else {
+                                                            Text("100")
+                                                                .font(.custom("InriaSans-Regular", size: 24))
+                                                                .frame(height:15)
+                                                        }
+   
                                                         Spacer()
                                                         Spacer()
                                                     }
@@ -1921,9 +1964,17 @@ extension ConfigureReportView{
                                                         .fill(Color.clear)
                                                         .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
                                                     VStack{
-                                                        Text("\(lowestScore + Int((Float(100 - lowestScore) * 0.75)))")
-                                                            .font(.custom("InriaSans-Regular", size: 24))
-                                                            .frame(height:15)
+                                                        if(isMagnified){
+                                                            Text("\(Int(Float(highestScore - lowestScore) * 0.75) + lowestScore)")
+                                                                .font(.custom("InriaSans-Regular", size: 24))
+                                                                .frame(height:15)
+                                                        }
+                                                        else {
+                                                            Text("75")
+                                                                .font(.custom("InriaSans-Regular", size: 24))
+                                                                .frame(height:15)
+                                                        }
+
                                                         Spacer()
                                                         Spacer()
                                                     }
@@ -1938,9 +1989,17 @@ extension ConfigureReportView{
                                                         .fill(Color.clear)
                                                         .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
                                                     VStack{
-                                                        Text("\(lowestScore + Int((Float(100 - lowestScore) * 0.50)))")
-                                                            .font(.custom("InriaSans-Regular", size: 24))
-                                                            .frame(height:15)
+                                                        if(isMagnified){
+                                                            Text("\(Int(Float(highestScore - lowestScore) * 0.50) + lowestScore)")
+                                                                .font(.custom("InriaSans-Regular", size: 24))
+                                                                .frame(height:15)
+                                                        }
+                                                        else {
+                                                            Text("50")
+                                                                .font(.custom("InriaSans-Regular", size: 24))
+                                                                .frame(height:15)
+                                                        }
+ 
                                                         Spacer()
                                                         Spacer()
                                                     }
@@ -1956,15 +2015,31 @@ extension ConfigureReportView{
                                                         .fill(Color.clear)
                                                         .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
                                                     VStack{
-                                                        Text("\(lowestScore + Int((Float(100 - lowestScore) * 0.25)))")
+                                                        if(isMagnified){
+                                                            Text("\(Int(Float(highestScore - lowestScore) * 0.25) + lowestScore)")
 
-                                                            .font(.custom("InriaSans-Regular", size: 24))
-                                                            .frame(height:15)
+                                                                .font(.custom("InriaSans-Regular", size: 24))
+                                                                .frame(height:15)
+                                                        }
+                                                        else {
+                                                            Text("25")
+                                                                .font(.custom("InriaSans-Regular", size: 24))
+                                                                .frame(height:15)
+                                                        }
+      
                                                         Spacer()
                                                         Spacer()
-                                                        Text("\(lowestScore)")
-                                                            .font(.custom("InriaSans-Regular", size: 24))
-                                                            .frame(height:15)
+                                                        if(isMagnified){
+                                                            Text("\(lowestScore)")
+                                                                .font(.custom("InriaSans-Regular", size: 24))
+                                                                .frame(height:15)
+                                                        }
+                                                        else {
+                                                            Text("0")
+                                                                .font(.custom("InriaSans-Regular", size: 24))
+                                                                .frame(height:15)
+                                                        }
+            
                                                     }
                                                     
                                                 }
@@ -1999,35 +2074,122 @@ extension ConfigureReportView{
                         VStack{
                             
                             HStack {
-                                Circle()
-                                    .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
-                                    .frame(width: 20, height: 20)
-                                Text("Reflexes")
-                                Circle()
-                                    .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
-                                    .frame(width: 20, height: 20)
-                                Text("Stationary")
-                                Circle()
-                                    .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
-                                    .frame(width: 20, height: 20)
-                                Text("Locomotion")
-                                Circle()
-                                    .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
-                                    .frame(width: 20, height: 20)
-                                Text("Movement")
-                                Circle()
-                                    .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
-                                    .frame(width: 20, height: 20)
-                                Text("Grasping")
-                                Circle()
-                                    .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
-                                    .frame(width: 20, height: 20)
-                                Text("Visual Motor Integration")
-                                Circle()
-                                    .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
-                                    .frame(width: 20, height: 20)
-                                Text("Object Manipulation")
-                                Spacer()
+                                if (POLComp == false) {
+                                    Circle()
+                                        .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
+                                        .frame(width: 20, height: 20)
+                                    Text("Reflexes \(getScoresFromJSON()![0])")
+                                        .frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+
+                                    Circle()
+                                        .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
+                                        .frame(width: 20, height: 20)
+                                    Text("Stationary \(getScoresFromJSON()![1])")
+                                        .frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+
+
+                                    Circle()
+                                        .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
+                                        .frame(width: 20, height: 20)
+                                    Text("Locomotion \(getScoresFromJSON()![2])")
+                                        .frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+
+
+                                    Circle()
+                                        .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
+                                        .frame(width: 20, height: 20)
+                                    Text("Movement \(getScoresFromJSON()![3])")
+                                        .frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+
+                                    Circle()
+                                        .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
+                                        .frame(width: 20, height: 20)
+                                    Text("Grasping \(getScoresFromJSON()![4])")
+                                        .frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+
+
+                                    Circle()
+                                        .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
+                                        .frame(width: 20, height: 20)
+                                    Text("Visual Motor Integration \(getScoresFromJSON()![5])")
+                                        .frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+
+
+                                    Circle()
+                                        .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
+                                        .frame(width: 20, height: 20)
+                                    Text("Object Manipulation \(getScoresFromJSON()![6])")
+                                        .frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+
+
+                                    Spacer()
+                                
+                                } else {
+                                    Circle()
+                                        .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
+                                        .frame(width: 20, height: 20)
+                                    Text("Reflexes \(getPreviousScoresFromJSON()![0])")
+                                        .frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+
+
+                                    Circle()
+                                        .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
+                                        .frame(width: 20, height: 20)
+                                    Text("Stationary \(getPreviousScoresFromJSON()![1])")
+                                        .frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+
+
+                                    Circle()
+                                        .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
+                                        .frame(width: 20, height: 20)
+                                    Text("Locomotion \(getPreviousScoresFromJSON()![2])")
+                                        .frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+
+
+                                    Circle()
+                                        .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
+                                        .frame(width: 20, height: 20)
+                                    Text("Movement \(getPreviousScoresFromJSON()![3])")
+                                        .frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+
+
+                                    Circle()
+                                        .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
+                                        .frame(width: 20, height: 20)
+                                    Text("Grasping \(getPreviousScoresFromJSON()![4])")
+                                        .frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+
+
+                                    Circle()
+                                        .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
+                                        .frame(width: 20, height: 20)
+                                    Text("Visual Motor Integration \(getPreviousScoresFromJSON()![5])")
+                                        .frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+
+
+                                    Circle()
+                                        .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
+                                        .frame(width: 20, height: 20)
+                                    Text("Object Manipulation \(getPreviousScoresFromJSON()![6])")
+                                        .frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+
+
+                                    Spacer()
+                                }
                                 
                             }
                             
@@ -2099,6 +2261,9 @@ extension ConfigureReportView{
                         Rectangle()
                             .fill(Color.clear)
                         VStack{
+                            Rectangle()
+                                .fill(Color.clear)
+                                .frame(height: 75)
                             HStack{
                                 Text("Remove outliers:")
                                     .font(.custom("InriaSans-Regular", size: 10))
@@ -2154,7 +2319,6 @@ extension ConfigureReportView{
                             updateCharts()
                     }
                     .onChange(of: barOutliersHighPercentage){
-                        print("Bar outliers high change: \(barOutliersHighPercentage)")
                         
                         //metalController.mViewController.updatePOLin(POLin: 100 - Int(barOutliersHighPercentage), POLComp: POLComp)
                         POLin = 100 - Int(barOutliersHighPercentage)
@@ -2162,7 +2326,6 @@ extension ConfigureReportView{
 
                     }
                     .onChange(of: barOutliersLowPercentage){
-                        print("Bar outliers low change: \(barOutliersLowPercentage)")
                         
                         //metalController.mViewController.updatePOLin(POLin: 100 - Int(barOutliersHighPercentage), POLComp: POLComp)
                         POLin1 = Int(barOutliersLowPercentage)
@@ -2234,7 +2397,9 @@ extension ConfigureReportView{
                                 .frame(width: 35)
                                 .foregroundStyle(.clear)
                             Text("""
-                                 The magnify button adjusts the scale of the graph to the lowest score (\(lowestScore)).
+                                 The magnify button adjusts the scale of the graph to the lowest score (\(lowestScoreExact)) & highest score (\(highestScoreExact)).
+                                 
+                                 
                                  """
                             )
                             .font(.custom("InriaSans-Regular",  size: 40))
@@ -2259,7 +2424,7 @@ extension ConfigureReportView{
                     }
                     .transition(.scale)
                     .animation(.easeInOut)
-                    .frame(width: UIScreen.main.bounds.width - 50 - 160, height:  (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                    .frame(width: UIScreen.main.bounds.width - 50 - 160, height:  (UIScreen.main.bounds.width - 50 - 160 + 75) / 2.0)
                 }
                 
                 
