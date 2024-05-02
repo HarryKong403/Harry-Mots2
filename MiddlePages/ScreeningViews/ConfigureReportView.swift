@@ -1174,7 +1174,7 @@ extension ConfigureReportView {
                                     Rectangle()
                                         .frame(width: 50, height: 2)
                                         .foregroundStyle(.white)
-                                        .shadow(radius: 3)
+                                        //.shadow(radius: 3)
                                 }.padding(.leading, textPadding)
                             }
                             if(sessionViewModel.medianIsChecked){
@@ -1189,7 +1189,7 @@ extension ConfigureReportView {
                             }
                             if(sessionViewModel.stdDeviationIsChecked){
                                 HStack {
-                                    Text("Standard Deviation: \(Int(deviationValBar.standardDeviation))%")
+                                    Text("Standard \nDeviation: \(Int(deviationValBar.standardDeviation))%")
                                         .bold()
                                         .foregroundColor(.black)
                                     Rectangle()
@@ -1200,7 +1200,7 @@ extension ConfigureReportView {
                             Spacer()
                             
                             ZStack {
-                                PieChartView(pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage, pieOutliersHighPercentage: $pieOutliersHighPercentage, pieData: $pieData)
+                                PieChartView(pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage, pieOutliersHighPercentage: $pieOutliersHighPercentage, compareSessions: $sessionViewModel.strengthIsChecked, pieData: $pieData)
                                     .chartOverlay { chartProxy in
                                         GeometryReader { geometry in
                                             let frame = geometry[chartProxy.plotAreaFrame]
@@ -1266,7 +1266,7 @@ extension ConfigureReportView {
                             }
                             Rectangle()
                                 .foregroundStyle(.clear)
-                                .frame(height: 50)
+                                .frame(height: 75)
                             /*
                              Legend
                              */
@@ -1278,34 +1278,48 @@ extension ConfigureReportView {
                                 VStack{
                                     
                                     HStack {
-                                        Circle()
-                                            .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
-                                            .frame(width: 20, height: 20)
-                                        Text("Reflexes")
-                                        Circle()
-                                            .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
-                                            .frame(width: 20, height: 20)
-                                        Text("Stationary")
-                                        Circle()
-                                            .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
-                                            .frame(width: 20, height: 20)
-                                        Text("Locomotion")
-                                        Circle()
-                                            .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
-                                            .frame(width: 20, height: 20)
-                                        Text("Movement")
-                                        Circle()
-                                            .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
-                                            .frame(width: 20, height: 20)
-                                        Text("Graphing")
-                                        Circle()
-                                            .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
-                                            .frame(width: 20, height: 20)
-                                        Text("Visual Motor Integration")
-                                        Circle()
-                                            .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
-                                            .frame(width: 20, height: 20)
-                                        Text("Object Manipulation")
+                                        VStack {
+                                            Circle()
+                                                .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
+                                                .frame(width: 15, height: 15)
+                                            Text("Reflexes").font(.system(size: 14))
+                                        }
+                                        VStack {
+                                            Circle()
+                                                .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
+                                                .frame(width: 15, height: 15)
+                                            Text("Stationary").font(.system(size: 14))
+                                        }
+                                        VStack {
+                                            Circle()
+                                                .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
+                                                .frame(width: 15, height: 15)
+                                            Text("Locomotion").font(.system(size: 14))
+                                        }
+                                        VStack {
+                                            Circle()
+                                                .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
+                                                .frame(width: 15, height: 15)
+                                            Text("Movement").font(.system(size: 14))
+                                        }
+                                        VStack {
+                                            Circle()
+                                                .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
+                                                .frame(width: 15, height: 15)
+                                            Text("Graphing").font(.system(size: 14))
+                                        }
+                                        VStack {
+                                            Circle()
+                                                .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
+                                                .frame(width: 15, height: 15)
+                                            Text("Visual Motor Integration").font(.system(size: 14))
+                                        }
+                                        VStack {
+                                            Circle()
+                                                .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
+                                                .frame(width: 15, height: 15)
+                                            Text("Object Manipulation").font(.system(size: 14))
+                                        }
                                         Spacer()
                                     }
                                 }
@@ -2672,10 +2686,21 @@ extension ConfigureReportView {
         @Binding var pieOutliersHighFlippedPercentage: Double
         @Binding var pieOutliersLowPercentage: Double
         @Binding var pieOutliersHighPercentage: Double
+        @Binding var compareSessions: Bool
         
         @State var outliersHigh: Double = 100
         @State var outliersLow: Double = 0
         @Binding var pieData: [ChartAndGraphModel]
+        
+        var totalPercentage: Double {
+            var total: Double  = 0.0
+            
+            for data in pieData {
+                total += Double(data.categoryPercentage)
+            }
+            
+            return total
+        }
         
         var angles: [Double] {
             var computedAngles = [Double]()
@@ -2701,13 +2726,16 @@ extension ConfigureReportView {
                     Chart(pieData) { data in
                         SectorMark(angle: .value("Pie Chart", data.categoryPercentage),
                                    angularInset: 1.7)
-                        .foregroundStyle(by: .value("Category", data.category))
+                        .foregroundStyle(data.color)
                         .cornerRadius(5)
+                        //.foregroundStyle(by: .value("Category", data.category))
                         
-                        //                            SectorMark(angle: .value("Pie Chart", data.categoryPercentage),
-                        //                                       angularInset: 1.7)
-                        //                            .foregroundStyle(by: .value("Category", data.category))
-                        //                            .cornerRadius(5)
+                        if(compareSessions){
+                            SectorMark(angle: .value("Pie Chart", data.categoryPercentage),
+                                       angularInset: 1.7)
+                            .foregroundStyle(data.color.opacity(0.7))
+                            .cornerRadius(5)
+                        }
                         
                     }
                     .frame(width: UIScreen.main.bounds.width - piePadding, height: UIScreen.main.bounds.width - piePadding)
@@ -2726,15 +2754,30 @@ extension ConfigureReportView {
                                 Chart(pieData) { data in
                                     SectorMark(angle: .value("Pie Chart", data.categoryPercentage),
                                                innerRadius: .ratio(1),
-                                               outerRadius: .ratio(1.3),
+                                               outerRadius: .ratio(1.5),
                                                angularInset: 1.7)
                                     .foregroundStyle(by: .value("Category", data.category))
                                     .cornerRadius(5)
                                     .annotation(position: .overlay) {
-                                        Text("\(data.categoryPercentage)%")
+                                        Text("\(String(format: "%.2f", ((Double(data.categoryPercentage) / totalPercentage) * 100.0)))%,\n\(data.categoryPercentage) pts")
                                             .bold()
                                             .padding(.bottom, 250*sin(data.angle))
                                         //.position(x: 145+75*sin(data.angle), y: 140-75*cos(data.angle))
+                                    }
+                                    
+                                    if(compareSessions){
+                                        SectorMark(angle: .value("Pie Chart", data.categoryPercentage),
+                                                   innerRadius: .ratio(1),
+                                                   outerRadius: .ratio(1.5),
+                                                   angularInset: 1.7)
+                                        .foregroundStyle(by: .value("Category", data.category))
+                                        .cornerRadius(5)
+                                        .annotation(position: .overlay) {
+                                            Text("\(String(format: "%.2f", ((Double(data.categoryPercentage) / totalPercentage) * 100.0)))%,\n\(data.categoryPercentage) pts")
+                                                .bold()
+                                                .padding(.bottom, 250*sin(data.angle))
+                                            //.position(x: 145+75*sin(data.angle), y: 140-75*cos(data.angle))
+                                        }
                                     }
                                     
                                     //                                        SectorMark(angle: .value("Pie Chart", data.categoryPercentage),
@@ -2751,7 +2794,7 @@ extension ConfigureReportView {
                                 }
                                 .chartLegend(.hidden)
                             }
-                            .frame(width: UIScreen.main.bounds.width - piePadding + 50, height: UIScreen.main.bounds.width - piePadding + 50)
+                            .frame(width: UIScreen.main.bounds.width - piePadding + 75, height: UIScreen.main.bounds.width - piePadding + 75)
                             .position(x: frame.midX, y: frame.midY)
                             
                         }
