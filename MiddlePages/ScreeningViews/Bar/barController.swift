@@ -129,7 +129,6 @@ class metalViewController: UIViewController {
         if(self.compare == true){
             let barData = getScoresFromJSON()!
             //let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
-            print("POLIN: \(POLin)")
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
@@ -138,7 +137,6 @@ class metalViewController: UIViewController {
         } else {
             let barData = getScoresFromJSON()!
             let barDataCompare = getPreviousScoresFromJSON()!
-            print("POLIN: \(POLin)")
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
@@ -210,7 +208,6 @@ class scatMetalViewController: UIViewController {
         if(self.compare == true){
             let barData = getScoresFromJSON()!
             //let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
-            print("POLIN: \(POLin)")
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
@@ -219,7 +216,6 @@ class scatMetalViewController: UIViewController {
         } else {
             let barData = getScoresFromJSON()!
             let barDataCompare = getPreviousScoresFromJSON()!
-            print("POLIN: \(POLin)")
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
@@ -283,6 +279,19 @@ struct controller: UIViewControllerRepresentable {
         
     }
     
+    func getHighestScore() -> Int {
+        let scores = getScoresFromJSON()!
+        
+        var highest:Int = 0
+        for score in scores{
+            if score > highest {
+                highest = score
+            }
+        }
+        
+        return highest
+        
+    }
     
     func updateUIViewController(_ uiViewController: UIViewControllerType, context: Context) {
         //
@@ -297,7 +306,6 @@ struct controller: UIViewControllerRepresentable {
             newView.render(barData: barData, barDataCompare: nil, POLin: POLin, POLComp: POLcomp, POLin1: POLin1, magnify: magnify)
             uiViewController.view = newView
         } else {
-            print("Compare")
 
             let barData = getScoresFromJSON()!
             let barDataCompare = getPreviousScoresFromJSON()!
@@ -381,7 +389,6 @@ struct scatController: UIViewControllerRepresentable {
             newView.render(barData: barData, barDataCompare: nil, POLin: POLin, POLComp: POLcomp, POLin1: POLin1, median: median, mean: mean)
             uiViewController.view = newView
         } else {
-            print("Compare")
 
             let barData =  getScoresFromJSON()!
             let barDataCompare = getPreviousScoresFromJSON()
@@ -454,7 +461,6 @@ class MetalCAView: UIView {
         metalLayer.drawableSize = CGSize(width: CGFloat(viewportSize.x), height: CGFloat(viewportSize.y))
         metalLayer.pixelFormat = pixelFormat
         frameNumber = 0
-        print("View Initilized")
         prepareForRender()
     }
     
@@ -489,7 +495,53 @@ class MetalCAView: UIView {
         return lowest
         
     }
-    
+    func getLowestScoreRound() -> Int {
+        let scores = getScoresFromJSON()!
+        
+        var lowest:Int = 100
+        for score in scores{
+            if score < lowest {
+                lowest = score
+            }
+        }
+        
+        while(lowest % 10 != 0){
+            lowest -= 1
+        }
+        
+        return lowest
+        
+    }
+    func getHighestScore() -> Int {
+        let scores = getScoresFromJSON()!
+        
+        var highest:Int = 0
+        for score in scores{
+            if score > highest {
+                highest = score
+            }
+        }
+        
+        return highest
+        
+    }
+    func getHighestScoreRound() -> Int {
+        let scores = getScoresFromJSON()!
+        
+        var highest:Int = 0
+        for score in scores{
+            if score > highest {
+                highest = score
+            }
+        }
+        
+        while(highest%10 != 0) {
+            highest += 1
+        }
+        
+        return highest
+        
+    }
     func drawableSizeWillChange(size: CGRect) {
         //print("Size change (\(size.size.width), \(size.size.height))")
         self.frame = size
@@ -539,7 +591,6 @@ class MetalCAView: UIView {
         
         do {
             renderPipelineState = try device.makeRenderPipelineState(descriptor: renderPipelineDescriptor)
-            print("Render pipeline state created")
         } catch {
             print("Error creating pipeline state: \(error)")
         }
@@ -555,9 +606,7 @@ class MetalCAView: UIView {
         
         depthTexture = device?.makeTexture(descriptor: depthTextureDescriptor)
         
-        
-        print("Prepared for render (Created Device, CommandQueue, Drawable RenderPassDescriptor, Vertex & Fragment functions, RenderPipelineDescriptor and RenderPipelineState.)")
-        
+
 
     }
     
@@ -648,7 +697,6 @@ class MetalCAView: UIView {
         if (POLComp == false) {
             
             for i in 0..<barData.count {
-                print("POLin: \(POLin) BarData[i]: \(barData[i])")
                 if barData[i] <= POLin {
                     barDataOutlier.append(barData[i])
                     selectedPoints.append(i)
@@ -683,8 +731,6 @@ class MetalCAView: UIView {
         }
         
         
-        
-        print(barDataOutlier)
         
 
         for MOTScoreIndex in 0..<barDataOutlier.count {
@@ -733,14 +779,133 @@ class MetalCAView: UIView {
                 x = xNorm * Double(viewportSize.x)
             }
             
-            var lowestScore = getLowestScore()
+            var lowestScore = getLowestScoreRound()
+            var highestScore = getHighestScoreRound()
             var y:Double = 0.0
             var yCompare:Double? = 0.0
             //Y based on barData Parameter
             //25%
 
 //
-            if (lowestScore < 25  && magnify){
+            //upper & lower magnify
+            if (magnify){
+                //Standard View
+                var scoreNorm = Double(barDataOutlier[MOTScoreIndex]) / 100
+                if highestScore < 100 {
+                    //highestScore += 1
+                }
+                var highestScoreNorm = (Double(highestScore) / 100)
+                
+                
+                var yNorm = scoreNorm
+                
+                //Upper outlier
+                yNorm = yNorm + (1.0 - highestScoreNorm)
+                
+                //Lower outlier
+                var magnifyTo: Double = 1.0
+                var magnifier: Double = magnifyTo
+                
+                if lowestScore > 0 {
+                    //lowestScore -= 1
+                }
+                var lowestScoreNorm = (Double(lowestScore) / 100)
+                yNorm = yNorm - (lowestScoreNorm + (1.0 - highestScoreNorm))
+                magnifyTo = magnifyTo - (lowestScoreNorm + (1.0 - highestScoreNorm))
+                
+                while(magnifyTo < magnifier) {
+                    magnifyTo = magnifyTo * 1.001
+                    yNorm = yNorm * 1.001
+                }
+                
+                
+                print("")
+                print("")
+                yNorm = yNorm * 2
+                
+                var amot:Double = 0.0
+                var yNormFull = yNorm
+                //yNorm = (1.0 + amot * 2) * yNormFull
+                
+                var magnifiedViewport = Double(viewportSize.y)
+                y = yNorm * magnifiedViewport
+                
+                var yNormCompare: Double?
+                if (barDataCompare != nil) {
+                    scoreNorm = Double(barDataCompareOutlier[MOTScoreIndex]) / 100
+
+                    
+                    yNormCompare = scoreNorm
+                    yNormCompare = yNormCompare! + (1.0 - highestScoreNorm)
+
+                    magnifyTo = 1.0
+                    magnifier = magnifyTo
+                    
+                    yNormCompare = yNormCompare! - (lowestScoreNorm + (1.0 - highestScoreNorm))
+                    magnifyTo = magnifyTo - (lowestScoreNorm + (1.0 - highestScoreNorm))
+                    while(magnifyTo < magnifier) {
+                        magnifyTo = magnifyTo * 1.001
+                        yNormCompare = yNormCompare! * 1.001
+                    }
+                    yNormCompare = yNormCompare! * 2
+                    yCompare = yNormCompare! * magnifiedViewport
+                    
+                }
+            }
+            //Lowest magnify only imlementation (currently not in use)
+            else if (magnify && false){
+                //Standard View
+                var scoreNorm = Double(barDataOutlier[MOTScoreIndex]) / 100
+                print("Score Norm: \(scoreNorm)")
+                if lowestScore > 0 {
+                    //lowestScore -= 1
+                }
+                var lowestScoreNorm = (Double(lowestScore) / 100)
+
+                print("lowest score norm: \(lowestScoreNorm)")
+
+                var yNorm = scoreNorm
+                var magnifyTo: Double = 1.0
+                var magnifier: Double = magnifyTo
+
+                yNorm = yNorm - (lowestScoreNorm)
+                magnifyTo = magnifyTo - (lowestScoreNorm)
+                print("yNorm - \(lowestScoreNorm): \(yNorm)")
+                
+                while(magnifyTo < magnifier) {
+                    magnifyTo = magnifyTo * 1.001
+                    yNorm = yNorm * 1.001
+                }
+                //The top score
+                
+                //yNorm = yNorm * (1.0 / lowestScoreNorm)
+                print("yNorm * (\(1.0 / lowestScoreNorm)): \(yNorm)")
+
+                print("")
+                print("")
+                yNorm = yNorm * 2
+    
+                var amot:Double = 0.0
+                var yNormFull = yNorm
+                //yNorm = (1.0 + amot * 2) * yNormFull
+
+                var magnifiedViewport = Double(viewportSize.y)
+                y = yNorm * magnifiedViewport
+    
+                var yNormCompare: Double?
+                if (barDataCompare != nil) {
+                    yNormCompare = Double(barDataCompareOutlier[MOTScoreIndex]) / 100 * 2
+                    
+                    var YNormCompareFull = yNormCompare
+                    yNormCompare = YNormCompareFull!
+                    yCompare = yNormCompare! * Double(viewportSize.y)  - ((amot * 2.0) * Double(viewportSize.y))
+                    
+    
+                }
+            }
+            //No magnification
+            else {
+                
                 //Standard View
                 
                 var yNorm = Double(barDataOutlier[MOTScoreIndex]) / 100 * 2
@@ -763,126 +928,7 @@ class MetalCAView: UIView {
     
                 }
             }
-            
-            else if lowestScore > 25 && lowestScore <= 50 && magnify {
-                var yNorm = Double(barDataOutlier[MOTScoreIndex]) / 100 * 2
-    
-                var amot:Double = 0.25
-                var yNormFull = yNorm
-                //yNorm = (1.0 + amot * 2) * yNormFull
-                print("YNORM: \(yNorm)")
-    
-                //25% of the graph consitutes 0.5
-                //50% of the graph constitues 1.0
-                //75% of the graph constitutes 2.0
-                let magnifier = 0.5 * ((Double(barDataOutlier[MOTScoreIndex]) - 25) / 75 )
-                yNorm = yNorm + magnifier
-    
-                y = yNorm * Double(viewportSize.y) - ((amot * 2.0) * Double(viewportSize.y))
-    
-                var yNormCompare: Double?
-                if (barDataCompare != nil) {
-                    yNormCompare = Double(barDataCompareOutlier[MOTScoreIndex]) / 100 * 2
-                    
-                    let magnifierCompare = 0.5 * ((Double(barDataCompareOutlier[MOTScoreIndex]) - 25) / 75 )
-                    var YNormCompareFull = yNormCompare
-                    yNormCompare = YNormCompareFull! + magnifierCompare
-                    yCompare = yNormCompare! * Double(viewportSize.y)  - ((amot * 2.0) * Double(viewportSize.y))
-                    
-    
-                }
-            }
-            
-            else if lowestScore > 50 && lowestScore <= 75 && magnify{
-                var yNorm = Double(barDataOutlier[MOTScoreIndex]) / 100 * 2
-                
-                //adjust to 50%
-                var amot:Double = 0.50
-                var yNormFull = yNorm
-                //yNorm = (1.0 + amot * 2) * yNormFull
-                let magnifier = 1.0 * ((Double(barDataOutlier[MOTScoreIndex]) - 50) / 50 )
-                yNorm = yNorm + magnifier
-                
-                
-                y = yNorm * Double(viewportSize.y) - ((amot * 2.0) * Double(viewportSize.y))
-                
-                var yNormCompare: Double?
-                if (barDataCompare != nil) {
-                    yNormCompare = Double(barDataCompareOutlier[MOTScoreIndex]) / 100 * 2
-                    
-                    let magnifierCompare = 1.0 * ((Double(barDataCompareOutlier[MOTScoreIndex]) - 50) / 50 )
-                    var YNormCompareFull = yNormCompare
-                    yNormCompare = YNormCompareFull! + magnifierCompare
-                    yCompare = yNormCompare! * Double(viewportSize.y)  - ((amot * 2.0) * Double(viewportSize.y))
-                    
-                    
-                }
-            }
-//50%
 
-//             }
-             
-            
-            //75%
-            
-        
-            else if lowestScore > 75 && magnify{
-                
-                
-                var yNorm = Double(barDataOutlier[MOTScoreIndex]) / 100 * 2
-                
-                //Adjust to 75%
-                var amot:Double = 0.75
-                var yNormFull = yNorm
-                //yNorm = (1.0 + amot * 2) * yNormFull
-                print("YNORM: \(yNorm)")
-                
-                //25% of the graph consitutes 0.5
-                //50% of the graph constitues 1.0
-                //75% of the graph constitutes 2.0
-                let magnifier = 2.0 * ((Double(barDataOutlier[MOTScoreIndex]) - 75) / 25 )
-                yNorm = yNorm + magnifier
-                
-                y = yNorm * Double(viewportSize.y) - ((amot * 2.0) * Double(viewportSize.y))
-                
-                var yNormCompare: Double?
-                if (barDataCompare != nil) {
-                    yNormCompare = Double(barDataCompareOutlier[MOTScoreIndex]) / 100 * 2
-                    
-                    let magnifierCompare = 2.0 * ((Double(barDataCompareOutlier[MOTScoreIndex]) - 75) / 25 )
-                    var YNormCompareFull = yNormCompare
-                    yNormCompare = YNormCompareFull! + magnifierCompare
-                    yCompare = yNormCompare! * Double(viewportSize.y)  - ((amot * 2.0) * Double(viewportSize.y))
-                    
-                    
-                }
-            } else {
-                
-                //Standard View
-                
-                var yNorm = Double(barDataOutlier[MOTScoreIndex]) / 100 * 2
-    
-                var amot:Double = 0.0
-                var yNormFull = yNorm
-                //yNorm = (1.0 + amot * 2) * yNormFull
-
-                y = yNorm * Double(viewportSize.y) - ((amot * 2.0) * Double(viewportSize.y))
-    
-                var yNormCompare: Double?
-                if (barDataCompare != nil) {
-                    yNormCompare = Double(barDataCompareOutlier[MOTScoreIndex]) / 100 * 2
-                    
-
-                    var YNormCompareFull = yNormCompare
-                    yNormCompare = YNormCompareFull!
-                    yCompare = yNormCompare! * Double(viewportSize.y)  - ((amot * 2.0) * Double(viewportSize.y))
-                    
-    
-                }
-            }
-            print("x: \(Float(x))")
-            print("y: \(Float(viewportSize.y))")
-            print("width: \(Float(width))")
             // Create a unique color for each index of barData
             let color: vector_float4
             
@@ -1052,7 +1098,6 @@ class scatMetalCAView: UIView {
         metalLayer.drawableSize = CGSize(width: CGFloat(viewportSize.x), height: CGFloat(viewportSize.y))
         metalLayer.pixelFormat = pixelFormat
         frameNumber = 0
-        print("View Initilized")
         prepareForRender()
     }
     
@@ -1105,7 +1150,6 @@ class scatMetalCAView: UIView {
         
         do {
             renderPipelineState = try device.makeRenderPipelineState(descriptor: renderPipelineDescriptor)
-            print("Render pipeline state created")
         } catch {
             print("Error creating pipeline state: \(error)")
         }
@@ -1120,10 +1164,6 @@ class scatMetalCAView: UIView {
         depthTextureDescriptor.usage = .renderTarget
         
         depthTexture = device?.makeTexture(descriptor: depthTextureDescriptor)
-        
-        
-        print("Prepared for render (Created Device, CommandQueue, Drawable RenderPassDescriptor, Vertex & Fragment functions, RenderPipelineDescriptor and RenderPipelineState.)")
-        
 
     }
     
@@ -1232,7 +1272,6 @@ class scatMetalCAView: UIView {
         if (POLComp == false) {
             
             for i in 0..<barData.count {
-                print("POLin: \(POLin) BarData[i]: \(barData[i])")
                 if barData[i] <= POLin {
                     barDataOutlier.append(barData[i])
                     selectedPoints.append(i)
@@ -1266,9 +1305,6 @@ class scatMetalCAView: UIView {
             
         }
         
-        
-        
-        print(barDataOutlier)
         
 
         for MOTScoreIndex in 0..<barDataOutlier.count {
@@ -1329,10 +1365,7 @@ class scatMetalCAView: UIView {
             }
             
             
-            
-            print("x: \(Float(x))")
-            print("y: \(Float(viewportSize.y))")
-            print("width: \(Float(width))")
+        
             // Create a unique color for each index of barData
             let color: vector_float4
             
