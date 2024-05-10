@@ -153,8 +153,8 @@ struct ConfigureReportView: View {
     @State private var scatterData: [ChartAndGraphModel]
     @State private var scatterDataCompare: [ChartAndGraphModel] = []
     
-    
     @State private var pieData: [ChartAndGraphModel]
+    
     @State private var radarData: [ChartAndGraphModel]
     @State private var radarDataCompare: [ChartAndGraphModel]
     @State private var outlierMax: Double
@@ -1169,7 +1169,7 @@ extension ConfigureReportView {
                                 HStack {
                                     Text("Mean: \(Int(meanValBar))%")
                                         .bold()
-                                        .foregroundColor(.white)
+                                        .foregroundColor(.black)
                                         .shadow(radius: 3)
                                     Rectangle()
                                         .frame(width: 50, height: 2)
@@ -2666,7 +2666,7 @@ struct CircleShapeLow: View {
         pieTotal = total
     }
 }
-var piePadding = 210.0
+var piePadding = 310.0
 
 
 /* Pie Chart Implementation
@@ -2702,6 +2702,7 @@ extension ConfigureReportView {
             return total
         }
         
+
         var angles: [Double] {
             var computedAngles = [Double]()
             var midSectorAngle = 0.0
@@ -2754,12 +2755,12 @@ extension ConfigureReportView {
                                 Chart(pieData) { data in
                                     SectorMark(angle: .value("Pie Chart", data.categoryPercentage),
                                                innerRadius: .ratio(1),
-                                               outerRadius: .ratio(1.5),
+                                               outerRadius: .ratio(1.3),
                                                angularInset: 1.7)
                                     .foregroundStyle(by: .value("Category", data.category))
                                     .cornerRadius(5)
                                     .annotation(position: .overlay) {
-                                        Text("\(String(format: "%.2f", ((Double(data.categoryPercentage) / totalPercentage) * 100.0)))%,\n\(data.categoryPercentage) pts")
+                                        Text("\(String(format: "%.2f", ((Double(data.categoryPercentage) / totalPercentage) * 100.0)))%\n\(data.categoryPercentage) pts")
                                             .bold()
                                             .padding(.bottom, 250*sin(data.angle))
                                         //.position(x: 145+75*sin(data.angle), y: 140-75*cos(data.angle))
@@ -2768,33 +2769,57 @@ extension ConfigureReportView {
                                     if(compareSessions){
                                         SectorMark(angle: .value("Pie Chart", data.categoryPercentage),
                                                    innerRadius: .ratio(1),
-                                                   outerRadius: .ratio(1.5),
+                                                   outerRadius: .ratio(1.3),
+                                                   angularInset: 1.7)
+                                        .foregroundStyle(by: .value("Category", data.category))
+                                        .cornerRadius(5)
+//                                        .annotation(position: .overlay) {
+//                                            Text("\(String(format: "%.2f", ((Double(data.categoryPercentage) / totalPercentage) * 100.0)))%\n\(data.categoryPercentage) pts")
+//                                                .bold()
+//                                                .padding(.bottom, 250*sin(data.angle))
+//                                            //.position(x: 145+75*sin(data.angle), y: 140-75*cos(data.angle))
+//                                        }
+                                    }
+                                }
+                                .chartLegend(.hidden)
+                            }
+                            .frame(width: UIScreen.main.bounds.width - piePadding + 60, height: UIScreen.main.bounds.width - piePadding + 60)
+                            .position(x: frame.midX, y: frame.midY)
+                            
+                            
+                            ZStack {
+                                Chart(pieData) { data in
+                                    SectorMark(angle: .value("Pie Chart", data.categoryPercentage),
+                                               innerRadius: .ratio(1),
+                                               outerRadius: .ratio(1.5),
+                                               angularInset: 1.7)
+                                    .foregroundStyle(by: .value("Category", data.category))
+                                    .cornerRadius(5)
+//                                    .annotation(position: .overlay) {
+//                                        Text("\(String(format: "%.2f", ((Double(data.categoryPercentage) / totalPercentage) * 100.0)))%\n\(data.categoryPercentage) pts")
+//                                            .bold()
+//                                            .padding(.bottom, 250*sin(data.angle))
+//                                        //.position(x: 145+75*sin(data.angle), y: 140-75*cos(data.angle))
+//                                    }
+                                    
+                                    if(compareSessions){
+                                        SectorMark(angle: .value("Pie Chart", data.categoryPercentage),
+                                                   innerRadius: .ratio(1),
+                                                   outerRadius: .ratio(1.8),
                                                    angularInset: 1.7)
                                         .foregroundStyle(by: .value("Category", data.category))
                                         .cornerRadius(5)
                                         .annotation(position: .overlay) {
-                                            Text("\(String(format: "%.2f", ((Double(data.categoryPercentage) / totalPercentage) * 100.0)))%,\n\(data.categoryPercentage) pts")
+                                            Text("\(String(format: "%.2f", ((Double(data.categoryPercentage) / totalPercentage) * 100.0)))%\n\(data.categoryPercentage) pts")
                                                 .bold()
                                                 .padding(.bottom, 250*sin(data.angle))
                                             //.position(x: 145+75*sin(data.angle), y: 140-75*cos(data.angle))
                                         }
                                     }
-                                    
-                                    //                                        SectorMark(angle: .value("Pie Chart", data.categoryPercentage),
-                                    //                                                   innerRadius: .ratio(1),
-                                    //                                                   angularInset: 1.7)
-                                    //                                        .foregroundStyle(by: .value("Category", data.category))
-                                    //                                        .cornerRadius(5)
-                                    //                                        .annotation(position: .overlay) {
-                                    //                                            Text("\(data.categoryPercentage)%")
-                                    //                                                .bold()
-                                    //                                                .padding(.bottom, 250*sin(data.angle))
-                                    //                                            //.position(x: 145+75*sin(data.angle), y: 140-75*cos(data.angle))
-                                    //                                        }
                                 }
                                 .chartLegend(.hidden)
                             }
-                            .frame(width: UIScreen.main.bounds.width - piePadding + 75, height: UIScreen.main.bounds.width - piePadding + 75)
+                            .frame(width: UIScreen.main.bounds.width - piePadding + 150, height: UIScreen.main.bounds.width - piePadding + 150)
                             .position(x: frame.midX, y: frame.midY)
                             
                         }
