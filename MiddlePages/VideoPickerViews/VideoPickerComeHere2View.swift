@@ -32,6 +32,7 @@ struct VideoPickerComeHere2View: View {
                             .frame(width: 100, height: 100)
                         
                         Button(role: .destructive) {
+                            selectedItem = nil
                             sessionViewModel.profile.parentGuardian2RecordingComeHere = nil
                             loadState = .failed
                         } label: {
@@ -51,6 +52,7 @@ struct VideoPickerComeHere2View: View {
                         .frame(width: 100, height: 100)
                     
                     Button(role: .destructive) {
+                        selectedItem = nil
                         sessionViewModel.profile.parentGuardian2RecordingComeHere = nil
                         loadState = .failed
                     } label: {

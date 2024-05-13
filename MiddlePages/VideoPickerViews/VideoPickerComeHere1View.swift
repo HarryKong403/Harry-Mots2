@@ -22,17 +22,17 @@ struct VideoPickerComeHere1View: View {
     var body: some View {
         VStack {
             PhotosPicker("Select Video", selection: $selectedItem, matching: .videos)
-
+            
             switch loadState {
             case .unknown:
                 if let url = sessionViewModel.profile.parentGuardian1RecordingComeHere {
-                    
                     HStack {
                         VideoPlayer(player: AVPlayer(url: url))
                             .scaledToFit()
                             .frame(width: 100, height: 100)
                         
                         Button(role: .destructive) {
+                            selectedItem = nil
                             sessionViewModel.profile.parentGuardian1RecordingComeHere = nil
                             loadState = .failed
                         } label: {
@@ -52,6 +52,7 @@ struct VideoPickerComeHere1View: View {
                         .frame(width: 100, height: 100)
                     
                     Button(role: .destructive) {
+                        selectedItem = nil
                         sessionViewModel.profile.parentGuardian1RecordingComeHere = nil
                         loadState = .failed
                     } label: {

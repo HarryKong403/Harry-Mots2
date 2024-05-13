@@ -462,6 +462,7 @@ struct QuestionView: View {
     
     @State private var selectedVideo: VideoClip = .guardian1_ComeHere
     @State private var playVideo = false
+    @State private var showVideoNote = false
     @State private var player: AVPlayer?
     
     enum VideoClip: String {
@@ -529,8 +530,8 @@ struct QuestionView: View {
                         } label: {
                             Text("Repeat")
                                 .foregroundColor(.black)
-                                .padding(.horizontal, 5)
-                                .padding(.vertical, 8)
+                                .padding(.horizontal)
+                                .padding(.vertical, 7)
                                 .background(Color.gray.opacity(0.2))
                                 .cornerRadius(10)
                                 .font(.inria)
@@ -550,6 +551,8 @@ struct QuestionView: View {
                             if let url = getVideoClip(clip: selectedVideo) {
                                 player = AVPlayer(url: url)
                                 playVideo = true
+                            } else {
+                                showVideoNote = true
                             }
                         } label: {
                             Image(systemName: "play.circle")
@@ -560,7 +563,15 @@ struct QuestionView: View {
                             VideoPlayer(player: player)
                                 .onAppear() {
                                     player?.play()
+                                    NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: nil, queue: .main) { _ in
+                                        player?.seek(to: .zero)
+                                        player?.play()
+                                    }
                                 }
+                        }
+                        .popover(isPresented: $showVideoNote) {
+                            Text("No video available")
+                                .padding()
                         }
                         
                         Spacer()
