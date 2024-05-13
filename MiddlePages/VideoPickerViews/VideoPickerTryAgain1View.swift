@@ -32,6 +32,7 @@ struct VideoPickerTryAgain1View: View {
                             .frame(width: 100, height: 100)
                         
                         Button(role: .destructive) {
+                            selectedItem = nil
                             sessionViewModel.profile.parentGuardian1RecordingTryAgain = nil
                             loadState = .failed
                         } label: {
@@ -51,6 +52,7 @@ struct VideoPickerTryAgain1View: View {
                         .frame(width: 100, height: 100)
                     
                     Button(role: .destructive) {
+                        selectedItem = nil
                         sessionViewModel.profile.parentGuardian1RecordingTryAgain = nil
                         loadState = .failed
                     } label: {
