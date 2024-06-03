@@ -19,6 +19,8 @@ struct VideoPickerTryAgain1View: View {
     
     @EnvironmentObject var sessionViewModel: SessionViewModel
     
+    @Environment(\.managedObjectContext) var moc
+    
     var body: some View {
         VStack {
             PhotosPicker("Select Video", selection: $selectedItem, matching: .videos)
@@ -74,7 +76,9 @@ struct VideoPickerTryAgain1View: View {
                        sessionViewModel.profile.parentGuardian1RecordingTryAgain = movie.url
                        
                        // Add movie to store on core data
-                       
+                       let childProfile = Child_Profile(context: moc)
+                       childProfile.parent1TryAgainUrl = movie.url
+                       try? moc.save()
                    } else {
                        loadState = .failed
                    }
