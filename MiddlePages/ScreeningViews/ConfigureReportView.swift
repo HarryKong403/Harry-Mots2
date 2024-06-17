@@ -46,6 +46,8 @@ struct ConfigureReportView: View {
     @State private var savedSession: Bool = false
     @State private var toggleSession = 1 //The index to the sessionOptions Array
     @State var showPickSession = false //This controls the "calendar" symbol that allows activation of the pickSession view
+    @State var isCompareOn = false
+    @State var isShowingChartPopup = true
     
     let sessionOptions = ["Last Session", "Current Session"]
     
@@ -86,8 +88,11 @@ struct ConfigureReportView: View {
     @State private var deviationVal: (standardDeviation: Float, variance: Float) = (100, 100)
     
     @State private var deviationValBar: (standardDeviation: Float, variance: Float) = (100, 100)
+    @State private var prevDeviationValBar: (standardDeviation: Float, variance: Float) = (100, 100)
     @State private var medianValBar: Int = 100
+    @State private var prevMedianValBar: Int = 100
     @State private var meanValBar: Int = 100
+    @State private var prevMeanValBar: Int = 100
     
     @State private var deviationValScat: (standardDeviation: Float, variance: Float) = (100, 100)
     @State private var medianValScat: Int = 100
@@ -487,8 +492,17 @@ struct ConfigureReportView: View {
             if(data.categoryPercentage >= Int(pieOutliersLowPercentage) && data.categoryPercentage <= Int(100 - pieOutliersHighPercentage)) {
                 pieData.append(data)
             }
-            
+           
         }
+        
+        var previousData = getPreviousScoresFromJSON()!
+        for index in 0..<pieData.count {
+            pieData[index].previousCategoryPercentage = previousData[index]
+        }
+        
+        self.prevMeanValBar = Int(calculatePreviousMean(session: pieData))
+        self.prevMedianValBar = Int(calculatePreviousMedian(session: pieData))
+        self.prevDeviationValBar = calculatePreviousStandardDeviation(session: pieData)
         
         self.radarData = []
         for data in chartData {
@@ -527,6 +541,17 @@ struct ConfigureReportView: View {
         return Float(sum) / Float(session.count)
     }
     
+    func calculatePreviousMean(session: [ChartAndGraphModel]) -> Float{
+        guard !session.isEmpty else {
+            //Session empty
+            return 0.0
+        }
+        
+        let sum = session.reduce(0.0) { $0 + Double($1.previousCategoryPercentage) }
+        
+        return Float(sum) / Float(session.count)
+    }
+    
     func calculateMedian(session: [ChartAndGraphModel]) -> Float {
         guard !session.isEmpty else {
             return 0.0
@@ -546,6 +571,27 @@ struct ConfigureReportView: View {
         }
         
     }
+    
+    func calculatePreviousMedian(session: [ChartAndGraphModel]) -> Float {
+        guard !session.isEmpty else {
+            return 0.0
+        }
+        
+        let sortedData = session.sorted{ $0.previousCategoryPercentage < $1.previousCategoryPercentage }
+        let count = sortedData.count
+        
+        if count % 2 == 0 {
+            //Return the average of the two middle values
+            let middle1 = sortedData[count / 2 - 1].previousCategoryPercentage
+            let middle2 = sortedData[count / 2].previousCategoryPercentage
+            return Float((middle1 + middle2)) / 2.0
+        } else {
+            //Return the middle value
+            return Float(sortedData[count / 2].previousCategoryPercentage)
+        }
+        
+    }
+    
     func calculateStandardDeviation(session: [ChartAndGraphModel]) -> (standardDeviation: Float, variance: Float) {
         guard !session.isEmpty else {
             return (0.0, 0.0)
@@ -556,6 +602,26 @@ struct ConfigureReportView: View {
         
         let sumOfSquaredDifferences = session.reduce(0.0) { sum, model in
             let difference = Float(model.categoryPercentage) - mean
+            return sum + Double(difference * difference)
+        }
+        
+        let variance = Float(sumOfSquaredDifferences) / n
+        let standardDeviation = sqrt(variance)
+        
+        
+        return (standardDeviation, variance)
+    }
+    
+    func calculatePreviousStandardDeviation(session: [ChartAndGraphModel]) -> (standardDeviation: Float, variance: Float) {
+        guard !session.isEmpty else {
+            return (0.0, 0.0)
+        }
+        
+        let n = Float(session.count)
+        let mean = session.reduce(0.0) { $0 + Float($1.previousCategoryPercentage) } / n
+        
+        let sumOfSquaredDifferences = session.reduce(0.0) { sum, model in
+            let difference = Float(model.previousCategoryPercentage) - mean
             return sum + Double(difference * difference)
         }
         
@@ -1331,6 +1397,7 @@ extension ConfigureReportView {
             
             if sessionViewModel.pieChartIsChecked{
                 HStack{
+                    
                     ZStack {
                         RoundedRectangle(cornerRadius: 24)
                             .fill(Color(red: 0.9, green: 0.9, blue: 0.9))
@@ -1339,45 +1406,105 @@ extension ConfigureReportView {
                             
                             Spacer()
                             let textPadding: CGFloat = 50
-                            Text("Statistics:")
-                                .font(.title2.bold())
-                                .padding(.leading, textPadding)
                             
-                            if(sessionViewModel.averageMeanIsChecked){
-                                HStack {
-                                    Text("Mean: \(Int(meanValBar))%")
-                                        .bold()
-                                        .foregroundColor(.black)
-                                        .shadow(radius: 3)
-                                    Rectangle()
-                                        .frame(width: 50, height: 2)
-                                        .foregroundStyle(.white)
-                                        //.shadow(radius: 3)
-                                }.padding(.leading, textPadding)
-                            }
-                            if(sessionViewModel.medianIsChecked){
-                                HStack {
-                                    Text("Median: \(Int(medianValBar))%")
-                                        .bold()
-                                        .foregroundColor(.gray)
-                                    Rectangle()
-                                        .frame(width: 50, height: 2)
-                                        .foregroundStyle(.gray)
-                                }.padding(.leading, textPadding)
-                            }
-                            if(sessionViewModel.stdDeviationIsChecked){
-                                HStack {
-                                    Text("Standard \nDeviation: \(Int(deviationValBar.standardDeviation))%")
-                                        .bold()
-                                        .foregroundColor(.black)
-                                    Rectangle()
-                                        .frame(width: 50, height: 2)
-                                        .foregroundStyle(.black)
-                                }.padding(.leading, textPadding)
+                            Rectangle()
+                                .foregroundStyle(.clear)
+                                .frame(height: 20)
+                            
+                            ZStack(alignment: .leading) {
+                                
+                                RoundedRectangle(cornerRadius: 24)
+                                    .fill(Color(.clear))
+                                    .frame(width: UIScreen.main.bounds.width - 50, height: 130)
+                                
+                                VStack(alignment: .leading) {
+                                    Text("Statistics:")
+                                        .font(.title2.bold())
+                                        .padding(.leading, textPadding)
+                                    
+                                    
+                                    
+                                    if(sessionViewModel.averageMeanIsChecked){
+                                        HStack {
+                                            if(isCompareOn){
+                                                Text("Prev Mean: \(Int(prevMeanValBar))%")
+                                                    .bold()
+                                                    .foregroundColor(.black)
+                                                Circle()
+                                                    .fill(Color(.white))
+                                                    .frame(width: 20, height: 20)
+                                                //                                        Rectangle()
+                                                //                                            .frame(width: 50, height: 2)
+                                                //                                            .foregroundStyle(.white)
+                                            } else {
+                                                Text("Mean: \(Int(meanValBar))%")
+                                                    .bold()
+                                                    .foregroundColor(.black)
+                                                Circle()
+                                                    .fill(Color(.white))
+                                                    .frame(width: 20, height: 20)
+                                                //                                        Rectangle()
+                                                //                                            .frame(width: 50, height: 2)
+                                                //                                            .foregroundStyle(.white)
+                                            }
+                                        }.padding(.leading, textPadding)
+                                    }
+                                    if(sessionViewModel.medianIsChecked){
+                                        HStack {
+                                            if(isCompareOn){
+                                                Text("Prev Median: \(Int(prevMedianValBar))%")
+                                                    .bold()
+                                                    .foregroundColor(.gray)
+                                                Circle()
+                                                    .fill(Color(.gray))
+                                                    .frame(width: 20, height: 20)
+                                                //                                        Rectangle()
+                                                //                                            .frame(width: 50, height: 2)
+                                                //                                            .foregroundStyle(.gray)
+                                            } else {
+                                                Text("Median: \(Int(medianValBar))%")
+                                                    .bold()
+                                                    .foregroundColor(.gray)
+                                                Circle()
+                                                    .fill(Color(.gray))
+                                                    .frame(width: 20, height: 20)
+                                                //                                        Rectangle()
+                                                //                                            .frame(width: 50, height: 2)
+                                                //                                            .foregroundStyle(.gray)
+                                            }
+                                        }.padding(.leading, textPadding)
+                                    }
+                                    if(sessionViewModel.stdDeviationIsChecked){
+                                        HStack {
+                                            if(isCompareOn){
+                                                Text("Prev Standard \nDeviation: \(Int(prevDeviationValBar.standardDeviation))%")
+                                                    .bold()
+                                                    .foregroundColor(.black)
+                                                Circle()
+                                                    .fill(Color(.black))
+                                                    .frame(width: 20, height: 20)
+                                                //                                        Rectangle()
+                                                //                                            .frame(width: 50, height: 2)
+                                                //                                            .foregroundStyle(.black)
+                                            } else {
+                                                Text("Standard \nDeviation: \(Int(deviationValBar.standardDeviation))%")
+                                                    .bold()
+                                                    .foregroundColor(.black)
+                                                Circle()
+                                                    .fill(Color(.black))
+                                                    .frame(width: 20, height: 20)
+                                                //                                        Rectangle()
+                                                //                                            .frame(width: 50, height: 2)
+                                                //                                            .foregroundStyle(.black)
+                                            }
+                                        }.padding(.leading, textPadding)
+                                    }
+                                }
                             }
                             Spacer()
                             
                             ZStack {
+                                
                                 PieChartView(pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage, pieOutliersHighPercentage: $pieOutliersHighPercentage, compareSessions: $sessionViewModel.strengthIsChecked, pieData: $pieData)
                                     .chartOverlay { chartProxy in
                                         GeometryReader { geometry in
@@ -1385,9 +1512,15 @@ extension ConfigureReportView {
                                             ZStack {
                                                 
                                                 if(sessionViewModel.averageMeanIsChecked){
-                                                    Circle()
-                                                        .strokeBorder(Color.white, lineWidth: 5)
-                                                        .frame(width: frame.width * (CGFloat(meanValBar) / 100.0), height: frame.height * (CGFloat(meanValBar) / 100.0))
+                                                    if(isCompareOn){
+                                                        Circle()
+                                                            .strokeBorder(Color.white, lineWidth: 5)
+                                                            .frame(width: frame.width * (CGFloat(prevMeanValBar) / 100.0), height: frame.height * (CGFloat(prevMeanValBar) / 100.0))
+                                                    } else {
+                                                        Circle()
+                                                            .strokeBorder(Color.white, lineWidth: 5)
+                                                            .frame(width: frame.width * (CGFloat(meanValBar) / 100.0), height: frame.height * (CGFloat(meanValBar) / 100.0))
+                                                    }
                                                     
                                                     
                                                     //                                                    Text("Mean: \(Int(meanValBar))%")
@@ -1396,9 +1529,16 @@ extension ConfigureReportView {
                                                     //                                                        .foregroundColor(.cyan)
                                                 }
                                                 if(sessionViewModel.medianIsChecked){
-                                                    Circle()
-                                                        .strokeBorder(Color.gray, lineWidth: 5)
-                                                        .frame(width: frame.width * (CGFloat(medianValBar) / 100.0), height: frame.height * (CGFloat(medianValBar) / 100.0))
+                                                    if(isCompareOn){
+                                                        Circle()
+                                                            .strokeBorder(Color.gray, lineWidth: 5)
+                                                            .frame(width: frame.width * (CGFloat(prevMedianValBar) / 100.0), height: frame.height * (CGFloat(prevMedianValBar) / 100.0))
+                                                    } else {
+                                                        Circle()
+                                                            .strokeBorder(Color.gray, lineWidth: 5)
+                                                            .frame(width: frame.width * (CGFloat(medianValBar) / 100.0), height: frame.height * (CGFloat(medianValBar) / 100.0))
+                                                    }
+                                                    
                                                     
                                                     //                                                    Text("Median: \(Int(medianValBar))%")
                                                     //                                                        .padding(.bottom, (frame.height * (CGFloat(medianValBar) / 100.0)) + 15)
@@ -1406,9 +1546,16 @@ extension ConfigureReportView {
                                                     //                                                        .foregroundColor(.black)
                                                 }
                                                 if(sessionViewModel.stdDeviationIsChecked){
-                                                    Circle()
-                                                        .strokeBorder(Color.black, lineWidth: 5)
-                                                        .frame(width: frame.width * (CGFloat(deviationValBar.standardDeviation) / 100.0), height: frame.height * (CGFloat(deviationValBar.standardDeviation) / 100.0))
+                                                    if(isCompareOn){
+                                                        Circle()
+                                                            .strokeBorder(Color.black, lineWidth: 5)
+                                                            .frame(width: frame.width * (CGFloat(prevDeviationValBar.standardDeviation) / 100.0), height: frame.height * (CGFloat(prevDeviationValBar.standardDeviation) / 100.0))
+                                                    } else {
+                                                        Circle()
+                                                            .strokeBorder(Color.black, lineWidth: 5)
+                                                            .frame(width: frame.width * (CGFloat(deviationValBar.standardDeviation) / 100.0), height: frame.height * (CGFloat(deviationValBar.standardDeviation) / 100.0))
+                                                    }
+                                                    
                                                     
                                                     //                                                    Text("Standard Deviation: \(Int(deviationValBar.standardDeviation))%")
                                                     //                                                        .padding(.bottom, (frame.height * (CGFloat(deviationValBar.standardDeviation) / 100.0)) + 15)
@@ -1434,8 +1581,57 @@ extension ConfigureReportView {
                                                 //                                            Text("Standard Deviation: 28%")
                                                 //                                                .font(.callout)
                                                 //                                                .foregroundStyle(.secondary)
+                                                if (isCompareOn) {
+                                                    
+                                                    
+                                                    if( isShowingChartPopup) {
+                                                        ZStack{
+                                                            RoundedRectangle(cornerRadius: 12)
+                                                            //.fill(Color.white)
+                                                                .foregroundStyle(.white)
+                                                                .opacity(1.0)
+                                                            
+                                                            
+                                                            HStack{
+                                                                Spacer()
+                                                                Rectangle()
+                                                                    .frame(width: 35)
+                                                                    .foregroundStyle(.clear)
+                                                                Text("""
+                                                                 The compare toggle anchors the outlier sliders to previous session.
+                                                                 It also changes the scores in the legend to the previous session.
+                                                                 """
+                                                                )
+                                                                .font(.custom("InriaSans-Regular",  size: 40))
+                                                                Spacer()
+                                                                Spacer()
+                                                                VStack{
+                                                                    Button(action: {
+                                                                        isShowingChartPopup = false
+                                                                    }, label: {
+                                                                        Image(systemName: "xmark.circle.fill")
+                                                                            .font(.system(size: 50))
+                                                                            .foregroundStyle(.orange)
+                                                                            .padding()
+                                                                    })
+                                                                    Spacer()
+                                                                    Spacer()
+                                                                }
+                                                                
+                                                                
+                                                            }
+                                                            
+                                                        }
+                                                        .transition(.scale)
+                                                        .animation(.easeInOut)
+                                                        .frame(width: UIScreen.main.bounds.width - 50 - 160, height:  (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                                                        
+                                                        
+                                                    }
+                                                }
                                             }
                                             .position(x: frame.midX, y: frame.midY)
+
                                         }
                                     } //
                                 //                                Circle()
@@ -1444,71 +1640,133 @@ extension ConfigureReportView {
                             }
                             Rectangle()
                                 .foregroundStyle(.clear)
-                                .frame(height: 75)
+                                .frame(height: 150)
                             /*
                              Legend
                              */
                             ZStack{
                                 RoundedRectangle(cornerRadius: 24)
                                     .fill(Color.clear)
-                                    .frame(width: 600, height: 100)
+                                    .frame(width: 600, height: 80)
                                 
                                 VStack{
-                                    
-                                    HStack {
-                                        VStack {
-                                            Circle()
-                                                .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
-                                                .frame(width: 15, height: 15)
-                                            Text("Reflexes").font(.system(size: 14))
-                                        }
-                                        VStack {
-                                            Circle()
-                                                .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
-                                                .frame(width: 15, height: 15)
-                                            Text("Stationary").font(.system(size: 14))
-                                        }
-                                        VStack {
-                                            Circle()
-                                                .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
-                                                .frame(width: 15, height: 15)
-                                            Text("Locomotion").font(.system(size: 14))
-                                        }
-                                        VStack {
-                                            Circle()
-                                                .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
-                                                .frame(width: 15, height: 15)
-                                            Text("Movement").font(.system(size: 14))
-                                        }
-                                        VStack {
-                                            Circle()
-                                                .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
-                                                .frame(width: 15, height: 15)
-                                            Text("Graphing").font(.system(size: 14))
-                                        }
-                                        VStack {
-                                            Circle()
-                                                .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
-                                                .frame(width: 15, height: 15)
-                                            Text("Visual Motor Integration").font(.system(size: 14))
-                                        }
-                                        VStack {
-                                            Circle()
-                                                .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
-                                                .frame(width: 15, height: 15)
-                                            Text("Object Manipulation").font(.system(size: 14))
-                                        }
-                                        Spacer()
+                                    if(!isCompareOn){
+                                        HStack {
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Reflexes \n\n\(getScoresFromJSON()![0])").font(.system(size: 15))
+                                            }
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Stationary \n\n\(getScoresFromJSON()![1])").font(.system(size: 15))
+                                            }
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Locomotion \n\n\(getScoresFromJSON()![2])").font(.system(size: 15))
+                                            }
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Movement \n\n\(getScoresFromJSON()![3])").font(.system(size: 15))
+                                            }
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Graphing \n\n\(getScoresFromJSON()![4])").font(.system(size: 15))
+                                            }
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Visual Motor Integration \n\(getScoresFromJSON()![5])").font(.system(size: 15))
+                                            }
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Object Manipulation \n\n\(getScoresFromJSON()![6])").font(.system(size: 15))
+                                            }
+                                            Spacer()
+                                        }.padding(.leading, /*@START_MENU_TOKEN@*/10/*@END_MENU_TOKEN@*/)
+                                    } else {
+                                        HStack {
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Reflexes \n\n\(getPreviousScoresFromJSON()![0])").font(.system(size: 15))
+                                            }
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Stationary \n\n\(getPreviousScoresFromJSON()![1])").font(.system(size: 15))
+                                            }
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Locomotion \n\n\(getPreviousScoresFromJSON()![2])").font(.system(size: 15))
+                                            }
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Movement \n\n\(getPreviousScoresFromJSON()![3])").font(.system(size: 15))
+                                            }
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Graphing \n\n\(getPreviousScoresFromJSON()![4])").font(.system(size: 15))
+                                            }
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Visual Motor Integration \n\(getPreviousScoresFromJSON()![5])").font(.system(size: 15))
+                                            }
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Object Manipulation \n\n\(getPreviousScoresFromJSON()![6])").font(.system(size: 15))
+                                            }
+                                            Spacer()
+                                        }.padding(.leading, /*@START_MENU_TOKEN@*/10/*@END_MENU_TOKEN@*/)
                                     }
                                 }
                             }
-                            .frame(width: UIScreen.main.bounds.width - 50 - 160, height: 100) //legend
+                            .frame(width: UIScreen.main.bounds.width - piePadding, height: 100) //legend
                             .position(x: (UIScreen.main.bounds.width / 2))
                             
-                            
-                            RangeSliderPercentage(lowerOutliers: $pieOutliersLowPercentage, upperOutliers: $pieOutliersHighPercentage, flippedUpperOutliers: $pieOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
-                                .frame(width: UIScreen.main.bounds.width - piePadding)
-                                .position(x: (UIScreen.main.bounds.width / 2))
+                            HStack {
+                                RangeSliderPercentage(lowerOutliers: $pieOutliersLowPercentage, upperOutliers: $pieOutliersHighPercentage, flippedUpperOutliers: $pieOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
+                                    .frame(maxWidth: .infinity)
+                                
+                                
+                                Toggle(isOn: $isCompareOn) {
+                                    Text("Compare \nPrev")
+                                        
+                                    
+                                }
+                                .frame(width: 130)
+                                .toggleStyle(.switch)
+                                .onChange(of: isCompareOn) { oldValue, newValue in
+                                    isShowingChartPopup = true
+                                }
+                                    
+                            }
+                            .frame(width: UIScreen.main.bounds.width - piePadding)
+                            .position(x: (UIScreen.main.bounds.width / 2))
                             
                         }
                         
@@ -3379,6 +3637,8 @@ extension ConfigureReportView {
         @State var outliersLow: Double = 0
         @Binding var pieData: [ChartAndGraphModel]
         
+        var index = 0
+        
         var totalPercentage: Double {
             var total: Double  = 0.0
             
@@ -3389,7 +3649,16 @@ extension ConfigureReportView {
             return total
         }
         
-
+        var totalPreviousPercentage: Double {
+            var prevTotal: Double = 0.0
+            
+            for data in pieData {
+                prevTotal += Double(data.previousCategoryPercentage)
+            }
+            
+            return prevTotal
+        }
+        
         var angles: [Double] {
             var computedAngles = [Double]()
             var midSectorAngle = 0.0
@@ -3409,8 +3678,15 @@ extension ConfigureReportView {
         
         
         var body: some View {
+            
             ZStack{
                 if #available(iOS 17.0, *) {
+                    
+//                    ForEach(pieData, id: \.id) { data in
+//                        data.previousCategoryPercentage = current[index]
+//                        index += 1
+//                    }
+                    
                     Chart(pieData) { data in
                         SectorMark(angle: .value("Pie Chart", data.categoryPercentage),
                                    angularInset: 1.7)
@@ -3419,10 +3695,11 @@ extension ConfigureReportView {
                         //.foregroundStyle(by: .value("Category", data.category))
                         
                         if(compareSessions){
-                            SectorMark(angle: .value("Pie Chart", data.categoryPercentage),
+                            SectorMark(angle: .value("Pie Chart", data.previousCategoryPercentage),
                                        angularInset: 1.7)
                             .foregroundStyle(data.color.opacity(0.7))
                             .cornerRadius(5)
+                            
                         }
                         
                     }
@@ -3442,7 +3719,7 @@ extension ConfigureReportView {
                                 Chart(pieData) { data in
                                     SectorMark(angle: .value("Pie Chart", data.categoryPercentage),
                                                innerRadius: .ratio(1),
-                                               outerRadius: .ratio(1.3),
+                                               outerRadius: .ratio(1.4),
                                                angularInset: 1.7)
                                     .foregroundStyle(by: .value("Category", data.category))
                                     .cornerRadius(5)
@@ -3454,9 +3731,9 @@ extension ConfigureReportView {
                                     }
                                     
                                     if(compareSessions){
-                                        SectorMark(angle: .value("Pie Chart", data.categoryPercentage),
+                                        SectorMark(angle: .value("Pie Chart", data.previousCategoryPercentage),
                                                    innerRadius: .ratio(1),
-                                                   outerRadius: .ratio(1.3),
+                                                   outerRadius: .ratio(1.4),
                                                    angularInset: 1.7)
                                         .foregroundStyle(by: .value("Category", data.category))
                                         .cornerRadius(5)
@@ -3470,7 +3747,7 @@ extension ConfigureReportView {
                                 }
                                 .chartLegend(.hidden)
                             }
-                            .frame(width: UIScreen.main.bounds.width - piePadding + 60, height: UIScreen.main.bounds.width - piePadding + 60)
+                            .frame(width: UIScreen.main.bounds.width - piePadding + 70, height: UIScreen.main.bounds.width - piePadding + 70)
                             .position(x: frame.midX, y: frame.midY)
                             
                             
@@ -3490,16 +3767,17 @@ extension ConfigureReportView {
 //                                    }
                                     
                                     if(compareSessions){
-                                        SectorMark(angle: .value("Pie Chart", data.categoryPercentage),
+                                        SectorMark(angle: .value("Pie Chart", data.previousCategoryPercentage),
                                                    innerRadius: .ratio(1),
                                                    outerRadius: .ratio(1.8),
                                                    angularInset: 1.7)
                                         .foregroundStyle(by: .value("Category", data.category))
                                         .cornerRadius(5)
                                         .annotation(position: .overlay) {
-                                            Text("\(String(format: "%.2f", ((Double(data.categoryPercentage) / totalPercentage) * 100.0)))%\n\(data.categoryPercentage) pts")
+                                            Text("\(String(format: "%.2f", ((Double(data.previousCategoryPercentage) / totalPreviousPercentage) * 100.0)))%\n\(data.previousCategoryPercentage) pts")
                                                 .bold()
                                                 .padding(.bottom, 250*sin(data.angle))
+                                                .foregroundStyle(.black.opacity(0.7))
                                             //.position(x: 145+75*sin(data.angle), y: 140-75*cos(data.angle))
                                         }
                                     }
@@ -3511,9 +3789,6 @@ extension ConfigureReportView {
                             
                         }
                     }
-                    
-                    
-                    
                     
                 } else {
                     
