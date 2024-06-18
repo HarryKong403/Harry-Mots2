@@ -9,23 +9,306 @@ import Foundation
 import UIKit
 import SwiftUI
 import simd
+struct iconControllerRepresentable: UIViewControllerRepresentable {
+    
+    var mViewController = iconController()
 
-
-func getScoresFromJSON() -> [Int]?{
-    if let url = Bundle.main.url(forResource: "session", withExtension: "json") {
-        do {
-            let data = try Data(contentsOf: url)
-            //Parse the JSON data
-            if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
-                // Extract "Scores" array from JSOn
-                if let scores = json["scores"] as? [Int] {
-                    return scores
-                }
-            }
-        } catch {
-            print("Error loading JSON: \(error)")
-        }
+    class Coordinator: NSObject {
+        
     }
+    
+    func makeCoordinator() -> Coordinator {
+        return Coordinator()
+    }
+    
+    func makeUIViewController(context: Context) -> some UIViewController {
+        return self.mViewController
+    }
+    
+
+    
+    func updateUIViewController(_ uiViewController: UIViewControllerType, context: Context) {
+        //
+        typealias UIViewControllerType = iconController
+        
+    }
+}
+
+class iconCAView: UIView {
+    var device: MTLDevice!
+    var commandQueue: MTLCommandQueue!
+    var renderPipelineState: MTLRenderPipelineState!
+    var texture: MTLTexture!
+    var depthTexture: MTLTexture!
+    var pixelFormat: MTLPixelFormat = .bgra8Unorm
+    var drawableRenderDescriptor: MTLRenderPassDescriptor!
+    var viewportSize: vector_int2 = .init(0,0)
+    var frameNumber: Int = 0
+    var metalLayer: CAMetalLayer!
+    //var displayLink: CAMetalDisplayLink!
+    var displayLink: CADisplayLink!
+    
+    var depthState: MTLDepthStencilState!
+    
+    //Required for iOS Metal Layer Backing
+    override class var layerClass: AnyClass {
+        return CAMetalLayer.self
+    }
+    
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        initWithFrame(frame)
+    }
+    
+    required init?(coder: NSCoder) {
+        super.init(coder: coder)
+    }
+    
+    convenience init() {
+        self.init(frame: CGRect.zero)
+    }
+    
+    func initWithFrame(_ frameRect: CGRect) {
+        super.frame = frameRect
+        pixelFormat = .bgra8Unorm
+        metalLayer = layer as? CAMetalLayer //Make the layer's backing store a CAMetal Layer
+        /*
+         You can use a delegate object to provide the layer’s contents, handle the layout of any sublayers, and provide custom actions in response to layer-related changes.
+         */
+        metalLayer.delegate = self
+        viewportSize.x = Int32(frameRect.size.width)
+        viewportSize.y = Int32(frameRect.size.height)
+        metalLayer.drawableSize = CGSize(width: CGFloat(viewportSize.x), height: CGFloat(viewportSize.y))
+        metalLayer.pixelFormat = pixelFormat
+        frameNumber = 0
+        prepareForRender()
+    }
+    
+
+    
+    func drawableSizeWillChange(size: CGRect) {
+        //print("Size change (\(size.size.width), \(size.size.height))")
+        self.frame = size
+        viewportSize.x = Int32(size.size.width)
+        viewportSize.y = Int32(size.size.height)
+    }
+    
+    func prepareForRender() {
+        //Create Device, CommandQueue, Drawable RenderPassDescriptor, Vertex & Fragment functions, RenderPipelineDescriptor and RenderPipelineState.
+        device = MTLCreateSystemDefaultDevice()
+        metalLayer.device = device
+        commandQueue = device.makeCommandQueue()
+        
+        drawableRenderDescriptor = MTLRenderPassDescriptor()
+        //The action stored at the start of a rendering pass for this attatchment
+        //The GPU writes a value to every pixel in the attachment at the start of the render pass
+        drawableRenderDescriptor.colorAttachments[0].loadAction = MTLLoadAction.clear
+        //The action performed at the end of a render pass - The GPU Stores the conteents of the render to the texture
+        drawableRenderDescriptor.colorAttachments[0].storeAction = MTLStoreAction.store
+        drawableRenderDescriptor.colorAttachments[0].clearColor = MTLClearColorMake(0.9, 0.9, 0.9, 1)
+        //drawableRenderDescriptor.sampleCount = 1
+        drawableRenderDescriptor.depthAttachment.clearDepth = 1.0
+        
+        let defaultLibrary = device.makeDefaultLibrary()
+        let vertexFunction = defaultLibrary?.makeFunction(name: "vertexFunction")
+        let fragmentFunction = defaultLibrary?.makeFunction(name: "fragmentFunction")
+        
+
+        
+        let renderPipelineDescriptor = MTLRenderPipelineDescriptor()
+        renderPipelineDescriptor.sampleCount = 1
+        renderPipelineDescriptor.vertexFunction = vertexFunction
+        renderPipelineDescriptor.fragmentFunction = fragmentFunction
+        renderPipelineDescriptor.colorAttachments[0].pixelFormat = pixelFormat
+        //An option that determines whether you can update a buffer's contents before related commands use the buffer (default is mutable)
+        //Here, you can modify the buffer's contents
+        renderPipelineDescriptor.vertexBuffers[0].mutability = .mutable
+        //The pixel format of the attachment that stores depth data.
+        renderPipelineDescriptor.depthAttachmentPixelFormat = .depth32Float
+        
+        //A MTLDepthStencilDescriptor object is used to define a configuration of the depth and stencil stages of a rendering pipeline.
+        let depthDescriptor = MTLDepthStencilDescriptor()
+        depthDescriptor.depthCompareFunction = MTLCompareFunction.less
+        depthDescriptor.isDepthWriteEnabled = true
+        depthState = device?.makeDepthStencilState(descriptor: depthDescriptor) //The depth state gets set in the renderencoder before drawing
+        
+        
+        do {
+            renderPipelineState = try device.makeRenderPipelineState(descriptor: renderPipelineDescriptor)
+        } catch {
+            print("Error creating pipeline state: \(error)")
+        }
+        
+        //Set up the depth texture
+        let depthTextureDescriptor = MTLTextureDescriptor()
+        depthTextureDescriptor.width = Int(viewportSize.x)
+        depthTextureDescriptor.height = Int(viewportSize.y)
+        depthTextureDescriptor.pixelFormat = .depth32Float
+        depthTextureDescriptor.storageMode = .private
+        //Options that determine how you can use the texture (by default the property is shaderRead)
+        depthTextureDescriptor.usage = .renderTarget
+        
+        depthTexture = device?.makeTexture(descriptor: depthTextureDescriptor)
+        
+
+
+    }
+    
+    func render() {
+        
+        //let barData = [93, 98, 95, 98, 95, 100, 87]
+        var plot: [Shapes] = []
+        
+        
+        
+
+            // Create a unique color for each index of barData
+        let color: vector_float4
+        color = vector_float4(254 / 255,203 / 255,47 / 255,1.0)
+        let colorCompare: vector_float4 = vector_float4(204 / 255,153 / 255,0 / 255,1.0)
+
+        let blackColor: vector_float4 = vector_float4(0,0,0,1.0)
+            
+        let width:Float = 25
+            //let colorCompare: vector_float4 = vector_float4(0,0,0,1)
+            
+        let y: Float = 50
+            
+            //The plot has a depth of 0.2, 0.1 will be drawn behind the plot, 0.3 in front of the plot.
+        
+        plot.append(Shapes(position: vector_float3(Float(-1 * width),-Float(viewportSize.y),0.2), color: blackColor))
+        plot.append(Shapes(position: vector_float3(Float( width),-Float(viewportSize.y),0.2), color: blackColor))
+        plot.append(Shapes(position: vector_float3(Float( width),-Float(viewportSize.y) + Float(y),0.2), color: color))
+        
+        plot.append(Shapes(position: vector_float3(Float( width),-Float(viewportSize.y) + Float(y),0.2), color: color))
+        
+        plot.append(Shapes(position: vector_float3(Float(-1 * width),-Float(viewportSize.y) + Float(y),0.2), color: colorCompare))
+        plot.append(Shapes(position: vector_float3(Float(-1 * width),-Float(viewportSize.y),0.2), color: blackColor))
+        
+        
+        
+        
+        
+    
+
+        frameNumber += 1
+        metalLayer.drawableSize = CGSize(width: CGFloat(viewportSize.x), height: CGFloat(viewportSize.y))
+        
+        guard let currentDrawable = metalLayer.nextDrawable() else {
+            print("currentDrawable error")
+            return
+        }
+        
+        let commandBuffer = commandQueue.makeCommandBuffer()
+        
+        drawableRenderDescriptor.colorAttachments[0].clearColor = MTLClearColorMake(0.9, 0.9, 0.9, 1)
+        drawableRenderDescriptor.colorAttachments[0].texture = currentDrawable.texture //supply the metal shader with the texture in the render descriptor
+        drawableRenderDescriptor.depthAttachment.texture = depthTexture!
+        let renderEncoder = commandBuffer?.makeRenderCommandEncoder(descriptor: drawableRenderDescriptor)!
+        
+        //Set states
+        renderEncoder?.setRenderPipelineState(renderPipelineState)
+        renderEncoder?.setDepthStencilState(depthState)
+        
+        //ViewPort size must be set before the quad and triangle
+        renderEncoder?.setVertexBytes(&viewportSize, length: MemoryLayout<vector_int2>.size, index: 1)
+        
+        renderEncoder?.setVertexBytes(plot, length: MemoryLayout<Shapes>.size * plot.count, index: 0)
+        
+        if(plot.count > 0){
+            renderEncoder?.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: plot.count)
+        }
+
+        
+       
+        
+        renderEncoder?.endEncoding()
+        commandBuffer?.present(currentDrawable)
+        commandBuffer?.commit()
+
+        
+    }
+    
+    var switchDirections = false
+    
+    @objc func update() {
+
+        //render()
+        
+        
+    }
+    
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        
+//        self.displayLink = CADisplayLink(target: self, selector: #selector(update))
+//
+//        self.displayLink.preferredFramesPerSecond = 60
+//        self.displayLink.add(to: RunLoop.main, forMode: .default)
+//        render()
+    }
+    
+    
+}
+
+
+class iconController: UIViewController {
+    
+    var mView: iconCAView!
+    var compare: Bool = false
+    var magnify: Bool = true
+    init(){
+        super.init(nibName: nil, bundle: nil)
+        //let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
+        mView = iconCAView(frame: CGRectMake(0, 0, 25, 25))
+        mView.prepareForRender()
+        mView.render()
+        self.view.addSubview(mView)
+        
+
+
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        //let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
+//        mView.prepareForRender()
+//
+//        mView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false)
+    }
+
+  
+}
+
+//Using the JSON method to get scores
+func getScoresFromJSON() -> [Int]?{
+    do {
+        // Get the URL for the app's documents directory
+        let documentsURL = try FileManager.default.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: false)
+        
+        // Append the file name "session.json" to the documents directory URL
+        let fileURL = documentsURL.appendingPathComponent("session.json")
+        
+        // Load JSON data from the file in the documents directory
+        let data = try Data(contentsOf: fileURL)
+        
+        // Parse the JSON data
+        if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
+            // Extract "scores" array from JSON
+            if let scores = json["scores"] as? [Int] {
+
+                return scores
+            }
+        }
+    } catch {
+        print("Error loading JSON: \(error)")
+    }
+    
     return nil
 }
 //Using the JSON method to get previous scores
@@ -248,20 +531,29 @@ struct controller: UIViewControllerRepresentable {
     }
     
     func getScoresFromJSON() -> [Int]?{
-        if let url = Bundle.main.url(forResource: "session", withExtension: "json") {
-            do {
-                let data = try Data(contentsOf: url)
-                //Parse the JSON data
-                if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
-                    // Extract "Scores" array from JSOn
-                    if let scores = json["scores"] as? [Int] {
-                        return scores
-                    }
+        do {
+            // Get the URL for the app's documents directory
+            let documentsURL = try FileManager.default.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: false)
+            
+            // Append the file name "session.json" to the documents directory URL
+            let fileURL = documentsURL.appendingPathComponent("session.json")
+            
+            // Load JSON data from the file in the documents directory
+            let data = try Data(contentsOf: fileURL)
+            
+            // Parse the JSON data
+            if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
+                // Extract "scores" array from JSON
+                if let scores = json["scores"] as? [Int] {
+                    print("Get scores (metal)")
+                    print("\(scores)")
+                    return scores
                 }
-            } catch {
-                print("Error loading JSON: \(error)")
             }
+        } catch {
+            print("Error loading JSON: \(error)")
         }
+        
         return nil
     }
     
@@ -328,6 +620,9 @@ struct scatController: UIViewControllerRepresentable {
     var POLin1: Int
     var median: Int
     var mean: Int
+    var std: Int
+    var vari: Int
+    var magnify: Bool
     class Coordinator: NSObject {
         
     }
@@ -340,21 +635,30 @@ struct scatController: UIViewControllerRepresentable {
         return self.mViewController
     }
     
+    //Using the JSON method to get scores
     func getScoresFromJSON() -> [Int]?{
-        if let url = Bundle.main.url(forResource: "session", withExtension: "json") {
-            do {
-                let data = try Data(contentsOf: url)
-                //Parse the JSON data
-                if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
-                    // Extract "Scores" array from JSOn
-                    if let scores = json["scores"] as? [Int] {
-                        return scores
-                    }
+        do {
+            // Get the URL for the app's documents directory
+            let documentsURL = try FileManager.default.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: false)
+            
+            // Append the file name "session.json" to the documents directory URL
+            let fileURL = documentsURL.appendingPathComponent("session.json")
+            
+            // Load JSON data from the file in the documents directory
+            let data = try Data(contentsOf: fileURL)
+            
+            // Parse the JSON data
+            if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
+                // Extract "scores" array from JSON
+                if let scores = json["scores"] as? [Int] {
+
+                    return scores
                 }
-            } catch {
-                print("Error loading JSON: \(error)")
             }
+        } catch {
+            print("Error loading JSON: \(error)")
         }
+        
         return nil
     }
     //Using the JSON method to get previous scores
@@ -386,7 +690,7 @@ struct scatController: UIViewControllerRepresentable {
             mViewController.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = scatMetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
-            newView.render(barData: barData, barDataCompare: nil, POLin: POLin, POLComp: POLcomp, POLin1: POLin1, median: median, mean: mean)
+            newView.render(barData: barData, barDataCompare: nil, POLin: POLin, POLComp: POLcomp, POLin1: POLin1, median: median, mean: mean, std: std, vari: vari, magnify: magnify)
             uiViewController.view = newView
         } else {
 
@@ -395,7 +699,7 @@ struct scatController: UIViewControllerRepresentable {
             mViewController.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = scatMetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
-            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: POLin, POLComp: POLcomp, POLin1: POLin1, median: median, mean: mean)
+            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: POLin, POLComp: POLcomp, POLin1: POLin1, median: median, mean: mean, std: std, vari: vari, magnify: magnify)
             uiViewController.view = newView
         }
     }
@@ -464,21 +768,31 @@ class MetalCAView: UIView {
         prepareForRender()
     }
     
+    //Using the JSON method to get scores
     func getScoresFromJSON() -> [Int]?{
-        if let url = Bundle.main.url(forResource: "session", withExtension: "json") {
-            do {
-                let data = try Data(contentsOf: url)
-                //Parse the JSON data
-                if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
-                    // Extract "Scores" array from JSOn
-                    if let scores = json["scores"] as? [Int] {
-                        return scores
-                    }
+        do {
+            // Get the URL for the app's documents directory
+            let documentsURL = try FileManager.default.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: false)
+            
+            // Append the file name "session.json" to the documents directory URL
+            let fileURL = documentsURL.appendingPathComponent("session.json")
+            
+            // Load JSON data from the file in the documents directory
+            let data = try Data(contentsOf: fileURL)
+            
+            // Parse the JSON data
+            if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
+                // Extract "scores" array from JSON
+                if let scores = json["scores"] as? [Int] {
+
+                    return scores
                 }
-            } catch {
-                print("Error loading JSON: \(error)")
             }
+        } catch {
+            print("Error loading JSON: \(error)")
         }
+        
+        
         return nil
     }
     
@@ -505,8 +819,14 @@ class MetalCAView: UIView {
             }
         }
         
+        var lowestExact = lowest
+        
         while(lowest % 10 != 0){
             lowest -= 1
+        }
+        
+        if(lowestExact == lowest && lowest != 0){
+            lowest -= 5
         }
         
         return lowest
@@ -787,8 +1107,9 @@ class MetalCAView: UIView {
             //25%
 
 //
+            
             //upper & lower magnify
-            if (magnify){
+            if (magnify && highestScore - lowestScore > 3){
                 //Standard View
                 var scoreNorm = Double(barDataOutlier[MOTScoreIndex]) / 100
                 if highestScore < 100 {
@@ -853,7 +1174,7 @@ class MetalCAView: UIView {
                 }
             }
             //Lowest magnify only imlementation (currently not in use)
-            else if (magnify && false){
+            else if (magnify && highestScore - lowestScore > 3 && false ){
                 //Standard View
                 var scoreNorm = Double(barDataOutlier[MOTScoreIndex]) / 100
                 print("Score Norm: \(scoreNorm)")
@@ -947,6 +1268,8 @@ class MetalCAView: UIView {
                 color = vector_float4(56 / 255,175 / 255,197 / 255,1.0)
             case 6:
                 color = vector_float4(254 / 255,203 / 255,47 / 255,1.0)
+            case 7:
+                color = vector_float4(221 / 255,80 / 255,121                                               / 255,1.0)
             default:
                 color = vector_float4(1,1,1,1)
             }
@@ -1024,7 +1347,7 @@ class MetalCAView: UIView {
         renderEncoder?.endEncoding()
         commandBuffer?.present(currentDrawable)
         commandBuffer?.commit()
-        
+
         
     }
     
@@ -1107,7 +1430,41 @@ class scatMetalCAView: UIView {
         viewportSize.x = Int32(size.size.width)
         viewportSize.y = Int32(size.size.height)
     }
+    func getLowestScoreRound() -> Int {
+        let scores = getScoresFromJSON()!
+        
+        var lowest:Int = 100
+        for score in scores{
+            if score < lowest {
+                lowest = score
+            }
+        }
+        
+        while(lowest % 10 != 0){
+            lowest -= 1
+        }
+        
+        return lowest
+        
+    }
     
+    func getHighestScoreRound() -> Int {
+        let scores = getScoresFromJSON()!
+        
+        var highest:Int = 0
+        for score in scores{
+            if score > highest {
+                highest = score
+            }
+        }
+        
+        while(highest%10 != 0) {
+            highest += 1
+        }
+        
+        return highest
+        
+    }
     func prepareForRender() {
         //Create Device, CommandQueue, Drawable RenderPassDescriptor, Vertex & Fragment functions, RenderPipelineDescriptor and RenderPipelineState.
         device = MTLCreateSystemDefaultDevice()
@@ -1167,7 +1524,7 @@ class scatMetalCAView: UIView {
 
     }
     
-    func render(barData: [Int], barDataCompare: [Int]?, POLin: Int, POLComp: Bool, POLin1: Int, median: Int, mean: Int) {
+    func render(barData: [Int], barDataCompare: [Int]?, POLin: Int, POLComp: Bool, POLin1: Int, median: Int, mean: Int, std: Int, vari: Int, magnify: Bool) {
         
         //let barData = [93, 98, 95, 98, 95, 100, 87]
         var plot: [Shapes] = []
@@ -1175,6 +1532,7 @@ class scatMetalCAView: UIView {
         
         var medianShape: [Shapes] = []
         var meanShape: [Shapes] = []
+        var variShape: [Shapes] = []
 
 
         let lineColor = vector_float4(0.3,0.3,0.3,0.1)
@@ -1182,6 +1540,10 @@ class scatMetalCAView: UIView {
         let medianColor = vector_float4(253 / 255,149 / 255,38 / 255,1.0)
         
         let meanColor = vector_float4(56 / 255,175 / 255,197 / 255,1.0)
+        let variColor = vector_float4(200 / 255,200 / 255,200 / 255,0.1)
+
+        
+        print("Std: \(std), Variance: \(vari)")
 
         //Ref lines are drawn with a depth of 0.1.  The depth causes the line to be drawn in the background. A line with a 0.2 or grater depth value would drawn in front of a line with depth 0.1.
         //To draw beind the ref lines, ie for a background fill, the depth can be set the value to < 0.1, or 0.0
@@ -1203,6 +1565,7 @@ class scatMetalCAView: UIView {
         var medianSize:Float = 10.0
         var meanSize:Float = 10.0
 
+
         medianShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(median) / 100.0), 0.1), color: medianColor))
         medianShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(median) / 100.0), 0.1), color: medianColor))
         
@@ -1221,7 +1584,30 @@ class scatMetalCAView: UIView {
         meanShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - meanSize , 0.1), color: meanColor))
         meanShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0), 0.1), color: meanColor))
         
+        var variSize: Float = Float(viewportSize.y*2) * (Float(std) / 100.0)
+        var variWidth: Float = 20.0
+        var variThick: Float = 10.0
+        
+        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0 ) + variSize, 0.1), color: variColor))
+        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth + variThick, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize, 0.1), color: variColor))
+        
+        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth ,-Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
+        
+        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
+        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth + variThick, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
+        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth + variThick, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize, 0.1), color: variColor))
+        
+        variWidth  = 55.0
 
+        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0 ) - variSize + 10.0, 0.1), color: variColor))
+        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize + 10.0, 0.1), color: variColor))
+        
+        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x),-Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
+        
+        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
+        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
+        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize + 10.0, 0.1), color: variColor))
+        
         
         //Point Outlier
         //The metal outlier remover
@@ -1306,6 +1692,8 @@ class scatMetalCAView: UIView {
         }
         
         
+        
+        
 
         for MOTScoreIndex in 0..<barDataOutlier.count {
             //An indeterminate spacer, set to zero to fill the whole viewport
@@ -1353,27 +1741,164 @@ class scatMetalCAView: UIView {
                 x = xNorm * Double(viewportSize.x)
             }
             
+            var lowestScore = getLowestScoreRound()
+            var highestScore = getHighestScoreRound()
+            var y:Double = 0.0
+            var yCompare:Double? = 0.0
             //Y based on barData Parameter
-            let yNorm = Double(barDataOutlier[MOTScoreIndex]) / 100 * 2
-            var y = yNorm * Double(viewportSize.y)
-            
-            var yNormCompare: Double?
-            var yCompare: Double?
-            if (barDataCompare != nil) {
-                yNormCompare = Double(barDataCompareOutlier[MOTScoreIndex]) / 100 * 2
-                yCompare = yNormCompare! * Double(viewportSize.y)
+            //25%
+
+//
+            //upper & lower magnify
+            if (magnify && highestScore - lowestScore > 3){
+                //Standard View
+                var scoreNorm = Double(barDataOutlier[MOTScoreIndex]) / 100
+                if highestScore < 100 {
+                    //highestScore += 1
+                }
+                var highestScoreNorm = (Double(highestScore) / 100)
+                
+                
+                var yNorm = scoreNorm
+                
+                //Upper outlier
+                yNorm = yNorm + (1.0 - highestScoreNorm)
+                
+                //Lower outlier
+                var magnifyTo: Double = 1.0
+                var magnifier: Double = magnifyTo
+                
+                if lowestScore > 0 {
+                    //lowestScore -= 1
+                }
+                var lowestScoreNorm = (Double(lowestScore) / 100)
+                yNorm = yNorm - (lowestScoreNorm + (1.0 - highestScoreNorm))
+                magnifyTo = magnifyTo - (lowestScoreNorm + (1.0 - highestScoreNorm))
+                
+                while(magnifyTo < magnifier) {
+                    magnifyTo = magnifyTo * 1.001
+                    yNorm = yNorm * 1.001
+                }
+                
+                
+                print("")
+                print("")
+                yNorm = yNorm * 2
+                
+                var amot:Double = 0.0
+                var yNormFull = yNorm
+                //yNorm = (1.0 + amot * 2) * yNormFull
+                
+                var magnifiedViewport = Double(viewportSize.y)
+                y = yNorm * magnifiedViewport
+                
+                var yNormCompare: Double?
+                if (barDataCompare != nil) {
+                    scoreNorm = Double(barDataCompareOutlier[MOTScoreIndex]) / 100
+
+                    
+                    yNormCompare = scoreNorm
+                    yNormCompare = yNormCompare! + (1.0 - highestScoreNorm)
+
+                    magnifyTo = 1.0
+                    magnifier = magnifyTo
+                    
+                    yNormCompare = yNormCompare! - (lowestScoreNorm + (1.0 - highestScoreNorm))
+                    magnifyTo = magnifyTo - (lowestScoreNorm + (1.0 - highestScoreNorm))
+                    while(magnifyTo < magnifier) {
+                        magnifyTo = magnifyTo * 1.001
+                        yNormCompare = yNormCompare! * 1.001
+                    }
+                    yNormCompare = yNormCompare! * 2
+                    yCompare = yNormCompare! * magnifiedViewport
+                    
+                }
             }
-            
-            
-        
+            //Lowest magnify only imlementation (currently not in use)
+            else if (magnify && highestScore - lowestScore > 3 && false){
+                //Standard View
+                var scoreNorm = Double(barDataOutlier[MOTScoreIndex]) / 100
+                print("Score Norm: \(scoreNorm)")
+                if lowestScore > 0 {
+                    //lowestScore -= 1
+                }
+                var lowestScoreNorm = (Double(lowestScore) / 100)
+
+                print("lowest score norm: \(lowestScoreNorm)")
+
+                var yNorm = scoreNorm
+                var magnifyTo: Double = 1.0
+                var magnifier: Double = magnifyTo
+
+                yNorm = yNorm - (lowestScoreNorm)
+                magnifyTo = magnifyTo - (lowestScoreNorm)
+                print("yNorm - \(lowestScoreNorm): \(yNorm)")
+                
+                while(magnifyTo < magnifier) {
+                    magnifyTo = magnifyTo * 1.001
+                    yNorm = yNorm * 1.001
+                }
+                //The top score
+                
+                //yNorm = yNorm * (1.0 / lowestScoreNorm)
+                print("yNorm * (\(1.0 / lowestScoreNorm)): \(yNorm)")
+
+                print("")
+                print("")
+                yNorm = yNorm * 2
+    
+                var amot:Double = 0.0
+                var yNormFull = yNorm
+                //yNorm = (1.0 + amot * 2) * yNormFull
+
+                var magnifiedViewport = Double(viewportSize.y)
+                y = yNorm * magnifiedViewport
+    
+                var yNormCompare: Double?
+                if (barDataCompare != nil) {
+                    yNormCompare = Double(barDataCompareOutlier[MOTScoreIndex]) / 100 * 2
+                    
+                    var YNormCompareFull = yNormCompare
+                    yNormCompare = YNormCompareFull!
+                    yCompare = yNormCompare! * Double(viewportSize.y)  - ((amot * 2.0) * Double(viewportSize.y))
+                    
+    
+                }
+            }
+            //No magnification
+            else {
+                
+                //Standard View
+                
+                var yNorm = Double(barDataOutlier[MOTScoreIndex]) / 100 * 2
+    
+                var amot:Double = 0.0
+                var yNormFull = yNorm
+                //yNorm = (1.0 + amot * 2) * yNormFull
+
+                y = yNorm * Double(viewportSize.y) - ((amot * 2.0) * Double(viewportSize.y))
+    
+                var yNormCompare: Double?
+                if (barDataCompare != nil) {
+                    yNormCompare = Double(barDataCompareOutlier[MOTScoreIndex]) / 100 * 2
+                    
+
+                    var YNormCompareFull = yNormCompare
+                    yNormCompare = YNormCompareFull!
+                    yCompare = yNormCompare! * Double(viewportSize.y)  - ((amot * 2.0) * Double(viewportSize.y))
+                    
+    
+                }
+            }
+
             // Create a unique color for each index of barData
             let color: vector_float4
             
-            switch selectedPoints[MOTScoreIndex]  {
+            switch selectedPoints[MOTScoreIndex] {
             case 0:
                 color = vector_float4(21 / 255,126 / 255,251 / 255,1.0)
             case 1:
-                color = vector_float4(60 / 255,197 / 255, 94 / 255.0,1.0)
+                color = vector_float4(60 / 255,197 / 255,251 / 94 / 255.0,1.0)
             case 2:
                 color = vector_float4(253 / 255,149 / 255,38 / 255,1.0)
             case 3:
@@ -1384,6 +1909,8 @@ class scatMetalCAView: UIView {
                 color = vector_float4(56 / 255,175 / 255,197 / 255,1.0)
             case 6:
                 color = vector_float4(254 / 255,203 / 255,47 / 255,1.0)
+            case 7:
+                color = vector_float4(221 / 255,80 / 255,121                                               / 255,1.0)
             default:
                 color = vector_float4(1,1,1,1)
             }
@@ -1455,9 +1982,11 @@ class scatMetalCAView: UIView {
         }
 
         
+        
         renderEncoder?.setVertexBytes(lines, length: MemoryLayout<Shapes>.size * lines.count, index: 0)
         renderEncoder?.drawPrimitives(type: .line, vertexStart: 0, vertexCount: lines.count)
         
+
         renderEncoder?.setVertexBytes(POL, length: MemoryLayout<Shapes>.size * POL.count, index: 0)
         renderEncoder?.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: POL.count)
         
@@ -1470,6 +1999,10 @@ class scatMetalCAView: UIView {
         renderEncoder?.setVertexBytes(meanShape, length: MemoryLayout<Shapes>.size * meanShape.count, index: 0)
         renderEncoder?.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: meanShape.count)
         
+
+        
+        renderEncoder?.setVertexBytes(variShape, length: MemoryLayout<Shapes>.size * variShape.count, index: 0)
+        renderEncoder?.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: variShape.count)
         renderEncoder?.endEncoding()
         commandBuffer?.present(currentDrawable)
         commandBuffer?.commit()

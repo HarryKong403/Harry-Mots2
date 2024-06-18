@@ -43,6 +43,80 @@ struct ReportMenuView: View {
                 }
             }
         }.navigationViewStyle(StackNavigationViewStyle())
+        .onAppear(){
+            print("Save model")
+            saveFromModelToJSON()
+            print(getScoresFromJSON()!)
+        }
+    }
+    func getScoresFromJSON() -> [Int]?{
+        do {
+            // Get the URL for the app's documents directory
+            let documentsURL = try FileManager.default.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: false)
+            
+            // Append the file name "session.json" to the documents directory URL
+            let fileURL = documentsURL.appendingPathComponent("session.json")
+            
+            // Load JSON data from the file in the documents directory
+            let data = try Data(contentsOf: fileURL)
+            
+            // Parse the JSON data
+            if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
+                // Extract "scores" array from JSON
+                if let scores = json["scores"] as? [Int] {
+
+                    return scores
+                }
+            }
+        } catch {
+            print("Error loading JSON: \(error)")
+        }
+        
+        return nil
+    }
+    func saveFromModelToJSON(){
+        
+        
+        // Get the URL for the Documents directory
+        guard let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
+            print("Error: Could not access Documents directory")
+            return
+        }
+        
+        // Specify the filename and extension of the JSON file in the app bundle
+        let bundleFilename = "session.json"
+        
+        // Get the URL for the JSON file in the app bundle
+        guard let bundleURL = Bundle.main.url(forResource: bundleFilename, withExtension: nil) else {
+            print("Error: Could not locate JSON file in the app bundle")
+            return
+        }
+        
+        // Specify the destination URL in the Documents directory
+        let destinationURL = documentsDirectory.appendingPathComponent(bundleFilename)
+        
+        do {
+            // Check if the file already exists in the Documents directory
+            if FileManager.default.fileExists(atPath: destinationURL.path) {
+                do {
+                    // Delete the existing file
+                    try FileManager.default.removeItem(at: destinationURL)
+                    print("Existing file deleted from Documents directory")
+                } catch {
+                    print("Error deleting existing file:", error)
+                    return
+                }
+            }
+            
+            // Copy the JSON file from the app bundle to the Documents directory
+            try FileManager.default.copyItem(at: bundleURL, to: destinationURL)
+            print("JSON file copied to Documents directory")
+        } catch {
+            print("Error copying JSON file:", error)
+        }
+
+
+
     }
 }
 

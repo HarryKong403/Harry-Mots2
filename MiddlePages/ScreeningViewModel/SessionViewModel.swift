@@ -78,6 +78,10 @@ class SessionViewModel: ObservableObject {
     @Published var incorrect: [Int: Int] = [:]
     @Published var skip: [Int: Int] = [:]
     
+    @Published var categoryCount: [String: Int] = [:]
+    @Published var scores: [String: Int] = [:]
+
+    
     @Published var previousTestsHeader = ScreeningPreviousTestsHeader()
     
     @Published var observationImpressionText = NSAttributedString.empty
@@ -195,24 +199,33 @@ class SessionViewModel: ObservableObject {
     
     }
     
+    //Using the JSON method to get scores (METAL)
     func getScoresFromJSON() -> [Int]?{
-        if let url = Bundle.main.url(forResource: "session", withExtension: "json") {
-            do {
-                let data = try Data(contentsOf: url)
-                //Parse the JSON data
-                if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
-                    // Extract "Scores" array from JSOn
-                    if let scores = json["scores"] as? [Int] {
-                        return scores
-                    }
+        do {
+            // Get the URL for the app's documents directory
+            let documentsURL = try FileManager.default.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: false)
+            
+            // Append the file name "session.json" to the documents directory URL
+            let fileURL = documentsURL.appendingPathComponent("session.json")
+            
+            // Load JSON data from the file in the documents directory
+            let data = try Data(contentsOf: fileURL)
+            
+            // Parse the JSON data
+            if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
+                // Extract "scores" array from JSON
+                if let scores = json["scores"] as? [Int] {
+                    print("Scores: \(scores)")
+
+                    return scores
                 }
-            } catch {
-                print("Error loading JSON: \(error)")
             }
+        } catch {
+            print("Error loading JSON: \(error)")
         }
+        
         return nil
     }
-    
 
     
        

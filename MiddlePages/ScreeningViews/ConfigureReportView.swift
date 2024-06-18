@@ -127,12 +127,13 @@ struct ConfigureReportView: View {
         .init(category: "Locomotion", categoryPercentage: 35, color: .orange ),
         .init(category: "Movement", categoryPercentage: 55, color: .purple),
         .init(category: "Grasping", categoryPercentage: 35, color: .red),
+        .init(category: "Motor Skills", categoryPercentage: 28,color: .teal),
         .init(category: "Visual Motor Integration", categoryPercentage: 28,color: .teal),
         .init(category: "Object Manipulation", categoryPercentage: 91, color: .yellow)
     ]
     
-    //Similarly, here is the current session array.
-    let currentSession: [ChartAndGraphModel]
+    //Similarly, here is the current session array (now loaded with real data).
+    var currentSession: [ChartAndGraphModel]
     
     //Core data fetches the sessions when the view loads, and they are stored in this variable
     @State private var sessions: [Session] = []
@@ -223,32 +224,26 @@ struct ConfigureReportView: View {
 //            .init(category: "Visual Motor Integration", categoryPercentage: 58,color: .teal),
 //            .init(category: "Object Manipulation", categoryPercentage: 77, color: .yellow)
 //        ]
+        //For the current session, use real scores
         
         var scoresJSON: [Int] = []
         
-        if let url = Bundle.main.url(forResource: "session", withExtension: "json") {
-            do {
-                let data = try Data(contentsOf: url)
-                //Parse the JSON data
-                if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
-                    // Extract "Scores" array from JSOn
-                    if let scores = json["scores"] as? [Int] {
-                        scoresJSON = scores
-                    }
-                }
-            } catch {
-                print("Error loading JSON: \(error)")
-            }
-        }
+        //Init the JSON with empty scores
+
+        var completeScoreSet: [Int] = [0,0,0,0,0,0,0,0]
         
+        
+       
+        scoresJSON = completeScoreSet
         self.currentSession = [
             .init(category: "Reflexes", categoryPercentage: scoresJSON[0], color: .blue ),
             .init(category: "Stationary", categoryPercentage: scoresJSON[1], color: .green ),
             .init(category: "Locomotion", categoryPercentage: scoresJSON[2], color: .orange ),
             .init(category: "Movement", categoryPercentage: scoresJSON[3], color: .purple),
             .init(category: "Grasping", categoryPercentage: scoresJSON[4], color: .red),
-            .init(category: "Visual Motor Integration", categoryPercentage: scoresJSON[5],color: .teal),
-            .init(category: "Object Manipulation", categoryPercentage: scoresJSON[6], color: .yellow)
+            .init(category: "Motor Skills", categoryPercentage: scoresJSON[5],color: .teal),
+            .init(category: "Visual Motor Integration", categoryPercentage: scoresJSON[6],color: .teal),
+            .init(category: "Object Manipulation", categoryPercentage: scoresJSON[7], color: .yellow)
         ]
 
 
@@ -307,21 +302,119 @@ struct ConfigureReportView: View {
     
     //Using the JSON method to get scores (METAL)
     func getScoresFromJSON() -> [Int]?{
-        if let url = Bundle.main.url(forResource: "session", withExtension: "json") {
-            do {
-                let data = try Data(contentsOf: url)
-                //Parse the JSON data
-                if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
-                    // Extract "Scores" array from JSOn
-                    if let scores = json["scores"] as? [Int] {
-                        return scores
-                    }
+        do {
+            // Get the URL for the app's documents directory
+            let documentsURL = try FileManager.default.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: false)
+            
+            // Append the file name "session.json" to the documents directory URL
+            let fileURL = documentsURL.appendingPathComponent("session.json")
+            
+            // Load JSON data from the file in the documents directory
+            let data = try Data(contentsOf: fileURL)
+            
+            // Parse the JSON data
+            if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
+                // Extract "scores" array from JSON
+                if let scores = json["scores"] as? [Int] {
+//                    print("Scores from JSON")
+//                    print(scores)
+                    return scores
                 }
-            } catch {
-                print("Error loading JSON: \(error)")
+            }
+        } catch {
+            print("Error loading JSON: \(error)")
+        }
+        
+        return nil
+    }
+    
+    func getScoresFromModel() -> [Int]{
+        
+        
+        var completeScoreSet: [Int] = [0,0,0,0,0,0,0,0]
+        
+        for (key, value) in sessionViewModel.scores {
+            let percentage: Int = Int(Float(value) / Float(sessionViewModel.categoryCount[key]!) * 100)
+            if key == "Reflex"{
+                completeScoreSet[0] = percentage
+            } else if key == "Stationary"{
+                completeScoreSet[1] = percentage
+            } else if key == "Locomotion"{
+                completeScoreSet[2] = percentage
+            } else if key == "Movement"{
+                completeScoreSet[3] = percentage
+            } else if key == "Grasping"{
+                completeScoreSet[4] = percentage
+            } else if key == "Motor Skills"{ //Currently motor skills and Visual Motor integration are combined
+                completeScoreSet[5] = percentage
+            } else if key == "Visual Motor Integration"{
+                completeScoreSet[6] = percentage
+            } else if key == "Object manipulation"{
+                completeScoreSet[7] = percentage
+            } else {
+                print("Unknown category from model -> configReportView \(key)")
             }
         }
-        return nil
+        
+//        print("Scores from model")
+//        print(completeScoreSet)
+        return completeScoreSet
+    }
+    
+    func SaveFromModelToJSON(){
+        
+        
+        var completeScoreSet: [Int] = [0,0,0,0,0,0,0,0]
+        
+        for (key, value) in sessionViewModel.scores {
+            let percentage: Int = Int(Float(value) / Float(sessionViewModel.categoryCount[key]!) * 100)
+            if key == "Reflex"{
+                completeScoreSet[0] = percentage
+            } else if key == "Stationary"{
+                completeScoreSet[1] = percentage
+            } else if key == "Locomotion"{
+                completeScoreSet[2] = percentage
+            } else if key == "Movement"{
+                completeScoreSet[3] = percentage
+            } else if key == "Grasping"{
+                completeScoreSet[4] = percentage
+            } else if key == "Motor Skills"{ //Currently motor skills and Visual Motor integration are combined
+                completeScoreSet[5] = percentage
+            } else if key == "Visual Motor Integration"{
+                completeScoreSet[6] = percentage
+            } else if key == "Object manipulation"{
+                completeScoreSet[7] = percentage
+            } else {
+                print("Unknown category from model -> configReportView")
+            }
+        }
+        let documentsURL = try! FileManager.default.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: false)
+        
+        // Append the file name "session.json" to the documents directory URL
+        let fileURL = documentsURL.appendingPathComponent("session.json")
+        do {
+            // Load JSON data from the file
+            let jsonData = try Data(contentsOf: fileURL)
+            
+            // Decode JSON data into a dictionary
+            var jsonObject = try JSONSerialization.jsonObject(with: jsonData, options: []) as! [String: Any]
+            
+
+            // Update the "scores" entry in the JSON object
+            jsonObject["scores"] = completeScoreSet
+            
+            // Encode the updated JSON object back to data
+            let updatedJsonData = try JSONSerialization.data(withJSONObject: jsonObject, options: .prettyPrinted)
+            
+            // Write the updated JSON data back to the file
+            try updatedJsonData.write(to: fileURL)            
+        } catch {
+            print("Error: \(error)")
+        }
+        
+
+
+
     }
     
     //Using the JSON method to get previous scores
@@ -333,6 +426,8 @@ struct ConfigureReportView: View {
                 if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
                     // Extract "Scores" array from JSOn
                     if let scores = json["scores"] as? [Int] {
+//                        print("Get previous scores from JSON")
+//                        print("\(scores)")
                         return scores
                     }
                 }
@@ -419,10 +514,25 @@ struct ConfigureReportView: View {
 //            //Unconfigured Data Selection
 //        }
         //JSON
+        
+        var scoresJSON: [Int] = getScoresFromModel()
+
+        
+        var modelCurrentSession: [ChartAndGraphModel] = [
+            .init(category: "Reflexes", categoryPercentage: scoresJSON[0], color: .blue ),
+            .init(category: "Stationary", categoryPercentage: scoresJSON[1], color: .green ),
+            .init(category: "Locomotion", categoryPercentage: scoresJSON[2], color: .orange ),
+            .init(category: "Movement", categoryPercentage: scoresJSON[3], color: .purple),
+            .init(category: "Grasping", categoryPercentage: scoresJSON[4], color: .red),
+            .init(category: "Motor Skills", categoryPercentage: scoresJSON[5],color: .teal),
+            .init(category: "Visual Motor Integration", categoryPercentage: scoresJSON[6],color: .teal),
+            .init(category: "Object Manipulation", categoryPercentage: scoresJSON[7], color: .yellow)
+        ]
+        
         if toggleSession == 0{
             self.chartData = lastSession
         } else if toggleSession == 1 {
-            self.chartData = currentSession
+            self.chartData = modelCurrentSession
         } else {
             //Unconfigured Data Selection
         }
@@ -591,7 +701,8 @@ struct ConfigureReportView: View {
             .init(category: "Movement", categoryPercentage: Int(scores[3] ?? 0), color: .purple),
             .init(category: "Grasping", categoryPercentage: Int(scores[4] ?? 0), color: .red),
             .init(category: "Visual Motor Integration", categoryPercentage: Int(scores[5] ?? 0),color: .teal),
-            .init(category: "Object Manipulation", categoryPercentage: Int(scores[0] ?? 0), color: .yellow)
+            .init(category: "Visual Motor Integration", categoryPercentage: Int(scores[6] ?? 0),color: .forestGreen),
+            .init(category: "Object Manipulation", categoryPercentage: Int(scores[7] ?? 0), color: .yellow)
         ]
         
                 
@@ -613,6 +724,8 @@ struct ConfigureReportView: View {
     @State private var isShowingPopup = false
     @State private var isMagnified = true
     @State private var isMagnifiedPopup = false
+    @State private var magnifiedPopupCount: Int = 0
+    @State private var magnifiedPopupCountScat: Int = 0
 
     @State private var lowestScore: Int = 0 //These are rounded values
     @State private var highestScore: Int = 0
@@ -813,7 +926,8 @@ struct ConfigureReportView: View {
                                 .init(category: "Locomotion", categoryPercentage: Int(scores[2] ?? 0), color: .orange ),
                                 .init(category: "Movement", categoryPercentage: Int(scores[3] ?? 0), color: .purple),
                                 .init(category: "Grasping", categoryPercentage: Int(scores[4] ?? 0), color: .red),
-                                .init(category: "Visual Motor Integration", categoryPercentage: Int(scores[5] ?? 0),color: .teal),
+                                .init(category: "Motor Skills", categoryPercentage: Int(scores[5] ?? 0),color: .forestGreen),
+                                .init(category: "Visual Motor Integration", categoryPercentage: Int(scores[6] ?? 0),color: .teal),
                                 .init(category: "Object Manipulation", categoryPercentage: Int(scores[0] ?? 0), color: .yellow)
                             ]
                             
@@ -1258,7 +1372,11 @@ extension ConfigureReportView {
                     .onChange(of: [barOutliersLowPercentage, barOutliersHighPercentage]){ newval in
                         updateCharts()
                     }
-
+                    .onAppear(){
+                        SaveFromModelToJSON()
+                        getScoresFromModel()
+                    }
+        
 
             }
             /*
@@ -1791,7 +1909,7 @@ extension ConfigureReportView{
             ZStack {
                 RoundedRectangle(cornerRadius: 24)
                     .fill(Color(red: 0.9, green: 0.9, blue: 0.9))
-                    .frame(width: UIScreen.main.bounds.width - 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2 + 285 + 75)
+                    .frame(width: UIScreen.main.bounds.width - 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2 + 285 + 175)
                 
                 VStack {
                     RoundedRectangle(cornerRadius: 24)
@@ -1942,103 +2060,17 @@ extension ConfigureReportView{
 
                         
                         controller(compare: compare, POLin: POLin, POLcomp: POLComp, POLin1: POLin1, magnify: isMagnified)
-                            .frame(width: UIScreen.main.bounds.width - 50 - 160, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                            .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
 
                         
                         HStack{
+                            //Right Margin
                             Rectangle()
                                 .fill(.clear)
-                                .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                                .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
                                 
                             VStack{
-//                                if (lowestScore <= 25 && isMagnified)
-//                                {
-//                                    Spacer()
-//                                        .frame(height:14)
-//                                    Text("100")
-//                                        .frame(height:15)
-//                                    Spacer()
-//                                        .frame(height:86)
-//                                    Text("75")
-//                                    Spacer()
-//                                        .frame(height:83)
-//                                    Text("50")
-//                                    Spacer()
-//                                        .frame(height:83)
-//                                    Text("25")
-//                                    Spacer()
-//                                        .frame(height:83)
-//                                    Text("0")
-//                                    Spacer()
-//                                    Spacer()
-//                                }
-//                                else if (lowestScore > 25 && lowestScore <= 50 && isMagnified)
-//                                {
-//                                    Spacer()
-//                                        .frame(height:14)
-//                                    Text("100")
-//                                        .frame(height:15)
-//                                    Spacer()
-//                                        .frame(height:86)
-//                                    Text("81")
-//                                    Spacer()
-//                                        .frame(height:83)
-//                                    Text("62")
-//                                    Spacer()
-//                                        .frame(height:83)
-//                                    Text("43")
-//                                    Spacer()
-//                                        .frame(height:83)
-//                                    Text("25")
-//                                    Spacer()
-//                                    Spacer()
-//                                }
-//                                else if (lowestScore > 50 && lowestScore <= 75 && isMagnified)
-//                                {
-//                                    Spacer()  //                                    Spacer()
-//                                    Spacer()
-//                                }else if (lowestScore > 75 && isMagnified)
-//                                {
-//                                    Spacer()
-//                                        .frame(height:14)
-//                                    Text("100")
-//                                        .frame(height:15)
-//                                    Spacer()
-//                                        .frame(height:86)
-//                                    Text("93")
-//                                    Spacer()
-//                                        .frame(height:83)
-//                                    Text("87")
-//                                    Spacer()
-//                                        .frame(height:83)
-//                                    Text("81")
-//                                    Spacer()
-//                                        .frame(height:83)
-//                                    Text("75")
-//                                    Spacer()
-//                                    Spacer()
-//                                }
-//                                else {
-//                                    Spacer()  //                                        .frame(height:14)
-//                                    Text("100")
-//                                        .font(.custom("InriaSans-Regular", size: 48))
 
-//                                        .frame(height:15)
-//                                    Spacer()
-//                                        .frame(height:86)
-//                                    Text("75")
-//                                    Spacer()
-//                                        .frame(height:83)
-//                                    Text("50")
-//                                    Spacer()
-//                                        .frame(height:83)
-//                                    Text("25")
-//                                    Spacer()
-//                                        .frame(height:83)
-//                                    Text("0")
-//                                    Spacer()
-//                                    Spacer()
-//                                }
                                 ZStack{
                                     Rectangle()
                                         .fill(Color.clear)
@@ -2130,7 +2162,6 @@ extension ConfigureReportView{
                                                     VStack{
                                                         if(isMagnified){
                                                             Text("\(Int(Float(highestScore - lowestScore) * 0.25) + lowestScore)")
-
                                                                 .font(.custom("InriaSans-Regular", size: 24))
                                                                 .frame(height:15)
                                                         }
@@ -2172,6 +2203,7 @@ extension ConfigureReportView{
 
                         }
                     }
+
                     
                     /*
                      Legend
@@ -2185,7 +2217,9 @@ extension ConfigureReportView{
 
                         
                         VStack{
-                            
+                            RoundedRectangle(cornerRadius: 24)
+                                .fill(Color.clear)
+                                .frame(width: 600, height: 20)
                             HStack {
                                 if (POLComp == false) {
                                     Circle()
@@ -2224,20 +2258,24 @@ extension ConfigureReportView{
                                     Text("Grasping \(getScoresFromJSON()![4])")
                                         .frame(width: 80, height: 80)
                                         .font(.custom("InriaSans-Regular", size: 12))
-
-
                                     Circle()
                                         .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
                                         .frame(width: 20, height: 20)
-                                    Text("Visual Motor Integration \(getScoresFromJSON()![5])")
+                                    Text("Motor Skills \(getScoresFromJSON()![5])")
                                         .frame(width: 80, height: 80)
                                         .font(.custom("InriaSans-Regular", size: 12))
-
 
                                     Circle()
                                         .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
                                         .frame(width: 20, height: 20)
-                                    Text("Object Manipulation \(getScoresFromJSON()![6])")
+                                    Text("Visual Motor Integration \(getScoresFromJSON()![6])")
+                                        .frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+                        
+                                    Circle()
+                                        .fill(Color(red: 226 / 255.0, green: 86 / 255.0, blue: 126/255.0))
+                                        .frame(width: 20, height: 20)
+                                    Text("Object Manipulation \(getScoresFromJSON()![7])")
                                         .frame(width: 80, height: 80)
                                         .font(.custom("InriaSans-Regular", size: 12))
 
@@ -2359,12 +2397,39 @@ extension ConfigureReportView{
                                     }
                                 }
                             }
+                            
+                            HStack{
+                                Text("Current Session: ")
+                                    .font(.custom("InriaSans-Regular", size: 10))
+                                Rectangle()
+                                    .fill(Color(red: 254 / 255, green: 203 / 255, blue: 47 / 255))
+                                    .frame(width: 25, height: 25)
+                                
+                                Spacer()
+                            }
+                            //.frame(width: chartWidthMinusMargin)
+                            HStack{
+                                Text("Previous Session: ")
+                                    .font(.custom("InriaSans-Regular", size: 10))
+                                VStack{
+                                    Rectangle()
+                                        .fill(.clear)
+                                        .frame(width: 10, height: 10)
+                                    iconControllerRepresentable()
+                                        .frame(width: 50, height: 50)
+                                }
+                                
+                                
+                                Spacer()
+                            }
+                            //.frame(width: chartWidthMinusMargin)
+                            Spacer()
                         }
 
 
                     }
                     //legend
-                    .frame(width: UIScreen.main.bounds.width - 50 - 160, height: 100) //legend
+                    .frame(width: UIScreen.main.bounds.width - 50 - 160, height: 200) //legend
                     
                     /*
                      Sliders
@@ -2374,20 +2439,20 @@ extension ConfigureReportView{
                         Rectangle()
                             .fill(Color.clear)
                         VStack{
-                            Rectangle()
-                                .fill(Color.clear)
-                                .frame(height: 75)
+//                            Rectangle()
+//                                .fill(Color.clear)
+//                                .frame(height: 75)
+
                             HStack{
-                                Text("Remove outliers:")
-                                    .font(.custom("InriaSans-Regular", size: 10))
-                                Spacer()
-                                Spacer()
-                            }
-                            HStack{
+                                Text("Remove outliers: ")
+                                    .frame(width: 100)
+                                    .padding()
+
                                 RangeSliderPercentage(lowerOutliers: $barOutliersLowPercentage, upperOutliers: $barOutliersHighPercentage, flippedUpperOutliers: $barOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
                                 if(sessionViewModel.strengthIsChecked){
                                     HStack{
                                         Text("Compare")
+                                            .frame(width: 100)
                                         Toggle("", isOn: $POLComp)
                                             .frame(width: 50)
                                     }
@@ -2401,8 +2466,12 @@ extension ConfigureReportView{
                                     Button(action: {
                                         if(isMagnified == true){
                                             isMagnifiedPopup = true
+                                        }else {
+                                            isMagnifiedPopup = false
+
                                         }
-                                        
+                                        magnifiedPopupCount = magnifiedPopupCount + 1
+
                                         isMagnified.toggle()
                                         
                                     }, label: {
@@ -2415,7 +2484,6 @@ extension ConfigureReportView{
                                 
                                 
                             }
-                            Spacer()
                         }
                     }
                     .onChange(of: sessionViewModel.strengthIsChecked){ newVal in
@@ -2447,7 +2515,7 @@ extension ConfigureReportView{
                     {
                         self.isShowingPopup = POLComp
                     }                    
-                    .frame(width: UIScreen.main.bounds.width - 50 - 160, height: 100)  //sliders
+                    .frame(width: chartWidth, height: 100)  //sliders
                     
 
                 }
@@ -2496,7 +2564,7 @@ extension ConfigureReportView{
  
                         
                     }
-                if( isMagnifiedPopup) {
+                if( isMagnifiedPopup && magnifiedPopupCount < 2) {
                     ZStack{
                         RoundedRectangle(cornerRadius: 12)
                         //.fill(Color.white)
@@ -2810,31 +2878,141 @@ extension ConfigureReportView{
 //                .frame(width: chartWidthMinusMargin)
 
                 ZStack{
-                    scatController(compare: compare, POLin: POLinScat, POLcomp: POLCompScat, POLin1: POLin1Scat, median: medianValBar, mean: meanValBar)
-                        .frame(width: UIScreen.main.bounds.width - 50 - 160, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                    scatController(compare: compare, POLin: POLinScat, POLcomp: POLCompScat, POLin1: POLin1Scat, median: medianValBar, mean: meanValBar, std: Int(deviationValScat.standardDeviation), vari: Int(deviationValScat.variance), magnify: isMagnified)
+                        .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
                     HStack{
-                        Spacer()
-                        Spacer()
-                        VStack{
-                            Spacer()
-                                .frame(height:14)
-                            Text("100")
-                                .frame(height:15)
-                            Spacer()
-                                .frame(height:86)
-                            Text("75")
-                            Spacer()
-                                .frame(height:83)
-                            Text("50")
-                            Spacer()
-                                .frame(height:83)
-                            Text("25")
-                            Spacer()
-                                .frame(height:83)
-                            Text("0")
-                            Spacer()
-                            Spacer()
+                        Rectangle()
+                            .fill(.clear)
+                            .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
                             
+                        VStack{
+
+                            ZStack{
+                                Rectangle()
+                                    .fill(Color.clear)
+                                    .frame(width: 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+
+                                VStack(spacing: 0){
+                                    ZStack{
+                                        VStack(spacing: 0){
+                                            ZStack{
+                                                Rectangle()
+                                                    .fill(Color.clear)
+                                                    .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                                VStack{
+                                                    if(isMagnified){
+                                                        Text("\(highestScore)")
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
+                                                    }
+                                                    else {
+                                                        Text("100")
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
+                                                    }
+
+                                                    Spacer()
+                                                    Spacer()
+                                                }
+                                            }
+                                        }
+                                        .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                    }
+                                    ZStack{
+                                        VStack(spacing: 0){
+                                            ZStack{
+                                                Rectangle()
+                                                    .fill(Color.clear)
+                                                    .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                                VStack{
+                                                    if(isMagnified){
+                                                        Text("\(Int(Float(highestScore - lowestScore) * 0.75) + lowestScore)")
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
+                                                    }
+                                                    else {
+                                                        Text("75")
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
+                                                    }
+
+                                                    Spacer()
+                                                    Spacer()
+                                                }
+                                            }
+                                        }
+                                        .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                    }
+                                    ZStack{
+                                        VStack(spacing: 0){
+                                            ZStack{
+                                                Rectangle()
+                                                    .fill(Color.clear)
+                                                    .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                                VStack{
+                                                    if(isMagnified){
+                                                        Text("\(Int(Float(highestScore - lowestScore) * 0.50) + lowestScore)")
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
+                                                    }
+                                                    else {
+                                                        Text("50")
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
+                                                    }
+
+                                                    Spacer()
+                                                    Spacer()
+                                                }
+                                            }
+                                        }
+                                        .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                    }
+                                    
+                                    ZStack{
+                                        VStack(spacing: 0){
+                                            ZStack{
+                                                Rectangle()
+                                                    .fill(Color.clear)
+                                                    .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                                VStack{
+                                                    if(isMagnified){
+                                                        Text("\(Int(Float(highestScore - lowestScore) * 0.25) + lowestScore)")
+
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
+                                                    }
+                                                    else {
+                                                        Text("25")
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
+                                                    }
+  
+                                                    Spacer()
+                                                    Spacer()
+                                                    if(isMagnified){
+                                                        Text("\(lowestScore)")
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
+                                                    }
+                                                    else {
+                                                        Text("0")
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
+                                                    }
+        
+                                                }
+                                                
+                                            }
+                                        }
+                                        .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                    }
+                                }
+                                    .frame(width: 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+
+                                
+                            }
+
                         }
                         Spacer()
                             .frame(width: 50)
@@ -2842,6 +3020,7 @@ extension ConfigureReportView{
 
                     }
                 }
+                
                 
                 /*
                  Legend
@@ -2861,42 +3040,58 @@ extension ConfigureReportView{
                                     .frame(width: 20, height: 20)
                                 Text("Reflexes \(getScoresFromJSON()![0])")
                                     .frame(width: 80, height: 80)
+                                    .font(.custom("InriaSans-Regular", size: 12))
 
                                 Circle()
                                     .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
                                     .frame(width: 20, height: 20)
                                 Text("Stationary \(getScoresFromJSON()![1])")
                                     .frame(width: 80, height: 80)
+                                    .font(.custom("InriaSans-Regular", size: 12))
+
 
                                 Circle()
                                     .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
                                     .frame(width: 20, height: 20)
                                 Text("Locomotion \(getScoresFromJSON()![2])")
                                     .frame(width: 80, height: 80)
+                                    .font(.custom("InriaSans-Regular", size: 12))
+
 
                                 Circle()
                                     .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
                                     .frame(width: 20, height: 20)
                                 Text("Movement \(getScoresFromJSON()![3])")
                                     .frame(width: 80, height: 80)
+                                    .font(.custom("InriaSans-Regular", size: 12))
 
                                 Circle()
                                     .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
                                     .frame(width: 20, height: 20)
                                 Text("Grasping \(getScoresFromJSON()![4])")
                                     .frame(width: 80, height: 80)
-
+                                    .font(.custom("InriaSans-Regular", size: 12))
                                 Circle()
                                     .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
                                     .frame(width: 20, height: 20)
-                                Text("Visual Motor Integration \(getScoresFromJSON()![5])")
+                                Text("Motor Skills \(getScoresFromJSON()![5])")
                                     .frame(width: 80, height: 80)
+                                    .font(.custom("InriaSans-Regular", size: 12))
 
                                 Circle()
                                     .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
                                     .frame(width: 20, height: 20)
-                                Text("Object Manipulation \(getScoresFromJSON()![6])")
+                                Text("Visual Motor Integration \(getScoresFromJSON()![6])")
                                     .frame(width: 80, height: 80)
+                                    .font(.custom("InriaSans-Regular", size: 12))
+                    
+                                Circle()
+                                    .fill(Color(red: 226 / 255.0, green: 86 / 255.0, blue: 126/255.0))
+                                    .frame(width: 20, height: 20)
+                                Text("Object Manipulation \(getScoresFromJSON()![7])")
+                                    .frame(width: 80, height: 80)
+                                    .font(.custom("InriaSans-Regular", size: 12))
+
 
                                 Spacer()
                             
@@ -2906,30 +3101,35 @@ extension ConfigureReportView{
                                     .frame(width: 20, height: 20)
                                 Text("Reflexes \(getPreviousScoresFromJSON()![0])")
                                     .frame(width: 80, height: 80)
+                                    .font(.custom("InriaSans-Regular", size: 12))
 
                                 Circle()
                                     .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
                                     .frame(width: 20, height: 20)
                                 Text("Stationary \(getPreviousScoresFromJSON()![1])")
                                     .frame(width: 80, height: 80)
+                                    .font(.custom("InriaSans-Regular", size: 12))
 
                                 Circle()
                                     .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
                                     .frame(width: 20, height: 20)
                                 Text("Locomotion \(getPreviousScoresFromJSON()![2])")
                                     .frame(width: 80, height: 80)
+                                    .font(.custom("InriaSans-Regular", size: 12))
 
                                 Circle()
                                     .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
                                     .frame(width: 20, height: 20)
                                 Text("Movement \(getPreviousScoresFromJSON()![3])")
                                     .frame(width: 80, height: 80)
+                                    .font(.custom("InriaSans-Regular", size: 12))
 
                                 Circle()
                                     .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
                                     .frame(width: 20, height: 20)
                                 Text("Grasping \(getPreviousScoresFromJSON()![4])")
                                     .frame(width: 80, height: 80)
+                                    .font(.custom("InriaSans-Regular", size: 12))
 
                                 Circle()
                                     .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
@@ -2942,11 +3142,15 @@ extension ConfigureReportView{
                                     .frame(width: 20, height: 20)
                                 Text("Object Manipulation \(getPreviousScoresFromJSON()![6])")
                                     .frame(width: 80, height: 80)
+                                    .font(.custom("InriaSans-Regular", size: 12))
 
                                 Spacer()
                             }
                             
-                            }
+                            
+                            }                        
+                        .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75)
+
                             
                         
                         if(sessionViewModel.medianIsChecked){
@@ -2958,6 +3162,8 @@ extension ConfigureReportView{
                                     .foregroundStyle(Color(red: 253 / 255, green: 149 / 255, blue: 38 / 255))
                                 Spacer()
                             }
+                            .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75)
+
                         }
                         
                         if(sessionViewModel.averageMeanIsChecked){
@@ -2969,18 +3175,23 @@ extension ConfigureReportView{
                                     .foregroundStyle(Color(red: 56 / 255, green: 175 / 255, blue: 197 / 255))
                                 Spacer()
                             }
+                            .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75)
+
                         }
                         
                         if(sessionViewModel.stdDeviationIsChecked){
                             HStack {
                                 Text("Standard Deviation: \(Int(deviationValBar.standardDeviation))%")
                                     .font(.custom("InriaSans-Regular", size: 10))
-                                DottedLine(lineLength: 8, lineSpacing: 7)
-                                    .frame(width: 100, height: 1)
-                                    .foregroundStyle(.gray)
+                               
+                                Rectangle()
+                                    .frame(width: 5, height: 40)
+                                    .foregroundStyle(Color(red: 200 / 255, green: 200 / 255, blue: 200 / 255))
 
                                 Spacer()
                             }
+                            .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75)
+
                             
                             HStack{
                                 if(deviationValBar.variance < 50) {
@@ -3001,6 +3212,8 @@ extension ConfigureReportView{
                                     Spacer()
                                 }
                             }
+                            .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75)
+
                             
                            
                         }
@@ -3012,67 +3225,127 @@ extension ConfigureReportView{
                                 .frame(width: 20, height: 20)
                             
                             Spacer()
-                            Spacer()
                         }
-                        .frame(width: chartWidthMinusMargin)
+                        .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75)
+
                         HStack{
                             Text("Previous Session: ")
                                 .font(.custom("InriaSans-Regular", size: 10))
                             Triangle()
-                                .fill(Color(red: 174 / 255, green: 88 / 255, blue: 218 / 255))
+                                .fill(Color(red: 254 / 255, green: 203 / 255, blue: 47 / 255))
                                 .frame(width: 25, height: 25)
                             
                             Spacer()
-                            Spacer()
-                        }
-                        .frame(width: chartWidthMinusMargin)
-                        Spacer()
+                        }                        
+                        .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75)
+
                         
-                        
-                    }
-                }
-                .frame(width: UIScreen.main.bounds.width - 50 - 160, height: 200) //legend
-                
-                /*
-                 Sliders
-                 */
-                
-                ZStack {
-                    VStack{
-
-
                         HStack{
-                            Text("Remove outliers:")
-                                .font(.custom("InriaSans-Regular", size: 10))
-                            Spacer()
-                            Spacer()
-                        }
-                        .frame(width: chartWidthMinusMargin)
+                            //Left margin
+//                            Rectangle()
+//                                .frame(width: 100)
+//                                .foregroundStyle(.clear)
+                            Text("Remove outliers: ")
+                                .frame(width: 100)
+                                //.padding(50)
 
-                        HStack{
                             RangeSliderPercentage(lowerOutliers: $scatterOutliersLowPercentage, upperOutliers: $scatterOutliersHighPercentage, flippedUpperOutliers: $scatterOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
                                 .frame(width: chartWidthMinusMargin)
                             if(sessionViewModel.strengthIsChecked){
                                 HStack{
                                     Text("Compare")
+                                        .frame(width: 100)
                                     Toggle("", isOn: $POLCompScat)
                                         .frame(width: 50)
                                 }
 
                             }
+                            ZStack{
+                                RoundedRectangle(cornerSize: CGSize(width: 15, height: 15))
+                                    .foregroundStyle(.white)
+                                    .frame(width: 50, height: 50)
+                                
+                                Button(action: {
+                                    if(isMagnified == true){
+                                        isMagnifiedPopup = true
+                                    }else {
+                                        isMagnifiedPopup = false
+
+                                    }
+                                    magnifiedPopupCountScat = magnifiedPopupCountScat + 1
+
+                                    isMagnified.toggle()
+                                    
+                                }, label: {
+                                    Image(systemName: "magnifyingglass")
+                                        .font(.system(size: 35))
+                                        .foregroundStyle(.orange)
+                                        .padding()
+                                })
+                            }
+                            
+                            //Right margin
+//                            Rectangle()
+//                                .frame(width: 100)
+//                                .foregroundStyle(.clear)
                         }
+                        .frame(width: UIScreen.main.bounds.width - 50 - 160)
 
-
+                        Spacer()
+                        
                         
                     }
                 }
-                .frame(width: chartWidth)
-
                 
+
+
+               
             }
             .padding()
             .cornerRadius(30)
-                
+            if( isMagnifiedPopup && magnifiedPopupCountScat < 2) {
+                ZStack{
+                    RoundedRectangle(cornerRadius: 12)
+                    //.fill(Color.white)
+                        .foregroundStyle(.white)
+                        .opacity(1.0)
+                    
+                    
+                    HStack{
+                        Spacer()
+                        Rectangle()
+                            .frame(width: 35)
+                            .foregroundStyle(.clear)
+                        Text("""
+                             The magnify button adjusts the scale of the graph to the lowest score (\(lowestScoreExact)) & highest score (\(highestScoreExact)).
+                             
+                             
+                             """
+                        )
+                        .font(.custom("InriaSans-Regular",  size: 40))
+                        Spacer()
+                        Spacer()
+                        VStack{
+                            Button(action: {
+                                isMagnifiedPopup = false
+                            }, label: {
+                                Image(systemName: "xmark.circle.fill")
+                                    .font(.system(size: 50))
+                                    .foregroundStyle(.orange)
+                                    .padding()
+                            })
+                            Spacer()
+                            Spacer()
+                        }
+                        
+                        
+                    }
+                    
+                }
+                .transition(.scale)
+                .animation(.easeInOut)
+                .frame(width: UIScreen.main.bounds.width - 50 - 160, height:  (UIScreen.main.bounds.width - 50 - 160 + 75) / 2.0)
+            }
         }
     }
 }
