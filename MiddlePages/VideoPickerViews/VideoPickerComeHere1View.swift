@@ -19,20 +19,22 @@ struct VideoPickerComeHere1View: View {
     
     @EnvironmentObject var sessionViewModel: SessionViewModel
     
+    @Environment(\.managedObjectContext) var moc
+    
     var body: some View {
         VStack {
             PhotosPicker("Select Video", selection: $selectedItem, matching: .videos)
-
+            
             switch loadState {
             case .unknown:
                 if let url = sessionViewModel.profile.parentGuardian1RecordingComeHere {
-                    
                     HStack {
                         VideoPlayer(player: AVPlayer(url: url))
                             .scaledToFit()
                             .frame(width: 100, height: 100)
                         
                         Button(role: .destructive) {
+                            selectedItem = nil
                             sessionViewModel.profile.parentGuardian1RecordingComeHere = nil
                             loadState = .failed
                         } label: {
@@ -52,6 +54,7 @@ struct VideoPickerComeHere1View: View {
                         .frame(width: 100, height: 100)
                     
                     Button(role: .destructive) {
+                        selectedItem = nil
                         sessionViewModel.profile.parentGuardian1RecordingComeHere = nil
                         loadState = .failed
                     } label: {
@@ -73,7 +76,9 @@ struct VideoPickerComeHere1View: View {
                        sessionViewModel.profile.parentGuardian1RecordingComeHere = movie.url
                        
                        // Add movie to store on core data
-                       
+                       let childProfile = Child_Profile(context: moc)
+                       childProfile.parent1ComeHereUrl = movie.url
+                       try? moc.save()
                    } else {
                        loadState = .failed
                    }

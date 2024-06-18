@@ -336,6 +336,8 @@ struct ChartAndGraphModel: Identifiable {
     let category: String
     let categoryPercentage: Int
     let color: Color
+    var angle = 0.0
+    var previousCategoryPercentage = 0
     
 }
 

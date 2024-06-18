@@ -11,8 +11,6 @@ import SwiftUI
 struct ProfileView: View {
     let bundleName: String
     @EnvironmentObject var sessionViewModel: SessionViewModel
-
-//    @StateObject var photoPicker = PhotoPickerViewModel()
         
     @State private var ageFormat = false
     @State private var birthdayFormat = false
@@ -30,6 +28,13 @@ struct ProfileView: View {
     
     @State private var programButton = false
     @State private var programTypeButton = false
+    
+    @FocusState private var focusedField: VideoField?
+    
+    enum VideoField: Hashable {
+        case parent1
+        case parent2
+    }
     
     let alertText = "Note: \nSome questions require a book, a pencil, and a table. \nPlease tell the child they will sometimes be shown the pictures and other times will not. \nWhen done press 'OK' to start screening."
     
@@ -692,6 +697,7 @@ extension ProfileView{
 }
 
 extension ProfileView {
+    
     var parentInfo1: some View {
         Section(header: Text("Parent/Guardian 1 Information")) {
             Group {
@@ -699,6 +705,7 @@ extension ProfileView {
                     Text("Parent/Guardian 1 First Name")
                     TextField("First Name", text: $sessionViewModel.profile.parentGuardian1FirstName)
                         .multilineTextAlignment(TextAlignment.trailing)
+                        .focused($focusedField, equals: .parent1)
                 }
                 
                 HStack {
@@ -739,6 +746,9 @@ extension ProfileView {
                             .environmentObject(sessionViewModel)
                             .buttonStyle(.plain)
                             .foregroundColor(.accentColor)
+                            .onAppear() {
+                                focusedField = .parent1
+                            }
                     }
                     
                     HStack {
@@ -750,6 +760,9 @@ extension ProfileView {
                             .environmentObject(sessionViewModel)
                             .buttonStyle(.plain)
                             .foregroundColor(.accentColor)
+                            .onAppear() {
+                                focusedField = .parent1
+                            }
                     }
                     
                     HStack {
@@ -761,6 +774,9 @@ extension ProfileView {
                             .environmentObject(sessionViewModel)
                             .buttonStyle(.plain)
                             .foregroundColor(.accentColor)
+                            .onAppear() {
+                                focusedField = .parent1
+                            }
                     }
                     
                     HStack {
@@ -772,6 +788,9 @@ extension ProfileView {
                             .environmentObject(sessionViewModel)
                             .buttonStyle(.plain)
                             .foregroundColor(.accentColor)
+                            .onAppear() {
+                                focusedField = .parent1
+                            }
                     }
                 }
             }
@@ -787,6 +806,7 @@ extension ProfileView {
                     Text("Parent/Guardian 2 First Name")
                     TextField("First Name", text: $sessionViewModel.profile.parentGuardian2FirstName)
                         .multilineTextAlignment(TextAlignment.trailing)
+                        .focused($focusedField, equals: .parent2)
                 }
                 
                 HStack {
@@ -826,6 +846,9 @@ extension ProfileView {
                         .environmentObject(sessionViewModel)
                         .buttonStyle(.plain)
                         .foregroundColor(.accentColor)
+                        .onAppear() {
+                            focusedField = .parent2
+                        }
                 }
                 
                 HStack {
@@ -837,6 +860,9 @@ extension ProfileView {
                         .environmentObject(sessionViewModel)
                         .buttonStyle(.plain)
                         .foregroundColor(.accentColor)
+                        .onAppear() {
+                            focusedField = .parent2
+                        }
                 }
                 
                 HStack {
@@ -848,6 +874,9 @@ extension ProfileView {
                         .environmentObject(sessionViewModel)
                         .buttonStyle(.plain)
                         .foregroundColor(.accentColor)
+                        .onAppear() {
+                            focusedField = .parent2
+                        }
                 }
                 
                 HStack {
@@ -859,6 +888,9 @@ extension ProfileView {
                         .environmentObject(sessionViewModel)
                         .buttonStyle(.plain)
                         .foregroundColor(.accentColor)
+                        .onAppear() {
+                            focusedField = .parent2
+                        }
                 }
             }
         }
