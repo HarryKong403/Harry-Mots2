@@ -250,6 +250,18 @@ struct QuestionView: View {
                     sessionViewModel.incorrect[sessionViewModel.questionIndex] = 1
                     sessionViewModel.skip[sessionViewModel.questionIndex] = 0
                     
+
+                    //Create the category if it does not exist in the array
+                    if let currentCategory = sessionViewModel.scores[sessionViewModel.activeQuestion.category] {
+
+                        
+                        sessionViewModel.categoryCount[sessionViewModel.activeQuestion.category]! += 1
+                        
+                    } else {
+                        sessionViewModel.scores[sessionViewModel.activeQuestion.category] = 0
+                        sessionViewModel.categoryCount[sessionViewModel.activeQuestion.category] = 1
+                    }
+                    
                     self.sessionViewModel.nextQuestion()
                 } label: {
                     Text("0")
@@ -379,6 +391,19 @@ struct QuestionView: View {
                     sessionViewModel.skip[sessionViewModel.questionIndex] = 0
                     
                     self.sessionViewModel.nextQuestion()
+                    
+                    print("Category: \(sessionViewModel.activeQuestion.category) +1")
+                    //Create the category if it does not exist in the array, add 1 to the score
+                    if let currentCategory = sessionViewModel.scores[sessionViewModel.activeQuestion.category] {
+                        sessionViewModel.scores[sessionViewModel.activeQuestion.category]! += 1
+                        
+                        sessionViewModel.categoryCount[sessionViewModel.activeQuestion.category]! += 1
+                        
+                    } else {
+                        sessionViewModel.scores[sessionViewModel.activeQuestion.category] = 1
+                        sessionViewModel.categoryCount[sessionViewModel.activeQuestion.category] = 1
+                    }
+                    
                 } label: {
                     Text("+1")
                         .font(.inriaBoldSubtitle)
@@ -539,6 +564,38 @@ struct QuestionView: View {
 
                         Spacer()
                         
+                        
+                        //Skip counts as incorrect
+                        if let currentCategory = sessionViewModel.scores[sessionViewModel.activeQuestion.category] {
+
+                            
+                            sessionViewModel.categoryCount[sessionViewModel.activeQuestion.category]! += 1
+                            
+                        } else {
+                            sessionViewModel.scores[sessionViewModel.activeQuestion.category] = 0
+                            sessionViewModel.categoryCount[sessionViewModel.activeQuestion.category] = 1
+                        }
+                        
+                        
+                        
+                        self.sessionViewModel.nextQuestion()
+                    } label: {
+                        Text("Skip")
+                            .foregroundColor(.black)
+                            .padding(.horizontal)
+                            .padding(.vertical, 7)
+                            .background(Color.gray.opacity(0.2))
+                            .cornerRadius(10)
+                            .font(.inria)
+                    }
+                    
+                    Button {
+                        // If no response was given then count it as a skipped question
+                        if sessionViewModel.correct[sessionViewModel.questionIndex] == nil && sessionViewModel.incorrect[sessionViewModel.questionIndex] == nil &&  sessionViewModel.skip[sessionViewModel.questionIndex] == nil {
+                            sessionViewModel.correct[sessionViewModel.questionIndex] = 0
+                            sessionViewModel.incorrect[sessionViewModel.questionIndex] = 0
+                            sessionViewModel.skip[sessionViewModel.questionIndex] = 1
+
                         Picker("Audio clips", selection: $selectedVideo) {
                             ForEach(VideoClip.entries, id: \.self) { video in
                                 Text(video.rawValue)
@@ -629,6 +686,13 @@ struct QuestionView: View {
             self.sessionViewModel.section = .main;
         }
     }
+    .navigationTitle("Screening")
+    .onAppear {
+        self.sessionViewModel.section = .main;
+        
+        
+    }
+}
 }
 
 #Preview {
