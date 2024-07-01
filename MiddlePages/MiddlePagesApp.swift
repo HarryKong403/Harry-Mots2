@@ -42,21 +42,22 @@ struct MiddlePagesApp: App {
     @StateObject var photoPickerViewModel: PhotoPickerViewModel = PhotoPickerViewModel()
     var body: some Scene {
         WindowGroup {
-                HomePage()
-                    .environmentObject(sessionViewModel)
-                    .environment(\.managedObjectContext, dataController.container.viewContext)
-                    .background(Color.gradientBackground.ignoresSafeArea())
-                    .environmentObject(configureOrderModel)
-                    .environmentObject(photoPickerViewModel).environmentObject(sessionViewModel)
-                    .onAppear {
-                        theme()
-                    }
-                    .fullScreenCover(isPresented: $shouldPresentOnboarding, onDismiss: nil) {
-                        OnboardingView()
-                            .onSkip {
-                                shouldPresentOnboarding = false
-                            }
-                    }
+//                HomePage()
+//                    .environmentObject(sessionViewModel)
+//                    .environment(\.managedObjectContext, dataController.container.viewContext)
+//                    .background(Color.gradientBackground.ignoresSafeArea())
+//                    .environmentObject(configureOrderModel)
+//                    .environmentObject(photoPickerViewModel).environmentObject(sessionViewModel)
+//                    .onAppear {
+//                        theme()
+//                    }
+//                    .fullScreenCover(isPresented: $shouldPresentOnboarding, onDismiss: nil) {
+//                        OnboardingView()
+//                            .onSkip {
+//                                shouldPresentOnboarding = false
+//                            }
+//                    }
+            PhysicalMappings()
                     
         }
     }

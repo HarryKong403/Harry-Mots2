@@ -81,6 +81,14 @@
 		B47243FD2957D4960074379F /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B47243FC2957D4960074379F /* LoginView.swift */; };
 		B47243FF2957D4AC0074379F /* SignUpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B47243FE2957D4AC0074379F /* SignUpView.swift */; };
 		B47244012957D54D0074379F /* TextFieldsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B47244002957D54D0074379F /* TextFieldsView.swift */; };
+		B71DC8782BE9968400F48467 /* ComparisonSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B71DC8772BE9968400F48467 /* ComparisonSettings.swift */; };
+		B768AE072C20E5CC00E8D702 /* EditMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = B768AE062C20E5CC00E8D702 /* EditMenu.swift */; };
+		B768AE092C20E61300E8D702 /* SensorMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = B768AE082C20E61300E8D702 /* SensorMenu.swift */; };
+		B768AE0B2C20E64900E8D702 /* EnabledSensors.swift in Sources */ = {isa = PBXBuildFile; fileRef = B768AE0A2C20E64800E8D702 /* EnabledSensors.swift */; };
+		B768AE0D2C20E67100E8D702 /* BatteryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B768AE0C2C20E67100E8D702 /* BatteryView.swift */; };
+		B77360152BC6307E00496D29 /* PhysicalMappings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B77360142BC6307E00496D29 /* PhysicalMappings.swift */; };
+		B79F6BC22BFACC3500EAFEFF /* CompareSimilar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B79F6BC12BFACC3500EAFEFF /* CompareSimilar.swift */; };
+		B7B72A4F2BD61E0800F74D1B /* DrawingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7B72A4E2BD61E0800F74D1B /* DrawingView.swift */; };
 		E06924902A5DD8D000E4C968 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E069248F2A5DD8D000E4C968 /* ProfileView.swift */; };
 		E06924922A5E023E00E4C968 /* FinalProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E06924912A5E023E00E4C968 /* FinalProfileView.swift */; };
 		E08F55F62A6C752D00F128B4 /* backgroundGradient.swift in Sources */ = {isa = PBXBuildFile; fileRef = E08F55F52A6C752D00F128B4 /* backgroundGradient.swift */; };
@@ -167,6 +175,14 @@
 		B47243FC2957D4960074379F /* LoginView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
 		B47243FE2957D4AC0074379F /* SignUpView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SignUpView.swift; sourceTree = "<group>"; };
 		B47244002957D54D0074379F /* TextFieldsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldsView.swift; sourceTree = "<group>"; };
+		B71DC8772BE9968400F48467 /* ComparisonSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComparisonSettings.swift; sourceTree = "<group>"; };
+		B768AE062C20E5CC00E8D702 /* EditMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditMenu.swift; sourceTree = "<group>"; };
+		B768AE082C20E61300E8D702 /* SensorMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensorMenu.swift; sourceTree = "<group>"; };
+		B768AE0A2C20E64800E8D702 /* EnabledSensors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnabledSensors.swift; sourceTree = "<group>"; };
+		B768AE0C2C20E67100E8D702 /* BatteryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryView.swift; sourceTree = "<group>"; };
+		B77360142BC6307E00496D29 /* PhysicalMappings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhysicalMappings.swift; sourceTree = "<group>"; };
+		B79F6BC12BFACC3500EAFEFF /* CompareSimilar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompareSimilar.swift; sourceTree = "<group>"; };
+		B7B72A4E2BD61E0800F74D1B /* DrawingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawingView.swift; sourceTree = "<group>"; };
 		E069248F2A5DD8D000E4C968 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		E06924912A5E023E00E4C968 /* FinalProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinalProfileView.swift; sourceTree = "<group>"; };
 		E08F55F52A6C752D00F128B4 /* backgroundGradient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = backgroundGradient.swift; sourceTree = "<group>"; };
@@ -230,6 +246,14 @@
 				61F0CA0D2A45E269007DF81F /* ReviewSummaryView.swift */,
 				B43D1B7C2932DACC0072E40E /* SubjectiveView.swift */,
 				B43EC6EF292B0E1800DFCF64 /* TestScoresView.swift */,
+				B71DC8772BE9968400F48467 /* ComparisonSettings.swift */,
+				B79F6BC12BFACC3500EAFEFF /* CompareSimilar.swift */,
+				B77360142BC6307E00496D29 /* PhysicalMappings.swift */,
+				B768AE0C2C20E67100E8D702 /* BatteryView.swift */,
+				B768AE0A2C20E64800E8D702 /* EnabledSensors.swift */,
+				B768AE062C20E5CC00E8D702 /* EditMenu.swift */,
+				B768AE082C20E61300E8D702 /* SensorMenu.swift */,
+				B7B72A4E2BD61E0800F74D1B /* DrawingView.swift */,
 			);
 			path = ScreeningViews;
 			sourceTree = "<group>";
@@ -547,12 +571,15 @@
 				E06924922A5E023E00E4C968 /* FinalProfileView.swift in Sources */,
 				61F0CA0E2A45E269007DF81F /* ReviewSummaryView.swift in Sources */,
 				9B27DEA42AA2AF52004E1E80 /* EthnicityListModel.swift in Sources */,
+				B79F6BC22BFACC3500EAFEFF /* CompareSimilar.swift in Sources */,
 				F1C097612B56053900364E7C /* barController.swift in Sources */,
 				B4294C0D292587ED00706D86 /* QuestionView.swift in Sources */,
+				B768AE0D2C20E67100E8D702 /* BatteryView.swift in Sources */,
 				B4294C172925D3EA00706D86 /* CompletionView.swift in Sources */,
 				98C59F6D2A699C0300DB34A5 /* OptOutButtonViewModel.swift in Sources */,
 				9BA445702BBCC5F300244583 /* VideoPickerStop2View.swift in Sources */,
 				3A7A88D02703FAAF0001161E /* MiddlePagesApp.swift in Sources */,
+				B77360152BC6307E00496D29 /* PhysicalMappings.swift in Sources */,
 				B47243F02957D28F0074379F /* ButtonsView.swift in Sources */,
 				984E18C42A9A964800EB1159 /* ConfigureOrderViewModel.swift in Sources */,
 				61F0CA062A43F221007DF81F /* AttentionEmotionView.swift in Sources */,
@@ -578,12 +605,16 @@
 				984E18C22A99404300EB1159 /* ConfigureOrderModel.swift in Sources */,
 				61F0CA072A43F221007DF81F /* ConfigureReportView.swift in Sources */,
 				9BA445682BBCBF0100244583 /* VideoPickerStop1View.swift in Sources */,
+				B768AE092C20E61300E8D702 /* SensorMenu.swift in Sources */,
 				B43EC6F0292B0E1800DFCF64 /* TestScoresView.swift in Sources */,
 				981CAF652A92E13A009474B5 /* PhotoPickerViewModel.swift in Sources */,
+				B71DC8782BE9968400F48467 /* ComparisonSettings.swift in Sources */,
 				10E6C1CF28C8405D00BD46FB /* OnboardingView.swift in Sources */,
 				B43EC6EE292B0DF200DFCF64 /* MetaView.swift in Sources */,
+				B768AE0B2C20E64900E8D702 /* EnabledSensors.swift in Sources */,
 				B40870EC2949885700A7A17D /* RecentsViewModel.swift in Sources */,
 				9BD87A8C2A6F388D00F8501A /* EditorScreen.swift in Sources */,
+				B7B72A4F2BD61E0800F74D1B /* DrawingView.swift in Sources */,
 				3ABD2D89274DD3E500410EF6 /* HomePage.swift in Sources */,
 				10E6C1D328C840AA00BD46FB /* AppConstants.swift in Sources */,
 				10E6C1CB28C8405D00BD46FB /* TutorialViewModel.swift in Sources */,
@@ -595,6 +626,7 @@
 				9BA4456A2BBCBF5A00244583 /* VideoPickerTryAgain1View.swift in Sources */,
 				B4294C132925CEA600706D86 /* SessionModel.swift in Sources */,
 				E08F55F62A6C752D00F128B4 /* backgroundGradient.swift in Sources */,
+				B768AE072C20E5CC00E8D702 /* EditMenu.swift in Sources */,
 				9B27DEA62AA2B13B004E1E80 /* LanguageListModel.swift in Sources */,
 				B47243FD2957D4960074379F /* LoginView.swift in Sources */,
 				9BA4456E2BBCC5B900244583 /* VideoPickerComeHere2View.swift in Sources */,
