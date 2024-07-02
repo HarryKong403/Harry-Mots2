@@ -22,7 +22,6 @@ struct WeakestCategoriesView: View {
 
     let chartData: [ChartAndGraphModel] = [
         .init(category: "Large Object Manipulation", categoryPercentage: 26, color: .green),
-        .init(category: "Motor Skills", categoryPercentage: 26, color: .forestGreen),
         .init(category: "Stationary", categoryPercentage: 66, color: .blue),
         .init(category: "Locomotion", categoryPercentage: 66, color: .blue),
         .init(category: "Movement", categoryPercentage: 66, color: .blue),

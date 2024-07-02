@@ -130,9 +130,7 @@ struct ConfigureReportView: View {
         .init(category: "Reflexes", categoryPercentage: 38, color: .blue ),
         .init(category: "Stationary", categoryPercentage: 58, color: .green ),
         .init(category: "Locomotion", categoryPercentage: 35, color: .orange ),
-        .init(category: "Movement", categoryPercentage: 55, color: .purple),
         .init(category: "Grasping", categoryPercentage: 35, color: .red),
-        .init(category: "Motor Skills", categoryPercentage: 28,color: .teal),
         .init(category: "Visual Motor Integration", categoryPercentage: 28,color: .teal),
         .init(category: "Object Manipulation", categoryPercentage: 91, color: .yellow)
     ]
@@ -235,7 +233,7 @@ struct ConfigureReportView: View {
         
         //Init the JSON with empty scores
 
-        var completeScoreSet: [Int] = [0,0,0,0,0,0,0,0]
+        var completeScoreSet: [Int] = [0,0,0,0,0,0,0]
         
         
        
@@ -246,9 +244,9 @@ struct ConfigureReportView: View {
             .init(category: "Locomotion", categoryPercentage: scoresJSON[2], color: .orange ),
             .init(category: "Movement", categoryPercentage: scoresJSON[3], color: .purple),
             .init(category: "Grasping", categoryPercentage: scoresJSON[4], color: .red),
-            .init(category: "Motor Skills", categoryPercentage: scoresJSON[5],color: .teal),
-            .init(category: "Visual Motor Integration", categoryPercentage: scoresJSON[6],color: .teal),
-            .init(category: "Object Manipulation", categoryPercentage: scoresJSON[7], color: .yellow)
+
+            .init(category: "Visual Motor Integration", categoryPercentage: scoresJSON[5],color: .teal),
+            .init(category: "Object Manipulation", categoryPercentage: scoresJSON[6], color: .yellow)
         ]
 
 
@@ -336,7 +334,7 @@ struct ConfigureReportView: View {
     func getScoresFromModel() -> [Int]{
         
         
-        var completeScoreSet: [Int] = [0,0,0,0,0,0,0,0]
+        var completeScoreSet: [Int] = [0,0,0,0,0,0,0]
         
         for (key, value) in sessionViewModel.scores {
             let percentage: Int = Int(Float(value) / Float(sessionViewModel.categoryCount[key]!) * 100)
@@ -350,12 +348,10 @@ struct ConfigureReportView: View {
                 completeScoreSet[3] = percentage
             } else if key == "Grasping"{
                 completeScoreSet[4] = percentage
-            } else if key == "Motor Skills"{ //Currently motor skills and Visual Motor integration are combined
-                completeScoreSet[5] = percentage
             } else if key == "Visual Motor Integration"{
-                completeScoreSet[6] = percentage
+                completeScoreSet[5] = percentage
             } else if key == "Object manipulation"{
-                completeScoreSet[7] = percentage
+                completeScoreSet[6] = percentage
             } else {
                 print("Unknown category from model -> configReportView \(key)")
             }
@@ -369,7 +365,7 @@ struct ConfigureReportView: View {
     func SaveFromModelToJSON(){
         
         
-        var completeScoreSet: [Int] = [0,0,0,0,0,0,0,0]
+        var completeScoreSet: [Int] = [0,0,0,0,0,0,0]
         
         for (key, value) in sessionViewModel.scores {
             let percentage: Int = Int(Float(value) / Float(sessionViewModel.categoryCount[key]!) * 100)
@@ -383,12 +379,10 @@ struct ConfigureReportView: View {
                 completeScoreSet[3] = percentage
             } else if key == "Grasping"{
                 completeScoreSet[4] = percentage
-            } else if key == "Motor Skills"{ //Currently motor skills and Visual Motor integration are combined
-                completeScoreSet[5] = percentage
             } else if key == "Visual Motor Integration"{
-                completeScoreSet[6] = percentage
+                completeScoreSet[5] = percentage
             } else if key == "Object manipulation"{
-                completeScoreSet[7] = percentage
+                completeScoreSet[6] = percentage
             } else {
                 print("Unknown category from model -> configReportView")
             }
@@ -529,9 +523,8 @@ struct ConfigureReportView: View {
             .init(category: "Locomotion", categoryPercentage: scoresJSON[2], color: .orange ),
             .init(category: "Movement", categoryPercentage: scoresJSON[3], color: .purple),
             .init(category: "Grasping", categoryPercentage: scoresJSON[4], color: .red),
-            .init(category: "Motor Skills", categoryPercentage: scoresJSON[5],color: .teal),
-            .init(category: "Visual Motor Integration", categoryPercentage: scoresJSON[6],color: .teal),
-            .init(category: "Object Manipulation", categoryPercentage: scoresJSON[7], color: .yellow)
+            .init(category: "Visual Motor Integration", categoryPercentage: scoresJSON[5],color: .teal),
+            .init(category: "Object Manipulation", categoryPercentage: scoresJSON[6], color: .yellow)
         ]
         
         if toggleSession == 0{
@@ -766,9 +759,8 @@ struct ConfigureReportView: View {
             .init(category: "Locomotion", categoryPercentage: Int(scores[2] ?? 0), color: .orange ),
             .init(category: "Movement", categoryPercentage: Int(scores[3] ?? 0), color: .purple),
             .init(category: "Grasping", categoryPercentage: Int(scores[4] ?? 0), color: .red),
-            .init(category: "Visual Motor Integration", categoryPercentage: Int(scores[5] ?? 0),color: .teal),
-            .init(category: "Visual Motor Integration", categoryPercentage: Int(scores[6] ?? 0),color: .forestGreen),
-            .init(category: "Object Manipulation", categoryPercentage: Int(scores[7] ?? 0), color: .yellow)
+            .init(category: "Visual Motor Integration", categoryPercentage: Int(scores[5] ?? 0),color: .forestGreen),
+            .init(category: "Object Manipulation", categoryPercentage: Int(scores[6] ?? 0), color: .yellow)
         ]
         
         
@@ -992,9 +984,9 @@ struct ConfigureReportView: View {
                                 .init(category: "Locomotion", categoryPercentage: Int(scores[2] ?? 0), color: .orange ),
                                 .init(category: "Movement", categoryPercentage: Int(scores[3] ?? 0), color: .purple),
                                 .init(category: "Grasping", categoryPercentage: Int(scores[4] ?? 0), color: .red),
-                                .init(category: "Motor Skills", categoryPercentage: Int(scores[5] ?? 0),color: .forestGreen),
-                                .init(category: "Visual Motor Integration", categoryPercentage: Int(scores[6] ?? 0),color: .teal),
-                                .init(category: "Object Manipulation", categoryPercentage: Int(scores[0] ?? 0), color: .yellow)
+
+                                .init(category: "Visual Motor Integration", categoryPercentage: Int(scores[5] ?? 0),color: .teal),
+                                .init(category: "Object Manipulation", categoryPercentage: Int(scores[6] ?? 0), color: .yellow)
                             ]
                             
                                     
@@ -1546,6 +1538,33 @@ extension ConfigureReportView {
                                     
                                     if(sessionViewModel.averageMeanIsChecked){
                                         HStack {
+                                            Text("Standard Deviation: \(Int(deviationValBar.standardDeviation))% LHS")
+                                                .font(.custom("InriaSans-Regular", size: 10))
+                                            Rectangle()
+                                                .frame(width: 5, height: 40)
+                                                .foregroundStyle(Color(red: 100 / 255, green: 100 / 255, blue: 100 / 255))
+
+                                            Spacer()
+                                        }
+                                        
+                                        HStack{
+                                            if(deviationValBar.variance < 50) {
+                                                Text("Variance: \(Int(deviationValBar.variance))% RHS")
+                                                    .font(.custom("InriaSans-Regular", size: 10))
+                                                Rectangle()
+                                                    .frame(width: 5, height: 40)
+                                                    .foregroundStyle(Color(red: 200 / 255, green: 200 / 255, blue: 200 / 255))
+
+                                                Spacer()
+                                            } else {
+                                                Text("Variance: \(Int(deviationValBar.variance))% (off chart) RHS")
+                                                    .font(.custom("InriaSans-Regular", size: 10))
+                                                Rectangle()
+                                                    .frame(width: 5, height: 40)
+                                                    .foregroundStyle(Color(red: 200 / 255, green: 200 / 255, blue: 200 / 255))
+
+                                                Spacer()
+
                                             if(isCompareOn){
                                                 Text("Prev Mean: \(Int(prevMeanValBar))%")
                                                     .bold()
@@ -1942,7 +1961,7 @@ extension ConfigureReportView {
                             .frame(width: 20, height: 20)
                         Text("Visual Motor Integration")
                         Circle()
-                            .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
+                            .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
                             .frame(width: 20, height: 20)
                         Text("Object Manipulation")
                         Spacer()
@@ -2382,7 +2401,7 @@ extension ConfigureReportView{
                     ZStack{
 
                         
-                        controller(compare: compare, POLin: POLin, POLcomp: POLComp, POLin1: POLin1, magnify: isMagnified)
+                        controller(compare: compare, POLin: POLin, POLcomp: POLComp, POLin1: POLin1, median: medianValBar, magnify: isMagnified)
                             .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
 
                         
@@ -2395,11 +2414,12 @@ extension ConfigureReportView{
                             VStack{
 
                                 ZStack{
+                                    
                                     Rectangle()
                                         .fill(Color.clear)
                                         .frame(width: 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
-
                                     VStack(spacing: 0){
+                                        
                                         ZStack{
                                             VStack(spacing: 0){
                                                 ZStack{
@@ -2542,7 +2562,7 @@ extension ConfigureReportView{
                         VStack{
                             RoundedRectangle(cornerRadius: 24)
                                 .fill(Color.clear)
-                                .frame(width: 600, height: 20)
+                                .frame(width: 10, height: 35)
                             HStack {
                                 if (POLComp == false) {
                                     Circle()
@@ -2581,24 +2601,20 @@ extension ConfigureReportView{
                                     Text("Grasping \(getScoresFromJSON()![4])")
                                         .frame(width: 80, height: 80)
                                         .font(.custom("InriaSans-Regular", size: 12))
+                                    
+
+                                    
                                     Circle()
                                         .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
                                         .frame(width: 20, height: 20)
-                                    Text("Motor Skills \(getScoresFromJSON()![5])")
-                                        .frame(width: 80, height: 80)
-                                        .font(.custom("InriaSans-Regular", size: 12))
-
-                                    Circle()
-                                        .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
-                                        .frame(width: 20, height: 20)
-                                    Text("Visual Motor Integration \(getScoresFromJSON()![6])")
+                                    Text("Visual Motor Integration \(getScoresFromJSON()![5])")
                                         .frame(width: 80, height: 80)
                                         .font(.custom("InriaSans-Regular", size: 12))
                         
                                     Circle()
-                                        .fill(Color(red: 226 / 255.0, green: 86 / 255.0, blue: 126/255.0))
+                                        .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
                                         .frame(width: 20, height: 20)
-                                    Text("Object Manipulation \(getScoresFromJSON()![7])")
+                                    Text("Object Manipulation \(getScoresFromJSON()![6])")
                                         .frame(width: 80, height: 80)
                                         .font(.custom("InriaSans-Regular", size: 12))
 
@@ -2673,7 +2689,7 @@ extension ConfigureReportView{
                                         .font(.custom("InriaSans-Regular", size: 10))
                                     Rectangle()
                                         .frame(width: 100, height: 2)
-                                        .foregroundStyle(.gray)
+                                        .foregroundStyle(Color(red: 253 / 255, green: 149 / 255, blue: 38 / 255))
                                     Spacer()
                                 }
                             }
@@ -2704,6 +2720,10 @@ extension ConfigureReportView{
                                     if(deviationValBar.variance < 50) {
                                         Text("Variance: \(Int(deviationValBar.variance))%")
                                             .font(.custom("InriaSans-Regular", size: 10))
+                                        Rectangle()
+                                            .frame(width: 5, height: 40)
+                                            .foregroundStyle(Color(red: 200 / 255, green: 200 / 255, blue: 200 / 255))
+
                                         DottedLine(lineLength: 8, lineSpacing: 7)
                                             .frame(width: 100, height: 1)
                                             .foregroundStyle(.gray)
@@ -2712,6 +2732,10 @@ extension ConfigureReportView{
                                     } else {
                                         Text("Variance: \(Int(deviationValBar.variance))% (off chart)")
                                             .font(.custom("InriaSans-Regular", size: 10))
+                                        Rectangle()
+                                            .frame(width: 5, height: 40)
+                                            .foregroundStyle(Color(red: 200 / 255, green: 200 / 255, blue: 200 / 255))
+
                                         DottedLine(lineLength: 8, lineSpacing: 7)
                                             .frame(width: 100, height: 1)
                                             .foregroundStyle(.gray)
@@ -2745,7 +2769,10 @@ extension ConfigureReportView{
                                 
                                 Spacer()
                             }
-                            //.frame(width: chartWidthMinusMargin)
+                            //.frame(width: chartWidthMinusMargin)vc 
+                            Rectangle()
+                                .fill(.clear)
+                                .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75, height: 10)
                             Spacer()
                         }
 
@@ -3203,7 +3230,7 @@ extension ConfigureReportView{
                 //                .frame(width: chartWidthMinusMargin)
                 
                 ZStack{
-                    scatController(compare: compare, POLin: POLinScat, POLcomp: POLCompScat, POLin1: POLin1Scat, median: medianValBar, mean: meanValBar, std: Int(deviationValScat.standardDeviation), vari: Int(deviationValScat.variance), magnify: isMagnified)
+                    scatController(compare: compare, POLin: POLinScat, POLcomp: POLCompScat, POLin1: POLin1Scat, median: medianValScat, mean: meanValScat, std: Int(deviationValScat.standardDeviation), vari: Int(deviationValScat.variance), magnify: isMagnified)
                         .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
                     HStack{
                         Rectangle()
@@ -3374,7 +3401,6 @@ extension ConfigureReportView{
                                     .frame(width: 80, height: 80)
                                     .font(.custom("InriaSans-Regular", size: 12))
 
-
                                 Circle()
                                     .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
                                     .frame(width: 20, height: 20)
@@ -3399,21 +3425,15 @@ extension ConfigureReportView{
                                 Circle()
                                     .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
                                     .frame(width: 20, height: 20)
-                                Text("Motor Skills \(getScoresFromJSON()![5])")
-                                    .frame(width: 80, height: 80)
-                                    .font(.custom("InriaSans-Regular", size: 12))
 
-                                Circle()
-                                    .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
-                                    .frame(width: 20, height: 20)
-                                Text("Visual Motor Integration \(getScoresFromJSON()![6])")
+                                Text("Visual Motor Integration \(getScoresFromJSON()![5])")
                                     .frame(width: 80, height: 80)
                                     .font(.custom("InriaSans-Regular", size: 12))
                     
                                 Circle()
-                                    .fill(Color(red: 226 / 255.0, green: 86 / 255.0, blue: 126/255.0))
+                                    .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
                                     .frame(width: 20, height: 20)
-                                Text("Object Manipulation \(getScoresFromJSON()![7])")
+                                Text("Object Manipulation \(getScoresFromJSON()![6])")
                                     .frame(width: 80, height: 80)
                                     .font(.custom("InriaSans-Regular", size: 12))
 
@@ -3455,16 +3475,16 @@ extension ConfigureReportView{
                                 Text("Grasping \(getPreviousScoresFromJSON()![4])")
                                     .frame(width: 80, height: 80)
                                     .font(.custom("InriaSans-Regular", size: 12))
+                                Circle()
+                                    .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
+                                    .frame(width: 20, height: 20)
 
+                                Text("Visual Motor Integration \(getPreviousScoresFromJSON()![5])")
+                                    .frame(width: 80, height: 80)
                                 Circle()
                                     .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
                                     .frame(width: 20, height: 20)
-                                Text("Visual Motor Integration \(getPreviousScoresFromJSON()![5])")
-                                    .frame(width: 80, height: 80)
 
-                                Circle()
-                                    .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
-                                    .frame(width: 20, height: 20)
                                 Text("Object Manipulation \(getPreviousScoresFromJSON()![6])")
                                     .frame(width: 80, height: 80)
                                     .font(.custom("InriaSans-Regular", size: 12))
@@ -3480,7 +3500,7 @@ extension ConfigureReportView{
                         
                         if(sessionViewModel.medianIsChecked){
                             HStack{
-                                Text("Median: \(Int(medianValBar))%")
+                                Text("Median: \(Int(medianValScat))%")
                                     .font(.custom("InriaSans-Regular", size: 10))
                                 Rectangle()
                                     .frame(width: 100, height: 2)
@@ -3488,12 +3508,11 @@ extension ConfigureReportView{
                                 Spacer()
                             }
                             .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75)
-
                         }
                         
                         if(sessionViewModel.averageMeanIsChecked){
                             HStack{
-                                Text("Mean: \(Int(meanValBar))%")
+                                Text("Mean: \(Int(meanValScat))%")
                                     .font(.custom("InriaSans-Regular", size: 10))
                                 Rectangle()
                                     .frame(width: 100, height: 2)
@@ -3501,18 +3520,17 @@ extension ConfigureReportView{
                                 Spacer()
                             }
                             .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75)
-
                         }
                         
                         if(sessionViewModel.stdDeviationIsChecked){
                             HStack {
-                                Text("Standard Deviation: \(Int(deviationValBar.standardDeviation))%")
+                                Text("Standard Deviation: \(Int(medianValScat))% ±  \(Int(deviationValScat.standardDeviation))% LHS")
                                     .font(.custom("InriaSans-Regular", size: 10))
 
                                
                                 Rectangle()
                                     .frame(width: 5, height: 40)
-                                    .foregroundStyle(Color(red: 200 / 255, green: 200 / 255, blue: 200 / 255))
+                                    .foregroundStyle(Color(red: 100 / 255, green: 100 / 255, blue: 100 / 255))
 
                                 DottedLine(lineLength: 8, lineSpacing: 7)
                                     .frame(width: 100, height: 1)
@@ -3524,17 +3542,25 @@ extension ConfigureReportView{
 
                             
                             HStack{
-                                if(deviationValBar.variance < 50) {
-                                    Text("Variance: \(Int(deviationValBar.variance))%")
+                                if(deviationValScat.variance < 50) {
+                                    Text("Variance: \(Int(medianValScat))% ± \(Int(deviationValScat.variance))% RHS")
                                         .font(.custom("InriaSans-Regular", size: 10))
+                                    Rectangle()
+                                        .frame(width: 5, height: 40)
+                                        .foregroundStyle(Color(red: 100 / 255, green: 100 / 255, blue: 100 / 255))
+
                                     DottedLine(lineLength: 8, lineSpacing: 7)
                                         .frame(width: 100, height: 1)
                                         .foregroundStyle(.gray)
                                     
                                     Spacer()
                                 } else {
-                                    Text("Variance: \(Int(deviationValBar.variance))% (off chart)")
+                                    Text("Variance: \(Int(medianValScat))% ± \(Int(deviationValScat.variance))% (off chart) RHS")
                                         .font(.custom("InriaSans-Regular", size: 10))
+                                    Rectangle()
+                                        .frame(width: 5, height: 40)
+                                        .foregroundStyle(Color(red: 100 / 255, green: 100 / 255, blue: 100 / 255))
+
                                     DottedLine(lineLength: 8, lineSpacing: 7)
                                         .frame(width: 100, height: 1)
                                         .foregroundStyle(.gray)
