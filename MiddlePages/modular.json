@@ -3,7 +3,7 @@
         {
             "id" : "1",
             "question" : "Righting Reaction-Backward (Sitting position on specialist's lap, extend arms and head forward when pulled backward to maintain balance).",
-            "category" : "Reflexes",
+            "category" : "Motor Skills",
             "subCategory" : "Balance",
             "prompt": "Tilt the child backwards slowly and gently. Be ready to stop the child from falling if he or she doesn't react.",
             "procedure": "Have the child sit, back facing toward you, front facing the tablet. Place your hands on child's shoulders and pull the child backwards 20 degrees. - Be ready to stop the child from falling if he or she doesn't react. Child should extend their arms and head forward when pulled backward to maintain balance.",
@@ -1273,7 +1273,19 @@
             "maxTime": 60,
             "ageRange": "2 to 4 years"
         },
-
+        {
+            "id" : "93",
+            "question" : "Righting Reaction-Backward (Sitting position on specialist's lap, extend arms and head forward when pulled backward to maintain balance).",
+            "category" : "Reflexes",
+            "subCategory" : "Balance",
+            "prompt": "Tilt the child backwards slowly and gently. Be ready to stop the child from falling if he or she doesn't react.",
+            "procedure": "Have the child sit, back facing toward you, front facing the tablet. Place your hands on child's shoulders and pull the child backwards 20 degrees. - Be ready to stop the child from falling if he or she doesn't react. Child should extend their arms and head forward when pulled backward to maintain balance.",
+            "helpers": ["Anticipates activity", "Unresponsive"],
+            "image": "OTS2_7_Righting_Reaction-Backward",
+            "childViewImage": "",
+            "maxTime": 60,
+            "ageRange": "2 to 4 years"
+        },
         {
             "id" : "94",
             "question" : "Kneejerk reaction: Tap child's knee to test for functioning motor pathways. Child's knee should 'jerk' upwards after tapping the child's knee.",

@@ -22,7 +22,6 @@ struct FinalReportPreviewView: View {
         .init(category: "Locomotion", categoryPercentage: 40, color: .orange ),
         .init(category: "Movement", categoryPercentage: 70, color: .purple),
         .init(category: "Grasping", categoryPercentage: 35, color: .red),
-        .init(category: "Motor Skills", categoryPercentage: 25,color: .forestGreen),
         .init(category: "Visual Motor Integration", categoryPercentage: 19,color: .teal),
         .init(category: "Object Manipulation", categoryPercentage: 92, color: .yellow)
     ]

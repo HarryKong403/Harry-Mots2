@@ -340,7 +340,9 @@ class metalViewController: UIViewController {
         //let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
         mView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
         mView.prepareForRender()
-        mView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false, POLin1: 0, magnify: magnify)
+        print("Render init metalViewController")
+
+        mView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false, POLin1: 0, median: 0, magnify: magnify)
         self.view.addSubview(mView)
         
 
@@ -370,15 +372,19 @@ class metalViewController: UIViewController {
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
-            newView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false, POLin1: 0, magnify: magnify)
+            print("Render setCompare")
+
+            newView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false, POLin1: 0, median: 0, magnify: magnify)
             self.view.addSubview(newView)
         } else {
             let barData = getScoresFromJSON()!
             let barDataCompare = getPreviousScoresFromJSON()!
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
+            print("Render setCompare")
+
             newView.prepareForRender()
-            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: 100, POLComp: false, POLin1: 0, magnify: magnify)
+            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: 100, POLComp: false, POLin1: 0, median: 0, magnify: magnify)
             self.view.addSubview(newView)
         }
         
@@ -393,7 +399,7 @@ class metalViewController: UIViewController {
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
-            newView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false, POLin1: 0, magnify: magnify)
+            newView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false, POLin1: 0, median: 0, magnify: magnify)
             self.view.addSubview(newView)
         } else {
             let barData = getScoresFromJSON()!
@@ -401,7 +407,7 @@ class metalViewController: UIViewController {
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
-            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: 100, POLComp: false, POLin1: 0, magnify: magnify)
+            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: 100, POLComp: false, POLin1: 0, median: 0, magnify: magnify)
             self.view.addSubview(newView)
         }
         
@@ -415,7 +421,7 @@ class metalViewController: UIViewController {
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
-            newView.render(barData: barData, barDataCompare: nil, POLin: POLin, POLComp: POLComp, POLin1: POLin1, magnify: magnify)
+            newView.render(barData: barData, barDataCompare: nil, POLin: POLin, POLComp: POLComp, POLin1: POLin1, median: 0, magnify: magnify)
             self.view.addSubview(newView)
         } else {
             let barData = getScoresFromJSON()!
@@ -423,7 +429,7 @@ class metalViewController: UIViewController {
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
-            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: POLin, POLComp: POLComp, POLin1: POLin1, magnify: magnify)
+            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: POLin, POLComp: POLComp, POLin1: POLin1, median: 0, magnify: magnify)
             self.view.addSubview(newView)
         }
         
@@ -442,7 +448,9 @@ class scatMetalViewController: UIViewController {
         //let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
         mView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
         mView.prepareForRender()
-        mView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false, POLin1: 0, magnify: magnify)
+        print("Render scat init")
+
+        mView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false, POLin1: 0, median: 0, magnify: magnify)
         self.view.addSubview(mView)
         
 
@@ -472,7 +480,9 @@ class scatMetalViewController: UIViewController {
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
-            newView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false, POLin1: 0, magnify: magnify)
+            print("Render setCompare")
+
+            newView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false, POLin1: 0, median: 0, magnify: magnify)
             self.view.addSubview(newView)
         } else {
             let barData = getScoresFromJSON()!
@@ -480,7 +490,7 @@ class scatMetalViewController: UIViewController {
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
-            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: 100, POLComp: false, POLin1: 0, magnify: magnify)
+            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: 100, POLComp: false, POLin1: 0, median: 0, magnify: magnify)
             self.view.addSubview(newView)
         }
         
@@ -494,7 +504,9 @@ class scatMetalViewController: UIViewController {
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
-            newView.render(barData: barData, barDataCompare: nil, POLin: POLin, POLComp: POLComp, POLin1: POLin1, magnify: magnify)
+            print("Render updateScat")
+
+            newView.render(barData: barData, barDataCompare: nil, POLin: POLin, POLComp: POLComp, POLin1: POLin1, median: 0, magnify: magnify)
             self.view.addSubview(newView)
         } else {
             let barData = getScoresFromJSON()!
@@ -502,14 +514,16 @@ class scatMetalViewController: UIViewController {
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
-            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: POLin, POLComp: POLComp, POLin1: POLin1, magnify: magnify)
+            print("Render updateScat")
+
+            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: POLin, POLComp: POLComp, POLin1: POLin1, median: 0, magnify: magnify)
             self.view.addSubview(newView)
         }
         
 
     }
 }
-
+//bar controller
 struct controller: UIViewControllerRepresentable {
     
     var mViewController = metalViewController()
@@ -517,6 +531,7 @@ struct controller: UIViewControllerRepresentable {
     var POLin: Int
     var POLcomp: Bool
     var POLin1: Int
+    var median: Int
     var magnify: Bool
     class Coordinator: NSObject {
         
@@ -589,22 +604,28 @@ struct controller: UIViewControllerRepresentable {
         //
         typealias UIViewControllerType = metalViewController
         if(compare == false){
+            print("Meidan update UIView: \(median)")
             //Demonstrates getting the scroes from JSON
             let barData = getScoresFromJSON()!
             
             mViewController.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
-            newView.render(barData: barData, barDataCompare: nil, POLin: POLin, POLComp: POLcomp, POLin1: POLin1, magnify: magnify)
+            print("Render update UIView bar")
+
+            newView.render(barData: barData, barDataCompare: nil, POLin: POLin, POLComp: POLcomp, POLin1: POLin1, median: median, magnify: magnify)
             uiViewController.view = newView
         } else {
+            print("Meidan update UIView: \(median)")
 
             let barData = getScoresFromJSON()!
             let barDataCompare = getPreviousScoresFromJSON()!
             mViewController.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
-            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: POLin, POLComp: POLcomp, POLin1: POLin1, magnify: magnify)
+            print("Render update UIView bar")
+
+            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: POLin, POLComp: POLcomp, POLin1: POLin1, median: median, magnify: magnify)
             uiViewController.view = newView
         }
     }
@@ -682,6 +703,8 @@ struct scatController: UIViewControllerRepresentable {
     
     func updateUIViewController(_ uiViewController: UIViewControllerType, context: Context) {
         //
+        print("Render update updateUIView Scat")
+
         typealias UIViewControllerType = scatMetalViewController
         if(compare == false){
             //Demonstrates getting the scroes from JSON
@@ -690,6 +713,7 @@ struct scatController: UIViewControllerRepresentable {
             mViewController.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = scatMetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
+
             newView.render(barData: barData, barDataCompare: nil, POLin: POLin, POLComp: POLcomp, POLin1: POLin1, median: median, mean: mean, std: std, vari: vari, magnify: magnify)
             uiViewController.view = newView
         } else {
@@ -930,12 +954,14 @@ class MetalCAView: UIView {
 
     }
     
-    func render(barData: [Int], barDataCompare: [Int]?, POLin: Int, POLComp: Bool, POLin1: Int, magnify: Bool) {
-        
+    func render(barData: [Int], barDataCompare: [Int]?, POLin: Int, POLComp: Bool, POLin1: Int, median: Int, magnify: Bool) {
+        print("Median: \(median)")
         //let barData = [93, 98, 95, 98, 95, 100, 87]
         var plot: [Shapes] = []
         var lines: [Shapes] = []
+        var medianShape: [Shapes] = []
 
+        let medianColor = vector_float4(253 / 255,149 / 255,38 / 255,1.0)
         let lineColor = vector_float4(0.3,0.3,0.3,0.1)
 
         //Ref lines are drawn with a depth of 0.1.  The depth causes the line to be drawn in the background. A line with a 0.2 or grater depth value would drawn in front of a line with depth 0.1.
@@ -954,6 +980,20 @@ class MetalCAView: UIView {
         
         lines.append(Shapes(position: vector_float3(-Float(viewportSize.x),-Float(viewportSize.y + 1),0.9), color: lineColor))
         lines.append(Shapes(position: vector_float3(Float(viewportSize.x),-Float(viewportSize.y + 1),0.9), color: lineColor))
+        
+        
+        var medianSize:Float = 10.0
+        var meanSize:Float = 10.0
+
+
+        medianShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(median) / 100.0), 0.1), color: medianColor))
+        medianShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(median) / 100.0), 0.1), color: medianColor))
+        
+        medianShape.append(Shapes(position: vector_float3(-Float(viewportSize.x),-Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(median) / 100.0) - medianSize , 0.1), color: medianColor))
+        
+        medianShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(median) / 100.0) - medianSize , 0.1), color: medianColor))
+        medianShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(median) / 100.0) - medianSize , 0.1), color: medianColor))
+        medianShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(median) / 100.0), 0.1), color: medianColor))
         
         //Point Outlier
         //The metal outlier remover
@@ -1246,7 +1286,6 @@ class MetalCAView: UIView {
                     yNormCompare = YNormCompareFull!
                     yCompare = yNormCompare! * Double(viewportSize.y)  - ((amot * 2.0) * Double(viewportSize.y))
                     
-    
                 }
             }
 
@@ -1268,8 +1307,6 @@ class MetalCAView: UIView {
                 color = vector_float4(56 / 255,175 / 255,197 / 255,1.0)
             case 6:
                 color = vector_float4(254 / 255,203 / 255,47 / 255,1.0)
-            case 7:
-                color = vector_float4(221 / 255,80 / 255,121                                               / 255,1.0)
             default:
                 color = vector_float4(1,1,1,1)
             }
@@ -1343,6 +1380,10 @@ class MetalCAView: UIView {
         
         renderEncoder?.setVertexBytes(POL1, length: MemoryLayout<Shapes>.size * POL1.count, index: 0)
         renderEncoder?.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: POL1.count)
+        
+        
+        renderEncoder?.setVertexBytes(medianShape, length: MemoryLayout<Shapes>.size * medianShape.count, index: 0)
+        renderEncoder?.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: medianShape.count)
         
         renderEncoder?.endEncoding()
         commandBuffer?.present(currentDrawable)
@@ -1540,10 +1581,9 @@ class scatMetalCAView: UIView {
         let medianColor = vector_float4(253 / 255,149 / 255,38 / 255,1.0)
         
         let meanColor = vector_float4(56 / 255,175 / 255,197 / 255,1.0)
-        let variColor = vector_float4(200 / 255,200 / 255,200 / 255,0.1)
+        let variColor = vector_float4(100 / 255,100 / 255,100 / 255,0.1)
 
         
-        print("Std: \(std), Variance: \(vari)")
 
         //Ref lines are drawn with a depth of 0.1.  The depth causes the line to be drawn in the background. A line with a 0.2 or grater depth value would drawn in front of a line with depth 0.1.
         //To draw beind the ref lines, ie for a background fill, the depth can be set the value to < 0.1, or 0.0
@@ -1599,6 +1639,7 @@ class scatMetalCAView: UIView {
         
         variWidth  = 55.0
 
+        
         variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0 ) - variSize + 10.0, 0.1), color: variColor))
         variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize + 10.0, 0.1), color: variColor))
         
@@ -1607,6 +1648,48 @@ class scatMetalCAView: UIView {
         variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
         variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
         variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize + 10.0, 0.1), color: variColor))
+        
+        //Top Bar
+        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0 ) + variSize + 10.0, 0.1), color: variColor))
+        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize + 10.0, 0.1), color: variColor))
+        
+        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x),-Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize , 0.1), color: variColor))
+        
+        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize , 0.1), color: variColor))
+        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize , 0.1), color: variColor))
+        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize + 10.0, 0.1), color: variColor))
+        
+        variSize = Float(viewportSize.y*2) * (Float(vari) / 100.0)
+
+        //RHS std
+        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth / 2, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0 ) + variSize, 0.1), color: variColor))
+        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth / 2 + variThick, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize, 0.1), color: variColor))
+        
+        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth / 2 ,-Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
+        
+        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth / 2, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
+        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth / 2 + variThick, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
+        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth / 2 + variThick, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize, 0.1), color: variColor))
+        
+        
+        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0 ) - variSize - 10.0, 0.1), color: variColor))
+        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize - 10.0, 0.1), color: variColor))
+        
+        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x),-Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
+        
+        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
+        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
+        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize - 10.0, 0.1), color: variColor))
+        
+        //Top Bar
+        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0 ) + variSize + 10.0, 0.1), color: variColor))
+        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize + 10.0, 0.1), color: variColor))
+        
+        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x),-Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize , 0.1), color: variColor))
+        
+        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize , 0.1), color: variColor))
+        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize , 0.1), color: variColor))
+        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize + 10.0, 0.1), color: variColor))
         
         
         //Point Outlier
@@ -1910,7 +1993,7 @@ class scatMetalCAView: UIView {
             case 6:
                 color = vector_float4(254 / 255,203 / 255,47 / 255,1.0)
             case 7:
-                color = vector_float4(221 / 255,80 / 255,121                                               / 255,1.0)
+                color = vector_float4(240 / 255,240 / 255, 250                                               / 255,1.0)
             default:
                 color = vector_float4(1,1,1,1)
             }
