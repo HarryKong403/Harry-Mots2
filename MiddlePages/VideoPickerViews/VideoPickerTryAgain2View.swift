@@ -19,6 +19,8 @@ struct VideoPickerTryAgain2View: View {
     
     @EnvironmentObject var sessionViewModel: SessionViewModel
     
+    @Environment(\.managedObjectContext) var moc
+
     var body: some View {
         VStack {
             PhotosPicker("Select Video", selection: $selectedItem, matching: .videos)
@@ -32,6 +34,7 @@ struct VideoPickerTryAgain2View: View {
                             .frame(width: 100, height: 100)
                         
                         Button(role: .destructive) {
+                            selectedItem = nil
                             sessionViewModel.profile.parentGuardian2RecordingTryAgain = nil
                             loadState = .failed
                         } label: {
@@ -51,6 +54,7 @@ struct VideoPickerTryAgain2View: View {
                         .frame(width: 100, height: 100)
                     
                     Button(role: .destructive) {
+                        selectedItem = nil
                         sessionViewModel.profile.parentGuardian2RecordingTryAgain = nil
                         loadState = .failed
                     } label: {
@@ -72,7 +76,9 @@ struct VideoPickerTryAgain2View: View {
                        sessionViewModel.profile.parentGuardian2RecordingTryAgain = movie.url
                        
                        // Add movie to store on core data
-                       
+                       let childProfile = Child_Profile(context: moc)
+                       childProfile.parent2TryAgainUrl = movie.url
+                       try? moc.save()
                    } else {
                        loadState = .failed
                    }
