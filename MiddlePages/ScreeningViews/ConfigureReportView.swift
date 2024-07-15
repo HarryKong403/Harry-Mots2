@@ -1542,7 +1542,7 @@ extension ConfigureReportView {
                                                 .font(.custom("InriaSans-Regular", size: 10))
                                             Rectangle()
                                                 .frame(width: 5, height: 40)
-                                                .foregroundStyle(Color(red: 100 / 255, green: 100 / 255, blue: 100 / 255))
+                                                .foregroundStyle(Color(red: 200 / 255, green: 200 / 255, blue: 200 / 255))
 
                                             Spacer()
                                         }
@@ -2401,7 +2401,7 @@ extension ConfigureReportView{
                     ZStack{
 
                         
-                        controller(compare: compare, POLin: POLin, POLcomp: POLComp, POLin1: POLin1, median: medianValBar, magnify: isMagnified)
+                        controller(compare: compare, POLin: POLin, POLcomp: POLComp, POLin1: POLin1, median: medianValBar, mean: meanValBar, std: Int(deviationValBar.standardDeviation), vari: Int(deviationValScat.variance), magnify: isMagnified)
                             .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
 
                         
@@ -2707,18 +2707,17 @@ extension ConfigureReportView{
                             
                             if(sessionViewModel.stdDeviationIsChecked){
                                 HStack {
-                                    Text("Standard Deviation: \(Int(deviationValBar.standardDeviation))%")
+                                    Text("Standard Deviation: \(Int(deviationValBar.standardDeviation))% LHS")
                                         .font(.custom("InriaSans-Regular", size: 10))
-                                    DottedLine(lineLength: 8, lineSpacing: 7)
-                                        .frame(width: 100, height: 1)
-                                        .foregroundStyle(.gray)
-                                    
+                                    Rectangle()
+                                        .frame(width: 5, height: 40)
+                                        .foregroundStyle(Color(red: 100 / 255, green: 100 / 255, blue: 100 / 255))
+
                                     Spacer()
                                 }
-                                
                                 HStack{
                                     if(deviationValBar.variance < 50) {
-                                        Text("Variance: \(Int(deviationValBar.variance))%")
+                                        Text("Variance: \(Int(deviationValBar.variance))% RHS")
                                             .font(.custom("InriaSans-Regular", size: 10))
                                         Rectangle()
                                             .frame(width: 5, height: 40)
@@ -2730,7 +2729,7 @@ extension ConfigureReportView{
                                         
                                         Spacer()
                                     } else {
-                                        Text("Variance: \(Int(deviationValBar.variance))% (off chart)")
+                                        Text("Variance: \(Int(deviationValBar.variance))% (off chart) RHS")
                                             .font(.custom("InriaSans-Regular", size: 10))
                                         Rectangle()
                                             .frame(width: 5, height: 40)
@@ -2755,21 +2754,26 @@ extension ConfigureReportView{
                                 Spacer()
                             }
                             //.frame(width: chartWidthMinusMargin)
-                            HStack{
-                                Text("Previous Session: ")
-                                    .font(.custom("InriaSans-Regular", size: 10))
-                                VStack{
-                                    Rectangle()
-                                        .fill(.clear)
-                                        .frame(width: 10, height: 10)
-                                    iconControllerRepresentable()
-                                        .frame(width: 50, height: 50)
+                            if($sessionViewModel.strengthIsChecked.wrappedValue == true){
+                                HStack{
+                                    Text("Previous Session: ")
+                                        .font(.custom("InriaSans-Regular", size: 10))
+                                    VStack{
+                                        Rectangle()
+                                            .fill(.clear)
+                                            .frame(width: 10, height: 10)
+                                        iconControllerRepresentable()
+                                            .frame(width: 50, height: 50)
+                                    }
+                                    
+                                    
+                                    Spacer()
                                 }
-                                
-                                
-                                Spacer()
+                            } else {
+                                //Only show the icon for previous session if the compare session toggle is checked.
                             }
-                            //.frame(width: chartWidthMinusMargin)vc 
+                            
+                            //.frame(width: chartWidthMinusMargin)vc
                             Rectangle()
                                 .fill(.clear)
                                 .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75, height: 10)
@@ -2779,7 +2783,7 @@ extension ConfigureReportView{
 
                     }
                     //legend
-                    .frame(width: UIScreen.main.bounds.width - 50 - 160, height: 200) //legend
+                    .frame(width: UIScreen.main.bounds.width - 50 - 160, height: 250) //legend
                     
                     /*
                      Sliders
@@ -3479,8 +3483,10 @@ extension ConfigureReportView{
                                     .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
                                     .frame(width: 20, height: 20)
 
-                                Text("Visual Motor Integration \(getPreviousScoresFromJSON()![5])")
+                                Text("Visual Motor Integration \(getScoresFromJSON()![5])")
                                     .frame(width: 80, height: 80)
+                                    .font(.custom("InriaSans-Regular", size: 12))
+                    
                                 Circle()
                                     .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
                                     .frame(width: 20, height: 20)
@@ -3583,19 +3589,22 @@ extension ConfigureReportView{
                             Spacer()
                         }
                         .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75)
-
-                        HStack{
-                            Text("Previous Session: ")
-                                .font(.custom("InriaSans-Regular", size: 10))
-                            Triangle()
-                                .fill(Color(red: 254 / 255, green: 203 / 255, blue: 47 / 255))
-                                .frame(width: 25, height: 25)
+                        if($sessionViewModel.strengthIsChecked.wrappedValue == true){
                             
-                            Spacer()
-                        }                        
-                        .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75)
-
-                        
+                            HStack{
+                                Text("Previous Session: ")
+                                    .font(.custom("InriaSans-Regular", size: 10))
+                                Triangle()
+                                    .fill(Color(red: 254 / 255, green: 203 / 255, blue: 47 / 255))
+                                    .frame(width: 25, height: 25)
+                                
+                                Spacer()
+                            }
+                            .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75)
+                        } else {
+                            //Only show the triangle icon for compare when the compare box is checked.
+                        }
+                            
                         HStack{
                             //Left margin
 //                            Rectangle()
@@ -4191,7 +4200,7 @@ struct RadarChartView: View {
     @State var outliersLow: Double = 0
     @Binding var radarData: [ChartAndGraphModel]
     @Binding var chartDataCompare: [ChartAndGraphModel]
-    
+
     var body: some View {
         ZStack{
             
