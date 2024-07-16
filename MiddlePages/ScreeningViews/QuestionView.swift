@@ -26,7 +26,7 @@ struct QuestionView: View {
     @State private var imageFocused: UIImage? = nil
     
     @State private var showingVideoNotes = false
-//    @State private var showingRecording: URL? = nil
+    @State private var showingRecording: URL? = nil
     @State private var recording = false
     @State private var showingPhoto = false
     @State private var takingPhoto = false
@@ -34,7 +34,6 @@ struct QuestionView: View {
     @State private var showingProcedure = false
     @State private var showingNotes = false
     @State private var showingChildView = false
-    
 
     @State private var startTime: Date = Date()
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
@@ -289,25 +288,25 @@ struct QuestionView: View {
                                     .font(.inriaBoldSubtitle)
                                 
                                 HStack {
-//                                    if let url = sessionViewModel.activeReport.videoURL {
-//                                        Button("View Recording") {
-//                                            showingRecording = url as URL;
-//                                            showingVideoNotes = false;
-//                                        }
-//                                        .padding()
-//                                        
-//                                        Button("Rerecord") {
-//                                            self.showingVideoNotes = false;
-//                                            self.recording = true;
-//                                        }
-//                                        .padding()
-//                                    } else {
-//                                        Button("Record") {
-//                                            self.showingVideoNotes = false
-//                                            self.recording = true;
-//                                        }
-//                                        .padding()
-//                                    }
+                                    if let url = sessionViewModel.activeReport.videoURL {
+                                        Button("View Recording") {
+                                            showingRecording = url as URL;
+                                            showingVideoNotes = false;
+                                        }
+                                        .padding()
+                                        
+                                        Button("Rerecord") {
+                                            self.showingVideoNotes = false;
+                                            self.recording = true;
+                                        }
+                                        .padding()
+                                    } else {
+                                        Button("Record") {
+                                            self.showingVideoNotes = false
+                                            self.recording = true;
+                                        }
+                                        .padding()
+                                    }
                                     
                                     if sessionViewModel.activeReport.photo != nil {
                                         Button("View Photo") {
@@ -333,9 +332,9 @@ struct QuestionView: View {
                             }
                             .padding()
                         }
-//                        .sheet(item: $showingRecording) { url in
-//                            VideoPlayer(player: AVPlayer(url: url as URL))
-//                        }
+                        .sheet(item: $showingRecording) { url in
+                            VideoPlayer(player: AVPlayer(url: url as URL))
+                        }
                         .fullScreenCover(isPresented: $recording) {
                             ScreeningVideoRecorder(recording: $recording, movieDump: $sessionViewModel.activeReport.videoURL)
                         }
@@ -483,86 +482,54 @@ struct QuestionView: View {
         }
 
     /* For image transition */
-    @State private var imageOffset: CGFloat = 0;
-    
-    @State private var selectedVideo: VideoClip = .guardian1_ComeHere
-    @State private var playVideo = false
-    @State private var showVideoNote = false
-    @State private var player: AVPlayer?
-    
-    enum VideoClip: String {
-        case guardian1_ComeHere = "Guardian 1: Come Here"
-        case guardian1_Stop = "Guardian 1: Stop"
-        case guardian1_TryAgain = "Guardian 1: Try Again"
-        case guardian1_Congratulate = "Guardian 1: Congratulate"
-        case guardian2_ComeHere = "Guardian 2: Come Here"
-        case guardian2_Stop = "Guardian 2: Stop"
-        case guardian2_TryAgain = "Guardian 2: Try Again"
-        case guardian2_Congratulate = "Guardian 2: Congratulate"
-        
-        static let entries: [VideoClip] = [.guardian1_ComeHere, .guardian1_Stop, .guardian1_TryAgain, .guardian1_Congratulate, .guardian2_ComeHere, .guardian2_Stop, .guardian2_TryAgain, .guardian2_Congratulate]
-    }
-    
-    func getVideoClip(clip: VideoClip) -> URL? {
-        if clip == .guardian1_ComeHere {
-            return sessionViewModel.profile.parentGuardian1RecordingComeHere
-        } else if clip == .guardian1_Stop {
-            return sessionViewModel.profile.parentGuardian1RecordingStop
-        } else if clip == .guardian1_TryAgain {
-            return sessionViewModel.profile.parentGuardian1RecordingTryAgain
-        } else if clip == .guardian1_Congratulate {
-            return sessionViewModel.profile.parentGuardian1RecordingCongratulate
-        } else if clip == .guardian2_ComeHere {
-            return sessionViewModel.profile.parentGuardian2RecordingComeHere
-        } else if clip == .guardian2_Stop {
-            return sessionViewModel.profile.parentGuardian2RecordingStop
-        } else if clip == .guardian2_TryAgain {
-            return sessionViewModel.profile.parentGuardian2RecordingTryAgain
-        } else if clip == .guardian2_Congratulate {
-            return sessionViewModel.profile.parentGuardian2RecordingCongratulate
-        } else {
-            return nil
-        }
-    }
-    
-    var body: some View {
-        VStack {
-            ZStack {
-                Color.background.ignoresSafeArea()
+@State private var imageOffset: CGFloat = 0;
 
-                VStack {
-                    self.header
+var body: some View {
+    VStack {
+        ZStack {
+            Color.background.ignoresSafeArea()
+
+            VStack {
+                self.header
+                Spacer()
+                
+                self.image
+                Spacer()
+                
+                self.category
+                
+                self.helpers
+                
+                HStack {
+                    Button {
+                        self.sessionViewModel.previousQuestion()
+                    } label: {
+                        Image(systemName: "arrow.backward.square.fill")
+                            .font(.system(size: 60))
+                            .fontWeight(.bold)
+                    }.padding(.leading)
+                    
+                    Button {
+                        self.sessionViewModel.activeReport.repeats += 1
+                    } label: {
+                        Text("Repeat")
+                            .foregroundColor(.black)
+                            .padding(.horizontal, 5)
+                            .padding(.vertical, 8)
+                            .background(Color.gray.opacity(0.2))
+                            .cornerRadius(10)
+                            .font(.inria)
+                    }
+
                     Spacer()
                     
-                    self.image
-                    Spacer()
-                    
-                    self.category
-                    
-                    self.helpers
-                    
-                    HStack {
-                        Button {
-                            self.sessionViewModel.previousQuestion()
-                        } label: {
-                            Image(systemName: "arrow.backward.square.fill")
-                                .font(.system(size: 60))
-                                .fontWeight(.bold)
-                        }.padding(.leading)
+                    Button {
+                        self.sessionViewModel.activeReport.score = false
+                        self.sessionViewModel.activeReport.status = 0
                         
-                        Button {
-                            self.sessionViewModel.activeReport.repeats += 1
-                        } label: {
-                            Text("Repeat")
-                                .foregroundColor(.black)
-                                .padding(.horizontal)
-                                .padding(.vertical, 7)
-                                .background(Color.gray.opacity(0.2))
-                                .cornerRadius(10)
-                                .font(.inria)
-                        }
-
-                        Spacer()
+                        sessionViewModel.correct[ sessionViewModel.questionIndex] = 0
+                        sessionViewModel.incorrect[ sessionViewModel.questionIndex] = 0
+                        sessionViewModel.skip[ sessionViewModel.questionIndex] = 1
                         
                         
                         //Skip counts as incorrect
@@ -595,95 +562,27 @@ struct QuestionView: View {
                             sessionViewModel.correct[sessionViewModel.questionIndex] = 0
                             sessionViewModel.incorrect[sessionViewModel.questionIndex] = 0
                             sessionViewModel.skip[sessionViewModel.questionIndex] = 1
-
-                        Picker("Audio clips", selection: $selectedVideo) {
-                            ForEach(VideoClip.entries, id: \.self) { video in
-                                Text(video.rawValue)
-                                    .tag(video.rawValue)
-                            }
-                        }
-                        .frame(width: 250)
-                        
-                        Button {
-                            if let url = getVideoClip(clip: selectedVideo) {
-                                player = AVPlayer(url: url)
-                                playVideo = true
-                            } else {
-                                showVideoNote = true
-                            }
-                        } label: {
-                            Image(systemName: "play.circle")
-                                .font(.title)
-                        }
-                        .buttonStyle(.bordered)
-                        .sheet(isPresented: $playVideo) {
-                            VideoPlayer(player: player)
-                                .onAppear() {
-                                    player?.play()
-                                    NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: nil, queue: .main) { _ in
-                                        player?.seek(to: .zero)
-                                        player?.play()
-                                    }
-                                }
-                        }
-                        .popover(isPresented: $showVideoNote) {
-                            Text("No video available")
-                                .padding()
                         }
                         
-                        Spacer()
-                        
-                        Button {
-                            self.sessionViewModel.activeReport.score = false
-                            self.sessionViewModel.activeReport.status = 0
-                            
-                            sessionViewModel.correct[ sessionViewModel.questionIndex] = 0
-                            sessionViewModel.incorrect[ sessionViewModel.questionIndex] = 0
-                            sessionViewModel.skip[ sessionViewModel.questionIndex] = 1
-                            
-                            self.sessionViewModel.nextQuestion()
-                        } label: {
-                            Text("Skip")
-                                .foregroundColor(.black)
-                                .padding(.horizontal)
-                                .padding(.vertical, 7)
-                                .background(Color.gray.opacity(0.2))
-                                .cornerRadius(10)
-                                .font(.inria)
-                        }
-                        
-                        Button {
-                            // If no response was given then count it as a skipped question
-                            if sessionViewModel.correct[sessionViewModel.questionIndex] == nil && sessionViewModel.incorrect[sessionViewModel.questionIndex] == nil &&  sessionViewModel.skip[sessionViewModel.questionIndex] == nil {
-                                sessionViewModel.correct[sessionViewModel.questionIndex] = 0
-                                sessionViewModel.incorrect[sessionViewModel.questionIndex] = 0
-                                sessionViewModel.skip[sessionViewModel.questionIndex] = 1
-                            }
-                            
-                            self.sessionViewModel.nextQuestion()
-                        } label: {
-                            Image(systemName: "arrow.forward.square.fill")
-                                .font(.system(size: 60))
-                                .fontWeight(.bold)
-                        }.padding(.trailing)
-                   
-                    }.padding(.vertical)
-                        
-                        self.mainControls
-                        
+                        self.sessionViewModel.nextQuestion()
+                    } label: {
+                        Image(systemName: "arrow.forward.square.fill")
+                            .font(.system(size: 60))
+                            .fontWeight(.bold)
+                    }.padding(.trailing)
+               
+                }.padding(.vertical)
                     
-                }
-
-                self.imageFocus
+                    self.mainControls
+                    
+                
             }
 
-            NavigationLink(destination: CompletionView(), tag: SessionViewModel.ScreeningSection.finished, selection: $sessionViewModel.section) {
-                EmptyView()
-            }
+            self.imageFocus
         }
-        .navigationTitle("Screening")
-        .onAppear {
-            self.sessionViewModel.section = .main;
+
+        NavigationLink(destination: CompletionView(), tag: SessionViewModel.ScreeningSection.finished, selection: $sessionViewModel.section) {
+            EmptyView()
         }
     }
     .navigationTitle("Screening")
