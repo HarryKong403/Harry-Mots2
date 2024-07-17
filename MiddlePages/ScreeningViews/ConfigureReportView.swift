@@ -3888,7 +3888,7 @@ struct CircleShapeLow: View {
         pieTotal = total
     }
 }
-var piePadding = 210.0
+var piePadding = 310.0
 
 
 /* Pie Chart Implementation
