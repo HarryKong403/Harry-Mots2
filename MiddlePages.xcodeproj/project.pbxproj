@@ -89,6 +89,8 @@
 		B77360152BC6307E00496D29 /* PhysicalMappings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B77360142BC6307E00496D29 /* PhysicalMappings.swift */; };
 		B79F6BC22BFACC3500EAFEFF /* CompareSimilar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B79F6BC12BFACC3500EAFEFF /* CompareSimilar.swift */; };
 		B7B72A4F2BD61E0800F74D1B /* DrawingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7B72A4E2BD61E0800F74D1B /* DrawingView.swift */; };
+		B7C5EB5F2C56545100D1DDA2 /* SensorTable.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C5EB5E2C56545100D1DDA2 /* SensorTable.swift */; };
+		B7DE03522C577025001ABBC1 /* OpenBCIManager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B7DE03502C577025001ABBC1 /* OpenBCIManager.cpp */; };
 		E06924902A5DD8D000E4C968 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E069248F2A5DD8D000E4C968 /* ProfileView.swift */; };
 		E06924922A5E023E00E4C968 /* FinalProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E06924912A5E023E00E4C968 /* FinalProfileView.swift */; };
 		E08F55F62A6C752D00F128B4 /* backgroundGradient.swift in Sources */ = {isa = PBXBuildFile; fileRef = E08F55F52A6C752D00F128B4 /* backgroundGradient.swift */; };
@@ -183,6 +185,14 @@
 		B77360142BC6307E00496D29 /* PhysicalMappings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhysicalMappings.swift; sourceTree = "<group>"; };
 		B79F6BC12BFACC3500EAFEFF /* CompareSimilar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompareSimilar.swift; sourceTree = "<group>"; };
 		B7B72A4E2BD61E0800F74D1B /* DrawingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawingView.swift; sourceTree = "<group>"; };
+		B7BE8E972C5B0014001E1FD0 /* libBoardController.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libBoardController.dylib; path = "../../Downloads/brainflow-master/matlab_package/brainflow/lib/libBoardController.dylib"; sourceTree = "<group>"; };
+		B7C5EB5E2C56545100D1DDA2 /* SensorTable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensorTable.swift; sourceTree = "<group>"; };
+		B7DE034F2C577024001ABBC1 /* MiddlePages-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "MiddlePages-Bridging-Header.h"; sourceTree = "<group>"; };
+		B7DE03502C577025001ABBC1 /* OpenBCIManager.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = OpenBCIManager.cpp; sourceTree = "<group>"; };
+		B7DE03512C577025001ABBC1 /* OpenBCIManager.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = OpenBCIManager.hpp; sourceTree = "<group>"; };
+		B7DE03542C578698001ABBC1 /* brainflow-master */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "brainflow-master"; path = "../../Downloads/brainflow-master"; sourceTree = "<group>"; };
+		B7DE03562C579B47001ABBC1 /* ble_lib_board.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = ble_lib_board.cpp; path = "../../Downloads/brainflow-master/src/board_controller/ble_lib_board.cpp"; sourceTree = "<group>"; };
+		B7DE03582C579B96001ABBC1 /* bt_lib_board.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = bt_lib_board.cpp; path = "../../Downloads/brainflow-master/src/board_controller/bt_lib_board.cpp"; sourceTree = "<group>"; };
 		E069248F2A5DD8D000E4C968 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		E06924912A5E023E00E4C968 /* FinalProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinalProfileView.swift; sourceTree = "<group>"; };
 		E08F55F52A6C752D00F128B4 /* backgroundGradient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = backgroundGradient.swift; sourceTree = "<group>"; };
@@ -254,6 +264,7 @@
 				B768AE062C20E5CC00E8D702 /* EditMenu.swift */,
 				B768AE082C20E61300E8D702 /* SensorMenu.swift */,
 				B7B72A4E2BD61E0800F74D1B /* DrawingView.swift */,
+				B7C5EB5E2C56545100D1DDA2 /* SensorTable.swift */,
 			);
 			path = ScreeningViews;
 			sourceTree = "<group>";
@@ -263,6 +274,7 @@
 			children = (
 				3A7A88CE2703FAAF0001161E /* MiddlePages */,
 				3A7A88CD2703FAAF0001161E /* Products */,
+				B7DE03532C578698001ABBC1 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -277,6 +289,7 @@
 		3A7A88CE2703FAAF0001161E /* MiddlePages */ = {
 			isa = PBXGroup;
 			children = (
+				B7DE034E2C576806001ABBC1 /* OpenBCI */,
 				3A7A88CF2703FAAF0001161E /* MiddlePagesApp.swift */,
 				10E6C1D228C840AA00BD46FB /* AppConstants.swift */,
 				9BCAD4812A1809E800BECBEF /* CoreDataModel */,
@@ -456,6 +469,27 @@
 			path = Subviews;
 			sourceTree = "<group>";
 		};
+		B7DE034E2C576806001ABBC1 /* OpenBCI */ = {
+			isa = PBXGroup;
+			children = (
+				B7DE03502C577025001ABBC1 /* OpenBCIManager.cpp */,
+				B7DE03512C577025001ABBC1 /* OpenBCIManager.hpp */,
+				B7DE034F2C577024001ABBC1 /* MiddlePages-Bridging-Header.h */,
+			);
+			path = OpenBCI;
+			sourceTree = "<group>";
+		};
+		B7DE03532C578698001ABBC1 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				B7BE8E972C5B0014001E1FD0 /* libBoardController.dylib */,
+				B7DE03582C579B96001ABBC1 /* bt_lib_board.cpp */,
+				B7DE03562C579B47001ABBC1 /* ble_lib_board.cpp */,
+				B7DE03542C578698001ABBC1 /* brainflow-master */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		E06924932A60A3DD00E4C968 /* ScreeningModel */ = {
 			isa = PBXGroup;
 			children = (
@@ -515,6 +549,7 @@
 				TargetAttributes = {
 					3A7A88CB2703FAAF0001161E = {
 						CreatedOnToolsVersion = 12.5.1;
+						LastSwiftMigration = 1520;
 					};
 				};
 			};
@@ -570,6 +605,7 @@
 				98A558E82AB60D3600980B0C /* SessionViewModel.swift in Sources */,
 				E06924922A5E023E00E4C968 /* FinalProfileView.swift in Sources */,
 				61F0CA0E2A45E269007DF81F /* ReviewSummaryView.swift in Sources */,
+				B7C5EB5F2C56545100D1DDA2 /* SensorTable.swift in Sources */,
 				9B27DEA42AA2AF52004E1E80 /* EthnicityListModel.swift in Sources */,
 				B79F6BC22BFACC3500EAFEFF /* CompareSimilar.swift in Sources */,
 				F1C097612B56053900364E7C /* barController.swift in Sources */,
@@ -599,6 +635,7 @@
 				9BB7ED302B7AF36E00AC6650 /* VideoPickerComeHere1View.swift in Sources */,
 				F1A1C0322B18023200332EB1 /* DataModel.xcdatamodeld in Sources */,
 				B43195022977ACC7009587C4 /* AdvancedView.swift in Sources */,
+				B7DE03522C577025001ABBC1 /* OpenBCIManager.cpp in Sources */,
 				9BD87A922A6F38C600F8501A /* ViewDebug.swift in Sources */,
 				B43D1B7D2932DACC0072E40E /* SubjectiveView.swift in Sources */,
 				989AFB7D2A68E81A008378FD /* FinalReportPreviewView.swift in Sources */,
@@ -771,6 +808,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_ASSET_PATHS = "\"MiddlePages/Resources/Preview Content\"";
 				DEVELOPMENT_TEAM = W87HBFBU8F;
@@ -783,6 +821,8 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.MiddlePages;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = "MiddlePages/OpenBCI/MiddlePages-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -793,6 +833,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_ASSET_PATHS = "\"MiddlePages/Resources/Preview Content\"";
 				DEVELOPMENT_TEAM = W87HBFBU8F;
@@ -805,6 +846,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.MiddlePages;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = "MiddlePages/OpenBCI/MiddlePages-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

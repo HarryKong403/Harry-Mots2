@@ -243,6 +243,7 @@ struct scatController: UIViewControllerRepresentable {
     var POLcomp: Bool
     var POLin1: Int
     var median: Int
+    var customData : [Int]?
     class Coordinator: NSObject {
         
     }
@@ -277,15 +278,25 @@ struct scatController: UIViewControllerRepresentable {
     func updateUIViewController(_ uiViewController: UIViewControllerType, context: Context) {
         //
         typealias UIViewControllerType = scatMetalViewController
-        if(compare == false){
-            //Demonstrates getting the scroes from JSON
-            let barData = getScoresFromJSON()!
-            
-            mViewController.view.subviews.forEach { $0.removeFromSuperview() }
-            var newView = scatMetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
-            newView.prepareForRender()
-            newView.render(barData: barData, barDataCompare: nil, POLin: POLin, POLComp: POLcomp, POLin1: POLin1, median: median)
-            uiViewController.view = newView
+        if(compare == false ){
+            if let data = customData {
+                mViewController.view.subviews.forEach { $0.removeFromSuperview() }
+                var newView = scatMetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
+                newView.prepareForRender()
+                newView.render(barData: data, barDataCompare: nil, POLin: POLin, POLComp: POLcomp, POLin1: POLin1, median: median)
+                uiViewController.view = newView
+            }
+            else {
+                //Demonstrates getting the scroes from JSON
+                let barData = getScoresFromJSON()!
+                
+                mViewController.view.subviews.forEach { $0.removeFromSuperview() }
+                var newView = scatMetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
+                newView.prepareForRender()
+                newView.render(barData: barData, barDataCompare: nil, POLin: POLin, POLComp: POLcomp, POLin1: POLin1, median: median)
+                uiViewController.view = newView
+            }
+
         } else {
             print("Compare")
 

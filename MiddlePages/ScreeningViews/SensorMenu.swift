@@ -45,7 +45,7 @@ struct SensorMenu: View {
                 Button(action: {
                     self.resetSensors()
                     self.message = ""
-                    var newControl = SensorControls()
+                    let newControl = SensorControls()
                     sensorControls = newControl
                     //maybe set selectedSensor to -1
                     //and then in code if selectedSensor is -1, reset the variables to a new fresh instance of SensorControls
