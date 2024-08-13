@@ -65,7 +65,15 @@ struct ReportMenuView: View {
                 // Extract "scores" array from JSON
                 if let scores = json["scores"] as? [Int] {
 
-                    return scores
+                    if manualScores == .low {
+                        return [70,77,75,85,70,84,83]
+                    } else if manualScores == .high {
+                        return [100,77,75,85,72,84,76]
+                    } else {
+                        return scores
+                    }
+
+                    //return scores
                 }
             }
         } catch {

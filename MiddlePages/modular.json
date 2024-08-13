@@ -1246,71 +1246,7 @@
             "childViewImage": "",
             "maxTime": 2,
             "ageRange": "6 to 8 years"
-        },
-        {
-            "id" : "91",
-            "question" : "Kicking and throwing ball (child standing facing specialist, throw ball to child, child throws ball back, kick ball to child, child kicks ball back).",
-            "category" : "Movement",
-            "subCategory" : "Object manipulation",
-            "prompt": "If child doesn't react, stimulate the child's movements by gently positioning their arms in a throwing motion or their foot in a kicking motion",
-            "procedure": "Direct the child to come towards you and prepare to catch a ball that you throw at them. Regardless of whether they catch, have them throw the ball back at you by standing at an appropriate distance away from the child, and motion for them to throw the ball back at you the same way you did. Then, regardless of whether they do, kick the ball towards them and then have them mimic you.",
-            "helpers": ["Able to throw and kick the ball at adult", "Unresponsive"],
-            "image": "NLM_276 OTS2_90 2 times throw ball each other",
-            "childViewImage": "",
-            "maxTime": 2,
-            "ageRange": "2 to 4 years"
-        },
-        {
-            "id" : "92",
-            "question" : "Placing Hand (sitting on specialist's lap perpendicular to tablet view, places their hand flat on the table next to them).",
-            "category" : "Visual Motor Integration",
-            "subCategory" : "Tracking",
-            "prompt": "If child doesn't open their hand when brushing the table's edge, then gently open their hand and place it on the table, before repeating the procedure to allow the child to do it themselves.",
-            "procedure": "The child should be in a sitting position on your lap while facing away from table, with the tablet facing both of you. Get the child's attention as you place your hand flat on the table. Then use an upward motion to gently move the child's hand and brush it against the edge of the table. ",
-            "helpers": ["Placed hand on Table", "Did not place hand on table"],
-            "image": "",
-            "childViewImage": "",
-            "maxTime": 60,
-            "ageRange": "2 to 4 years"
-        },
-        {
-            "id" : "93",
-            "question" : "Righting Reaction-Backward (Sitting position on specialist's lap, extend arms and head forward when pulled backward to maintain balance).",
-            "category" : "Reflexes",
-            "subCategory" : "Balance",
-            "prompt": "Tilt the child backwards slowly and gently. Be ready to stop the child from falling if he or she doesn't react.",
-            "procedure": "Have the child sit, back facing toward you, front facing the tablet. Place your hands on child's shoulders and pull the child backwards 20 degrees. - Be ready to stop the child from falling if he or she doesn't react. Child should extend their arms and head forward when pulled backward to maintain balance.",
-            "helpers": ["Anticipates activity", "Unresponsive"],
-            "image": "OTS2_7_Righting_Reaction-Backward",
-            "childViewImage": "",
-            "maxTime": 60,
-            "ageRange": "2 to 4 years"
-        },
-        {
-            "id" : "94",
-            "question" : "Kneejerk reaction: Tap child's knee to test for functioning motor pathways. Child's knee should 'jerk' upwards after tapping the child's knee.",
-            "category" : "Reflex",
-            "subCategory" : "Reflex",
-            "prompt": "If child doesn't react, repeat the task. Make sure adult is hitting the patellar tendon. If child doesn't react after multiple attempts, this could be evidence of damage to the CNS or spinal cord pathways.",
-            "procedure": "Explain the procedure to the child. Have them sit down, and then have them allow adult to tap lightly on the child's patellar tendon. Their knee should 'jerk' upwards in a kicking motion.",
-            "helpers": ["Response", "No response"],
-            "image": "",
-            "childViewImage": "",
-            "maxTime": 60,
-            "ageRange": "2 to 4 years"
-        },
-        {
-            "id" : "95",
-            "question" : "Throwing Paper Airplane 3 feet (Standing position, throws paper airplane within 45 degrees to the side of body).",
-            "category" : "Object manipulation",
-            "subCategory" : "Paper manipulation",
-            "prompt": "if there is no initial reaction then bring the paper closer the child. Provide step by step example of folding paper. If there is stil no reaction then gently guide the child's hands with each fold.",
-            "procedure": "The child should be standing 6 feet away from the camera tablet with their whole body in view of the screen. Have the child take the paper airplane from the previous excercise and have them hold it using the thumb, index and middle fingers along with the space between the thumb and index. Then once they have secured a proper grip have them flick their wrist forward and let go of the plane. After demonstration and instructions, the child should be able to throw the paper airplane forward 3 feet in front of them and within 45 degrees left or right of their body.",
-            "helpers": ["Folded paper without overfolding", "Did not fold plane properly"],
-            "image": "NLM_260 OTS2_82 throw paper airplane_copy action",
-            "childViewImage": "",
-            "maxTime": 180,
-            "ageRange": "2 to 4 years"
-        },
+        }
+        
     ]
 }
