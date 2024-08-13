@@ -7,6 +7,15 @@
 
 import SwiftUI
 
+enum Scores {
+    case low  // TODO
+    case high // Data & Median/Mean match
+    case dynamic
+}
+
+var manualScores: Scores = .high
+
+
 extension Color {
     static let background = Color("ui-background")
     static let complement = Color("ui-complement")

@@ -321,9 +321,18 @@ struct ConfigureReportView: View {
             if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
                 // Extract "scores" array from JSON
                 if let scores = json["scores"] as? [Int] {
-                    //                    print("Scores from JSON")
-                    //                    print(scores)
-                    return scores
+//                    print("Scores from JSON")
+//                    print(scores)
+                    
+                    if manualScores == .low {
+                        return [70,77,75,85,70,84,83]
+                    } else if manualScores == .high {
+                        return [100,77,75,85,72,84,76]
+                    } else {
+                        return scores
+                    }
+                    //return scores
+
                 }
             }
         } catch {
@@ -518,7 +527,9 @@ struct ConfigureReportView: View {
         //        }
         //JSON
         
-        var scoresJSON: [Int] = getScoresFromModel()
+        var scoresJSON: [Int] = getScoresFromJSON()!
+
+        //var scoresJSON: [Int] = getScoresFromModel()
         
         
         var modelCurrentSession: [ChartAndGraphModel] = [
@@ -567,6 +578,9 @@ struct ConfigureReportView: View {
             barDataCompare.append(data)
         }
         
+
+        //barData = [93, 98, 95, 98, 95, 100, 73]
+
         
         self.meanValBar = Int(calculateMean(session: barData))
         self.medianValBar = Int(calculateMedian(session: barData))
@@ -2378,8 +2392,8 @@ extension ConfigureReportView{
                     //                    //160 px extra space for Rule Mark labels (eg mean, median, std dev)
                     ZStack{
                         
-                        
-                        controller(compare: compare, POLin: POLin, POLcomp: POLComp, POLin1: POLin1, median: medianValBar, mean: meanValBar, std: Int(deviationValBar.standardDeviation), vari: Int(deviationValScat.variance), magnify: isMagnified)
+                        controller(compare: compare, POLin: POLin, POLcomp: POLComp, POLin1: POLin1, median: medianValBar, mean: meanValBar, std: Int(deviationValBar.standardDeviation), vari: Int(deviationValBar.variance), magnify: isMagnified)
+
                             .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
                         
                         
@@ -2699,9 +2713,9 @@ extension ConfigureReportView{
                                             .font(.custom("InriaSans-Regular", size: 10))
                                         Rectangle()
                                             .frame(width: 5, height: 40)
-                                            .foregroundStyle(Color(red: 100 / 255, green: 100 / 255, blue: 100 / 255))
-                                        
-                                        
+                                            .foregroundStyle(Color(red: 200 / 255, green: 200 / 255, blue: 200 / 255))
+
+
                                         
                                         Spacer()
                                     } else {

@@ -302,7 +302,15 @@ func getScoresFromJSON() -> [Int]?{
             // Extract "scores" array from JSON
             if let scores = json["scores"] as? [Int] {
 
-                return scores
+                if manualScores == .low {
+                    return [70,77,75,85,70,84,83]
+                } else if manualScores == .high {
+                    return [100,77,75,85,72,84,76]
+                } else {
+                    return scores
+                }
+
+                //return scores
             }
         }
     } catch {
@@ -429,6 +437,7 @@ class metalViewController: UIViewController {
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
+            print("POLIN update: \(POLin)")
             newView.render(barData: barData, barDataCompare: barDataCompare, POLin: POLin, POLComp: POLComp, POLin1: POLin1, median: 0, mean: 0, std: 0, vari: 0, magnify: magnify)
             self.view.addSubview(newView)
         }
@@ -566,7 +575,15 @@ struct controller: UIViewControllerRepresentable {
                 if let scores = json["scores"] as? [Int] {
                     print("Get scores (metal)")
                     print("\(scores)")
-                    return scores
+                    if manualScores == .low {
+                        return [70,77,75,85,70,84,83]
+                    } else if manualScores == .high {
+                        return [100,77,75,85,72,84,76]
+                    } else {
+                        return scores
+                    }
+
+                    //return scores
                 }
             }
         } catch {
@@ -617,6 +634,7 @@ struct controller: UIViewControllerRepresentable {
             newView.prepareForRender()
             print("Render update UIView bar")
 
+            print("POLin updateUI: \(POLin)")
             newView.render(barData: barData, barDataCompare: nil, POLin: POLin, POLComp: POLcomp, POLin1: POLin1, median: median, mean: mean, std: std, vari: vari, magnify: magnify)
             uiViewController.view = newView
         } else {
@@ -676,8 +694,15 @@ struct scatController: UIViewControllerRepresentable {
             if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
                 // Extract "scores" array from JSON
                 if let scores = json["scores"] as? [Int] {
+                    if manualScores == .low {
+                        return [70,77,75,85,70,84,83]
+                    } else if manualScores == .high {
+                        return [100,77,75,85,72,84,76]
+                    } else {
+                        return scores
+                    }
 
-                    return scores
+                    //return scores
                 }
             }
         } catch {
@@ -812,8 +837,15 @@ class MetalCAView: UIView {
             if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
                 // Extract "scores" array from JSON
                 if let scores = json["scores"] as? [Int] {
+                    if manualScores == .low {
+                        return [70,77,75,85,70,84,83]
+                    } else if manualScores == .high {
+                        return [100,77,75,85,72,84,76]
+                    } else {
+                        return scores
+                    }
 
-                    return scores
+                    //return scores
                 }
             }
         } catch {
@@ -960,7 +992,7 @@ class MetalCAView: UIView {
     
     func render(barData: [Int], barDataCompare: [Int]?, POLin: Int, POLComp: Bool, POLin1: Int, median: Int, mean: Int, std: Int, vari: Int, magnify: Bool) {
         print("Median: \(median)")
-        //let barData = [93, 98, 95, 98, 95, 100, 87]
+        //let barData = [93, 98, 95, 98, 95, 100, 73]
         var plot: [Shapes] = []
         var lines: [Shapes] = []
 
@@ -972,7 +1004,7 @@ class MetalCAView: UIView {
         
         let medianColor = vector_float4(253 / 255,149 / 255,38 / 255,1.0)
         let meanColor = vector_float4(56 / 255,175 / 255,197 / 255,1.0)
-        let variColor = vector_float4(100 / 255,100 / 255,100 / 255,0.1)
+        var variColor = vector_float4(100 / 255,100 / 255,100 / 255,0.1)
 
         //Ref lines are drawn with a depth of 0.1.  The depth causes the line to be drawn in the background. A line with a 0.2 or grater depth value would drawn in front of a line with depth 0.1.
         //To draw beind the ref lines, ie for a background fill, the depth can be set the value to < 0.1, or 0.0
@@ -992,97 +1024,12 @@ class MetalCAView: UIView {
         lines.append(Shapes(position: vector_float3(Float(viewportSize.x),-Float(viewportSize.y + 1),0.9), color: lineColor))
         
         
-        var medianSize:Float = 10.0
-        var meanSize:Float = 10.0
+        
 
+        var variWidth:Float  = 55.0
 
-        medianShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(median) / 100.0), 0.1), color: medianColor))
-        medianShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(median) / 100.0), 0.1), color: medianColor))
-        
-        medianShape.append(Shapes(position: vector_float3(-Float(viewportSize.x),-Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(median) / 100.0) - medianSize , 0.1), color: medianColor))
-        
-        medianShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(median) / 100.0) - medianSize , 0.1), color: medianColor))
-        medianShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(median) / 100.0) - medianSize , 0.1), color: medianColor))
-        medianShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(median) / 100.0), 0.1), color: medianColor))
-        
-        
-        meanShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0), 0.1), color: meanColor))
-        meanShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0), 0.1), color: meanColor))
-        
-        meanShape.append(Shapes(position: vector_float3(-Float(viewportSize.x),-Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - meanSize , 0.1), color: meanColor))
-        
-        meanShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - meanSize , 0.1), color: meanColor))
-        meanShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - meanSize , 0.1), color: meanColor))
-        meanShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0), 0.1), color: meanColor))
-        
-        
-        var variSize: Float = Float(viewportSize.y*2) * (Float(std) / 100.0)
-        var variWidth: Float = 20.0
-        var variThick: Float = 10.0
-        
-        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0 ) + variSize, 0.1), color: variColor))
-        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth + variThick, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize, 0.1), color: variColor))
-        
-        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth ,-Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
-        
-        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
-        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth + variThick, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
-        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth + variThick, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize, 0.1), color: variColor))
-        
-        variWidth  = 55.0
-
-        
-        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0 ) - variSize + 10.0, 0.1), color: variColor))
-        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize + 10.0, 0.1), color: variColor))
-        
-        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x),-Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
-        
-        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
-        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
-        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize + 10.0, 0.1), color: variColor))
-        
-        //Top Bar
-        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0 ) + variSize + 10.0, 0.1), color: variColor))
-        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize + 10.0, 0.1), color: variColor))
-        
-        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x),-Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize , 0.1), color: variColor))
-        
-        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize , 0.1), color: variColor))
-        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize , 0.1), color: variColor))
-        variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize + 10.0, 0.1), color: variColor))
-        
-        variSize = Float(viewportSize.y*2) * (Float(vari) / 100.0)
-
-        //RHS std
-        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth / 2, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0 ) + variSize, 0.1), color: variColor))
-        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth / 2 + variThick, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize, 0.1), color: variColor))
-        
-        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth / 2 ,-Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
-        
-        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth / 2, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
-        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth / 2 + variThick, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
-        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth / 2 + variThick, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize, 0.1), color: variColor))
-        
-        
-        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0 ) - variSize - 10.0, 0.1), color: variColor))
-        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize - 10.0, 0.1), color: variColor))
-        
-        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x),-Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
-        
-        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
-        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize , 0.1), color: variColor))
-        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) - variSize - 10.0, 0.1), color: variColor))
-        
-        //Top Bar
-        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0 ) + variSize + 10.0, 0.1), color: variColor))
-        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize + 10.0, 0.1), color: variColor))
-        
-        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x),-Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize , 0.1), color: variColor))
-        
-        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize , 0.1), color: variColor))
-        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize , 0.1), color: variColor))
-        variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth, -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) + variSize + 10.0, 0.1), color: variColor))
-        
+         
+         
         //Point Outlier
         //The metal outlier remover
         var POL: [Shapes] = []
@@ -1095,32 +1042,54 @@ class MetalCAView: UIView {
             POLColor2 = vector_float4(0.0,0.0,0.0,1.0)
         }
         
-        var amt = 0.25
-
-        var POLPNorm:Int = POLin
+        
+        var POLPNorm:Float = Float(POLin)
         var POLPercentage: Float = (Float(POLPNorm)/100.0)
-        var POLPFull = POLPercentage
-        POLPercentage = Float((1.0 + amt)) * POLPFull
-
         var POLPosition:Float = -Float(viewportSize.y) + POLPercentage * Float(viewportSize.y * 2)
         var POLHeight: Float = 15.0
         
-        //adjust to 75% scale
         
-        POLPosition = -Float(viewportSize.y) + (POLPercentage * Float(viewportSize.y * 2))
-        //Add 25%
-        POLPosition = POLPosition - Float(amt) * Float(viewportSize.y * 2)
+        var lowestScore = getLowestScoreRound()
+        var highestScore = getHighestScoreRound()
+        if (magnify && highestScore - lowestScore > 3) {
+            
+            
+            let lowNorm:Float = (Float(getLowestScoreRound()) / 100.0)
 
-        
-        
-        //0.01 allows POL to be drawn in front of everything drawn in .1 incrementing depth scale, and allow a 'most-front' depth to exist.
-        POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor1))
-        POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor1))
-        POL.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor2))
-        
-        POL.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor2))
-        POL.append(Shapes(position: vector_float3(Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor2))
-        POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor1))
+            print("POLP Norm: \(POLPNorm)")
+            POLPNorm = POLPercentage - lowNorm
+            
+            let adjustedAccNum:Float = (POLPNorm * (1.0 - lowNorm)) / 1.0
+            let adjustedAccDen:Float = (1.0 - lowNorm) *  (1.0 - lowNorm) / 1.0
+            
+            POLPNorm = adjustedAccNum / adjustedAccDen
+            
+            POLPosition =  -Float(viewportSize.y ) + Float(POLPNorm * 2) * Float(viewportSize.y)
+            
+            //0.01 allows POL to be drawn in front of everything drawn in .1 incrementing depth scale, and allow a 'most-front' depth to exist.
+            POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor1))
+            POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor1))
+            POL.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor2))
+            
+            POL.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor2))
+            POL.append(Shapes(position: vector_float3(Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor2))
+            POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor1))
+
+            
+            
+        } else {
+            // no magnify
+            //0.01 allows POL to be drawn in front of everything drawn in .1 incrementing depth scale, and allow a 'most-front' depth to exist.
+            POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor1))
+            POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor1))
+            POL.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor2))
+            
+            POL.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor2))
+            POL.append(Shapes(position: vector_float3(Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor2))
+            POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor1))
+
+        }
+
 
         
         var POLPNorm1:Int = POLin1
@@ -1230,6 +1199,7 @@ class MetalCAView: UIView {
             var lowestScore = getLowestScoreRound()
             var highestScore = getHighestScoreRound()
             var y:Double = 0.0
+            var medianTest:Double = 0.0
             var yCompare:Double? = 0.0
             //Y based on barData Parameter
             //25%
@@ -1243,61 +1213,258 @@ class MetalCAView: UIView {
                 if highestScore < 100 {
                     //highestScore += 1
                 }
-                var highestScoreNorm = (Double(highestScore) / 100)
+                
                 
                 
                 var yNorm = scoreNorm
+                var medianNorm = Double(median) / 100
+                var meanNorm = Double(mean) / 100
+                var stdNorm = Double(mean + std) / 100
+                var variNorm = Double(mean + vari) / 100
+                print("Mean: \(mean) Vari: \(variNorm)")
+
+                //print("yNorm: \(scoreNorm) medianNorm \(medianNorm)")
+
                 
-                //Upper outlier
-                yNorm = yNorm + (1.0 - highestScoreNorm)
+                let lowNorm = (Double(getLowestScoreRound()) / 100.0)
                 
-                //Lower outlier
-                var magnifyTo: Double = 1.0
-                var magnifier: Double = magnifyTo
+                yNorm = yNorm - lowNorm
+                medianNorm = medianNorm - lowNorm
+                meanNorm = meanNorm - lowNorm
+                stdNorm = stdNorm - lowNorm
+                variNorm = variNorm - lowNorm
+
                 
-                if lowestScore > 0 {
-                    //lowestScore -= 1
-                }
-                var lowestScoreNorm = (Double(lowestScore) / 100)
-                yNorm = yNorm - (lowestScoreNorm + (1.0 - highestScoreNorm))
-                magnifyTo = magnifyTo - (lowestScoreNorm + (1.0 - highestScoreNorm))
+                //Adjusted accumulation math to calculated the position of the data.
+                let adjustedAccNum:Double = (medianNorm * (1.0 - lowNorm)) / 1.0
+                let adjustedAccDen:Double = (1.0 - lowNorm) *  (1.0 - lowNorm) / 1.0
                 
-                while(magnifyTo < magnifier) {
-                    magnifyTo = magnifyTo * 1.001
-                    yNorm = yNorm * 1.001
-                }
+                let adjustedAccNumMean:Double = (meanNorm * (1.0 - lowNorm)) / 1.0
+                let adjustedAccDenMean:Double = (1.0 - lowNorm) *  (1.0 - lowNorm) / 1.0
+                
+                let adjustedAccNumY:Double = (yNorm * (1.0 - lowNorm)) / 1.0
+                let adjustedAccDenY:Double = (1.0 - lowNorm) *  (1.0 - lowNorm) / 1.0
+                
+                let adjustedAccNumStd:Double = (stdNorm * (1.0 - lowNorm)) / 1.0
+                let adjustedAccDenStd:Double = (1.0 - lowNorm) *  (1.0 - lowNorm) / 1.0
+                
+                let adjustedAccNumVari:Double = (variNorm * (1.0 - lowNorm)) / 1.0
+                let adjustedAccDenVari:Double = (1.0 - lowNorm) *  (1.0 - lowNorm) / 1.0
+                
+                
+                yNorm = adjustedAccNumY / adjustedAccDenY
+                medianNorm = adjustedAccNum / adjustedAccDen
+                meanNorm = adjustedAccNumMean / adjustedAccDenMean
+                stdNorm = adjustedAccNumStd / adjustedAccDenStd
+                
+                variNorm = adjustedAccNumVari / adjustedAccDenVari
+
+                
+                
+ 
+                
+
+
+
+
+    
+                
+//                meanShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * Float(1 - magnifyTo) * (Float(meanTest) / 100) , 0.1), color: meanColor))
+//                meanShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * Float(1 - magnifyTo) * (Float(meanTest) / 100) , 0.1), color: meanColor))
+//                
+//                meanShape.append(Shapes(position: vector_float3(-Float(viewportSize.x),-Float(viewportSize.y ) + Float(viewportSize.y*2) * Float(1 - magnifyTo) * (Float(meanTest) / 100)  - meanSize , 0.1), color: meanColor))
+//                
+//                meanShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * Float(1 - magnifyTo) * (Float(meanTest) / 100)  - meanSize , 0.1), color: meanColor))
+//                meanShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * Float(1 - magnifyTo) * (Float(meanTest) / 100)  - meanSize , 0.1), color: meanColor))
+//                meanShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * Float(1 - magnifyTo) * (Float(meanTest) / 100) , 0.1), color: meanColor))
+//                
+                
+                
+                //var medianTest:Int = 77
+                var lowestScoreTest:Float = 70.0
+                //medianTest = Int((30.0 / (Float(medianTest) - lowestScoreTest)) * 100.0)
+                
+                
+                var medianSize:Float = 10.0
+
+                
+                var meanTest = 25
+
                 
                 
                 print("")
                 print("")
                 yNorm = yNorm * 2
+                medianNorm = medianNorm * 2
+                meanNorm = meanNorm * 2
+                stdNorm = stdNorm * 2
+                variNorm = variNorm * 2
                 
                 var amot:Double = 0.0
                 var yNormFull = yNorm
+                var medianFull = medianNorm
+                
                 //yNorm = (1.0 + amot * 2) * yNormFull
                 
                 var magnifiedViewport = Double(viewportSize.y)
                 y = yNorm * magnifiedViewport
+                var medianBar = Int(medianNorm * magnifiedViewport)
+                var meanBar = Int(meanNorm * magnifiedViewport)
+                var stdBar = Int(stdNorm * magnifiedViewport)
+                var variBar = Int(variNorm * magnifiedViewport)
                 
+
+                medianShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(medianBar), 0.1), color: medianColor))
+                medianShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(medianBar), 0.1), color: medianColor))
+                
+                medianShape.append(Shapes(position: vector_float3(-Float(viewportSize.x),-Float(viewportSize.y ) + Float(medianBar) - medianSize , 0.1), color: medianColor))
+                
+                medianShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(medianBar) - medianSize , 0.1), color: medianColor))
+                medianShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(medianBar) - medianSize , 0.1), color: medianColor))
+                medianShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(medianBar), 0.1), color: medianColor))
+//
+//                
+                print("Mean for meanShape: \(mean)")
+
+                
+                meanShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(meanBar), 0.1), color: meanColor))
+                meanShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(meanBar), 0.1), color: meanColor))
+                
+                meanShape.append(Shapes(position: vector_float3(-Float(viewportSize.x),-Float(viewportSize.y ) + Float(meanBar) - medianSize , 0.1), color: meanColor))
+                
+                meanShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(meanBar) - medianSize , 0.1), color: meanColor))
+                meanShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(meanBar) - medianSize , 0.1), color: meanColor))
+                meanShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(meanBar), 0.1), color: meanColor))
+                
+                
+                
+                
+                //var variSize: Float = Float(viewportSize.y*2) * (Float(std) / 100.0)
+                var variWidth: Float = 20.0
+                var variThick: Float = 10.0
+                
+                print("stdbarZ: \(stdBar)")
+                //stdBar = abs(stdBar)
+                
+                
+                
+                //LHS
+                if(MOTScoreIndex == 0){
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth + 3, -Float( viewportSize.y ) + Float(meanBar) + Float(abs(stdBar - meanBar)), 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth + variThick + 3, -Float(viewportSize.y ) + Float(stdBar), 0.1), color: variColor))
+                    
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth + 3,-Float( viewportSize.y ) + Float(meanBar) - Float(abs(stdBar - meanBar)) , 0.1), color: variColor))
+                    
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth + 3, -Float( viewportSize.y ) + Float(meanBar) - Float(abs(stdBar - meanBar)), 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth + variThick + 3, -Float( viewportSize.y ) + Float(meanBar) - Float(abs(stdBar - meanBar)) , 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth + variThick + 3, -Float( viewportSize.y ) + Float(meanBar) + Float(abs(stdBar - meanBar)), 0.1), color: variColor))
+                    
+
+                    //Top bar
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth - 20, -Float( viewportSize.y ) + Float(meanBar) + Float(abs(stdBar - meanBar)), 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth + 20 + variThick, -Float(viewportSize.y ) + Float(meanBar) + Float(abs(stdBar - meanBar)), 0.1), color: variColor))
+                    
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth - 20,-Float( viewportSize.y ) + Float(meanBar) + Float(abs(stdBar - meanBar) - Int(variThick)) , 0.1), color: variColor))
+                    
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth - 20, -Float( viewportSize.y ) + Float(meanBar) + Float(abs(stdBar - meanBar) - Int(variThick)), 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth + 20 + variThick, -Float( viewportSize.y ) + Float(meanBar) + Float(abs(stdBar - meanBar) - Int(variThick)) , 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth + 20 + variThick, -Float( viewportSize.y ) + Float(meanBar) + Float(abs(stdBar - meanBar)), 0.1), color: variColor))
+                    
+                    
+                    //Bottom bar
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth - 20, -Float( viewportSize.y ) + Float(meanBar) - Float(abs(stdBar - meanBar)), 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth + 20 + variThick, -Float(viewportSize.y ) + Float(meanBar) - Float(abs(stdBar - meanBar)), 0.1), color: variColor))
+                    
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth - 20,-Float( viewportSize.y ) + Float(meanBar) - Float(abs(stdBar - meanBar) - Int(variThick)) , 0.1), color: variColor))
+                    
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth - 20, -Float( viewportSize.y ) + Float(meanBar) - Float(abs(stdBar - meanBar) - Int(variThick)), 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth + 20 + variThick, -Float( viewportSize.y ) + Float(meanBar) - Float(abs(stdBar - meanBar) - Int(variThick)) , 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth + 20 + variThick, -Float( viewportSize.y ) + Float(meanBar) - Float(abs(stdBar - meanBar)), 0.1), color: variColor))
+                    
+                    
+                    
+                    // RHS
+                    variColor = vector_float4(200 / 255,200 / 255,200 / 255,0.1)
+
+                    print("Viewport size: \(viewportSize.x)")
+                    
+                    //body bar
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + variThick - 4, -Float( viewportSize.y ) + Float(meanBar) + Float(abs(variBar - meanBar)), 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + 0 - 4, -Float(viewportSize.y ) + Float(meanBar) + Float(abs(variBar - meanBar)), 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + variThick - 4,-Float( viewportSize.y ) + Float(meanBar) - Float(abs(variBar - meanBar)) , 0.1), color: variColor))
+                    
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + variThick - 4, -Float( viewportSize.y ) + Float(meanBar) - Float(abs(variBar - meanBar)), 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + 0 - 4, -Float( viewportSize.y ) + Float(meanBar) - Float(abs(variBar - meanBar)) , 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + 0 - 4, -Float( viewportSize.y ) + Float(meanBar) + Float(abs(variBar - meanBar)), 0.1), color: variColor))
+                    
+                    
+                    
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth - 20, -Float( viewportSize.y ) + Float(meanBar) + Float(abs(variBar - meanBar)), 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + 20 + variThick, -Float(viewportSize.y ) + Float(meanBar) + Float(abs(variBar - meanBar)), 0.1), color: variColor))
+                    
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth - 20,-Float( viewportSize.y ) + Float(meanBar) + Float(abs(variBar - meanBar) - Int(variThick)) , 0.1), color: variColor))
+                    
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth - 20, -Float( viewportSize.y ) + Float(meanBar) + Float(abs(variBar - meanBar) - Int(variThick)), 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + 20 + variThick, -Float( viewportSize.y ) + Float(meanBar) + Float(abs(variBar - meanBar) - Int(variThick)) , 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + 20 , -Float( viewportSize.y ) + Float(meanBar) + Float(abs(variBar - meanBar)), 0.1), color: variColor))
+                    
+                    
+                    
+                    //Bottom bar
+                    
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth - 20, -Float( viewportSize.y ) + Float(meanBar) - Float(abs(variBar - meanBar)), 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + 20 + variThick, -Float(viewportSize.y ) + Float(meanBar) - Float(abs(variBar - meanBar)), 0.1), color: variColor))
+                    
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth - 20,-Float( viewportSize.y ) + Float(meanBar) - Float(abs(variBar - meanBar) - Int(variThick)) , 0.1), color: variColor))
+                    
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth - 20, -Float( viewportSize.y ) + Float(meanBar) - Float(abs(variBar - meanBar) - Int(variThick)), 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + 20 + variThick, -Float( viewportSize.y ) + Float(meanBar) - Float(abs(variBar - meanBar) - Int(variThick)) , 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + 20 , -Float( viewportSize.y ) + Float(meanBar) - Float(abs(variBar - meanBar)), 0.1), color: variColor))
+                    
+                    //Top bar
+    //                variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth - 20, -Float( viewportSize.y ) + Float(meanBar) + Float(abs(stdBar - meanBar)), 0.1), color: variColor))
+    //                variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth + 20 + variThick, -Float(viewportSize.y ) + Float(meanBar) + Float(abs(stdBar - meanBar)), 0.1), color: variColor))
+    //
+    //                variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth - 20,-Float( viewportSize.y ) + Float(meanBar) + Float(abs(stdBar - meanBar) - Int(variThick)) , 0.1), color: variColor))
+    //
+    //                variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth - 20, -Float( viewportSize.y ) + Float(meanBar) + Float(abs(stdBar - meanBar) - Int(variThick)), 0.1), color: variColor))
+    //                variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth + 20 + variThick, -Float( viewportSize.y ) + Float(meanBar) + Float(abs(stdBar - meanBar) - Int(variThick)) , 0.1), color: variColor))
+    //                variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth + 20 + variThick, -Float( viewportSize.y ) + Float(meanBar) + Float(abs(stdBar - meanBar)), 0.1), color: variColor))
+    //
+    //
+    //                //Bottom bar
+    //                variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth - 20, -Float( viewportSize.y ) + Float(meanBar) - Float(abs(stdBar - meanBar)), 0.1), color: variColor))
+    //                variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth + 20 + variThick, -Float(viewportSize.y ) + Float(meanBar) - Float(abs(stdBar - meanBar)), 0.1), color: variColor))
+    //
+    //                variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth - 20,-Float( viewportSize.y ) + Float(meanBar) - Float(abs(stdBar - meanBar) - Int(variThick)) , 0.1), color: variColor))
+    //
+    //                variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth - 20, -Float( viewportSize.y ) + Float(meanBar) - Float(abs(stdBar - meanBar) - Int(variThick)), 0.1), color: variColor))
+    //                variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth + 20 + variThick, -Float( viewportSize.y ) + Float(meanBar) - Float(abs(stdBar - meanBar) - Int(variThick)) , 0.1), color: variColor))
+    //                variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + variWidth + 20 + variThick, -Float( viewportSize.y ) + Float(meanBar) - Float(abs(stdBar - meanBar)), 0.1), color: variColor))
+                    
+
+                }
+
+    
                 var yNormCompare: Double?
                 if (barDataCompare != nil) {
-                    scoreNorm = Double(barDataCompareOutlier[MOTScoreIndex]) / 100
-
-                    
-                    yNormCompare = scoreNorm
-                    yNormCompare = yNormCompare! + (1.0 - highestScoreNorm)
-
-                    magnifyTo = 1.0
-                    magnifier = magnifyTo
-                    
-                    yNormCompare = yNormCompare! - (lowestScoreNorm + (1.0 - highestScoreNorm))
-                    magnifyTo = magnifyTo - (lowestScoreNorm + (1.0 - highestScoreNorm))
-                    while(magnifyTo < magnifier) {
-                        magnifyTo = magnifyTo * 1.001
-                        yNormCompare = yNormCompare! * 1.001
-                    }
-                    yNormCompare = yNormCompare! * 2
-                    yCompare = yNormCompare! * magnifiedViewport
+//                    scoreNorm = Double(barDataCompareOutlier[MOTScoreIndex]) / 100
+//
+//                    
+//                    yNormCompare = scoreNorm
+//                    yNormCompare = yNormCompare! + (1.0 - highestScoreNorm)
+//
+//                    var magnifyTo = 1.0
+//                    magnifier = magnifyTo
+//                    
+//                    yNormCompare = yNormCompare! - (lowestScoreNorm + (1.0 - highestScoreNorm))
+//                    magnifyTo = magnifyTo - Float((lowestScoreNorm + (1.0 - highestScoreNorm)))
+//                    while(magnifyTo < magnifier) {
+//                        magnifyTo = magnifyTo * 1.001
+//                        yNormCompare = yNormCompare! * 1.001
+//                    }
+//                    yNormCompare = yNormCompare! * 2
+//                    yCompare = yNormCompare! * magnifiedViewport
                     
                 }
             }
@@ -1320,6 +1487,34 @@ class MetalCAView: UIView {
                 yNorm = yNorm - (lowestScoreNorm)
                 magnifyTo = magnifyTo - (lowestScoreNorm)
                 print("yNorm - \(lowestScoreNorm): \(yNorm)")
+                
+                
+                var meanSize:Float = 10.0
+
+
+                
+                meanShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) * Float(magnifyTo * 2) , 0.1), color: meanColor))
+                meanShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) * Float(magnifyTo * 2) , 0.1), color: meanColor))
+                
+                meanShape.append(Shapes(position: vector_float3(-Float(viewportSize.x),-Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) * Float(magnifyTo * 2)  - meanSize , 0.1), color: meanColor))
+                
+                meanShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) * Float(magnifyTo * 2)  - meanSize , 0.1), color: meanColor))
+                meanShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) * Float(magnifyTo * 2)  - meanSize , 0.1), color: meanColor))
+                meanShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) * Float(magnifyTo * 2) , 0.1), color: meanColor))
+                
+                
+                
+                var medianSize:Float = 10.0
+
+                medianShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * ((Float(median) / 100.0) * Float(magnifyTo * 2)), 0.1), color: medianColor))
+                medianShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * ((Float(median) / 100.0) * Float(magnifyTo * 2)), 0.1), color: medianColor))
+                
+                medianShape.append(Shapes(position: vector_float3(-Float(viewportSize.x),-Float(viewportSize.y ) + Float(viewportSize.y*2) * ((Float(median) / 100.0) * Float(magnifyTo * 2)) - medianSize , 0.1), color: medianColor))
+                
+                medianShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * ((Float(median) / 100.0) * Float(magnifyTo * 2)) - medianSize , 0.1), color: medianColor))
+                medianShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * ((Float(median) / 100.0) * Float(magnifyTo * 2)) - medianSize , 0.1), color: medianColor))
+                medianShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * ((Float(median) / 100.0) * Float(magnifyTo * 2)), 0.1), color: medianColor))
+                
                 
                 while(magnifyTo < magnifier) {
                     magnifyTo = magnifyTo * 1.001
@@ -1351,6 +1546,8 @@ class MetalCAView: UIView {
                     
     
                 }
+                
+                
             }
             //No magnification
             else {
@@ -1358,12 +1555,16 @@ class MetalCAView: UIView {
                 //Standard View
                 
                 var yNorm = Double(barDataOutlier[MOTScoreIndex]) / 100 * 2
+                var medianNorm = Double(median) / 100 * 2
+                var medianMagnified: Float
     
                 var amot:Double = 0.0
                 var yNormFull = yNorm
+                var medianFull = median
                 //yNorm = (1.0 + amot * 2) * yNormFull
 
                 y = yNorm * Double(viewportSize.y) - ((amot * 2.0) * Double(viewportSize.y))
+                
     
                 var yNormCompare: Double?
                 if (barDataCompare != nil) {
@@ -1374,6 +1575,128 @@ class MetalCAView: UIView {
                     yNormCompare = YNormCompareFull!
                     yCompare = yNormCompare! * Double(viewportSize.y)  - ((amot * 2.0) * Double(viewportSize.y))
                     
+                }
+                
+                var meanSize:Float = 10.0
+
+
+                
+                
+                meanShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0)  , 0.1), color: meanColor))
+                meanShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) , 0.1), color: meanColor))
+                
+                meanShape.append(Shapes(position: vector_float3(-Float(viewportSize.x),-Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0)  - meanSize , 0.1), color: meanColor))
+                
+                meanShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0)  - meanSize , 0.1), color: meanColor))
+                meanShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0)  - meanSize , 0.1), color: meanColor))
+                meanShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * (Float(mean) / 100.0) , 0.1), color: meanColor))
+                
+                
+                
+                var medianSize:Float = 10.0
+
+                medianShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * ((Float(median) / 100.0) ), 0.1), color: medianColor))
+                medianShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * ((Float(median) / 100.0) ), 0.1), color: medianColor))
+                
+                medianShape.append(Shapes(position: vector_float3(-Float(viewportSize.x),-Float(viewportSize.y ) + Float(viewportSize.y*2) * ((Float(median) / 100.0)) - medianSize , 0.1), color: medianColor))
+                
+                medianShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * ((Float(median) / 100.0)) - medianSize , 0.1), color: medianColor))
+                medianShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * ((Float(median) / 100.0) ) - medianSize , 0.1), color: medianColor))
+                medianShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * ((Float(median) / 100.0) ), 0.1), color: medianColor))
+                
+                
+                
+                
+                var meanBar = mean
+                var variBar = std
+                
+                var variSegment =  Float(viewportSize.y*2) * (Float(variBar) / 100.0)
+                var meanSegment = Float(viewportSize.y*2) * (Float(mean) / 100.0)
+                var variThick: Float = 10.0
+
+
+                print("Viewport size: \(viewportSize.x)")
+                
+                
+                variColor = vector_float4(100 / 255,100 / 255,100 / 255,0.1)
+
+                
+                if (MOTScoreIndex == 0) {
+                    //body bar
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + 100 - variWidth + variThick - 3, -Float( viewportSize.y ) + meanSegment + variSegment, 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + 100  - variWidth + 0 - 3, -Float(viewportSize.y ) + meanSegment + variSegment, 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + 100 - variWidth + variThick - 3,-Float( viewportSize.y ) + meanSegment - variSegment , 0.1), color: variColor))
+                    
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + 100 - variWidth + variThick - 3, -Float( viewportSize.y )  + meanSegment - variSegment, 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + 100  - variWidth + 0 - 3, -Float( viewportSize.y )  + meanSegment - variSegment, 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + 100  - variWidth + 0 - 3, -Float( viewportSize.y )  + meanSegment + variSegment, 0.1), color: variColor))
+                    
+                    
+                    
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + 100  - variWidth - 20, -Float( viewportSize.y ) + meanSegment + variSegment, 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + 100  - variWidth + 20 + variThick, -Float(viewportSize.y ) + meanSegment + variSegment, 0.1), color: variColor))
+                    
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + 100  - variWidth - 20,-Float( viewportSize.y )  + meanSegment + variSegment - Float(variThick), 0.1), color: variColor))
+                    
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + 100  - variWidth - 20, -Float( viewportSize.y )  + meanSegment + variSegment - Float(variThick), 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + 100  - variWidth + 20 + variThick, -Float( viewportSize.y )  + meanSegment + variSegment - Float(variThick) , 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + 100  - variWidth + 20 + variThick, -Float( viewportSize.y )  + meanSegment + variSegment, 0.1), color: variColor))
+                    //
+                    //
+                    //
+                    //                //Bottom bar
+                    
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + 100  - variWidth - 20, -Float( viewportSize.y ) + meanSegment - variSegment, 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + 100  - variWidth + 20 + variThick, -Float(viewportSize.y ) + meanSegment - variSegment, 0.1), color: variColor))
+                    
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + 100  - variWidth - 20,-Float( viewportSize.y ) + meanSegment - variSegment - Float(variThick) , 0.1), color: variColor))
+                    
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + 100  - variWidth - 20, -Float( viewportSize.y ) + meanSegment - variSegment - Float(variThick), 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + 100  - variWidth + 20 + variThick, -Float( viewportSize.y ) + meanSegment - variSegment - Float(variThick) , 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(-Float(viewportSize.x) + 100  - variWidth + 20 + variThick, -Float( viewportSize.y ) + meanSegment - variSegment, 0.1), color: variColor))
+                    //
+                    variColor = vector_float4(200 / 255,200 / 255,200 / 255,0.1)
+                    
+                    
+                    //RHS
+                    
+                    variBar = vari
+                    
+                    variSegment =  Float(viewportSize.y*2) * (Float(variBar) / 100.0)
+
+                    //body bar
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + variThick - 0, -Float( viewportSize.y ) + meanSegment + variSegment, 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + 0 - 0, -Float(viewportSize.y ) + meanSegment + variSegment, 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + variThick - 0,-Float( viewportSize.y ) + meanSegment - variSegment , 0.1), color: variColor))
+                    
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + variThick - 0, -Float( viewportSize.y )  + meanSegment - variSegment, 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + 0 - 0, -Float( viewportSize.y )  + meanSegment - variSegment, 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + 0 - 0, -Float( viewportSize.y )  + meanSegment + variSegment, 0.1), color: variColor))
+                    
+                    
+                    
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth - 20, -Float( viewportSize.y ) + meanSegment + variSegment, 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + 20 + variThick, -Float(viewportSize.y ) + meanSegment + variSegment, 0.1), color: variColor))
+                    
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth - 20,-Float( viewportSize.y )  + meanSegment + variSegment - Float(variThick), 0.1), color: variColor))
+                    
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth - 20, -Float( viewportSize.y )  + meanSegment + variSegment - Float(variThick), 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + 20 + variThick, -Float( viewportSize.y )  + meanSegment + variSegment - Float(variThick) , 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + 20 + variThick, -Float( viewportSize.y )  + meanSegment + variSegment, 0.1), color: variColor))
+                    //
+                    //
+                    //
+                    //                //Bottom bar
+                    
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth - 20, -Float( viewportSize.y ) + meanSegment - variSegment, 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + 20 + variThick, -Float(viewportSize.y ) + meanSegment - variSegment, 0.1), color: variColor))
+                    
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth - 20,-Float( viewportSize.y ) + meanSegment - variSegment - Float(variThick) , 0.1), color: variColor))
+                    
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth - 20, -Float( viewportSize.y ) + meanSegment - variSegment - Float(variThick), 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + 20 + variThick, -Float( viewportSize.y ) + meanSegment - variSegment - Float(variThick) , 0.1), color: variColor))
+                    variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + 20 + variThick, -Float( viewportSize.y ) + meanSegment - variSegment, 0.1), color: variColor))
+                    //
                 }
             }
 
@@ -1468,19 +1791,28 @@ class MetalCAView: UIView {
         renderEncoder?.setVertexBytes(POL, length: MemoryLayout<Shapes>.size * POL.count, index: 0)
         renderEncoder?.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: POL.count)
         
+        
+        
         renderEncoder?.setVertexBytes(POL1, length: MemoryLayout<Shapes>.size * POL1.count, index: 0)
         renderEncoder?.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: POL1.count)
         
-        renderEncoder?.setVertexBytes(medianShape, length: MemoryLayout<Shapes>.size * medianShape.count, index: 0)
-        renderEncoder?.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: medianShape.count)
         
-        renderEncoder?.setVertexBytes(meanShape, length: MemoryLayout<Shapes>.size * meanShape.count, index: 0)
-        renderEncoder?.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: meanShape.count)
-        
+        if medianShape.count != 0 {
+            renderEncoder?.setVertexBytes(medianShape, length: MemoryLayout<Shapes>.size * medianShape.count, index: 0)
+            renderEncoder?.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: medianShape.count)
+        }
+        if meanShape.count != 0 {
+            renderEncoder?.setVertexBytes(meanShape, length: MemoryLayout<Shapes>.size * meanShape.count, index: 0)
+            renderEncoder?.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: meanShape.count)
+        }
+
+        if variShape.count != 0 {
+            renderEncoder?.setVertexBytes(variShape, length: MemoryLayout<Shapes>.size * variShape.count, index: 0)
+            renderEncoder?.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: variShape.count)
+        }
 
         
-        renderEncoder?.setVertexBytes(variShape, length: MemoryLayout<Shapes>.size * variShape.count, index: 0)
-        renderEncoder?.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: variShape.count)
+        
         renderEncoder?.endEncoding()
         commandBuffer?.present(currentDrawable)
         commandBuffer?.commit()
@@ -1799,19 +2131,53 @@ class scatMetalCAView: UIView {
             POLColor2 = vector_float4(0.0,0.0,0.0,1.0)
         }
         
-
-        var POLPNorm:Int = POLin
+        var POLPNorm:Float = Float(POLin)
         var POLPercentage: Float = (Float(POLPNorm)/100.0)
         var POLPosition:Float = -Float(viewportSize.y) + POLPercentage * Float(viewportSize.y * 2)
         var POLHeight: Float = 15.0
-        //0.01 allows POL to be drawn in front of everything drawn in .1 incrementing depth scale, and allow a 'most-front' depth to exist.
-        POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor1))
-        POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor1))
-        POL.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor2))
         
-        POL.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor2))
-        POL.append(Shapes(position: vector_float3(Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor2))
-        POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor1))
+        
+        var lowestScore = getLowestScoreRound()
+        var highestScore = getHighestScoreRound()
+        if (magnify && highestScore - lowestScore > 3) {
+            
+            
+            let lowNorm:Float = (Float(getLowestScoreRound()) / 100.0)
+
+            print("POLP Norm: \(POLPNorm)")
+            POLPNorm = POLPercentage - lowNorm
+            
+            let adjustedAccNum:Float = (POLPNorm * (1.0 - lowNorm)) / 1.0
+            let adjustedAccDen:Float = (1.0 - lowNorm) *  (1.0 - lowNorm) / 1.0
+            
+            POLPNorm = adjustedAccNum / adjustedAccDen
+            
+            POLPosition =  -Float(viewportSize.y ) + Float(POLPNorm * 2) * Float(viewportSize.y)
+            
+            //0.01 allows POL to be drawn in front of everything drawn in .1 incrementing depth scale, and allow a 'most-front' depth to exist.
+            POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor1))
+            POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor1))
+            POL.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor2))
+            
+            POL.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor2))
+            POL.append(Shapes(position: vector_float3(Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor2))
+            POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor1))
+
+            
+            
+        } else {
+            // no magnify
+            //0.01 allows POL to be drawn in front of everything drawn in .1 incrementing depth scale, and allow a 'most-front' depth to exist.
+            POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor1))
+            POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor1))
+            POL.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor2))
+            
+            POL.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor2))
+            POL.append(Shapes(position: vector_float3(Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor2))
+            POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor1))
+
+        }
+
 
         
         var POLPNorm1:Int = POLin1
