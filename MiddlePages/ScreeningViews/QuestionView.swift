@@ -249,6 +249,18 @@ struct QuestionView: View {
                     sessionViewModel.incorrect[sessionViewModel.questionIndex] = 1
                     sessionViewModel.skip[sessionViewModel.questionIndex] = 0
                     
+
+                    //Create the category if it does not exist in the array
+                    if let currentCategory = sessionViewModel.scores[sessionViewModel.activeQuestion.category] {
+
+                        
+                        sessionViewModel.categoryCount[sessionViewModel.activeQuestion.category]! += 1
+                        
+                    } else {
+                        sessionViewModel.scores[sessionViewModel.activeQuestion.category] = 0
+                        sessionViewModel.categoryCount[sessionViewModel.activeQuestion.category] = 1
+                    }
+                    
                     self.sessionViewModel.nextQuestion()
                 } label: {
                     Text("0")
@@ -378,6 +390,19 @@ struct QuestionView: View {
                     sessionViewModel.skip[sessionViewModel.questionIndex] = 0
                     
                     self.sessionViewModel.nextQuestion()
+                    
+                    print("Category: \(sessionViewModel.activeQuestion.category) +1")
+                    //Create the category if it does not exist in the array, add 1 to the score
+                    if let currentCategory = sessionViewModel.scores[sessionViewModel.activeQuestion.category] {
+                        sessionViewModel.scores[sessionViewModel.activeQuestion.category]! += 1
+                        
+                        sessionViewModel.categoryCount[sessionViewModel.activeQuestion.category]! += 1
+                        
+                    } else {
+                        sessionViewModel.scores[sessionViewModel.activeQuestion.category] = 1
+                        sessionViewModel.categoryCount[sessionViewModel.activeQuestion.category] = 1
+                    }
+                    
                 } label: {
                     Text("+1")
                         .font(.inriaBoldSubtitle)
@@ -506,6 +531,20 @@ var body: some View {
                         sessionViewModel.incorrect[ sessionViewModel.questionIndex] = 0
                         sessionViewModel.skip[ sessionViewModel.questionIndex] = 1
                         
+                        
+                        //Skip counts as incorrect
+                        if let currentCategory = sessionViewModel.scores[sessionViewModel.activeQuestion.category] {
+
+                            
+                            sessionViewModel.categoryCount[sessionViewModel.activeQuestion.category]! += 1
+                            
+                        } else {
+                            sessionViewModel.scores[sessionViewModel.activeQuestion.category] = 0
+                            sessionViewModel.categoryCount[sessionViewModel.activeQuestion.category] = 1
+                        }
+                        
+                        
+                        
                         self.sessionViewModel.nextQuestion()
                     } label: {
                         Text("Skip")
@@ -549,6 +588,8 @@ var body: some View {
     .navigationTitle("Screening")
     .onAppear {
         self.sessionViewModel.section = .main;
+        
+        
     }
 }
 }
