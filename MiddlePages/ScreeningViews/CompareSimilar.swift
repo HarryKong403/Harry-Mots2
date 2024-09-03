@@ -141,6 +141,18 @@ struct CompareSimilar: View {
                         .padding()
                     }
                     
+//                    Button(action: {
+//                        generatePDF()
+//                    }, label: {
+//                        Text(" Print as PDF ")
+//                    })
+//                    .font(.system(size: 25))
+//                    .background(Color.orange)
+//                    .foregroundColor(Color.black)
+//                    .cornerRadius(20)
+//                    .padding()
+
+                    
                     TabView {
                         CityChartView(cityData: cityData)
                             .tabItem {
@@ -198,6 +210,7 @@ struct DistrictChartView: View {
     var body: some View {
         ScrollView {
             VStack {
+                
                 Text("School District")
                     .font(.inriaBold)
                     .padding()
@@ -428,6 +441,16 @@ struct CityChartView: View {
     var body: some View {
         ScrollView{
             VStack {
+                Button(action: {
+                    generatePDF()
+                }, label: {
+                    Text(" Print as PDF ")
+                })
+                .font(.system(size: 25))
+                .background(Color.orange)
+                .foregroundColor(Color.black)
+                .cornerRadius(20)
+                .padding()
                 Text("City")
                     .font(.inriaBold)
                     .padding()
@@ -712,3 +735,66 @@ struct ConstantMenu: View {
         .shadow(radius: 10)
     }
 }
+
+extension View {
+    func asImage() -> UIImage {
+        let controller = UIHostingController(rootView: self)
+        let view = controller.view
+
+        let targetSize = controller.view.intrinsicContentSize
+        view?.bounds = CGRect(origin: .zero, size: targetSize)
+        view?.backgroundColor = .clear
+
+        let renderer = UIGraphicsImageRenderer(size: targetSize)
+
+        return renderer.image { _ in
+            view?.drawHierarchy(in: controller.view.bounds, afterScreenUpdates: true)
+        }
+    }
+}
+
+func generatePDF() {
+    let image = CompareSimilar().asImage()
+    
+    if let documentDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first {
+        let outputFileURL = documentDirectory.appendingPathComponent("GeneratedPDF.pdf")
+        let pdfRenderer = UIGraphicsPDFRenderer(bounds: CGRect(origin: .zero, size: image.size))
+        
+        do {
+            try pdfRenderer.writePDF(to: outputFileURL) { (context) in
+                context.beginPage()
+                image.draw(at: CGPoint.zero)
+            }
+            print("PDF saved at: \(outputFileURL)")
+        } catch {
+            print("Could not save PDF: \(error)")
+        }
+    }
+}
+
+func presentShareSheet(data: Data, fileName: String) {
+    let temporaryURL = FileManager.default.temporaryDirectory.appendingPathComponent(fileName)
+
+    do {
+        try data.write(to: temporaryURL)
+        let activityController = UIActivityViewController(activityItems: [temporaryURL], applicationActivities: nil)
+
+        if let currentVC = UIApplication.shared.windows.first?.rootViewController {
+            currentVC.present(activityController, animated: true, completion: nil)
+        }
+    } catch {
+        print("Could not write file to temporary location: \(error)")
+    }
+}
+
+func generateAndSharePDF() {
+    let image = CompareSimilar().asImage()
+    let pdfRenderer = UIGraphicsPDFRenderer(bounds: CGRect(origin: .zero, size: image.size))
+    let pdfData = pdfRenderer.pdfData { context in
+        context.beginPage()
+        image.draw(at: .zero)
+    }
+    print("got here")
+        presentShareSheet(data: pdfData, fileName: "GeneratedPDF.pdf")
+}
+

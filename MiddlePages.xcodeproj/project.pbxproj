@@ -82,6 +82,17 @@
 		B47243FF2957D4AC0074379F /* SignUpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B47243FE2957D4AC0074379F /* SignUpView.swift */; };
 		B47244012957D54D0074379F /* TextFieldsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B47244002957D54D0074379F /* TextFieldsView.swift */; };
 		B71DC8782BE9968400F48467 /* ComparisonSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B71DC8772BE9968400F48467 /* ComparisonSettings.swift */; };
+		B72710582C73E28B003D9B73 /* app.py in Resources */ = {isa = PBXBuildFile; fileRef = B72710572C73E28B003D9B73 /* app.py */; };
+		B727105A2C73E3F9003D9B73 /* bciConnect.py in Resources */ = {isa = PBXBuildFile; fileRef = B72710592C73E3F9003D9B73 /* bciConnect.py */; };
+		B727105C2C73EA08003D9B73 /* BlueToothViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B727105B2C73EA08003D9B73 /* BlueToothViewModel.swift */; };
+		B754D3B52C8290D6008C6AF2 /* OpenBCI.swift in Sources */ = {isa = PBXBuildFile; fileRef = B754D3B42C8290D6008C6AF2 /* OpenBCI.swift */; };
+		B754D3B92C829109008C6AF2 /* OpenBCIManager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B7DE03502C577025001ABBC1 /* OpenBCIManager.cpp */; };
+		B754D3BA2C829109008C6AF2 /* OpenBCIManager.hpp in Sources */ = {isa = PBXBuildFile; fileRef = B7DE03512C577025001ABBC1 /* OpenBCIManager.hpp */; };
+		B754D3BB2C829109008C6AF2 /* MiddlePages-Bridging-Header.h in Sources */ = {isa = PBXBuildFile; fileRef = B7DE034F2C577024001ABBC1 /* MiddlePages-Bridging-Header.h */; };
+		B754D3BC2C829109008C6AF2 /* app.py in Sources */ = {isa = PBXBuildFile; fileRef = B72710572C73E28B003D9B73 /* app.py */; };
+		B754D3BD2C829109008C6AF2 /* bciConnect.py in Sources */ = {isa = PBXBuildFile; fileRef = B72710592C73E3F9003D9B73 /* bciConnect.py */; };
+		B754D3BE2C829109008C6AF2 /* BlueToothViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B727105B2C73EA08003D9B73 /* BlueToothViewModel.swift */; };
+		B754D3C32C85ACB1008C6AF2 /* objWrapper.mm in Sources */ = {isa = PBXBuildFile; fileRef = B754D3C12C85ACB1008C6AF2 /* objWrapper.mm */; };
 		B768AE072C20E5CC00E8D702 /* EditMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = B768AE062C20E5CC00E8D702 /* EditMenu.swift */; };
 		B768AE092C20E61300E8D702 /* SensorMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = B768AE082C20E61300E8D702 /* SensorMenu.swift */; };
 		B768AE0B2C20E64900E8D702 /* EnabledSensors.swift in Sources */ = {isa = PBXBuildFile; fileRef = B768AE0A2C20E64800E8D702 /* EnabledSensors.swift */; };
@@ -90,7 +101,6 @@
 		B79F6BC22BFACC3500EAFEFF /* CompareSimilar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B79F6BC12BFACC3500EAFEFF /* CompareSimilar.swift */; };
 		B7B72A4F2BD61E0800F74D1B /* DrawingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7B72A4E2BD61E0800F74D1B /* DrawingView.swift */; };
 		B7C5EB5F2C56545100D1DDA2 /* SensorTable.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C5EB5E2C56545100D1DDA2 /* SensorTable.swift */; };
-		B7DE03522C577025001ABBC1 /* OpenBCIManager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B7DE03502C577025001ABBC1 /* OpenBCIManager.cpp */; };
 		E06924902A5DD8D000E4C968 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E069248F2A5DD8D000E4C968 /* ProfileView.swift */; };
 		E06924922A5E023E00E4C968 /* FinalProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E06924912A5E023E00E4C968 /* FinalProfileView.swift */; };
 		E08F55F62A6C752D00F128B4 /* backgroundGradient.swift in Sources */ = {isa = PBXBuildFile; fileRef = E08F55F52A6C752D00F128B4 /* backgroundGradient.swift */; };
@@ -101,6 +111,18 @@
 		F1C097612B56053900364E7C /* barController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1C097602B56053900364E7C /* barController.swift */; };
 		F1C097632B56056300364E7C /* bar.metal in Sources */ = {isa = PBXBuildFile; fileRef = F1C097622B56056300364E7C /* bar.metal */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B754D3B02C8290D6008C6AF2 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "include/$(PRODUCT_NAME)";
+			dstSubfolderSpec = 16;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		10E6C1C228C8405D00BD46FB /* tutorialData.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = tutorialData.json; sourceTree = "<group>"; };
@@ -178,6 +200,12 @@
 		B47243FE2957D4AC0074379F /* SignUpView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SignUpView.swift; sourceTree = "<group>"; };
 		B47244002957D54D0074379F /* TextFieldsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldsView.swift; sourceTree = "<group>"; };
 		B71DC8772BE9968400F48467 /* ComparisonSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComparisonSettings.swift; sourceTree = "<group>"; };
+		B72710572C73E28B003D9B73 /* app.py */ = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = app.py; sourceTree = "<group>"; };
+		B72710592C73E3F9003D9B73 /* bciConnect.py */ = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = bciConnect.py; sourceTree = "<group>"; };
+		B727105B2C73EA08003D9B73 /* BlueToothViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlueToothViewModel.swift; sourceTree = "<group>"; };
+		B754D3B22C8290D6008C6AF2 /* libOpenBCI.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libOpenBCI.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		B754D3B42C8290D6008C6AF2 /* OpenBCI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenBCI.swift; sourceTree = "<group>"; };
+		B754D3C12C85ACB1008C6AF2 /* objWrapper.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = objWrapper.mm; sourceTree = "<group>"; };
 		B768AE062C20E5CC00E8D702 /* EditMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditMenu.swift; sourceTree = "<group>"; };
 		B768AE082C20E61300E8D702 /* SensorMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensorMenu.swift; sourceTree = "<group>"; };
 		B768AE0A2C20E64800E8D702 /* EnabledSensors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnabledSensors.swift; sourceTree = "<group>"; };
@@ -211,6 +239,13 @@
 			files = (
 				9BD87A862A6F33D100F8501A /* RichTextKit in Frameworks */,
 				9869719F2A6987F800E986D2 /* SwiftUICharts in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B754D3AF2C8290D6008C6AF2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -273,6 +308,7 @@
 			isa = PBXGroup;
 			children = (
 				3A7A88CE2703FAAF0001161E /* MiddlePages */,
+				B754D3B32C8290D6008C6AF2 /* OpenBCI */,
 				3A7A88CD2703FAAF0001161E /* Products */,
 				B7DE03532C578698001ABBC1 /* Frameworks */,
 			);
@@ -282,6 +318,7 @@
 			isa = PBXGroup;
 			children = (
 				3A7A88CC2703FAAF0001161E /* MiddlePages.app */,
+				B754D3B22C8290D6008C6AF2 /* libOpenBCI.a */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -469,12 +506,24 @@
 			path = Subviews;
 			sourceTree = "<group>";
 		};
+		B754D3B32C8290D6008C6AF2 /* OpenBCI */ = {
+			isa = PBXGroup;
+			children = (
+				B754D3B42C8290D6008C6AF2 /* OpenBCI.swift */,
+			);
+			path = OpenBCI;
+			sourceTree = "<group>";
+		};
 		B7DE034E2C576806001ABBC1 /* OpenBCI */ = {
 			isa = PBXGroup;
 			children = (
 				B7DE03502C577025001ABBC1 /* OpenBCIManager.cpp */,
-				B7DE03512C577025001ABBC1 /* OpenBCIManager.hpp */,
+				B754D3C12C85ACB1008C6AF2 /* objWrapper.mm */,
 				B7DE034F2C577024001ABBC1 /* MiddlePages-Bridging-Header.h */,
+				B7DE03512C577025001ABBC1 /* OpenBCIManager.hpp */,
+				B72710572C73E28B003D9B73 /* app.py */,
+				B72710592C73E3F9003D9B73 /* bciConnect.py */,
+				B727105B2C73EA08003D9B73 /* BlueToothViewModel.swift */,
 			);
 			path = OpenBCI;
 			sourceTree = "<group>";
@@ -538,18 +587,38 @@
 			productReference = 3A7A88CC2703FAAF0001161E /* MiddlePages.app */;
 			productType = "com.apple.product-type.application";
 		};
+		B754D3B12C8290D6008C6AF2 /* OpenBCI */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B754D3B82C8290D6008C6AF2 /* Build configuration list for PBXNativeTarget "OpenBCI" */;
+			buildPhases = (
+				B754D3AE2C8290D6008C6AF2 /* Sources */,
+				B754D3AF2C8290D6008C6AF2 /* Frameworks */,
+				B754D3B02C8290D6008C6AF2 /* CopyFiles */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OpenBCI;
+			productName = OpenBCI;
+			productReference = B754D3B22C8290D6008C6AF2 /* libOpenBCI.a */;
+			productType = "com.apple.product-type.library.static";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
 		3A7A88C42703FAAF0001161E /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastSwiftUpdateCheck = 1250;
+				LastSwiftUpdateCheck = 1520;
 				LastUpgradeCheck = 1250;
 				TargetAttributes = {
 					3A7A88CB2703FAAF0001161E = {
 						CreatedOnToolsVersion = 12.5.1;
 						LastSwiftMigration = 1520;
+					};
+					B754D3B12C8290D6008C6AF2 = {
+						CreatedOnToolsVersion = 15.2;
 					};
 				};
 			};
@@ -571,6 +640,7 @@
 			projectRoot = "";
 			targets = (
 				3A7A88CB2703FAAF0001161E /* MiddlePages */,
+				B754D3B12C8290D6008C6AF2 /* OpenBCI */,
 			);
 		};
 /* End PBXProject section */
@@ -580,12 +650,14 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B727105A2C73E3F9003D9B73 /* bciConnect.py in Resources */,
 				B46A2DBE2980756600BBA610 /* InriaSans-Bold.ttf in Resources */,
 				3A7A88D72703FAB00001161E /* Preview Assets.xcassets in Resources */,
 				10E6C1CA28C8405D00BD46FB /* tutorialData.json in Resources */,
 				B40870EE29498AA400A7A17D /* modular.json in Resources */,
 				B46A2DB929806B9500BBA610 /* InriaSans-Regular.ttf in Resources */,
 				F1C0975C2B4385B600364E7C /* session.json in Resources */,
+				B72710582C73E28B003D9B73 /* app.py in Resources */,
 				3A7A88D42703FAB00001161E /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -635,7 +707,6 @@
 				9BB7ED302B7AF36E00AC6650 /* VideoPickerComeHere1View.swift in Sources */,
 				F1A1C0322B18023200332EB1 /* DataModel.xcdatamodeld in Sources */,
 				B43195022977ACC7009587C4 /* AdvancedView.swift in Sources */,
-				B7DE03522C577025001ABBC1 /* OpenBCIManager.cpp in Sources */,
 				9BD87A922A6F38C600F8501A /* ViewDebug.swift in Sources */,
 				B43D1B7D2932DACC0072E40E /* SubjectiveView.swift in Sources */,
 				989AFB7D2A68E81A008378FD /* FinalReportPreviewView.swift in Sources */,
@@ -670,6 +741,7 @@
 				B47243F92957D4840074379F /* StatisticsReportView.swift in Sources */,
 				10E6C1CE28C8405D00BD46FB /* TutorialView.swift in Sources */,
 				61F0CA012A43F174007DF81F /* ChildMoodAndShirtColorView.swift in Sources */,
+				B727105C2C73EA08003D9B73 /* BlueToothViewModel.swift in Sources */,
 				61F0CA0A2A43F3F3007DF81F /* ConfigureReportMenuModel.swift in Sources */,
 				9BD87A902A6F38BC00F8501A /* Image.swift in Sources */,
 				F17301DA2B2410AD00F1810C /* WeakestCategoriesView.swift in Sources */,
@@ -681,6 +753,21 @@
 				B45F8C582941AC2600B19BD8 /* ScreeningVideo.swift in Sources */,
 				98C59F6B2A69963900DB34A5 /* FinalReportView.swift in Sources */,
 				10E6C1CD28C8405D00BD46FB /* CardView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B754D3AE2C8290D6008C6AF2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B754D3B92C829109008C6AF2 /* OpenBCIManager.cpp in Sources */,
+				B754D3BA2C829109008C6AF2 /* OpenBCIManager.hpp in Sources */,
+				B754D3BB2C829109008C6AF2 /* MiddlePages-Bridging-Header.h in Sources */,
+				B754D3C32C85ACB1008C6AF2 /* objWrapper.mm in Sources */,
+				B754D3BC2C829109008C6AF2 /* app.py in Sources */,
+				B754D3BD2C829109008C6AF2 /* bciConnect.py in Sources */,
+				B754D3BE2C829109008C6AF2 /* BlueToothViewModel.swift in Sources */,
+				B754D3B52C8290D6008C6AF2 /* OpenBCI.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -822,6 +909,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.MiddlePages;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "MiddlePages/OpenBCI/MiddlePages-Bridging-Header.h";
+				SWIFT_OBJC_INTEROP_MODE = objc;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -847,6 +935,44 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.MiddlePages;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "MiddlePages/OpenBCI/MiddlePages-Bridging-Header.h";
+				SWIFT_OBJC_INTEROP_MODE = objc;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B754D3B62C8290D6008C6AF2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B754D3B72C8290D6008C6AF2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -869,6 +995,15 @@
 			buildConfigurations = (
 				3A7A88DC2703FAB00001161E /* Debug */,
 				3A7A88DD2703FAB00001161E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B754D3B82C8290D6008C6AF2 /* Build configuration list for PBXNativeTarget "OpenBCI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B754D3B62C8290D6008C6AF2 /* Debug */,
+				B754D3B72C8290D6008C6AF2 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
