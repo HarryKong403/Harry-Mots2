@@ -8,12 +8,16 @@
 import SwiftUI
 
 enum Scores {
-    case low  // TODO
-    case high // Data & Median/Mean match
+    case low    //includes below 50% SCORES
+    case high   //Mean above 70%
+    case medium   //Todo: scores between 20% - 80%
+    case medium2 // [70,35,15,0,45,74,30]
+    case medium3 // nonsymettric medium low -20 high 90
+
     case dynamic
 }
 
-var manualScores: Scores = .high
+var manualScores: Scores = .medium2
 
 
 extension Color {

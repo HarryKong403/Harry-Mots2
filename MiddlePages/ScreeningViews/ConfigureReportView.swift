@@ -320,8 +320,14 @@ struct ConfigureReportView: View {
 //                    print(scores)
                     
                     if manualScores == .low {
-                        return [70,77,75,85,70,84,83]
-                    } else if manualScores == .high {
+                        return [70,100,15,85,45,84,20]
+                    } else if manualScores == .medium{
+                        return [70,35,15,75,45,84,30]
+                    } else if manualScores == .medium2{
+                        return [70,35,15,0,45,74,30]
+                    } else if manualScores == .medium3{
+                        return [70,35,25,35,45,84,32]
+                    }  else if manualScores == .high {
                         return [100,77,75,85,72,84,76]
                     } else {
                         return scores
@@ -552,13 +558,16 @@ struct ConfigureReportView: View {
         self.sortedChartData = chartData.sorted { $0.categoryPercentage < $1.categoryPercentage}
         self.outlierMax = Double(Int(chartData.count / 2))
         
+        self.barData.removeAll()
         self.barData = []
         for data in chartData {
             //Remove both upper and lower outliers using the sortedChartData
+
             if(data.categoryPercentage >= Int(barOutliersLowPercentage) && data.categoryPercentage <= Int(100 - barOutliersHighPercentage)) {
                 barData.append(data)
+            } else {
+                //print("\(data.categoryPercentage) removed")
             }
-            
         }
         
         self.barDataCompare = []
@@ -626,6 +635,8 @@ struct ConfigureReportView: View {
         lowestScore = getLowestScoreRound()
         highestScore = getHighestScoreRound()
         //Data for charts updated
+        
+        
     }
     /*Calculation fns for update()
       mean, median, std. dev.
@@ -1034,6 +1045,7 @@ struct RangeSliderPercentage: View {
                 .onChange(of: flippedUpperOutliers){ newVal in
                     upperOutliers = range.upperBound - flippedUpperOutliers
                 }
+            
                
             Text("\(Int(100 - upperOutliers))%")
         }
@@ -1907,7 +1919,7 @@ extension ConfigureReportView{
  */
 
 extension ConfigureReportView{
-    
+
     var barChart: some View {
         HStack {
             ZStack {
@@ -2063,7 +2075,7 @@ extension ConfigureReportView{
                     ZStack{
 
                         
-                        controller(compare: compare, POLin: POLin, POLcomp: POLComp, POLin1: POLin1, median: medianValBar, mean: meanValBar, std: Int(deviationValBar.standardDeviation), vari: Int(deviationValBar.variance), magnify: isMagnified)
+                        controller(compare: compare, POLin: POLin, POLcomp: POLComp, POLin1: POLin1, median: medianValBar, mean: meanValBar, std: Int(deviationValBar.standardDeviation), vari: Int(deviationValBar.variance), magnify: isMagnified, medianChecked: sessionViewModel.medianIsChecked, meanChecked: sessionViewModel.averageMeanIsChecked, variChecked: sessionViewModel.stdDeviationIsChecked)
                             .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
 
                         
@@ -2460,6 +2472,10 @@ extension ConfigureReportView{
                                     .padding()
 
                                 RangeSliderPercentage(lowerOutliers: $barOutliersLowPercentage, upperOutliers: $barOutliersHighPercentage, flippedUpperOutliers: $barOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
+                                    .onChange(of: barOutliersLowPercentage){
+                                        self.barOutliersLowPercentage = barOutliersLowPercentage
+                                        self.updateCharts()
+                                    }
                                 if(sessionViewModel.strengthIsChecked){
                                     HStack{
                                         Text("Compare")

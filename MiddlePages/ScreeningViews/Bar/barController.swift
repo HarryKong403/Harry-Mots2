@@ -303,7 +303,11 @@ func getScoresFromJSON() -> [Int]?{
             if let scores = json["scores"] as? [Int] {
 
                 if manualScores == .low {
-                    return [70,77,75,85,70,84,83]
+                    return [70,100,15,85,45,84,20]
+                } else if manualScores == .medium{
+                    return [70,35,15,75,45,84,30]
+                } else if manualScores == .medium2{
+                    return [70,35,15,0,45,74,30]
                 } else if manualScores == .high {
                     return [100,77,75,85,72,84,76]
                 } else {
@@ -338,7 +342,7 @@ func getPreviousScoresFromJSON() -> [Int]?{
     return nil
 }
 class metalViewController: UIViewController {
-    
+
     var mView: MetalCAView!
     var compare: Bool = false
     var magnify: Bool = true
@@ -348,9 +352,8 @@ class metalViewController: UIViewController {
         //let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
         mView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
         mView.prepareForRender()
-        print("Render init metalViewController")
 
-        mView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false, POLin1: 0, median: 0, mean: 0, std: 0, vari: 0, magnify: magnify)
+        mView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false, POLin1: 0, median: 0, mean: 0, std: 0, vari: 0, magnify: magnify, medianChecked: true, meanChecked: true, variChecked: true)
         self.view.addSubview(mView)
         
 
@@ -380,19 +383,17 @@ class metalViewController: UIViewController {
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
-            print("Render setCompare")
 
-            newView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false, POLin1: 0, median: 0, mean: 0, std: 0, vari: 0, magnify: magnify)
+            newView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false, POLin1: 0, median: 0, mean: 0, std: 0, vari: 0, magnify: magnify, medianChecked: true, meanChecked: true, variChecked: true)
             self.view.addSubview(newView)
         } else {
             let barData = getScoresFromJSON()!
             let barDataCompare = getPreviousScoresFromJSON()!
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
-            print("Render setCompare")
 
             newView.prepareForRender()
-            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: 100, POLComp: false, POLin1: 0, median: 0, mean: 0, std: 0, vari: 0, magnify: magnify)
+            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: 100, POLComp: false, POLin1: 0, median: 0, mean: 0, std: 0, vari: 0, magnify: magnify, medianChecked: true, meanChecked: true, variChecked: true)
             self.view.addSubview(newView)
         }
         
@@ -407,7 +408,7 @@ class metalViewController: UIViewController {
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
-            newView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false, POLin1: 0, median: 0,mean: 0, std: 0, vari: 0, magnify: magnify)
+            newView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false, POLin1: 0, median: 0,mean: 0, std: 0, vari: 0, magnify: magnify, medianChecked: true, meanChecked: true, variChecked: true)
             self.view.addSubview(newView)
         } else {
             let barData = getScoresFromJSON()!
@@ -415,7 +416,7 @@ class metalViewController: UIViewController {
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
-            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: 100, POLComp: false, POLin1: 0, median: 0,mean: 0, std: 0, vari: 0, magnify: magnify)
+            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: 100, POLComp: false, POLin1: 0, median: 0,mean: 0, std: 0, vari: 0, magnify: magnify, medianChecked: true, meanChecked: true, variChecked: true)
             self.view.addSubview(newView)
         }
         
@@ -429,7 +430,7 @@ class metalViewController: UIViewController {
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
-            newView.render(barData: barData, barDataCompare: nil, POLin: POLin, POLComp: POLComp, POLin1: POLin1, median: 0, mean: 0, std: 0, vari: 0, magnify: magnify)
+            newView.render(barData: barData, barDataCompare: nil, POLin: POLin, POLComp: POLComp, POLin1: POLin1, median: 0, mean: 0, std: 0, vari: 0, magnify: magnify, medianChecked: true, meanChecked: true, variChecked: true)
             self.view.addSubview(newView)
         } else {
             let barData = getScoresFromJSON()!
@@ -437,8 +438,7 @@ class metalViewController: UIViewController {
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
-            print("POLIN update: \(POLin)")
-            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: POLin, POLComp: POLComp, POLin1: POLin1, median: 0, mean: 0, std: 0, vari: 0, magnify: magnify)
+            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: POLin, POLComp: POLComp, POLin1: POLin1, median: 0, mean: 0, std: 0, vari: 0, magnify: magnify, medianChecked: true, meanChecked: true, variChecked: true)
             self.view.addSubview(newView)
         }
         
@@ -457,9 +457,8 @@ class scatMetalViewController: UIViewController {
         //let barDataCompare = [85, 75, 92, 95, 84, 84, 81]
         mView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
         mView.prepareForRender()
-        print("Render scat init")
 
-        mView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false, POLin1: 0, median: 0,mean: 0, std: 0, vari: 0, magnify: magnify)
+        mView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false, POLin1: 0, median: 0,mean: 0, std: 0, vari: 0, magnify: magnify, medianChecked: true, meanChecked: true, variChecked: true)
         self.view.addSubview(mView)
         
 
@@ -489,9 +488,8 @@ class scatMetalViewController: UIViewController {
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
-            print("Render setCompare")
 
-            newView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false, POLin1: 0, median: 0,mean: 0, std: 0, vari: 0, magnify: magnify)
+            newView.render(barData: barData, barDataCompare: nil, POLin: 100, POLComp: false, POLin1: 0, median: 0,mean: 0, std: 0, vari: 0, magnify: magnify, medianChecked: true, meanChecked: true, variChecked: true)
             self.view.addSubview(newView)
         } else {
             let barData = getScoresFromJSON()!
@@ -499,7 +497,7 @@ class scatMetalViewController: UIViewController {
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
-            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: 100, POLComp: false, POLin1: 0, median: 0,mean: 0, std: 0, vari: 0, magnify: magnify)
+            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: 100, POLComp: false, POLin1: 0, median: 0,mean: 0, std: 0, vari: 0, magnify: magnify, medianChecked: true, meanChecked: true, variChecked: true)
             self.view.addSubview(newView)
         }
         
@@ -513,9 +511,8 @@ class scatMetalViewController: UIViewController {
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
-            print("Render updateScat")
 
-            newView.render(barData: barData, barDataCompare: nil, POLin: POLin, POLComp: POLComp, POLin1: POLin1, median: 0,mean: 0, std: 0, vari: 0, magnify: magnify)
+            newView.render(barData: barData, barDataCompare: nil, POLin: POLin, POLComp: POLComp, POLin1: POLin1, median: 0,mean: 0, std: 0, vari: 0, magnify: magnify, medianChecked: true, meanChecked: true, variChecked: true)
             self.view.addSubview(newView)
         } else {
             let barData = getScoresFromJSON()!
@@ -523,9 +520,8 @@ class scatMetalViewController: UIViewController {
             self.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
-            print("Render updateScat")
 
-            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: POLin, POLComp: POLComp, POLin1: POLin1, median: 0, mean: 0, std: 0, vari: 0, magnify: magnify)
+            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: POLin, POLComp: POLComp, POLin1: POLin1, median: 0, mean: 0, std: 0, vari: 0, magnify: magnify, medianChecked: true, meanChecked: true, variChecked: true)
             self.view.addSubview(newView)
         }
         
@@ -544,8 +540,11 @@ struct controller: UIViewControllerRepresentable {
     var mean: Int
     var std: Int
     var vari: Int
-    
     var magnify: Bool
+    var medianChecked: Bool
+    var meanChecked: Bool
+    var variChecked: Bool
+    
     class Coordinator: NSObject {
         
     }
@@ -573,23 +572,25 @@ struct controller: UIViewControllerRepresentable {
             if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
                 // Extract "scores" array from JSON
                 if let scores = json["scores"] as? [Int] {
-                    print("Get scores (metal)")
-                    print("\(scores)")
                     if manualScores == .low {
-                        return [70,77,75,85,70,84,83]
+                        return [70,100,15,85,45,84,20]
+                    } else if manualScores == .medium{
+                        return [70,35,15,75,45,84,30]
+                    } else if manualScores == .medium2{
+                        return [70,35,15,0,45,74,30]
+                    } else if manualScores == .medium3{
+                        return [70,35,25,35,45,84,32]
                     } else if manualScores == .high {
                         return [100,77,75,85,72,84,76]
                     } else {
                         return scores
                     }
-
                     //return scores
                 }
             }
         } catch {
             print("Error loading JSON: \(error)")
         }
-        
         return nil
     }
     
@@ -604,7 +605,6 @@ struct controller: UIViewControllerRepresentable {
         }
         
         return lowest
-        
     }
     
     func getHighestScore() -> Int {
@@ -625,29 +625,24 @@ struct controller: UIViewControllerRepresentable {
         //
         typealias UIViewControllerType = metalViewController
         if(compare == false){
-            print("Meidan update UIView: \(median)")
             //Demonstrates getting the scroes from JSON
             let barData = getScoresFromJSON()!
             
             mViewController.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
-            print("Render update UIView bar")
 
-            print("POLin updateUI: \(POLin)")
-            newView.render(barData: barData, barDataCompare: nil, POLin: POLin, POLComp: POLcomp, POLin1: POLin1, median: median, mean: mean, std: std, vari: vari, magnify: magnify)
+            newView.render(barData: barData, barDataCompare: nil, POLin: POLin, POLComp: POLcomp, POLin1: POLin1, median: median, mean: mean, std: std, vari: vari, magnify: magnify, medianChecked: medianChecked, meanChecked: meanChecked, variChecked: variChecked)
             uiViewController.view = newView
         } else {
-            print("Meidan update UIView: \(median)")
 
             let barData = getScoresFromJSON()!
             let barDataCompare = getPreviousScoresFromJSON()!
             mViewController.view.subviews.forEach { $0.removeFromSuperview() }
             var newView = MetalCAView(frame: CGRectMake(0, 0, UIScreen.main.bounds.width - 50 - 160, (UIScreen.main.bounds.width - 50 - 160) / 2.0))
             newView.prepareForRender()
-            print("Render update UIView bar")
 
-            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: POLin, POLComp: POLcomp, POLin1: POLin1, median: median, mean: mean, std: std, vari: vari, magnify: magnify)
+            newView.render(barData: barData, barDataCompare: barDataCompare, POLin: POLin, POLComp: POLcomp, POLin1: POLin1, median: median, mean: mean, std: std, vari: vari, magnify: magnify, medianChecked: medianChecked, meanChecked: meanChecked, variChecked: variChecked)
             uiViewController.view = newView
         }
     }
@@ -695,7 +690,13 @@ struct scatController: UIViewControllerRepresentable {
                 // Extract "scores" array from JSON
                 if let scores = json["scores"] as? [Int] {
                     if manualScores == .low {
-                        return [70,77,75,85,70,84,83]
+                        return [70,100,15,85,45,84,20]
+                    } else if manualScores == .medium{
+                        return [70,35,15,75,45,84,30]
+                    } else if manualScores == .medium2{
+                        return [70,35,15,0,45,74,30]
+                    } else if manualScores == .medium3{
+                        return [70,35,25,35,45,84,32]
                     } else if manualScores == .high {
                         return [100,77,75,85,72,84,76]
                     } else {
@@ -772,6 +773,9 @@ struct Shapes {
 //}
 
 class MetalCAView: UIView {
+    @EnvironmentObject var sessionViewModel: SessionViewModel
+
+    
     var device: MTLDevice!
     var commandQueue: MTLCommandQueue!
     var renderPipelineState: MTLRenderPipelineState!
@@ -838,13 +842,18 @@ class MetalCAView: UIView {
                 // Extract "scores" array from JSON
                 if let scores = json["scores"] as? [Int] {
                     if manualScores == .low {
-                        return [70,77,75,85,70,84,83]
+                        return [70,100,15,85,45,84,20]
+                    } else if manualScores == .medium{
+                        return [70,35,15,75,45,84,30]
+                    } else if manualScores == .medium2{
+                        return [70,35,15,0,45,74,30]
+                    } else if manualScores == .medium3{
+                        return [70,35,25,35,45,84,32]
                     } else if manualScores == .high {
                         return [100,77,75,85,72,84,76]
                     } else {
                         return scores
                     }
-
                     //return scores
                 }
             }
@@ -907,7 +916,6 @@ class MetalCAView: UIView {
     }
     func getHighestScoreRound() -> Int {
         let scores = getScoresFromJSON()!
-        
         var highest:Int = 0
         for score in scores{
             if score > highest {
@@ -990,8 +998,7 @@ class MetalCAView: UIView {
 
     }
     
-    func render(barData: [Int], barDataCompare: [Int]?, POLin: Int, POLComp: Bool, POLin1: Int, median: Int, mean: Int, std: Int, vari: Int, magnify: Bool) {
-        print("Median: \(median)")
+    func render(barData: [Int], barDataCompare: [Int]?, POLin: Int, POLComp: Bool, POLin1: Int, median: Int, mean: Int, std: Int, vari: Int, magnify: Bool, medianChecked: Bool, meanChecked: Bool, variChecked: Bool) {
         //let barData = [93, 98, 95, 98, 95, 100, 73]
         var plot: [Shapes] = []
         var lines: [Shapes] = []
@@ -1006,6 +1013,12 @@ class MetalCAView: UIView {
         let meanColor = vector_float4(56 / 255,175 / 255,197 / 255,1.0)
         var variColor = vector_float4(100 / 255,100 / 255,100 / 255,0.1)
 
+        
+        var highNorm = (Double(getHighestScoreRound()) / 100.0)
+        var intHighNorm =  Int(highNorm * 100)
+        highNorm = round(highNorm * 100) / 100
+        
+        
         //Ref lines are drawn with a depth of 0.1.  The depth causes the line to be drawn in the background. A line with a 0.2 or grater depth value would drawn in front of a line with depth 0.1.
         //To draw beind the ref lines, ie for a background fill, the depth can be set the value to < 0.1, or 0.0
         lines.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0,0.9), color: lineColor))
@@ -1044,27 +1057,93 @@ class MetalCAView: UIView {
         
         
         var POLPNorm:Float = Float(POLin)
+        var POLPNorm1:Float = Float(POLin1)
+
         var POLPercentage: Float = (Float(POLPNorm)/100.0)
+        var POLPercentage1: Float = (Float(POLPNorm1)/100.0)
+
         var POLPosition:Float = -Float(viewportSize.y) + POLPercentage * Float(viewportSize.y * 2)
+        var POLPosition1:Float = -Float(viewportSize.y) + POLPercentage1 * Float(viewportSize.y * 2)
+
         var POLHeight: Float = 15.0
         
         
         var lowestScore = getLowestScoreRound()
         var highestScore = getHighestScoreRound()
-        if (magnify && highestScore - lowestScore > 3) {
+        if (magnify && highestScore - lowestScore > 3 && lowestScore != 0 && highestScore != 100) { //magnify top & bottom
             
+            //Magnify top and bottom together
             
             let lowNorm:Float = (Float(getLowestScoreRound()) / 100.0)
 
-            print("POLP Norm: \(POLPNorm)")
             POLPNorm = POLPercentage - lowNorm
+            POLPNorm1 = POLPercentage1 - lowNorm
+
+            POLPNorm = POLPNorm / (Float(1.0 - lowNorm) - Float((1.0 - highNorm)))
+            POLPNorm1 = POLPNorm1 / (Float(1.0 - lowNorm) - Float((1.0 - highNorm)))
             
-            let adjustedAccNum:Float = (POLPNorm * (1.0 - lowNorm)) / 1.0
-            let adjustedAccDen:Float = (1.0 - lowNorm) *  (1.0 - lowNorm) / 1.0
-            
-            POLPNorm = adjustedAccNum / adjustedAccDen
-            
+
+            //account for POLPNorm = 0 being visible
+            print("POLPNorm: \(POLPNorm)")
+            print("POLPNorm1: \(POLPNorm1)")
+
+
+            if POLPNorm1 == 0 {
+                POLPNorm1 = -1
+
+            }
+
             POLPosition =  -Float(viewportSize.y ) + Float(POLPNorm * 2) * Float(viewportSize.y)
+            POLPosition1 =  -Float(viewportSize.y ) + Float(POLPNorm1 * 2) * Float(viewportSize.y)
+
+
+            //0.01 allows POL to be drawn in front of everything drawn in .1 incrementing depth scale, and allow a 'most-front' depth to exist.
+            POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor1))
+            POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor1))
+            POL.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor2))
+            
+            POL.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor2))
+            POL.append(Shapes(position: vector_float3(Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor2))
+            POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor1))
+
+            
+            POL1.append(Shapes(position: vector_float3(-Float(viewportSize.x),POLHeight + POLPosition1,0.01), color: POLColor1))
+            POL1.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition1,0.01), color: POLColor1))
+            POL1.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition1,0.01), color: POLColor2))
+            
+            POL1.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition1,0.01), color: POLColor2))
+            POL1.append(Shapes(position: vector_float3(Float(viewportSize.x),0.0 + POLPosition1,0.01), color: POLColor2))
+            POL1.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition1,0.01), color: POLColor1))
+
+            
+            
+        } else if (magnify && highestScore - lowestScore > 3 && lowestScore == 0) { //magnify top & not bottom
+            
+
+            
+            POLPNorm = POLPercentage
+            POLPNorm1 = POLPercentage1
+            
+
+            POLPNorm = POLPNorm / Float(highNorm)
+            POLPNorm1 = POLPNorm1 / Float(highNorm)
+            
+            
+            //account for POLPNorm = 0 being visible
+            print("POLPNorm: \(POLPNorm)")
+            print("POLPNorm1: \(POLPNorm1)")
+
+
+            if POLPNorm1 == 0 {
+                POLPNorm1 = -1
+
+            }
+
+
+            POLPosition =  -Float(viewportSize.y ) + Float(POLPNorm * 2) * Float(viewportSize.y)
+            POLPosition1 =  -Float(viewportSize.y ) + Float(POLPNorm1 * 2) * Float(viewportSize.y)
+
+
             
             //0.01 allows POL to be drawn in front of everything drawn in .1 incrementing depth scale, and allow a 'most-front' depth to exist.
             POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor1))
@@ -1076,8 +1155,69 @@ class MetalCAView: UIView {
             POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor1))
 
             
+            POL1.append(Shapes(position: vector_float3(-Float(viewportSize.x),POLHeight + POLPosition1,0.01), color: POLColor1))
+            POL1.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition1,0.01), color: POLColor1))
+            POL1.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition1,0.01), color: POLColor2))
             
-        } else {
+            POL1.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition1,0.01), color: POLColor2))
+            POL1.append(Shapes(position: vector_float3(Float(viewportSize.x),0.0 + POLPosition1,0.01), color: POLColor2))
+            POL1.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition1,0.01), color: POLColor1))
+
+            
+            
+        } else if (magnify && highestScore - lowestScore > 3 && highestScore == 100) { //magnify top & not bottom
+            
+            print("Magnify POL bottom, NOT top") // check
+            //POL medium case
+            
+            
+            let lowNorm:Float = (Float(getLowestScoreRound()) / 100.0)
+
+            POLPNorm = POLPercentage - lowNorm
+            POLPNorm1 = POLPercentage1 - lowNorm
+
+            
+            POLPNorm = POLPNorm / Float(1.0 - lowNorm)
+            POLPNorm1 = POLPNorm1 / Float(1.0 - lowNorm)
+
+            
+            //account for POLPNorm = 0 being visible
+            print("POLPNorm: \(POLPNorm)")
+            print("POLPNorm1: \(POLPNorm1)")
+
+
+            if POLPNorm1 == 0 {
+                POLPNorm1 = -1
+
+            }
+
+
+            POLPosition =  -Float(viewportSize.y ) + Float(POLPNorm * 2) * Float(viewportSize.y)
+            POLPosition1 =  -Float(viewportSize.y ) + Float(POLPNorm1 * 2) * Float(viewportSize.y)
+
+
+            
+            //0.01 allows POL to be drawn in front of everything drawn in .1 incrementing depth scale, and allow a 'most-front' depth to exist.
+            POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor1))
+            POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor1))
+            POL.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor2))
+            
+            POL.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor2))
+            POL.append(Shapes(position: vector_float3(Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor2))
+            POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor1))
+
+            
+            POL1.append(Shapes(position: vector_float3(-Float(viewportSize.x),POLHeight + POLPosition1,0.01), color: POLColor1))
+            POL1.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition1,0.01), color: POLColor1))
+            POL1.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition1,0.01), color: POLColor2))
+            
+            POL1.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition1,0.01), color: POLColor2))
+            POL1.append(Shapes(position: vector_float3(Float(viewportSize.x),0.0 + POLPosition1,0.01), color: POLColor2))
+            POL1.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition1,0.01), color: POLColor1))
+
+            
+            
+        }else {
             // no magnify
             //0.01 allows POL to be drawn in front of everything drawn in .1 incrementing depth scale, and allow a 'most-front' depth to exist.
             POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor1))
@@ -1087,23 +1227,25 @@ class MetalCAView: UIView {
             POL.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition,0.01), color: POLColor2))
             POL.append(Shapes(position: vector_float3(Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor2))
             POL.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition,0.01), color: POLColor1))
+            
+            var POLPNorm1:Int = POLin1
+            var POLPercentage1: Float = (Float(POLPNorm1)/100.0)
+            var POLPosition1:Float = -Float(viewportSize.y) + POLPercentage1 * Float(viewportSize.y * 2) - POLHeight
+            //0.01 allows POL to be drawn in front of everything drawn in .1 incrementing depth scale, and allow a 'most-front' depth to exist.
+            POL1.append(Shapes(position: vector_float3(-Float(viewportSize.x),POLHeight + POLPosition1,0.01), color: POLColor1))
+            POL1.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition1,0.01), color: POLColor1))
+            POL1.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition1,0.01), color: POLColor2))
+            
+            POL1.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition1,0.01), color: POLColor2))
+            POL1.append(Shapes(position: vector_float3(Float(viewportSize.x),0.0 + POLPosition1,0.01), color: POLColor2))
+            POL1.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition1,0.01), color: POLColor1))
+            
 
         }
 
 
         
-        var POLPNorm1:Int = POLin1
-        var POLPercentage1: Float = (Float(POLPNorm1)/100.0)
-        var POLPosition1:Float = -Float(viewportSize.y) + POLPercentage1 * Float(viewportSize.y * 2) - POLHeight
-        //0.01 allows POL to be drawn in front of everything drawn in .1 incrementing depth scale, and allow a 'most-front' depth to exist.
-        POL1.append(Shapes(position: vector_float3(-Float(viewportSize.x),POLHeight + POLPosition1,0.01), color: POLColor1))
-        POL1.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition1,0.01), color: POLColor1))
-        POL1.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition1,0.01), color: POLColor2))
-        
-        POL1.append(Shapes(position: vector_float3(Float(viewportSize.x),POLHeight + POLPosition1,0.01), color: POLColor2))
-        POL1.append(Shapes(position: vector_float3(Float(viewportSize.x),0.0 + POLPosition1,0.01), color: POLColor2))
-        POL1.append(Shapes(position: vector_float3(-Float(viewportSize.x),0.0 + POLPosition1,0.01), color: POLColor1))
-        
+
         //Use POLin outlier
         
         var barDataOutlier: [Int] = []
@@ -1114,7 +1256,7 @@ class MetalCAView: UIView {
         if (POLComp == false) {
             
             for i in 0..<barData.count {
-                if barData[i] <= POLin {
+                if barData[i] <= POLin && barData[i] >= POLin1 {
                     barDataOutlier.append(barData[i])
                     selectedPoints.append(i)
                 }
@@ -1148,7 +1290,7 @@ class MetalCAView: UIView {
         }
         
         
-        
+
 
         for MOTScoreIndex in 0..<barDataOutlier.count {
             //An indeterminate spacer, set to zero to fill the whole viewport
@@ -1218,10 +1360,10 @@ class MetalCAView: UIView {
                 
                 var yNorm = scoreNorm
                 var medianNorm = Double(median) / 100
+                
                 var meanNorm = Double(mean) / 100
                 var stdNorm = Double(mean + std) / 100
                 var variNorm = Double(mean + vari) / 100
-                print("Mean: \(mean) Vari: \(variNorm)")
 
                 //print("yNorm: \(scoreNorm) medianNorm \(medianNorm)")
 
@@ -1235,51 +1377,18 @@ class MetalCAView: UIView {
                 variNorm = variNorm - lowNorm
 
                 
-                //Adjusted accumulation math to calculated the position of the data.
-                let adjustedAccNum:Double = (medianNorm * (1.0 - lowNorm)) / 1.0
-                let adjustedAccDen:Double = (1.0 - lowNorm) *  (1.0 - lowNorm) / 1.0
-                
-                let adjustedAccNumMean:Double = (meanNorm * (1.0 - lowNorm)) / 1.0
-                let adjustedAccDenMean:Double = (1.0 - lowNorm) *  (1.0 - lowNorm) / 1.0
-                
-                let adjustedAccNumY:Double = (yNorm * (1.0 - lowNorm)) / 1.0
-                let adjustedAccDenY:Double = (1.0 - lowNorm) *  (1.0 - lowNorm) / 1.0
-                
-                let adjustedAccNumStd:Double = (stdNorm * (1.0 - lowNorm)) / 1.0
-                let adjustedAccDenStd:Double = (1.0 - lowNorm) *  (1.0 - lowNorm) / 1.0
-                
-                let adjustedAccNumVari:Double = (variNorm * (1.0 - lowNorm)) / 1.0
-                let adjustedAccDenVari:Double = (1.0 - lowNorm) *  (1.0 - lowNorm) / 1.0
                 
                 
-                yNorm = adjustedAccNumY / adjustedAccDenY
-                medianNorm = adjustedAccNum / adjustedAccDen
-                meanNorm = adjustedAccNumMean / adjustedAccDenMean
-                stdNorm = adjustedAccNumStd / adjustedAccDenStd
+                yNorm = yNorm / Double((Float(1.0 - lowNorm) - Float((1.0 - highNorm))))
+                medianNorm = medianNorm / Double((Float(1.0 - lowNorm) - Float((1.0 - highNorm))))
+                meanNorm = meanNorm / Double((Float(1.0 - lowNorm) - Float((1.0 - highNorm))))
+                stdNorm = stdNorm / Double((Float(1.0 - lowNorm) - Float((1.0 - highNorm))))
                 
-                variNorm = adjustedAccNumVari / adjustedAccDenVari
+                variNorm = variNorm / Double((Float(1.0 - lowNorm) - Float((1.0 - highNorm))))
 
                 
-                
- 
-                
-
-
-
-
-    
-                
-//                meanShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * Float(1 - magnifyTo) * (Float(meanTest) / 100) , 0.1), color: meanColor))
-//                meanShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * Float(1 - magnifyTo) * (Float(meanTest) / 100) , 0.1), color: meanColor))
-//                
-//                meanShape.append(Shapes(position: vector_float3(-Float(viewportSize.x),-Float(viewportSize.y ) + Float(viewportSize.y*2) * Float(1 - magnifyTo) * (Float(meanTest) / 100)  - meanSize , 0.1), color: meanColor))
-//                
-//                meanShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * Float(1 - magnifyTo) * (Float(meanTest) / 100)  - meanSize , 0.1), color: meanColor))
-//                meanShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * Float(1 - magnifyTo) * (Float(meanTest) / 100)  - meanSize , 0.1), color: meanColor))
-//                meanShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(viewportSize.y*2) * Float(1 - magnifyTo) * (Float(meanTest) / 100) , 0.1), color: meanColor))
-//                
-                
-                
+           
+       
                 //var medianTest:Int = 77
                 var lowestScoreTest:Float = 70.0
                 //medianTest = Int((30.0 / (Float(medianTest) - lowestScoreTest)) * 100.0)
@@ -1290,10 +1399,6 @@ class MetalCAView: UIView {
                 
                 var meanTest = 25
 
-                
-                
-                print("")
-                print("")
                 yNorm = yNorm * 2
                 medianNorm = medianNorm * 2
                 meanNorm = meanNorm * 2
@@ -1308,6 +1413,8 @@ class MetalCAView: UIView {
                 
                 var magnifiedViewport = Double(viewportSize.y)
                 y = yNorm * magnifiedViewport
+                
+
                 var medianBar = Int(medianNorm * magnifiedViewport)
                 var meanBar = Int(meanNorm * magnifiedViewport)
                 var stdBar = Int(stdNorm * magnifiedViewport)
@@ -1322,10 +1429,6 @@ class MetalCAView: UIView {
                 medianShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(medianBar) - medianSize , 0.1), color: medianColor))
                 medianShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(medianBar) - medianSize , 0.1), color: medianColor))
                 medianShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(medianBar), 0.1), color: medianColor))
-//
-//                
-                print("Mean for meanShape: \(mean)")
-
                 
                 meanShape.append(Shapes(position: vector_float3(-Float(viewportSize.x), -Float(viewportSize.y ) + Float(meanBar), 0.1), color: meanColor))
                 meanShape.append(Shapes(position: vector_float3(Float(viewportSize.x), -Float(viewportSize.y ) + Float(meanBar), 0.1), color: meanColor))
@@ -1343,7 +1446,6 @@ class MetalCAView: UIView {
                 var variWidth: Float = 20.0
                 var variThick: Float = 10.0
                 
-                print("stdbarZ: \(stdBar)")
                 //stdBar = abs(stdBar)
                 
                 
@@ -1386,7 +1488,6 @@ class MetalCAView: UIView {
                     // RHS
                     variColor = vector_float4(200 / 255,200 / 255,200 / 255,0.1)
 
-                    print("Viewport size: \(viewportSize.x)")
                     
                     //body bar
                     variShape.append(Shapes(position: vector_float3(Float(viewportSize.x) - variWidth + variThick - 4, -Float( viewportSize.y ) + Float(meanBar) + Float(abs(variBar - meanBar)), 0.1), color: variColor))
@@ -1472,13 +1573,11 @@ class MetalCAView: UIView {
             else if (magnify && highestScore - lowestScore > 3 && false ){
                 //Standard View
                 var scoreNorm = Double(barDataOutlier[MOTScoreIndex]) / 100
-                print("Score Norm: \(scoreNorm)")
                 if lowestScore > 0 {
                     //lowestScore -= 1
                 }
                 var lowestScoreNorm = (Double(lowestScore) / 100)
 
-                print("lowest score norm: \(lowestScoreNorm)")
 
                 var yNorm = scoreNorm
                 var magnifyTo: Double = 1.0
@@ -1486,7 +1585,6 @@ class MetalCAView: UIView {
 
                 yNorm = yNorm - (lowestScoreNorm)
                 magnifyTo = magnifyTo - (lowestScoreNorm)
-                print("yNorm - \(lowestScoreNorm): \(yNorm)")
                 
                 
                 var meanSize:Float = 10.0
@@ -1521,12 +1619,7 @@ class MetalCAView: UIView {
                     yNorm = yNorm * 1.001
                 }
                 //The top score
-                
-                //yNorm = yNorm * (1.0 / lowestScoreNorm)
-                print("yNorm * (\(1.0 / lowestScoreNorm)): \(yNorm)")
 
-                print("")
-                print("")
                 yNorm = yNorm * 2
     
                 var amot:Double = 0.0
@@ -1615,8 +1708,6 @@ class MetalCAView: UIView {
                 var variThick: Float = 10.0
 
 
-                print("Viewport size: \(viewportSize.x)")
-                
                 
                 variColor = vector_float4(100 / 255,100 / 255,100 / 255,0.1)
 
@@ -1792,21 +1883,23 @@ class MetalCAView: UIView {
         renderEncoder?.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: POL.count)
         
         
+        if POL1.count > 0 {
+            renderEncoder?.setVertexBytes(POL1, length: MemoryLayout<Shapes>.size * POL1.count, index: 0)
+            renderEncoder?.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: POL1.count)
+            
+        }
+
         
-        renderEncoder?.setVertexBytes(POL1, length: MemoryLayout<Shapes>.size * POL1.count, index: 0)
-        renderEncoder?.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: POL1.count)
-        
-        
-        if medianShape.count != 0 {
+        if medianShape.count != 0 && medianChecked == true{
             renderEncoder?.setVertexBytes(medianShape, length: MemoryLayout<Shapes>.size * medianShape.count, index: 0)
             renderEncoder?.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: medianShape.count)
         }
-        if meanShape.count != 0 {
+        if meanShape.count != 0 && meanChecked == true {
             renderEncoder?.setVertexBytes(meanShape, length: MemoryLayout<Shapes>.size * meanShape.count, index: 0)
             renderEncoder?.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: meanShape.count)
         }
 
-        if variShape.count != 0 {
+        if variShape.count != 0 && variChecked == true{
             renderEncoder?.setVertexBytes(variShape, length: MemoryLayout<Shapes>.size * variShape.count, index: 0)
             renderEncoder?.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: variShape.count)
         }
@@ -2144,11 +2237,10 @@ class scatMetalCAView: UIView {
             
             let lowNorm:Float = (Float(getLowestScoreRound()) / 100.0)
 
-            print("POLP Norm: \(POLPNorm)")
             POLPNorm = POLPercentage - lowNorm
             
             let adjustedAccNum:Float = (POLPNorm * (1.0 - lowNorm)) / 1.0
-            let adjustedAccDen:Float = (1.0 - lowNorm) *  (1.0 - lowNorm) / 1.0
+            let adjustedAccDen:Float = (1.0 - lowNorm ) *  (1.0 - lowNorm) / 1.0
             
             POLPNorm = adjustedAccNum / adjustedAccDen
             
@@ -2323,10 +2415,7 @@ class scatMetalCAView: UIView {
                     magnifyTo = magnifyTo * 1.001
                     yNorm = yNorm * 1.001
                 }
-                
-                
-                print("")
-                print("")
+
                 yNorm = yNorm * 2
                 
                 var amot:Double = 0.0
@@ -2362,13 +2451,11 @@ class scatMetalCAView: UIView {
             else if (magnify && highestScore - lowestScore > 3 && false){
                 //Standard View
                 var scoreNorm = Double(barDataOutlier[MOTScoreIndex]) / 100
-                print("Score Norm: \(scoreNorm)")
                 if lowestScore > 0 {
                     //lowestScore -= 1
                 }
                 var lowestScoreNorm = (Double(lowestScore) / 100)
 
-                print("lowest score norm: \(lowestScoreNorm)")
 
                 var yNorm = scoreNorm
                 var magnifyTo: Double = 1.0
@@ -2376,7 +2463,6 @@ class scatMetalCAView: UIView {
 
                 yNorm = yNorm - (lowestScoreNorm)
                 magnifyTo = magnifyTo - (lowestScoreNorm)
-                print("yNorm - \(lowestScoreNorm): \(yNorm)")
                 
                 while(magnifyTo < magnifier) {
                     magnifyTo = magnifyTo * 1.001
@@ -2385,10 +2471,7 @@ class scatMetalCAView: UIView {
                 //The top score
                 
                 //yNorm = yNorm * (1.0 / lowestScoreNorm)
-                print("yNorm * (\(1.0 / lowestScoreNorm)): \(yNorm)")
 
-                print("")
-                print("")
                 yNorm = yNorm * 2
     
                 var amot:Double = 0.0

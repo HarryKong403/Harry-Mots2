@@ -66,13 +66,18 @@ struct ReportMenuView: View {
                 if let scores = json["scores"] as? [Int] {
 
                     if manualScores == .low {
-                        return [70,77,75,85,70,84,83]
+                        return [70,100,15,85,45,84,20]
+                    } else if manualScores == .medium{
+                        return [70,35,15,75,45,84,30]
+                    } else if manualScores == .medium2{
+                        return [70,35,15,0,45,74,30]
+                    } else if manualScores == .medium3{
+                        return [70,35,25,35,45,84,32]
                     } else if manualScores == .high {
                         return [100,77,75,85,72,84,76]
                     } else {
                         return scores
                     }
-
                     //return scores
                 }
             }
