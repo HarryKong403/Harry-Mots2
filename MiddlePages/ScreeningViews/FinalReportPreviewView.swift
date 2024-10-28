@@ -32,6 +32,7 @@ struct FinalReportPreviewView: View {
     var body: some View {
         
         let configureGraph = ConfigureReportView()
+            .environmentObject(sessionViewModel)
 //        let testScore = TestScoresView()
         ZStack {
             Color.background.ignoresSafeArea()
@@ -54,51 +55,51 @@ struct FinalReportPreviewView: View {
                     HStack {
                         
                         if sessionViewModel.unansweredQuestionsIsChecked{
-                            configureGraph.unansweredQuestions
-                                .padding(.leading, 30)
-                                .padding(.trailing, 30)
+//                            configureGraph.unansweredQuestions
+//                                .padding(.leading, 30)
+//                                .padding(.trailing, 30)
                         }
                         
                         if sessionViewModel.strengthIsChecked{
-                            configureGraph.strength
+                            //configureGraph.strength
                         }
                         
                     }
-                        ForEach(configureOrderViewModel.OrderItems.indices, id: \.self) { index in
-                            let item = configureOrderViewModel.OrderItems[index]
-                            switch item.name {
-                                case "Subjective Scoring" where configureOrderViewModel.subjectiveScoringIsChecked:
-                                    subjectiveScoring
-                                case "Bar Chart" where configureOrderViewModel.barChartIsChecked:
-                                    configureGraph.barChart
-                                case "Scatter Plot" where configureOrderViewModel.scatterPlotIsChecked:
-                                    configureGraph.scatterChart
-                                case "Pie Chart" where configureOrderViewModel.pieChartIsChecked:
-                                    pieChart
-                                case "Attention, Emotion & Social Functioning" where configureOrderViewModel.attentionIsChecked:
-                                    attentionAndEmotion
-                                case "Risk Summary" where configureOrderViewModel.riskSummaryIsChecked:
-                                    riskSummary
-                                case "Summary of Conclusions" where configureOrderViewModel.SummaryOfConclusionIsChecked:
-                                    summaryOfConclusions
-                                case "Further Testing and Recommendation" where configureOrderViewModel.furtherTestingIsChecked:
-                                    furtherTasksAndRecommendations
-                                case "Technology Details" where configureOrderViewModel.technologyDetailsIsChecked:
-                                    technologyDetails
-                                case "Weakest Category" where configureOrderViewModel.weakestChartIsChecked:
-                                    WeakestCategoriesView()
-                                case "Observations & Impressions" where configureOrderViewModel.ObservationsIsChecked:
-                                    observationImpressionComments
-                                case "Additional Comments" where configureOrderViewModel.additionalComments:
-                                    additionalComments
-//                                case "Test Scores" where configureOrderViewModel.totalScoreIsChecked:
-//                                    resultDetailsView.score
-                                default:
-                                    EmptyView()
-                            }
-                        }.onAppear {
-                            print(configureOrderViewModel.attentionIsChecked)
-                        }
+//                        ForEach(configureOrderViewModel.OrderItems.indices, id: \.self) { index in
+//                            let item = configureOrderViewModel.OrderItems[index]
+//                            switch item.name {
+//                                case "Subjective Scoring" where configureOrderViewModel.subjectiveScoringIsChecked:
+//                                    subjectiveScoring
+//                                case "Bar Chart" where configureOrderViewModel.barChartIsChecked:
+//                                    configureGraph.barChart
+//                                case "Scatter Plot" where configureOrderViewModel.scatterPlotIsChecked:
+//                                    configureGraph.scatterChart
+//                                case "Pie Chart" where configureOrderViewModel.pieChartIsChecked:
+//                                    pieChart
+//                                case "Attention, Emotion & Social Functioning" where configureOrderViewModel.attentionIsChecked:
+//                                    attentionAndEmotion
+//                                case "Risk Summary" where configureOrderViewModel.riskSummaryIsChecked:
+//                                    riskSummary
+//                                case "Summary of Conclusions" where configureOrderViewModel.SummaryOfConclusionIsChecked:
+//                                    summaryOfConclusions
+//                                case "Further Testing and Recommendation" where configureOrderViewModel.furtherTestingIsChecked:
+//                                    furtherTasksAndRecommendations
+//                                case "Technology Details" where configureOrderViewModel.technologyDetailsIsChecked:
+//                                    technologyDetails
+//                                case "Weakest Category" where configureOrderViewModel.weakestChartIsChecked:
+//                                    WeakestCategoriesView()
+//                                case "Observations & Impressions" where configureOrderViewModel.ObservationsIsChecked:
+//                                    observationImpressionComments
+//                                case "Additional Comments" where configureOrderViewModel.additionalComments:
+//                                    additionalComments
+////                                case "Test Scores" where configureOrderViewModel.totalScoreIsChecked:
+////                                    resultDetailsView.score
+//                                default:
+//                                    EmptyView()
+//                            }
+//                        }.onAppear {
+//                            print(configureOrderViewModel.attentionIsChecked)
+//                        }
                 }
                 generateButton
                 }.padding()

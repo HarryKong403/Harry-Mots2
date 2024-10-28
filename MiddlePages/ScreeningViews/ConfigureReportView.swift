@@ -46,6 +46,7 @@ struct ConfigureReportView: View {
     @State private var savedSession: Bool = false
     @State private var toggleSession = 1 //The index to the sessionOptions Array
     @State var showPickSession = false //This controls the "calendar" symbol that allows activation of the pickSession view
+    @State var isCompareOn = false
 
     let sessionOptions = ["Last Session", "Current Session"]
     
@@ -86,9 +87,14 @@ struct ConfigureReportView: View {
     @State private var deviationVal: (standardDeviation: Float, variance: Float) = (100, 100)
     
     @State private var deviationValBar: (standardDeviation: Float, variance: Float) = (100, 100)
+    @State private var prevDeviationValBar: (standardDeviation: Float, variance: Float) = (100, 100)
+
     @State private var medianValBar: Int = 100
+    @State private var prevMedianValBar: Int = 100
+
     @State private var meanValBar: Int = 100
-    
+    @State private var prevMeanValBar: Int = 100
+
     @State private var deviationValScat: (standardDeviation: Float, variance: Float) = (100, 100)
     @State private var medianValScat: Int = 100
     @State private var meanValScat: Int = 100
@@ -560,22 +566,43 @@ struct ConfigureReportView: View {
         
         self.barData.removeAll()
         self.barData = []
-        for data in chartData {
-            //Remove both upper and lower outliers using the sortedChartData
-
-            if(data.categoryPercentage >= Int(barOutliersLowPercentage) && data.categoryPercentage <= Int(100 - barOutliersHighPercentage)) {
-                barData.append(data)
-            } else {
-                //print("\(data.categoryPercentage) removed")
-            }
-        }
-        
+        self.barDataCompare.removeAll()
         self.barDataCompare = []
 
-        for data in lastSession {
-            barDataCompare.append(data)
+        for i in 0 ..< chartData.count {
+            //Remove both upper and lower outliers using the sortedChartData
+
+            var data = chartData[i]
+            var dataCompare = lastSession[i]
+            
+            
+            if POLComp == true {
+
+                if(dataCompare.categoryPercentage >= Int(barOutliersLowPercentage) && dataCompare.categoryPercentage <= Int(100 - barOutliersHighPercentage)){
+
+                    barDataCompare.append(dataCompare)
+                    barData.append(data)
+
+                    
+                } else {
+                    //barDataCompare.append(dataCompare)
+                    //barData.append(data)
+
+                }
+            
+                
+            } else {
+                if(data.categoryPercentage >= Int(barOutliersLowPercentage) && data.categoryPercentage <= Int(100 - barOutliersHighPercentage)) {
+                    barData.append(data)
+                    barDataCompare.append(dataCompare)
+                } else {
+                    //print("\(data.categoryPercentage) removed")
+                }
+            }
+
         }
         
+
 
         //barData = [93, 98, 95, 98, 95, 100, 73]
 
@@ -635,7 +662,7 @@ struct ConfigureReportView: View {
         lowestScore = getLowestScoreRound()
         highestScore = getHighestScoreRound()
         //Data for charts updated
-        
+
         
     }
     /*Calculation fns for update()
@@ -737,8 +764,13 @@ struct ConfigureReportView: View {
     @State private var timer: Timer? = nil
     
     @State private var isShowingPopup = false
-    @State private var isMagnified = true
+    @State private var isShowingPopupScat = false
+
+    @State private var isMagnifiedScat = false
+    @State private var isMagnifiedScatButton = false
     @State private var isMagnifiedPopup = false
+    @State private var isMagnifiedBarButton = false
+    @State private var isMagnifiedBar = false
     @State private var magnifiedPopupCount: Int = 0
     @State private var magnifiedPopupCountScat: Int = 0
 
@@ -1448,6 +1480,37 @@ extension ConfigureReportView {
                         .onChange(of: [scatterOutliersLowPercentage, scatterOutliersHighPercentage]){ newval in
                             updateCharts()
                         }
+                        .onChange(of: sessionViewModel.strengthIsChecked){ newVal in
+                            //metalController.mViewController.setCompare(compare: newVal)
+                            //metalController.compare = newVal
+                            compare = newVal
+                            if(newVal == false){
+                                POLComp = false
+                                POLCompScat = false
+                                
+                            }
+                        }
+                        .onChange(of: isMagnifiedBar){ newVal in
+                                updateCharts()
+                        }
+                        .onChange(of: barOutliersHighPercentage){
+                            
+                            //metalController.mViewController.updatePOLin(POLin: 100 - Int(barOutliersHighPercentage), POLComp: POLComp)
+                            POLin = 100 - Int(barOutliersHighPercentage)
+                            
+                            
+                        }
+                        .onChange(of: barOutliersLowPercentage){
+                            
+                            //metalController.mViewController.updatePOLin(POLin: 100 - Int(barOutliersHighPercentage), POLComp: POLComp)
+                            POLin1 = Int(barOutliersLowPercentage)
+                            
+                            
+                        }
+                        .onChange(of: POLComp)
+                        {
+                            self.isShowingPopup = POLComp
+                        }
                     
                 }
             }
@@ -1465,134 +1528,390 @@ extension ConfigureReportView {
             
             if sessionViewModel.pieChartIsChecked{
                 HStack{
+                    
                     ZStack {
                         RoundedRectangle(cornerRadius: 24)
                             .fill(Color(red: 0.9, green: 0.9, blue: 0.9))
-                            .frame(width: UIScreen.main.bounds.width - 50, height: (UIScreen.main.bounds.width + 50))
-                        VStack{
-                            PieChartView(pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage, pieOutliersHighPercentage: $pieOutliersHighPercentage, pieData: $pieData)
-                                .frame(width: UIScreen.main.bounds.width - piePadding, height: UIScreen.main.bounds.width - piePadding + 100 )
-                                .chartBackground { chartProxy in
-                                    GeometryReader { geometry in
-                                        let frame = geometry[chartProxy.plotAreaFrame]
-                                        VStack {
-                                            if(sessionViewModel.averageMeanIsChecked){
-                                                Text("Mean: \(Int(meanValBar))%")
-                                                    .font(.title2.bold())
-                                                    .foregroundColor(.secondary)
-                                            }
-                                            if(sessionViewModel.medianIsChecked){
-                                                Text("Median: \(Int(medianValBar))%")
-                                                    .font(.title2.bold())
-                                                    .foregroundColor(.secondary)
-                                            }
-                                            if(sessionViewModel.stdDeviationIsChecked){
-                                                Text("Standard Deviation: \(Int(deviationValBar.standardDeviation))%")
-                                                    .font(.title2.bold())
-                                                    .foregroundColor(.secondary)
-
-                                                    if(deviationValBar.variance < 50) {
-                                                        Text("Variance: \(Int(deviationValBar.variance))%")
-                                                            .font(.title2.bold())
-                                                            .foregroundColor(.secondary)
-                                                    } else {
-                                                        Text("Variance: \(Int(deviationValBar.variance))% (off chart)")
-                                                            .font(.title2.bold())
-                                                            .foregroundColor(.secondary)
-                                                    }
-                                            }
-//                                            Text("Median: 58%")
-//                                                .font(.callout)
-//                                                .foregroundStyle(.secondary)
-//                                            Text("Mean: 52%")
-//                                                .font(.callout)
-//                                                .foregroundStyle(.secondary)
-//                                            Text("Standard Deviation: 28%")
-//                                                .font(.callout)
-//                                                .foregroundStyle(.secondary)
-                                        }
-                                        .position(x: frame.midX, y: frame.midY)
-                                    }
-                                }
+                            .frame(width: UIScreen.main.bounds.width - 50, height: (UIScreen.main.bounds.width + 150))
+                        VStack(alignment: .leading) {
                             
-                            // Legend
-                            //ChartLegendView()
+                            Spacer()
+                            let textPadding: CGFloat = 50
                             
-                            ZStack{
-                                RoundedRectangle(cornerRadius: 24)
-                                    .fill(Color.clear)
-                                    .frame(width: 600, height: 100)
+                            Rectangle()
+                                .foregroundStyle(.clear)
+                                .frame(height: 20)
+                            
+                            ZStack(alignment: .leading) {
                                 
-                                VStack{
-                                    if(sessionViewModel.medianIsChecked){
-                                        HStack{
-                                            Text("Median: \(Int(medianValBar))%")
-                                                .font(.custom("InriaSans-Regular", size: 10))
-                                            Rectangle()
-                                                .frame(width: 100, height: 2)
-                                                .foregroundStyle(.gray)
-                                            Spacer()
-                                        }
-                                    }
+                                RoundedRectangle(cornerRadius: 24)
+                                    .fill(Color(.clear))
+                                    .frame(width: UIScreen.main.bounds.width - 50, height: 130)
+                                
+                                VStack(alignment: .leading) {
+                                    Text("Statistics:")
+                                        .font(.title2.bold())
+                                        .padding(.leading, textPadding)
+                                    
+                                    
                                     
                                     if(sessionViewModel.averageMeanIsChecked){
-                                        HStack{
-                                            Text("Mean: \(Int(meanValBar))%")
-                                                .font(.custom("InriaSans-Regular", size: 10))
-                                            Rectangle()
-                                                .frame(width: 100, height: 2)
-                                                .foregroundStyle(Color(red: 56 / 255, green: 175 / 255, blue: 197 / 255))
-                                            Spacer()
-                                        }
+                                        HStack {
+                                            if(isCompareOn){
+                                                Text("Prev Mean: \(Int(prevMeanValBar))%")
+                                                    .bold()
+                                                    .foregroundColor(.black)
+                                                Circle()
+                                                    .fill(Color(.white))
+                                                    .frame(width: 20, height: 20)
+                                                //                                        Rectangle()
+                                                //                                            .frame(width: 50, height: 2)
+                                                //                                            .foregroundStyle(.white)
+                                            } else {
+                                                Text("Mean: \(Int(meanValBar))%")
+                                                    .bold()
+                                                    .foregroundColor(.black)
+                                                Circle()
+                                                    .fill(Color(.white))
+                                                    .frame(width: 20, height: 20)
+                                                //                                        Rectangle()
+                                                //                                            .frame(width: 50, height: 2)
+                                                //                                            .foregroundStyle(.white)
+                                            }
+                                        }.padding(.leading, textPadding)
                                     }
-                                    
+                                    if(sessionViewModel.medianIsChecked){
+                                        HStack {
+                                            if(isCompareOn){
+                                                Text("Prev Median: \(Int(prevMedianValBar))%")
+                                                    .bold()
+                                                    .foregroundColor(.gray)
+                                                Circle()
+                                                    .fill(Color(.gray))
+                                                    .frame(width: 20, height: 20)
+                                                //                                        Rectangle()
+                                                //                                            .frame(width: 50, height: 2)
+                                                //                                            .foregroundStyle(.gray)
+                                            } else {
+                                                Text("Median: \(Int(medianValBar))%")
+                                                    .bold()
+                                                    .foregroundColor(.gray)
+                                                Circle()
+                                                    .fill(Color(.gray))
+                                                    .frame(width: 20, height: 20)
+                                                //                                        Rectangle()
+                                                //                                            .frame(width: 50, height: 2)
+                                                //                                            .foregroundStyle(.gray)
+                                            }
+                                        }.padding(.leading, textPadding)
+                                    }
                                     if(sessionViewModel.stdDeviationIsChecked){
                                         HStack {
-                                            Text("Standard Deviation: \(Int(deviationValBar.standardDeviation))% LHS")
-                                                .font(.custom("InriaSans-Regular", size: 10))
-                                            Rectangle()
-                                                .frame(width: 5, height: 40)
-                                                .foregroundStyle(Color(red: 200 / 255, green: 200 / 255, blue: 200 / 255))
-
-                                            Spacer()
-                                        }
-                                        
-                                        HStack{
-                                            if(deviationValBar.variance < 50) {
-                                                Text("Variance: \(Int(deviationValBar.variance))% RHS")
-                                                    .font(.custom("InriaSans-Regular", size: 10))
-                                                Rectangle()
-                                                    .frame(width: 5, height: 40)
-                                                    .foregroundStyle(Color(red: 200 / 255, green: 200 / 255, blue: 200 / 255))
-
-                                                Spacer()
+                                            if(isCompareOn){
+                                                Text("Prev Standard \nDeviation: \(Int(prevDeviationValBar.standardDeviation))%")
+                                                    .bold()
+                                                    .foregroundColor(.black)
+                                                Circle()
+                                                    .fill(Color(.black))
+                                                    .frame(width: 20, height: 20)
+                                                //                                        Rectangle()
+                                                //                                            .frame(width: 50, height: 2)
+                                                //                                            .foregroundStyle(.black)
                                             } else {
-                                                Text("Variance: \(Int(deviationValBar.variance))% (off chart) RHS")
-                                                    .font(.custom("InriaSans-Regular", size: 10))
-                                                Rectangle()
-                                                    .frame(width: 5, height: 40)
-                                                    .foregroundStyle(Color(red: 200 / 255, green: 200 / 255, blue: 200 / 255))
-
-                                                Spacer()
+                                                Text("Standard \nDeviation: \(Int(deviationValBar.standardDeviation))%")
+                                                    .bold()
+                                                    .foregroundColor(.black)
+                                                Circle()
+                                                    .fill(Color(.black))
+                                                    .frame(width: 20, height: 20)
+                                                //                                        Rectangle()
+                                                //                                            .frame(width: 50, height: 2)
+                                                //                                            .foregroundStyle(.black)
                                             }
-                                        }
+                                        }.padding(.leading, textPadding)
                                     }
                                 }
                             }
-                            .frame(width: UIScreen.main.bounds.width - 50 - 160, height: 100) //legend
+                            Spacer()
                             
-                            RangeSliderPercentage(lowerOutliers: $pieOutliersLowPercentage, upperOutliers: $pieOutliersHighPercentage, flippedUpperOutliers: $pieOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
-                                .frame(width: UIScreen.main.bounds.width - piePadding )
+                            ZStack {
+                                
+                                PieChartView(pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage, pieOutliersHighPercentage: $pieOutliersHighPercentage, compareSessions: $sessionViewModel.strengthIsChecked, pieData: $pieData)
+                                    .chartOverlay { chartProxy in
+                                        GeometryReader { geometry in
+                                            let frame = geometry[chartProxy.plotAreaFrame]
+                                            ZStack {
+                                                
+                                                if(sessionViewModel.averageMeanIsChecked){
+                                                    if(isCompareOn){
+                                                        Circle()
+                                                            .strokeBorder(Color.white, lineWidth: 5)
+                                                            .frame(width: frame.width * (CGFloat(prevMeanValBar) / 100.0), height: frame.height * (CGFloat(prevMeanValBar) / 100.0))
+                                                    } else {
+                                                        Circle()
+                                                            .strokeBorder(Color.white, lineWidth: 5)
+                                                            .frame(width: frame.width * (CGFloat(meanValBar) / 100.0), height: frame.height * (CGFloat(meanValBar) / 100.0))
+                                                    }
+                                                    
+                                                    
+                                                    //                                                    Text("Mean: \(Int(meanValBar))%")
+                                                    //                                                        .padding(.bottom, (frame.height * (CGFloat(meanValBar) / 100.0)) + 15)
+                                                    //                                                        .font(.body.bold())
+                                                    //                                                        .foregroundColor(.cyan)
+                                                }
+                                                if(sessionViewModel.medianIsChecked){
+                                                    if(isCompareOn){
+                                                        Circle()
+                                                            .strokeBorder(Color.gray, lineWidth: 5)
+                                                            .frame(width: frame.width * (CGFloat(prevMedianValBar) / 100.0), height: frame.height * (CGFloat(prevMedianValBar) / 100.0))
+                                                    } else {
+                                                        Circle()
+                                                            .strokeBorder(Color.gray, lineWidth: 5)
+                                                            .frame(width: frame.width * (CGFloat(medianValBar) / 100.0), height: frame.height * (CGFloat(medianValBar) / 100.0))
+                                                    }
+                                                    
+                                                    
+                                                    //                                                    Text("Median: \(Int(medianValBar))%")
+                                                    //                                                        .padding(.bottom, (frame.height * (CGFloat(medianValBar) / 100.0)) + 15)
+                                                    //                                                        .font(.body.bold())
+                                                    //                                                        .foregroundColor(.black)
+                                                }
+                                                if(sessionViewModel.stdDeviationIsChecked){
+                                                    if(isCompareOn){
+                                                        Circle()
+                                                            .strokeBorder(Color.black, lineWidth: 5)
+                                                            .frame(width: frame.width * (CGFloat(prevDeviationValBar.standardDeviation) / 100.0), height: frame.height * (CGFloat(prevDeviationValBar.standardDeviation) / 100.0))
+                                                    } else {
+                                                        Circle()
+                                                            .strokeBorder(Color.black, lineWidth: 5)
+                                                            .frame(width: frame.width * (CGFloat(deviationValBar.standardDeviation) / 100.0), height: frame.height * (CGFloat(deviationValBar.standardDeviation) / 100.0))
+                                                    }
+                                                    
+                                                    
+                                                    //                                                    Text("Standard Deviation: \(Int(deviationValBar.standardDeviation))%")
+                                                    //                                                        .padding(.bottom, (frame.height * (CGFloat(deviationValBar.standardDeviation) / 100.0)) + 15)
+                                                    //                                                        .font(.body.bold())
+                                                    //                                                        .foregroundColor(.mint)
+                                                    
+                                                    //                                                    if(deviationValBar.variance < 50) {
+                                                    //                                                        Text("Variance: \(Int(deviationValBar.variance))%")
+                                                    //                                                            .font(.title2.bold())
+                                                    //                                                            .foregroundColor(.secondary)
+                                                    //                                                    } else {
+                                                    //                                                        Text("Variance: \(Int(deviationValBar.variance))% (off chart)")
+                                                    //                                                            .font(.title2.bold())
+                                                    //                                                            .foregroundColor(.secondary)
+                                                    //                                                    }
+                                                }
+                                                //                                            Text("Median: 58%")
+                                                //                                                .font(.callout)
+                                                //                                                .foregroundStyle(.secondary)
+                                                //                                            Text("Mean: 52%")
+                                                //                                                .font(.callout)
+                                                //                                                .foregroundStyle(.secondary)
+                                                //                                            Text("Standard Deviation: 28%")
+                                                //                                                .font(.callout)
+                                                //                                                .foregroundStyle(.secondary)
+                                                if (isCompareOn) {
+                                                    
+                                                    
+                                                    if( isShowingPopupScat) {
+                                                        ZStack{
+                                                            RoundedRectangle(cornerRadius: 12)
+                                                            //.fill(Color.white)
+                                                                .foregroundStyle(.white)
+                                                                .opacity(1.0)
+                                                            
+                                                            
+                                                            HStack{
+                                                                Spacer()
+                                                                Rectangle()
+                                                                    .frame(width: 35)
+                                                                    .foregroundStyle(.clear)
+                                                                Text("""
+                                                                 The compare toggle anchors the outlier sliders to previous session.
+                                                                 It also changes the scores in the legend to the previous session.
+                                                                 """
+                                                                )
+                                                                .font(.custom("InriaSans-Regular",  size: 40))
+                                                                Spacer()
+                                                                Spacer()
+                                                                VStack{
+                                                                    Button(action: {
+                                                                        isShowingPopupScat = false
+                                                                    }, label: {
+                                                                        Image(systemName: "xmark.circle.fill")
+                                                                            .font(.system(size: 50))
+                                                                            .foregroundStyle(.orange)
+                                                                            .padding()
+                                                                    })
+                                                                    Spacer()
+                                                                    Spacer()
+                                                                }
+                                                                
+                                                                
+                                                            }
+                                                            
+                                                        }
+                                                        .transition(.scale)
+                                                        .animation(.easeInOut)
+                                                        .frame(width: UIScreen.main.bounds.width - 50 - 160, height:  (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                                                        
+                                                        
+                                                    }
+                                                }
+                                            }
+                                            .position(x: frame.midX, y: frame.midY)
+
+                                        }
+                                    } //
+                                //                                Circle()
+                                //                                    .frame(width: UIScreen.main.bounds.width - piePadding, height: UIScreen.main.bounds.width - piePadding + 10)
+                                //                                    .foregroundStyle(Color(red: 0.9, green: 0.9, blue: 0.9))
+                            }
+                            Rectangle()
+                                .foregroundStyle(.clear)
+                                .frame(height: 150)
+                            /*
+                             Legend
+                             */
+                            ZStack{
+                                RoundedRectangle(cornerRadius: 24)
+                                    .fill(Color.clear)
+                                    .frame(width: 600, height: 80)
+                                
+                                VStack{
+                                    if(!isCompareOn){
+                                        HStack {
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Reflexes \n\n\(getScoresFromJSON()![0])").font(.system(size: 15))
+                                            }
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Stationary \n\n\(getScoresFromJSON()![1])").font(.system(size: 15))
+                                            }
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Locomotion \n\n\(getScoresFromJSON()![2])").font(.system(size: 15))
+                                            }
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Movement \n\n\(getScoresFromJSON()![3])").font(.system(size: 15))
+                                            }
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Graphing \n\n\(getScoresFromJSON()![4])").font(.system(size: 15))
+                                            }
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Visual Motor Integration \n\(getScoresFromJSON()![5])").font(.system(size: 15))
+                                            }
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Object Manipulation \n\n\(getScoresFromJSON()![6])").font(.system(size: 15))
+                                            }
+                                            Spacer()
+                                        }.padding(.leading, /*@START_MENU_TOKEN@*/10/*@END_MENU_TOKEN@*/)
+                                    } else {
+                                        HStack {
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Reflexes \n\n\(getPreviousScoresFromJSON()![0])").font(.system(size: 15))
+                                            }
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Stationary \n\n\(getPreviousScoresFromJSON()![1])").font(.system(size: 15))
+                                            }
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Locomotion \n\n\(getPreviousScoresFromJSON()![2])").font(.system(size: 15))
+                                            }
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Movement \n\n\(getPreviousScoresFromJSON()![3])").font(.system(size: 15))
+                                            }
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Graphing \n\n\(getPreviousScoresFromJSON()![4])").font(.system(size: 15))
+                                            }
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Visual Motor Integration \n\(getPreviousScoresFromJSON()![5])").font(.system(size: 15))
+                                            }
+                                            VStack {
+                                                Circle()
+                                                    .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
+                                                    .frame(width: 20, height: 20)
+                                                Text("Object Manipulation \n\n\(getPreviousScoresFromJSON()![6])").font(.system(size: 15))
+                                            }
+                                            Spacer()
+                                        }.padding(.leading, /*@START_MENU_TOKEN@*/10/*@END_MENU_TOKEN@*/)
+                                    }
+                                }
+                            }
+                            .frame(width: UIScreen.main.bounds.width - piePadding, height: 100) //legend
+                            .position(x: (UIScreen.main.bounds.width / 2))
+                            
+                            HStack {
+                                RangeSliderPercentage(lowerOutliers: $pieOutliersLowPercentage, upperOutliers: $pieOutliersHighPercentage, flippedUpperOutliers: $pieOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
+                                    .frame(maxWidth: chartWidthMinusMargin)
+                                
+                                
+                                Toggle(isOn: $isCompareOn) {
+                                    Text("Compare \nPrev")
+                                        
+                                    
+                                }
+                                .frame(width: 130)
+                                .toggleStyle(.switch)
+                                .onChange(of: isCompareOn) { oldValue, newValue in
+                                    isShowingPopupScat = true
+                                }
+                                    
+                            }
+                            .frame(width: UIScreen.main.bounds.width - piePadding)
+                            .position(x: (UIScreen.main.bounds.width / 2))
+                            
                         }
+                        
+                        
                     }
                     
-
+                    
                 }
                 .onChange(of: [pieOutliersLowPercentage, pieOutliersHighPercentage]){ newval in
                     updateCharts()
                 }
-
+                
             }
+            
             
             
             
@@ -1921,729 +2240,539 @@ extension ConfigureReportView{
 extension ConfigureReportView{
 
     var barChart: some View {
-        HStack {
-            ZStack {
-                RoundedRectangle(cornerRadius: 24)
-                    .fill(Color(red: 0.9, green: 0.9, blue: 0.9))
-                    .frame(width: UIScreen.main.bounds.width - 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2 + 285 + 175)
-                
-                VStack {
-                    RoundedRectangle(cornerRadius: 24)
-                        .fill(Color.clear)
-                        .frame(height: 50)
-
-                    //As an alternative, this implementation uses SwiftUI instead of metal
-//                    Chart {
-//                        ForEach(barData) { data in
-//
-//                            let compareBar = barDataCompare.first(where: {$0.category == data.category})
-//
-//                            if(sessionViewModel.strengthIsChecked) {
-//                                BarMark(
-//                                    x: .value("Category", "\(compareBar!.category) - Compare"),
-//                                    y: .value("Score", compareBar!.categoryPercentage)
-//                                )
-//                                .foregroundStyle(by: .value("Color", data.category))
-//
-//                            }
-//
-//                            BarMark(
-//                                x: .value("Category", data.category),
-//                                y: .value("Score", data.categoryPercentage)
-//                            )
-//                            .foregroundStyle(by: .value("Color", data.category))
-//
-//
-//                            if(sessionViewModel.averageMeanIsChecked){
-//                                if(sessionViewModel.medianIsChecked) {
-//                                    //Only show mean if not overlapping median, otherwise show both in mean line
-//                                    if (medianValBar - meanValBar > 2 || meanValBar - medianValBar > 2) {
-//
-//                                        RuleMark(y: .value("Mean", meanValBar))
-//                                            .foregroundStyle(Color(red: 0.5, green: 0.5, blue: 0.5))
-//                                            .annotation(position: .leading, alignment: .trailing){
-//                                                Text("Mean")
-//                                                    .font(.custom("InriaSans-Regular", size: 10))
-//                                            }
-//                                    } else {
-//                                        RuleMark(y: .value("Mean", meanValBar))
-//                                            .foregroundStyle(Color(red: 0.5, green: 0.5, blue: 0.5))
-//                                            .annotation(position: .leading, alignment: .trailing){
-//                                                Text("Mean & Median")
-//                                                    .font(.custom("InriaSans-Regular", size: 10))
-//
-//                                            }
-//                                    }
-//
-//                                } else {
-//                                    RuleMark(y: .value("Mean", meanValBar))
-//                                        .foregroundStyle(Color(red: 0.5, green: 0.5, blue: 0.5))
-//                                        .annotation(position: .leading, alignment: .trailing){
-//                                            Text("Mean")
-//                                                .font(.custom("InriaSans-Regular", size: 10))
-//                                        }
-//                                }
-//                            }
-//
-//                            if(sessionViewModel.medianIsChecked){
-//                                if(sessionViewModel.averageMeanIsChecked) { //Only show median if not overlapping mean
-//                                    if (medianValBar - meanValBar > 2 || meanValBar - medianValBar > 2) {
-//                                        RuleMark(y: .value("Median", medianValBar))
-//                                            .foregroundStyle(Color(red: 0.65, green: 0.65, blue: 0.65))
-//                                            .annotation(position: .leading, alignment: .trailing){
-//                                                Text("Median")
-//                                                    .font(.custom("InriaSans-Regular", size: 10))
-//
-//                                            }
-//                                    }
-//                                } else { //Mean isn't checked, always show median
-//                                    RuleMark(y: .value("Median", medianValBar))
-//                                        .foregroundStyle(Color(red: 0.65, green: 0.65, blue: 0.65))
-//                                        .annotation(position: .leading, alignment: .trailing){
-//                                            Text("Median")
-//                                                .font(.custom("InriaSans-Regular", size: 10))
-//
-//                                        }
-//                                }
-//
-//                            }
-//                            if(sessionViewModel.stdDeviationIsChecked){
-//                                RuleMark(y: .value("StdDev", meanValBar + Int(deviationValBar.standardDeviation)))
-//                                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
-//                                    .foregroundStyle(.gray)
-//                                    .annotation(position: .leading, alignment: .trailing){
-//                                        if(deviationValBar.standardDeviation > 5) {
-//                                            Text("Std Dev")
-//                                                .font(.custom("InriaSans-Regular", size: 10))
-//                                        }
-//
-//                                    }
-//
-//                                RuleMark(y: .value("StdDev", meanValBar - Int(deviationValBar.standardDeviation)))
-//                                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
-//                                    .foregroundStyle(.gray)
-//                                    .annotation(position: .leading, alignment: .trailing){
-//                                        if(deviationValBar.standardDeviation > 5) {
-//                                            Text("Std Dev")
-//                                                .font(.custom("InriaSans-Regular", size: 10))
-//                                        }
-//
-//                                    }
-//
-//
-//                                if(deviationValBar.variance < 50 && deviationValBar.variance > 10){
-//                                    RuleMark(y: .value("Var", meanValBar + Int(deviationValBar.variance)))
-//                                        .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
-//                                        .foregroundStyle(.gray)
-//                                        .annotation(position: .leading, alignment: .trailing){
-//                                            Text("Variance")
-//                                                .font(.custom("InriaSans-Regular", size: 10))
-//                                        }
-//
-//                                    RuleMark(y: .value("Var", meanValBar - Int(deviationValBar.variance)))
-//                                        .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
-//                                        .foregroundStyle(.gray)
-//                                        .annotation(position: .leading, alignment: .trailing){
-//                                            Text("Variance")
-//                                                .font(.custom("InriaSans-Regular", size: 10))
-//                                        }
-//                                }
-//
-//                                if(showOutlierHighBar == true){
-//                                    RuleMark(y: .value("Outlier High", Int(100 - barOutliersHighPercentage)))
-//                                        //.lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
-//                                        .foregroundStyle(.red)
-//                                        .annotation(position: .trailing, alignment: .trailing){
-//                                            Text("Outlier")
-//                                                .font(.custom("InriaSans-Regular", size: 10))
-//                                        }
-//                                }
-//                                if(showOutlierLowBar == true){
-//                                    RuleMark(y: .value("Outlier Low", Int(barOutliersLowPercentage)))
-//                                        //.lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
-//                                        .foregroundStyle(.red)
-//                                        .annotation(position: .trailing, alignment: .trailing){
-//                                            Text("Outlier")
-//                                                .font(.custom("InriaSans-Regular", size: 10))
-//                                        }
-//                                }
-//
-//                            }
-//                        }
-//                    }
-//                    //160 px extra space for Rule Mark labels (eg mean, median, std dev)
-                    ZStack{
-
-                        
-                        controller(compare: compare, POLin: POLin, POLcomp: POLComp, POLin1: POLin1, median: medianValBar, mean: meanValBar, std: Int(deviationValBar.standardDeviation), vari: Int(deviationValBar.variance), magnify: isMagnified, medianChecked: sessionViewModel.medianIsChecked, meanChecked: sessionViewModel.averageMeanIsChecked, variChecked: sessionViewModel.stdDeviationIsChecked)
-                            .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
-
-                        
-                        HStack{
-                            //Right Margin
-                            Rectangle()
-                                .fill(.clear)
-                                .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
-                                
-                            VStack{
-
-                                ZStack{
-                                    
-                                    Rectangle()
-                                        .fill(Color.clear)
-                                        .frame(width: 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
-                                    VStack(spacing: 0){
-                                        
-                                        ZStack{
-                                            VStack(spacing: 0){
-                                                ZStack{
-                                                    Rectangle()
-                                                        .fill(Color.clear)
-                                                        .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
-                                                    VStack{
-                                                        if(isMagnified){
-                                                            Text("\(highestScore)")
-                                                                .font(.custom("InriaSans-Regular", size: 24))
-                                                                .frame(height:15)
-                                                        }
-                                                        else {
-                                                            Text("100")
-                                                                .font(.custom("InriaSans-Regular", size: 24))
-                                                                .frame(height:15)
-                                                        }
-   
-                                                        Spacer()
-                                                        Spacer()
-                                                    }
-                                                }
-                                            }
-                                            .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
-                                        }
-                                        ZStack{
-                                            VStack(spacing: 0){
-                                                ZStack{
-                                                    Rectangle()
-                                                        .fill(Color.clear)
-                                                        .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
-                                                    VStack{
-                                                        if(isMagnified){
-                                                            Text("\(Int(Float(highestScore - lowestScore) * 0.75) + lowestScore)")
-                                                                .font(.custom("InriaSans-Regular", size: 24))
-                                                                .frame(height:15)
-                                                        }
-                                                        else {
-                                                            Text("75")
-                                                                .font(.custom("InriaSans-Regular", size: 24))
-                                                                .frame(height:15)
-                                                        }
-
-                                                        Spacer()
-                                                        Spacer()
-                                                    }
-                                                }
-                                            }
-                                            .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
-                                        }
-                                        ZStack{
-                                            VStack(spacing: 0){
-                                                ZStack{
-                                                    Rectangle()
-                                                        .fill(Color.clear)
-                                                        .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
-                                                    VStack{
-                                                        if(isMagnified){
-                                                            Text("\(Int(Float(highestScore - lowestScore) * 0.50) + lowestScore)")
-                                                                .font(.custom("InriaSans-Regular", size: 24))
-                                                                .frame(height:15)
-                                                        }
-                                                        else {
-                                                            Text("50")
-                                                                .font(.custom("InriaSans-Regular", size: 24))
-                                                                .frame(height:15)
-                                                        }
- 
-                                                        Spacer()
-                                                        Spacer()
-                                                    }
-                                                }
-                                            }
-                                            .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
-                                        }
-                                        
-                                        ZStack{
-                                            VStack(spacing: 0){
-                                                ZStack{
-                                                    Rectangle()
-                                                        .fill(Color.clear)
-                                                        .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
-                                                    VStack{
-                                                        if(isMagnified){
-                                                            Text("\(Int(Float(highestScore - lowestScore) * 0.25) + lowestScore)")
-                                                                .font(.custom("InriaSans-Regular", size: 24))
-                                                                .frame(height:15)
-                                                        }
-                                                        else {
-                                                            Text("25")
-                                                                .font(.custom("InriaSans-Regular", size: 24))
-                                                                .frame(height:15)
-                                                        }
-      
-                                                        Spacer()
-                                                        Spacer()
-                                                        if(isMagnified){
-                                                            Text("\(lowestScore)")
-                                                                .font(.custom("InriaSans-Regular", size: 24))
-                                                                .frame(height:15)
-                                                        }
-                                                        else {
-                                                            Text("0")
-                                                                .font(.custom("InriaSans-Regular", size: 24))
-                                                                .frame(height:15)
-                                                        }
+        
+        
+        
+        
+        ZStack {
             
+//            RoundedRectangle(cornerRadius: 24)
+//                .fill(Color.clear)
+//                .frame(width: chartWidth)
+            
+            RoundedRectangle(cornerRadius: 24)
+                .fill(Color.black.opacity(0.08))
+                .frame(width: chartWidth)
+
+           
+            VStack { //Main Chart Vstack
+                
+                //Top margin
+                Rectangle()
+                    .fill(Color.clear)
+                    .frame(height: 20)
+
+                ZStack{ //Chart Overlay ZStack
+                    controller(compare: compare, POLin: POLin, POLcomp: POLComp, POLin1: POLin1, median: medianValBar, mean: meanValBar, std: Int(deviationValBar.standardDeviation), vari: Int(deviationValBar.variance), magnify: isMagnifiedBar, medianChecked: sessionViewModel.medianIsChecked, meanChecked: sessionViewModel.averageMeanIsChecked, variChecked: sessionViewModel.stdDeviationIsChecked)
+                        .frame(width: chartWidthMinusMargin, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                    HStack{
+                        var scoreOffset: CGFloat = 100.0
+                        Rectangle()
+                            .fill(.clear)
+                            .frame(width: chartWidthMinusMargin + scoreOffset , height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                        
+                        VStack{                         //Right Side Numbers +background VSTack
+                            ZStack{
+                                Rectangle()
+                                    .fill(Color.clear)
+                                    .frame(width: 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                                
+                                //Right side numbers
+                                VStack(spacing: 0){
+                                    ZStack{
+                                        VStack(spacing: 0){
+                                            ZStack{
+                                                Rectangle()
+                                                    .fill(Color.clear)
+                                                    .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                                VStack{
+                                                    if(isMagnifiedBar){
+                                                        Text("\(highestScore)")
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
                                                     }
-                                                    
+                                                    else {
+                                                        Text("100")
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
+                                                    }
+
+                                                    Spacer()
+                                                    Spacer()
                                                 }
                                             }
-                                            .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
                                         }
+                                        .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
                                     }
-                                        .frame(width: 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                                    ZStack{
+                                        VStack(spacing: 0){
+                                            ZStack{
+                                                Rectangle()
+                                                    .fill(Color.clear)
+                                                    .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                                VStack{
+                                                    if(isMagnifiedBar){
+                                                        Text("\(Int(Float(highestScore - lowestScore) * 0.75) + lowestScore)")
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
+                                                    }
+                                                    else {
+                                                        Text("75")
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
+                                                    }
 
+                                                    Spacer()
+                                                    Spacer()
+                                                }
+                                            }
+                                        }
+                                        .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                    }
+                                    ZStack{
+                                        VStack(spacing: 0){
+                                            ZStack{
+                                                Rectangle()
+                                                    .fill(Color.clear)
+                                                    .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                                VStack{
+                                                    if(isMagnifiedBar){
+                                                        Text("\(Int(Float(highestScore - lowestScore) * 0.50) + lowestScore)")
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
+                                                    }
+                                                    else {
+                                                        Text("50")
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
+                                                    }
+
+                                                    Spacer()
+                                                    Spacer()
+                                                }
+                                            }
+                                        }
+                                        .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                    }
                                     
-                                }
+                                    ZStack{
+                                        VStack(spacing: 0){
+                                            ZStack{
+                                                Rectangle()
+                                                    .fill(Color.clear)
+                                                    .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                                VStack{
+                                                    if(isMagnifiedBar){
+                                                        Text("\(Int(Float(highestScore - lowestScore) * 0.25) + lowestScore)")
 
-                            }
-                            Spacer()
-                                .frame(width: 50)
-                            
-                            
-                        }
-                    }
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
+                                                    }
+                                                    else {
+                                                        Text("25")
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
+                                                    }
+  
+                                                    Spacer()
+                                                    Spacer()
+                                                    if(isMagnifiedBar){
+                                                        Text("\(lowestScore)")
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
+                                                    }
+                                                    else {
+                                                        Text("0")
+                                                            .font(.custom("InriaSans-Regular", size: 24))
+                                                            .frame(height:15)
+                                                    }
+        
+                                                }
+                                                
+                                            }
+                                        }
+                                        .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                    }
+                                }//End VStack Right side numbers
+                                .frame(width: 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                            } //End ZStack background + Right Side Numbers VSTack
 
-                    
-                    /*
-                     Legend
-                     */
-                    ZStack{
-
-                        RoundedRectangle(cornerRadius: 24)
-                            .fill(Color.clear)
-                            .frame(width: 600, height: 100)
+                        } // End Right Side Numbers VStack
+                        Spacer()
+                            .frame(width: 50)
+                    } //End Chart Overlay ZStack
+                } //End main Chart VStack
+                
+                
+                /*
+                 Legend
+                 */
+                
+                ZStack{
+                    VStack{
                         
-
-                        
-                        VStack{
-                            RoundedRectangle(cornerRadius: 24)
-                                .fill(Color.clear)
-                                .frame(width: 10, height: 35)
-                            HStack {
-                                if (POLComp == false) {
+                        VStack {
+                            
+                            if (POLComp == false) {
+                                
+                                HStack{
+                                    
+                                    
                                     Circle()
                                         .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
-                                        .frame(width: 20, height: 20)
+                                    .frame(width: 20, height: 20)
                                     Text("Reflexes \(getScoresFromJSON()![0])")
-                                        .frame(width: 80, height: 80)
-                                        .font(.custom("InriaSans-Regular", size: 12))
-
+                                        //.frame(width: 80, height: 80)
+                                    .font(.custom("InriaSans-Regular", size: 12))
+                                    
                                     Circle()
                                         .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
-                                        .frame(width: 20, height: 20)
+                                    .frame(width: 20, height: 20)
                                     Text("Stationary \(getScoresFromJSON()![1])")
-                                        .frame(width: 80, height: 80)
+                                    //.frame(width: 80, height: 80)
                                         .font(.custom("InriaSans-Regular", size: 12))
-
-
+                                    
                                     Circle()
                                         .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
-                                        .frame(width: 20, height: 20)
+                                    .frame(width: 20, height: 20)
                                     Text("Locomotion \(getScoresFromJSON()![2])")
-                                        .frame(width: 80, height: 80)
+                                    //.frame(width: 80, height: 80)
                                         .font(.custom("InriaSans-Regular", size: 12))
-
-
+                                    
+                                }
+                                HStack {
                                     Circle()
                                         .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
                                         .frame(width: 20, height: 20)
                                     Text("Movement \(getScoresFromJSON()![3])")
-                                        .frame(width: 80, height: 80)
+                                        //.frame(width: 80, height: 80)
                                         .font(.custom("InriaSans-Regular", size: 12))
 
                                     Circle()
                                         .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
                                         .frame(width: 20, height: 20)
                                     Text("Grasping \(getScoresFromJSON()![4])")
-                                        .frame(width: 80, height: 80)
+                                        //.frame(width: 80, height: 80)
                                         .font(.custom("InriaSans-Regular", size: 12))
-                                    
-
-                                    
                                     Circle()
                                         .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
                                         .frame(width: 20, height: 20)
+
                                     Text("Visual Motor Integration \(getScoresFromJSON()![5])")
-                                        .frame(width: 80, height: 80)
+                                        //.frame(width: 80, height: 80)
                                         .font(.custom("InriaSans-Regular", size: 12))
                         
                                     Circle()
                                         .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
                                         .frame(width: 20, height: 20)
                                     Text("Object Manipulation \(getScoresFromJSON()![6])")
-                                        .frame(width: 80, height: 80)
+                                        //.frame(width: 80, height: 80)
                                         .font(.custom("InriaSans-Regular", size: 12))
 
 
-                                    Spacer()
+                                }
                                 
-                                } else {
+                                //Spacer()
+                            
+                            } else {
+                                HStack{
+                                    
+                                    
                                     Circle()
                                         .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
                                         .frame(width: 20, height: 20)
                                     Text("Reflexes \(getPreviousScoresFromJSON()![0])")
-                                        .frame(width: 80, height: 80)
+                                        //.frame(width: 80, height: 80)
                                         .font(.custom("InriaSans-Regular", size: 12))
-
-
+                                    
                                     Circle()
                                         .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
                                         .frame(width: 20, height: 20)
                                     Text("Stationary \(getPreviousScoresFromJSON()![1])")
-                                        .frame(width: 80, height: 80)
+                                        //.frame(width: 80, height: 80)
                                         .font(.custom("InriaSans-Regular", size: 12))
-
-
+                                    
                                     Circle()
                                         .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
                                         .frame(width: 20, height: 20)
                                     Text("Locomotion \(getPreviousScoresFromJSON()![2])")
-                                        .frame(width: 80, height: 80)
+                                        //.frame(width: 80, height: 80)
                                         .font(.custom("InriaSans-Regular", size: 12))
-
-
+                                }
+                                HStack {
+                                    
+                                    
                                     Circle()
                                         .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
                                         .frame(width: 20, height: 20)
                                     Text("Movement \(getPreviousScoresFromJSON()![3])")
-                                        .frame(width: 80, height: 80)
+                                        //.frame(width: 80, height: 80)
                                         .font(.custom("InriaSans-Regular", size: 12))
-
-
+                                    
                                     Circle()
                                         .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
                                         .frame(width: 20, height: 20)
                                     Text("Grasping \(getPreviousScoresFromJSON()![4])")
-                                        .frame(width: 80, height: 80)
+                                        //.frame(width: 80, height: 80)
                                         .font(.custom("InriaSans-Regular", size: 12))
-
-
                                     Circle()
                                         .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
                                         .frame(width: 20, height: 20)
-                                    Text("Visual Motor Integration \(getPreviousScoresFromJSON()![5])")
-                                        .frame(width: 80, height: 80)
+                                    
+                                    Text("Visual Motor Integration \(getScoresFromJSON()![5])")
+                                        //.frame(width: 80, height: 80)
                                         .font(.custom("InriaSans-Regular", size: 12))
-
-
+                                    
                                     Circle()
                                         .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
                                         .frame(width: 20, height: 20)
+                                    
                                     Text("Object Manipulation \(getPreviousScoresFromJSON()![6])")
-                                        .frame(width: 80, height: 80)
+                                        //.frame(width: 80, height: 80)
                                         .font(.custom("InriaSans-Regular", size: 12))
-
-
-                                    Spacer()
-                                }
-                                
-                            }
-                            
-                            if(sessionViewModel.medianIsChecked){
-                                HStack{
-                                    Text("Median: \(Int(medianValBar))%")
-                                        .font(.custom("InriaSans-Regular", size: 10))
-                                    Rectangle()
-                                        .frame(width: 100, height: 2)
-                                        .foregroundStyle(Color(red: 253 / 255, green: 149 / 255, blue: 38 / 255))
-                                    Spacer()
                                 }
                             }
                             
-                            if(sessionViewModel.averageMeanIsChecked){
-                                HStack{
-                                    Text("Mean: \(Int(meanValBar))%")
-                                        .font(.custom("InriaSans-Regular", size: 10))
-                                    Rectangle()
-                                        .frame(width: 100, height: 2)
-                                        .foregroundStyle(Color(red: 56 / 255, green: 175 / 255, blue: 197 / 255))
-                                    Spacer()
-                                }
-                            }
                             
-                            if(sessionViewModel.stdDeviationIsChecked){
-                                HStack {
-                                    Text("Standard Deviation: \(Int(deviationValBar.standardDeviation))% LHS")
-                                        .font(.custom("InriaSans-Regular", size: 10))
-                                    Rectangle()
-                                        .frame(width: 5, height: 40)
-                                        .foregroundStyle(Color(red: 100 / 255, green: 100 / 255, blue: 100 / 255))
-
-                                    Spacer()
-                                }
-                                HStack{
-                                    if(deviationValBar.variance < 50) {
-                                        Text("Variance: \(Int(deviationValBar.variance))% RHS")
-                                            .font(.custom("InriaSans-Regular", size: 10))
-                                        Rectangle()
-                                            .frame(width: 5, height: 40)
-                                            .foregroundStyle(Color(red: 200 / 255, green: 200 / 255, blue: 200 / 255))
-
-
-                                        
-                                        Spacer()
-                                    } else {
-                                        Text("Variance: \(Int(deviationValBar.variance))% (off chart) RHS")
-                                            .font(.custom("InriaSans-Regular", size: 10))
-                                        Rectangle()
-                                            .frame(width: 5, height: 40)
-                                            .foregroundStyle(Color(red: 200 / 255, green: 200 / 255, blue: 200 / 255))
-
-                                        
-                                        Spacer()
-                                    }
-                                }
-                            }
-                            
-                            HStack{
-                                Text("Current Session: ")
-                                    .font(.custom("InriaSans-Regular", size: 10))
-                                Rectangle()
-                                    .fill(Color(red: 254 / 255, green: 203 / 255, blue: 47 / 255))
-                                    .frame(width: 25, height: 25)
-                                
-                                Spacer()
-                            }
-                            //.frame(width: chartWidthMinusMargin)
-                            if($sessionViewModel.strengthIsChecked.wrappedValue == true){
-                                HStack{
-                                    Text("Previous Session: ")
-                                        .font(.custom("InriaSans-Regular", size: 10))
-                                    VStack{
-                                        Rectangle()
-                                            .fill(.clear)
-                                            .frame(width: 10, height: 10)
-                                        iconControllerRepresentable()
-                                            .frame(width: 50, height: 50)
-                                    }
-                                    
-                                    
-                                    Spacer()
-                                }
-                            } else {
-                                //Only show the icon for previous session if the compare session toggle is checked.
-                            }
-                            
-                            //.frame(width: chartWidthMinusMargin)vc
-                            Rectangle()
-                                .fill(.clear)
-                                .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75, height: 10)
-                            Spacer()
-                        }
-
-
-                    }
-                    //legend
-                    .frame(width: UIScreen.main.bounds.width - 50 - 160, height: 250) //legend
-                    
-                    /*
-                     Sliders
-                     */
-                    ZStack {
-
-                        Rectangle()
-                            .fill(Color.clear)
-                        VStack{
-//                            Rectangle()
-//                                .fill(Color.clear)
-//                                .frame(height: 75)
-
-                            HStack{
-                                Text("Remove outliers: ")
-                                    .frame(width: 100)
-                                    .padding()
-
-                                RangeSliderPercentage(lowerOutliers: $barOutliersLowPercentage, upperOutliers: $barOutliersHighPercentage, flippedUpperOutliers: $barOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
-                                    .onChange(of: barOutliersLowPercentage){
-                                        self.barOutliersLowPercentage = barOutliersLowPercentage
-                                        self.updateCharts()
-                                    }
-                                if(sessionViewModel.strengthIsChecked){
+                        } //HStack
+                        .frame(width: chartWidthMinusMargin)
+                        
+                        ZStack{ //legend leftright zstack
+                            VStack{
+                                //Within legend VStack
+                                if(sessionViewModel.medianIsChecked){
                                     HStack{
-                                        Text("Compare")
-                                            .frame(width: 100)
-                                        Toggle("", isOn: $POLComp)
-                                            .frame(width: 50)
+                                        Text("Median: \(Int(medianValBar))%")
+                                            .font(.custom("InriaSans-Regular", size: 10))
+                                        Rectangle()
+                                            .frame(width: 100, height: 2)
+                                            .foregroundStyle(Color(red: 253 / 255, green: 149 / 255, blue: 38 / 255))
+                                        Spacer()
                                     }
-                                    
+                                    .frame(width: chartWidthMinusMargin)
                                 }
-                                ZStack{
-                                    RoundedRectangle(cornerSize: CGSize(width: 15, height: 15))
-                                        .foregroundStyle(.white)
-                                        .frame(width: 50, height: 50)
-                                    
-                                    Button(action: {
-                                        if(isMagnified == true){
-                                            isMagnifiedPopup = true
-                                        }else {
-                                            isMagnifiedPopup = false
-
-                                        }
-                                        magnifiedPopupCount = magnifiedPopupCount + 1
-
-                                        isMagnified.toggle()
+                                
+                                if(sessionViewModel.averageMeanIsChecked){
+                                    HStack{
+                                        Text("Mean: \(Int(meanValBar))%")
+                                            .font(.custom("InriaSans-Regular", size: 10))
+                                        Rectangle()
+                                            .frame(width: 100, height: 2)
+                                            .foregroundStyle(Color(red: 56 / 255, green: 175 / 255, blue: 197 / 255))
+                                        Spacer()
+                                    }
+                                    .frame(width: chartWidthMinusMargin)
+                                }
+                                
+                                if(sessionViewModel.stdDeviationIsChecked) {
+                                    HStack {
+                                        Text("Standard Deviation: \(Int(deviationValBar.standardDeviation))% LHS")
+                                            .font(.custom("InriaSans-Regular", size: 10))
                                         
-                                    }, label: {
-                                        Image(systemName: "magnifyingglass")
-                                            .font(.system(size: 35))
-                                            .foregroundStyle(.orange)
-                                            .padding()
-                                    })
+                                        Rectangle()
+                                            .frame(width: 5, height: 40)
+                                            .foregroundStyle(Color(red: 100 / 255, green: 100 / 255, blue: 100 / 255))
+                                        
+                                        Spacer()
+                                    }
+                                    .frame(width: chartWidthMinusMargin)
+                                    
+                                    
+                                    HStack{
+                                        if(deviationValBar.variance < 50) {
+                                            Text("Variance: \(Int(deviationValBar.variance))% RHS")
+                                                .font(.custom("InriaSans-Regular", size: 10))
+                                            Rectangle()
+                                                .frame(width: 5, height: 40)
+                                                .foregroundStyle(Color(red: 200 / 255, green: 200 / 255, blue: 200 / 255))
+                                            
+                                            Spacer()
+                                        } else {
+                                            Text("Variance: \(Int(deviationValBar.variance))% (off chart) RHS")
+                                                .font(.custom("InriaSans-Regular", size: 10))
+                                            Rectangle()
+                                                .frame(width: 5, height: 40)
+                                                .foregroundStyle(Color(red: 200 / 255, green: 200 / 255, blue: 200 / 255))
+                                            
+                                            Spacer()
+                                        }
+                                    }
+                                    .frame(width: chartWidthMinusMargin)
+                                    
+                                    
+                                    
                                 }
+                                HStack{
+                                    Text("Current Session: ")
+                                        .font(.custom("InriaSans-Regular", size: 10))
+                                    Rectangle()
+                                        .fill(Color(red: 254 / 255, green: 203 / 255, blue: 47 / 255))
+                                        .frame(width: 20, height: 20)
+                                    
+                                    Spacer()
+                                }
+                                .frame(width: chartWidthMinusMargin)
                                 
+                                if($sessionViewModel.strengthIsChecked.wrappedValue == true){
+                                    
+                                    HStack{
+                                        Text("Previous Session: ")
+                                            .font(.custom("InriaSans-Regular", size: 10))
+                                        Triangle()
+                                            .fill(Color(red: 254 / 255, green: 203 / 255, blue: 47 / 255))
+                                            .frame(width: 25, height: 25)
+                                        
+                                        Spacer()
+                                    }
+                                    .frame(width: chartWidthMinusMargin)
+                                } else {
+                                    //Only show the triangle icon for compare when the compare box is checked.
+                                }
+
+                            }//End left side left VSTack
+                            VStack{//right side VStack in Zstack
+                                HStack{
+                                    Spacer()
+                                    HStack {
+                                        ZStack {
+                                            RoundedRectangle(cornerSize: CGSize(width: 15, height: 15))
+                                                .foregroundStyle(.white)
+                                                .frame(width: 50, height: 50)
+                                            
+                                            Button(action: {
+                                                isMagnifiedBar.toggle()
+                                                if(isMagnifiedBar == true){
+                                                    isShowingPopup = true
+                                                }else {
+                                                    isShowingPopup = false
+                                                    
+                                                }
+                                                magnifiedPopupCount = magnifiedPopupCount + 1
+                                                
+                                                isMagnifiedBarButton.toggle()
+                                                
+                                            }, label: {
+                                                if(isMagnifiedBar == true){
+                                                    Image(systemName: "magnifyingglass")
+                                                        .font(.system(size: 35))
+                                                        .foregroundStyle(.orange)
+                                                        .padding()
+                                                } else {
+                                                    Image(systemName: "magnifyingglass")
+                                                        .font(.system(size: 35))
+                                                        .foregroundStyle(.gray)
+                                                        .padding()
+                                                }
+                                            })
+                                        }
+                                        //                                RoundedRectangle(cornerSize: CGSize(width: 15, height: 15))
+                                        //                                    .foregroundStyle(.clear)
+                                        //                                    .frame(width: 50, height: 50)
+                                        //
+                                    }
+                                }
+                                .frame(width: chartWidthMinusMargin)
+                                HStack{
+                                    Spacer()
+                                    
+                                    if(sessionViewModel.strengthIsChecked){
+                                        HStack{
+                                            Text("Compare Previous Session")
+                                                .font(.custom("InriaSans-Regular", size: 10))
+
+                                                .frame(width: 100)
+                                            Toggle("", isOn: $POLComp)
+                                                .frame(width: 50)
+                                        }
+                                        
+                                    }
+                                }
+                                .frame(width: chartWidthMinusMargin)
+
+                                Spacer()
+                            }// End legend VStack RHS
+                        }//End Legend ZStack
+                        //Right margin
+                        HStack{
+                            //Left margin
+//                            Rectangle()
+//                                .frame(width: 100)
+//                                .foregroundStyle(.clear)
+                            VStack{
+                                Text("Remove outliers: ")
+                                    .font(.custom("InriaSans-Regular", size: 10))
+
+//                                    .frame(width: 100)
+                                //.padding(50)
                                 
+                                RangeSliderPercentage(lowerOutliers: $barOutliersLowPercentage, upperOutliers: $barOutliersHighPercentage, flippedUpperOutliers: $barOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
+                                //.frame(width: chartWidthMinusMargin)
                             }
+
                         }
-                    }
-                    .onChange(of: sessionViewModel.strengthIsChecked){ newVal in
-                        //metalController.mViewController.setCompare(compare: newVal)
-                        //metalController.compare = newVal
-                        compare = newVal
-                        if(newVal == false){
-                            POLComp = false
-                            POLCompScat = false
-                            
-                        }
-                    }
-                    .onChange(of: isMagnified){ newVal in
-                            updateCharts()
-                    }
-                    .onChange(of: barOutliersHighPercentage){
-                        
-                        //metalController.mViewController.updatePOLin(POLin: 100 - Int(barOutliersHighPercentage), POLComp: POLComp)
-                        POLin = 100 - Int(barOutliersHighPercentage)
+                        .frame(width: chartWidthMinusMargin, height: 100)  //sliders
+
+
+                        Spacer()
                         
                         
                     }
-                    .onChange(of: barOutliersLowPercentage){
-                        
-                        //metalController.mViewController.updatePOLin(POLin: 100 - Int(barOutliersHighPercentage), POLComp: POLComp)
-                        POLin1 = Int(barOutliersLowPercentage)
-                        
-                        
-                    }
-                    .onChange(of: POLComp)
-                    {
-                        self.isShowingPopup = POLComp
-                    }
-                    .frame(width: chartWidth, height: 100)  //sliders
+                }
+                
+
+
+               
+            }
+            .padding()
+            .cornerRadius(30)
+            if( isShowingPopup && magnifiedPopupCount < 2) {
+                ZStack{
+                    RoundedRectangle(cornerRadius: 12)
+                    //.fill(Color.white)
+                        .foregroundStyle(.white)
+                        .opacity(1.0)
                     
-
-                }
-                
-                
-                if( isShowingPopup) {
-                    ZStack{
-                        RoundedRectangle(cornerRadius: 12)
-                            //.fill(Color.white)
-                            .foregroundStyle(.white)
-                            .opacity(1.0)
-
-                        
-                        HStack{
-                            Spacer()
-                            Rectangle()
-                                .frame(width: 35)
-                                .foregroundStyle(.clear)
-                            Text("""
-                                 The compare toggle anchors the outlier sliders to previous session.
-                                 It also changes the scores in the legend to the previous session.
-                                 """
-                            )
-                            .font(.custom("InriaSans-Regular",  size: 40))
-                            Spacer()
-                            Spacer()
-                            VStack{
-                                Button(action: {
-                                    isShowingPopup = false
-                                }, label: {
-                                    Image(systemName: "xmark.circle.fill")
-                                        .font(.system(size: 50))
-                                        .foregroundStyle(.orange)
-                                        .padding()
-                                })
-                                Spacer()
-                                Spacer()
-                            }
-                            
-                            
-                        }
-
-                    }
-                    .transition(.scale)
-                    .animation(.easeInOut)
-                    .frame(width: UIScreen.main.bounds.width - 50 - 160, height:  (UIScreen.main.bounds.width - 50 - 160) / 2.0)
- 
-                        
-                    }
-                if( isMagnifiedPopup && magnifiedPopupCount < 2) {
-                    ZStack{
-                        RoundedRectangle(cornerRadius: 12)
-                        //.fill(Color.white)
-                            .foregroundStyle(.white)
-                            .opacity(1.0)
-                        
-                        
-                        HStack{
-                            Spacer()
-                            Rectangle()
-                                .frame(width: 35)
-                                .foregroundStyle(.clear)
-                            Text("""
-                                 The magnify button adjusts the scale of the graph to the lowest score (\(lowestScoreExact)) & highest score (\(highestScoreExact)).
-                                 
-                                 
-                                 """
-                            )
-                            .font(.custom("InriaSans-Regular",  size: 40))
+                    
+                    HStack{
+                        Spacer()
+                        Rectangle()
+                            .frame(width: 35)
+                            .foregroundStyle(.clear)
+                        Text("""
+                             The magnify button adjusts the scale of the graph to the lowest score (\(lowestScoreExact)) & highest score (\(highestScoreExact)).
+                             
+                             
+                             """
+                        )
+                        .font(.custom("InriaSans-Regular",  size: 40))
+                        Spacer()
+                        Spacer()
+                        VStack{
+                            Button(action: {
+                                isShowingPopup = false
+                            }, label: {
+                                Image(systemName: "xmark.circle.fill")
+                                    .font(.system(size: 50))
+                                    .foregroundStyle(.orange)
+                                    .padding()
+                            })
                             Spacer()
                             Spacer()
-                            VStack{
-                                Button(action: {
-                                    isMagnifiedPopup = false
-                                }, label: {
-                                    Image(systemName: "xmark.circle.fill")
-                                        .font(.system(size: 50))
-                                        .foregroundStyle(.orange)
-                                        .padding()
-                                })
-                                Spacer()
-                                Spacer()
-                            }
-                            
-                            
                         }
                         
+                        
                     }
-                    .transition(.scale)
-                    .animation(.easeInOut)
-                    .frame(width: UIScreen.main.bounds.width - 50 - 160, height:  (UIScreen.main.bounds.width - 50 - 160 + 75) / 2.0)
                 }
                 
-                
-            }.padding(.horizontal, 25)
-
-
-        }
-        
+                /*
+                 End Legend
+                 */
+                .transition(.scale)
+                .animation(.easeInOut)
+                .frame(width: chartWidthMinusMargin, height:  (UIScreen.main.bounds.width - 50 - 160 + 75) / 2.0)
+            }
+        }.padding(.horizontal, 25) //End Z Stack with Background Chart Legend
+    
     }
 }
 /* DottedLine
@@ -2686,242 +2815,38 @@ extension ConfigureReportView{
     var scatterChart: some View {
         ZStack {
             
-            RoundedRectangle(cornerRadius: 24)
-                .fill(Color.clear)
-                .frame(width: chartWidth)
+//            RoundedRectangle(cornerRadius: 24)
+//                .fill(Color.clear)
+//                .frame(width: chartWidth)
             
             RoundedRectangle(cornerRadius: 24)
                 .fill(Color.black.opacity(0.08))
                 .frame(width: chartWidth)
 
            
-            VStack {
+            VStack { //Main Chart Vstack
+                
+                //Top margin
                 Rectangle()
                     .fill(Color.clear)
                     .frame(height: 20)
-//                Chart {
-//                    ForEach(scatterData) { data in
-//
-//                        let compareScatter = scatterDataCompare.first(where: {$0.category == data.category})
-//
-//                        PointMark(
-//                            x: .value("Score", data.category),
-//                            y: .value("Category", data.categoryPercentage)
-//                        ).foregroundStyle(by: .value("Category", data.category))
-//
-//                        if(sessionViewModel.strengthIsChecked){
-//                            PointMark(
-//                                x: .value("Score", "\(compareScatter!.category) - Compare"),
-//                                y: .value("Category", compareScatter!.categoryPercentage)
-//                            ).foregroundStyle(Color.black)
-//                        }
-//
-//                        if(sessionViewModel.averageMeanIsChecked){
-//                            if(sessionViewModel.medianIsChecked) {
-//                                //Only show mean if not overlapping median, otherwise show both in mean line
-//                                if (medianValScat - meanValScat > 2 || meanValScat - medianValScat > 2) {
-//
-//                                    RuleMark(y: .value("Mean", meanValScat))
-//                                        .foregroundStyle(Color(red: 0.5, green: 0.5, blue: 0.5))
-//                                        .annotation(position: .leading, alignment: .trailing){
-//                                            Text("Mean")
-//                                                .font(.custom("InriaSans-Regular", size: 10))
-//                                        }
-//                                } else {
-//                                    RuleMark(y: .value("Mean", meanValScat))
-//                                        .foregroundStyle(Color(red: 0.5, green: 0.5, blue: 0.5))
-//                                        .annotation(position: .leading, alignment: .trailing){
-//                                            Text("Mean & Median")
-//                                                .font(.custom("InriaSans-Regular", size: 10))
-//
-//                                        }
-//                                }
-//
-//                            } else {
-//                                RuleMark(y: .value("Mean", meanValScat))
-//                                    .foregroundStyle(Color(red: 0.5, green: 0.5, blue: 0.5))
-//                                    .annotation(position: .leading, alignment: .trailing){
-//                                        Text("Mean")
-//                                            .font(.custom("InriaSans-Regular", size: 10))
-//                                    }
-//                            }
-//                        }
-//
-//                        if(sessionViewModel.medianIsChecked){
-//                            if(sessionViewModel.averageMeanIsChecked) { //Only show median if not overlapping mean
-//                                if (medianValScat - meanValScat > 2 || meanValScat - medianValScat > 2) {
-//                                    RuleMark(y: .value("Median", medianValScat))
-//                                        .foregroundStyle(Color(red: 0.65, green: 0.65, blue: 0.65))
-//                                        .annotation(position: .leading, alignment: .trailing){
-//                                            Text("Median")
-//                                                .font(.custom("InriaSans-Regular", size: 10))
-//
-//                                        }
-//                                }
-//                            } else { //Mean isn't checked, always show median
-//                                RuleMark(y: .value("Median", medianValScat))
-//                                    .foregroundStyle(Color(red: 0.65, green: 0.65, blue: 0.65))
-//                                    .annotation(position: .leading, alignment: .trailing){
-//                                        Text("Median")
-//                                            .font(.custom("InriaSans-Regular", size: 10))
-//
-//                                    }
-//                            }
-//
-//                        }
-//                        if(sessionViewModel.stdDeviationIsChecked){
-//                            RuleMark(y: .value("StdDev", meanValScat + Int(deviationValScat.standardDeviation)))
-//                                .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
-//                                .foregroundStyle(.gray)
-//                                .annotation(position: .leading, alignment: .trailing){
-//                                    if(deviationValScat.standardDeviation > 5) {
-//                                        Text("Std Dev")
-//                                            .font(.custom("InriaSans-Regular", size: 10))
-//                                    }
-//
-//                                }
-//
-//                            RuleMark(y: .value("StdDev", meanValScat - Int(deviationValScat.standardDeviation)))
-//                                .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
-//                                .foregroundStyle(.gray)
-//                                .annotation(position: .leading, alignment: .trailing){
-//                                    if(deviationValScat.standardDeviation > 5) {
-//                                        Text("Std Dev")
-//                                            .font(.custom("InriaSans-Regular", size: 10))
-//                                    }
-//
-//                                }
-//
-//
-//                            if(deviationValScat.variance < 50 && deviationValScat.variance > 10){
-//                                RuleMark(y: .value("Var", meanValScat + Int(deviationValScat.variance)))
-//                                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
-//                                    .foregroundStyle(.gray)
-//                                    .annotation(position: .leading, alignment: .trailing){
-//                                        Text("Variance")
-//                                            .font(.custom("InriaSans-Regular", size: 10))
-//                                    }
-//
-//                                RuleMark(y: .value("Var", meanValScat - Int(deviationValScat.variance)))
-//                                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [10]))
-//                                    .foregroundStyle(.gray)
-//                                    .annotation(position: .leading, alignment: .trailing){
-//                                        Text("Variance")
-//                                            .font(.custom("InriaSans-Regular", size: 10))
-//                                    }
-//                            }
-//                        }
-//
-//                        if(showOutlierHighScat == true){
-//                            RuleMark(y: .value("Outlier High", Int(100 - scatterOutliersHighPercentage)))
-//                                .foregroundStyle(.red)
-//                                .annotation(position: .trailing, alignment: .trailing){
-//                                    Text("Outlier")
-//                                        .font(.custom("InriaSans-Regular", size: 10))
-//                                }
-//                        }
-//                        if(showOutlierLowScat == true){
-//                            RuleMark(y: .value("Outlier Low", Int(scatterOutliersLowPercentage)))
-//                                .foregroundStyle(.red)
-//                                .annotation(position: .trailing, alignment: .trailing){
-//                                    Text("Outlier")
-//                                        .font(.custom("InriaSans-Regular", size: 10))
-//                                }
-//                        }
-//
-//                    }
-//                }
-//                .frame(width: chartWidthMinusMargin, height: chartHeight)
-//                .chartYScale(domain: [0,100])
-//                .chartYAxis {
-//                    AxisMarks(position: .trailing)
-//                }
-//                .chartXAxis{}
-//
-//                /*
-//                 Legend
-//                 */
-//
-//                ZStack {
-//                    RoundedRectangle(cornerRadius: 24)
-//                        .fill(Color.clear)
-//                        .frame(height: 100)
-//                    VStack{
-//
-//                        if(sessionViewModel.medianIsChecked){
-//                            HStack{
-//                                Text("Median: \(Int(medianValScat))%")
-//                                    .font(.custom("InriaSans-Regular", size: 10))
-//                                Rectangle()
-//                                    .frame(width: 100, height: 2)
-//                                    .foregroundStyle(.gray)
-//                                Spacer()
-//                            }
-//                        }
-//
-//                        if(sessionViewModel.averageMeanIsChecked){
-//                            HStack{
-//                                Text("Mean: \(Int(meanValScat))%")
-//                                    .font(.custom("InriaSans-Regular", size: 10))
-//                                Rectangle()
-//                                    .frame(width: 100, height: 2)
-//                                    .foregroundStyle(.gray)
-//                                Spacer()
-//                            }
-//                        }
-//
-//                        if(sessionViewModel.stdDeviationIsChecked){
-//                            HStack {
-//                                Text("Standard Deviation: \(Int(deviationValScat.standardDeviation))%")
-//                                    .font(.custom("InriaSans-Regular", size: 10))
-//                                DottedLine(lineLength: 8, lineSpacing: 7)
-//                                    .frame(width: 100, height: 1)
-//                                    .foregroundStyle(.gray)
-//
-//                                Spacer()
-//                            }
-//
-//                            HStack{
-//                                if(deviationValScat.variance < 50) {
-//                                    Text("Variance: \(Int(deviationValScat.variance))%")
-//                                        .font(.custom("InriaSans-Regular", size: 10))
-//                                    DottedLine(lineLength: 8, lineSpacing: 7)
-//                                        .frame(width: 100, height: 1)
-//                                        .foregroundStyle(.gray)
-//                                    Spacer()
-//                                } else {
-//                                    Text("Variance: \(Int(deviationValScat.variance))% (off chart)")
-//                                        .font(.custom("InriaSans-Regular", size: 10))
-//                                    DottedLine(lineLength: 8, lineSpacing: 7)
-//                                        .frame(width: 100, height: 1)
-//                                        .foregroundStyle(.gray)
-//
-//                                    Spacer()
-//                                }
-//                            }
-//
-//
-//
-//                        }
-//                    }
-//                }
-//                .frame(width: chartWidthMinusMargin)
 
-                ZStack{
-                    scatController(compare: compare, POLin: POLinScat, POLcomp: POLCompScat, POLin1: POLin1Scat, median: medianValBar, mean: meanValBar, std: Int(deviationValScat.standardDeviation), vari: Int(deviationValScat.variance), magnify: isMagnified)
-                        .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                ZStack{ //Chart Overlay ZStack
+                    scatController(compare: compare, POLin: POLinScat, POLcomp: POLCompScat, POLin1: POLin1Scat, median: medianValScat, mean: meanValScat, std: Int(deviationValScat.standardDeviation), vari: Int(deviationValScat.variance), magnify: isMagnifiedScat, medianChecked: sessionViewModel.medianIsChecked, meanChecked: sessionViewModel.averageMeanIsChecked, variChecked: sessionViewModel.stdDeviationIsChecked)
+                        .frame(width: chartWidthMinusMargin, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
                     HStack{
+                        var scoreOffset: CGFloat = 100.0
                         Rectangle()
                             .fill(.clear)
-                            .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
-                            
-                        VStack{
-
+                            .frame(width: chartWidthMinusMargin + scoreOffset , height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                        
+                        VStack{                         //Right Side Numbers +background VSTack
                             ZStack{
                                 Rectangle()
                                     .fill(Color.clear)
                                     .frame(width: 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
-
+                                
+                                //Right side numbers
                                 VStack(spacing: 0){
                                     ZStack{
                                         VStack(spacing: 0){
@@ -2930,7 +2855,7 @@ extension ConfigureReportView{
                                                     .fill(Color.clear)
                                                     .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
                                                 VStack{
-                                                    if(isMagnified){
+                                                    if(isMagnifiedScat){
                                                         Text("\(highestScore)")
                                                             .font(.custom("InriaSans-Regular", size: 24))
                                                             .frame(height:15)
@@ -2955,7 +2880,7 @@ extension ConfigureReportView{
                                                     .fill(Color.clear)
                                                     .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
                                                 VStack{
-                                                    if(isMagnified){
+                                                    if(isMagnifiedScat){
                                                         Text("\(Int(Float(highestScore - lowestScore) * 0.75) + lowestScore)")
                                                             .font(.custom("InriaSans-Regular", size: 24))
                                                             .frame(height:15)
@@ -2980,7 +2905,7 @@ extension ConfigureReportView{
                                                     .fill(Color.clear)
                                                     .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
                                                 VStack{
-                                                    if(isMagnified){
+                                                    if(isMagnifiedScat){
                                                         Text("\(Int(Float(highestScore - lowestScore) * 0.50) + lowestScore)")
                                                             .font(.custom("InriaSans-Regular", size: 24))
                                                             .frame(height:15)
@@ -3006,7 +2931,7 @@ extension ConfigureReportView{
                                                     .fill(Color.clear)
                                                     .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
                                                 VStack{
-                                                    if(isMagnified){
+                                                    if(isMagnifiedScat){
                                                         Text("\(Int(Float(highestScore - lowestScore) * 0.25) + lowestScore)")
 
                                                             .font(.custom("InriaSans-Regular", size: 24))
@@ -3020,7 +2945,7 @@ extension ConfigureReportView{
   
                                                     Spacer()
                                                     Spacer()
-                                                    if(isMagnified){
+                                                    if(isMagnifiedScat){
                                                         Text("\(lowestScore)")
                                                             .font(.custom("InriaSans-Regular", size: 24))
                                                             .frame(height:15)
@@ -3037,286 +2962,329 @@ extension ConfigureReportView{
                                         }
                                         .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
                                     }
-                                }
-                                    .frame(width: 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                                }//End VStack Right side numbers
+                                .frame(width: 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                            } //End ZStack background + Right Side Numbers VSTack
 
-                                
-                            }
-
-                        }
+                        } // End Right Side Numbers VStack
                         Spacer()
                             .frame(width: 50)
-                    
-
-                    }
-                }
+                    } //End Chart Overlay ZStack
+                } //End main Chart VStack
                 
                 
                 /*
                  Legend
                  */
+                
+                /*
+                 Legend
+                 */
+                
                 ZStack{
-                    RoundedRectangle(cornerRadius: 24)
-                        .fill(Color.clear)
-                        .frame(width: 600, height: 100)
-                    
                     VStack{
                         
-                        HStack {
+                        VStack {
                             
                             if (POLCompScat == false) {
-                                Circle()
-                                    .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
+                                
+                                HStack{
+                                    
+                                    
+                                    Circle()
+                                        .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
                                     .frame(width: 20, height: 20)
-                                Text("Reflexes \(getScoresFromJSON()![0])")
-                                    .frame(width: 80, height: 80)
+                                    Text("Reflexes \(getScoresFromJSON()![0])")
+                                        //.frame(width: 80, height: 80)
                                     .font(.custom("InriaSans-Regular", size: 12))
-
-                                Circle()
-                                    .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
+                                    
+                                    Circle()
+                                        .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
                                     .frame(width: 20, height: 20)
-                                Text("Stationary \(getScoresFromJSON()![1])")
-                                    .frame(width: 80, height: 80)
-                                    .font(.custom("InriaSans-Regular", size: 12))
-
-                                Circle()
-                                    .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
+                                    Text("Stationary \(getScoresFromJSON()![1])")
+                                    //.frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+                                    
+                                    Circle()
+                                        .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
                                     .frame(width: 20, height: 20)
-                                Text("Locomotion \(getScoresFromJSON()![2])")
-                                    .frame(width: 80, height: 80)
-                                    .font(.custom("InriaSans-Regular", size: 12))
+                                    Text("Locomotion \(getScoresFromJSON()![2])")
+                                    //.frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+                                    
+                                }
+                                HStack {
+                                    Circle()
+                                        .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
+                                        .frame(width: 20, height: 20)
+                                    Text("Movement \(getScoresFromJSON()![3])")
+                                        //.frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+
+                                    Circle()
+                                        .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
+                                        .frame(width: 20, height: 20)
+                                    Text("Grasping \(getScoresFromJSON()![4])")
+                                        //.frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+                                    Circle()
+                                        .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
+                                        .frame(width: 20, height: 20)
+
+                                    Text("Visual Motor Integration \(getScoresFromJSON()![5])")
+                                        //.frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+                        
+                                    Circle()
+                                        .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
+                                        .frame(width: 20, height: 20)
+                                    Text("Object Manipulation \(getScoresFromJSON()![6])")
+                                        //.frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
 
 
-                                Circle()
-                                    .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
-                                    .frame(width: 20, height: 20)
-                                Text("Movement \(getScoresFromJSON()![3])")
-                                    .frame(width: 80, height: 80)
-                                    .font(.custom("InriaSans-Regular", size: 12))
-
-                                Circle()
-                                    .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
-                                    .frame(width: 20, height: 20)
-                                Text("Grasping \(getScoresFromJSON()![4])")
-                                    .frame(width: 80, height: 80)
-                                    .font(.custom("InriaSans-Regular", size: 12))
-                                Circle()
-                                    .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
-                                    .frame(width: 20, height: 20)
-
-                                Text("Visual Motor Integration \(getScoresFromJSON()![5])")
-                                    .frame(width: 80, height: 80)
-                                    .font(.custom("InriaSans-Regular", size: 12))
-                    
-                                Circle()
-                                    .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
-                                    .frame(width: 20, height: 20)
-                                Text("Object Manipulation \(getScoresFromJSON()![6])")
-                                    .frame(width: 80, height: 80)
-                                    .font(.custom("InriaSans-Regular", size: 12))
-
-
-                                Spacer()
+                                }
+                                
+                                //Spacer()
                             
                             } else {
-                                Circle()
-                                    .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
-                                    .frame(width: 20, height: 20)
-                                Text("Reflexes \(getPreviousScoresFromJSON()![0])")
-                                    .frame(width: 80, height: 80)
-                                    .font(.custom("InriaSans-Regular", size: 12))
-
-                                Circle()
-                                    .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
-                                    .frame(width: 20, height: 20)
-                                Text("Stationary \(getPreviousScoresFromJSON()![1])")
-                                    .frame(width: 80, height: 80)
-                                    .font(.custom("InriaSans-Regular", size: 12))
-
-                                Circle()
-                                    .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
-                                    .frame(width: 20, height: 20)
-                                Text("Locomotion \(getPreviousScoresFromJSON()![2])")
-                                    .frame(width: 80, height: 80)
-                                    .font(.custom("InriaSans-Regular", size: 12))
-
-                                Circle()
-                                    .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
-                                    .frame(width: 20, height: 20)
-                                Text("Movement \(getPreviousScoresFromJSON()![3])")
-                                    .frame(width: 80, height: 80)
-                                    .font(.custom("InriaSans-Regular", size: 12))
-
-                                Circle()
-                                    .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
-                                    .frame(width: 20, height: 20)
-                                Text("Grasping \(getPreviousScoresFromJSON()![4])")
-                                    .frame(width: 80, height: 80)
-                                    .font(.custom("InriaSans-Regular", size: 12))
-                                Circle()
-                                    .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
-                                    .frame(width: 20, height: 20)
-
-                                Text("Visual Motor Integration \(getScoresFromJSON()![5])")
-                                    .frame(width: 80, height: 80)
-                                    .font(.custom("InriaSans-Regular", size: 12))
-                    
-                                Circle()
-                                    .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
-                                    .frame(width: 20, height: 20)
-
-                                Text("Object Manipulation \(getPreviousScoresFromJSON()![6])")
-                                    .frame(width: 80, height: 80)
-                                    .font(.custom("InriaSans-Regular", size: 12))
-
-                                Spacer()
-                            }
-                            
-                            
-                            }
-                        .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75)
-
-                            
-                        
-                        if(sessionViewModel.medianIsChecked){
-                            HStack{
-                                Text("Median: \(Int(medianValBar))%")
-                                    .font(.custom("InriaSans-Regular", size: 10))
-                                Rectangle()
-                                    .frame(width: 100, height: 2)
-                                    .foregroundStyle(Color(red: 253 / 255, green: 149 / 255, blue: 38 / 255))
-                                Spacer()
-                            }
-                            .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75)
-                        }
-                        
-                        if(sessionViewModel.averageMeanIsChecked){
-                            HStack{
-                                Text("Mean: \(Int(meanValBar))%")
-                                    .font(.custom("InriaSans-Regular", size: 10))
-                                Rectangle()
-                                    .frame(width: 100, height: 2)
-                                    .foregroundStyle(Color(red: 56 / 255, green: 175 / 255, blue: 197 / 255))
-                                Spacer()
-                            }
-                            .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75)
-                        }
-                        
-                        if(sessionViewModel.stdDeviationIsChecked){
-                            HStack {
-                                Text("Standard Deviation: \(Int(deviationValBar.standardDeviation))% LHS")
-                                    .font(.custom("InriaSans-Regular", size: 10))
-                               
-                                Rectangle()
-                                    .frame(width: 5, height: 40)
-                                    .foregroundStyle(Color(red: 200 / 255, green: 200 / 255, blue: 200 / 255))
-
-                                Spacer()
-                            }
-                            .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75)
-
-                            
-                            HStack{
-                                if(deviationValBar.variance < 50) {
-                                    Text("Variance: \(Int(deviationValBar.variance))% RHS")
-                                        .font(.custom("InriaSans-Regular", size: 10))
-                                    Rectangle()
-                                        .frame(width: 5, height: 40)
-                                        .foregroundStyle(Color(red: 200 / 255, green: 200 / 255, blue: 200 / 255))
-
-                                    Spacer()
-                                } else {
-                                    Text("Variance: \(Int(deviationValBar.variance))% (off chart) RHS")
-                                        .font(.custom("InriaSans-Regular", size: 10))
-                                    Rectangle()
-                                        .frame(width: 5, height: 40)
-                                        .foregroundStyle(Color(red: 200 / 255, green: 200 / 255, blue: 200 / 255))
-
-                                    Spacer()
+                                HStack{
+                                    
+                                    
+                                    Circle()
+                                        .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
+                                        .frame(width: 20, height: 20)
+                                    Text("Reflexes \(getPreviousScoresFromJSON()![0])")
+                                        //.frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+                                    
+                                    Circle()
+                                        .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94/255.0))
+                                        .frame(width: 20, height: 20)
+                                    Text("Stationary \(getPreviousScoresFromJSON()![1])")
+                                        //.frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+                                    
+                                    Circle()
+                                        .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38/255.0))
+                                        .frame(width: 20, height: 20)
+                                    Text("Locomotion \(getPreviousScoresFromJSON()![2])")
+                                        //.frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+                                }
+                                HStack {
+                                    
+                                    
+                                    Circle()
+                                        .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218/255.0))
+                                        .frame(width: 20, height: 20)
+                                    Text("Movement \(getPreviousScoresFromJSON()![3])")
+                                        //.frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+                                    
+                                    Circle()
+                                        .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56/255.0))
+                                        .frame(width: 20, height: 20)
+                                    Text("Grasping \(getPreviousScoresFromJSON()![4])")
+                                        //.frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+                                    Circle()
+                                        .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
+                                        .frame(width: 20, height: 20)
+                                    
+                                    Text("Visual Motor Integration \(getScoresFromJSON()![5])")
+                                        //.frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
+                                    
+                                    Circle()
+                                        .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47/255.0))
+                                        .frame(width: 20, height: 20)
+                                    
+                                    Text("Object Manipulation \(getPreviousScoresFromJSON()![6])")
+                                        //.frame(width: 80, height: 80)
+                                        .font(.custom("InriaSans-Regular", size: 12))
                                 }
                             }
-                            .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75)
-
                             
-                           
-                        }
-                        HStack{
-                            Text("Current Session: ")
-                                .font(.custom("InriaSans-Regular", size: 10))
-                            Rectangle()
-                                .fill(Color(red: 254 / 255, green: 203 / 255, blue: 47 / 255))
-                                .frame(width: 20, height: 20)
                             
-                            Spacer()
-                        }
-                        .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75)
-
-                        if($sessionViewModel.strengthIsChecked.wrappedValue == true){
-                            
-                            HStack{
-                                Text("Previous Session: ")
-                                    .font(.custom("InriaSans-Regular", size: 10))
-                                Triangle()
-                                    .fill(Color(red: 254 / 255, green: 203 / 255, blue: 47 / 255))
-                                    .frame(width: 25, height: 25)
+                        } //HStack
+                        .frame(width: chartWidthMinusMargin)
+                        
+                        ZStack{ //legend leftright zstack
+                            VStack{
+                                //Within legend VStack
+                                if(sessionViewModel.medianIsChecked){
+                                    HStack{
+                                        Text("Median: \(Int(medianValScat))%")
+                                            .font(.custom("InriaSans-Regular", size: 10))
+                                        Rectangle()
+                                            .frame(width: 100, height: 2)
+                                            .foregroundStyle(Color(red: 253 / 255, green: 149 / 255, blue: 38 / 255))
+                                        Spacer()
+                                    }
+                                    .frame(width: chartWidthMinusMargin)
+                                }
                                 
+                                if(sessionViewModel.averageMeanIsChecked){
+                                    HStack{
+                                        Text("Mean: \(Int(meanValScat))%")
+                                            .font(.custom("InriaSans-Regular", size: 10))
+                                        Rectangle()
+                                            .frame(width: 100, height: 2)
+                                            .foregroundStyle(Color(red: 56 / 255, green: 175 / 255, blue: 197 / 255))
+                                        Spacer()
+                                    }
+                                    .frame(width: chartWidthMinusMargin)
+                                }
+                                
+                                if(sessionViewModel.stdDeviationIsChecked) {
+                                    HStack {
+                                        Text("Standard Deviation: \(Int(deviationValScat.standardDeviation))% LHS")
+                                            .font(.custom("InriaSans-Regular", size: 10))
+                                        
+                                        Rectangle()
+                                            .frame(width: 5, height: 40)
+                                            .foregroundStyle(Color(red: 100 / 255, green: 100 / 255, blue: 100 / 255))
+                                        
+                                        Spacer()
+                                    }
+                                    .frame(width: chartWidthMinusMargin)
+                                    
+                                    
+                                    HStack{
+                                        if(deviationValScat.variance < 50) {
+                                            Text("Variance: \(Int(deviationValScat.variance))% RHS")
+                                                .font(.custom("InriaSans-Regular", size: 10))
+                                            Rectangle()
+                                                .frame(width: 5, height: 40)
+                                                .foregroundStyle(Color(red: 200 / 255, green: 200 / 255, blue: 200 / 255))
+                                            
+                                            Spacer()
+                                        } else {
+                                            Text("Variance: \(Int(deviationValScat.variance))% (off chart) RHS")
+                                                .font(.custom("InriaSans-Regular", size: 10))
+                                            Rectangle()
+                                                .frame(width: 5, height: 40)
+                                                .foregroundStyle(Color(red: 200 / 255, green: 200 / 255, blue: 200 / 255))
+                                            
+                                            Spacer()
+                                        }
+                                    }
+                                    .frame(width: chartWidthMinusMargin)
+                                    
+                                    
+                                    
+                                }
+                                HStack{
+                                    Text("Current Session: ")
+                                        .font(.custom("InriaSans-Regular", size: 10))
+                                    Rectangle()
+                                        .fill(Color(red: 254 / 255, green: 203 / 255, blue: 47 / 255))
+                                        .frame(width: 20, height: 20)
+                                    
+                                    Spacer()
+                                }
+                                .frame(width: chartWidthMinusMargin)
+                                
+                                if($sessionViewModel.strengthIsChecked.wrappedValue == true){
+                                    
+                                    HStack{
+                                        Text("Previous Session: ")
+                                            .font(.custom("InriaSans-Regular", size: 10))
+                                        Triangle()
+                                            .fill(Color(red: 254 / 255, green: 203 / 255, blue: 47 / 255))
+                                            .frame(width: 25, height: 25)
+                                        
+                                        Spacer()
+                                    }
+                                    .frame(width: chartWidthMinusMargin)
+                                } else {
+                                    //Only show the triangle icon for compare when the compare box is checked.
+                                }
+
+                            }//End left side left VSTack
+                            VStack{//right side VStack in Zstack
+                                HStack{
+                                    Spacer()
+                                    HStack {
+                                        ZStack {
+                                            RoundedRectangle(cornerSize: CGSize(width: 15, height: 15))
+                                                .foregroundStyle(.white)
+                                                .frame(width: 50, height: 50)
+                                            
+                                            Button(action: {
+                                                isMagnifiedScat.toggle()
+                                                if(isMagnifiedScat == true){
+                                                    isShowingPopupScat = true
+                                                }else {
+                                                    isShowingPopupScat = false
+                                                    
+                                                }
+                                                magnifiedPopupCountScat = magnifiedPopupCountScat + 1
+                                                
+                                                isMagnifiedScatButton.toggle()
+                                                
+                                            }, label: {
+                                                if(isMagnifiedScat == true){
+                                                    Image(systemName: "magnifyingglass")
+                                                        .font(.system(size: 35))
+                                                        .foregroundStyle(.orange)
+                                                        .padding()
+                                                } else {
+                                                    Image(systemName: "magnifyingglass")
+                                                        .font(.system(size: 35))
+                                                        .foregroundStyle(.gray)
+                                                        .padding()
+                                                }
+                                            })
+                                        }
+                                        //                                RoundedRectangle(cornerSize: CGSize(width: 15, height: 15))
+                                        //                                    .foregroundStyle(.clear)
+                                        //                                    .frame(width: 50, height: 50)
+                                        //
+                                    }
+                                }
+                                .frame(width: chartWidthMinusMargin)
+                                HStack{
+                                    Spacer()
+                                    
+                                    if(sessionViewModel.strengthIsChecked){
+                                        HStack{
+                                            Text("Compare Previous Session")
+                                                .font(.custom("InriaSans-Regular", size: 10))
+
+                                                .frame(width: 100)
+                                            Toggle("", isOn: $POLCompScat)
+                                                .frame(width: 50)
+                                        }
+                                        
+                                    }
+                                }
+                                .frame(width: chartWidthMinusMargin)
+
                                 Spacer()
-                            }
-                            .frame(width: UIScreen.main.bounds.width - 50 - 160 + 75 + 75)
-                        } else {
-                            //Only show the triangle icon for compare when the compare box is checked.
-                        }
-                            
+                            }// End legend VStack RHS
+                        }//End Legend ZStack
+                        //Right margin
                         HStack{
                             //Left margin
 //                            Rectangle()
 //                                .frame(width: 100)
 //                                .foregroundStyle(.clear)
-                            Text("Remove outliers: ")
-                                .frame(width: 100)
+                            VStack{
+                                Text("Remove outliers: ")
+                                    .font(.custom("InriaSans-Regular", size: 10))
+
+//                                    .frame(width: 100)
                                 //.padding(50)
-
-                            RangeSliderPercentage(lowerOutliers: $scatterOutliersLowPercentage, upperOutliers: $scatterOutliersHighPercentage, flippedUpperOutliers: $scatterOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
-                                .frame(width: chartWidthMinusMargin)
-                            if(sessionViewModel.strengthIsChecked){
-                                HStack{
-                                    Text("Compare")
-                                        .frame(width: 100)
-                                    Toggle("", isOn: $POLCompScat)
-                                        .frame(width: 50)
-                                }
-
-                            }
-                            ZStack{
-                                RoundedRectangle(cornerSize: CGSize(width: 15, height: 15))
-                                    .foregroundStyle(.white)
-                                    .frame(width: 50, height: 50)
                                 
-                                Button(action: {
-                                    if(isMagnified == true){
-                                        isMagnifiedPopup = true
-                                    }else {
-                                        isMagnifiedPopup = false
-
-                                    }
-                                    magnifiedPopupCountScat = magnifiedPopupCountScat + 1
-
-                                    isMagnified.toggle()
-                                    
-                                }, label: {
-                                    Image(systemName: "magnifyingglass")
-                                        .font(.system(size: 35))
-                                        .foregroundStyle(.orange)
-                                        .padding()
-                                })
+                                RangeSliderPercentage(lowerOutliers: $scatterOutliersLowPercentage, upperOutliers: $scatterOutliersHighPercentage, flippedUpperOutliers: $scatterOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
+                                //.frame(width: chartWidthMinusMargin)
                             }
-                            
-                            //Right margin
-//                            Rectangle()
-//                                .frame(width: 100)
-//                                .foregroundStyle(.clear)
+
                         }
-                        .frame(width: UIScreen.main.bounds.width - 50 - 160)
+                        .frame(width: chartWidthMinusMargin, height: 100)  //sliders
+
 
                         Spacer()
                         
@@ -3330,7 +3298,7 @@ extension ConfigureReportView{
             }
             .padding()
             .cornerRadius(30)
-            if( isMagnifiedPopup && magnifiedPopupCountScat < 2) {
+            if( isShowingPopupScat && magnifiedPopupCountScat < 2) {
                 ZStack{
                     RoundedRectangle(cornerRadius: 12)
                     //.fill(Color.white)
@@ -3354,7 +3322,7 @@ extension ConfigureReportView{
                         Spacer()
                         VStack{
                             Button(action: {
-                                isMagnifiedPopup = false
+                                isShowingPopupScat = false
                             }, label: {
                                 Image(systemName: "xmark.circle.fill")
                                     .font(.system(size: 50))
@@ -3367,13 +3335,16 @@ extension ConfigureReportView{
                         
                         
                     }
-                    
                 }
+                
+                /*
+                 End Legend
+                 */
                 .transition(.scale)
                 .animation(.easeInOut)
-                .frame(width: UIScreen.main.bounds.width - 50 - 160, height:  (UIScreen.main.bounds.width - 50 - 160 + 75) / 2.0)
+                .frame(width: chartWidthMinusMargin, height:  (UIScreen.main.bounds.width - 50 - 160 + 75) / 2.0)
             }
-        }
+        }.padding(.horizontal, 25) //End Z Stack with Background Chart Legend
     }
 }
 
@@ -3601,6 +3572,7 @@ var piePadding = 210.0
  
  Pie chart consists the above outlier implementation displayed in a left & right "dash", slider views to control the outliers, and the stock SwiftUI Pie chart.
  */
+
 extension ConfigureReportView {
     struct PieChartView: View {
         
@@ -3608,29 +3580,172 @@ extension ConfigureReportView {
         @Binding var pieOutliersHighFlippedPercentage: Double
         @Binding var pieOutliersLowPercentage: Double
         @Binding var pieOutliersHighPercentage: Double
+        @Binding var compareSessions: Bool
         
         @State var outliersHigh: Double = 100
         @State var outliersLow: Double = 0
         @Binding var pieData: [ChartAndGraphModel]
         
+        var index = 0
+        
+        var totalPercentage: Double {
+            var total: Double  = 0.0
+            
+            for data in pieData {
+                total += Double(data.categoryPercentage)
+            }
+            
+            return total
+        }
+        
+        var totalPreviousPercentage: Double {
+            var prevTotal: Double = 0.0
+            
+            for data in pieData {
+                prevTotal += Double(data.previousCategoryPercentage)
+            }
+            
+            return prevTotal
+        }
+        
+        var angles: [Double] {
+            var computedAngles = [Double]()
+            var midSectorAngle = 0.0
+            let total = pieData.reduce(0, { $0 + $1.categoryPercentage })
+            var partialTotal = 0
+            
+            for data in pieData {
+                midSectorAngle = Double(partialTotal) + Double(data.categoryPercentage) / 2
+                midSectorAngle *= 2 * Double.pi / Double(total)
+                computedAngles.append(midSectorAngle)
+                partialTotal += data.categoryPercentage
+            }
+            
+            return computedAngles
+        }
+        
+        
         
         var body: some View {
+            
             ZStack{
                 if #available(iOS 17.0, *) {
+                    
+//                    ForEach(pieData, id: \.id) { data in
+//                        data.previousCategoryPercentage = current[index]
+//                        index += 1
+//                    }
+                    
                     Chart(pieData) { data in
-                        SectorMark(angle: .value("Pie Chart",data.categoryPercentage),
-                                   innerRadius: .ratio(0.618),
-                                   angularInset: 1.7
-                        )
-                        .foregroundStyle(by: .value("Category", data.category))
+                        SectorMark(angle: .value("Pie Chart", data.categoryPercentage),
+                                   angularInset: 1.7)
+                        .foregroundStyle(data.color)
                         .cornerRadius(5)
+                        //.foregroundStyle(by: .value("Category", data.category))
+                        
+                        if(compareSessions){
+                            SectorMark(angle: .value("Pie Chart", data.previousCategoryPercentage),
+                                       angularInset: 1.7)
+                            .foregroundStyle(data.color.opacity(0.7))
+                            .cornerRadius(5)
+                            
+                        }
+                        
                     }
+                    .frame(width: UIScreen.main.bounds.width - piePadding, height: UIScreen.main.bounds.width - piePadding)
+                    .chartLegend(.hidden)
+                    .onAppear {
+                        for index in 0..<pieData.count {
+                            pieData[index].angle = angles[index]
+                        }
+                    }
+                    .chartOverlay { chartProxy in
+                        GeometryReader { geometry in
+                            
+                            let frame = geometry[chartProxy.plotAreaFrame]
+                            
+                            ZStack {
+                                Chart(pieData) { data in
+                                    SectorMark(angle: .value("Pie Chart", data.categoryPercentage),
+                                               innerRadius: .ratio(1),
+                                               outerRadius: .ratio(1.4),
+                                               angularInset: 1.7)
+                                    .foregroundStyle(by: .value("Category", data.category))
+                                    .cornerRadius(5)
+                                    .annotation(position: .overlay) {
+                                        Text("\(String(format: "%.2f", ((Double(data.categoryPercentage) / totalPercentage) * 100.0)))%\n\(data.categoryPercentage) pts")
+                                            .bold()
+                                            .padding(.bottom, 250*sin(data.angle))
+                                        //.position(x: 145+75*sin(data.angle), y: 140-75*cos(data.angle))
+                                    }
+                                    
+                                    if(compareSessions){
+                                        SectorMark(angle: .value("Pie Chart", data.previousCategoryPercentage),
+                                                   innerRadius: .ratio(1),
+                                                   outerRadius: .ratio(1.4),
+                                                   angularInset: 1.7)
+                                        .foregroundStyle(by: .value("Category", data.category))
+                                        .cornerRadius(5)
+//                                        .annotation(position: .overlay) {
+//                                            Text("\(String(format: "%.2f", ((Double(data.categoryPercentage) / totalPercentage) * 100.0)))%\n\(data.categoryPercentage) pts")
+//                                                .bold()
+//                                                .padding(.bottom, 250*sin(data.angle))
+//                                            //.position(x: 145+75*sin(data.angle), y: 140-75*cos(data.angle))
+//                                        }
+                                    }
+                                }
+                                .chartLegend(.hidden)
+                            }
+                            .frame(width: UIScreen.main.bounds.width - piePadding + 70, height: UIScreen.main.bounds.width - piePadding + 70)
+                            .position(x: frame.midX, y: frame.midY)
+                            
+                            
+                            ZStack {
+                                Chart(pieData) { data in
+                                    SectorMark(angle: .value("Pie Chart", data.categoryPercentage),
+                                               innerRadius: .ratio(1),
+                                               outerRadius: .ratio(1.5),
+                                               angularInset: 1.7)
+                                    .foregroundStyle(by: .value("Category", data.category))
+                                    .cornerRadius(5)
+//                                    .annotation(position: .overlay) {
+//                                        Text("\(String(format: "%.2f", ((Double(data.categoryPercentage) / totalPercentage) * 100.0)))%\n\(data.categoryPercentage) pts")
+//                                            .bold()
+//                                            .padding(.bottom, 250*sin(data.angle))
+//                                        //.position(x: 145+75*sin(data.angle), y: 140-75*cos(data.angle))
+//                                    }
+                                    
+                                    if(compareSessions){
+                                        SectorMark(angle: .value("Pie Chart", data.previousCategoryPercentage),
+                                                   innerRadius: .ratio(1),
+                                                   outerRadius: .ratio(1.8),
+                                                   angularInset: 1.7)
+                                        .foregroundStyle(by: .value("Category", data.category))
+                                        .cornerRadius(5)
+                                        .annotation(position: .overlay) {
+                                            Text("\(String(format: "%.2f", ((Double(data.previousCategoryPercentage) / totalPreviousPercentage) * 100.0)))%\n\(data.previousCategoryPercentage) pts")
+                                                .bold()
+                                                .padding(.bottom, 250*sin(data.angle))
+                                                .foregroundStyle(.black.opacity(0.7))
+                                            //.position(x: 145+75*sin(data.angle), y: 140-75*cos(data.angle))
+                                        }
+                                    }
+                                }
+                                .chartLegend(.hidden)
+                            }
+                            .frame(width: UIScreen.main.bounds.width - piePadding + 150, height: UIScreen.main.bounds.width - piePadding + 150)
+                            .position(x: frame.midX, y: frame.midY)
+                            
+                        }
+                    }
+                    
                 } else {
                     
                     //Currently pie chart is only available in iOS 17,
                     //If interested in device support for iOS 16 & below, implement here
                     
                 }
+                
                 VStack {
                     Rectangle()
                         .frame(height: UIScreen.main.bounds.width - piePadding - 100)
@@ -3658,6 +3773,19 @@ extension ConfigureReportView {
             }
             
         }
+        
+        //        private func getSelectedPieCategory(value: Int) {
+        //            var cumulativeTotal = 0
+        //            let category = pieData.first { category in
+        //                cumulativeTotal += category.categoryPercentage
+        //                if value <= cumulativeTotal {
+        //                    selectedCategory = category
+        //                    return true
+        //                }
+        //                return false
+        //            }
+        //        }
+        
     }
 }
 
