@@ -30,7 +30,7 @@ struct HomePage: View {
                 Color.gradientBackground
                 .ignoresSafeArea()
                 VStack {
-                    Text("OT Screener II")
+                    Text("Motor Screener II")
                         .font(.inriaBold)
                     Text("Comprehensive Screening for Gross and Fine Motor Skills by NeuroLeap")
                         .font(.inria)

@@ -55,6 +55,13 @@ class SessionViewModel: ObservableObject {
     @Published var reflexCommentsIsOptedOut = false
     @Published var reflexCommentsTextIsSaved = false
     
+    //Reconstruct the scatter chart in final report
+    @Published var scatControllerParameters: [String: Any] = [:]
+    
+    
+    
+    
+    
     @Published var attentionSocialEmotionalFunctioningIsOptedOut = false
     @Published var attentionSocialEmotionalFunctioningTextIsSaved = false
     

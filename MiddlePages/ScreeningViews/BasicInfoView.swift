@@ -113,7 +113,7 @@ extension BasicInfoView {
         VStack(alignment: .leading) {
                 HStack {
                     Text("Test(s) Administered")
-                        .font(.custom("InriaSans-Regular", size: 24))
+                        .font(.custom("InriaSans-Regular", size: 48))
                         .padding(.leading, 20)
                     
                     Image(systemName: "info.circle.fill")
@@ -240,10 +240,10 @@ extension BasicInfoView{
                 .padding(.trailing, 10)
                 .foregroundColor(.gray)
             Text("Screening Date/Time:")
-                .font(.custom("InriaSans-Regular", size: 24))
+                .font(.custom("InriaSans-Regular", size: 48))
             Spacer()
             Text("04/20/23")
-                .font(.custom("InriaSans-Regular", size: 24))
+                .font(.custom("InriaSans-Regular", size: 48))
                 .padding(.trailing, 30)
         }
         .padding()
@@ -260,10 +260,10 @@ extension BasicInfoView{
                 .padding(.trailing, 10)
                 .foregroundColor(.gray)
             Text("Age:")
-                .font(.custom("InriaSans-Regular", size: 24))
+                .font(.custom("InriaSans-Regular", size: 48))
             Spacer()
             Text("11 Years Old")
-                .font(.custom("InriaSans-Regular", size: 24))
+                .font(.custom("InriaSans-Regular", size: 48))
                 .padding(.trailing, 30)
         }
         .padding()
@@ -287,10 +287,10 @@ extension BasicInfoView{
                     .foregroundColor(Color("ui-background"))
             }
             Text("Grade:")
-                .font(.custom("InriaSans-Regular", size: 24))
+                .font(.custom("InriaSans-Regular", size: 48))
             Spacer()
             Text("4th Grade")
-                .font(.custom("InriaSans-Regular", size: 24))
+                .font(.custom("InriaSans-Regular", size: 48))
                 .padding(.trailing, 30)
         }
         .padding()
@@ -315,10 +315,10 @@ extension BasicInfoView{
                     .foregroundColor(Color("ui-background"))
             }
             Text("Specialist's Name:")
-                .font(.custom("InriaSans-Regular", size: 24))
+                .font(.custom("InriaSans-Regular", size: 48))
             Spacer()
             Text("Albin Taro")
-                .font(.custom("InriaSans-Regular", size: 24))
+                .font(.custom("InriaSans-Regular", size: 48))
                 .padding(.trailing, 30)
         }
         .padding()
@@ -337,10 +337,10 @@ extension BasicInfoView{
                     .foregroundColor(.gray)
 
             Text("Teacher/Physician's Name:")
-                .font(.custom("InriaSans-Regular", size: 24))
+                .font(.custom("InriaSans-Regular", size: 48))
             Spacer()
             Text("Romaric Allahramadji")
-                .font(.custom("InriaSans-Regular", size: 24))
+                .font(.custom("InriaSans-Regular", size: 48))
                 .padding(.trailing, 30)
         }
         .padding()
@@ -359,10 +359,10 @@ extension BasicInfoView{
                     .foregroundColor(.gray)
 
             Text("City/Province:")
-                .font(.custom("InriaSans-Regular", size: 24))
+                .font(.custom("InriaSans-Regular", size: 48))
             Spacer()
             Text("San Jose")
-                .font(.custom("InriaSans-Regular", size: 24))
+                .font(.custom("InriaSans-Regular", size: 48))
                 .padding(.trailing, 30)
         }
         .padding()
@@ -387,10 +387,10 @@ extension BasicInfoView{
                     .foregroundColor(Color("ui-background"))
             }
             Text("Screening Location:")
-                .font(.custom("InriaSans-Regular", size: 24))
+                .font(.custom("InriaSans-Regular", size: 48))
             Spacer()
             Text("CHS Room 345")
-                .font(.custom("InriaSans-Regular", size: 24))
+                .font(.custom("InriaSans-Regular", size: 48))
                 .padding(.trailing, 30)
         }
         .padding()
@@ -405,7 +405,7 @@ extension BasicInfoView {
             {
                 HStack {
                     Text("External Test(s)")
-                        .font(.custom("InriaSans-Regular", size: 24))
+                        .font(.custom("InriaSans-Regular", size: 48))
                         .padding(.leading, 20)
                     
                     Image(systemName: "info.circle.fill")
@@ -494,32 +494,32 @@ struct ScreeningPreviousTestsHeader: View {
 //
 //                    Divider()
 //                    Text("Screening Date/Time: ")
-//                        .font(.custom("InriaSans-Regular", size: 24))
+//                        .font(.custom("InriaSans-Regular", size: 48))
 //
 //                    Divider()
 //                    Text("ID Number: ")
-//                        .font(.custom("InriaSans-Regular", size: 24))
+//                        .font(.custom("InriaSans-Regular", size: 48))
 //                    Text("Child's Name: ")
-//                        .font(.custom("InriaSans-Regular", size: 24))
+//                        .font(.custom("InriaSans-Regular", size: 48))
 //                    Text("Date of Birth: ")
-//                        .font(.custom("InriaSans-Regular", size: 24))
+//                        .font(.custom("InriaSans-Regular", size: 48))
 //                    VStack(alignment: .leading, spacing: 30) {
 //                        Text("Age: ")
-//                            .font(.custom("InriaSans-Regular", size: 24))
+//                            .font(.custom("InriaSans-Regular", size: 48))
 //
 //                        Divider()
 //                        Text("Specialist's Name:")
-//                            .font(.custom("InriaSans-Regular", size: 24))
+//                            .font(.custom("InriaSans-Regular", size: 48))
 //                        Text("Teacher's/Primary Physicians's Name:")
-//                            .font(.custom("InriaSans-Regular", size: 24))
+//                            .font(.custom("InriaSans-Regular", size: 48))
 //
 //                        Divider()
 //                        Text("City/Province: ")
-//                            .font(.custom("InriaSans-Regular", size: 24))
+//                            .font(.custom("InriaSans-Regular", size: 48))
 //                        Text("Screening Location:")
-//                            .font(.custom("InriaSans-Regular", size: 24))
+//                            .font(.custom("InriaSans-Regular", size: 48))
 //                        Text("Grade:")
-//                            .font(.custom("InriaSans-Regular", size: 24))
+//                            .font(.custom("InriaSans-Regular", size: 48))
 //                        Divider()
 //                    }
 //                    VStack(spacing: 30) {
@@ -545,7 +545,7 @@ struct ScreeningPreviousTestsHeader: View {
 //        HStack {
 //            VStack(alignment: .leading) {
 //                Text("Reason for Referral")
-//                    .font(.custom("InriaSans-Regular", size: 24))
+//                    .font(.custom("InriaSans-Regular", size: 48))
 //                Rectangle()
 //                    .fill(Color("ui-commentBackground"))
 //                    .frame(minWidth: 695, minHeight: 200)
@@ -570,7 +570,7 @@ struct ScreeningPreviousTestsHeader: View {
 //        HStack {
 //            VStack(alignment: .leading) {
 //                Text("Background Information")
-//                    .font(.custom("InriaSans-Regular", size: 24))
+//                    .font(.custom("InriaSans-Regular", size: 48))
 //                Rectangle()
 //                    .fill(Color("ui-commentBackground"))
 //                    .frame(minWidth: 695, minHeight: 200)
@@ -594,7 +594,7 @@ struct ScreeningPreviousTestsHeader: View {
 //    var testsAdministed: some View {
 //        VStack(alignment: .leading) {
 //            Text("Test(s) Administered")
-//                .font(.custom("InriaSans-Regular", size: 24))
+//                .font(.custom("InriaSans-Regular", size: 48))
 //
 //                List {
 //                    Section {
@@ -652,7 +652,7 @@ struct ScreeningPreviousTestsHeader: View {
 //        HStack {
 //            VStack(alignment: .leading) {
 //                Text("Accommodation and Instruction")
-//                    .font(.custom("InriaSans-Regular", size: 24))
+//                    .font(.custom("InriaSans-Regular", size: 48))
 //
 //                Rectangle()
 //                    .fill(Color("ui-commentBackground"))
@@ -706,32 +706,32 @@ struct ScreeningPreviousTestsHeader: View {
 //
 //                    Divider()
 //                    Text("Screening Date/Time: ")
-//                        .font(.custom("InriaSans-Regular", size: 24))
+//                        .font(.custom("InriaSans-Regular", size: 48))
 //
 //                    Divider()
 //                    Text("ID Number: ")
-//                        .font(.custom("InriaSans-Regular", size: 24))
+//                        .font(.custom("InriaSans-Regular", size: 48))
 //                    Text("Child's Name: ")
-//                        .font(.custom("InriaSans-Regular", size: 24))
+//                        .font(.custom("InriaSans-Regular", size: 48))
 //                    Text("Date of Birth: ")
-//                        .font(.custom("InriaSans-Regular", size: 24))
+//                        .font(.custom("InriaSans-Regular", size: 48))
 //                    VStack(alignment: .leading, spacing: 30) {
 //                        Text("Age: ")
-//                            .font(.custom("InriaSans-Regular", size: 24))
+//                            .font(.custom("InriaSans-Regular", size: 48))
 //
 //                        Divider()
 //                        Text("Specialist's Name:")
-//                            .font(.custom("InriaSans-Regular", size: 24))
+//                            .font(.custom("InriaSans-Regular", size: 48))
 //                        Text("Teacher's/Primary Physicians's Name:")
-//                            .font(.custom("InriaSans-Regular", size: 24))
+//                            .font(.custom("InriaSans-Regular", size: 48))
 //
 //                        Divider()
 //                        Text("City/Province: ")
-//                            .font(.custom("InriaSans-Regular", size: 24))
+//                            .font(.custom("InriaSans-Regular", size: 48))
 //                        Text("Screening Location:")
-//                            .font(.custom("InriaSans-Regular", size: 24))
+//                            .font(.custom("InriaSans-Regular", size: 48))
 //                        Text("Grade:")
-//                            .font(.custom("InriaSans-Regular", size: 24))
+//                            .font(.custom("InriaSans-Regular", size: 48))
 //                        Divider()
 //                    }
 //                    VStack(spacing: 30) {
@@ -757,7 +757,7 @@ struct ScreeningPreviousTestsHeader: View {
 //        HStack {
 //            VStack(alignment: .leading) {
 //                Text("Reason for Referral")
-//                    .font(.custom("InriaSans-Regular", size: 24))
+//                    .font(.custom("InriaSans-Regular", size: 48))
 //                Rectangle()
 //                    .fill(Color("ui-commentBackground"))
 //                    .frame(minWidth: 695, minHeight: 200)
@@ -782,7 +782,7 @@ struct ScreeningPreviousTestsHeader: View {
 //        HStack {
 //            VStack(alignment: .leading) {
 //                Text("Background Information")
-//                    .font(.custom("InriaSans-Regular", size: 24))
+//                    .font(.custom("InriaSans-Regular", size: 48))
 //                Rectangle()
 //                    .fill(Color("ui-commentBackground"))
 //                    .frame(minWidth: 695, minHeight: 200)
@@ -806,7 +806,7 @@ struct ScreeningPreviousTestsHeader: View {
 //    var testsAdministed: some View {
 //        VStack(alignment: .leading) {
 //            Text("Test(s) Administered")
-//                .font(.custom("InriaSans-Regular", size: 24))
+//                .font(.custom("InriaSans-Regular", size: 48))
 //
 //                List {
 //                    Section {
@@ -864,7 +864,7 @@ struct ScreeningPreviousTestsHeader: View {
 //        HStack {
 //            VStack(alignment: .leading) {
 //                Text("Accommodation and Instruction")
-//                    .font(.custom("InriaSans-Regular", size: 24))
+//                    .font(.custom("InriaSans-Regular", size: 48))
 //
 //                Rectangle()
 //                    .fill(Color("ui-commentBackground"))

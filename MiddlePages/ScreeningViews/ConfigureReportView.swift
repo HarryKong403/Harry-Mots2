@@ -69,7 +69,9 @@ struct ConfigureReportView: View {
     //This activates the delete alert overlay
     @State private var showAlert: Bool = false
 
-
+    @State var chartWidth:CGFloat = min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - 50 //Adjusts the size of the chart
+    @State var chartWidthMinusMargin: CGFloat = min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - 50 - 160
+    @State var chartHeight: CGFloat = (min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - 50 - 160) / 2.0
     /*
      Graph configuration bindings
      mean
@@ -106,6 +108,7 @@ struct ConfigureReportView: View {
     @State private var POLCompScat: Bool = false
 
 
+    @State private var isLandscape = UIDevice.current.orientation.isLandscape
     /*
      The core functionality of the checkbox configuration view
      The view is linked to the sessionViewModel, where bindings are stored & passed to outside this view (to the final configuration report).
@@ -216,6 +219,11 @@ struct ConfigureReportView: View {
 
     
     init(){
+        
+        
+        self.chartWidth = min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - 50 //Adjusts the size of the chart
+        self.chartWidthMinusMargin = min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - 50 - 160
+        self.chartHeight = (min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - 50 - 160) / 2.0
         //Fetch last session here
         
         //Set chartData to current session as default session
@@ -609,19 +617,68 @@ struct ConfigureReportView: View {
         
         self.meanValBar = Int(calculateMean(session: barData))
         self.medianValBar = Int(calculateMedian(session: barData))
+        print("Update medianValBar: ", self.medianValBar)
         self.deviationValBar = calculateStandardDeviation(session: barData)
         self.deviationString = "\(Int(deviationValBar.standardDeviation))%"
 
         self.scatterData = []
-        for data in chartData {
+        for i in 0 ..< chartData.count {
             //Remove both upper and lower outliers using the sortedChartData
-            if(data.categoryPercentage >= Int(scatterOutliersLowPercentage) && data.categoryPercentage <= Int(100 - scatterOutliersHighPercentage)) {
-                scatterData.append(data)
+            var data = chartData[i]
+            var dataCompare = lastSession[i]
+            
+            if POLCompScat == true {
+
+                if(dataCompare.categoryPercentage >= Int(scatterOutliersLowPercentage) && dataCompare.categoryPercentage <= Int(100 - scatterOutliersHighPercentage)){
+
+                    scatterDataCompare.append(dataCompare)
+                    scatterData.append(data)
+
+                    
+                } else {
+                    //barDataCompare.append(dataCompare)
+                    //barData.append(data)
+
+                }
+            
+                
+            } else {
+                if(data.categoryPercentage >= Int(scatterOutliersLowPercentage) && data.categoryPercentage <= Int(100 - scatterOutliersHighPercentage)) {
+                    scatterData.append(data)
+                    scatterDataCompare.append(dataCompare)
+                } else {
+                    //print("\(data.categoryPercentage) removed")
+                }
             }
             
         }
-        self.meanValScat = Int(calculateMean(session: scatterData))
-        self.medianValScat = Int(calculateMedian(session: scatterData))
+        
+        
+        
+        if POLCompScat == false {
+            self.meanValScat = Int(calculateMean(session: scatterData))
+            self.medianValScat = Int(calculateMedian(session: scatterData))
+
+        } else {
+            self.meanValScat = Int(calculateMean(session: scatterDataCompare))
+            self.medianValScat = Int(calculateMedian(session: scatterDataCompare))
+
+        }
+        
+        if POLComp == false {
+            self.meanVal = Int(calculateMean(session: barData))
+            self.medianVal = Int(calculateMedian(session: barData))
+            self.meanValBar = Int(calculateMean(session: barData))
+            self.medianValBar = Int(calculateMedian(session: barData))
+
+        } else {
+            self.meanVal = Int(calculateMean(session: barDataCompare))
+            self.medianVal = Int(calculateMedian(session: barDataCompare))
+            self.meanValBar = Int(calculateMean(session: barDataCompare))
+            self.medianValBar = Int(calculateMedian(session: barDataCompare))
+
+        }
+
         self.deviationValScat = calculateStandardDeviation(session: scatterData)
 
         
@@ -664,6 +721,27 @@ struct ConfigureReportView: View {
         //Data for charts updated
 
         
+        //Save the parameters
+        // Populate the dictionary
+        
+        var parameterDictionary: [String:Any] = [:]
+        parameterDictionary["compare"] = compare
+        parameterDictionary["POLin"] = POLinScat
+        parameterDictionary["POLcomp"] = POLCompScat
+        parameterDictionary["POLin1"] = POLin1Scat
+        parameterDictionary["median"] = medianValScat
+        parameterDictionary["mean"] = meanValScat
+        parameterDictionary["std"] = Int(deviationValScat.standardDeviation)
+        parameterDictionary["vari"] = Int(deviationValScat.variance)
+        parameterDictionary["magnify"] = isMagnifiedScat
+        parameterDictionary["medianChecked"] = sessionViewModel.medianIsChecked
+        parameterDictionary["meanChecked"] = sessionViewModel.averageMeanIsChecked
+        parameterDictionary["variChecked"] = sessionViewModel.stdDeviationIsChecked
+        
+        sessionViewModel.scatControllerParameters = parameterDictionary
+        
+        print("Scat Parameters: ", parameterDictionary)
+
     }
     /*Calculation fns for update()
       mean, median, std. dev.
@@ -681,6 +759,9 @@ struct ConfigureReportView: View {
     }
     
     func calculateMedian(session: [ChartAndGraphModel]) -> Float {
+        print("Calculate median: ", session)
+        print("\n\n")
+        
         guard !session.isEmpty else {
             return 0.0
         }
@@ -986,6 +1067,22 @@ struct ConfigureReportView: View {
             }
 
         }.onAppear(){
+            
+            NotificationCenter.default.addObserver(forName: UIDevice.orientationDidChangeNotification, object: nil, queue: .main) { _ in
+
+//                let orientation = UIDevice.current.orientation
+//                
+//                self.chartWidth = min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - 50 //Adjusts the size of the chart
+//                self.chartWidthMinusMargin = min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - 50 - 160
+//                self.chartHeight = (min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - 50 - 160) / 2.0
+
+//                isLandscape = orientation.isLandscape
+                
+//                self.chartWidth = min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - 50 //Adjusts the size of the chart
+//                self.chartWidthMinusMargin = min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - 50 - 160
+//                self.chartHeight = (min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - 50 - 160) / 2.0
+                //self.updateCharts()
+            }
             do {
                 let fetchRequest: NSFetchRequest<Session> = Session.fetchRequest()
                 let sortDescriptor = NSSortDescriptor(key: "session_date", ascending: true)
@@ -1263,9 +1360,9 @@ struct pickSession: View {
         }
         .cornerRadius(15)
         .frame(width: size.width, height: size.height)
-        .offset(CGSize(width: (-1 * UIScreen.main.bounds.width / 2 + (size.width / 2)) + (60) , height: -1 * UIScreen.main.bounds.height / 2 + (size.height  / 2) + (60)))
+        .offset(CGSize(width: (-1 * min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) / 2 + (size.width / 2)) + (60) , height: -1 * UIScreen.main.bounds.height / 2 + (size.height  / 2) + (60)))
         .onAppear(){
-
+           
             /*
              Uncomment these lines to *manually* save a new account
              */
@@ -1445,7 +1542,7 @@ extension ConfigureReportView {
             if sessionViewModel.scatterChartIsChecked {
                 VStack{
                     scatterChart
-                        .frame(width: UIScreen.main.bounds.width * ( 2 / 3) )
+                        .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) * ( 2 / 3) )
                         .onChange(of: [scatterOutliersLow, scatterOutliersHigh]){ newval in
                             updateCharts()
                         }
@@ -1509,7 +1606,10 @@ extension ConfigureReportView {
                         }
                         .onChange(of: POLComp)
                         {
-                            self.isShowingPopup = POLComp
+                            if POLComp == false {
+                                self.isShowingPopup = POLComp
+
+                            }
                         }
                     
                 }
@@ -1532,7 +1632,7 @@ extension ConfigureReportView {
                     ZStack {
                         RoundedRectangle(cornerRadius: 24)
                             .fill(Color(red: 0.9, green: 0.9, blue: 0.9))
-                            .frame(width: UIScreen.main.bounds.width - 50, height: (UIScreen.main.bounds.width + 150))
+                            .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - 50, height: (min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) + 150))
                         VStack(alignment: .leading) {
                             
                             Spacer()
@@ -1546,7 +1646,7 @@ extension ConfigureReportView {
                                 
                                 RoundedRectangle(cornerRadius: 24)
                                     .fill(Color(.clear))
-                                    .frame(width: UIScreen.main.bounds.width - 50, height: 130)
+                                    .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - 50, height: 130)
                                 
                                 VStack(alignment: .leading) {
                                     Text("Statistics:")
@@ -1755,7 +1855,7 @@ extension ConfigureReportView {
                                                         }
                                                         .transition(.scale)
                                                         .animation(.easeInOut)
-                                                        .frame(width: UIScreen.main.bounds.width - 50 - 160, height:  (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                                                        .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - 50 - 160, height:  (min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - 50 - 160) / 2.0)
                                                         
                                                         
                                                     }
@@ -1766,7 +1866,7 @@ extension ConfigureReportView {
                                         }
                                     } //
                                 //                                Circle()
-                                //                                    .frame(width: UIScreen.main.bounds.width - piePadding, height: UIScreen.main.bounds.width - piePadding + 10)
+                                //                                    .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - piePadding, height: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - piePadding + 10)
                                 //                                    .foregroundStyle(Color(red: 0.9, green: 0.9, blue: 0.9))
                             }
                             Rectangle()
@@ -1876,8 +1976,8 @@ extension ConfigureReportView {
                                     }
                                 }
                             }
-                            .frame(width: UIScreen.main.bounds.width - piePadding, height: 100) //legend
-                            .position(x: (UIScreen.main.bounds.width / 2))
+                            .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - piePadding, height: 100) //legend
+                            .position(x: (min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) / 2))
                             
                             HStack {
                                 RangeSliderPercentage(lowerOutliers: $pieOutliersLowPercentage, upperOutliers: $pieOutliersHighPercentage, flippedUpperOutliers: $pieOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
@@ -1896,8 +1996,8 @@ extension ConfigureReportView {
                                 }
                                     
                             }
-                            .frame(width: UIScreen.main.bounds.width - piePadding)
-                            .position(x: (UIScreen.main.bounds.width / 2))
+                            .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - piePadding)
+                            .position(x: (min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) / 2))
                             
                         }
                         
@@ -1927,7 +2027,7 @@ extension ConfigureReportView {
             if sessionViewModel.radarChartIsChecked{
                 VStack{
                     RadarChartView(radarOutliersHighFlippedPercentage: $radarOutliersHighFlippedPercentage, radarOutliersLowPercentage: $radarOutliersLowPercentage, radarOutliersHighPercentage: $radarOutliersHighPercentage, compareSessions: $sessionViewModel.strengthIsChecked, radarData: $radarData, chartDataCompare: $radarDataCompare)
-                        .frame(width: UIScreen.main.bounds.width * ( 3 / 3) )
+                        .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) * ( 3 / 3) )
                     HStack {
                         Circle()
                             .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251/255.0))
@@ -1959,10 +2059,10 @@ extension ConfigureReportView {
                         Text("Object Manipulation")
                         Spacer()
                     }
-                    .frame(width: UIScreen.main.bounds.width * ( 3 / 3) - radarPadding)
+                    .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) * ( 3 / 3) - radarPadding)
 
                     RangeSliderPercentage(lowerOutliers: $radarOutliersLowPercentage, upperOutliers: $radarOutliersHighPercentage, flippedUpperOutliers: $radarOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
-                        .frame(width: UIScreen.main.bounds.width * ( 3 / 3) - radarPadding)
+                        .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) * ( 3 / 3) - radarPadding)
                 }
                 .onChange(of: [radarOutliersLowPercentage, radarOutliersHighPercentage]){ newval in
                     updateCharts()
@@ -1979,6 +2079,8 @@ extension ConfigureReportView {
 
 
             
+        }.onChange(of: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height)){
+            print("Width changed\n\n")
         }
         
     }
@@ -2010,7 +2112,7 @@ extension ConfigureReportView {
                     Spacer()
 
                 }
-                .frame(width: UIScreen.main.bounds.width / 4)
+                .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) / 4)
 
 
 
@@ -2025,7 +2127,7 @@ extension ConfigureReportView {
 
 
                 }
-                .frame(width: UIScreen.main.bounds.width / 4)
+                .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) / 4)
 
 
                 HStack{
@@ -2039,7 +2141,7 @@ extension ConfigureReportView {
 
 
                 }
-                .frame(width: UIScreen.main.bounds.width / 4)
+                .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) / 4)
 
                 Spacer()
             }
@@ -2058,7 +2160,7 @@ extension ConfigureReportView {
                         }
                     Spacer()
                 }
-                .frame(width: UIScreen.main.bounds.width / 4)
+                .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) / 4)
                
                 HStack{
                     CheckBoxViewModel(isChecked: $sessionViewModel.scatterChartIsChecked)
@@ -2069,7 +2171,7 @@ extension ConfigureReportView {
                         }
                     Spacer()
                 }
-                .frame(width: UIScreen.main.bounds.width / 4)
+                .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) / 4)
 
                 
                 HStack{
@@ -2081,7 +2183,7 @@ extension ConfigureReportView {
                         }
                     Spacer()
                 }
-                .frame(width: UIScreen.main.bounds.width / 4)
+                .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) / 4)
 
                 
                 HStack{
@@ -2093,7 +2195,7 @@ extension ConfigureReportView {
                         }
                     Spacer()
                 }
-                .frame(width: UIScreen.main.bounds.width / 4)
+                .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) / 4)
 
                 Spacer()
                 
@@ -2127,7 +2229,7 @@ extension ConfigureReportView {
 
 
                 }
-                .frame(width: UIScreen.main.bounds.width / 4)
+                .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) / 4)
                 .padding()
                 
                 Spacer()
@@ -2137,7 +2239,7 @@ extension ConfigureReportView {
 
 
         }
-        .frame(width: UIScreen.main.bounds.width - 40)
+        .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - 40)
         .background(Color.black.opacity(0.1))
         .cornerRadius(30)
         .padding()
@@ -2165,7 +2267,7 @@ extension ConfigureReportView{
                 .background(Color.accentColor)
                 .cornerRadius(30)
         }
-        .frame(width: UIScreen.main.bounds.width / 4)
+        .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) / 4)
         .padding()
         .background(Color.black.opacity(0.3))
         .cornerRadius(30)
@@ -2187,7 +2289,7 @@ extension ConfigureReportView{
                 .background(Color.accentColor)
                 .cornerRadius(30)
         }
-        .frame(width: UIScreen.main.bounds.width / 4)
+        .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) / 4)
         .padding()
         .background(Color.black.opacity(0.3))
         .cornerRadius(30)
@@ -2220,7 +2322,7 @@ extension ConfigureReportView{
                     .cornerRadius(30)
             }
         }
-        .frame(width: UIScreen.main.bounds.width / 3)
+        .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) / 3)
         .padding()
         .background(Color.black.opacity(0.3))
         .cornerRadius(30)
@@ -2263,19 +2365,20 @@ extension ConfigureReportView{
                     .frame(height: 20)
 
                 ZStack{ //Chart Overlay ZStack
-                    controller(compare: compare, POLin: POLin, POLcomp: POLComp, POLin1: POLin1, median: medianValBar, mean: meanValBar, std: Int(deviationValBar.standardDeviation), vari: Int(deviationValBar.variance), magnify: isMagnifiedBar, medianChecked: sessionViewModel.medianIsChecked, meanChecked: sessionViewModel.averageMeanIsChecked, variChecked: sessionViewModel.stdDeviationIsChecked)
-                        .frame(width: chartWidthMinusMargin, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                        controller(compare: compare, POLin: POLin, POLcomp: POLComp, POLin1: POLin1, median: medianValBar, mean: meanValBar, std: Int(deviationValBar.standardDeviation), vari: Int(deviationValBar.variance), magnify: isMagnifiedBar, medianChecked: sessionViewModel.medianIsChecked, meanChecked: sessionViewModel.averageMeanIsChecked, variChecked: sessionViewModel.stdDeviationIsChecked)
+                    
+                        .frame(width: chartWidthMinusMargin, height: chartHeight)
                     HStack{
                         var scoreOffset: CGFloat = 100.0
                         Rectangle()
                             .fill(.clear)
-                            .frame(width: chartWidthMinusMargin + scoreOffset , height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                            .frame(width: chartWidthMinusMargin + scoreOffset , height: chartHeight)
                         
                         VStack{                         //Right Side Numbers +background VSTack
                             ZStack{
                                 Rectangle()
                                     .fill(Color.clear)
-                                    .frame(width: 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                                    .frame(width: 50, height: (chartHeight))
                                 
                                 //Right side numbers
                                 VStack(spacing: 0){
@@ -2284,7 +2387,7 @@ extension ConfigureReportView{
                                             ZStack{
                                                 Rectangle()
                                                     .fill(Color.clear)
-                                                    .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                                    .frame(width: 50, height: (chartHeight) / 4.0)
                                                 VStack{
                                                     if(isMagnifiedBar){
                                                         Text("\(highestScore)")
@@ -2302,14 +2405,14 @@ extension ConfigureReportView{
                                                 }
                                             }
                                         }
-                                        .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                        .frame(width: 50, height: (chartHeight) / 4.0)
                                     }
                                     ZStack{
                                         VStack(spacing: 0){
                                             ZStack{
                                                 Rectangle()
                                                     .fill(Color.clear)
-                                                    .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                                    .frame(width: 50, height: ((chartHeight) / 4.0))
                                                 VStack{
                                                     if(isMagnifiedBar){
                                                         Text("\(Int(Float(highestScore - lowestScore) * 0.75) + lowestScore)")
@@ -2327,14 +2430,14 @@ extension ConfigureReportView{
                                                 }
                                             }
                                         }
-                                        .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                        .frame(width: 50, height: (chartHeight) / 4.0)
                                     }
                                     ZStack{
                                         VStack(spacing: 0){
                                             ZStack{
                                                 Rectangle()
                                                     .fill(Color.clear)
-                                                    .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                                    .frame(width: 50, height: (chartHeight) / 4.0)
                                                 VStack{
                                                     if(isMagnifiedBar){
                                                         Text("\(Int(Float(highestScore - lowestScore) * 0.50) + lowestScore)")
@@ -2352,7 +2455,7 @@ extension ConfigureReportView{
                                                 }
                                             }
                                         }
-                                        .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                        .frame(width: 50, height: (chartHeight) / 4.0)
                                     }
                                     
                                     ZStack{
@@ -2360,7 +2463,7 @@ extension ConfigureReportView{
                                             ZStack{
                                                 Rectangle()
                                                     .fill(Color.clear)
-                                                    .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                                    .frame(width: 50, height: (chartHeight) / 4.0)
                                                 VStack{
                                                     if(isMagnifiedBar){
                                                         Text("\(Int(Float(highestScore - lowestScore) * 0.25) + lowestScore)")
@@ -2391,10 +2494,10 @@ extension ConfigureReportView{
                                                 
                                             }
                                         }
-                                        .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                        .frame(width: 50, height: (chartHeight) / 4.0)
                                     }
                                 }//End VStack Right side numbers
-                                .frame(width: 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                                .frame(width: 50, height: chartHeight)
                             } //End ZStack background + Right Side Numbers VSTack
 
                         } // End Right Side Numbers VStack
@@ -2519,7 +2622,7 @@ extension ConfigureReportView{
                                         .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
                                         .frame(width: 20, height: 20)
                                     
-                                    Text("Visual Motor Integration \(getScoresFromJSON()![5])")
+                                    Text("Visual Motor Integration \(getPreviousScoresFromJSON()![5])")
                                         //.frame(width: 80, height: 80)
                                         .font(.custom("InriaSans-Regular", size: 12))
                                     
@@ -2543,7 +2646,7 @@ extension ConfigureReportView{
                                 if(sessionViewModel.medianIsChecked){
                                     HStack{
                                         Text("Median: \(Int(medianValBar))%")
-                                            .font(.custom("InriaSans-Regular", size: 10))
+                                            .font(.custom("InriaSans-Regular", size: 18))
                                         Rectangle()
                                             .frame(width: 100, height: 2)
                                             .foregroundStyle(Color(red: 253 / 255, green: 149 / 255, blue: 38 / 255))
@@ -2555,7 +2658,7 @@ extension ConfigureReportView{
                                 if(sessionViewModel.averageMeanIsChecked){
                                     HStack{
                                         Text("Mean: \(Int(meanValBar))%")
-                                            .font(.custom("InriaSans-Regular", size: 10))
+                                            .font(.custom("InriaSans-Regular", size: 18))
                                         Rectangle()
                                             .frame(width: 100, height: 2)
                                             .foregroundStyle(Color(red: 56 / 255, green: 175 / 255, blue: 197 / 255))
@@ -2567,7 +2670,7 @@ extension ConfigureReportView{
                                 if(sessionViewModel.stdDeviationIsChecked) {
                                     HStack {
                                         Text("Standard Deviation: \(Int(deviationValBar.standardDeviation))% LHS")
-                                            .font(.custom("InriaSans-Regular", size: 10))
+                                            .font(.custom("InriaSans-Regular", size: 18))
                                         
                                         Rectangle()
                                             .frame(width: 5, height: 40)
@@ -2581,7 +2684,7 @@ extension ConfigureReportView{
                                     HStack{
                                         if(deviationValBar.variance < 50) {
                                             Text("Variance: \(Int(deviationValBar.variance))% RHS")
-                                                .font(.custom("InriaSans-Regular", size: 10))
+                                                .font(.custom("InriaSans-Regular", size: 18))
                                             Rectangle()
                                                 .frame(width: 5, height: 40)
                                                 .foregroundStyle(Color(red: 200 / 255, green: 200 / 255, blue: 200 / 255))
@@ -2589,7 +2692,7 @@ extension ConfigureReportView{
                                             Spacer()
                                         } else {
                                             Text("Variance: \(Int(deviationValBar.variance))% (off chart) RHS")
-                                                .font(.custom("InriaSans-Regular", size: 10))
+                                                .font(.custom("InriaSans-Regular", size: 18))
                                             Rectangle()
                                                 .frame(width: 5, height: 40)
                                                 .foregroundStyle(Color(red: 200 / 255, green: 200 / 255, blue: 200 / 255))
@@ -2604,10 +2707,11 @@ extension ConfigureReportView{
                                 }
                                 HStack{
                                     Text("Current Session: ")
-                                        .font(.custom("InriaSans-Regular", size: 10))
+                                        .font(.custom("InriaSans-Regular", size: 18))
+
                                     Rectangle()
                                         .fill(Color(red: 254 / 255, green: 203 / 255, blue: 47 / 255))
-                                        .frame(width: 20, height: 20)
+                                        .frame(width: 25, height: 25)
                                     
                                     Spacer()
                                 }
@@ -2617,9 +2721,8 @@ extension ConfigureReportView{
                                     
                                     HStack{
                                         Text("Previous Session: ")
-                                            .font(.custom("InriaSans-Regular", size: 10))
-                                        Triangle()
-                                            .fill(Color(red: 254 / 255, green: 203 / 255, blue: 47 / 255))
+                                            .font(.custom("InriaSans-Regular", size: 18))
+                                        iconControllerRepresentable()
                                             .frame(width: 25, height: 25)
                                         
                                         Spacer()
@@ -2677,8 +2780,8 @@ extension ConfigureReportView{
                                     
                                     if(sessionViewModel.strengthIsChecked){
                                         HStack{
-                                            Text("Compare Previous Session")
-                                                .font(.custom("InriaSans-Regular", size: 10))
+                                            Text("Change legend to previous session")
+                                                .font(.custom("InriaSans-Regular", size: 18))
 
                                                 .frame(width: 100)
                                             Toggle("", isOn: $POLComp)
@@ -2688,7 +2791,9 @@ extension ConfigureReportView{
                                     }
                                 }
                                 .frame(width: chartWidthMinusMargin)
-
+                                .onChange(of: POLComp) {
+                                    self.updateCharts()
+                                }
                                 Spacer()
                             }// End legend VStack RHS
                         }//End Legend ZStack
@@ -2700,7 +2805,8 @@ extension ConfigureReportView{
 //                                .foregroundStyle(.clear)
                             VStack{
                                 Text("Remove outliers: ")
-                                    .font(.custom("InriaSans-Regular", size: 10))
+                                    .font(.custom("InriaSans-Regular", size: 18))
+
 
 //                                    .frame(width: 100)
                                 //.padding(50)
@@ -2769,7 +2875,7 @@ extension ConfigureReportView{
                  */
                 .transition(.scale)
                 .animation(.easeInOut)
-                .frame(width: chartWidthMinusMargin, height:  (UIScreen.main.bounds.width - 50 - 160 + 75) / 2.0)
+                .frame(width: chartWidthMinusMargin, height:  (chartWidthMinusMargin + 75) / 2.0)
             }
         }.padding(.horizontal, 25) //End Z Stack with Background Chart Legend
     
@@ -2808,9 +2914,7 @@ struct DottedLine: Shape {
  */
 
 extension ConfigureReportView{
-    var chartWidth:CGFloat{ UIScreen.main.bounds.width - 50 } //Adjusts the size of the chart
-    var chartWidthMinusMargin: CGFloat { chartWidth - 160 }
-    var chartHeight: CGFloat { 300 }
+
 
     var scatterChart: some View {
         ZStack {
@@ -2833,18 +2937,18 @@ extension ConfigureReportView{
 
                 ZStack{ //Chart Overlay ZStack
                     scatController(compare: compare, POLin: POLinScat, POLcomp: POLCompScat, POLin1: POLin1Scat, median: medianValScat, mean: meanValScat, std: Int(deviationValScat.standardDeviation), vari: Int(deviationValScat.variance), magnify: isMagnifiedScat, medianChecked: sessionViewModel.medianIsChecked, meanChecked: sessionViewModel.averageMeanIsChecked, variChecked: sessionViewModel.stdDeviationIsChecked)
-                        .frame(width: chartWidthMinusMargin, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                        .frame(width: chartWidthMinusMargin, height: (chartHeight))
                     HStack{
                         var scoreOffset: CGFloat = 100.0
                         Rectangle()
                             .fill(.clear)
-                            .frame(width: chartWidthMinusMargin + scoreOffset , height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                            .frame(width: chartWidthMinusMargin + scoreOffset , height: (chartHeight))
                         
                         VStack{                         //Right Side Numbers +background VSTack
                             ZStack{
                                 Rectangle()
                                     .fill(Color.clear)
-                                    .frame(width: 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                                    .frame(width: 50, height: chartHeight)
                                 
                                 //Right side numbers
                                 VStack(spacing: 0){
@@ -2853,7 +2957,7 @@ extension ConfigureReportView{
                                             ZStack{
                                                 Rectangle()
                                                     .fill(Color.clear)
-                                                    .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                                    .frame(width: 50, height: (chartHeight) / 4.0)
                                                 VStack{
                                                     if(isMagnifiedScat){
                                                         Text("\(highestScore)")
@@ -2871,14 +2975,14 @@ extension ConfigureReportView{
                                                 }
                                             }
                                         }
-                                        .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                        .frame(width: 50, height: (chartHeight) / 4.0)
                                     }
                                     ZStack{
                                         VStack(spacing: 0){
                                             ZStack{
                                                 Rectangle()
                                                     .fill(Color.clear)
-                                                    .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                                    .frame(width: 50, height: (chartHeight / 4.0))
                                                 VStack{
                                                     if(isMagnifiedScat){
                                                         Text("\(Int(Float(highestScore - lowestScore) * 0.75) + lowestScore)")
@@ -2896,14 +3000,14 @@ extension ConfigureReportView{
                                                 }
                                             }
                                         }
-                                        .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                        .frame(width: 50, height: (chartHeight) / 4.0)
                                     }
                                     ZStack{
                                         VStack(spacing: 0){
                                             ZStack{
                                                 Rectangle()
                                                     .fill(Color.clear)
-                                                    .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                                    .frame(width: 50, height: chartHeight / 4.0)
                                                 VStack{
                                                     if(isMagnifiedScat){
                                                         Text("\(Int(Float(highestScore - lowestScore) * 0.50) + lowestScore)")
@@ -2921,7 +3025,7 @@ extension ConfigureReportView{
                                                 }
                                             }
                                         }
-                                        .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                        .frame(width: 50, height: chartHeight / 4.0)
                                     }
                                     
                                     ZStack{
@@ -2929,7 +3033,7 @@ extension ConfigureReportView{
                                             ZStack{
                                                 Rectangle()
                                                     .fill(Color.clear)
-                                                    .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                                    .frame(width: 50, height: chartHeight / 4.0)
                                                 VStack{
                                                     if(isMagnifiedScat){
                                                         Text("\(Int(Float(highestScore - lowestScore) * 0.25) + lowestScore)")
@@ -2960,10 +3064,10 @@ extension ConfigureReportView{
                                                 
                                             }
                                         }
-                                        .frame(width: 50, height: ((UIScreen.main.bounds.width - 50 - 160) / 2.0) / 4.0)
+                                        .frame(width: 50, height: (chartHeight / 4.0))
                                     }
                                 }//End VStack Right side numbers
-                                .frame(width: 50, height: (UIScreen.main.bounds.width - 50 - 160) / 2.0)
+                                .frame(width: 50, height: chartHeight)
                             } //End ZStack background + Right Side Numbers VSTack
 
                         } // End Right Side Numbers VStack
@@ -3092,7 +3196,7 @@ extension ConfigureReportView{
                                         .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197/255.0))
                                         .frame(width: 20, height: 20)
                                     
-                                    Text("Visual Motor Integration \(getScoresFromJSON()![5])")
+                                    Text("Visual Motor Integration \(getPreviousScoresFromJSON()![5])")
                                         //.frame(width: 80, height: 80)
                                         .font(.custom("InriaSans-Regular", size: 12))
                                     
@@ -3116,7 +3220,7 @@ extension ConfigureReportView{
                                 if(sessionViewModel.medianIsChecked){
                                     HStack{
                                         Text("Median: \(Int(medianValScat))%")
-                                            .font(.custom("InriaSans-Regular", size: 10))
+                                            .font(.custom("InriaSans-Regular", size: 18))
                                         Rectangle()
                                             .frame(width: 100, height: 2)
                                             .foregroundStyle(Color(red: 253 / 255, green: 149 / 255, blue: 38 / 255))
@@ -3128,7 +3232,7 @@ extension ConfigureReportView{
                                 if(sessionViewModel.averageMeanIsChecked){
                                     HStack{
                                         Text("Mean: \(Int(meanValScat))%")
-                                            .font(.custom("InriaSans-Regular", size: 10))
+                                            .font(.custom("InriaSans-Regular", size: 18))
                                         Rectangle()
                                             .frame(width: 100, height: 2)
                                             .foregroundStyle(Color(red: 56 / 255, green: 175 / 255, blue: 197 / 255))
@@ -3140,7 +3244,7 @@ extension ConfigureReportView{
                                 if(sessionViewModel.stdDeviationIsChecked) {
                                     HStack {
                                         Text("Standard Deviation: \(Int(deviationValScat.standardDeviation))% LHS")
-                                            .font(.custom("InriaSans-Regular", size: 10))
+                                            .font(.custom("InriaSans-Regular", size: 18))
                                         
                                         Rectangle()
                                             .frame(width: 5, height: 40)
@@ -3154,7 +3258,7 @@ extension ConfigureReportView{
                                     HStack{
                                         if(deviationValScat.variance < 50) {
                                             Text("Variance: \(Int(deviationValScat.variance))% RHS")
-                                                .font(.custom("InriaSans-Regular", size: 10))
+                                                .font(.custom("InriaSans-Regular", size: 18))
                                             Rectangle()
                                                 .frame(width: 5, height: 40)
                                                 .foregroundStyle(Color(red: 200 / 255, green: 200 / 255, blue: 200 / 255))
@@ -3162,7 +3266,7 @@ extension ConfigureReportView{
                                             Spacer()
                                         } else {
                                             Text("Variance: \(Int(deviationValScat.variance))% (off chart) RHS")
-                                                .font(.custom("InriaSans-Regular", size: 10))
+                                                .font(.custom("InriaSans-Regular", size: 18))
                                             Rectangle()
                                                 .frame(width: 5, height: 40)
                                                 .foregroundStyle(Color(red: 200 / 255, green: 200 / 255, blue: 200 / 255))
@@ -3177,7 +3281,8 @@ extension ConfigureReportView{
                                 }
                                 HStack{
                                     Text("Current Session: ")
-                                        .font(.custom("InriaSans-Regular", size: 10))
+                                        .font(.custom("InriaSans-Regular", size: 18))
+
                                     Rectangle()
                                         .fill(Color(red: 254 / 255, green: 203 / 255, blue: 47 / 255))
                                         .frame(width: 20, height: 20)
@@ -3190,7 +3295,7 @@ extension ConfigureReportView{
                                     
                                     HStack{
                                         Text("Previous Session: ")
-                                            .font(.custom("InriaSans-Regular", size: 10))
+                                            .font(.custom("InriaSans-Regular", size: 18))
                                         Triangle()
                                             .fill(Color(red: 254 / 255, green: 203 / 255, blue: 47 / 255))
                                             .frame(width: 25, height: 25)
@@ -3250,8 +3355,8 @@ extension ConfigureReportView{
                                     
                                     if(sessionViewModel.strengthIsChecked){
                                         HStack{
-                                            Text("Compare Previous Session")
-                                                .font(.custom("InriaSans-Regular", size: 10))
+                                            Text("Change legend to previous session")
+                                                .font(.custom("InriaSans-Regular", size: 18))
 
                                                 .frame(width: 100)
                                             Toggle("", isOn: $POLCompScat)
@@ -3261,6 +3366,11 @@ extension ConfigureReportView{
                                     }
                                 }
                                 .frame(width: chartWidthMinusMargin)
+                                .onChange(of: POLCompScat) {
+                                    self.updateCharts()
+
+                                    
+                                }
 
                                 Spacer()
                             }// End legend VStack RHS
@@ -3273,7 +3383,8 @@ extension ConfigureReportView{
 //                                .foregroundStyle(.clear)
                             VStack{
                                 Text("Remove outliers: ")
-                                    .font(.custom("InriaSans-Regular", size: 10))
+                                    .font(.custom("InriaSans-Regular", size: 18))
+
 
 //                                    .frame(width: 100)
                                 //.padding(50)
@@ -3342,7 +3453,7 @@ extension ConfigureReportView{
                  */
                 .transition(.scale)
                 .animation(.easeInOut)
-                .frame(width: chartWidthMinusMargin, height:  (UIScreen.main.bounds.width - 50 - 160 + 75) / 2.0)
+                .frame(width: chartWidthMinusMargin, height:  (chartWidthMinusMargin + 75) / 2.0)
             }
         }.padding(.horizontal, 25) //End Z Stack with Background Chart Legend
     }
@@ -3652,7 +3763,7 @@ extension ConfigureReportView {
                         }
                         
                     }
-                    .frame(width: UIScreen.main.bounds.width - piePadding, height: UIScreen.main.bounds.width - piePadding)
+                    .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - piePadding, height: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - piePadding)
                     .chartLegend(.hidden)
                     .onAppear {
                         for index in 0..<pieData.count {
@@ -3696,7 +3807,7 @@ extension ConfigureReportView {
                                 }
                                 .chartLegend(.hidden)
                             }
-                            .frame(width: UIScreen.main.bounds.width - piePadding + 70, height: UIScreen.main.bounds.width - piePadding + 70)
+                            .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - piePadding + 70, height: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - piePadding + 70)
                             .position(x: frame.midX, y: frame.midY)
                             
                             
@@ -3733,7 +3844,7 @@ extension ConfigureReportView {
                                 }
                                 .chartLegend(.hidden)
                             }
-                            .frame(width: UIScreen.main.bounds.width - piePadding + 150, height: UIScreen.main.bounds.width - piePadding + 150)
+                            .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - piePadding + 150, height: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - piePadding + 150)
                             .position(x: frame.midX, y: frame.midY)
                             
                         }
@@ -3748,7 +3859,7 @@ extension ConfigureReportView {
                 
                 VStack {
                     Rectangle()
-                        .frame(height: UIScreen.main.bounds.width - piePadding - 100)
+                        .frame(height: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - piePadding - 100)
                         .foregroundStyle(Color.clear)
                     
                     HStack{
@@ -3806,7 +3917,7 @@ var radarScalar = 2.0
 
  */
 struct RadarChartView: View {
-    @State private var circleSize = CGSizeMake(UIScreen.main.bounds.width - radarPadding, UIScreen.main.bounds.width - radarPadding)
+    @State private var circleSize = CGSizeMake(min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - radarPadding, min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - radarPadding)
     
     @Binding var radarOutliersHighFlippedPercentage: Double
     @Binding var radarOutliersLowPercentage: Double
@@ -3822,11 +3933,11 @@ struct RadarChartView: View {
         ZStack{
             
             Circle()
-                .frame(width: UIScreen.main.bounds.width - radarPadding, height: UIScreen.main.bounds.width - radarPadding)
+                .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - radarPadding, height: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - radarPadding)
                 .foregroundStyle(Color(red: 0.9, green: 0.9, blue: 0.9))
             
             CircleShapeRadar(size: $circleSize, outliersHigh: $outliersHigh, outliersLow: $outliersLow, chartData: $radarData, chartDataCompare: $chartDataCompare, radarOutliersHighFlippedPercentage: $radarOutliersHighFlippedPercentage, radarOutliersLowPercentage: $radarOutliersLowPercentage, radarOutliersHighPercentage: $radarOutliersHighPercentage, compareSessions: $compareSessions)
-                .frame(width:  UIScreen.main.bounds.width - radarPadding, height:  UIScreen.main.bounds.width - radarPadding)
+                .frame(width:  min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - radarPadding, height:  min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - radarPadding)
                 .onChange(of: [radarOutliersHighFlippedPercentage, radarOutliersLowPercentage]){ newVal in
                     outliersHigh = radarOutliersHighFlippedPercentage + 50
                     outliersLow = radarOutliersLowPercentage

@@ -134,7 +134,7 @@ extension FinalReportPreviewView {
                         .fill(Color("ui-commentBackground"))
                         .cornerRadius(10)
                     Text("Date of Birth: \(sessionViewModel.profile.birthday.formatted(date: .long, time: .omitted))")
-                        .font(.custom("InriaSans-Regular", size: 24))
+                        .font(.custom("InriaSans-Regular", size: 48))
                         .padding(10)
                 }
                 ZStack(alignment: .leading) {
@@ -142,7 +142,7 @@ extension FinalReportPreviewView {
                         .fill(Color("ui-commentBackground"))
                         .cornerRadius(10)
                     Text("Age: \(sessionViewModel.profile.age)")
-                        .font(.custom("InriaSans-Regular", size: 24))
+                        .font(.custom("InriaSans-Regular", size: 48))
                         .padding(10)
                 }
                 ZStack(alignment: .leading) {
@@ -150,7 +150,7 @@ extension FinalReportPreviewView {
                         .fill(Color("ui-commentBackground"))
                         .cornerRadius(10)
                     Text("Grade: \(sessionViewModel.profile.grade.rawValue)")
-                        .font(.custom("InriaSans-Regular", size: 24))
+                        .font(.custom("InriaSans-Regular", size: 48))
                         .padding(10)
                 }
                 VStack {
@@ -159,7 +159,7 @@ extension FinalReportPreviewView {
                             .fill(Color("ui-commentBackground"))
                             .cornerRadius(10)
                         Text("Organization Name: \(sessionViewModel.profile.organization)")
-                            .font(.custom("InriaSans-Regular", size: 24))
+                            .font(.custom("InriaSans-Regular", size: 48))
                             .padding(10)
                     }
                     ZStack(alignment: .leading) {
@@ -168,7 +168,7 @@ extension FinalReportPreviewView {
                             .cornerRadius(10)
                         
                         Text("Location: \(sessionViewModel.profile.room_department)")
-                            .font(.custom("InriaSans-Regular", size: 24))
+                            .font(.custom("InriaSans-Regular", size: 48))
                             .padding(10)
                     }
                     ZStack(alignment: .leading) {
@@ -176,7 +176,7 @@ extension FinalReportPreviewView {
                             .fill(Color("ui-commentBackground"))
                             .cornerRadius(10)
                         Text("State/Province:  \(sessionViewModel.profile.screeningLocationState)")
-                            .font(.custom("InriaSans-Regular", size: 24))
+                            .font(.custom("InriaSans-Regular", size: 48))
                             .padding(10)
                     }
                     ZStack(alignment: .leading) {
@@ -184,7 +184,7 @@ extension FinalReportPreviewView {
                             .fill(Color("ui-commentBackground"))
                             .cornerRadius(10)
                         Text("City:  \(sessionViewModel.profile.screeningLocationCity)")
-                            .font(.custom("InriaSans-Regular", size: 24))
+                            .font(.custom("InriaSans-Regular", size: 48))
                             .padding(10)
                     }
                     ZStack(alignment: .leading) {
@@ -192,7 +192,7 @@ extension FinalReportPreviewView {
                             .fill(Color("ui-commentBackground"))
                             .cornerRadius(10)
                         Text("Parent/Guardian1:  \(sessionViewModel.profile.teacherPcpFirstName)  \(sessionViewModel.profile.teacherPcpLastName)")
-                            .font(.custom("InriaSans-Regular", size: 24))
+                            .font(.custom("InriaSans-Regular", size: 48))
                             .padding(10)
                     }
                     ZStack(alignment: .leading) {
@@ -200,7 +200,7 @@ extension FinalReportPreviewView {
                             .fill(Color("ui-commentBackground"))
                             .cornerRadius(10)
                         Text("Parent/Guardian2:")
-                            .font(.custom("InriaSans-Regular", size: 24))
+                            .font(.custom("InriaSans-Regular", size: 48))
                             .padding(10)
                     }
                 }
@@ -470,7 +470,7 @@ extension FinalReportPreviewView {
                 .font(.custom("InriaSans-Bold", size: 26))
                 .padding(.top, 20)
             Text(AttributedString(sessionViewModel.additionalCommentsText))
-                .font(.custom("InriaSans-Regular", size: 24))
+                .font(.custom("InriaSans-Regular", size: 48))
                 .padding()
                 .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
                 .background(Color("ui-commentBackground")).cornerRadius(10)
@@ -489,7 +489,7 @@ extension FinalReportPreviewView {
                     .font(.custom("InriaSans-Bold", size: 26))
                     .padding(.top, 20)
                 Text(AttributedString(sessionViewModel.observationImpressionText))
-                    .font(.custom("InriaSans-Regular", size: 24))
+                    .font(.custom("InriaSans-Regular", size: 48))
                     .padding()
                     .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
                     .background(Color("ui-commentBackground")).cornerRadius(10)
@@ -502,7 +502,7 @@ extension FinalReportPreviewView {
                     .font(.custom("InriaSans-Bold", size: 26))
                     .padding(.top, 20)
                 Text(AttributedString(sessionViewModel.largeObjectManipulationText))
-                    .font(.custom("InriaSans-Regular", size: 24))
+                    .font(.custom("InriaSans-Regular", size: 48))
                     .padding()
                     .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
                     .background(Color("ui-commentBackground")).cornerRadius(10)
@@ -515,7 +515,7 @@ extension FinalReportPreviewView {
                     .font(.custom("InriaSans-Bold", size: 26))
                     .padding(.top, 20)
                 Text(AttributedString(sessionViewModel.stationaryText))
-                    .font(.custom("InriaSans-Regular", size: 24))
+                    .font(.custom("InriaSans-Regular", size: 48))
                     .padding()
                     .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
                     .background(Color("ui-commentBackground")).cornerRadius(10)
@@ -528,7 +528,7 @@ extension FinalReportPreviewView {
                     .font(.custom("InriaSans-Bold", size: 26))
                     .padding(.top, 20)
                 Text(AttributedString(sessionViewModel.locomotionText))
-                    .font(.custom("InriaSans-Regular", size: 24))
+                    .font(.custom("InriaSans-Regular", size: 48))
                     .padding()
                     .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
                     .background(Color("ui-commentBackground")).cornerRadius(10)
@@ -541,7 +541,7 @@ extension FinalReportPreviewView {
                     .font(.custom("InriaSans-Bold", size: 26))
                     .padding(.top, 20)
                 Text(AttributedString(sessionViewModel.movementText))
-                    .font(.custom("InriaSans-Regular", size: 24))
+                    .font(.custom("InriaSans-Regular", size: 48))
                     .padding()
                     .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
                     .background(Color("ui-commentBackground")).cornerRadius(10)
@@ -554,7 +554,7 @@ extension FinalReportPreviewView {
                     .font(.custom("InriaSans-Bold", size: 26))
                     .padding(.top, 20)
                 Text(AttributedString(sessionViewModel.graspingText))
-                    .font(.custom("InriaSans-Regular", size: 24))
+                    .font(.custom("InriaSans-Regular", size: 48))
                     .padding()
                     .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
                     .background(Color("ui-commentBackground")).cornerRadius(10)
@@ -567,7 +567,7 @@ extension FinalReportPreviewView {
                     .font(.custom("InriaSans-Bold", size: 26))
                     .padding(.top, 20)
                 Text(AttributedString(sessionViewModel.visualMotorIntegrationText))
-                    .font(.custom("InriaSans-Regular", size: 24))
+                    .font(.custom("InriaSans-Regular", size: 48))
                     .padding()
                     .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
                     .background(Color("ui-commentBackground")).cornerRadius(10)
@@ -580,7 +580,7 @@ extension FinalReportPreviewView {
                     .font(.custom("InriaSans-Bold", size: 26))
                     .padding(.top, 20)
                 Text(AttributedString(sessionViewModel.reflexText))
-                    .font(.custom("InriaSans-Regular", size: 24))
+                    .font(.custom("InriaSans-Regular", size: 48))
                     .padding()
                     .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
                     .background(Color("ui-commentBackground")).cornerRadius(10)
@@ -601,7 +601,7 @@ extension FinalReportPreviewView {
                     .font(.custom("InriaSans-Bold", size: 26))
                     .padding(.top, 20)
                 Text(AttributedString(sessionViewModel.attentionSocialEmotionalFunctioningText))
-                    .font(.custom("InriaSans-Regular", size: 24))
+                    .font(.custom("InriaSans-Regular", size: 48))
                     .padding()
                     .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
                     .background(Color("ui-commentBackground")).cornerRadius(10)
@@ -621,7 +621,7 @@ extension FinalReportPreviewView {
                     .font(.custom("InriaSans-Bold", size: 26))
                     .padding(.top, 20)
                 Text(AttributedString(sessionViewModel.riskSummaryText))
-                    .font(.custom("InriaSans-Regular", size: 24))
+                    .font(.custom("InriaSans-Regular", size: 48))
                     .padding()
                     .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
                     .background(Color("ui-commentBackground")).cornerRadius(10)
@@ -641,7 +641,7 @@ extension FinalReportPreviewView{
                     .font(.custom("InriaSans-Bold", size: 26))
                     .padding(.top, 20)
                 Text(AttributedString(sessionViewModel.summaryOfConclusionsText))
-                    .font(.custom("InriaSans-Regular", size: 24))
+                    .font(.custom("InriaSans-Regular", size: 48))
                     .padding()
                     .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
                     .background(Color("ui-commentBackground")).cornerRadius(10)
@@ -661,7 +661,7 @@ extension FinalReportPreviewView {
                     .font(.custom("InriaSans-Bold", size: 26))
                     .padding(.top, 20)
                 Text(AttributedString(sessionViewModel.furtherTasksAndRecommendationsText))
-                    .font(.custom("InriaSans-Regular", size: 24))
+                    .font(.custom("InriaSans-Regular", size: 48))
                     .padding()
                     .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
                     .background(Color("ui-commentBackground")).cornerRadius(10)
@@ -681,7 +681,7 @@ extension FinalReportPreviewView {
                     .font(.custom("InriaSans-Bold", size: 26))
                     .padding(.top, 20)
                 Text(AttributedString(sessionViewModel.technologyDetailsText))
-                    .font(.custom("InriaSans-Regular", size: 24))
+                    .font(.custom("InriaSans-Regular", size: 48))
                     .padding()
                     .frame(maxWidth: 695, minHeight: 200, alignment: .topLeading)
                     .background(Color("ui-commentBackground")).cornerRadius(10)

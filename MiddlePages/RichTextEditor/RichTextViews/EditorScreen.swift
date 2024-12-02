@@ -10,7 +10,7 @@ import SwiftUI
 
 struct EditorScreen: View {
     @EnvironmentObject var sessionViewModel: SessionViewModel
-    @StateObject var context = RichTextContext()
+    @StateObject var context = RichTextContext(fontSize: 38)
     
     @State private var showingNote = false
     @State private var abbrevDetect = false
@@ -30,8 +30,8 @@ struct EditorScreen: View {
         }
         .background(Color.primary.opacity(0.15))
         .viewDebug()
+        
     }
-    
 }
 
 extension String {
@@ -47,6 +47,7 @@ extension EditorScreen {
         RichTextEditor(text: $text, context: context) {
             $0.textContentInset = CGSize(width: 10, height: 20)
         }
+        
         .background(Material.regular)
         .cornerRadius(5)
     }
@@ -139,3 +140,17 @@ struct EditorScreen_Previews: PreviewProvider {
     }
 }
 
+
+import SwiftUI
+
+
+// Extension to add a new initializer
+extension RichTextContext {
+    convenience init(fontSize: Int) {
+        
+        self.init() // Call the default initializer
+    
+        self.fontSize = CGFloat(fontSize) // Set the custom font size
+
+    }
+}

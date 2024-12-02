@@ -248,7 +248,7 @@ struct ByCategory: View {
                         sessionViewModel.selectedCategory = categories[index]
                     }
                 Text("Category Score: ")
-                    .font(.custom("InriaSans-regular", size: 24))
+                    .font(.custom("InriaSans-Regular", size: 48))
             }
         }
     }
