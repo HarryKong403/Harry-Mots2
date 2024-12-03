@@ -658,6 +658,7 @@ struct scatController: UIViewControllerRepresentable {
     var POLcomp: Bool
     var POLin1: Int
     var median: Int
+    var customData : [Int]?
     var mean: Int
     var std: Int
     var vari: Int
@@ -741,6 +742,7 @@ struct scatController: UIViewControllerRepresentable {
         print("Render update updateUIView Scat \(medianChecked)")
 
         typealias UIViewControllerType = scatMetalViewController
+
         if(compare == false){
             //Demonstrates getting the scroes from JSON
             let barData = getScoresFromJSON()!
