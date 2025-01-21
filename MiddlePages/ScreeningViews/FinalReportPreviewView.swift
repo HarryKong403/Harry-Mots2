@@ -13,7 +13,7 @@ struct FinalReportPreviewView: View {
     @Environment(\.presentationMode) var presentationMode
     @EnvironmentObject var configureOrderViewModel: ConfigureOrderViewModel
     @EnvironmentObject var sessionViewModel: SessionViewModel
-    
+    @Binding var scatImage: UIImage?
     @State private var showSubjectiveView = false
     
     let chartData: [ChartAndGraphModel] = [
@@ -31,7 +31,7 @@ struct FinalReportPreviewView: View {
 //MARK: Main Body
     var body: some View {
         
-        let configureGraph = ConfigureReportView()
+        let configureGraph = ConfigureReportView(scatImage: $scatImage)
             .environmentObject(sessionViewModel)
 //        let testScore = TestScoresView()
         ZStack {
@@ -46,18 +46,18 @@ struct FinalReportPreviewView: View {
                         subjectiveAnalysis
                         
                     }
-                  
+                    
                     if let _ = sessionViewModel.model {
                         TotalScoreView().environmentObject(sessionViewModel)
                     }
-                  
+                    
                     
                     HStack {
                         
                         if sessionViewModel.unansweredQuestionsIsChecked{
-//                            configureGraph.unansweredQuestions
-//                                .padding(.leading, 30)
-//                                .padding(.trailing, 30)
+                            //                            configureGraph.unansweredQuestions
+                            //                                .padding(.leading, 30)
+                            //                                .padding(.trailing, 30)
                         }
                         
                         if sessionViewModel.strengthIsChecked{
@@ -65,48 +65,119 @@ struct FinalReportPreviewView: View {
                         }
                         
                     }
-//                        ForEach(configureOrderViewModel.OrderItems.indices, id: \.self) { index in
-//                            let item = configureOrderViewModel.OrderItems[index]
-//                            switch item.name {
-//                                case "Subjective Scoring" where configureOrderViewModel.subjectiveScoringIsChecked:
-//                                    subjectiveScoring
-//                                case "Bar Chart" where configureOrderViewModel.barChartIsChecked:
-//                                    configureGraph.barChart
-//                                case "Scatter Plot" where configureOrderViewModel.scatterPlotIsChecked:
-//                                    configureGraph.scatterChart
-//                                case "Pie Chart" where configureOrderViewModel.pieChartIsChecked:
-//                                    pieChart
-//                                case "Attention, Emotion & Social Functioning" where configureOrderViewModel.attentionIsChecked:
-//                                    attentionAndEmotion
-//                                case "Risk Summary" where configureOrderViewModel.riskSummaryIsChecked:
-//                                    riskSummary
-//                                case "Summary of Conclusions" where configureOrderViewModel.SummaryOfConclusionIsChecked:
-//                                    summaryOfConclusions
-//                                case "Further Testing and Recommendation" where configureOrderViewModel.furtherTestingIsChecked:
-//                                    furtherTasksAndRecommendations
-//                                case "Technology Details" where configureOrderViewModel.technologyDetailsIsChecked:
-//                                    technologyDetails
-//                                case "Weakest Category" where configureOrderViewModel.weakestChartIsChecked:
-//                                    WeakestCategoriesView()
-//                                case "Observations & Impressions" where configureOrderViewModel.ObservationsIsChecked:
-//                                    observationImpressionComments
-//                                case "Additional Comments" where configureOrderViewModel.additionalComments:
-//                                    additionalComments
-////                                case "Test Scores" where configureOrderViewModel.totalScoreIsChecked:
-////                                    resultDetailsView.score
-//                                default:
-//                                    EmptyView()
-//                            }
-//                        }.onAppear {
-//                            print(configureOrderViewModel.attentionIsChecked)
-//                        }
+                    //                        ForEach(configureOrderViewModel.OrderItems.indices, id: \.self) { index in
+                    //                            let item = configureOrderViewModel.OrderItems[index]
+                    //                            switch item.name {
+                    //                                case "Subjective Scoring" where configureOrderViewModel.subjectiveScoringIsChecked:
+                    //                                    subjectiveScoring
+                    //                                case "Bar Chart" where configureOrderViewModel.barChartIsChecked:
+                    //                                    configureGraph.barChart
+                    //                                case "Scatter Plot" where configureOrderViewModel.scatterPlotIsChecked:
+                    //                                    configureGraph.scatterChart
+                    //                                case "Pie Chart" where configureOrderViewModel.pieChartIsChecked:
+                    //                                    pieChart
+                    //                                case "Attention, Emotion & Social Functioning" where configureOrderViewModel.attentionIsChecked:
+                    //                                    attentionAndEmotion
+                    //                                case "Risk Summary" where configureOrderViewModel.riskSummaryIsChecked:
+                    //                                    riskSummary
+                    //                                case "Summary of Conclusions" where configureOrderViewModel.SummaryOfConclusionIsChecked:
+                    //                                    summaryOfConclusions
+                    //                                case "Further Testing and Recommendation" where configureOrderViewModel.furtherTestingIsChecked:
+                    //                                    furtherTasksAndRecommendations
+                    //                                case "Technology Details" where configureOrderViewModel.technologyDetailsIsChecked:
+                    //                                    technologyDetails
+                    //                                case "Weakest Category" where configureOrderViewModel.weakestChartIsChecked:
+                    //                                    WeakestCategoriesView()
+                    //                                case "Observations & Impressions" where configureOrderViewModel.ObservationsIsChecked:
+                    //                                    observationImpressionComments
+                    //                                case "Additional Comments" where configureOrderViewModel.additionalComments:
+                    //                                    additionalComments
+                    ////                                case "Test Scores" where configureOrderViewModel.totalScoreIsChecked:
+                    ////                                    resultDetailsView.score
+                    //                                default:
+                    //                                    EmptyView()
+                    //                            }
+                    //                        }.onAppear {
+                    //                            print(configureOrderViewModel.attentionIsChecked)
+                    //                        }
                 }
+                FinalReportView()
                 generateButton
+                Button(action: {
+                            let csvString = sessionViewModel.getCSVFromJSON()
+                            sessionViewModel.CSV = csvString
+                            shareCSVFile(csvString: csvString!)
+                        }) {
+
+
+                            Text("Save to CSV File")
+                                .font(.custom("InriaSans-Regular", size: 18))
+                                .foregroundColor(.white)
+                                .frame(width: 150, height: 40)
+                                .padding(10)
+                                .background(Color.gray)
+                                .cornerRadius(10)
+                        }
+            
+
+                if scatImage != nil {
+                    Image(uiImage: scatImage!)
+
+                }
+                
                 }.padding()
             }
         }
+    
+    private func shareCSVFile(csvString: String) {
+        guard let tempURL = createTemporaryCSVFile(with: csvString) else { return }
+        
+        let activityViewController = UIActivityViewController(activityItems: [tempURL], applicationActivities: nil)
+        
+        if let rootViewController = UIApplication.shared.windows.first?.rootViewController {
+            // iPad-specific settings for the popover
+            if let popoverController = activityViewController.popoverPresentationController {
+                popoverController.sourceView = rootViewController.view // Set the source view
+                popoverController.sourceRect = CGRect(x: rootViewController.view.bounds.midX,
+                                                      y: rootViewController.view.bounds.midY,
+                                                      width: 0,
+                                                      height: 0) // Center the popover
+                popoverController.permittedArrowDirections = [] // No arrow for the popover
+            }
+            
+            rootViewController.present(activityViewController, animated: true, completion: nil)
+        }
     }
 
+    
+    private func createTemporaryCSVFile(with content: String) -> URL? {
+        let tempDirectory = FileManager.default.temporaryDirectory
+        
+        // Safe filename
+        let fileName = "Session-\(Date().sanitizedFormatted()).csv"
+        let fileURL = tempDirectory.appendingPathComponent(fileName)
+        
+        do {
+            try content.write(to: fileURL, atomically: true, encoding: .utf8)
+            return fileURL
+        } catch {
+            print("Error saving CSV file: \(error.localizedDescription)")
+            return nil
+        }
+    }
+}
+// Date formatting extension with sanitized filename
+extension Date {
+    func sanitizedFormatted() -> String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy-MM-dd_HH-mm-ss"
+        let formattedString = formatter.string(from: self)
+        
+        // Replace invalid characters for filenames
+        let sanitizedString = formattedString.replacingOccurrences(of: ":", with: "-")
+        return sanitizedString
+    }
+}
 //MARK: Final Report Header
 extension FinalReportPreviewView {
     var finalReportHeader: some View {
@@ -695,7 +766,7 @@ extension FinalReportPreviewView {
     var generateButton: some View {
         NavigationLink(destination: FinalReportView()) {
             Text("Generate")
-                .font(.custom("InriaSans-Regular", size: 36))
+                .font(.custom("InriaSans-Regular", size: 24))
                 .foregroundColor(.white)
                 .frame(width: 150, height: 40)
                 .padding(10)
@@ -706,11 +777,3 @@ extension FinalReportPreviewView {
 }
 
 
-
-//MARK: Preview
-#Preview {
-    FinalReportPreviewView()
-        .environmentObject(SessionViewModel())
-        .environmentObject(ConfigureOrderViewModel(OrderItems: [ConfigureOrderModel(name: "Subjective Scoring")]))
-      
-}

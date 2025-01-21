@@ -35,6 +35,10 @@ struct ConfigureReportView: View {
 
     @EnvironmentObject var sessionViewModel: SessionViewModel
     @State var scoreValue: Float = 0.0
+    @State var screenshotBar: Bool = false
+    @State var screenshotScat: Bool = false
+    @State var screenshotPie: Bool = false
+    @State var screenshotRadar: Bool = false
     
     /*
      The view has functionality to toggle sessions from the current session to past sessions
@@ -215,12 +219,9 @@ struct ConfigureReportView: View {
     @State private var showOutlierHighScat: Bool = false
     @State private var showOutlierLowScat: Bool = false
     
-
-
+    //@Binding var scatImage2: UIImage?
     
-    init(){
-        
-        
+    init(scatImage: Binding<UIImage?>){
         self.chartWidth = min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - 50 //Adjusts the size of the chart
         self.chartWidthMinusMargin = min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - 50 - 160
         self.chartHeight = (min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - 50 - 160) / 2.0
@@ -312,6 +313,9 @@ struct ConfigureReportView: View {
         self.radarOutliersLowPercentage = 0.0
         self.radarOutliersHighPercentage = 0.0
         
+        //_scatImage2 = scatImage
+
+        
     }
     
     //Using the JSON method to get scores (METAL)
@@ -338,7 +342,7 @@ struct ConfigureReportView: View {
                     } else if manualScores == .medium{
                         return [70,35,15,75,45,84,30]
                     } else if manualScores == .medium2{
-                        return [70,35,15,0,45,74,30]
+                        return [70,35,15,75,45,74,30]
                     } else if manualScores == .medium3{
                         return [70,35,25,35,45,84,32]
                     }  else if manualScores == .high {
@@ -411,6 +415,9 @@ struct ConfigureReportView: View {
                 print("Unknown category from model -> configReportView")
             }
         }
+        print("Save from model to JSON()")
+        print("Complete score set: \(completeScoreSet)")
+        
         let documentsURL = try! FileManager.default.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: false)
         
         // Append the file name "session.json" to the documents directory URL
@@ -431,11 +438,12 @@ struct ConfigureReportView: View {
             
             // Write the updated JSON data back to the file
             try updatedJsonData.write(to: fileURL)
+            print("Updated JSON Data: ", updatedJsonData)
+
         } catch {
             print("Error: \(error)")
         }
         
-
 
 
     }
@@ -724,25 +732,15 @@ struct ConfigureReportView: View {
         //Save the parameters
         // Populate the dictionary
         
-        var parameterDictionary: [String:Any] = [:]
-        parameterDictionary["compare"] = compare
-        parameterDictionary["POLin"] = POLinScat
-        parameterDictionary["POLcomp"] = POLCompScat
-        parameterDictionary["POLin1"] = POLin1Scat
-        parameterDictionary["median"] = medianValScat
-        parameterDictionary["mean"] = meanValScat
-        parameterDictionary["std"] = Int(deviationValScat.standardDeviation)
-        parameterDictionary["vari"] = Int(deviationValScat.variance)
-        parameterDictionary["magnify"] = isMagnifiedScat
-        parameterDictionary["medianChecked"] = sessionViewModel.medianIsChecked
-        parameterDictionary["meanChecked"] = sessionViewModel.averageMeanIsChecked
-        parameterDictionary["variChecked"] = sessionViewModel.stdDeviationIsChecked
         
-        sessionViewModel.scatControllerParameters = parameterDictionary
-        
-        print("Scat Parameters: ", parameterDictionary)
-
+        print($sessionViewModel.medianIsChecked.wrappedValue)
+        print($sessionViewModel.averageMeanIsChecked.wrappedValue)
+        print($sessionViewModel.stdDeviationIsChecked.wrappedValue)
+        print("Update Charts and capture Image toggle")
+        self.sessionViewModel.captureImageToggle.toggle()
+        compare = self.sessionViewModel.strengthIsChecked
     }
+    
     /*Calculation fns for update()
       mean, median, std. dev.
      */
@@ -808,25 +806,25 @@ struct ConfigureReportView: View {
         let scores = getPreviousScoresFromJSON()!
         
         //Core Data
-//        let newLastSession: [ChartAndGraphModel] = [
-//            .init(category: "Reflexes", categoryPercentage: Int(selectedSession?.reflexScore ?? 0), color: .blue ),
-//            .init(category: "Stationary", categoryPercentage: Int(selectedSession?.stationaryScore ?? 0), color: .green ),
-//            .init(category: "Locomotion", categoryPercentage: Int(selectedSession?.locomotionScore ?? 0), color: .orange ),
-//            .init(category: "Movement", categoryPercentage: Int(selectedSession?.movementScore ?? 0), color: .purple),
-//            .init(category: "Grasping", categoryPercentage: Int(selectedSession?.graspingScore ?? 0), color: .red),
-//            .init(category: "Visual Motor Integration", categoryPercentage: Int(selectedSession?.visualMotorIntegrationScore ?? 0),color: .teal),
-//            .init(category: "Object Manipulation", categoryPercentage: Int(selectedSession?.largeObjectManipulationScore ?? 0), color: .yellow)
-//        ]
-//
         let newLastSession: [ChartAndGraphModel] = [
-            .init(category: "Reflexes", categoryPercentage: Int(scores[0] ?? 0), color: .blue ),
-            .init(category: "Stationary", categoryPercentage: Int(scores[1] ?? 0), color: .green ),
-            .init(category: "Locomotion", categoryPercentage: Int(scores[2] ?? 0), color: .orange ),
-            .init(category: "Movement", categoryPercentage: Int(scores[3] ?? 0), color: .purple),
-            .init(category: "Grasping", categoryPercentage: Int(scores[4] ?? 0), color: .red),
-            .init(category: "Visual Motor Integration", categoryPercentage: Int(scores[5] ?? 0),color: .forestGreen),
-            .init(category: "Object Manipulation", categoryPercentage: Int(scores[6] ?? 0), color: .yellow)
+            .init(category: "Reflexes", categoryPercentage: Int(selectedSession?.reflexScore ?? 0), color: .blue ),
+            .init(category: "Stationary", categoryPercentage: Int(selectedSession?.stationaryScore ?? 0), color: .green ),
+            .init(category: "Locomotion", categoryPercentage: Int(selectedSession?.locomotionScore ?? 0), color: .orange ),
+            .init(category: "Movement", categoryPercentage: Int(selectedSession?.movementScore ?? 0), color: .purple),
+            .init(category: "Grasping", categoryPercentage: Int(selectedSession?.graspingScore ?? 0), color: .red),
+            .init(category: "Visual Motor Integration", categoryPercentage: Int(selectedSession?.visualMotorIntegrationScore ?? 0),color: .teal),
+            .init(category: "Object Manipulation", categoryPercentage: Int(selectedSession?.largeObjectManipulationScore ?? 0), color: .yellow)
         ]
+
+//        let newLastSession: [ChartAndGraphModel] = [
+//            .init(category: "Reflexes", categoryPercentage: Int(scores[0] ?? 0), color: .blue ),
+//            .init(category: "Stationary", categoryPercentage: Int(scores[1] ?? 0), color: .green ),
+//            .init(category: "Locomotion", categoryPercentage: Int(scores[2] ?? 0), color: .orange ),
+//            .init(category: "Movement", categoryPercentage: Int(scores[3] ?? 0), color: .purple),
+//            .init(category: "Grasping", categoryPercentage: Int(scores[4] ?? 0), color: .red),
+//            .init(category: "Visual Motor Integration", categoryPercentage: Int(scores[5] ?? 0),color: .forestGreen),
+//            .init(category: "Object Manipulation", categoryPercentage: Int(scores[6] ?? 0), color: .yellow)
+//        ]
         
                 
         self.lastSession = newLastSession
@@ -868,6 +866,9 @@ struct ConfigureReportView: View {
                 HStack{
 
                     Button(action: { showPickSession.toggle() }, label: {
+                        Rectangle()
+                            .fill(Color.clear)
+                            .frame(width: 100, height: 20)
                         Image(systemName: "calendar")
 
                     })
@@ -905,6 +906,10 @@ struct ConfigureReportView: View {
                     .onAppear(){
                         updateCharts()
                         
+                        sessionViewModel.CSV = sessionViewModel.getCSVFromJSON()
+                        print("Session View CSV: ", sessionViewModel.CSV)
+                        print("Selected Session: ", select)
+                        //sessionViewModel.captureImageToggle.toggle()
                         //Fixes a bug where the Session isn't loaded in memory
                         if(savedSession == false) {
                             let tmp = Session(context:viewContext)
@@ -2006,10 +2011,45 @@ extension ConfigureReportView {
                     
                     
                 }
+                .onAppear(){
+                    sessionViewModel.captureImageToggle.toggle()
+
+                }
                 .onChange(of: [pieOutliersLowPercentage, pieOutliersHighPercentage]){ newval in
                     updateCharts()
                 }
-                
+                .onChange(of: [sessionViewModel.medianIsChecked, sessionViewModel.averageMeanIsChecked, sessionViewModel.stdDeviationIsChecked, isMagnifiedBar, isMagnifiedScat, isCompareOn]){
+                    sessionViewModel.captureImageToggle.toggle()
+                }
+                .onChange(of: sessionViewModel.captureImageToggle){
+
+                    print("Convert swiftUI View to UIImage")
+                    
+                    if let image = getUIImageScat() {
+                        self.sessionViewModel.currentScatImage = image
+                    }else {
+                        print("Could not get image")
+                    }
+                    
+                    if let image = getUIImageBar() {
+                        self.sessionViewModel.currentBarImage = image
+                    }else {
+                        print("Could not get image")
+                    }
+                    
+                    if let image = getUIImagePie() {
+                        self.sessionViewModel.currentPieImage = image
+                    }else {
+                        print("Could not get image")
+                    }
+                    
+                    if let image = getUIImageRadar() {
+                        self.sessionViewModel.currentRadarImage = image
+                    }else {
+                        print("Could not get image")
+                    }
+                    
+                }
             }
             
             
@@ -2212,7 +2252,7 @@ extension ConfigureReportView {
                         .font(.custom("InriaSans-Regular", size: 22))
                         .onChange(of: sessionViewModel.strengthIsChecked){ newVal in
                             
-                            
+                            print("Strngth is checked")
                             if(sessionViewModel.strengthIsChecked == true){
                                 if(toggleSession == 1){
                                     //allow the toggle
@@ -2221,9 +2261,11 @@ extension ConfigureReportView {
                                     toggleSession = 1
                                 }
                                 updateCharts()
-                                
+                            } else {
+                                sessionViewModel.captureImageToggle.toggle()
+
                             }
-                            
+
                         }
                     Spacer()
 
@@ -3398,19 +3440,19 @@ extension ConfigureReportView{
 
 
                         Spacer()
-                        
-                        
                     }
                 }
                 
 
 
-               
             }
+            
             .padding()
             .cornerRadius(30)
+            
+
             if( isShowingPopupScat && magnifiedPopupCountScat < 2) {
-                ZStack{
+                ZStack {
                     RoundedRectangle(cornerRadius: 12)
                     //.fill(Color.white)
                         .foregroundStyle(.white)
@@ -3447,15 +3489,277 @@ extension ConfigureReportView{
                         
                     }
                 }
-                
+
                 /*
                  End Legend
                  */
                 .transition(.scale)
                 .animation(.easeInOut)
                 .frame(width: chartWidthMinusMargin, height:  (chartWidthMinusMargin + 75) / 2.0)
+
+                }
+
             }
-        }.padding(.horizontal, 25) //End Z Stack with Background Chart Legend
+        .padding(.horizontal, 25) //End Z Stack with Background Chart Legend
+    
+    }
+    
+    func getUIImageScat() -> UIImage? {
+        // Wrap the SwiftUI view in a UIHostingController
+        let hostingController = UIHostingController(rootView: self.scatterChart)
+        let view = hostingController.view
+
+        // Set the frame size of the UIView
+        let targetSize = hostingController.sizeThatFits(in: CGSize(width: 500, height: 500))
+        view?.bounds = CGRect(origin: .zero, size: targetSize)
+        view?.backgroundColor = .clear
+
+        // Create a renderer to capture the view as an image
+        let renderer = UIGraphicsImageRenderer(size: targetSize)
+        return renderer.image { _ in
+            view?.drawHierarchy(in: view?.bounds ?? CGRect.zero, afterScreenUpdates: true)
+        }
+    }
+    
+    func getUIImageBar() -> UIImage? {
+        // Wrap the SwiftUI view in a UIHostingController
+        let hostingController = UIHostingController(rootView: self.barChart)
+        let view = hostingController.view
+
+        // Set the frame size of the UIView
+        let targetSize = hostingController.sizeThatFits(in: CGSize(width: 500, height: 500))
+        view?.bounds = CGRect(origin: .zero, size: targetSize)
+        view?.backgroundColor = .clear
+
+        // Create a renderer to capture the view as an image
+        let renderer = UIGraphicsImageRenderer(size: targetSize)
+        return renderer.image { _ in
+            view?.drawHierarchy(in: view?.bounds ?? CGRect.zero, afterScreenUpdates: true)
+        }
+    }
+    func getUIImagePie() -> UIImage? {
+        // Wrap the SwiftUI view in a UIHostingController
+        let hostingController = UIHostingController(rootView:
+                                                        
+        VStack{
+            Rectangle()
+                    .fill(Color.clear)
+                    .frame(height: 150)
+            
+            ZStack {
+            
+                PieChartView(pieOutliersHighFlippedPercentage: $pieOutliersHighFlippedPercentage, pieOutliersLowPercentage: $pieOutliersLowPercentage, pieOutliersHighPercentage: $pieOutliersHighPercentage, compareSessions: $sessionViewModel.strengthIsChecked, pieData: $pieData)
+                    .chartOverlay { chartProxy in
+                        GeometryReader { geometry in
+                            let frame = geometry[chartProxy.plotAreaFrame]
+                            ZStack {
+                                if sessionViewModel.averageMeanIsChecked {
+                                    if isCompareOn {
+                                        Circle()
+                                            .strokeBorder(Color.white, lineWidth: 5)
+                                            .frame(width: frame.width * (CGFloat(prevMeanValBar) / 100.0), height: frame.height * (CGFloat(prevMeanValBar) / 100.0))
+                                    } else {
+                                        Circle()
+                                            .strokeBorder(Color.white, lineWidth: 5)
+                                            .frame(width: frame.width * (CGFloat(meanValBar) / 100.0), height: frame.height * (CGFloat(meanValBar) / 100.0))
+                                    }
+                                }
+                                if sessionViewModel.medianIsChecked {
+                                    if isCompareOn {
+                                        Circle()
+                                            .strokeBorder(Color.gray, lineWidth: 5)
+                                            .frame(width: frame.width * (CGFloat(prevMedianValBar) / 100.0), height: frame.height * (CGFloat(prevMedianValBar) / 100.0))
+                                    } else {
+                                        Circle()
+                                            .strokeBorder(Color.gray, lineWidth: 5)
+                                            .frame(width: frame.width * (CGFloat(medianValBar) / 100.0), height: frame.height * (CGFloat(medianValBar) / 100.0))
+                                    }
+                                }
+                                if sessionViewModel.stdDeviationIsChecked {
+                                    if isCompareOn {
+                                        Circle()
+                                            .strokeBorder(Color.black, lineWidth: 5)
+                                            .frame(width: frame.width * (CGFloat(prevDeviationValBar.standardDeviation) / 100.0), height: frame.height * (CGFloat(prevDeviationValBar.standardDeviation) / 100.0))
+                                    } else {
+                                        Circle()
+                                            .strokeBorder(Color.black, lineWidth: 5)
+                                            .frame(width: frame.width * (CGFloat(deviationValBar.standardDeviation) / 100.0), height: frame.height * (CGFloat(deviationValBar.standardDeviation) / 100.0))
+                                    }
+                                }
+                                if isCompareOn && isShowingPopupScat {
+                                    ZStack {
+                                        RoundedRectangle(cornerRadius: 12)
+                                            .foregroundStyle(.white)
+                                            .opacity(1.0)
+                                        HStack {
+                                            Spacer()
+                                            Rectangle()
+                                                .frame(width: 35)
+                                                .foregroundStyle(.clear)
+                                            Text("""
+                                            The compare toggle anchors the outlier sliders to previous session.
+                                            It also changes the scores in the legend to the previous session.
+                                            """)
+                                            .font(.custom("InriaSans-Regular", size: 40))
+                                            Spacer()
+                                            Spacer()
+                                            VStack {
+                                                Button(action: {
+                                                    isShowingPopupScat = false
+                                                }, label: {
+                                                    Image(systemName: "xmark.circle.fill")
+                                                        .font(.system(size: 50))
+                                                        .foregroundStyle(.orange)
+                                                        .padding()
+                                                })
+                                                Spacer()
+                                                Spacer()
+                                            }
+                                        }
+                                    }
+                                    .transition(.scale)
+                                    .animation(.easeInOut)
+                                    .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - 50 - 160, height: (min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - 50 - 160) / 2.0)
+                                }
+                            }
+                            .position(x: frame.midX, y: frame.midY)
+                        }
+                    }
+                Rectangle()
+                    .foregroundStyle(.clear)
+                    .frame(height: 150)
+                ZStack {
+                    RoundedRectangle(cornerRadius: 24)
+                        .fill(Color.clear)
+                        .frame(width: 600, height: 80)
+                    VStack {
+                        // Legend implementation here
+                    }
+                }
+                .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - piePadding, height: 100)
+                .position(x: (min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) / 2))
+                HStack {
+                    RangeSliderPercentage(lowerOutliers: $pieOutliersLowPercentage, upperOutliers: $pieOutliersHighPercentage, flippedUpperOutliers: $pieOutliersHighFlippedPercentage, range: 0.0...outlierMaxPercentage)
+                        .frame(maxWidth: chartWidthMinusMargin)
+                    Toggle(isOn: $isCompareOn) {
+                        Text("Compare \nPrev")
+                    }
+                    .frame(width: 130)
+                    .toggleStyle(.switch)
+                    .onChange(of: isCompareOn) { _, _ in
+                        isShowingPopupScat = true
+                    }
+                }
+                .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - piePadding)
+                .position(x: (min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) / 2))
+                
+                Rectangle()
+                        .fill(Color.clear)
+                        .frame(height: 150)
+            }
+            
+        }
+            
+        )
+        let view = hostingController.view
+        let targetSize = hostingController.sizeThatFits(in: CGSize(width: 500, height: 500))
+        view?.bounds = CGRect(origin: .zero, size: targetSize)
+        view?.backgroundColor = .clear
+        let renderer = UIGraphicsImageRenderer(size: targetSize)
+        return renderer.image { _ in
+            view?.drawHierarchy(in: view?.bounds ?? CGRect.zero, afterScreenUpdates: true)
+        }
+    }
+
+    func getUIImageRadar() -> UIImage? {
+        // Wrap the SwiftUI view in a UIHostingController
+        var radarView: some View {
+            Group {
+                if sessionViewModel.radarChartIsChecked {
+                    VStack {
+
+                        RadarChartView(
+                            radarOutliersHighFlippedPercentage: $radarOutliersHighFlippedPercentage,
+                            radarOutliersLowPercentage: $radarOutliersLowPercentage,
+                            radarOutliersHighPercentage: $radarOutliersHighPercentage,
+                            compareSessions: $sessionViewModel.strengthIsChecked,
+                            radarData: $radarData,
+                            chartDataCompare: $radarDataCompare
+                        )
+                        .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) * (3 / 3))
+
+                        HStack {
+                            Circle()
+                                .fill(Color(red: 21 / 255.0, green: 126 / 255.0, blue: 251 / 255.0))
+                                .frame(width: 20, height: 20)
+                            Text("Reflexes")
+
+                            Circle()
+                                .fill(Color(red: 60 / 255.0, green: 197 / 255.0, blue: 94 / 255.0))
+                                .frame(width: 20, height: 20)
+                            Text("Stationary")
+
+                            Circle()
+                                .fill(Color(red: 253 / 255.0, green: 149 / 255.0, blue: 38 / 255.0))
+                                .frame(width: 20, height: 20)
+                            Text("Locomotion")
+
+                            Circle()
+                                .fill(Color(red: 174 / 255.0, green: 88 / 255.0, blue: 218 / 255.0))
+                                .frame(width: 20, height: 20)
+                            Text("Movement")
+
+                            Circle()
+                                .fill(Color(red: 251 / 255.0, green: 60 / 255.0, blue: 56 / 255.0))
+                                .frame(width: 20, height: 20)
+                            Text("Grasping")
+
+                            Circle()
+                                .fill(Color(red: 56 / 255.0, green: 175 / 255.0, blue: 197 / 255.0))
+                                .frame(width: 20, height: 20)
+                            Text("Visual Motor Integration")
+
+                            Circle()
+                                .fill(Color(red: 254 / 255.0, green: 203 / 255.0, blue: 47 / 255.0))
+                                .frame(width: 20, height: 20)
+                            Text("Object Manipulation")
+
+                            Spacer()
+                        }
+                        .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) * (3 / 3) - radarPadding)
+
+                        RangeSliderPercentage(
+                            lowerOutliers: $radarOutliersLowPercentage,
+                            upperOutliers: $radarOutliersHighPercentage,
+                            flippedUpperOutliers: $radarOutliersHighFlippedPercentage,
+                            range: 0.0...outlierMaxPercentage
+                        )
+                        .frame(width: min(UIScreen.main.bounds.width, UIScreen.main.bounds.height) * (3 / 3) - radarPadding)
+                        
+                        Rectangle()
+                            .foregroundStyle(.clear)
+                            .frame(height: 50)
+                    }
+                } else {
+                    Text("Radar Chart Not Available. Enable it in Configure Reports")
+                }
+            }
+        }
+
+        
+        let hostingController = UIHostingController(rootView: radarView)
+        let view = hostingController.view
+
+        // Set the frame size of the UIView
+        let targetSize = hostingController.sizeThatFits(in: CGSize(width: 500, height: 500))
+        view?.bounds = CGRect(origin: .zero, size: targetSize)
+        view?.backgroundColor = .clear
+
+        // Create a renderer to capture the view as an image
+        let renderer = UIGraphicsImageRenderer(size: targetSize)
+        return renderer.image { _ in
+            view?.drawHierarchy(in: view?.bounds ?? CGRect.zero, afterScreenUpdates: true)
+        }
     }
 }
 

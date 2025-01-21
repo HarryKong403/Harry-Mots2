@@ -19,8 +19,12 @@ enum Scores {
 
 //var manualScores: Scores = .medium
 //TODO
-var manualScores: Scores = .medium3
+var manualScores: Scores = .low
 
+enum Mode {
+    case Screenings
+    case PhysicalMappings
+}
 
 extension Color {
     static let background = Color("ui-background")
@@ -55,8 +59,12 @@ struct MiddlePagesApp: App {
     @StateObject var sessionViewModel: SessionViewModel = SessionViewModel()
     @StateObject var configureOrderModel: ConfigureOrderViewModel = ConfigureOrderViewModel(OrderItems: [ConfigureOrderModel(name: "Subjective Scoring")])
     @StateObject var photoPickerViewModel: PhotoPickerViewModel = PhotoPickerViewModel()
+    @State private var mode: Mode = .Screenings
     var body: some Scene {
         WindowGroup {
+            if mode == .PhysicalMappings {
+                //PhysicalMappings()
+            } else {
                 HomePage()
                     .environmentObject(sessionViewModel)
                     .environment(\.managedObjectContext, dataController.container.viewContext)
@@ -72,7 +80,7 @@ struct MiddlePagesApp: App {
                                 shouldPresentOnboarding = false
                             }
                     }
-                    
+            }
         }
     }
 }

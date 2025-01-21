@@ -21,11 +21,12 @@ struct FinalReportView: View {
     @State private var barChartIsChecked = true
     @State private var scatterChartIsChecked = true
     @State private var pieChartIsChecked = true
-    @State private var radarChartIsChecked = false
+    @State private var radarChartIsChecked = true
     @State private var allCategoriesIsChecked = false
     @State private var worseThreeIsChecked = false
     
     @State private var showSubjectiveView = false
+    
     
     
    // let diagramTypes = ["Bar Chart", "Scatter Chart", "Pie Chart", "Radar Chart"]
@@ -76,17 +77,46 @@ struct FinalReportView: View {
                             .disabled(true)
                     }
              
-                    if barChartIsChecked {
-                        barChart
+                    if sessionViewModel.barChartIsChecked {
+
+                        if sessionViewModel.currentBarImage != nil {
+                            CurrentDateView(currentDate: Date())
+
+                            Image(uiImage: sessionViewModel.currentBarImage!)
+                        } else {
+                            Text("Bar Chart Not Available. Enable it in Configure Reports.")
+                        }
                     }
                     
-                    if scatterChartIsChecked {
-                        scatterChart
+                    if sessionViewModel.scatterChartIsChecked {
+
+                        if sessionViewModel.currentScatImage != nil {
+                            CurrentDateView(currentDate: Date())
+                            Image(uiImage: sessionViewModel.currentScatImage!)
+                        } else {
+                            Text("Scatter Chart Not Available. Enable it in Configure Reports.")
+                        }
                     }
                     
-                    if pieChartIsChecked {
-                        pieChart
+                    if sessionViewModel.pieChartIsChecked {
+                        if sessionViewModel.currentPieImage != nil {
+                            CurrentDateView(currentDate: Date())
+
+                            Image(uiImage: sessionViewModel.currentPieImage!)
+                        } else {
+                            Text("Pie Chart Not Available. Enable it in Configure Reports.")
+                        }
                     }
+                    if sessionViewModel.radarChartIsChecked {
+                        if sessionViewModel.currentRadarImage != nil {
+                            CurrentDateView(currentDate: Date())
+
+                            Image(uiImage: sessionViewModel.currentRadarImage!)
+                        } else {
+                            Text("Radar Chart Not Available. Enable it in Configure Reports.")
+                        }
+                    }
+                    
                     
                     VStack(alignment: .leading) {
                         additionalComments
@@ -627,4 +657,30 @@ struct FinalReportView_Previews: PreviewProvider {
             .previewDisplayName(device)
     }
     
+}
+
+struct CurrentDateView: View {
+    // Get the current date
+    var currentDate: Date
+    
+    // Define a date formatter
+    private var dateFormatter: DateFormatter {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .long // Customize to your preference: .short, .medium, .long, or .full
+        formatter.timeStyle = .none // Set to .medium or .short if you want the time as well
+        return formatter
+    }
+    
+    var body: some View {
+        VStack {
+            Text("Session Date")
+                .font(.headline)
+                .padding(.bottom, 5)
+            Text(dateFormatter.string(from: currentDate))
+                .font(.title)
+                .fontWeight(.semibold)
+                .foregroundColor(.blue)
+        }
+        .padding()
+    }
 }

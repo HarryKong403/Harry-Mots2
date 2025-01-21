@@ -9,7 +9,8 @@ import SwiftUI
 
 struct ReportMenuView: View {
     @EnvironmentObject var sessionViewModel: SessionViewModel
-    
+    @State private var scatImage: UIImage? = UIImage()
+
     @State private var searchText = ""
     @State private var isShowingTestScore = false
     @StateObject var orderModel: ConfigureOrderViewModel = ConfigureOrderViewModel(OrderItems: [ConfigureOrderModel(name: "Run")])
@@ -70,7 +71,7 @@ struct ReportMenuView: View {
                     } else if manualScores == .medium{
                         return [70,35,15,75,45,84,30]
                     } else if manualScores == .medium2{
-                        return [70,35,15,0,45,74,30]
+                        return [70,35,15,18,45,74,30]
                     } else if manualScores == .medium3{
                         return [70,35,25,35,45,84,32]
                     } else if manualScores == .high {
@@ -152,10 +153,18 @@ extension ReportMenuView{
             }
         }
     }
+class ImageStore: ObservableObject {
+    @Published var image1: UIImage? = nil
+    @Published var image2: UIImage? = nil
+    @Published var image3: UIImage? = nil
+    @Published var image4: UIImage? = nil
+}
 
 extension ReportMenuView{
+    
+
     var configureGraph: some View{
-        NavigationLink(destination: ConfigureReportView().environmentObject(sessionViewModel)) {
+        NavigationLink(destination: ConfigureReportView(scatImage: $scatImage).environmentObject(sessionViewModel)) {
             ZStack {
                 HStack(spacing: 20){
                     Image(systemName: "chart.line.uptrend.xyaxis.circle")
@@ -211,7 +220,7 @@ extension ReportMenuView {
 }
 extension ReportMenuView{
     var previewButton: some View{
-        NavigationLink(destination: FinalReportPreviewView().environmentObject(sessionViewModel)) {
+        NavigationLink(destination: FinalReportPreviewView(scatImage: $scatImage).environmentObject(sessionViewModel)) {
                 ZStack {
                     HStack(spacing: 20){
                         Image(systemName: "newspaper.circle")

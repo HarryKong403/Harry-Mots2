@@ -55,13 +55,40 @@ class SessionViewModel: ObservableObject {
     @Published var reflexCommentsIsOptedOut = false
     @Published var reflexCommentsTextIsSaved = false
     
-    //Reconstruct the scatter chart in final report
-    @Published var scatControllerParameters: [String: Any] = [:]
+    @Published private var firstName = ""
+    @Published private var middleName = ""
+    @Published private var lastName = ""
+    @Published private var emailAddress = ""
+    @Published private var validEmail = false
+    @Published private var country = ""
+    @Published private var state = ""
+    @Published private var selectedState = ""
+    @Published private var city = ""
+    @Published private var roles1 = 0
+    @Published private var title = ""
+    @Published private var organizationName = ""
+    @Published private var validOrganizationName = false
+    @Published private var phoneNumber = ""
+    @Published private var countryCode = 0
+    @Published private var validPhoneNumber = true
+    @Published private var password = ""
+    @Published private var confirmPassword = ""
+    @Published private var matchingPassword = false
+    @Published private var validPassword = [false, false, false, false]
+    @Published private var passwordCriteria = ["Must have a minimum of 8 characters", "Must contain at least one number", "Must contain at least one letter", "Must contain at least one special character (!, @, #, $, &, *, ?)"]
     
     
+    @Published  var captureImageToggle: Bool = false
+    
+    var currentBarImage: UIImage?
+    var currentScatImage: UIImage?
+    var currentPieImage: UIImage?
+    var currentRadarImage: UIImage?
+
+    var CSV: String?
     
     
-    
+        
     @Published var attentionSocialEmotionalFunctioningIsOptedOut = false
     @Published var attentionSocialEmotionalFunctioningTextIsSaved = false
     
@@ -235,7 +262,53 @@ class SessionViewModel: ObservableObject {
     }
 
     
-       
+    // Function to read JSON and convert to CSV
+    func getCSVFromJSON() -> String? {
+        do {
+            // Get the URL for the app's documents directory
+            let documentsURL = try FileManager.default.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: false)
+
+            // Append the file name "session.json" to the documents directory URL
+            let fileURL = documentsURL.appendingPathComponent("session.json")
+
+            // Load JSON data from the file in the documents directory
+            let data = try Data(contentsOf: fileURL)
+
+            // Parse the JSON data
+            if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
+                // Extract required fields
+                guard let id = json["id"] as? String,
+                      let date = json["date"] as? String,
+                      let practitionerName = json["practitioner_name"] as? String,
+                      let childName = json["child_name"] as? String,
+                      let overrideScores = json["override_scores"] as? Bool,
+                      let scores = json["scores"] as? [Int],
+                      scores.count == 7 else {
+                    return nil
+                }
+
+                // Define categories
+                let categories = ["Reflexes", "Stationary", "Locomotion", "Movement", "Grasping", "Visual Motor Integration", "Object Manipulation"]
+
+                // Ensure scores align with categories
+                let scoresCSV = zip(categories, scores).map { "\($0): \($1)" }.joined(separator: ", ")
+
+                // Combine all information into a CSV string
+                let csvString = "ID, Date, Practitioner Name, Child Name, Override Scores, Categories\n" +
+                                "\(id), \(date), \(practitionerName), \(childName), \(overrideScores), \(scoresCSV)"
+
+                //+ First section of child profile
+                //+ Create Profile Info
+                //+ Buttons                //
+                return csvString
+            }
+        } catch {
+            print("Error loading JSON: \(error)")
+        }
+
+        return nil
+    }
+
     var activeQuestion: ScreeningQuestionDescriptor {
         if let model = model {
             if !model.questions.isEmpty {

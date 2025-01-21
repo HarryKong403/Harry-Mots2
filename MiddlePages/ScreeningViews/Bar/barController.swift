@@ -306,7 +306,7 @@ func getScoresFromJSON() -> [Int]?{
                 } else if manualScores == .medium{
                     return [70,35,15,75,45,84,30]
                 } else if manualScores == .medium2{
-                    return [70,35,15,0,45,74,30]
+                    return [70,35,15,18,45,74,30]
                 } else if manualScores == .medium3{
                     return [70,35,25,35,45,84,32]
                 } else if manualScores == .high {
@@ -576,7 +576,7 @@ struct controller: UIViewControllerRepresentable {
                     } else if manualScores == .medium{
                         return [70,35,15,75,45,84,30]
                     } else if manualScores == .medium2{
-                        return [70,35,15,0,45,74,30]
+                        return [70,35,15,18,45,74,30]
                     } else if manualScores == .medium3{
                         return [70,35,25,35,45,84,32]
                     } else if manualScores == .high {
@@ -700,7 +700,7 @@ struct scatController: UIViewControllerRepresentable {
                     } else if manualScores == .medium{
                         return [70,35,15,75,45,84,30]
                     } else if manualScores == .medium2{
-                        return [70,35,15,0,45,74,30]
+                        return [70,35,15,18,45,74,30]
                     } else if manualScores == .medium3{
                         return [70,35,25,35,45,84,32]
                     } else if manualScores == .high {
@@ -853,7 +853,7 @@ class MetalCAView: UIView {
                     } else if manualScores == .medium{
                         return [70,35,15,75,45,84,30]
                     } else if manualScores == .medium2{
-                        return [70,35,15,0,45,74,30]
+                        return [70,35,15,18,45,74,30]
                     } else if manualScores == .medium3{
                         return [70,35,25,35,45,84,32]
                     } else if manualScores == .high {

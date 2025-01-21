@@ -29,6 +29,7 @@ struct SettingsView: View {
     var body: some View {
          if showStatisticsView {
             StatisticsReportView()
+             
         } else {
             VStack {
                 Text("Settings")

@@ -121,8 +121,6 @@ extension ReviewSummaryView{
                 
                 // Rich text window editor
                 EditorScreen(element: "attentionEmotionSocial", text: sessionViewModel.attentionSocialEmotionalFunctioningText)
-                
-                
             }
             .navigationViewStyle(.stack)
             .disabled(riskSummaryIsOptedOut)
@@ -130,7 +128,6 @@ extension ReviewSummaryView{
         }
     }
 }
-
 
 extension ReviewSummaryView{
     var riskSummary: some View{

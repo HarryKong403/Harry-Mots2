@@ -49,7 +49,8 @@ struct StatisticsReportView: View {
     @State var isOn6: Bool = false
     @State var isOn7: Bool = false
     @State var isOn8: Bool = false
-    
+    @EnvironmentObject var sessionViewModel: SessionViewModel
+
     enum spanOptions: String, CaseIterable, Identifiable {
         case Daily, Weekly, Monthly, Quarterly, Annual
         var id: Self { self }
@@ -90,6 +91,7 @@ struct StatisticsReportView: View {
                         }
                         .padding()
                     }
+                    
                 }
             }
             

@@ -4,8 +4,8 @@
     "date": "Sample Date",
     "practitioner_name": "NeuroLeap Engineer",
     "child_name": "child_zero",
-    "skip": false,
     "override_scores": false,
     "scores": [21, 18, 12, 15, 18, 25, 26]
 }
+
 
